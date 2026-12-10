@@ -1,0 +1,192 @@
+# KNX Device Semantics — Design
+
+Status: draft for approval · 2026-12-10 · working name `knx-device-semantics` (repo under the owner's GitHub account)
+
+## 1. Intent
+
+ETS 6 can link a device channel to a building *function* in one drag: the KOs of the channel are matched to the function's group addresses by their *role*. That only works when the manufacturer has put semantic information into the product data (`Semantics` attributes on `Channel`, `ComObjectRef`, `ParameterRef`, …). Almost no manufacturer does (none of the ~20 applications the owner uses).
+
+This project is a **community-maintained, tool-neutral database** that supplies this missing semantic information for KNX application programs, plus **profiles** (ready-made configurations of a channel). It is the foundation for a later "Gira One"-like, very simple editing surface in xKNX (xknx-editor), but it must be usable by any other tool (Home Assistant, other editors, converters) as well.
+
+## 2. Goals, non-goals, anti-goals
+
+Goals
+- Describe, per application program, what its channels, communication objects (KOs) and parameters *mean*, expressed in the KNX standard vocabulary from `knx_master.xml` (FunctionalBlocks, DatapointRoles, FunctionTypes, FB property IDs).
+- Maintain a small library of the extension blocks/roles and generic profile types that exist, so the same idea gets the same name across manufacturers.
+- Describe profiles: named presets ("short press: light, long press: blind") that say which parameters to set and which semantics result.
+- Be easy to contribute to, for humans and for coding agents: the repo itself contains every rule, a scaffolding tool, a validator that enforces the rules, CI, and a fully worked example.
+- First release covers the owner's own devices as completely as possible (list in §9).
+
+Non-goals (this project)
+- No linking logic or UI. Creating group addresses, linking KOs, the simple UI — all of that lives in the consuming tools (xKNX integration is a separate, later project).
+- No redistribution of manufacturer product data (`.knxprod` content, texts, images).
+- No replacement for manufacturer semantics: when a product ships its own `Semantics`, consumers should prefer it; this DB is the fallback.
+
+Anti-goals (failure even if it technically works)
+- Inventing our own vocabulary where the standard already has a term.
+- A format that only makes sense inside xKNX.
+- Rules that exist only in prose and are not enforced by the validator.
+
+## 3. Constraints and facts
+
+- **English is the default everywhere**, as in KNX itself: all files, IDs, local ids, names, docs, AGENTS.md, commit messages and validator output. Every user-facing text (profile titles, extension names/descriptions) is required in English; other languages are optional `translations` keyed by KNX language code (`de-DE`, …), never a replacement for the English text.
+
+- Standard vocabulary source: `knx_master.xml` (schema 23 has 11 FunctionTypes, 43 FunctionPoints, 17 DatapointRoles `DR-1…DR-17`, 8 FunctionalBlocks with parameter lists `PID-<objtype>-<n>`). The `Semantics` attribute is a free `xs:string` in the XSD; its intended content is specified in EN 50090-6-2 (KNX IoT semantic ontology), which we do not have. We therefore store standard **IDs** in our own structure and leave the exact `Semantics` string encoding to a later output format.
+- Application IDs look like `M-00FA_A-A012-55-E5F5`: manufacturer, application number (`A012`), version (`55`), hash (`E5F5`). The hash changes between builds; keys must not depend on it. `ComObjectRef`/`ParameterRef` IDs are prefixed with the full application ID; we store them **relative** (prefix stripped, e.g. `O-1_R-1`, `P-12_R-34`).
+- OpenKNX applications are built from shared modules (`ModuleDefs`); the same module (e.g. virtual button) appears in several applications (RaumController, Logic, Sensor-Wire…).
+- What a channel means often depends on parameters (a button channel switches, dims or moves a blind depending on configuration; KOs appear/disappear).
+- Sources of application XML for the owner: one `.knxprod` in the xKNX catalog, and the application XML stored in the owner's xKNX project file (`product_data` blobs). Tools must therefore accept `.knxprod`, unencrypted `.knxproj`, and a bare application XML file.
+- Owner's global conventions: Nix flake dev shell + `justfile`, `uv`, ruff, pyright strict, pytest.
+
+## 4. Approaches considered
+
+- **A. Hand-written YAML sources + generator + validator + compiled release (chosen).** Human/agent-friendly source files, scaffolded from product data, enforced by a validator, compiled to one JSON bundle that consumers use. Trade-off: an own source format that must be documented.
+- **B. XML overlay in product-data format** (ApplicationProgram fragments carrying only `Semantics`). Closest to the standard on paper, but hard to write and review, no place for profiles, and the `Semantics` encoding is unknown to us. Kept as a possible *additional output* of A later.
+- **C. Maintain through the xKNX GUI** (tag KOs in the editor, export a PR). Convenient, but couples the DB to xKNX. Kept as a possible later tool that writes A's files.
+
+The owner picked A, with the split into a standard-oriented semantics file and a separate profiles file.
+
+## 5. Repository layout
+
+```
+AGENTS.md              # the single source of rules for contributors and agents (CLAUDE.md just points here)
+CONTRIBUTING.md        # human walkthrough: scaffold → fill → validate → PR
+README.md              # what it is, how consumers use the release bundle
+LICENSE-DATA           # CC0-1.0 for everything under vocab/, devices/, modules/
+LICENSE                # MIT for the tooling
+flake.nix, justfile, pyproject.toml, uv.lock
+schema/                # JSON Schemas for every source file type and for the bundle
+vocab/
+  standard.yaml        # GENERATED from knx_master.xml: IDs + English names only
+  extensions.yaml      # our own roles/blocks/properties (namespace prefix "X"), hand-written
+library/
+  profiles.yaml        # the generic profile types devices implement (see 6.4), hand-written
+modules/<org>/<module>/          # reusable semantics/profiles for shared modules (OpenKNX)
+  module.yaml  semantics.yaml  profiles.yaml
+devices/<manufacturer-id>/<app-number>-<variant>/   # e.g. devices/M-00FA/A012-raumcontroller/
+  application.yaml     # identity, names, covered version range(s), module includes
+  semantics.yaml
+  profiles.yaml
+  fingerprints/<version>.json   # GENERATED, IDs only (see §7)
+tools/kds/             # the Python CLI (src layout), tests in tools/kds/tests
+examples/              # one fully worked device (mirrors a real entry) used in docs and tests
+docs/specs/            # this design
+.github/workflows/     # CI
+```
+
+## 6. Data model
+
+### 6.1 Vocabulary
+- `vocab/standard.yaml` is regenerated by `kds vocab update <knx_master.xml>`: DatapointRoles, FunctionTypes with FunctionPoints, FunctionalBlocks with their property IDs, and the DPTs needed for checks. Only IDs, numbers and the English name/text.
+- `vocab/extensions.yaml`: our additions where the standard has no term, e.g. a raw push-button signal between an input device and a logic device. Every entry: `id` (prefix `XDR-`, `XFB-`, `XPID-`), `name`, `description`, `dpt` (roles), `rationale` (why no standard term fits), optional `standard_candidate` (closest standard ID). The validator rejects an extension whose name or DPT duplicates a standard role.
+
+### 6.1a The library: as small as possible, as large as necessary
+The owner chose full coverage of the first devices, with our own extensions where the standard has nothing (presence, metering, ventilation, AC, DALI colour, logic, raw button signals). To keep that vocabulary from sprawling, extensions and generic profiles form one curated **library** (`vocab/extensions.yaml`, `library/profiles.yaml`) with these rules, enforced by the validator where possible:
+- An entry exists only if at least one device in `devices/` or `modules/` uses it (unused entries fail validation).
+- Prefer the standard; then reuse an existing library entry; add a new one only when neither fits, with `rationale` saying why.
+- Entries are generic, never device-specific (no manufacturer or product names in ids or names).
+- Near-duplicates are flagged: two roles with the same DPT and similar name, two blocks with the same set of roles.
+- Each entry carries `standard_candidate` when a standard term is close, so it can be replaced once KNX defines one.
+
+### 6.2 `application.yaml`
+*(Builder-check call)* Key = manufacturer + application number + version. One directory holds the versions that share one structure; a manufacturer may reuse an application number for different products (OpenKNX A012 v42 = Sensor-Wire-PM-Logic-Button-BI, v55 = RaumController), so each such product gets its own `<app-number>-<variant>` directory. The validator checks a directory only against the versions it lists. A fingerprint stores the full application ID including the hash; the same version seen again with a different hash and different IDs is an error until a second fingerprint for it is added deliberately.
+
+```yaml
+manufacturer: M-00FA
+application_number: 0xA012
+name: RaumController            # informational
+versions:                       # application versions this entry covers; each needs a fingerprint
+  - 0x55
+includes:                       # optional, shared module semantics
+  - module: openknx/virtual-button
+    module_def: MD-1            # ModuleDef ID in this application (relative)
+```
+
+### 6.3 `semantics.yaml` (standard-oriented)
+```yaml
+blocks:
+  - id: ch1-light                       # local id, unique in the file, referenced by profiles
+    block: FB-Light.20Switching.20Actuator.20Basic   # standard or X-extension
+    channel: CH-1                       # optional: relative Channel ID
+    when:                               # optional: condition on parameter values
+      all: [{param: P-12_R-34, in: [1, 2]}]
+    datapoints:
+      - com_object: O-1_R-1             # relative ComObjectRef ID
+        role: DR-1
+      - com_object: O-2_R-2
+        role: DR-2
+    parameters:                         # device parameter → standard FB property
+      - property: PID-417-5
+        param: P-20_R-20
+        map: {0: 0, 1: 1}               # optional value mapping; identity if omitted
+verification: device                    # default for the file: device | documentation | inferred
+```
+- One channel may carry several blocks (a virtual button is both a light-switching sensor and a sunblind sensor).
+- `when` supports `all`/`any` of `{param, in}` / `{param, not_in}` only. Nothing more expressive in v1.
+- *(Builder-check call)* Modules and instances. OpenKNX does not use ModuleDefs for its repeated parts: the virtual buttons are flattened into one channel (`CH-BTN`), KOs named `BTN_1In1`, `BTN_2In1`… starting at a different KO number per application. A module therefore addresses KOs and parameters by a **name template** with an instance placeholder (`BTN_{n}In1`), with a numeric-offset fallback (`ko_offset`, `param_offset`) where names are not systematic; ModuleDef IDs are supported where a manufacturer does use them. `application.yaml` `includes` declares the instance range (`instances: 1..8`) and the addressing method; profile `scope` may name a module instance (`{module: openknx/virtual-button, instance: 3}`). The build expands everything to concrete relative IDs; the fingerprint stores KO names so templates can be checked in CI.
+- *(Builder-check call)* FunctionTypes. A block may additionally name the FunctionType(s) it serves (`function_types: [FT-7]`), because ETS links channels to functions via FunctionTypes/FunctionPoints and FunctionalBlocks in the master carry parameters only. Role + FunctionType identifies the FunctionPoint; FunctionPoints are the source of the role→DPT compatibility check (extensions declare their DPT themselves).
+- Every block and datapoint may override `verification`.
+
+### 6.4 `profiles.yaml` (own concept)
+```yaml
+profiles:
+  - id: btn3-short-light-long-blind
+    implements: button.short-switch-long-blind   # generic profile type from library/profiles.yaml
+    title: "Short press light, long press blind"
+    translations:                           # optional, like KNX's language-dependent strings
+      de-DE: {title: "Kurz Licht, lang Rollladen"}
+    scope: {channel: CH-3}                  # or module instance
+    set:                                    # what to configure; prefer standard properties
+      - property: XPID-button-mode          # via the parameter mapping in semantics.yaml
+        value: 3
+      - param: P-40_R-40                    # direct device parameter only when no property exists
+        value: 1
+    provides: [btn3-light, btn3-blind]      # block ids from semantics.yaml that are active afterwards
+    verification: device
+```
+The validator checks that, with the `set` values applied, every block in `provides` has its `when` satisfied.
+
+Generic profile types in `library/profiles.yaml` define what a consumer can offer independently of the device: `id` (dotted, e.g. `button.short-switch-long-blind`, `actuator.switch`, `blind.with-slats`), English `title` (+ optional `translations`), and the blocks/roles a device profile implementing it must provide (e.g. a light-switching sensor block with DR-1 and a sunblind sensor block with DR-5 and DR-6). The validator checks every device profile against its type. This lets a simple UI list "what can this button do" the same way for every manufacturer.
+
+### 6.5 Release bundle
+`kds build` compiles everything into `dist/knx-device-semantics.json` (plus a JSON Schema): vocabulary, and per application (keyed `manufacturer + application_number + version`) the expanded blocks and profiles with relative IDs. It carries `bundle_version` (semver of the format) and `data_version` (date-based). Consumers pin a release; the YAML source format may change without breaking them.
+
+## 7. Tooling: `kds` CLI (Python, standalone)
+
+Standalone parser (lxml + zipfile), **not** depending on xknxeditor packages (GPL-2.0-only), so the tooling can stay MIT and neutral.
+
+- `kds fingerprint <source>` → writes `devices/<m>/<app>/fingerprints/<version>.json`: relative IDs of channels, ModuleDefs (+ instances), ComObjectRefs (with number, DPT, flags), ParameterRefs (with parameter type and allowed enum values / range). No texts.
+- `kds scaffold <source>` → creates or extends `application.yaml`, a `semantics.yaml` skeleton listing every channel/KO/parameter, and an empty `profiles.yaml`. Never overwrites filled entries. *(Builder-check call)* Committed files may carry only the **short name** of a KO/parameter/channel (`name:` field, the label a user sees in the KO list, ≤ 60 chars) so reviewers can read a diff; descriptions, help texts, parameter value texts, images and any other manufacturer text are never written into the repo. The validator enforces the length limit and the absence of other text fields. The scaffold takes these names from the product's `en-US` translation when the product has one, otherwise from its default language.
+- `kds validate [paths]` → schema check; every referenced ID exists in the fingerprint of every covered version; roles/blocks/properties exist in `vocab`; DPT of a KO is compatible with its role; mapped values are within the parameter's allowed values; profile `set` satisfies `provides`; no duplicate local ids. Error messages name file, YAML path, and the rule (rules are numbered and documented in AGENTS.md).
+- `kds diff <app> <old> <new>` → IDs added/removed between two fingerprinted versions, to extend coverage to a new firmware.
+- `kds build` → release bundle.
+- `kds vocab update <knx_master.xml>`.
+
+Sources accepted everywhere: `.knxprod`, unencrypted `.knxproj`, bare application XML.
+
+## 8. Quality, CI, agent context
+
+- CI (GitHub Actions): ruff, pyright strict, pytest, `kds validate`, `kds build` and a schema check of the bundle.
+- `AGENTS.md` holds the complete contribution rules (naming, when an extension is allowed, verification levels, how to handle versions and modules), the numbered validator rules, and the exact command sequence for adding a device. `examples/` contains one complete device used by tests and docs.
+- `just` recipes: `just validate`, `just build`, `just scaffold <file>`, `just test`.
+- Releases: tag → GitHub release with the bundle as asset.
+
+## 9. First content: the owner's devices
+
+From the owner's xKNX catalog/project (dummy applications excluded):
+
+| Manufacturer | Application |
+|---|---|
+| M-00FA (OpenKNX) | RaumController A012 v55; Sensor-Wire-PM-Logic-Button-BI A012 v42; Logic A030 v35; OpenKnxMeter A304 v03 & v10 |
+| M-0077 (Intesis) | PAACKNX1i A000C v15 (incl. its binary inputs) |
+| M-0083 (MDT) | switch actuators A0011, A00C0, A0211, A0317; blind actuators A0029, A0128; presence/motion detectors A006C, A006D, A006E; glass push-button A018A; IP interfaces A0137, A0138 |
+| M-0085 | Smart Touch A0063, push-button LCD A007D |
+| M-0008 | DALI Gateway Colour A-C030 |
+| M-009E | 2-channel motion sensor A1000 |
+| M-015B (Zehnder) | ComfoConnect KNX C A0200 |
+
+Priority order: the chain of the reference scenario first — Intesis binary input → OpenKNX virtual button (short press: switch light, long press: move blind) → MDT switch and blind actuators — then the rest. Interfaces/routers get application.yaml + fingerprint only (no semantics needed). The reference scenario becomes an end-to-end test: the bundle must let a consumer find, for that chain, which KOs carry the raw button signal, SwitchOnOff/InfoOnOff and MoveUpDown/StopStepUpDown, and which profile sets the virtual button up that way.
+
+## 10. Left to the builder
+
+Exact JSON Schema wording, CLI internals, test structure, how the owner's application XML is pulled out of the xKNX project file (a one-off local script, not part of the repo), naming of extension IDs beyond the prefix rule, CI details.
