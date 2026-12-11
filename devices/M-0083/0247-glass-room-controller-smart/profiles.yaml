@@ -1,0 +1,142 @@
+profiles:
+  - id: room-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope:
+      channel: CH-1
+    set:
+      - param: P-21_R-400
+        value: 1
+      - param: P-43_R-403
+        value: 0
+    provides:
+      - mdt/climate-temperature-enabled#1/temperature
+    verification: inferred
+  - id: heating-continuous
+    implements: climate.heating-continuous
+    title: Room heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: UP-430_R-625
+        value: 1
+      - param: P-217_R-800
+        value: 0
+      - param: P-21_R-400
+        value: 1
+      - param: P-179_R-667
+        value: 1
+      - param: P-162_R-624
+        value: 0
+      - param: P-43_R-403
+        value: 0
+    provides:
+      - mdt/climate-room-controller#1/heating-continuous
+      - mdt/climate-room-controller#1/heating-setpoints
+      - mdt/climate-room-controller#1/select-operating-mode
+      - mdt/climate-temperature-enabled#1/temperature
+      - mdt/climate-room-controller#1/effective-setpoint-1
+    verification: inferred
+  - id: heating-pwm
+    implements: climate.heating-switching
+    title: Room heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: UP-430_R-625
+        value: 1
+      - param: P-217_R-800
+        value: 1
+      - param: P-21_R-400
+        value: 1
+      - param: P-179_R-667
+        value: 1
+      - param: P-162_R-624
+        value: 0
+      - param: P-43_R-403
+        value: 0
+    provides:
+      - mdt/climate-room-controller#1/heating-pwm
+      - mdt/climate-room-controller#1/heating-setpoints
+      - mdt/climate-room-controller#1/select-operating-mode
+      - mdt/climate-temperature-enabled#1/temperature
+      - mdt/climate-room-controller#1/effective-setpoint-1
+    verification: inferred
+  - id: cooling-continuous
+    implements: climate.cooling-continuous
+    title: Room cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: UP-430_R-625
+        value: 2
+      - param: P-231_R-821
+        value: 0
+      - param: P-21_R-400
+        value: 1
+      - param: P-179_R-724
+        value: 1
+      - param: P-162_R-624
+        value: 0
+      - param: P-43_R-403
+        value: 0
+    provides:
+      - mdt/climate-room-controller#1/cooling-continuous
+      - mdt/climate-room-controller#1/heating-setpoints
+      - mdt/climate-room-controller#1/select-operating-mode
+      - mdt/climate-temperature-enabled#1/temperature
+      - mdt/climate-room-controller#1/effective-setpoint-2
+    verification: inferred
+  - id: remote-setpoint
+    implements: climate.room-setpoint-extension
+    title: Adjust a remote room temperature setpoint
+    scope:
+      application: true
+    set:
+      - param: P-162_R-624
+        value: 1
+      - param: P-281_R-2015
+        value: 2
+    provides:
+      - mdt/climate-remote-setpoint-command#1/setpoint-command
+      - mdt/climate-remote-setpoint-feedback#1/setpoint-feedback
+    verification: inferred
+  - id: light-switch-1
+    implements: input.light-switch
+    title: Light switch from buttons 1
+    scope:
+      channel: CH-2
+    set:
+      - param: P-273_R-1296
+        value: 1
+      - param: P-135_R-1304
+        value: 0
+    provides:
+      - mdt/climate-button-light-switch#1/light-switch
+    verification: inferred
+  - id: dimming-1
+    implements: button.light-dimming
+    title: Dimming controls from buttons 1
+    scope:
+      channel: CH-2
+    set:
+      - param: P-273_R-1296
+        value: 1
+      - param: P-135_R-1304
+        value: 1
+    provides:
+      - mdt/climate-button-dimming#1/dimming
+    verification: inferred
+  - id: blind-1
+    implements: button.blind-control
+    title: Blind controls from buttons 1
+    scope:
+      channel: CH-2
+    set:
+      - param: P-273_R-1296
+        value: 1
+      - param: P-135_R-1304
+        value: 2
+    provides:
+      - mdt/climate-button-blind#1/blind
+    verification: inferred

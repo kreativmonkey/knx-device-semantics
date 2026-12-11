@@ -1,0 +1,103 @@
+# ETS exposes a different measurement ref for each enabled sensor source or weighting.
+verification: inferred
+blocks:
+  - id: temperature
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [0]
+    datapoints:
+      - com_object: O-0_R-1
+        role: DR-9
+  - id: temperature-source-2
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [1]
+    datapoints:
+      - com_object: O-0_R-82
+        role: DR-9
+  - id: temperature-source-3
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [2]
+    datapoints:
+      - com_object: O-0_R-100
+        role: DR-9
+  - id: temperature-source-4
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [3]
+    datapoints:
+      - com_object: O-0_R-141
+        role: DR-9
+  - id: temperature-source-5
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [4]
+    datapoints:
+      - com_object: O-0_R-157
+        role: DR-9
+  - id: temperature-source-6
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [5]
+    datapoints:
+      - com_object: O-0_R-185
+        role: DR-9
+  - id: temperature-source-7
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [6]
+    datapoints:
+      - com_object: O-0_R-187
+        role: DR-9
+  - id: temperature-source-8
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [7]
+    datapoints:
+      - com_object: O-0_R-188
+        role: DR-9
+  - id: temperature-source-9
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [8]
+    datapoints:
+      - com_object: O-0_R-189
+        role: DR-9
+  - id: temperature-source-10
+    block: XFB-IndoorClimateSensor
+    channel: CH-0
+    when:
+      all:
+        - param: P-645_R-645
+          in: [9]
+    datapoints:
+      - com_object: O-0_R-190
+        role: DR-9

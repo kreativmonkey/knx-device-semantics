@@ -1,0 +1,72 @@
+manufacturer: M-0083
+application_number: "0049"
+name: Two-zone temperature controller
+variant: temperature-controller-2f
+versions:
+  - "13"
+includes:
+  - module: mdt/climate-temperature-input-10-2
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      room-temperature-input-1-gate-1: [P-175_R-175, P-5_R-5]
+      room-temperature-input-1-gate-2: [P-843_R-843, P-1715_R-1715]
+      room-temperature-input-1: [O-5_R-522, O-38_R-261]
+      room-temperature-input-2: [O-5_R-175, O-38_R-264]
+      room-temperature-input-3: [O-5_R-178, O-38_R-326]
+      room-temperature-input-4: [O-5_R-181, O-38_R-329]
+      room-temperature-input-5: [O-5_R-184, O-38_R-332]
+      room-temperature-input-6: [O-5_R-246, O-38_R-336]
+      room-temperature-input-7: [O-5_R-249, O-38_R-339]
+      room-temperature-input-8: [O-5_R-252, O-38_R-342]
+      room-temperature-input-9: [O-5_R-256, O-38_R-375]
+      room-temperature-input-10: [O-5_R-259, O-38_R-407]
+  - module: mdt/climate-legacy-zone
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      zone-enabled: [P-175_R-175, P-5_R-5]
+      controller-mode: [P-66_R-66, P-129_R-129]
+      cooling-output-type: [P-97_R-97, P-244_R-244]
+      cooling-continuous: [O-9_R-10, O-42_R-153]
+      combined-output-layout: [P-141_R-141, P-275_R-275]
+      cooling-in-combined-mode-output-type: [P-97_R-98, P-244_R-245]
+      cooling-in-combined-mode-continuous: [O-9_R-78, O-42_R-156]
+      cooling-in-combined-mode-pwm: [O-9_R-79, O-42_R-157]
+      cooling-in-combined-mode-two-point: [O-9_R-80, O-42_R-158]
+      cooling-pwm: [O-9_R-70, O-42_R-154]
+      cooling-two-point: [O-9_R-71, O-42_R-155]
+      heating-output-type: [P-67_R-67, P-208_R-208]
+      heating-continuous: [O-8_R-9, O-41_R-144]
+      heating-cooling-shared-output-type: [P-67_R-68, P-208_R-209]
+      heating-cooling-shared-continuous: [O-8_R-72, O-41_R-147]
+      heating-cooling-shared-pwm: [O-8_R-73, O-41_R-148]
+      heating-cooling-shared-two-point: [O-8_R-74, O-41_R-149]
+      heating-in-combined-mode-output-type: [P-67_R-69, P-208_R-210]
+      heating-in-combined-mode-continuous: [O-8_R-75, O-41_R-150]
+      heating-in-combined-mode-pwm: [O-8_R-76, O-41_R-151]
+      heating-in-combined-mode-two-point: [O-8_R-77, O-41_R-152]
+      heating-pwm: [O-8_R-68, O-41_R-145]
+      heating-two-point: [O-8_R-69, O-41_R-146]
+      heating-target: [O-6_R-7, O-39_R-109]
+      heating-current-target: [O-24_R-25, O-57_R-112]
+      cooling-target: [O-6_R-46, O-39_R-110]
+      cooling-current-target: [O-24_R-47, O-57_R-113]
+      heating-cooling-target: [O-6_R-55, O-39_R-111]
+      heating-cooling-current-target: [O-24_R-56, O-57_R-114]
+  - module: mdt/climate-temperature-source-10
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      temperature-gate-1: [P-175_R-175, P-5_R-5]
+      temperature-gate-2: [P-843_R-843, P-1715_R-1715]
+      temperature: [O-0_R-1, O-33_R-6]
+      temperature-source-2: [O-0_R-172, O-33_R-262]
+      temperature-source-3: [O-0_R-176, O-33_R-295]
+      temperature-source-4: [O-0_R-179, O-33_R-327]
+      temperature-source-5: [O-0_R-182, O-33_R-330]
+      temperature-source-6: [O-0_R-215, O-33_R-333]
+      temperature-source-7: [O-0_R-247, O-33_R-337]
+      temperature-source-8: [O-0_R-250, O-33_R-340]
+      temperature-source-9: [O-0_R-253, O-33_R-343]
+      temperature-source-10: [O-0_R-257, O-33_R-405]

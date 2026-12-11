@@ -1,0 +1,307 @@
+profiles:
+  - id: zone-1-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 1 heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-175_R-175
+        value: 1
+      - param: P-66_R-66
+        value: 1
+      - param: P-67_R-67
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#1/heating-continuous
+      - mdt/climate-legacy-zone#1/heating-setpoints
+      - mdt/climate-temperature-input-1#1/room-temperature-input
+    verification: inferred
+  - id: zone-1-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 1 heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: P-175_R-175
+        value: 1
+      - param: P-66_R-66
+        value: 1
+      - param: P-67_R-67
+        value: 1
+    provides:
+      - mdt/climate-legacy-zone#1/heating-pwm
+      - mdt/climate-legacy-zone#1/heating-setpoints
+      - mdt/climate-temperature-input-1#1/room-temperature-input
+    verification: inferred
+  - id: zone-1-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 1 cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-175_R-175
+        value: 1
+      - param: P-66_R-66
+        value: 2
+      - param: P-97_R-97
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#1/cooling-continuous
+      - mdt/climate-legacy-zone#1/cooling-setpoints
+      - mdt/climate-temperature-input-1#1/room-temperature-input
+    verification: inferred
+  - id: zone-2-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 2 heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-5_R-5
+        value: 1
+      - param: P-129_R-129
+        value: 1
+      - param: P-208_R-208
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#2/heating-continuous
+      - mdt/climate-legacy-zone#2/heating-setpoints
+      - mdt/climate-temperature-input-1#2/room-temperature-input
+    verification: inferred
+  - id: zone-2-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 2 heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: P-5_R-5
+        value: 1
+      - param: P-129_R-129
+        value: 1
+      - param: P-208_R-208
+        value: 1
+    provides:
+      - mdt/climate-legacy-zone#2/heating-pwm
+      - mdt/climate-legacy-zone#2/heating-setpoints
+      - mdt/climate-temperature-input-1#2/room-temperature-input
+    verification: inferred
+  - id: zone-2-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 2 cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-5_R-5
+        value: 1
+      - param: P-129_R-129
+        value: 2
+      - param: P-244_R-244
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#2/cooling-continuous
+      - mdt/climate-legacy-zone#2/cooling-setpoints
+      - mdt/climate-temperature-input-1#2/room-temperature-input
+    verification: inferred
+  - id: zone-3-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 3 heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-285_R-285
+        value: 1
+      - param: P-300_R-300
+        value: 1
+      - param: P-348_R-348
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#3/heating-continuous
+      - mdt/climate-legacy-zone#3/heating-setpoints
+      - mdt/climate-temperature-input-1#3/room-temperature-input
+    verification: inferred
+  - id: zone-3-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 3 heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: P-285_R-285
+        value: 1
+      - param: P-300_R-300
+        value: 1
+      - param: P-348_R-348
+        value: 1
+    provides:
+      - mdt/climate-legacy-zone#3/heating-pwm
+      - mdt/climate-legacy-zone#3/heating-setpoints
+      - mdt/climate-temperature-input-1#3/room-temperature-input
+    verification: inferred
+  - id: zone-3-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 3 cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-285_R-285
+        value: 1
+      - param: P-300_R-300
+        value: 2
+      - param: P-384_R-384
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#3/cooling-continuous
+      - mdt/climate-legacy-zone#3/cooling-setpoints
+      - mdt/climate-temperature-input-1#3/room-temperature-input
+    verification: inferred
+  - id: zone-4-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 4 heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-425_R-425
+        value: 1
+      - param: P-440_R-440
+        value: 1
+      - param: P-488_R-488
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#4/heating-continuous
+      - mdt/climate-legacy-zone#4/heating-setpoints
+      - mdt/climate-temperature-input-1#4/room-temperature-input
+    verification: inferred
+  - id: zone-4-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 4 heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: P-425_R-425
+        value: 1
+      - param: P-440_R-440
+        value: 1
+      - param: P-488_R-488
+        value: 1
+    provides:
+      - mdt/climate-legacy-zone#4/heating-pwm
+      - mdt/climate-legacy-zone#4/heating-setpoints
+      - mdt/climate-temperature-input-1#4/room-temperature-input
+    verification: inferred
+  - id: zone-4-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 4 cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-425_R-425
+        value: 1
+      - param: P-440_R-440
+        value: 2
+      - param: P-524_R-524
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#4/cooling-continuous
+      - mdt/climate-legacy-zone#4/cooling-setpoints
+      - mdt/climate-temperature-input-1#4/room-temperature-input
+    verification: inferred
+  - id: zone-5-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 5 heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-565_R-565
+        value: 1
+      - param: P-580_R-580
+        value: 1
+      - param: P-628_R-628
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#5/heating-continuous
+      - mdt/climate-legacy-zone#5/heating-setpoints
+      - mdt/climate-temperature-input-1#5/room-temperature-input
+    verification: inferred
+  - id: zone-5-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 5 heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: P-565_R-565
+        value: 1
+      - param: P-580_R-580
+        value: 1
+      - param: P-628_R-628
+        value: 1
+    provides:
+      - mdt/climate-legacy-zone#5/heating-pwm
+      - mdt/climate-legacy-zone#5/heating-setpoints
+      - mdt/climate-temperature-input-1#5/room-temperature-input
+    verification: inferred
+  - id: zone-5-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 5 cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-565_R-565
+        value: 1
+      - param: P-580_R-580
+        value: 2
+      - param: P-664_R-664
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#5/cooling-continuous
+      - mdt/climate-legacy-zone#5/cooling-setpoints
+      - mdt/climate-temperature-input-1#5/room-temperature-input
+    verification: inferred
+  - id: zone-6-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 6 heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-705_R-705
+        value: 1
+      - param: P-720_R-720
+        value: 1
+      - param: P-768_R-768
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#6/heating-continuous
+      - mdt/climate-legacy-zone#6/heating-setpoints
+      - mdt/climate-temperature-input-1#6/room-temperature-input
+    verification: inferred
+  - id: zone-6-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 6 heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: P-705_R-705
+        value: 1
+      - param: P-720_R-720
+        value: 1
+      - param: P-768_R-768
+        value: 1
+    provides:
+      - mdt/climate-legacy-zone#6/heating-pwm
+      - mdt/climate-legacy-zone#6/heating-setpoints
+      - mdt/climate-temperature-input-1#6/room-temperature-input
+    verification: inferred
+  - id: zone-6-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 6 cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: P-705_R-705
+        value: 1
+      - param: P-720_R-720
+        value: 2
+      - param: P-804_R-804
+        value: 0
+    provides:
+      - mdt/climate-legacy-zone#6/cooling-continuous
+      - mdt/climate-legacy-zone#6/cooling-setpoints
+      - mdt/climate-temperature-input-1#6/room-temperature-input
+    verification: inferred

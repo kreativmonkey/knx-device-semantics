@@ -1,0 +1,16 @@
+verification: inferred
+blocks:
+  - id: binary-status
+    block: XFB-StatusIndicator
+    channel: CH-3
+    when:
+      all:
+        - param: $binary-status-gate-1
+          in: [1]
+        - param: $binary-status-gate-2
+          in: [1, 9]
+        - param: $binary-status-gate-3
+          in: [0]
+    datapoints:
+      - com_object: $binary-status
+        role: DR-2

@@ -1,0 +1,230 @@
+verification: inferred
+blocks:
+  - id: preset-value-1
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-500_R-1697
+          in: [3]
+        - param: P-501_R-1698
+          in: [0]
+    datapoints:
+      - com_object: O-94_R-367
+        role: XDR-PresetValue
+  - id: preset-value-2
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-500_R-1697
+          in: [3]
+        - param: P-501_R-1698
+          in: [1]
+    datapoints:
+      - com_object: O-94_R-368
+        role: XDR-PresetValue
+  - id: preset-value-3
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [5]
+        - param: P-498_R-1690
+          in: [0]
+    datapoints:
+      - com_object: O-94_R-361
+        role: XDR-PresetValue
+  - id: preset-value-4
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [5]
+        - param: P-498_R-1690
+          in: [1]
+    datapoints:
+      - com_object: O-94_R-362
+        role: XDR-PresetValue
+  - id: preset-value-5
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-502_R-1702
+          in: [3]
+        - param: P-503_R-1703
+          in: [0]
+    datapoints:
+      - com_object: O-96_R-373
+        role: XDR-PresetValue
+  - id: preset-value-6
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-502_R-1702
+          in: [3]
+        - param: P-503_R-1703
+          in: [1]
+    datapoints:
+      - com_object: O-96_R-374
+        role: XDR-PresetValue
+  - id: scene-1
+    block: XFB-SceneSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-500_R-1697
+          in: [3]
+        - param: P-501_R-1698
+          in: [2]
+    datapoints:
+      - com_object: O-94_R-369
+        role: XDR-SceneTrigger
+  - id: scene-2
+    block: XFB-SceneSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [5]
+        - param: P-498_R-1690
+          in: [2]
+    datapoints:
+      - com_object: O-94_R-363
+        role: XDR-SceneTrigger
+  - id: scene-3
+    block: XFB-SceneSender
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-502_R-1702
+          in: [3]
+        - param: P-503_R-1703
+          in: [2]
+    datapoints:
+      - com_object: O-96_R-375
+        role: XDR-SceneTrigger
+  - id: switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [0]
+        - param: P-496_R-1683
+          in: [0]
+    datapoints:
+      - com_object: O-94_R-358
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-500_R-1697
+          in: [0, 1]
+    datapoints:
+      - com_object: O-94_R-364
+        role: DR-1
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-502_R-1702
+          in: [0, 1]
+    datapoints:
+      - com_object: O-96_R-370
+        role: DR-1
+  - id: toggle-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-500_R-1697
+          in: [2]
+    datapoints:
+      - com_object: O-94_R-365
+        role: DR-1
+  - id: toggle-1-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-500_R-1697
+          in: [2]
+    datapoints:
+      - com_object: O-95_R-366
+        role: DR-2
+  - id: toggle-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: P-481_R-1616
+          in: [2]
+        - param: P-495_R-1681
+          in: [1]
+        - param: P-502_R-1702
+          in: [2]
+    datapoints:
+      - com_object: O-96_R-371
+        role: DR-1

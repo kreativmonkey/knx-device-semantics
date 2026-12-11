@@ -1,0 +1,161 @@
+manufacturer: M-0083
+application_number: "0247"
+name: Glass room controller with display
+variant: glass-room-controller-smart
+versions:
+  - "12"
+includes:
+  - module: mdt/climate-ventilation-stage-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      stage-status-1-enable: P-312_R-912
+      stage-status-1: O-47_R-162
+  - module: mdt/climate-button-light-switch
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      light-switch-gate-1: P-273_R-1296
+      light-switch-gate-2: P-135_R-1304
+      light-switch: O-62_R-224
+  - module: mdt/climate-button-dimming
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      dimming-gate-1: P-273_R-1296
+      dimming-gate-2: P-135_R-1304
+      dimming: O-62_R-225
+      dimming-secondary: O-63_R-226
+  - module: mdt/climate-room-controller
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      controller-mode: UP-430_R-625
+      cooling-output-type: P-231_R-821
+      cooling-continuous: O-11_R-122
+      combined-output-layout: P-165_R-836
+      cooling-in-combined-mode-output-type: P-231_R-884
+      cooling-in-combined-mode-continuous: O-11_R-136
+      cooling-in-combined-mode-pwm: O-11_R-137
+      cooling-in-combined-mode-two-point: O-11_R-139
+      cooling-pwm: O-11_R-123
+      cooling-two-point: O-11_R-125
+      heating-output-type: P-217_R-800
+      heating-continuous: O-10_R-117
+      heating-cooling-shared-output-type: P-217_R-839
+      heating-cooling-shared-continuous: O-10_R-128
+      heating-cooling-shared-pwm: O-10_R-129
+      heating-cooling-shared-two-point: O-10_R-131
+      heating-in-combined-mode-output-type: P-217_R-868
+      heating-in-combined-mode-continuous: O-10_R-132
+      heating-in-combined-mode-pwm: O-10_R-133
+      heating-in-combined-mode-two-point: O-10_R-135
+      heating-pwm: O-10_R-118
+      heating-two-point: O-10_R-120
+      heating-setpoints: O-0_R-63
+      select-operating-mode: O-15_R-65
+      effective-setpoint-1-gate-2: P-179_R-667
+      effective-setpoint-1: O-6_R-83
+      effective-setpoint-2-gate-2: P-179_R-724
+      effective-setpoint-2: O-6_R-101
+      operating-mode-status-1-gate-2: P-331_R-677
+      operating-mode-status-1: O-20_R-86
+      operating-mode-status-2-gate-2: P-331_R-734
+      operating-mode-status-2: O-20_R-104
+      window-contact-gate-2: P-211_R-635
+      window-contact-gate-3: P-212_R-636
+      window-contact: O-27_R-71
+  - module: mdt/climate-room-controller-setpoints
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      comfort-setpoint-1-gate-1: UP-430_R-625
+      comfort-setpoint-1-gate-2: P-167_R-754
+      comfort-setpoint-1-gate-3: UP-436_R-652
+      comfort-setpoint-1: O-1_R-74
+      comfort-setpoint-1-alternative-2-gate-2: P-198_R-698
+      comfort-setpoint-1-alternative-2-gate-3: UP-436_R-709
+      comfort-setpoint-1-2: O-1_R-79
+      comfort-setpoint-1-3: O-1_R-97
+      standby-setpoint-2: O-2_R-75
+      night-setpoint-3: O-3_R-76
+      frost-setpoint-4: O-4_R-77
+      frost-setpoint-4-2: O-4_R-96
+  - module: mdt/climate-remote-setpoint-command
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setpoint-command-gate-1: P-162_R-624
+      setpoint-command-gate-2: P-281_R-2015
+      setpoint-command: O-0_R-340
+  - module: mdt/climate-remote-setpoint-feedback
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setpoint-feedback-enable: P-162_R-624
+      setpoint-feedback: O-6_R-54
+  - module: mdt/climate-remote-operating-mode
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      remote-mode-command-gate-1: P-162_R-624
+      remote-mode-command-gate-2: P-163_R-1472
+      remote-mode-command: O-15_R-55
+      remote-mode-command-alternative-2-gate-3: P-164_R-1744
+      remote-mode-feedback-gate-2: P-331_R-628
+      remote-mode-feedback: O-20_R-62
+  - module: mdt/climate-ventilation-manual
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      stage-command-enable: P-312_R-912
+      stage-command: O-52_R-164
+  - module: mdt/climate-button-blind
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      blind-gate-1: P-273_R-1296
+      blind-gate-2: P-135_R-1304
+      blind: O-62_R-227
+      blind-secondary: O-63_R-228
+  - module: mdt/climate-heat-cool
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      changeover-1-gate-1: UP-430_R-625
+      changeover-1-gate-2: P-167_R-754
+      changeover-1-gate-3: P-208_R-837
+      changeover-1: O-32_R-127
+      changeover-1-alternative-2-gate-3: P-208_R-838
+      changeover-status-3-gate-1: P-162_R-624
+      changeover-status-3-gate-2: UP-431_R-626
+      changeover-status-3-gate-3: P-165_R-627
+      changeover-status-3-gate-4: P-163_R-1472
+      changeover-status-3: O-32_R-59
+      changeover-status-3-alternative-2-gate-5: P-164_R-1744
+      changeover-status-5: O-33_R-126
+      changeover-6: O-33_R-58
+  - module: mdt/climate-temperature-enabled
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-glass-panel-single-controls
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-status-led
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      binary-status-gate-1: [P-74_R-2132, P-157_R-2156, P-300_R-2180, P-484_R-2204]
+      binary-status-gate-2: [UP-501_R-2134, UP-505_R-2158, UP-509_R-2182, UP-513_R-2206]
+      binary-status-gate-3: [P-76_R-2135, P-159_R-2159, P-374_R-2183, P-486_R-2207]
+      binary-status: [O-73_R-353, O-74_R-357, O-75_R-361, O-76_R-365]
+  - module: mdt/climate-status-led-2
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      binary-status-gate-1: [P-74_R-2132, P-157_R-2156, P-300_R-2180, P-484_R-2204]
+      binary-status-gate-2: [P-147_R-2146, P-295_R-2170, P-479_R-2194, P-495_R-2218]
+      binary-status: [O-77_R-356, O-78_R-360, O-79_R-364, O-80_R-368]

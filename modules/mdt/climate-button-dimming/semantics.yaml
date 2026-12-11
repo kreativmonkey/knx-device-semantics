@@ -1,0 +1,17 @@
+verification: inferred
+blocks:
+  - id: dimming
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $channel
+    when:
+      all:
+        - param: $dimming-gate-1
+          in: [1]
+        - param: $dimming-gate-2
+          in: [1]
+    datapoints:
+      - com_object: $dimming
+        role: DR-1
+      - com_object: $dimming-secondary
+        role: DR-3
