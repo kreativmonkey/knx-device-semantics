@@ -1,0 +1,23 @@
+# The ETS settings select the ref for the fan representation or mode encoding.
+verification: inferred
+blocks:
+  - id: mode-status-1
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-4192_R-4192
+          in: [0]
+    datapoints:
+      - com_object: O-2_R-3
+        role: XDR-HvacControlModeStatus
+  - id: mode-status-2
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-4192_R-4192
+          in: [2]
+    datapoints:
+      - com_object: O-2_R-50
+        role: XDR-HvacControlModeStatus

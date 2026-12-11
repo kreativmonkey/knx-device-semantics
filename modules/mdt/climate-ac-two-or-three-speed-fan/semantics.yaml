@@ -1,0 +1,59 @@
+# The ETS settings select the ref for the fan representation or mode encoding.
+verification: inferred
+blocks:
+  - id: fan-scaling-2-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-109_R-109
+          in: [2]
+        - param: P-27_R-27
+          in: [0]
+    datapoints:
+      - com_object: O-11_R-14
+        role: XDR-FanSpeedCommand
+      - com_object: O-56_R-112
+        role: XDR-ActiveFanSpeed
+  - id: fan-scaling-3-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-109_R-109
+          in: [3]
+        - param: P-27_R-257
+          in: [0]
+    datapoints:
+      - com_object: O-11_R-300
+        role: XDR-FanSpeedCommand
+      - com_object: O-56_R-296
+        role: XDR-ActiveFanSpeed
+  - id: fan-stage-2-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-109_R-109
+          in: [2]
+        - param: P-27_R-27
+          in: [1]
+    datapoints:
+      - com_object: O-11_R-125
+        role: XDR-FanStageCommand
+      - com_object: O-56_R-157
+        role: XDR-ActiveFanStage
+  - id: fan-stage-3-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-109_R-109
+          in: [3]
+        - param: P-27_R-257
+          in: [1]
+    datapoints:
+      - com_object: O-11_R-302
+        role: XDR-FanStageCommand
+      - com_object: O-56_R-298
+        role: XDR-ActiveFanStage

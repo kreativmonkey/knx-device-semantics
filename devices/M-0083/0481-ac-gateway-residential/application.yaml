@@ -1,0 +1,28 @@
+manufacturer: M-0083
+application_number: "0481"
+name: Residential air conditioner gateway
+variant: ac-gateway-residential
+versions:
+  - "04"
+includes:
+  - module: mdt/climate-heat-cool-6
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-ac-gateway
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      power-status: O-0_R-1
+      setpoint-command: O-10_R-11
+  - module: mdt/climate-ac-mode-status
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-ac-fan-status
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-ac-external-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      external-room-temperature-enable: P-4101_R-4101
+      external-room-temperature: O-13_R-14

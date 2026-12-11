@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: external-room-temperature
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: $external-room-temperature-enable
+          in: [1]
+    datapoints:
+      - com_object: $external-room-temperature
+        role: DR-9

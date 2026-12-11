@@ -1,0 +1,11 @@
+# The ETS settings select the ref for the fan representation or mode encoding.
+verification: inferred
+blocks:
+  - id: hvac-mode
+    block: XFB-HvacUnit
+    channel: CH-0
+    datapoints:
+      - com_object: $mode-command
+        role: XDR-HvacControlModeCommand
+      - com_object: $mode-status
+        role: XDR-HvacControlModeStatus
