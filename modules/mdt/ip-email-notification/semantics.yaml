@@ -1,0 +1,161 @@
+verification: inferred
+blocks:
+  - id: queue-overflow
+    block: XFB-EmailNotification
+    channel: CH-1
+    datapoints:
+      - com_object: O-51_R-80
+        role: XDR-NotificationQueueOverflow
+  - id: delivery-error
+    block: XFB-EmailNotification
+    channel: CH-1
+    datapoints:
+      - com_object: O-52_R-81
+        role: XDR-NotificationErrorCode
+  - id: send-report-1
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-324_R-416, in: [1]}
+        - {param: UP-326_R-418, in: [3]}
+    datapoints:
+      - com_object: O-5_R-55
+        role: XDR-NotificationTrigger
+  - id: send-report-2
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-16_R-16, in: [1]}
+        - {param: UP-461_R-100, in: [3]}
+    datapoints:
+      - com_object: O-6_R-707
+        role: XDR-NotificationTrigger
+  - id: send-report-3
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-464_R-285, in: [1]}
+        - {param: UP-501_R-328, in: [3]}
+    datapoints:
+      - com_object: O-7_R-708
+        role: XDR-NotificationTrigger
+  - id: text-notification-1
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-69_R-69, in: [1]}
+    datapoints:
+      - com_object: O-8_R-129
+        role: XDR-NotificationText
+  - id: text-notification-2
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-21_R-21, in: [1]}
+    datapoints:
+      - com_object: O-9_R-143
+        role: XDR-NotificationText
+  - id: text-notification-3
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-314_R-410, in: [1]}
+    datapoints:
+      - com_object: O-10_R-156
+        role: XDR-NotificationText
+  - id: binary-notification-1
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-238_R-377, in: [1]}
+    datapoints:
+      - com_object: O-11_R-17
+        role: XDR-NotificationTrigger
+  - id: binary-notification-2
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-3_R-3, in: [1]}
+    datapoints:
+      - com_object: O-12_R-1
+        role: XDR-NotificationTrigger
+  - id: binary-notification-3
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-81_R-81, in: [1]}
+    datapoints:
+      - com_object: O-13_R-18
+        role: XDR-NotificationTrigger
+  - id: binary-notification-4
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-129_R-129, in: [1]}
+    datapoints:
+      - com_object: O-14_R-33
+        role: XDR-NotificationTrigger
+  - id: binary-notification-5
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-187_R-187, in: [1]}
+    datapoints:
+      - com_object: O-15_R-34
+        role: XDR-NotificationTrigger
+  - id: binary-notification-6
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-242_R-244, in: [1]}
+    datapoints:
+      - com_object: O-16_R-48
+        role: XDR-NotificationTrigger
+  - id: binary-notification-7
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-253_R-326, in: [1]}
+    datapoints:
+      - com_object: O-17_R-56
+        role: XDR-NotificationTrigger
+  - id: binary-notification-8
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-261_R-386, in: [1]}
+    datapoints:
+      - com_object: O-18_R-66
+        role: XDR-NotificationTrigger
+  - id: binary-notification-9
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-275_R-393, in: [1]}
+    datapoints:
+      - com_object: O-19_R-76
+        role: XDR-NotificationTrigger
+  - id: binary-notification-10
+    block: XFB-EmailNotification
+    channel: CH-2
+    when:
+      all:
+        - {param: P-294_R-400, in: [1]}
+    datapoints:
+      - com_object: O-20_R-88
+        role: XDR-NotificationTrigger
