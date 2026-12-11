@@ -1,0 +1,685 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    channel: $switch-channel
+    datapoints:
+      - com_object: $switch-object-1
+        role: DR-1
+      - com_object: $switch-object-2
+        role: DR-2
+  - id: staircase
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    channel: $staircase-channel
+    datapoints:
+      - com_object: $staircase-object-1
+        role: DR-1
+      - com_object: $staircase-object-2
+        role: DR-2
+  - id: manual-switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    channel: $manual-switch-channel
+    datapoints:
+      - com_object: $manual-switch-object-1
+        role: DR-1
+  - id: continuous-demand
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-channel
+    datapoints:
+      - com_object: $continuous-demand-object-1
+        role: DR-11
+  - id: movement
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $movement-channel
+    datapoints:
+      - com_object: $movement-object-1
+        role: DR-5
+      - com_object: $movement-object-2
+        role: DR-6
+  - id: position-command
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $position-command-channel
+    datapoints:
+      - com_object: $position-command-object-1
+        role: DR-15
+        name: Position command
+      - com_object: $position-command-object-2
+        role: DR-16
+        name: Slat command
+  - id: position-status
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $position-status-channel
+    datapoints:
+      - com_object: $position-status-object-1
+        role: DR-15
+        name: Position status
+      - com_object: $position-status-object-2
+        role: DR-16
+        name: Slat status
+  - id: wind-alarm
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $wind-alarm-channel
+    datapoints:
+      - com_object: $wind-alarm-object-1
+        role: DR-7
+  - id: rain-alarm
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $rain-alarm-channel
+    datapoints:
+      - com_object: $rain-alarm-object-1
+        role: DR-8
+  - id: movement-2
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $movement-2-channel
+    datapoints:
+      - com_object: $movement-2-object-1
+        role: DR-5
+  - id: position-command-2
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $position-command-2-channel
+    datapoints:
+      - com_object: $position-command-2-object-1
+        role: DR-15
+        name: Position command
+  - id: position-status-2
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    channel: $position-status-2-channel
+    datapoints:
+      - com_object: $position-status-2-object-1
+        role: DR-15
+        name: Position status
+  - id: central-movement
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types: [FT-7]
+    datapoints:
+      - com_object: $central-movement-object-1
+        role: DR-5
+      - com_object: $central-movement-object-2
+        role: DR-15
+      - com_object: $central-movement-object-3
+        role: DR-16
+  - id: central-switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $central-switch-object-1
+        role: DR-1
+  - id: lock
+    block: XFB-FunctionLock
+    datapoints:
+      - com_object: $lock-object-1
+        role: XDR-FunctionLock
+  - id: diagnostic-text
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $diagnostic-text-object-1
+        role: XDR-DiagnosticText
+  - id: diagnostic-text-2
+    block: XFB-DeviceDiagnostics
+    channel: $diagnostic-text-2-channel
+    datapoints:
+      - com_object: $diagnostic-text-2-object-1
+        role: XDR-DiagnosticText
+  - id: lock-2
+    block: XFB-FunctionLock
+    channel: $lock-2-channel
+    datapoints:
+      - com_object: $lock-2-object-1
+        role: XDR-FunctionLock
+  - id: scenes
+    block: XFB-ActuatorScene
+    channel: $scenes-channel
+    datapoints:
+      - com_object: $scenes-object-1
+        role: XDR-SceneRecall
+  - id: forced-switch
+    block: XFB-ForcedSwitchControl
+    channel: $forced-switch-channel
+    datapoints:
+      - com_object: $forced-switch-object-1
+        role: XDR-ForcedSwitch
+  - id: priority-input
+    block: XFB-PriorityOverride
+    channel: $priority-input-channel
+    datapoints:
+      - com_object: $priority-input-object-1
+        role: XDR-PriorityOverride
+  - id: staircase-2
+    block: XFB-StaircaseTimer
+    channel: $staircase-2-channel
+    datapoints:
+      - com_object: $staircase-2-object-1
+        role: XDR-StaircaseTrigger
+  - id: switch-2
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    channel: $switch-2-channel
+    datapoints:
+      - com_object: $switch-2-object-1
+        role: DR-1
+      - com_object: $switch-2-object-2
+        role: DR-2
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-3-channel
+    datapoints:
+      - com_object: $switch-3-object-1
+        role: DR-1
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $switch-3-mode-1
+          in: [1]
+  - id: switch-branch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-branch-2-channel
+    datapoints:
+      - com_object: $switch-branch-2-object-1
+        role: DR-1
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $switch-branch-2-mode-1
+          in: [1]
+  - id: dimming-switch
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $dimming-switch-channel
+    datapoints:
+      - com_object: $dimming-switch-object-1
+        role: DR-1
+      - com_object: $dimming-switch-object-2
+        role: DR-3
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $dimming-switch-mode-1
+          in: [1]
+  - id: dimming-switch-branch-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $dimming-switch-branch-2-channel
+    datapoints:
+      - com_object: $dimming-switch-branch-2-object-1
+        role: DR-1
+      - com_object: $dimming-switch-branch-2-object-2
+        role: DR-3
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $dimming-switch-branch-2-mode-1
+          in: [1]
+  - id: movement-3
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-3-channel
+    datapoints:
+      - com_object: $movement-3-object-1
+        role: DR-5
+      - com_object: $movement-3-object-2
+        role: DR-6
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-3-mode-1
+          in: [1]
+  - id: movement-branch-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-branch-2-channel
+    datapoints:
+      - com_object: $movement-branch-2-object-1
+        role: DR-5
+      - com_object: $movement-branch-2-object-2
+        role: DR-6
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-branch-2-mode-1
+          in: [1]
+  - id: switch-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-4-channel
+    datapoints:
+      - com_object: $switch-4-object-1
+        role: DR-1
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $switch-4-mode-1
+          in: [2]
+  - id: switch-branch-2-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-branch-2-2-channel
+    datapoints:
+      - com_object: $switch-branch-2-2-object-1
+        role: DR-1
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $switch-branch-2-2-mode-1
+          in: [2]
+  - id: dimming-switch-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $dimming-switch-2-channel
+    datapoints:
+      - com_object: $dimming-switch-2-object-1
+        role: DR-1
+      - com_object: $dimming-switch-2-object-2
+        role: DR-3
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $dimming-switch-2-mode-1
+          in: [2]
+  - id: dimming-switch-branch-2-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $dimming-switch-branch-2-2-channel
+    datapoints:
+      - com_object: $dimming-switch-branch-2-2-object-1
+        role: DR-1
+      - com_object: $dimming-switch-branch-2-2-object-2
+        role: DR-3
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $dimming-switch-branch-2-2-mode-1
+          in: [2]
+  - id: movement-4
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-4-channel
+    datapoints:
+      - com_object: $movement-4-object-1
+        role: DR-5
+      - com_object: $movement-4-object-2
+        role: DR-6
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-4-mode-1
+          in: [2]
+  - id: movement-branch-2-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-branch-2-2-channel
+    datapoints:
+      - com_object: $movement-branch-2-2-object-1
+        role: DR-5
+      - com_object: $movement-branch-2-2-object-2
+        role: DR-6
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-branch-2-2-mode-1
+          in: [2]
+  - id: switch-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-5-channel
+    datapoints:
+      - com_object: $switch-5-object-1
+        role: DR-1
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $switch-5-mode-1
+          in: [2, 3]
+  - id: dimming-switch-3
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $dimming-switch-3-channel
+    datapoints:
+      - com_object: $dimming-switch-3-object-1
+        role: DR-1
+      - com_object: $dimming-switch-3-object-2
+        role: DR-3
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $dimming-switch-3-mode-1
+          in: [2, 3]
+  - id: movement-5
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-5-channel
+    datapoints:
+      - com_object: $movement-5-object-1
+        role: DR-5
+      - com_object: $movement-5-object-2
+        role: DR-6
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-5-mode-1
+          in: [2, 3]
+  - id: binary-contact
+    block: XFB-BinaryContactInput
+    channel: $binary-contact-channel
+    datapoints:
+      - com_object: $binary-contact-object-1
+        role: XDR-BinaryContactState
+  - id: switch-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-6-channel
+    datapoints:
+      - com_object: $switch-6-object-1
+        role: DR-1
+  - id: dimming-switch-4
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $dimming-switch-4-channel
+    datapoints:
+      - com_object: $dimming-switch-4-object-1
+        role: DR-1
+      - com_object: $dimming-switch-4-object-2
+        role: DR-3
+  - id: movement-6
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-6-channel
+    datapoints:
+      - com_object: $movement-6-object-1
+        role: DR-5
+  - id: contact-state
+    block: XFB-RawButtonInput
+    channel: $contact-state-channel
+    datapoints:
+      - com_object: $contact-state-object-1
+        role: XDR-RawButton
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $contact-state-mode-1
+          in: [5]
+  - id: contact-state-from-switch-mode
+    block: XFB-RawButtonInput
+    channel: $contact-state-from-switch-mode-channel
+    datapoints:
+      - com_object: $contact-state-from-switch-mode-object-1
+        role: XDR-RawButton
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $contact-state-from-switch-mode-mode-1
+          in: [0]
+  - id: switch-7
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-7-channel
+    datapoints:
+      - com_object: $switch-7-object-1
+        role: DR-1
+  - id: movement-7
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-7-channel
+    datapoints:
+      - com_object: $movement-7-object-1
+        role: DR-5
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-7-mode-1
+          in: [0]
+  - id: movement-branch-2-3
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $movement-branch-2-3-channel
+    datapoints:
+      - com_object: $movement-branch-2-3-object-1
+        role: DR-5
+    # These input modes can share the same visible ref. The selectors distinguish how the physical input is interpreted.
+    when:
+      all:
+        - param: $movement-branch-2-3-mode-1
+          in: [1]
+  - id: temperature
+    block: XFB-IndoorClimateSensor
+    channel: $temperature-channel
+    datapoints:
+      - com_object: $temperature-object-1
+        role: DR-9
+  - id: setpoint-1
+    block: XFB-HeatingZone
+    channel: $setpoint-1-channel
+    datapoints:
+      - com_object: $setpoint-1-object-1
+        role: DR-10
+      - com_object: $setpoint-1-object-2
+        role: DR-12
+  - id: window-contact-1
+    block: XFB-HeatingZone
+    channel: $window-contact-1-channel
+    datapoints:
+      - com_object: $window-contact-1-object-1
+        role: DR-13
+  - id: setpoint-2
+    block: XFB-HeatingZone
+    channel: $setpoint-2-channel
+    datapoints:
+      - com_object: $setpoint-2-object-1
+        role: DR-10
+      - com_object: $setpoint-2-object-2
+        role: DR-10
+      - com_object: $setpoint-2-object-3
+        role: DR-10
+      - com_object: $setpoint-2-object-4
+        role: DR-10
+  - id: setpoint-2-branch-2
+    block: XFB-HeatingZone
+    channel: $setpoint-2-branch-2-channel
+    datapoints:
+      - com_object: $setpoint-2-branch-2-object-1
+        role: DR-10
+      - com_object: $setpoint-2-branch-2-object-2
+        role: DR-10
+      - com_object: $setpoint-2-branch-2-object-3
+        role: DR-10
+      - com_object: $setpoint-2-branch-2-object-4
+        role: DR-10
+  - id: setpoint-6
+    block: XFB-HeatingZone
+    channel: $setpoint-6-channel
+    datapoints:
+      - com_object: $setpoint-6-object-1
+        role: DR-10
+  - id: setpoint-7
+    block: XFB-HeatingZone
+    channel: $setpoint-7-channel
+    datapoints:
+      - com_object: $setpoint-7-object-1
+        role: DR-10
+  - id: setpoint-9
+    block: XFB-HeatingZone
+    channel: $setpoint-9-channel
+    datapoints:
+      - com_object: $setpoint-9-object-1
+        role: DR-10
+  - id: setpoint-10
+    block: XFB-HeatingZone
+    channel: $setpoint-10-channel
+    datapoints:
+      - com_object: $setpoint-10-object-1
+        role: DR-10
+  - id: hvac-mode-2
+    block: XFB-HeatingZone
+    channel: $hvac-mode-2-channel
+    datapoints:
+      - com_object: $hvac-mode-2-object-1
+        role: DR-12
+  - id: hvac-mode-3
+    block: XFB-HeatingZone
+    channel: $hvac-mode-3-channel
+    datapoints:
+      - com_object: $hvac-mode-3-object-1
+        role: DR-12
+  - id: hvac-mode-4
+    block: XFB-HeatingZone
+    channel: $hvac-mode-4-channel
+    datapoints:
+      - com_object: $hvac-mode-4-object-1
+        role: DR-12
+  - id: hvac-mode-5
+    block: XFB-HeatingZone
+    channel: $hvac-mode-5-channel
+    datapoints:
+      - com_object: $hvac-mode-5-object-1
+        role: DR-12
+  - id: continuous-demand-1
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-1-channel
+    datapoints:
+      - com_object: $continuous-demand-1-object-1
+        role: DR-11
+  - id: continuous-demand-2
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-2-channel
+    datapoints:
+      - com_object: $continuous-demand-2-object-1
+        role: DR-11
+  - id: continuous-demand-3
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-3-channel
+    datapoints:
+      - com_object: $continuous-demand-3-object-1
+        role: DR-11
+  - id: continuous-demand-4
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-4-channel
+    datapoints:
+      - com_object: $continuous-demand-4-object-1
+        role: DR-11
+  - id: continuous-demand-5
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-5-channel
+    datapoints:
+      - com_object: $continuous-demand-5-object-1
+        role: DR-11
+  - id: switching-demand-1
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-1-channel
+    datapoints:
+      - com_object: $switching-demand-1-object-1
+        role: DR-17
+  - id: switching-demand-2
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-2-channel
+    datapoints:
+      - com_object: $switching-demand-2-object-1
+        role: DR-17
+  - id: switching-demand-3
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-3-channel
+    datapoints:
+      - com_object: $switching-demand-3-object-1
+        role: DR-17
+  - id: switching-demand-4
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-4-channel
+    datapoints:
+      - com_object: $switching-demand-4-object-1
+        role: DR-17
+  - id: switching-demand-5
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-5-channel
+    datapoints:
+      - com_object: $switching-demand-5-object-1
+        role: DR-17
+  - id: switching-demand-6
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-6-channel
+    datapoints:
+      - com_object: $switching-demand-6-object-1
+        role: DR-17
+  - id: switching-demand-7
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-7-channel
+    datapoints:
+      - com_object: $switching-demand-7-object-1
+        role: DR-17
+  - id: switching-demand-8
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-8-channel
+    datapoints:
+      - com_object: $switching-demand-8-object-1
+        role: DR-17
+  - id: switching-demand-9
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-9-channel
+    datapoints:
+      - com_object: $switching-demand-9-object-1
+        role: DR-17
+  - id: switching-demand-10
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $switching-demand-10-channel
+    datapoints:
+      - com_object: $switching-demand-10-object-1
+        role: DR-17
+  - id: continuous-demand-4-2
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $continuous-demand-4-2-channel
+    datapoints:
+      - com_object: $continuous-demand-4-2-object-1
+        role: DR-11
+      - com_object: $continuous-demand-4-2-object-2
+        role: DR-11
+  - id: valve-command-4
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $valve-command-4-channel
+    datapoints:
+      - com_object: $valve-command-4-object-1
+        role: DR-17
+      - com_object: $valve-command-4-object-2
+        role: DR-17
+  - id: valve-command-9
+    block: XFB-HeatingZone
+    function_types: [FT-8]
+    channel: $valve-command-9-channel
+    datapoints:
+      - com_object: $valve-command-9-object-1
+        role: DR-17
+      - com_object: $valve-command-9-object-2
+        role: DR-17
+  - id: overtemperature-alarm
+    block: XFB-ActuatorDiagnostics
+    channel: $overtemperature-alarm-channel
+    datapoints:
+      - com_object: $overtemperature-alarm-object-1
+        role: XDR-EquipmentFault
