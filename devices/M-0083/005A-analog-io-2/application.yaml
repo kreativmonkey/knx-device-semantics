@@ -6,255 +6,467 @@ versions:
   - "12"
 includes:
   - module: mdt/analog-io
+    alias: mdt/analog-measurement-ratio-mode
+    blocks: [analog-measurement-ratio-mode]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      ratio-0:
-        - O-0_R-225
-        - O-35_R-19
-      direction:
-        - P-7_R-7
-        - P-8_R-8
-      input-range:
-        - P-12_R-12
-        - P-213_R-427
-      reading-voltage-zero:
-        - UP-14_R-14
-        - UP-214_R-428
-      ratio-1:
-        - O-0_R-225
-        - O-35_R-19
-      reading-voltage-offset:
-        - UP-14_R-34
-        - UP-214_R-484
-      ratio-2:
-        - O-0_R-225
-        - O-35_R-19
-      reading-current-zero:
-        - UP-15_R-15
-        - UP-216_R-580
-      ratio-3:
-        - O-0_R-225
-        - O-35_R-19
-      reading-current-offset:
-        - UP-15_R-62
-        - UP-216_R-581
-      temperature-0:
-        - O-0_R-227
-        - O-35_R-21
-      temperature-1:
-        - O-0_R-227
-        - O-35_R-21
-      temperature-2:
-        - O-0_R-227
-        - O-35_R-21
-      temperature-3:
-        - O-0_R-227
-        - O-35_R-21
-      voltage-0:
-        - O-0_R-228
-        - O-35_R-30
-      voltage-1:
-        - O-0_R-228
-        - O-35_R-30
-      illuminance-0:
-        - O-0_R-229
-        - O-35_R-35
-      illuminance-1:
-        - O-0_R-229
-        - O-35_R-35
-      illuminance-2:
-        - O-0_R-229
-        - O-35_R-35
-      illuminance-3:
-        - O-0_R-229
-        - O-35_R-35
-      wind-speed-0:
-        - O-0_R-230
-        - O-35_R-38
-      wind-speed-1:
-        - O-0_R-230
-        - O-35_R-38
-      wind-speed-2:
-        - O-0_R-230
-        - O-35_R-38
-      wind-speed-3:
-        - O-0_R-230
-        - O-35_R-38
-      pressure-0:
-        - O-0_R-231
-        - O-35_R-39
-      pressure-1:
-        - O-0_R-231
-        - O-35_R-39
-      pressure-2:
-        - O-0_R-231
-        - O-35_R-39
-      pressure-3:
-        - O-0_R-231
-        - O-35_R-39
-      humidity-0:
-        - O-0_R-232
-        - O-35_R-40
-      humidity-1:
-        - O-0_R-232
-        - O-35_R-40
-      humidity-2:
-        - O-0_R-232
-        - O-35_R-40
-      humidity-3:
-        - O-0_R-232
-        - O-35_R-40
-      carbon-dioxide-0:
-        - O-0_R-233
-        - O-35_R-43
-      carbon-dioxide-1:
-        - O-0_R-233
-        - O-35_R-43
-      carbon-dioxide-2:
-        - O-0_R-233
-        - O-35_R-43
-      carbon-dioxide-3:
-        - O-0_R-233
-        - O-35_R-43
-      flow-0:
-        - O-0_R-234
-        - O-35_R-44
-      flow-1:
-        - O-0_R-234
-        - O-35_R-44
-      flow-2:
-        - O-0_R-234
-        - O-35_R-44
-      flow-3:
-        - O-0_R-234
-        - O-35_R-44
-      rain-volume-0:
-        - O-0_R-235
-        - O-35_R-45
-      rain-volume-1:
-        - O-0_R-235
-        - O-35_R-45
-      rain-volume-2:
-        - O-0_R-235
-        - O-35_R-45
-      rain-volume-3:
-        - O-0_R-235
-        - O-35_R-45
-      current-0:
-        - O-0_R-236
-        - O-35_R-46
-      current-1:
-        - O-0_R-236
-        - O-35_R-46
-      output-ratio-1:
-        - O-17_R-18
-        - O-52_R-472
-      output-mode:
-        - P-79_R-97
-        - P-475_R-16
-      output-ratio-0:
-        - O-17_R-20
-        - O-52_R-462
-      output-voltage-2:
-        - O-17_R-339
-        - O-52_R-463
-      output-type:
-        - P-96_R-193
-        - P-512_R-1171
-      output-voltage-3:
-        - O-17_R-339
-        - O-52_R-463
-      output-temperature-2:
-        - O-17_R-340
-        - O-52_R-464
-      output-temperature-3:
-        - O-17_R-340
-        - O-52_R-464
-      output-illuminance-2:
-        - O-17_R-341
-        - O-52_R-465
-      output-illuminance-3:
-        - O-17_R-341
-        - O-52_R-465
-      output-wind-speed-2:
-        - O-17_R-342
-        - O-52_R-466
-      output-wind-speed-3:
-        - O-17_R-342
-        - O-52_R-466
-      output-pressure-2:
-        - O-17_R-343
-        - O-52_R-467
-      output-pressure-3:
-        - O-17_R-343
-        - O-52_R-467
-      output-humidity-2:
-        - O-17_R-344
-        - O-52_R-468
-      output-humidity-3:
-        - O-17_R-344
-        - O-52_R-468
-      output-flow-2:
-        - O-17_R-345
-        - O-52_R-469
-      output-flow-3:
-        - O-17_R-345
-        - O-52_R-469
-      output-carbon-dioxide-2:
-        - O-17_R-347
-        - O-52_R-470
-      output-carbon-dioxide-3:
-        - O-17_R-347
-        - O-52_R-470
-      output-rain-volume-2:
-        - O-17_R-348
-        - O-52_R-471
-      output-rain-volume-3:
-        - O-17_R-348
-        - O-52_R-471
-      wire-break-1:
-        - O-1_R-1
-        - O-36_R-70
-      wire-break:
-        - P-13_R-13
-        - P-233_R-579
-      wire-break-2:
-        - O-1_R-1
-        - O-36_R-70
-      output-feedback-voltage:
-        - O-27_R-29
-        - O-62_R-506
-      feedback-type:
-        - P-134_R-380
-        - P-523_R-1211
-      output-feedback-ratio:
-        - O-27_R-349
-        - O-62_R-507
-      threshold-1-switch:
-        - O-10_R-10
-        - O-45_R-116
-      threshold-enabled:
-        - P-47_R-128
-        - P-260_R-609
-      threshold-first-type:
-        - P-49_R-130
-        - P-342_R-747
-      threshold-1-percent:
-        - O-10_R-257
-        - O-45_R-117
-      threshold-1-scene:
-        - O-10_R-258
-        - O-45_R-118
-      threshold-2-switch:
-        - O-12_R-12
-        - O-47_R-140
-      threshold-second-type:
-        - P-69_R-180
-        - P-353_R-775
-      threshold-2-percent:
-        - O-12_R-13
-        - O-47_R-141
-      threshold-2-scene:
-        - O-12_R-278
-        - O-47_R-142
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-225, O-35_R-19]
+  - module: mdt/analog-io
+    alias: mdt/analog-measurement-ratio-mode-2
+    blocks: [analog-measurement-ratio-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-225, O-35_R-19]
+  - module: mdt/analog-io
+    alias: mdt/analog-measurement-ratio-mode-3
+    blocks: [analog-measurement-ratio-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-225, O-35_R-19]
+  - module: mdt/analog-io
+    alias: mdt/analog-measurement-ratio-mode-4
+    blocks: [analog-measurement-ratio-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-225, O-35_R-19]
+  - module: mdt/analog-io
+    alias: mdt/measured-temperature-mode
+    blocks: [measured-temperature-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-227, O-35_R-21]
+  - module: mdt/analog-io
+    alias: mdt/measured-temperature-mode-2
+    blocks: [measured-temperature-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-227, O-35_R-21]
+  - module: mdt/analog-io
+    alias: mdt/measured-temperature-mode-3
+    blocks: [measured-temperature-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-227, O-35_R-21]
+  - module: mdt/analog-io
+    alias: mdt/measured-temperature-mode-4
+    blocks: [measured-temperature-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-227, O-35_R-21]
+  - module: mdt/analog-io
+    alias: mdt/electrical-voltage-mode
+    blocks: [electrical-voltage-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      object-1: [O-0_R-228, O-35_R-30]
+  - module: mdt/analog-io
+    alias: mdt/electrical-voltage-mode-2
+    blocks: [electrical-voltage-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      object-1: [O-0_R-228, O-35_R-30]
+  - module: mdt/analog-io
+    alias: mdt/illuminance-mode
+    blocks: [illuminance-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-229, O-35_R-35]
+  - module: mdt/analog-io
+    alias: mdt/illuminance-mode-2
+    blocks: [illuminance-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-229, O-35_R-35]
+  - module: mdt/analog-io
+    alias: mdt/illuminance-mode-3
+    blocks: [illuminance-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-229, O-35_R-35]
+  - module: mdt/analog-io
+    alias: mdt/illuminance-mode-4
+    blocks: [illuminance-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-229, O-35_R-35]
+  - module: mdt/analog-io
+    alias: mdt/wind-speed-mode
+    blocks: [wind-speed-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-230, O-35_R-38]
+  - module: mdt/analog-io
+    alias: mdt/wind-speed-mode-2
+    blocks: [wind-speed-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-230, O-35_R-38]
+  - module: mdt/analog-io
+    alias: mdt/wind-speed-mode-3
+    blocks: [wind-speed-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-230, O-35_R-38]
+  - module: mdt/analog-io
+    alias: mdt/wind-speed-mode-4
+    blocks: [wind-speed-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-230, O-35_R-38]
+  - module: mdt/analog-io
+    alias: mdt/measured-pressure-mode
+    blocks: [measured-pressure-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-231, O-35_R-39]
+  - module: mdt/analog-io
+    alias: mdt/measured-pressure-mode-2
+    blocks: [measured-pressure-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-231, O-35_R-39]
+  - module: mdt/analog-io
+    alias: mdt/measured-pressure-mode-3
+    blocks: [measured-pressure-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-231, O-35_R-39]
+  - module: mdt/analog-io
+    alias: mdt/measured-pressure-mode-4
+    blocks: [measured-pressure-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-231, O-35_R-39]
+  - module: mdt/analog-io
+    alias: mdt/relative-humidity-mode
+    blocks: [relative-humidity-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-232, O-35_R-40]
+  - module: mdt/analog-io
+    alias: mdt/relative-humidity-mode-2
+    blocks: [relative-humidity-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-232, O-35_R-40]
+  - module: mdt/analog-io
+    alias: mdt/relative-humidity-mode-3
+    blocks: [relative-humidity-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-232, O-35_R-40]
+  - module: mdt/analog-io
+    alias: mdt/relative-humidity-mode-4
+    blocks: [relative-humidity-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-232, O-35_R-40]
+  - module: mdt/analog-io
+    alias: mdt/carbon-dioxide-mode
+    blocks: [carbon-dioxide-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-233, O-35_R-43]
+  - module: mdt/analog-io
+    alias: mdt/carbon-dioxide-mode-2
+    blocks: [carbon-dioxide-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-233, O-35_R-43]
+  - module: mdt/analog-io
+    alias: mdt/carbon-dioxide-mode-3
+    blocks: [carbon-dioxide-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-233, O-35_R-43]
+  - module: mdt/analog-io
+    alias: mdt/carbon-dioxide-mode-4
+    blocks: [carbon-dioxide-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-233, O-35_R-43]
+  - module: mdt/analog-io
+    alias: mdt/volume-flow-mode
+    blocks: [volume-flow-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-234, O-35_R-44]
+  - module: mdt/analog-io
+    alias: mdt/volume-flow-mode-2
+    blocks: [volume-flow-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-234, O-35_R-44]
+  - module: mdt/analog-io
+    alias: mdt/volume-flow-mode-3
+    blocks: [volume-flow-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-234, O-35_R-44]
+  - module: mdt/analog-io
+    alias: mdt/volume-flow-mode-4
+    blocks: [volume-flow-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-234, O-35_R-44]
+  - module: mdt/analog-io
+    alias: mdt/rain-volume-mode
+    blocks: [rain-volume-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-14, UP-214_R-428]
+      object-1: [O-0_R-235, O-35_R-45]
+  - module: mdt/analog-io
+    alias: mdt/rain-volume-mode-2
+    blocks: [rain-volume-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-14_R-34, UP-214_R-484]
+      object-1: [O-0_R-235, O-35_R-45]
+  - module: mdt/analog-io
+    alias: mdt/rain-volume-mode-3
+    blocks: [rain-volume-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-15, UP-216_R-580]
+      object-1: [O-0_R-235, O-35_R-45]
+  - module: mdt/analog-io
+    alias: mdt/rain-volume-mode-4
+    blocks: [rain-volume-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      mode-2: [UP-15_R-62, UP-216_R-581]
+      object-1: [O-0_R-235, O-35_R-45]
+  - module: mdt/analog-io
+    alias: mdt/electrical-current-mode
+    blocks: [electrical-current-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      object-1: [O-0_R-236, O-35_R-46]
+  - module: mdt/analog-io
+    alias: mdt/electrical-current-mode-2
+    blocks: [electrical-current-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      object-1: [O-0_R-236, O-35_R-46]
+  - module: mdt/analog-io
+    alias: mdt/analog-output-ratio-command
+    blocks: [analog-output-ratio-command]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-17_R-18, O-17_R-20, O-52_R-472, O-52_R-462]
+  - module: mdt/analog-io
+    alias: mdt/analog-scaled-output-command-mode
+    blocks: [analog-scaled-output-command-mode]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97,
+            P-79_R-97, P-79_R-97, P-475_R-16, P-475_R-16, P-475_R-16, P-475_R-16, P-475_R-16,
+            P-475_R-16, P-475_R-16, P-475_R-16, P-475_R-16]
+      object-1: [O-17_R-339, O-17_R-340, O-17_R-341, O-17_R-342, O-17_R-343, O-17_R-344, O-17_R-345,
+            O-17_R-347, O-17_R-348, O-52_R-463, O-52_R-464, O-52_R-465, O-52_R-466, O-52_R-467,
+            O-52_R-468, O-52_R-469, O-52_R-470, O-52_R-471]
+  - module: mdt/analog-io
+    alias: mdt/analog-scaled-output-command-mode-2
+    blocks: [analog-scaled-output-command-mode-2]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97, P-79_R-97,
+            P-79_R-97, P-79_R-97, P-475_R-16, P-475_R-16, P-475_R-16, P-475_R-16, P-475_R-16,
+            P-475_R-16, P-475_R-16, P-475_R-16, P-475_R-16]
+      object-1: [O-17_R-339, O-17_R-340, O-17_R-341, O-17_R-342, O-17_R-343, O-17_R-344, O-17_R-345,
+            O-17_R-347, O-17_R-348, O-52_R-463, O-52_R-464, O-52_R-465, O-52_R-466, O-52_R-467,
+            O-52_R-468, O-52_R-469, O-52_R-470, O-52_R-471]
+  - module: mdt/analog-io
+    alias: mdt/analog-wire-break-alarm-mode
+    blocks: [analog-wire-break-alarm-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      object-1: [O-1_R-1, O-36_R-70]
+  - module: mdt/analog-io
+    alias: mdt/analog-wire-break-alarm-mode-2
+    blocks: [analog-wire-break-alarm-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-12_R-12, P-213_R-427]
+      object-1: [O-1_R-1, O-36_R-70]
+  - module: mdt/analog-io
+    alias: mdt/analog-output-voltage-status
+    blocks: [analog-output-voltage-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-27_R-29, O-62_R-506]
+  - module: mdt/analog-io
+    alias: mdt/analog-output-ratio-status
+    blocks: [analog-output-ratio-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-27_R-349, O-62_R-507]
+  - module: mdt/analog-io
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-10_R-10, O-12_R-12, O-45_R-116, O-47_R-140]
+  - module: mdt/analog-io
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-10_R-257, O-12_R-13, O-45_R-117, O-47_R-141]
+  - module: mdt/analog-io
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-10_R-258, O-12_R-278, O-45_R-118, O-47_R-142]
+  - module: mdt/analog-io
+    alias: mdt/threshold-state
+    blocks: [threshold-state]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-10_R-10, O-12_R-12, O-45_R-116, O-47_R-140]
+  - module: mdt/analog-io
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-28_R-31, O-29_R-32, O-63_R-508, O-64_R-509]
+family: analog-io
+derived_activation: true
+coverage:
+  "12":
+    input: covered
+    output: covered
+    feedback: covered
+    wire-break: covered
+    threshold: covered
+    difference: {open: The difference channel can compare independent sources and scale its result
+        in project-specific units.}
+    lock: covered
+    scene: covered

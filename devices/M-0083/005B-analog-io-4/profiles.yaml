@@ -1,1 +1,125 @@
-profiles: []
+profiles:
+  - id: analog-io-1-voltage-0
+    implements: sensor.analog-voltage
+    title: Measure a 0–10 V signal on channel A
+    scope: {module: mdt/electrical-voltage-mode, instance: 1}
+    set:
+      - {param: P-7_R-7, value: 1}
+      - {param: P-12_R-12, value: 0}
+      - {param: UP-14_R-14, value: 1}
+    provides: [mdt/electrical-voltage-mode#1/electrical-voltage-mode]
+    verification: inferred
+  - id: analog-io-1-current-1
+    implements: sensor.analog-current
+    title: Measure a 4–20 mA signal on channel A
+    scope: {module: mdt/electrical-current-mode-2, instance: 1}
+    set:
+      - {param: P-7_R-7, value: 1}
+      - {param: P-12_R-12, value: 3}
+      - {param: UP-15_R-62, value: 1}
+    provides: [mdt/electrical-current-mode-2#1/electrical-current-mode-2]
+    verification: inferred
+  - id: analog-io-1-output-ratio-0
+    implements: actuator.analog-level
+    title: Set an analog output level on channel A
+    scope: {application: true}
+    set:
+      - {param: P-7_R-7, value: 2}
+      - {param: P-79_R-97, value: 0}
+      - {param: P-134_R-380, value: 1}
+    provides: [mdt/analog-output-ratio-command#2/analog-output-ratio-command,
+          mdt/analog-output-ratio-status#1/analog-output-ratio-status]
+    verification: inferred
+  - id: analog-io-2-voltage-0
+    implements: sensor.analog-voltage
+    title: Measure a 0–10 V signal on channel B
+    scope: {module: mdt/electrical-voltage-mode, instance: 2}
+    set:
+      - {param: P-8_R-8, value: 1}
+      - {param: P-213_R-427, value: 0}
+      - {param: UP-214_R-428, value: 1}
+    provides: [mdt/electrical-voltage-mode#2/electrical-voltage-mode]
+    verification: inferred
+  - id: analog-io-2-current-1
+    implements: sensor.analog-current
+    title: Measure a 4–20 mA signal on channel B
+    scope: {module: mdt/electrical-current-mode-2, instance: 2}
+    set:
+      - {param: P-8_R-8, value: 1}
+      - {param: P-213_R-427, value: 3}
+      - {param: UP-216_R-581, value: 1}
+    provides: [mdt/electrical-current-mode-2#2/electrical-current-mode-2]
+    verification: inferred
+  - id: analog-io-2-output-ratio-0
+    implements: actuator.analog-level
+    title: Set an analog output level on channel B
+    scope: {application: true}
+    set:
+      - {param: P-8_R-8, value: 2}
+      - {param: P-475_R-16, value: 0}
+      - {param: P-523_R-1211, value: 1}
+    provides: [mdt/analog-output-ratio-command#4/analog-output-ratio-command,
+          mdt/analog-output-ratio-status#2/analog-output-ratio-status]
+    verification: inferred
+  - id: analog-io-3-voltage-0
+    implements: sensor.analog-voltage
+    title: Measure a 0–10 V signal on channel C
+    scope: {module: mdt/electrical-voltage-mode, instance: 3}
+    set:
+      - {param: P-9_R-9, value: 1}
+      - {param: P-277_R-614, value: 0}
+      - {param: UP-278_R-615, value: 1}
+    provides: [mdt/electrical-voltage-mode#3/electrical-voltage-mode]
+    verification: inferred
+  - id: analog-io-3-current-1
+    implements: sensor.analog-current
+    title: Measure a 4–20 mA signal on channel C
+    scope: {module: mdt/electrical-current-mode-2, instance: 3}
+    set:
+      - {param: P-9_R-9, value: 1}
+      - {param: P-277_R-614, value: 3}
+      - {param: UP-280_R-713, value: 1}
+    provides: [mdt/electrical-current-mode-2#3/electrical-current-mode-2]
+    verification: inferred
+  - id: analog-io-3-output-ratio-0
+    implements: actuator.analog-level
+    title: Set an analog output level on channel C
+    scope: {application: true}
+    set:
+      - {param: P-9_R-9, value: 2}
+      - {param: P-553_R-1258, value: 0}
+      - {param: P-601_R-1449, value: 1}
+    provides: [mdt/analog-output-ratio-command#6/analog-output-ratio-command,
+          mdt/analog-output-ratio-status#3/analog-output-ratio-status]
+    verification: inferred
+  - id: analog-io-4-voltage-0
+    implements: sensor.analog-voltage
+    title: Measure a 0–10 V signal on channel D
+    scope: {module: mdt/electrical-voltage-mode, instance: 4}
+    set:
+      - {param: P-10_R-10, value: 1}
+      - {param: P-387_R-858, value: 0}
+      - {param: UP-388_R-859, value: 1}
+    provides: [mdt/electrical-voltage-mode#4/electrical-voltage-mode]
+    verification: inferred
+  - id: analog-io-4-current-1
+    implements: sensor.analog-current
+    title: Measure a 4–20 mA signal on channel D
+    scope: {module: mdt/electrical-current-mode-2, instance: 4}
+    set:
+      - {param: P-10_R-10, value: 1}
+      - {param: P-387_R-858, value: 3}
+      - {param: UP-390_R-957, value: 1}
+    provides: [mdt/electrical-current-mode-2#4/electrical-current-mode-2]
+    verification: inferred
+  - id: analog-io-4-output-ratio-0
+    implements: actuator.analog-level
+    title: Set an analog output level on channel D
+    scope: {application: true}
+    set:
+      - {param: P-10_R-10, value: 2}
+      - {param: P-631_R-1496, value: 0}
+      - {param: P-679_R-1687, value: 1}
+    provides: [mdt/analog-output-ratio-command#8/analog-output-ratio-command,
+          mdt/analog-output-ratio-status#4/analog-output-ratio-status]
+    verification: inferred
