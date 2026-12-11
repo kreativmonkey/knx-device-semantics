@@ -1,0 +1,41 @@
+# ETS declares the step/stop refs as DPT 1.009 in the selected blind modes.
+verification: inferred
+blocks:
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: SM-5_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [2]
+    datapoints:
+      - com_object: SM-5_O-2-0_R-1
+        role: DR-5
+      - com_object: SM-5_O-2-1_R-2
+        role: DR-6
+  - id: extra-long-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: SM-5_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [2]
+        - param: SM-5_P-4_R-4
+          in: [0]
+        - param: SM-5_P-7_R-7
+          in: [1]
+    datapoints:
+      - com_object: SM-5_O-2-3_R-4
+        role: DR-5
+      - com_object: SM-5_O-2-4_R-5
+        role: DR-6
