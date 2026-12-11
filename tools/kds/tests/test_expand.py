@@ -262,7 +262,7 @@ def test_module_include_binds_nonconsecutive_slots(tmp_path: Path, module_xml: P
   assert [p.title for p in expanded.profiles] == ["Output B", "Output C"]
   assert all(b.verification == "documentation" for b in expanded.blocks)
   assert all(str(p.source) == "https://example.com/manual" for p in expanded.profiles)
-  assert {f.rule for f in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
+  assert {f.rule for f in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09", "R23"}
 
 
 def test_instance_binding_requires_a_value_per_instance() -> None:
@@ -335,7 +335,11 @@ def test_include_activation_expands_per_instance_and_preserves_scope(
       module="example/installed-button", instance=index + 1
     )
     assert expanded.profiles[index].set == profile.set
-  assert {finding.rule for finding in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
+  assert {finding.rule for finding in validate_repo(repo, tmp_path, full=True)} == {
+    "R04",
+    "R09",
+    "R23",
+  }
 
 
 def test_include_activation_guards_an_unconditional_native_block(
@@ -454,3 +458,85 @@ def test_contributor_example_separates_visibility_from_profile_prerequisites() -
     Condition.model_validate({"param": "P-8_R-1", "in": [1]})
   ]
   assert include.instance_count_param == "P-9_R-1"
+
+
+def test_flat_series_resolves_communication_refs(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    application_xml,
+    "$button",
+    instance_bindings={"button": {"first": "O-11_R-1", "count": 2, "stride": [1, 0]}},
+  )
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == ["O-11_R-1", "O-12_R-1"]
+
+
+def test_native_slot_series_uses_local_refs(tmp_path: Path, module_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    module_xml,
+    "O-2_R-1",
+    addressing="module_def",
+    module_def="$slot",
+    instance_bindings={"slot": {"first": "MD-1_M-1_MI-1", "count": 2, "stride": [0, 1, 0]}},
+    local_parameter_bindings={"mode": "P-1_R-1"},
+  )
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "CH-1"
+  profile = module.profiles.profiles[0]
+  profile.scope.channel = "CH-1"
+  profile.set = [ProfileSetting(param="$mode", value=1)]
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == [
+    "MD-1_M-1_MI-1_O-2_R-1",
+    "MD-1_M-2_MI-1_O-2_R-1",
+  ]
+  assert [p.set[0].param for p in expanded.profiles] == [
+    "MD-1_M-1_MI-1_P-1_R-1",
+    "MD-1_M-2_MI-1_P-1_R-1",
+  ]
+
+
+def test_native_slot_series_can_list_an_irregular_ref(tmp_path: Path, module_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    module_xml,
+    "$button",
+    instance_bindings={
+      "button": [
+        {
+          "slots": {"first": "MD-1_M-2_MI-1", "count": 1, "stride": [0, 0, 0]},
+          "refs": ["O-2_R-1"],
+        },
+        "MD-1_M-1_MI-1_O-2_R-1",
+      ],
+      "channel": "MD-1_M-1_MI-1_CH-1",
+    },
+  )
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "$channel"
+  module.profiles.profiles[0].scope.channel = "$channel"
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == [
+    "MD-1_M-2_MI-1_O-2_R-1",
+    "MD-1_M-1_MI-1_O-2_R-1",
+  ]
+  warnings = [f for f in validate_repo(repo, tmp_path, full=True) if f.rule == "R23"]
+  assert len(warnings) == 1
+  assert warnings[0].message == "1 explicit instance selectors remain"
+
+
+def test_invalid_series_ref_fails_validation(tmp_path: Path, application_xml: Path) -> None:
+  repo, _entry = _entries(
+    tmp_path,
+    application_xml,
+    "$button",
+    instance_bindings={"button": {"first": "O-11_R-1", "count": 2, "stride": [2, 0]}},
+  )
+  findings = validate_repo(repo, tmp_path, full=True)
+  assert any(
+    f.severity == "error" and f.rule == "R16" and "O-13_R-1" in f.message for f in findings
+  )

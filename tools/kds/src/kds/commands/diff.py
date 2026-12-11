@@ -68,8 +68,15 @@ def _binding_path(include: ModuleInclude, selector: str, instance: int) -> str |
   key = selector[1:]
   if key in include.instance_bindings:
     index = instance - module_instances(include).start
-    suffix = f"[{index}]" if isinstance(include.instance_bindings[key], list) else ""
+    binding = include.instance_bindings[key]
+    suffix = (
+      f"[{index}]"
+      if isinstance(binding, list) and all(isinstance(part, str) for part in binding)
+      else ""
+    )
     return f"instance_bindings.{key}{suffix}"
+  if key in include.local_parameter_bindings:
+    return f"local_parameter_bindings.{key}"
   if key in include.parameter_bindings:
     return f"parameter_bindings.{key}"
   return None

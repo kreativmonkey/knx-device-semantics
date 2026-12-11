@@ -13,6 +13,7 @@ from kds.fingerprint import (
   make_fingerprint,
   write_fingerprint,
 )
+from kds.series import compact_series
 from kds.source import read_application
 from kds.validate import validate
 
@@ -339,3 +340,10 @@ def test_fingerprint_templates_expand_losslessly(tmp_path: Path, module_xml: Pat
   }
   assert loaded.channel_ids == {channel.id for channel in app.channels}
   assert {item.id for item in loaded.module_defs} == {item.id for item in app.module_defs}
+
+
+def test_series_detection_discards_a_candidate_that_crosses_zero() -> None:
+  rows = [("KO1", {"id": "O-3_R-1"}), ("KO2", {"id": "O-1_R-1"}), ("KO3", {"id": "O-2_R-1"})]
+  explicit, patterns = compact_series(rows)
+  assert len(explicit) == len(rows)
+  assert patterns == []

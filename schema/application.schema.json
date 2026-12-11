@@ -227,19 +227,16 @@
         },
         "instance_bindings": {
           "additionalProperties": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            ]
+            "$ref": "#/$defs/SelectorBinding"
           },
           "title": "Instance Bindings",
+          "type": "object"
+        },
+        "local_parameter_bindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Local Parameter Bindings",
           "type": "object"
         },
         "activation_conditions": {
@@ -336,6 +333,46 @@
       "title": "ModuleInclude",
       "type": "object"
     },
+    "ModuleSlots": {
+      "additionalProperties": false,
+      "properties": {
+        "slots": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SelectorSeries"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/SelectorSeries"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Slots"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "slots",
+        "refs"
+      ],
+      "title": "ModuleSlots",
+      "type": "object"
+    },
     "OpenFeature": {
       "additionalProperties": false,
       "properties": {
@@ -349,6 +386,75 @@
         "open"
       ],
       "title": "OpenFeature",
+      "type": "object"
+    },
+    "SelectorBinding": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SelectorPart"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/SelectorPart"
+          },
+          "type": "array"
+        }
+      ]
+    },
+    "SelectorPart": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/SelectorSeries"
+        },
+        {
+          "$ref": "#/$defs/ModuleSlots"
+        }
+      ]
+    },
+    "SelectorSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "title": "First",
+          "type": "string"
+        },
+        "count": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "stride": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Stride",
+          "type": "array"
+        },
+        "repeat": {
+          "default": 1,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Repeat",
+          "type": "integer"
+        },
+        "skip": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Skip",
+          "type": "array"
+        }
+      },
+      "required": [
+        "first",
+        "count",
+        "stride"
+      ],
+      "title": "SelectorSeries",
       "type": "object"
     },
     "Verification": {

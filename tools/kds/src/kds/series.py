@@ -37,18 +37,30 @@ def _stride(before: Row, after: Row, distance: int) -> Stride | None:
   return result if "id" in result else None
 
 
+def advance_identifier(
+  first: str, stride: list[int], offset: int, *, check_nonnegative: bool = False
+) -> str:
+  """Advance the numeric parts of an ETS identifier using format-2 strides."""
+  parts = _DIGITS.split(first)
+  if len(stride) != len(parts) // 2:
+    raise ValueError(f"Stride must name each numeric part of {first!r}")
+  for i, step in enumerate(stride):
+    index = 2 * i + 1
+    token = parts[index]
+    value = int(token) + offset * step
+    if check_nonnegative and value < 0:
+      raise ValueError(f"Stride makes a numeric part of {first!r} negative")
+    parts[index] = str(value).zfill(len(token))
+  return "".join(parts)
+
+
 def _advance(first: Row, stride: Stride, offset: int) -> Row:
   record = first.copy()
   for field, delta in stride.items():
     if isinstance(delta, int):
       record[field] = first[field] + offset * delta
     else:
-      parts = _DIGITS.split(first[field])
-      for i, step in enumerate(delta):
-        index = 2 * i + 1
-        token = parts[index]
-        parts[index] = str(int(token) + offset * step).zfill(len(token))
-      record[field] = "".join(parts)
+      record[field] = advance_identifier(first[field], delta, offset)
   return record
 
 

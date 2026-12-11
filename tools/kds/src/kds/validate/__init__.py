@@ -4,7 +4,7 @@ from pathlib import Path
 from kds.activation import combine, negate
 from kds.expand import ExpandedApplication, expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
-from kds.model import Block, LibraryProfileType, Profile
+from kds.model import Block, LibraryProfileType, ModuleSlots, Profile
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
 from kds.subset import OPENKNX, record_ids, referenced_records
 from kds.validate.rules_library import library_findings
@@ -76,6 +76,22 @@ def _device_findings(
 ) -> Iterator[Finding]:
   yield from version_findings(entry)
   yield from _family_findings(repo, entry)
+  exceptions = 0
+  for include in entry.application.includes:
+    for binding in include.instance_bindings.values():
+      parts = binding if isinstance(binding, list) else []
+      exceptions += sum(isinstance(part, str) for part in parts)
+      for part in parts if parts else [binding]:
+        if isinstance(part, ModuleSlots) and isinstance(part.slots, list):
+          exceptions += sum(isinstance(slot, str) for slot in part.slots)
+  if exceptions:
+    yield Finding(
+      "R23",
+      "warning",
+      entry.dir / "application.yaml",
+      "includes",
+      f"{exceptions} explicit instance selectors remain",
+    )
   for key, fingerprint in entry.fingerprints.items():
     yield from fingerprint_names(
       fingerprint, entry.dir / "fingerprints" / f"{key}{FINGERPRINT_SUFFIX}"

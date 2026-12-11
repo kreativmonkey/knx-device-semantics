@@ -56,7 +56,7 @@ def instance_selector(template: str, include: ModuleInclude, instance: int) -> s
   if not concrete.startswith("$"):
     return concrete
   key = concrete[1:]
-  values = include.instance_bindings.get(key)
+  values = include.binding_values.get(key)
   if values is None:
     raise ValueError(f"No instance binding for {concrete!r}")
   if isinstance(values, str):
@@ -155,6 +155,9 @@ class _Resolver:
     selector = render_instance(value, self.instance)
     if selector.startswith("$"):
       binding = selector.removeprefix("$")
+      if binding in self.include.local_parameter_bindings:
+        ref = self.include.local_parameter_bindings[binding]
+        return self.application_param(f"{self.module_instance}_{module_element_id(ref)}")
       if binding in self.include.instance_bindings:
         return self.application_param(instance_selector(selector, self.include, self.instance))
       if binding not in self.include.parameter_bindings:
