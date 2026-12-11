@@ -1,6 +1,6 @@
 # KNX Device Semantics — Design
 
-Updated for the MDT catalog integration and bundle format 1.1.0.
+Updated for the MDT catalog integration and derived ETS activation.
 
 ## 1. Intent
 
@@ -61,6 +61,7 @@ vocab/
   extensions.yaml      # our own roles/blocks/properties (namespace prefix "X"), hand-written
 library/
   profiles.yaml        # the generic profile types devices implement (see 6.4), hand-written
+  families.yaml        # user-visible feature checklists shared across manufacturers
 modules/<org>/<module>/          # reusable semantics/profiles for shared modules (OpenKNX)
   module.yaml  semantics.yaml  profiles.yaml
 devices/<manufacturer-id>/<app-number>-<variant>/   # e.g. devices/M-00FA/A012-raumcontroller/
@@ -170,6 +171,45 @@ Generic profile types in `library/profiles.yaml` define what a consumer can offe
 Bundle format 1.1.0 keeps the canonical `hash` and adds a per-application
 `compatible_build_hashes` list scoped to the entry's version. Consumers accept a
 local build if its hash equals the canonical hash or appears in that list.
+
+Bundle format 1.2.0 adds block activation and family coverage. Each application entry
+can identify its family and publishes the review for its firmware version.
+
+### 6.6 Derived activation
+
+The importer walks ETS Dynamic and records where every communication-object reference
+and parameter reference occurs. A path inherits enclosing choices, channel and block
+visibility, module placement and repeat counts. Multiple paths to the same reference
+are alternatives. Default branches exclude the values of their explicit siblings.
+Selectors use relative parameter refs, qualified with their concrete module instance
+where necessary. Conditions are normalized, sorted and deduplicated.
+
+The format-2 fingerprint stores a shared expression table and reference-to-expression
+indexes under `activation`. A missing table identifies an older fingerprint. New
+fingerprints distinguish an inactive reference from one with unconditional visibility.
+The compatible-build check uses the same normalized ETS input and retains evidence for
+assignments, defaults and object sizes.
+
+A block is active when all its mapped datapoint refs are visible. An authored `when`
+can further constrain the meaning of visible refs. In migrated applications, R20
+rejects authored conditions already implied by the refs' visibility. Include selectors
+bind layout-specific refs to a shared module. Profile conditions that govern when
+users may apply a preset stay in `prerequisites`.
+
+R08 proves ref visibility after applying the preset, under every combination of
+parameter values consistent with its settings, prerequisites and native domains.
+The bundle exports the resulting visibility expression per block so consumers can
+evaluate it without the ETS source. Existing fingerprints and authored guards remain
+usable during the family-by-family migration.
+
+### 6.7 Family feature checklists
+
+`library/families.yaml` enumerates user-visible features for a product family in
+generic terms. An application review records each feature as `covered`,
+`not_present` or `open` with an English reason. Coverage is assessed for each
+published firmware version. R21 rejects missing entries, unknown features and
+missing reasons for open entries. Standard vocabulary remains the first choice
+for coverage. Shared extensions record the rationale and closest standard candidate.
 
 ## 7. Tooling: `kds` CLI (Python, standalone)
 
