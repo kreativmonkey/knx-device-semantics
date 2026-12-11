@@ -11,7 +11,7 @@ from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
 from kds.diff import describe_changes, diff_fingerprints
-from kds.expand import expand_application, module_instance_id, module_instances
+from kds.expand import expand_application, module_instance_id, module_instances, render_instance
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
 from kds.repo import load_repo
 
@@ -63,6 +63,11 @@ def _affected_modules(
   if entry is None:
     return
   expanded = expand_application(repo, entry, old.version)
+  source_prerequisites = {
+    (module.dir / "profiles.yaml", f"profiles[{i}]"): len(profile.prerequisites)
+    for module in repo.modules.values()
+    for i, profile in enumerate(module.profiles.profiles)
+  }
   for records, origins in (
     (expanded.blocks, expanded.block_origins),
     (expanded.profiles, expanded.profile_origins),
@@ -70,16 +75,33 @@ def _affected_modules(
     for record, (file, base) in zip(records, origins, strict=True):
       if file.parent != absolute:
         document = record.model_dump(by_alias=True, exclude_none=True)
+        if (count := source_prerequisites.get((file, base))) is not None:
+          document["prerequisites"] = document["prerequisites"][:count]
         yield from ((file, path, value) for path, value in _affected(document, removed, base))
   removed_instances = {module.id for module in old.module_defs} - {
     module.id for module in new.module_defs
   }
+  file = directory / "application.yaml"
   for index, include in enumerate(entry.application.includes):
-    if include.addressing == "module_def" and include.module_def is not None:
-      for instance in module_instances(include):
+    base = f"includes[{index}]"
+    parameters = {
+      f"profile_prerequisites[{i}].param": condition.param
+      for i, condition in enumerate(include.profile_prerequisites)
+    }
+    parameters.update(
+      {f"parameter_bindings.{key}": value for key, value in include.parameter_bindings.items()}
+    )
+    if include.instance_count_param is not None:
+      parameters["instance_count_param"] = include.instance_count_param
+    for instance in module_instances(include):
+      if include.addressing == "module_def" and include.module_def is not None:
         identifier = module_instance_id(include.module_def, instance)
         if identifier in removed_instances:
-          yield directory / "application.yaml", f"includes[{index}].module_def", identifier
+          yield file, f"{base}.module_def", identifier
+      for path, selector in parameters.items():
+        param = render_instance(selector, instance)
+        if param in removed["parameters"]:
+          yield file, f"{base}.{path}", param
 
 
 def _run(args: Namespace) -> int:

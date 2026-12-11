@@ -105,7 +105,7 @@ def test_diff_reports_removed_reusable_module_selectors(
   with application.open("a") as stream:
     stream.write(
       'includes:\n  - {module: example/button, instances: "1..1", '
-      "addressing: module_def, module_def: MD-1}\n"
+      "addressing: module_def, module_def: MD-1, instance_count_param: P-4_R-4}\n"
     )
   module = tmp_path / "modules/example/button"
   module.mkdir(parents=True)
@@ -127,7 +127,7 @@ def test_diff_reports_removed_reusable_module_selectors(
       module_instances=(),
       module_templates={},
       com_objects=tuple(o for o in app.com_objects if not o.id.startswith("MD-")),
-      parameters=tuple(p for p in app.parameters if not p.id.startswith("MD-")),
+      parameters=(),
       channels=tuple(c for c in app.channels if not c.id.startswith("MD-")),
     ),
     tmp_path,
@@ -137,3 +137,4 @@ def test_diff_reports_removed_reusable_module_selectors(
   output = capsys.readouterr().out
   assert f"{semantics}:blocks[0].datapoints[0].com_object: {target.id}" in output
   assert f"{application}:includes[0].module_def: MD-1_M-1_MI-1" in output
+  assert f"{application}:includes[0].instance_count_param: P-4_R-4" in output
