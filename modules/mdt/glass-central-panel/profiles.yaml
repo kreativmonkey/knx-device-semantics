@@ -1,0 +1,12 @@
+profiles:
+  - id: temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope:
+      module: mdt/glass-central-panel
+      instance: 1
+    set:
+      - param: $temperature-gate-1
+        value: 0
+    provides: [temperature-1]
+    verification: inferred
