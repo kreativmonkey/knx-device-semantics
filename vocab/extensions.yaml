@@ -181,7 +181,7 @@ roles:
   - id: XDR-PulseCountReset
     name: Pulse count reset
     description: Resets the pulse counter.
-    dpt: [DPST-1-10]
+    dpt: [DPST-1-10, DPST-1-15]
     rationale: The counter reset is a separate command from the measured count.
   - id: XDR-TimeOutput
     name: Time of day output
@@ -567,7 +567,7 @@ roles:
   - id: XDR-DisplayAlarm
     name: Display message trigger
     description: Activates a configured message or alarm on a display.
-    dpt: [DPST-1-5, DPST-1-19]
+    dpt: [DPST-1-5, DPST-1-19, DPST-1-1]
     rationale: A panel can show messages for any building function.
     standard_candidate: DR-7
   - id: XDR-IndicatorValue
@@ -617,6 +617,48 @@ roles:
     description: Reports whether the clock uses summer or winter time with the configured polarity.
     dpt: [DPST-1-1]
     rationale: The standard roles have no daylight saving state.
+  - id: XDR-ForcedSwitch
+    name: Forced switching command
+    description: Overrides the automatic switching state or releases the override.
+    dpt: [DPST-2-1]
+    rationale: The standard switch command has no separate control bit to release an override.
+    standard_candidate: DR-1
+  - id: XDR-DisplayAmbientLight
+    name: Ambient light for visual brightness
+    description: Receives measured illuminance to adjust the brightness of a display or indicator.
+    dpt: [DPST-9-4]
+    rationale: The standard brightness target is a light level and cannot carry illuminance in lux.
+    standard_candidate: DR-14
+  - id: XDR-IndicatorPriority
+    name: Indicator priority input
+    description: Selects a configured priority colour or pattern for an indicator.
+    dpt: [DPST-1-1]
+    rationale: The priority state acts independently of ordinary feedback shown by the indicator.
+    standard_candidate: DR-2
+  - id: XDR-LogicOperand
+    name: Boolean logic operand
+    description: Supplies a binary operand to a configurable logic function.
+    dpt: [DPST-1-1, DPST-1-2]
+    rationale: A logic operand has no fixed connection to a switched load.
+    standard_candidate: DR-2
+  - id: XDR-LogicResult
+    name: Boolean logic result
+    description: Reports the binary result of a configurable logic function.
+    dpt: [DPST-1-1, DPST-1-2]
+    rationale: The controlled function of a standalone logic result depends on the installation.
+    standard_candidate: DR-1
+  - id: XDR-AlarmTextOutput
+    name: Alarm text output
+    description: Publishes the configured text when a monitored condition raises an alarm.
+    dpt: [DPST-16-0, DPST-16-1]
+    rationale: The standard alarm roles carry binary states for specific functions.
+    standard_candidate: DR-7
+  - id: XDR-ThresholdState
+    name: Measurement threshold state
+    description: Reports the binary state of a configured measurement threshold.
+    dpt: [DPST-1-1]
+    rationale: The measurement threshold can send distinct states on either side of the limit.
+    standard_candidate: DR-2
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -778,11 +820,13 @@ blocks:
     roles:
       - DR-2
       - XDR-IndicatorValue
+      - XDR-IndicatorPriority
     rationale: A status indicator displays feedback about a device or process.
   - id: XFB-DisplayPanel
     name: Display panel
     description: Receives content and controls the operating state of a display.
-    roles: [XDR-DisplayText, XDR-DisplayAlarm, XDR-DisplayPresence, XDR-DayNightState, XDR-DisplayBrightness]
+    roles: [XDR-DisplayText, XDR-DisplayAlarm, XDR-DisplayPresence, XDR-DayNightState, XDR-DisplayBrightness,
+      XDR-DisplayAmbientLight]
     rationale: The standard blocks do not describe the content and controls of a display.
     standard_candidate: FB-Light.20Switching.20Actuator.20Basic
   - id: XFB-FunctionLock
@@ -921,6 +965,7 @@ blocks:
       - XDR-VolumeFlow
       - XDR-RainVolume
       - XDR-AnalogWireBreakAlarm
+      - XDR-ThresholdState
     rationale: The standard roles cover selected end uses. An analog input accepts several sensor types.
   - id: XFB-AnalogOutput
     name: Analog signal output
@@ -955,4 +1000,26 @@ blocks:
       - XDR-DayNightState
       - XDR-DaylightSavingState
     rationale: The standard functional blocks do not cover time distribution or calculated solar events.
+  - id: XFB-ForcedSwitchSender
+    name: Forced switching sender
+    description: Sends a priority override or releases the override when an input is operated.
+    roles:
+      - XDR-ForcedSwitch
+    rationale: A forced switching telegram has an override control bit.
+    standard_candidate: FB-Light.20Switching.20Sensor.20Basic
+  - id: XFB-BooleanLogic
+    name: Boolean logic function
+    description: Receives binary operands and publishes the calculated logic state.
+    roles:
+      - XDR-LogicOperand
+      - XDR-LogicResult
+    rationale: A standalone logic function has no fixed building end use.
+    standard_candidate: FB-Light.20Switching.20Sensor.20Basic
+  - id: XFB-AlarmMessageSender
+    name: Alarm message sender
+    description: Publishes text for an alarm notification or status display.
+    roles:
+      - XDR-AlarmTextOutput
+    rationale: A message sender supplies text in response to a configured condition.
+    standard_candidate: FB-Light.20Switching.20Sensor.20Basic
 properties: []
