@@ -85,6 +85,9 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     assert expected.isdisjoint(local)
     provided = set(hidden["provides"])
     assert provided.isdisjoint(b["id"] for b in _active(app, defaults | local))
+    if has_enable:
+      disabled = {count: 4, enable: 0} | local
+      assert provided.isdisjoint(b["id"] for b in _active(app, disabled))
     for current in (4, 10):
       state = {count: current, enable: 1}
       assert all(_matches(c, state) for c in hidden["prerequisites"])
