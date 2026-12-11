@@ -475,6 +475,19 @@ blocks:
         role: DR-2
       - com_object: O-2-1_R-160
         role: DR-3
+  - id: dim-2
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-2_R-2
+          in: [1]
+        - param: P-70_R-398
+          in: [1]
+    datapoints:
+      - com_object: O-2-3_R-163
+        role: DR-4
   - id: blind
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
     channel: CH-1
