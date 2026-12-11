@@ -45,3 +45,33 @@ profile_types:
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
         roles: [DR-1]
+  - id: clock.publish
+    title: Publish date and time
+    description: Enables a network clock to send its current date and time.
+    requires:
+      - block: XFB-NetworkClock
+        roles: [XDR-TimeOutput, XDR-DateOutput, XDR-DateTimeOutput]
+  - id: meter.electricity-generation
+    title: Report generated electricity
+    description: Publishes a generated energy register and instantaneous active power.
+    requires:
+      - block: XFB-ElectricalMeter
+        roles: [XDR-GeneratedEnergy, XDR-ActivePower]
+  - id: diagnostics.bus-overview
+    title: Report bus diagnostics
+    description: Exposes bus load, current and voltage measurements.
+    requires:
+      - block: XFB-BusDiagnostics
+        roles: [XDR-BusLoad]
+      - block: XFB-ElectricalMeter
+        roles: [XDR-ElectricalCurrent]
+      - block: XFB-ElectricalMeter
+        roles: [XDR-ElectricalVoltage]
+  - id: diagnostics.monitor-binary
+    title: Monitor a binary group address
+    description: Monitors received telegrams on a binary group address and reports failures.
+    requires:
+      - block: XFB-BusDeviceMonitor
+        roles: [XDR-SupervisionFault]
+      - block: XFB-BusDeviceMonitor
+        roles: [XDR-SupervisionIncomingValue]
