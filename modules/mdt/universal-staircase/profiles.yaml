@@ -1,0 +1,13 @@
+profiles:
+  - id: staircase
+    implements: actuator.switch
+    title: Configure timed output {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $pair-mode
+        value: 1
+      - param: $relay-mode
+        value: 2
+    provides: [staircase]
+    verification: inferred

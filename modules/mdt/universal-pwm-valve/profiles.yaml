@@ -1,0 +1,13 @@
+profiles:
+  - id: continuous-demand
+    implements: actuator.heating-continuous
+    title: Use percentage demand for output {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $pair-mode
+        value: 1
+      - param: $relay-mode
+        value: 17
+    provides: [continuous-demand]
+    verification: inferred

@@ -1,0 +1,128 @@
+manufacturer: M-0083
+application_number: "00C6"
+name: Relay and blind actuator with two binary inputs
+variant: switch-2f-blind-1f-input-2f
+versions:
+  - "41"
+includes:
+  - module: mdt/switch-paired
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-31_R-1
+      feedback: O-2-38_R-3
+      channel: CH-2
+      shared-mode: P-4_R-896
+      mode: [P-237_R-917, P-238_R-918]
+      slot: [MD-3_M-1_MI-1, MD-3_M-5_MI-1]
+  - module: mdt/universal-staircase
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-3
+      staircase: O-2-32_R-1
+      pair-mode: P-4_R-896
+      relay-mode: [P-237_R-917, P-238_R-918]
+      status: O-2-38_R-4
+      manual-switch: O-2-31_R-5
+      manual-switch-enable: [MD-5_M-2_MI-1_P-4_R-4, MD-5_M-6_MI-1_P-4_R-4]
+      slot: [MD-5_M-2_MI-1, MD-5_M-6_MI-1]
+  - module: mdt/universal-pwm-valve
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-5
+      continuous-demand: O-2-42_R-2
+      pair-mode: P-4_R-896
+      relay-mode: [P-237_R-917, P-238_R-918]
+      slot: [MD-7_M-4_MI-1, MD-7_M-8_MI-1]
+  - module: mdt/universal-blind
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-5
+      movement: O-31_R-44
+      pair-mode: P-4_R-896
+      blind-type: P-154_R-908
+      step-stop: O-32_R-24
+      position-command: O-38_R-43
+      position-enable: P-38_R-945
+      slat-command: O-39_R-126
+      position-status: O-40_R-46
+      position-feedback-enable: P-42_R-953
+      slat-status: O-41_R-47
+      wind-alarm: O-50_R-57
+      wind-alarm-enable: P-61_R-1015
+      rain-alarm: O-51_R-58
+      alarm-mode: P-52_R-972
+      rain-alarm-enable: P-66_R-1025
+  - module: mdt/universal-shutter
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-6
+      movement: O-31_R-83
+      pair-mode: P-4_R-896
+      blind-type: P-154_R-908
+      movement-mode: P-173_R-1291
+      position-command: O-38_R-120
+      position-enable: P-174_R-1299
+      position-status: O-40_R-88
+      position-feedback-enable: P-42_R-1306
+      wind-alarm: O-50_R-98
+      wind-alarm-enable: P-185_R-1368
+      rain-alarm: O-51_R-99
+      alarm-mode: P-182_R-1325
+      rain-alarm-enable: P-66_R-1378
+  - module: mdt/universal-input-paired
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-7, CH-8]
+      switch: [O-61_R-81, O-71_R-175]
+      selector-1: [P-6_R-915, P-189_R-916]
+      selector-2: [P-20_R-1617, P-409_R-1777]
+      selector-3: [P-471_R-919, P-473_R-920]
+      dimming-switch: [O-61_R-86, O-71_R-176]
+      relative-dimming: [O-62_R-121, O-72_R-177]
+      movement: [O-61_R-122, O-71_R-178]
+      step-stop: [O-62_R-123, O-72_R-179]
+  - module: mdt/universal-input-independent
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-7, CH-7, CH-8]
+      switch: [O-61_R-124, O-66_R-150, O-71_R-180]
+      selector-1: [P-6_R-915, P-6_R-915, P-189_R-916]
+      selector-2: [P-347_R-1651, P-363_R-1699, P-420_R-1811]
+      selector-3: [P-348_R-1653, P-364_R-1701, P-421_R-1813]
+      selector-4: [P-471_R-919, P-471_R-919, P-473_R-920]
+      dimming-switch: [O-61_R-143, O-66_R-166, O-71_R-196]
+      relative-dimming: [O-62_R-144, O-67_R-167, O-72_R-197]
+      movement: [O-61_R-146, O-66_R-169, O-71_R-199]
+      step-stop: [O-62_R-147, O-67_R-170, O-72_R-200]
+  - module: mdt/universal-input-shared
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-8
+      switch: O-76_R-216
+      selector-1: P-189_R-916
+      selector-2: P-445_R-1933
+      selector-3: P-446_R-1935
+      selector-4: P-473_R-920
+      dimming-switch: O-76_R-232
+      relative-dimming: O-77_R-233
+      movement: O-76_R-235
+      step-stop: O-77_R-236
+  - module: mdt/universal-central
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      central-movement: O-1_R-1
+      central-position: O-4_R-4
+      central-slat-position: O-5_R-5
+      central-switch: O-8_R-7
