@@ -63,7 +63,7 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
           version=version,
           hash=entry.fingerprints[version].hash,
           compatible_build_hashes=sorted(
-            entry.application.compatible_build_hashes.get(version, [])
+            entry.application.compatible_build_hashes.get(version, {})
           ),
           name=entry.application.name,
           blocks=expanded.blocks,

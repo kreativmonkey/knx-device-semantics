@@ -175,7 +175,7 @@ def test_fingerprint_check_is_read_only(tmp_path: Path, application_xml: Path) -
 
 
 def test_fingerprint_check_accepts_only_declared_equivalent_builds(
-  tmp_path: Path, application_xml: Path
+  tmp_path: Path, application_xml: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
   root = ["--root", str(tmp_path), "--variant", "example"]
   assert main(["scaffold", str(application_xml), *root]) == 0
@@ -183,17 +183,62 @@ def test_fingerprint_check_accepts_only_declared_equivalent_builds(
   path = fingerprint_path(tmp_path, app.app_id, "example")
   original = path.read_bytes()
   alternative = tmp_path / "other.xml"
-  xml = application_xml.read_text().replace("ABCD", "EEEE")
+  xml = (
+    application_xml.read_text()
+    .replace("ABCD", "EEEE")
+    .replace("<Dynamic>", '<Dynamic><ParameterSeparator Id="PS-1" Text="Presentation only"/>')
+  )
   alternative.write_text(xml, encoding="utf-8")
   args = ["fingerprint", str(alternative), *root]
   assert main([*args, "--check"]) == 1
+  capsys.readouterr()
+  assert main([*args, "--compare", str(application_xml)]) == 0
+  proof = capsys.readouterr().out
   with (path.parent.parent / "application.yaml").open("a", encoding="utf-8") as file:
-    file.write('compatible_build_hashes: {"10": ["EEEE"]}\n')
+    file.write(f"compatible_build_hashes: {proof}")
   assert main([*args, "--check"]) == 0
+  path.write_bytes(gzip.compress(gzip.decompress(original), mtime=42))
+  assert main([*args, "--check"]) == 1
+  assert "changed since the compatibility review" in capsys.readouterr().err
+  path.write_bytes(original)
   assert main(args) == 1
   alternative.write_text(xml.replace('Number="10"', 'Number="13"'), encoding="utf-8")
   assert main([*args, "--check"]) == 1
   assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("change", ["test", "default", "untyped-size"])
+def test_declared_hash_does_not_certify_changed_activation(
+  tmp_path: Path, application_xml: Path, change: str
+) -> None:
+  original = application_xml.read_text()
+  full = "M-FFFF_A-0001-10-ABCD"
+  ref = f'<ComObjectRefRef RefId="{full}_O-10_R-1"/>'
+  original = (
+    original.replace(
+      ref, f'<choose ParamRefId="{full}_P-1_R-1"><when test="1">{ref}</when></choose>'
+    )
+    .replace(
+      f'<Parameter Id="{full}_P-1" Name="Mode"', f'<Parameter Id="{full}_P-1" Name="Mode" Value="1"'
+    )
+    .replace('DatapointType="DPST-1-1" ReadFlag', 'DatapointType="" ReadFlag', 1)
+  )
+  canonical = tmp_path / "canonical.xml"
+  canonical.write_text(original)
+  root = ["--root", str(tmp_path), "--variant", "example"]
+  assert main(["scaffold", str(canonical), *root]) == 0
+  path = fingerprint_path(tmp_path, read_application(canonical).app_id, "example")
+  with (path.parent.parent / "application.yaml").open("a") as file:
+    file.write('compatible_build_hashes: {"10": ["EEEE"]}\n')
+  changed = {
+    "test": ('test="1"', 'test="2"'),
+    "default": ('Name="Mode" Value="1"', 'Name="Mode" Value="3"'),
+    "untyped-size": ('ObjectSize="1 Bit"', 'ObjectSize="2 Bit"'),
+  }[change]
+  alternative = tmp_path / "other.xml"
+  alternative.write_text(original.replace("ABCD", "EEEE").replace(*changed, 1))
+  assert main(["fingerprint", str(alternative), *root, "--check"]) == 1
+  assert main(["fingerprint", str(alternative), *root, "--compare", str(canonical)]) == 1
 
 
 def test_fingerprint_warns_about_unprojected_modules(

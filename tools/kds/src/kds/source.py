@@ -1,8 +1,11 @@
+import json
+import re
 import sys
 from collections import defaultdict
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
+from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from typing import IO, Literal, cast
 from zipfile import ZipFile
@@ -529,3 +532,91 @@ def read_application(
 def report_application_warnings(app: ApplicationData) -> None:
   for warning in app.warnings:
     print(f"{app.app_id.full}: warning: {warning}", file=sys.stderr)
+
+
+# Keep guards, placements and reference operations together. Text, labels and
+# layout decoration carry no activation information.
+_DYNAMIC_ATTRIBUTES = {
+  "Id",
+  "RefId",
+  "ParamRefId",
+  "ParameterRefId",
+  "TargetParamRefRef",
+  "SourceParamRefRef",
+  "TargetParamRefId",
+  "SourceParamRefId",
+  "Value",
+  "Count",
+  "BaseValue",
+  "AllocatorRefId",
+  "ModuleDefRefId",
+  "Number",
+  "IsDefault",
+}
+_DYNAMIC_LAYOUT = {"dynamic", "channelindependentblock", "parameterblock", "parameterseparator"}
+type _DynamicNode = tuple[str, dict[str, str], list[_DynamicNode]]
+
+
+def activation_digest(path: Path, app: ApplicationData) -> str:
+  with _application_stream(path, app.app_id.full) as stream:
+    parser = etree.XMLParser(
+      resolve_entities=False, no_network=True, remove_comments=True, remove_pis=True
+    )
+    tree = etree.parse(stream, parser)
+  program = next(
+    node for node in tree.iter("{*}ApplicationProgram") if node.get("Id") == app.app_id.full
+  )
+
+  # Numeric tests can appear as lists separated by spaces or commas. Preserve
+  # unknown test syntax verbatim after whitespace normalization.
+  def test(value: str) -> str:
+    if re.fullmatch(r"[0-9a-fA-FxX+,;|\s-]+", value):
+      try:
+        return " ".join(
+          map(str, sorted({_number(part) for part in re.split(r"[,;|\s]+", value.strip())}))
+        )
+      except ValueError:
+        pass
+    return " ".join(value.split())
+
+  def dynamic(node: Element) -> list[_DynamicNode]:
+    tag = _tag(node).lower()
+    children = [record for child in node for record in dynamic(child)]
+    if tag in _DYNAMIC_LAYOUT:
+      return children
+    attrs = {
+      key: relative_id(value, app.app_id)
+      for key, value in cast(Attributes, dict(node.attrib)).items()
+      if key in _DYNAMIC_ATTRIBUTES
+    }
+    branch = node.get("test", node.get("Test"))
+    if branch is not None:
+      attrs["test"] = test(branch)
+    return [(tag, attrs, children)]
+
+  layouts = [
+    (
+      relative_id(parent.get("Id", app.app_id.full), app.app_id)
+      if parent.get("Id") != app.app_id.full
+      else "",
+      dynamic(node),
+    )
+    for node in program.iter("{*}Dynamic")
+    if (parent := node.getparent()) is not None
+  ]
+  layouts.sort(key=lambda item: item[0])
+  # Include defaults even when the selector is reached through an assignment
+  # or referenced by an authored profile rather than an ETS choose.
+  defaults = sorted(
+    (relative_id(identifier, app.app_id), value)
+    for tag in ("Parameter", "ParameterRef")
+    for node in program.iter(f"{{*}}{tag}")
+    if (identifier := node.get("Id")) is not None and (value := node.get("Value")) is not None
+  )
+  sizes = sorted(
+    (point.id, " ".join(point.size.lower().split()) if point.size is not None else None)
+    for point in app.com_objects
+    if point.dpt is None
+  )
+  serialized = json.dumps([1, layouts, defaults, sizes], sort_keys=True, separators=(",", ":"))
+  return sha256(serialized.encode()).hexdigest()

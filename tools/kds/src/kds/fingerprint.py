@@ -4,9 +4,10 @@ import os
 import re
 import zlib
 from collections import defaultdict
-from collections.abc import Collection
+from collections.abc import Mapping
 from dataclasses import replace
 from functools import cached_property
+from hashlib import sha256
 from io import BytesIO, TextIOWrapper
 from itertools import pairwise
 from pathlib import Path
@@ -23,6 +24,7 @@ from kds.appdata import (
   module_element_id,
   parse_app_id,
 )
+from kds.model import BuildCompatibility
 from kds.series import Row, compact_series, expand_series
 
 _VARIANT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -69,7 +71,12 @@ class Fingerprint(BaseModel):
   module_defs: list[_Record]
   com_objects: list[ComObjectFingerprint]
   parameters: list[ParameterFingerprint]
+  _sha256: str | None = PrivateAttr(default=None)
   _templates: dict[str, dict[str, tuple[str, ...]]] = PrivateAttr(default_factory=dict)
+
+  @property
+  def sha256(self) -> str | None:
+    return self._sha256
 
   @property
   def templates(self) -> dict[str, dict[str, tuple[str, ...]]]:
@@ -311,27 +318,66 @@ def _write_gzip(stream: IO[bytes], data: dict[str, Any]) -> None:
     _write_compact(text, data)
 
 
+def _matching_build_records(alternate: ApplicationData, canonical: Fingerprint) -> bool:
+  canonical_id = parse_app_id(canonical.application_id)
+  if canonical.hash == alternate.app_id.hash or canonical_id != replace(
+    alternate.app_id, hash=canonical.hash, suffix=canonical_id.suffix
+  ):
+    return False
+  ignore = {"application_id", "hash"}
+  fingerprint = _expand_fingerprint(make_fingerprint(alternate))
+  return canonical.model_dump(exclude=ignore) == fingerprint.model_dump(exclude=ignore)
+
+
+def _fingerprint_bytes(app: ApplicationData) -> bytes:
+  buffer = BytesIO()
+  _write_gzip(buffer, make_fingerprint(app))
+  return buffer.getvalue()
+
+
 def check_fingerprint(
-  app: ApplicationData, root: Path, variant: str, *, compatible_build_hashes: Collection[str] = ()
+  app: ApplicationData,
+  root: Path,
+  variant: str,
+  *,
+  compatible_builds: Mapping[str, BuildCompatibility] | None = None,
+  activation_sha256: str | None = None,
 ) -> Path:
   path = fingerprint_path(root, app.app_id, variant)
-  data = make_fingerprint(app)
-  buffer = BytesIO()
-  _write_gzip(buffer, data)
-  if path.read_bytes() == buffer.getvalue():
+  stored = path.read_bytes()
+  if stored == _fingerprint_bytes(app):
     return path
-  if app.app_id.hash in compatible_build_hashes:
-    canonical = load_fingerprint(path)
-    canonical_id = parse_app_id(canonical.application_id)
-    if canonical.hash != app.app_id.hash and canonical_id == replace(
-      app.app_id, hash=canonical.hash, suffix=canonical_id.suffix
-    ):
-      ignore = {"application_id", "hash"}
-      if canonical.model_dump(exclude=ignore) == _expand_fingerprint(data).model_dump(
-        exclude=ignore
-      ):
-        return path
+  proof = compatible_builds.get(app.app_id.hash) if compatible_builds else None
+  if proof is not None:
+    if proof.fingerprint_sha256 != sha256(stored).hexdigest():
+      raise ValueError(f"{path} has changed since the compatibility review")
+    if proof.activation_sha256 != activation_sha256:
+      raise ValueError(f"{path} alternate build has different activation facts")
+    if _matching_build_records(app, _read_fingerprint(path, stored)):
+      return path
   raise ValueError(f"{path} differs from the generated fingerprint")
+
+
+def compare_builds(
+  canonical: ApplicationData,
+  canonical_activation: str,
+  alternate: ApplicationData,
+  alternate_activation: str,
+  root: Path,
+  variant: str,
+) -> BuildCompatibility:
+  path = fingerprint_path(root, canonical.app_id, variant)
+  stored = path.read_bytes()
+  if stored != _fingerprint_bytes(canonical):
+    raise ValueError(f"{path} differs from the canonical ETS source")
+  fingerprint = _read_fingerprint(path, stored)
+  if not _matching_build_records(alternate, fingerprint):
+    raise ValueError("The expanded fingerprint records differ between builds")
+  if canonical_activation != alternate_activation:
+    raise ValueError("The normalized activation facts differ between builds")
+  return BuildCompatibility(
+    fingerprint_sha256=sha256(stored).hexdigest(), activation_sha256=canonical_activation
+  )
 
 
 def _expand_fingerprint(data: Row) -> Fingerprint:
@@ -409,10 +455,16 @@ def _expand_fingerprint(data: Row) -> Fingerprint:
 def load_fingerprint(path: Path) -> Fingerprint:
   if not path.name.endswith(FINGERPRINT_SUFFIX):
     raise ValueError(f"Expected a compressed fingerprint: {path}")
+  return _read_fingerprint(path, path.read_bytes())
+
+
+def _read_fingerprint(path: Path, raw: bytes) -> Fingerprint:
   try:
-    data = json.loads(gzip.decompress(path.read_bytes()))
+    data = json.loads(gzip.decompress(raw))
     if not isinstance(data, dict):
       raise TypeError("expected an object")
-    return _expand_fingerprint(cast(Row, data))
+    fingerprint = _expand_fingerprint(cast(Row, data))
+    fingerprint._sha256 = sha256(raw).hexdigest()  # pyright: ignore[reportPrivateUsage]
+    return fingerprint
   except (EOFError, zlib.error, KeyError, TypeError, IndexError, json.JSONDecodeError) as error:
     raise OSError(f"Invalid fingerprint {path}: {error}") from error

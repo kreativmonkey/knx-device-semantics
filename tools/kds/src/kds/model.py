@@ -110,14 +110,22 @@ class ModuleInclude(_SourceModel):
     return self
 
 
+type _Sha256 = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
+
+
+class BuildCompatibility(_SourceModel):
+  fingerprint_sha256: _Sha256
+  activation_sha256: _Sha256
+
+
 class ApplicationFile(_SourceModel):
   manufacturer: _Manufacturer
   application_number: _ApplicationNumber
   name: _Name
   variant: _Variant
   versions: list[_Version] = Field(min_length=1)
-  compatible_build_hashes: dict[_Version, list[BuildHash]] = Field(
-    default_factory=dict[_Version, list[BuildHash]]
+  compatible_build_hashes: dict[_Version, dict[BuildHash, BuildCompatibility]] = Field(
+    default_factory=dict[_Version, dict[BuildHash, BuildCompatibility]]
   )
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
 

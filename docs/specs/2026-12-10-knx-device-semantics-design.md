@@ -93,7 +93,7 @@ The owner chose full coverage of the first devices, with our own extensions wher
 - Each entry carries `standard_candidate` when a standard term is close, so it can be replaced once KNX defines one.
 
 ### 6.2 `application.yaml`
-*(Builder-check call)* Key = manufacturer + application number + version. One directory holds the versions that share one structure; a manufacturer may reuse an application number for different products (OpenKNX A012 v42 = Sensor-Wire-PM-Logic-Button-BI, v55 = RaumController), so each such product gets its own `<app-number>-<variant>` directory. The validator checks a directory only against the versions it lists. Each version has one canonical fingerprint with its full application ID. If another build has the same expanded fingerprint records, record its hash under that version in `compatible_build_hashes`. Keep the canonical hash in the fingerprint. A write for a different build still raises a fingerprint conflict unless forced.
+*(Builder-check call)* Key = manufacturer + application number + version. One directory holds the versions that share one structure; a manufacturer may reuse an application number for different products (OpenKNX A012 v42 = Sensor-Wire-PM-Logic-Button-BI, v55 = RaumController), so each such product gets its own `<app-number>-<variant>` directory. The validator checks a directory only against the versions it lists. Each version has one canonical fingerprint with its full application ID. A compatible build requires matching expanded records and matching normalized ETS activation facts from both sources. These facts cover dynamic reference paths and tests, repeat and assignment contexts, parameter defaults and untyped object sizes. Record the build hash with its canonical fingerprint SHA-256 and shared activation digest under `compatible_build_hashes`. Keep the canonical hash in the fingerprint. A write for a different build still raises a fingerprint conflict unless forced.
 
 ```yaml
 manufacturer: M-00FA
@@ -102,8 +102,6 @@ name: Room automation controller
 variant: raumcontroller
 versions:                       # application versions this entry covers; each needs a fingerprint
   - "55"
-compatible_build_hashes:
-  "55": ["1A2B"]
 includes:                       # optional, shared module semantics
   - module: openknx/virtual-button
     instances: "1..10"
@@ -176,7 +174,7 @@ local build if its hash equals the canonical hash or appears in that list.
 
 Standalone parser (lxml + zipfile), **not** depending on xknxeditor packages (GPL-2.0-only), so the tooling can stay MIT and neutral.
 
-- `kds fingerprint <source>` writes `devices/<m>/<app>/fingerprints/<version>.json.gz`. Format 2 keeps identifiers, known KO numbers, DPTs, flags, parameter domains and short KO names of up to 60 characters. Channel, module and parameter labels are omitted. Gzip uses mtime zero, compression level 6 and an empty header filename. `--check` compares the bytes for the canonical build. For a declared compatible build, it compares the expanded records with the canonical fingerprint and ignores the build-specific identity fields. Both checks are read-only.
+- `kds fingerprint <source>` writes `devices/<m>/<app>/fingerprints/<version>.json.gz`. Format 2 keeps identifiers, known KO numbers, DPTs, flags, parameter domains and short KO names of up to 60 characters. Channel, module and parameter labels are omitted. Gzip uses mtime zero, compression level 6 and an empty header filename. `--check` compares the bytes for the canonical build. For a declared compatible build, it checks the canonical fingerprint digest, verifies the source's activation digest and compares expanded records after removing build-specific identity fields. `--compare <canonical-source>` compares both ETS sources and prints the evidence. These checks are read-only.
 - `kds scaffold <source>` creates or extends application metadata, a commented semantics skeleton and an empty profiles file. Filled entries are preserved. KO comments carry the relative ID, number, short name and DPT. Full help text in English or the application's default language goes to ignored `local/scaffold/<app-id>.txt`. Application display names are authored English text.
 - `kds validate [paths]` → schema check; every referenced ID exists in the fingerprint of every covered version; roles/blocks/properties exist in `vocab`; DPT of a KO is compatible with its role; mapped values are within the parameter's allowed values; profile `set` satisfies `provides`; no duplicate local ids. Error messages name file, YAML path, and the rule (rules are numbered and documented in AGENTS.md).
 - `kds diff <app> <old> <new>` → IDs added/removed between two fingerprinted versions, to extend coverage to a new firmware.

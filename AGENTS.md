@@ -120,15 +120,26 @@ uv run kds diff devices/M-FFFF/0001-example 10 11
 Substitute the device's IDs and versions. Review added and removed IDs, DPT, flag and parameter
 domain changes, and YAML paths reported for removed references. Provisionally add the new version
 to `application.yaml`, then validate both versions with the shared semantics and profiles.
-Keep the version listed only if validation passes. If the structure differs, narrow or split
-coverage by product variant and version. Keep one canonical fingerprint per version. If
-another build has identical expanded IDs, numbers, DPTs, flags, short names and parameter
-domains, list its hash under `compatible_build_hashes` for that version. For example,
-`compatible_build_hashes: {"10": ["BEEF"]}`. Run `kds fingerprint --check` for both builds.
-The canonical build compares gzip bytes. A declared alternate compares expanded records
-without changing the stored fingerprint. For a build with different records, review both
-builds before deliberately replacing the fingerprint with `kds fingerprint --force`.
-Then re-run full validation and the build.
+Keep the version listed only if validation passes and its ETS activation agrees with the shared
+mappings. A version with a different layout can have its own product variant and fingerprint.
+
+Keep one canonical fingerprint per version. Compare a same-version alternate with both local ETS
+sources before adding it. The comparison requires matching expanded fingerprint records and
+normalized activation facts. The facts cover dynamic reference paths, guards, repeats, assignments,
+parameter defaults, and the size of untyped communication objects.
+
+```sh
+uv run kds fingerprint local/alternate.knxprod --app M-FFFF_A-0001-10-BEEF \
+  --variant example --compare local/canonical.knxprod
+```
+
+Copy the reported version/build mapping into `compatible_build_hashes` in `application.yaml`.
+Each build's evidence contains the SHA-256 of the reviewed canonical fingerprint and the shared
+activation digest. Run `kds fingerprint --check` for both builds. The canonical build compares
+gzip bytes. An alternate checks the recorded evidence and the expanded records. Reapprove all
+alternates after changing the canonical fingerprint. For a build that fails comparison, write its
+fingerprint in a separate catalog root for review. Review both builds before deliberately replacing
+the published canonical with `kds fingerprint --force`. Then re-run validation and build.
 
 ## Reuse a module
 

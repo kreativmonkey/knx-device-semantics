@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from argparse import Namespace
 from pathlib import Path
@@ -11,9 +12,20 @@ from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
 from kds.appdata import AppId, parse_app_id
-from kds.fingerprint import check_fingerprint, fingerprint_path, write_fingerprint
-from kds.model import ApplicationFile
-from kds.source import list_applications, read_application, report_application_warnings
+from kds.fingerprint import (
+  check_fingerprint,
+  compare_builds,
+  fingerprint_path,
+  load_fingerprint,
+  write_fingerprint,
+)
+from kds.model import ApplicationFile, BuildCompatibility
+from kds.source import (
+  activation_digest,
+  list_applications,
+  read_application,
+  report_application_warnings,
+)
 
 if TYPE_CHECKING:
   from kds.cli import Subparsers
@@ -47,10 +59,10 @@ def _mapped_variant(root: Path, app: AppId, hint: str | None) -> str:
   return matches[0]
 
 
-def _compatible_hashes(root: Path, app: AppId, variant: str) -> list[str]:
+def _compatible_hashes(root: Path, app: AppId, variant: str) -> dict[str, BuildCompatibility]:
   path = fingerprint_path(root, app, variant).parent.parent / "application.yaml"
   if not path.is_file():
-    return []
+    return {}
   data: object = YAML(typ="safe").load(path)  # pyright: ignore[reportUnknownMemberType]
   metadata = ApplicationFile.model_validate(data)
   if (metadata.manufacturer, metadata.application_number, metadata.variant) != (
@@ -58,8 +70,8 @@ def _compatible_hashes(root: Path, app: AppId, variant: str) -> list[str]:
     app.number,
     variant,
   ) or app.version not in metadata.versions:
-    return []
-  return metadata.compatible_build_hashes.get(app.version, [])
+    return {}
+  return metadata.compatible_build_hashes.get(app.version, {})
 
 
 def _run(args: Namespace) -> int:
@@ -78,17 +90,32 @@ def _run(args: Namespace) -> int:
       applications = [(cast(str | None, args.app), variant)]
     for full, target_variant in applications:
       app = read_application(source, full)
-      path = (
-        check_fingerprint(
+      if args.compare is not None:
+        canonical_source = cast(Path, args.compare)
+        fingerprint = load_fingerprint(fingerprint_path(root, app.app_id, target_variant))
+        canonical = read_application(canonical_source, fingerprint.application_id)
+        proof = compare_builds(
+          canonical,
+          activation_digest(canonical_source, canonical),
           app,
+          activation_digest(source, app),
           root,
           target_variant,
-          compatible_build_hashes=_compatible_hashes(root, app.app_id, target_variant),
         )
-        if args.check
-        else write_fingerprint(app, root, target_variant, force=bool(args.force))
-      )
-      print(path)
+        print(json.dumps({app.app_id.version: {app.app_id.hash: proof.model_dump()}}))
+      elif args.check:
+        proofs = _compatible_hashes(root, app.app_id, target_variant)
+        print(
+          check_fingerprint(
+            app,
+            root,
+            target_variant,
+            compatible_builds=proofs,
+            activation_sha256=activation_digest(source, app) if app.app_id.hash in proofs else None,
+          )
+        )
+      else:
+        print(write_fingerprint(app, root, target_variant, force=bool(args.force)))
       report_application_warnings(app)
   except (OSError, ValueError, BadZipFile, XMLSyntaxError, YAMLError, RuntimeError) as error:
     print(error, file=sys.stderr)
@@ -107,4 +134,10 @@ def register(subparsers: Subparsers) -> None:
   mode = parser.add_mutually_exclusive_group()
   mode.add_argument("--force", action="store_true", help="replace a conflicting fingerprint")
   mode.add_argument("--check", action="store_true", help="verify the fingerprint without writing")
+  mode.add_argument(
+    "--compare",
+    type=Path,
+    metavar="CANONICAL_SOURCE",
+    help="compare activation and fingerprint records with a reviewed canonical source",
+  )
   parser.set_defaults(handler=_run)

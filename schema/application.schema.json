@@ -1,5 +1,22 @@
 {
   "$defs": {
+    "BuildCompatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint_sha256": {
+          "$ref": "#/$defs/_Sha256"
+        },
+        "activation_sha256": {
+          "$ref": "#/$defs/_Sha256"
+        }
+      },
+      "required": [
+        "fingerprint_sha256",
+        "activation_sha256"
+      ],
+      "title": "BuildCompatibility",
+      "type": "object"
+    },
     "BuildHash": {
       "pattern": "^[0-9A-F]{4}$",
       "type": "string"
@@ -302,6 +319,10 @@
       "pattern": "\\S",
       "type": "string"
     },
+    "_Sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
     "_Variant": {
       "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
       "type": "string"
@@ -335,10 +356,13 @@
     },
     "compatible_build_hashes": {
       "additionalProperties": {
-        "items": {
+        "additionalProperties": {
+          "$ref": "#/$defs/BuildCompatibility"
+        },
+        "propertyNames": {
           "$ref": "#/$defs/BuildHash"
         },
-        "type": "array"
+        "type": "object"
       },
       "propertyNames": {
         "$ref": "#/$defs/_Version"

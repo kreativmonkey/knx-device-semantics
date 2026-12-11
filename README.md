@@ -43,7 +43,8 @@ only and carry no CC0 grant. [Data licence](LICENSE-DATA)
 
 Fingerprints are reproducible gzip files. Module templates, regular flat sequences and
 shared enum lists are stored once. Use `kds fingerprint --check` with the matching
-product archive to verify the canonical file or a declared compatible build.
+product archive to verify the canonical file or a declared compatible build. Alternate builds
+carry evidence that binds their ETS activation facts to the reviewed canonical fingerprint.
 Whole-application profiles use
 `scope: {application: true}`. For applications with configurable module repeats, match the
 bundle's relative instance IDs against active objects in the local project.

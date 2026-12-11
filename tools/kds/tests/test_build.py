@@ -14,14 +14,25 @@ _MASTER = Path(__file__).parent / "fixtures/knx_master_min.xml"
 
 
 def test_bundle_matches_schema(
-  tmp_path: Path, application_xml: Path, monkeypatch: pytest.MonkeyPatch
+  tmp_path: Path,
+  application_xml: Path,
+  monkeypatch: pytest.MonkeyPatch,
+  capsys: pytest.CaptureFixture[str],
 ) -> None:
   monkeypatch.chdir(tmp_path)
   app_dir = scaffold(read_application(application_xml), tmp_path, "example")
   assert main(["vocab", "update", str(_MASTER)]) == 0
+  alternate = tmp_path / "alternate.xml"
+  alternate.write_text(application_xml.read_text().replace("ABCD", "EEEE"))
+  capsys.readouterr()
+  assert (
+    main(["fingerprint", str(alternate), "--variant", "example", "--compare", str(application_xml)])
+    == 0
+  )
+  proof = capsys.readouterr().out
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
     file.write(
-      'compatible_build_hashes: {"10": ["EEEE"]}\n'
+      f"compatible_build_hashes: {proof}"
       'includes: [{module: example/button, instances: "1..2", addressing: name_template}]\n'
     )
   module = tmp_path / "modules/example/button"
@@ -67,19 +78,20 @@ def test_bundle_matches_schema(
 
 
 @pytest.mark.parametrize(
-  ("aliases", "rule"),
+  ("version", "build", "rule"),
   [
-    ('{"11": ["EEEE"]}', "R03"),
-    ('{"10": ["ABCD"]}', "R15"),
-    ('{"10": ["EEEE", "EEEE"]}', "R15"),
+    ("11", "EEEE", "R03"),
+    ("10", "ABCD", "R15"),
+    ("10", "EEEE", "R15"),
   ],
 )
 def test_invalid_compatible_builds_prevent_bundle(
-  tmp_path: Path, application_xml: Path, aliases: str, rule: str
+  tmp_path: Path, application_xml: Path, version: str, build: str, rule: str
 ) -> None:
   app_dir = scaffold(read_application(application_xml), tmp_path, "example")
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
-    file.write(f"compatible_build_hashes: {aliases}\n")
+    evidence = {"fingerprint_sha256": "0" * 64, "activation_sha256": "0" * 64}
+    file.write(f"compatible_build_hashes: {json.dumps({version: {build: evidence}})}\n")
   with pytest.raises(ValueError, match=rf"compatible_build_hashes.*{rule}"):
     build_bundle(tmp_path, "2026.12.10")
 
