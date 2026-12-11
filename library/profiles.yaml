@@ -45,3 +45,27 @@ profile_types:
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
         roles: [DR-1]
+  - id: button.light-dimming
+    title: Switch and dim a light
+    description: Configures a key or rocker to send binary switching and relative dimming commands.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles: [DR-1, DR-3]
+  - id: button.blind-control
+    title: Move and stop a blind from a button
+    description: Configures a key or rocker to send blind movement and step or stop commands.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5, DR-6]
+  - id: button.scene-trigger
+    title: Send a scene from a button
+    description: Configures an input to send a scene number or a scene control telegram.
+    requires:
+      - block: XFB-SceneSender
+        roles: [XDR-SceneTrigger]
+  - id: button.value-send
+    title: Send a preset value from a button
+    description: Configures an input to send a selectable preset value.
+    requires:
+      - block: XFB-PresetValueSender
+        roles: [XDR-PresetValue]

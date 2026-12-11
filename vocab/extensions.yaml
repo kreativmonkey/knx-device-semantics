@@ -50,6 +50,16 @@ roles:
     description: Reports the current combined colour channels of a light.
     dpt: [DPST-232-600, DPST-251-600]
     rationale: The standard dimming feedback specifies brightness only.
+  - id: XDR-SceneTrigger
+    name: Scene trigger
+    description: Sends a scene number or scene control command to scene participants.
+    dpt: [DPST-17-1, DPST-18-1]
+    rationale: The standard datapoint types define scene telegrams without a corresponding DatapointRole.
+  - id: XDR-PresetValue
+    name: Preset value command
+    description: Sends a configured value using the datapoint type selected for the input.
+    dpt: [DPST-5-1, DPST-5-5, DPST-5-10, DPST-7-600, DPST-9-1, DPST-9-4, DPST-232-600]
+    rationale: The recipient determines the function of a generic value telegram.
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -83,4 +93,14 @@ blocks:
     roles: [XDR-LightColourCommand, XDR-LightColourStatus]
     rationale: Colour choice is independent of the brightness model in the basic dimming block.
     standard_candidate: FB-Dimming.20Actuator.20Basic
+  - id: XFB-SceneSender
+    name: Scene sender
+    description: Sends scene telegrams to scene participants.
+    roles: [XDR-SceneTrigger]
+    rationale: Scene activation can coordinate endpoints across several standard function blocks.
+  - id: XFB-PresetValueSender
+    name: Preset value sender
+    description: Sends a configured numeric or colour value.
+    roles: [XDR-PresetValue]
+    rationale: Preset values can be used across several standard functions.
 properties: []
