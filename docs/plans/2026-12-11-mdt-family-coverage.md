@@ -64,11 +64,16 @@ profile prerequisite. Each profile only changes its channel mode.
 
 ## Archive verification
 
-The public ETS archives also contain 85 versions outside the latest inventory selection.
-Two were already covered for the owner. The other 83 have fingerprint-only archive entries
-so the published sources can be checked in full. Keep installed canonical fingerprints for
-`0011/12`, `0029/38`, `006C/44`, `006D/44` and `006E/44`. Their compatible public builds
-reproduce the same expanded records.
+The public ETS archives contain 85 versions outside the latest inventory selection.
+Two were already covered for the owner. Of the 83 added from the archives, 54 now share a
+product variant. We checked their shared mappings against expanded fingerprints and
+ETS activation paths. The other 29 retain fingerprint-only coverage under product or
+layout variants. These include the wired binary input at `0023/15` and the RF glass
+controls at `00C9/10` and `00CA/10`, whose older activation guards differ.
+
+The owner builds of `0011/12`, `0029/38`, `006C/44`, `006D/44` and `006E/44`
+remain canonical. Each public alternate matched the owner source's expanded records
+and normalized activation facts.
 
 The current downloads did not contain checklist numbers `0005`, `0006`, `000F`, `0010`,
 `0017`–`0019`, `001F`, `0033`, `0034`, `0037`–`0039`, `004E`, `0060`, `0061`
