@@ -190,6 +190,15 @@ fingerprints distinguish an inactive reference from one with unconditional visib
 The compatible-build check uses the same normalized ETS input and retains evidence for
 assignments, defaults and object sizes.
 
+An expression is a boolean, a leaf such as `["in", "P-7_R-1", [1, 2]]`,
+or a branch such as `["all", [0, 3]]`. Branches reference earlier expression indexes.
+`in` and `not_in` test a set of values. `at_least` and `below` compare against an
+integer threshold. Each ETS module definition stores its local expressions once.
+The placement records bind those selectors to each concrete instance and give that
+instance's visibility guard. A fingerprint `refs` entry addresses a flat ref or a
+placement guard. The bundle table projects module refs into application-relative
+selectors and indexes them by expanded block ID.
+
 A block is active when all its mapped datapoint refs are visible. An authored `when`
 can further constrain the meaning of visible refs. In migrated applications, R20
 rejects authored conditions already implied by the refs' visibility. Include selectors
@@ -201,6 +210,11 @@ parameter values consistent with its settings, prerequisites and native domains.
 The bundle exports the resulting visibility expression per block so consumers can
 evaluate it without the ETS source. Existing fingerprints and authored guards remain
 usable during the family-by-family migration.
+
+Expressions use effective ETS values. Compatibility evidence captures assignments
+and defaults. The validator uses the profile's writes and prerequisites and does
+not simulate ETS assignment execution. The importer continues to report module
+instances in repeat layouts it cannot bound.
 
 ### 6.7 Family feature checklists
 

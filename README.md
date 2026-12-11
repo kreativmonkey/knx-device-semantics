@@ -26,6 +26,13 @@ entry. Its blocks and profiles already contain
 expanded, relative element IDs. Applications come from `devices/`. The fictional
 [worked example](examples/M-FFFF/0001-example) illustrates the source files.
 
+An application's `activation.refs` maps block IDs to expression indexes.
+An absent block ID in that table means the block is inactive. A null
+`activation` identifies an older fingerprint. Evaluate the expression against
+the current ETS parameter values and apply any authored block `when` as an
+additional condition. The [design](docs/specs/2026-12-10-knx-device-semantics-design.md#66-derived-activation)
+defines the expression format.
+
 ## Build and contribute
 
 ```sh
