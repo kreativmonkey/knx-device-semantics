@@ -1,0 +1,13 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure DALI group {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $group-function
+        value: 0
+      - param: $operating-mode
+        value: 0
+    provides: [absolute]
+    verification: inferred

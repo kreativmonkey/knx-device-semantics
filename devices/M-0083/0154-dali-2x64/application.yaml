@@ -1,0 +1,162 @@
+manufacturer: M-0083
+application_number: "0154"
+name: Two-line DALI gateway
+variant: dali-2x64
+versions:
+  - "40"
+includes:
+  - module: mdt/dali-broadcast-root
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-4_R-17, O-1226_R-96]
+      broadcast-enable: [P-16_R-17, P-57_R-58]
+      switch: [O-3_R-16, O-1225_R-95]
+  - module: mdt/dali-broadcast-line-colour
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      rgb-command: [O-5_R-19, O-1227_R-98]
+      selector-1: [P-16_R-17, P-57_R-58]
+      selector-2: [P-17_R-18, P-58_R-59]
+      selector-3: [UP-36_R-19, UP-81_R-60]
+      xy-colour-command: [O-5_R-25, O-1227_R-104]
+      rgbw-command: [O-5_R-26, O-1227_R-105]
+      selector-4: [UP-37_R-20, UP-82_R-61]
+      colour-temperature-command: [O-5_R-18, O-1227_R-97]
+  - module: mdt/dali-line-power
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      active-power: [O-21_R-155, O-1243_R-156]
+      line-metering-mode: [P-22_R-1, P-83_R-10]
+  - module: mdt/dali-line-group
+    instances: "1..16"
+    addressing: module_def
+    alias: mdt/dali-line-1-group
+    module_def: "MD-1_M-2_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-2_R-15
+      operating-mode: "MD-1_M-2_MI-{n}_P-2_R-2"
+      relative: O-2-1_R-12
+      switch: O-2-0_R-11
+      switch-status: O-2-5_R-13
+      switch-status-2: O-2-5_R-8
+      brightness-status: O-2-6_R-14
+      brightness-status-2: O-2-6_R-9
+  - module: mdt/dali-line-group-features
+    instances: "1..16"
+    addressing: module_def
+    alias: mdt/dali-line-1-group-features
+    module_def: "MD-1_M-2_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      rgb-command: O-2-10_R-57
+      colour-mode: "MD-1_M-2_MI-{n}_P-36_R-39"
+      rgb-format: "MD-1_M-2_MI-{n}_UP-45_R-48"
+      xy-colour-command: O-2-10_R-34
+      xy-format: "MD-1_M-2_MI-{n}_UP-38_R-41"
+      rgbw-command: O-2-10_R-36
+      rgbw-format: "MD-1_M-2_MI-{n}_UP-41_R-44"
+      colour-temperature-command: O-2-10_R-26
+      rgb-status: O-2-19_R-56
+      xy-colour-status: O-2-19_R-35
+      rgbw-status: O-2-19_R-37
+      colour-temperature-status: O-2-19_R-27
+      active-power: O-2-27_R-58
+      line-metering-mode: P-22_R-1
+  - module: mdt/dali-line-device
+    instances: "1..64"
+    addressing: module_def
+    alias: mdt/dali-line-1-device
+    module_def: "MD-4_M-3_MI-{n}"
+    instance_bindings:
+      channel: CH-17
+      absolute: O-2-2_R-12
+      device-type: "MD-4_M-3_MI-{n}_P-3_R-3"
+      group-assignment: "MD-4_M-3_MI-{n}_P-2_R-2"
+      operating-mode: "MD-4_M-3_MI-{n}_P-6_R-6"
+      relative: O-2-1_R-11
+      switch: O-2-0_R-10
+      switch-status: O-2-4_R-13
+      switch-status-2: O-2-4_R-1
+      brightness-status: O-2-5_R-14
+      brightness-status-2: O-2-5_R-2
+      relay-switch: O-2-0_R-10
+      relay-switch-status: O-2-4_R-13
+      relay-switch-status-2: O-2-4_R-1
+  - module: mdt/dali-line-device-features
+    instances: "1..64"
+    addressing: module_def
+    alias: mdt/dali-line-1-device-features
+    module_def: "MD-4_M-3_MI-{n}"
+    instance_bindings:
+      channel: CH-17
+      active-power: O-2-10_R-15
+      line-metering-mode: P-22_R-1
+  - module: mdt/dali-line-group
+    instances: "1..16"
+    addressing: module_def
+    alias: mdt/dali-line-2-group
+    module_def: "MD-2_M-1_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-2_R-15
+      operating-mode: "MD-2_M-1_MI-{n}_P-2_R-2"
+      relative: O-2-1_R-12
+      switch: O-2-0_R-11
+      switch-status: O-2-5_R-13
+      switch-status-2: O-2-5_R-8
+      brightness-status: O-2-6_R-14
+      brightness-status-2: O-2-6_R-9
+  - module: mdt/dali-line-group-features
+    instances: "1..16"
+    addressing: module_def
+    alias: mdt/dali-line-2-group-features
+    module_def: "MD-2_M-1_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      rgb-command: O-2-10_R-57
+      colour-mode: "MD-2_M-1_MI-{n}_P-36_R-39"
+      rgb-format: "MD-2_M-1_MI-{n}_UP-45_R-48"
+      xy-colour-command: O-2-10_R-34
+      xy-format: "MD-2_M-1_MI-{n}_UP-38_R-41"
+      rgbw-command: O-2-10_R-36
+      rgbw-format: "MD-2_M-1_MI-{n}_UP-41_R-44"
+      colour-temperature-command: O-2-10_R-26
+      rgb-status: O-2-19_R-56
+      xy-colour-status: O-2-19_R-35
+      rgbw-status: O-2-19_R-37
+      colour-temperature-status: O-2-19_R-27
+      active-power: O-2-27_R-58
+      line-metering-mode: P-83_R-10
+  - module: mdt/dali-line-device
+    instances: "1..64"
+    addressing: module_def
+    alias: mdt/dali-line-2-device
+    module_def: "MD-3_M-4_MI-{n}"
+    instance_bindings:
+      channel: CH-17
+      absolute: O-2-2_R-12
+      device-type: "MD-3_M-4_MI-{n}_P-3_R-3"
+      group-assignment: "MD-3_M-4_MI-{n}_P-2_R-2"
+      operating-mode: "MD-3_M-4_MI-{n}_P-6_R-6"
+      relative: O-2-1_R-11
+      switch: O-2-0_R-10
+      switch-status: O-2-4_R-13
+      switch-status-2: O-2-4_R-1
+      brightness-status: O-2-5_R-14
+      brightness-status-2: O-2-5_R-2
+      relay-switch: O-2-0_R-10
+      relay-switch-status: O-2-4_R-13
+      relay-switch-status-2: O-2-4_R-1
+  - module: mdt/dali-line-device-features
+    instances: "1..64"
+    addressing: module_def
+    alias: mdt/dali-line-2-device-features
+    module_def: "MD-3_M-4_MI-{n}"
+    instance_bindings:
+      channel: CH-17
+      active-power: O-2-10_R-15
+      line-metering-mode: P-83_R-10

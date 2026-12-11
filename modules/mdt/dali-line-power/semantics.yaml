@@ -1,0 +1,11 @@
+verification: inferred
+blocks:
+  - id: active-power
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - param: $line-metering-mode
+          in: [1]
+    datapoints:
+      - com_object: $active-power
+        role: XDR-ActivePower

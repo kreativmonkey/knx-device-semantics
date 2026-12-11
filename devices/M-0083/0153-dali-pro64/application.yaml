@@ -1,0 +1,131 @@
+manufacturer: M-0083
+application_number: "0153"
+name: DALI gateway with individual and group control
+variant: dali-pro64
+versions:
+  - "21"
+includes:
+  - module: mdt/dali-broadcast-root
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-4_R-4
+      broadcast-enable: P-30_R-30
+      switch: O-3_R-3
+  - module: mdt/dali-broadcast-root-features
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      rgb-command: O-5_R-20
+      selector-1: P-30_R-30
+      selector-2: P-3_R-3
+      selector-3: UP-2_R-2
+      xy-colour-command: O-5_R-25
+      selector-4: UP-8_R-12
+      rgbw-command: O-5_R-1100
+      selector-5: UP-193_R-5
+  - module: mdt/dali-line-power
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      active-power: O-29_R-9
+      line-metering-mode: P-73_R-78
+  - module: mdt/dali-pro-group
+    instances: "1..16"
+    addressing: module_def
+    module_def: "MD-2_M-3_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-2_R-14
+      group-function: "MD-2_M-3_MI-{n}_P-1_R-1"
+      operating-mode: "MD-2_M-3_MI-{n}_P-3_R-3"
+      relative: O-2-1_R-11
+      switch: O-2-0_R-10
+      switch-status: O-2-5_R-8
+      switch-status-2: O-2-5_R-12
+      brightness-status: O-2-6_R-9
+      brightness-status-2: O-2-6_R-13
+  - module: mdt/dali-pro-group-features
+    instances: "1..16"
+    addressing: module_def
+    module_def: "MD-2_M-3_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      rgb-command: O-2-10_R-47
+      selector-1: "MD-2_M-3_MI-{n}_P-1_R-1"
+      selector-2: "MD-2_M-3_MI-{n}_P-30_R-33"
+      selector-3: "MD-2_M-3_MI-{n}_UP-44_R-47"
+      xy-colour-command: O-2-10_R-24
+      selector-4: "MD-2_M-3_MI-{n}_UP-37_R-40"
+      rgbw-command: O-2-10_R-26
+      selector-5: "MD-2_M-3_MI-{n}_UP-40_R-43"
+      colour-temperature-command: O-2-11_R-16
+      rgb-status: O-2-22_R-46
+      xy-colour-status: O-2-22_R-25
+      rgbw-status: O-2-22_R-27
+      colour-temperature-status: O-2-23_R-18
+      active-power: O-2-32_R-3
+      selector-6: P-73_R-78
+  - module: mdt/dali-pro-device
+    instances: "1..64"
+    addressing: module_def
+    instance_count_param: P-6_R-6
+    module_def: "MD-1_M-1_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-2_R-9
+      group-assignment: "MD-1_M-1_MI-{n}_P-28_R-28"
+      operating-mode: "MD-1_M-1_MI-{n}_P-31_R-31"
+      device-type: "MD-1_M-1_MI-{n}_P-29_R-29"
+      relative: O-2-1_R-8
+      switch: O-2-0_R-7
+      switch-status: O-2-4_R-10
+      switch-status-2: O-2-4_R-31
+      brightness-status: O-2-5_R-11
+      brightness-status-2: O-2-5_R-32
+      relay-switch: O-2-0_R-7
+      relay-switch-status: O-2-4_R-10
+      relay-switch-status-2: O-2-4_R-31
+  - module: mdt/dali-pro-device-features
+    instances: "1..64"
+    addressing: module_def
+    module_def: "MD-1_M-1_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      rgb-command: O-2-7_R-16
+      group-assignment: "MD-1_M-1_MI-{n}_P-28_R-28"
+      device-type: "MD-1_M-1_MI-{n}_P-29_R-29"
+      colour-format: "MD-1_M-1_MI-{n}_P-16_R-16"
+      xy-colour-command: O-2-7_R-20
+      rgbw-command: O-2-7_R-18
+      colour-temperature-command: O-2-7_R-12
+      rgb-status: O-2-13_R-17
+      xy-colour-status: O-2-13_R-21
+      rgbw-status: O-2-13_R-19
+      colour-temperature-status: O-2-13_R-14
+      active-power: O-2-23_R-42
+      line-metering-mode: P-73_R-78
+      device-metering-enable: "MD-1_M-1_MI-{n}_P-49_R-51"
+  - module: mdt/dali-motion-brightness
+    instances: "1..8"
+    addressing: module_def
+    instance_count_param: P-1_R-1
+    module_def: "MD-3_M-2_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      motion-switch: O-2-0_R-1
+      detector-mode: "MD-3_M-2_MI-{n}_P-10_R-10"
+      motion-output-type: "MD-3_M-2_MI-{n}_P-5_R-5"
+      motion-dimming-value: O-2-0_R-2
+      measured-illuminance: O-2-6_R-4
+  - module: mdt/dali-environment
+    instances: "1..8"
+    addressing: module_def
+    instance_count_param: P-28_R-54
+    module_def: "MD-5_M-5_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      temperature: O-2-0_R-1
+      input-mode: P-80_R-86
+      measurement-type: "MD-5_M-5_MI-{n}_P-1_R-1"
+      humidity: O-2-0_R-2

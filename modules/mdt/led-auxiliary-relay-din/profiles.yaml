@@ -1,0 +1,15 @@
+profiles:
+  - id: switch
+    implements: actuator.switch
+    title: Configure relay output {n}
+    scope:
+      application: true
+    set:
+      - param: $selector-1
+        value: 0
+      - param: $selector-2
+        value: 0
+      - param: $selector-3
+        value: 0
+    provides: [switch]
+    verification: inferred

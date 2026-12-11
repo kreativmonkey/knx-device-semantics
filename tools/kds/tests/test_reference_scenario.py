@@ -232,10 +232,15 @@ def test_gira_dali_colour_requires_its_line_dt8_enable(
 def _assert_channels(
   app: dict[str, Any], functional_block: str, required_roles: set[str], count: int
 ) -> None:
-  blocks = [block for block in app["blocks"] if block["block"] == functional_block]
+  # The reference chain uses the documented configurations. The applications can
+  # also expose inferred modes with different objects and activation conditions.
+  blocks = [
+    block
+    for block in app["blocks"]
+    if block["block"] == functional_block and block["verification"] == "documentation"
+  ]
   assert len(blocks) == count
   ko_ids = {dp["com_object"] for block in blocks for dp in block["datapoints"]}
   assert len(ko_ids) == count * len(required_roles)
   for block in blocks:
     assert {dp["role"] for dp in block["datapoints"]} == required_roles
-    assert block["verification"] == "documentation"

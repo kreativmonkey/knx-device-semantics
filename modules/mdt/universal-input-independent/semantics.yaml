@@ -1,0 +1,92 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $channel
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [0]
+        - param: $selector-3
+          in: [0]
+    datapoints:
+      - com_object: $switch
+        role: DR-1
+  - id: switch-branch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $channel
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $selector-4
+          in: [2]
+        - param: $selector-2
+          in: [0]
+        - param: $selector-3
+          in: [0]
+    datapoints:
+      - com_object: $switch
+        role: DR-1
+  - id: dimming-switch
+    block: FB-Dimming.20Sensor.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [2]
+    datapoints:
+      - com_object: $dimming-switch
+        role: DR-1
+      - com_object: $relative-dimming
+        role: DR-3
+  - id: dimming-switch-branch-2
+    block: FB-Dimming.20Sensor.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-4
+          in: [2]
+        - param: $selector-2
+          in: [2]
+    datapoints:
+      - com_object: $dimming-switch
+        role: DR-1
+      - com_object: $relative-dimming
+        role: DR-3
+  - id: movement
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: $channel
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [3]
+    datapoints:
+      - com_object: $movement
+        role: DR-5
+      - com_object: $step-stop
+        role: DR-6
+  - id: movement-branch-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: $channel
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $selector-4
+          in: [2]
+        - param: $selector-2
+          in: [3]
+    datapoints:
+      - com_object: $movement
+        role: DR-5
+      - com_object: $step-stop
+        role: DR-6

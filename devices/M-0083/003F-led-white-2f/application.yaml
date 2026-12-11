@@ -1,0 +1,87 @@
+manufacturer: M-0083
+application_number: "003F"
+name: Two-output white LED controller
+variant: led-white-2f
+versions:
+  - "28"
+includes:
+  - module: mdt/led-white-dimmer
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-3_R-10003, O-19_R-6]
+      selector-1: [P-1006_R-1006, P-1037_R-1037]
+      selector-2: [P-1014_R-1014, P-4_R-5]
+      absolute-2: [O-3_R-191, O-19_R-193]
+      selector-3: P-1_R-1
+      selector-4: P-5_R-2
+      absolute-3: [O-3_R-476, O-19_R-480]
+      relative: [O-2_R-10002, O-18_R-4]
+      relative-2: [O-2_R-190, O-18_R-192]
+      relative-3: [O-2_R-475, O-18_R-479]
+      switch: [O-0_R-10000, O-16_R-17]
+      switch-2: [O-0_R-208, O-16_R-210]
+      staircase: [O-1_R-10001, O-17_R-33]
+      switch-status: [O-4_R-10004, O-20_R-1]
+      switch-status-2: [O-4_R-209, O-20_R-211]
+      brightness-status: [O-5_R-10005, O-21_R-5]
+      brightness-status-2: [O-5_R-216, O-21_R-217]
+      selector-5: P-28_R-4295
+  - module: mdt/led-parallel-output
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-3_R-149
+      selector-1: P-915_R-777
+      selector-2: P-1014_R-4257
+      absolute-2: O-3_R-478
+      relative: O-2_R-153
+      relative-2: O-2_R-477
+      switch: O-0_R-152
+      staircase: O-1_R-154
+      switch-status: O-4_R-150
+      brightness-status: O-5_R-151
+  - module: mdt/led-central-dimming
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-137_R-10061
+      selector-1: P-1_R-1
+      relative: O-136_R-20
+      switch: O-135_R-10060
+  - module: mdt/led-auxiliary-relay
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch: O-141_R-131
+      selector-1: P-38_R-5184
+      selector-2: P-909_R-2767
+      switch-status: O-142_R-134
+      switch-status-2: O-142_R-132
+  - module: mdt/led-tunable-white-standalone
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-76_R-375
+      selector-1: P-1_R-1
+      selector-2: P-2192_R-10284
+      selector-3: UP-2197_R-3977
+      absolute-2: O-76_R-206
+      relative: O-79_R-381
+      relative-2: O-79_R-207
+      switch: O-64_R-367
+      staircase: O-65_R-197
+      selector-4: P-1014_R-5531
+      switch-status: O-80_R-383
+      brightness-status: O-88_R-227
+      selector-5: P-19_R-19
+  - module: mdt/led-white-colour-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      colour-temperature-command: O-75_R-373
+      selector-1: P-1_R-1
+      selector-2: P-2192_R-10284
+      selector-3: UP-2197_R-3977
+      colour-temperature-status: O-87_R-226
+      selector-4: P-19_R-19

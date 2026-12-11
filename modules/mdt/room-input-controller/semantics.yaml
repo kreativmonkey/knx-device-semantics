@@ -1,0 +1,486 @@
+# The control value refs follow the controller's switching or continuous output mode.
+verification: inferred
+blocks:
+  - id: setpoint-1
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: $setpoint-1
+        role: DR-10
+      - com_object: $hvac-mode-1
+        role: DR-12
+  - id: window-contact-1
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1, 2, 3]
+        - param: $selector-4
+          in: [1]
+        - param: $selector-5
+          in: [0]
+    datapoints:
+      - com_object: $window-contact-1
+        role: DR-13
+  - id: setpoint-2
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-6
+          in: [0]
+        - param: $selector-7
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-2
+        role: DR-10
+      - com_object: $setpoint-3
+        role: DR-10
+      - com_object: $setpoint-4
+        role: DR-10
+      - com_object: $setpoint-5
+        role: DR-10
+  - id: setpoint-2-branch-2
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-8
+          in: [0]
+        - param: $selector-9
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-2
+        role: DR-10
+      - com_object: $setpoint-3
+        role: DR-10
+      - com_object: $setpoint-4
+        role: DR-10
+      - com_object: $setpoint-8
+        role: DR-10
+  - id: setpoint-6
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1, 3]
+        - param: $selector-6
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-6
+        role: DR-10
+  - id: setpoint-7
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1, 3]
+        - param: $selector-10
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-7
+        role: DR-10
+  - id: hvac-mode-2
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1, 3]
+        - param: $selector-11
+          in: [1]
+    datapoints:
+      - com_object: $hvac-mode-2
+        role: DR-12
+  - id: hvac-mode-3
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1, 3]
+        - param: $selector-12
+          in: [1]
+    datapoints:
+      - com_object: $hvac-mode-3
+        role: DR-12
+  - id: setpoint-9
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-8
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-9
+        role: DR-10
+  - id: setpoint-10
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-13
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-10
+        role: DR-10
+  - id: hvac-mode-4
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-14
+          in: [1]
+    datapoints:
+      - com_object: $hvac-mode-4
+        role: DR-12
+  - id: hvac-mode-5
+    block: XFB-HeatingZone
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-15
+          in: [1]
+    datapoints:
+      - com_object: $hvac-mode-5
+        role: DR-12
+  - id: continuous-demand-1
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-16
+          in: [0]
+    datapoints:
+      - com_object: $continuous-demand-1
+        role: DR-11
+  - id: switching-demand-1
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-16
+          in: [1]
+    datapoints:
+      - com_object: $switching-demand-1
+        role: DR-17
+  - id: switching-demand-2
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-16
+          in: [2]
+    datapoints:
+      - com_object: $switching-demand-2
+        role: DR-17
+  - id: continuous-demand-2
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-17
+          in: [0]
+    datapoints:
+      - com_object: $continuous-demand-2
+        role: DR-11
+  - id: switching-demand-3
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-17
+          in: [1]
+    datapoints:
+      - com_object: $switching-demand-3
+        role: DR-17
+  - id: switching-demand-4
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [2]
+        - param: $selector-17
+          in: [2]
+    datapoints:
+      - com_object: $switching-demand-4
+        role: DR-17
+  - id: continuous-demand-3
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [0]
+        - param: $selector-19
+          in: [0]
+    datapoints:
+      - com_object: $continuous-demand-3
+        role: DR-11
+  - id: switching-demand-5
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [0]
+        - param: $selector-19
+          in: [1]
+    datapoints:
+      - com_object: $switching-demand-5
+        role: DR-17
+  - id: switching-demand-6
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [0]
+        - param: $selector-19
+          in: [2]
+    datapoints:
+      - com_object: $switching-demand-6
+        role: DR-17
+  - id: continuous-demand-4
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [1]
+        - param: $selector-20
+          in: [0]
+    datapoints:
+      - com_object: $continuous-demand-4
+        role: DR-11
+  - id: switching-demand-7
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [1]
+        - param: $selector-20
+          in: [1]
+    datapoints:
+      - com_object: $switching-demand-7
+        role: DR-17
+  - id: switching-demand-8
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [1]
+        - param: $selector-20
+          in: [2]
+    datapoints:
+      - com_object: $switching-demand-8
+        role: DR-17
+  - id: continuous-demand-5
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [1]
+        - param: $selector-21
+          in: [0]
+    datapoints:
+      - com_object: $continuous-demand-5
+        role: DR-11
+  - id: switching-demand-9
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [1]
+        - param: $selector-21
+          in: [1]
+    datapoints:
+      - com_object: $switching-demand-9
+        role: DR-17
+  - id: switching-demand-10
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [8]
+        - param: $selector-3
+          in: [3]
+        - param: $selector-18
+          in: [1]
+        - param: $selector-21
+          in: [2]
+    datapoints:
+      - com_object: $switching-demand-10
+        role: DR-17

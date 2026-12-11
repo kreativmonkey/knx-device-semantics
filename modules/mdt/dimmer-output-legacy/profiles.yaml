@@ -1,0 +1,11 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $selector-1
+        value: 2
+    provides: [absolute]
+    verification: inferred

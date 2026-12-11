@@ -45,3 +45,29 @@ profile_types:
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
         roles: [DR-1]
+  - id: actuator.dim
+    title: Set absolute light brightness
+    description: Configures a lighting output that takes a brightness target as a percentage.
+    requires:
+      - block: FB-Dimming.20Actuator.20Basic
+        roles: [DR-14]
+  - id: actuator.heating-switching
+    title: Control a heating valve with a binary command
+    description: Configures a zone to receive an external one-bit heating demand.
+    requires:
+      - block: XFB-HeatingZone
+        roles: [DR-17]
+  - id: actuator.heating-continuous
+    title: Control a heating valve with a percentage command
+    description: Configures a zone to receive a continuous heating demand from an external controller.
+    requires:
+      - block: XFB-HeatingZone
+        roles: [DR-11]
+  - id: actuator.heating-thermostat
+    title: Use an integrated room temperature controller
+    description: Configures a heating zone with an external room temperature and a comfort setpoint.
+    requires:
+      - block: XFB-HeatingZone
+        roles: [DR-9]
+      - block: XFB-HeatingZone
+        roles: [DR-10]

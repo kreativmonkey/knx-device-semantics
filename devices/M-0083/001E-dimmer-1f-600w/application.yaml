@@ -1,0 +1,28 @@
+manufacturer: M-0083
+application_number: "001E"
+name: Single-output 600 W mains dimmer
+variant: dimmer-1f-600w
+versions:
+  - "13"
+includes:
+  - module: mdt/dimmer-central-enabled-switch-value
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      absolute: O-61_R-10061
+      selector-1: P-1000_R-1000
+      switch: O-60_R-10060
+  - module: mdt/dimmer-output-legacy
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      absolute: O-3_R-10100
+      selector-1: P-1192_R-1192
+      relative: O-2_R-10099
+      switch: O-0_R-10097
+      selector-2: P-1200_R-1200
+      staircase: O-1_R-10098
+      switch-status: O-4_R-10101
+      brightness-status: O-5_R-10102

@@ -199,6 +199,39 @@ def test_module_def_resolves_distinct_concrete_instances(tmp_path: Path, module_
   ]
 
 
+def test_nested_module_fingerprint_and_expansion(tmp_path: Path) -> None:
+  xml = Path(__file__).parent / "fixtures/nested-modules.xml"
+  parent = "MD-1_M-1_MI-1"
+  fixed = f"{parent}_SM-1_M-1_MI-1"
+  dynamic = "MD-1_M-2_MI-2_SM-1_M-1_MI-2-1"
+  app = read_application(xml)
+  assert not app.warnings
+  assert len(app.com_objects) == 6
+  repo, entry = _entries(
+    tmp_path,
+    xml,
+    "SM-1_O-2_R-1",
+    addressing="module_def",
+    module_def="$slot",
+    instance_bindings={"slot": [fixed, dynamic]},
+  )
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "SM-1_CH-1"
+  module.profiles.profiles[0].scope.channel = "SM-1_CH-1"
+  fingerprint = entry.fingerprints["10"]
+  assert fingerprint.ko_by_id[f"{parent}_O-1_R-1"].number == 17
+  assert fingerprint.ko_by_id[f"{fixed}_SM-1_O-2_R-1"].number == 19
+  assert fingerprint.ko_by_id[f"{dynamic}_SM-1_O-2_R-1"].number is None
+  assert len(fingerprint.com_objects) == 6
+  assert f"{fixed}_SM-1_P-1_R-1" in fingerprint.param_by_id
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == [
+    f"{fixed}_SM-1_O-2_R-1",
+    f"{dynamic}_SM-1_O-2_R-1",
+  ]
+
+
 def test_module_include_binds_nonconsecutive_slots(tmp_path: Path, module_xml: Path) -> None:
   repo, entry = _entries(
     tmp_path,

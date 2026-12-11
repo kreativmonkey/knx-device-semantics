@@ -1,0 +1,212 @@
+verification: inferred
+blocks:
+  - id: continuous-demand
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [0]
+    datapoints:
+      - com_object: $continuous-demand
+        role: DR-11
+  - id: valve-command
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [0]
+    datapoints:
+      - com_object: $valve-command
+        role: DR-17
+  - id: continuous-demand-2
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [1]
+    datapoints:
+      - com_object: $continuous-demand-2
+        role: DR-11
+  - id: valve-command-2
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [1]
+    datapoints:
+      - com_object: $valve-command-2
+        role: DR-17
+  - id: continuous-demand-3
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [2]
+    datapoints:
+      - com_object: $continuous-demand-3
+        role: DR-11
+  - id: valve-command-3
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [2]
+    datapoints:
+      - com_object: $valve-command-3
+        role: DR-17
+  - id: continuous-demand-4
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [3]
+    datapoints:
+      - com_object: $continuous-demand-4
+        role: DR-11
+      - com_object: $continuous-demand-5
+        role: DR-11
+  - id: valve-command-4
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-4
+          in: [3]
+    datapoints:
+      - com_object: $valve-command-4
+        role: DR-17
+      - com_object: $valve-command-5
+        role: DR-17
+  - id: valve-command-6
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-4
+          in: [0]
+    datapoints:
+      - com_object: $valve-command-6
+        role: DR-17
+  - id: valve-command-7
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-4
+          in: [1]
+    datapoints:
+      - com_object: $valve-command-7
+        role: DR-17
+  - id: valve-command-8
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-4
+          in: [2]
+    datapoints:
+      - com_object: $valve-command-8
+        role: DR-17
+  - id: valve-command-9
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-8]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-4
+          in: [3]
+    datapoints:
+      - com_object: $valve-command-9
+        role: DR-17
+      - com_object: $valve-command-10
+        role: DR-17

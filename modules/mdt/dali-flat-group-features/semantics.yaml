@@ -1,0 +1,48 @@
+verification: inferred
+blocks:
+  - id: rgb-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [0]
+        - param: $selector-2
+          in: [2]
+        - param: $selector-3
+          in: [0]
+    datapoints:
+      - com_object: $rgb-command
+        role: XDR-LightColourCommand
+      - com_object: $rgb-status
+        role: XDR-LightColourStatus
+  - id: rgbw-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [0]
+        - param: $selector-2
+          in: [3]
+        - param: $selector-4
+          in: [0]
+    datapoints:
+      - com_object: $rgbw-command
+        role: XDR-LightColourCommand
+      - com_object: $rgbw-status
+        role: XDR-LightColourStatus
+  - id: colour-temperature-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [0]
+        - param: $selector-2
+          in: [1]
+    datapoints:
+      - com_object: $colour-temperature-command
+        role: XDR-LightColourTemperatureCommand
+      - com_object: $colour-temperature-status
+        role: XDR-LightColourTemperatureStatus

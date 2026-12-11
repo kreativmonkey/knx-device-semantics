@@ -1,0 +1,67 @@
+manufacturer: M-0083
+application_number: "003C"
+name: Four-output analogue lighting controller
+variant: dimmer-rgbw-1-10v
+versions:
+  - "21"
+includes:
+  - module: mdt/dimmer-analogue-central
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-61_R-10061
+      selector-1: P-1_R-1
+      switch: O-60_R-10060
+  - module: mdt/dimmer-analogue-output
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-3_R-10003, O-18_R-10018, O-33_R-10033, O-48_R-10048]
+      selector-1: [P-1006_R-1006, P-1037_R-1037, P-1068_R-1068, P-1099_R-1099]
+      selector-2: [P-1014_R-1014, P-1045_R-1045, P-1076_R-1076, P-1107_R-1107]
+      absolute-2: [O-3_R-67, O-18_R-69, O-33_R-71, O-48_R-73]
+      relative: [O-2_R-10002, O-17_R-10017, O-32_R-10032, O-47_R-10047]
+      relative-2: [O-2_R-66, O-17_R-68, O-32_R-70, O-47_R-72]
+      switch: [O-0_R-10000, O-15_R-10015, O-30_R-10030, O-45_R-10045]
+      staircase: [O-1_R-10001, O-16_R-10016, O-31_R-10031, O-46_R-10046]
+      switch-status: [O-4_R-10004, O-19_R-10019, O-34_R-10034, O-49_R-10049]
+      brightness-status: [O-5_R-10005, O-20_R-10020, O-35_R-10035, O-50_R-10050]
+  - module: mdt/dimmer-colour-brightness
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-68_R-10113
+      selector-1: P-1_R-1
+      relative: O-71_R-33
+      relative-2: O-71_R-34
+      switch: O-63_R-10063
+      switch-2: O-63_R-23
+      switch-status: O-72_R-6
+      switch-status-2: O-72_R-28
+      brightness-status: O-77_R-11
+      selector-2: P-29_R-28
+  - module: mdt/led-primary-colour-feedback
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      brightness-status: [O-35_R-5, O-20_R-4, O-5_R-3]
+      selector-1: P-1_R-1
+      selector-2: P-28_R-29
+      selector-3: P-28_R-713
+  - module: mdt/led-white-colour-feedback
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      brightness-status: O-50_R-27
+      selector-1: P-1_R-1
+      selector-2: P-28_R-713
+  - module: mdt/led-analogue-colour
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      rgb-command: O-64_R-10064
+      selector-1: P-1_R-1
+      rgb-command-2: O-64_R-24
+      rgb-status: O-73_R-7
+      selector-2: P-178_R-114
+      rgb-status-2: O-73_R-29

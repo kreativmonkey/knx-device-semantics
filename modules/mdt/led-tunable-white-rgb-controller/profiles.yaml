@@ -1,0 +1,16 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure tunable white dimming {n}
+    scope:
+      application: true
+    set:
+      - param: $selector-2
+        value: 1
+      - param: $selector-3
+        value: 0
+    provides: [absolute]
+    verification: inferred
+    prerequisites:
+      - param: $selector-1
+        in: [1]

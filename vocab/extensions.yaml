@@ -43,13 +43,23 @@ roles:
   - id: XDR-LightColourCommand
     name: Light colour command
     description: Sets the combined colour channels of a light.
-    dpt: [DPST-232-600, DPST-251-600]
+    dpt: [DPST-232-600, DPST-242-600, DPST-251-600]
     rationale: The standard dimming command specifies brightness only.
   - id: XDR-LightColourStatus
     name: Light colour feedback
     description: Reports the current combined colour channels of a light.
-    dpt: [DPST-232-600, DPST-251-600]
+    dpt: [DPST-232-600, DPST-242-600, DPST-251-600]
     rationale: The standard dimming feedback specifies brightness only.
+  - id: XDR-LightColourTemperatureCommand
+    name: Light colour temperature command
+    description: Sets the light's absolute colour temperature in kelvin.
+    dpt: [DPST-7-600]
+    rationale: The standard dimming value controls brightness. Tunable white uses a separate colour temperature target.
+  - id: XDR-LightColourTemperatureStatus
+    name: Light colour temperature feedback
+    description: Reports the light's absolute colour temperature in kelvin.
+    dpt: [DPST-7-600]
+    rationale: Colour temperature feedback can vary independently of brightness feedback.
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -80,7 +90,12 @@ blocks:
   - id: XFB-ColourActuator
     name: Colour actuator
     description: Controls and reports combined light colour values.
-    roles: [XDR-LightColourCommand, XDR-LightColourStatus]
+    roles: [XDR-LightColourCommand, XDR-LightColourStatus, XDR-LightColourTemperatureCommand, XDR-LightColourTemperatureStatus]
     rationale: Colour choice is independent of the brightness model in the basic dimming block.
     standard_candidate: FB-Dimming.20Actuator.20Basic
+  - id: XFB-HeatingZone
+    name: Heating zone
+    description: Receives a valve demand or uses a room temperature and setpoint to control the valve.
+    roles: [DR-9, DR-10, DR-11, DR-12, DR-13, DR-17]
+    rationale: The standard heating FunctionTypes define these roles but have no corresponding FunctionalBlock.
 properties: []

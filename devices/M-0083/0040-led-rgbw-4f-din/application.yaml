@@ -1,0 +1,283 @@
+manufacturer: M-0083
+application_number: "0040"
+name: DIN-rail RGBW LED controller
+variant: led-rgbw-4f-din
+versions:
+  - "28"
+includes:
+  - module: mdt/led-dimmer-first-output-pair
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-3_R-10003, O-19_R-6]
+      selector-1: [P-1006_R-1006, P-1037_R-1037]
+      selector-2: [P-1014_R-1014, P-4_R-5]
+      absolute-2: [O-3_R-351, O-19_R-357]
+      selector-3: P-1_R-1
+      selector-4: P-891_R-2472
+      selector-5: P-38_R-2758
+      absolute-3: [O-3_R-191, O-19_R-193]
+      absolute-4: [O-3_R-476, O-19_R-480]
+      relative: [O-2_R-10002, O-18_R-4]
+      relative-2: [O-2_R-349, O-18_R-356]
+      relative-3: [O-2_R-190, O-18_R-192]
+      relative-4: [O-2_R-475, O-18_R-479]
+      switch: [O-0_R-10000, O-16_R-17]
+      switch-2: [O-0_R-347, O-16_R-355]
+      switch-3: [O-0_R-208, O-16_R-210]
+      staircase: [O-1_R-10001, O-17_R-33]
+      switch-status: [O-4_R-10004, O-20_R-1]
+      switch-status-2: [O-4_R-353, O-20_R-358]
+      switch-status-3: [O-4_R-209, O-20_R-211]
+      brightness-status: [O-5_R-10005, O-21_R-5]
+      brightness-status-2: [O-5_R-359, O-21_R-361]
+      selector-6: P-28_R-4295
+      brightness-status-3: [O-5_R-216, O-21_R-217]
+  - module: mdt/led-paired-output
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-3_R-149, O-35_R-168]
+      selector-1: [P-915_R-777, P-1347_R-778]
+      selector-2: [P-1014_R-4257, P-15_R-4123]
+      absolute-2: [O-3_R-352, O-35_R-364]
+      selector-3: P-1_R-1
+      selector-4: P-891_R-2472
+      selector-5: P-38_R-2758
+      absolute-3: [O-3_R-478, O-35_R-487]
+      relative: [O-2_R-153, O-34_R-172]
+      relative-2: [O-2_R-350, O-34_R-363]
+      relative-3: [O-2_R-477, O-34_R-485]
+      switch: [O-0_R-152, O-32_R-171]
+      switch-2: [O-0_R-348, O-32_R-362]
+      staircase: [O-1_R-154, O-33_R-173]
+      switch-status: [O-4_R-150, O-36_R-169]
+      switch-status-2: [O-4_R-354, O-36_R-365]
+      brightness-status: [O-5_R-151, O-37_R-170]
+      brightness-status-2: [O-5_R-360, O-37_R-366]
+      selector-6: P-28_R-4295
+  - module: mdt/led-dimmer-second-output-pair
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-35_R-11, O-51_R-38]
+      selector-1: [P-1068_R-3, P-1099_R-1099]
+      selector-2: [P-15_R-42, P-43_R-45]
+      absolute-2: [O-35_R-329, O-51_R-333]
+      selector-3: P-1_R-1
+      selector-4: P-38_R-2758
+      selector-5: P-648_R-5056
+      absolute-3: [O-35_R-482, O-51_R-484]
+      relative: [O-34_R-10, O-50_R-27]
+      relative-2: [O-34_R-328, O-50_R-332]
+      relative-3: [O-34_R-481, O-50_R-483]
+      switch: [O-32_R-14, O-48_R-46]
+      switch-2: [O-32_R-327, O-48_R-331]
+      staircase: [O-33_R-15, O-49_R-51]
+      switch-status: [O-36_R-12, O-52_R-39]
+      switch-status-2: [O-36_R-330, O-52_R-334]
+      brightness-status: [O-37_R-13, O-53_R-42]
+      brightness-status-2: [O-37_R-427, O-53_R-428]
+      selector-6: P-1915_R-5569
+  - module: mdt/led-central-with-white-modes
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-137_R-10061
+      selector-1: P-1_R-1
+      selector-2: P-1099_R-1099
+      selector-3: P-38_R-2758
+      relative: O-136_R-20
+      switch: O-135_R-10060
+  - module: mdt/led-rgbw-brightness
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-70_R-202
+      selector-1: P-1_R-1
+      absolute-2: O-70_R-121
+      relative: O-73_R-205
+      relative-2: O-73_R-124
+      switch: O-64_R-278
+      switch-2: O-64_R-115
+      staircase: O-65_R-284
+      selector-2: P-1014_R-5337
+      staircase-2: O-65_R-116
+      selector-3: P-1014_R-1014
+      switch-status: O-80_R-223
+      switch-status-2: O-80_R-131
+      brightness-status: O-85_R-222
+      selector-4: P-29_R-5830
+      brightness-status-2: O-85_R-136
+      selector-5: P-29_R-28
+  - module: mdt/led-rgb-subchannel-with-rgb-mode
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      absolute: [O-35_R-195, O-19_R-277, O-3_R-275]
+      selector-1: P-1_R-1
+      selector-2: P-891_R-4459
+      absolute-2: [O-35_R-108, O-19_R-103, O-3_R-48]
+      selector-3: P-891_R-2735
+      relative: [O-34_R-194, O-18_R-276, O-2_R-274]
+      relative-2: [O-34_R-107, O-18_R-102, O-2_R-47]
+      switch: [O-32_R-212, O-16_R-282, O-0_R-280]
+      switch-2: [O-32_R-106, O-16_R-101, O-0_R-72]
+      switch-status: [O-36_R-213, O-20_R-283, O-4_R-281]
+      switch-status-2: [O-36_R-109, O-20_R-104, O-4_R-73]
+      brightness-status: [O-37_R-218, O-21_R-286, O-5_R-285]
+      selector-4: P-28_R-5829
+      brightness-status-2: [O-37_R-110, O-21_R-105, O-5_R-3]
+      selector-5: P-28_R-713
+  - module: mdt/led-rgbw-white-subchannel
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-51_R-113
+      selector-1: P-1_R-1
+      selector-2: P-891_R-2735
+      relative: O-50_R-112
+      switch: O-48_R-111
+      switch-status: O-52_R-335
+      brightness-status: O-53_R-114
+      selector-3: P-28_R-713
+  - module: mdt/led-auxiliary-relay-din
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch: O-141_R-19
+      selector-1: P-2083_R-5131
+      selector-2: P-2085_R-5184
+      selector-3: P-909_R-2767
+      switch-status: O-142_R-290
+      switch-status-2: O-142_R-61
+  - module: mdt/dimmer-tunable-white
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-76_R-296
+      selector-1: P-1_R-1
+      selector-2: P-1300_R-3938
+      selector-3: P-2192_R-10284
+      selector-4: UP-2196_R-10339
+      absolute-2: O-76_R-127
+      selector-5: P-1300_R-3935
+      selector-6: UP-2196_R-10340
+      absolute-3: O-76_R-375
+      selector-7: P-38_R-2758
+      selector-8: UP-2197_R-3977
+      absolute-4: O-76_R-206
+      relative: O-79_R-219
+      relative-2: O-79_R-196
+      relative-3: O-79_R-381
+      relative-4: O-79_R-299
+      relative-5: O-79_R-130
+      relative-6: O-79_R-207
+      staircase: O-65_R-197
+      selector-9: P-1014_R-5531
+      brightness-status: O-88_R-289
+      selector-10: P-19_R-5832
+      brightness-status-2: O-88_R-247
+      selector-11: P-19_R-4419
+      brightness-status-3: O-88_R-227
+      selector-12: P-19_R-19
+  - module: mdt/led-tunable-white-primary-output
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-76_R-269
+      selector-1: P-1_R-1
+      selector-2: P-2192_R-10284
+      selector-3: P-38_R-2758
+      absolute-2: O-76_R-40
+      selector-4: UP-2197_R-3977
+      absolute-3: O-76_R-376
+      relative: O-79_R-324
+      relative-2: O-79_R-41
+      relative-3: O-79_R-382
+      switch: O-64_R-367
+      staircase: O-65_R-198
+      selector-5: P-1014_R-5531
+      switch-status: O-80_R-383
+      brightness-status: O-88_R-390
+      selector-6: P-19_R-19
+  - module: mdt/led-tunable-white-secondary-output
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-102_R-412
+      selector-1: P-1_R-1
+      selector-2: P-38_R-2758
+      selector-3: P-2192_R-5588
+      absolute-2: O-102_R-431
+      selector-4: P-1942_R-5589
+      absolute-3: O-102_R-425
+      relative: O-105_R-416
+      relative-2: O-105_R-432
+      relative-3: O-105_R-430
+      switch: O-98_R-405
+      staircase: O-99_R-369
+      selector-5: P-1928_R-5577
+      switch-status: O-106_R-370
+      brightness-status: O-109_R-409
+      selector-6: P-1916_R-5570
+  - module: mdt/led-rgbw-and-colour-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      colour-temperature-command: O-75_R-126
+      selector-1: P-1_R-1
+      selector-2: P-1300_R-3935
+      selector-3: P-2192_R-10284
+      selector-4: UP-2196_R-10340
+      colour-temperature-command-2: O-75_R-295
+      selector-5: P-1300_R-3938
+      selector-6: UP-2196_R-10339
+      colour-temperature-command-3: O-75_R-373
+      selector-7: P-38_R-2758
+      selector-8: UP-2197_R-3977
+      colour-temperature-command-4: O-75_R-374
+      colour-temperature-command-5: O-75_R-265
+      colour-temperature-command-6: O-94_R-339
+      selector-9: P-307_R-668
+      selector-10: UP-321_R-698
+      colour-temperature-command-7: O-94_R-343
+      selector-11: P-307_R-5881
+      selector-12: UP-321_R-5890
+      colour-temperature-command-8: O-95_R-341
+      selector-13: P-332_R-786
+      selector-14: UP-1372_R-794
+      colour-temperature-command-9: O-95_R-345
+      selector-15: P-332_R-5882
+      selector-16: UP-1372_R-5936
+      colour-temperature-command-10: O-101_R-411
+      selector-17: P-2192_R-5588
+      colour-temperature-command-11: O-101_R-424
+      selector-18: P-1942_R-5589
+      colour-temperature-command-12: O-115_R-434
+      selector-19: P-1933_R-5578
+      selector-20: UP-1962_R-5600
+      colour-temperature-command-13: O-116_R-442
+      selector-21: P-1943_R-5582
+      selector-22: UP-1969_R-5624
+      colour-temperature-status: O-87_R-226
+      selector-23: P-19_R-19
+      colour-temperature-status-2: O-87_R-246
+      selector-24: P-19_R-4419
+      colour-temperature-status-3: O-87_R-288
+      selector-25: P-19_R-5832
+      colour-temperature-status-4: O-87_R-388
+      colour-temperature-status-5: O-108_R-408
+      selector-26: P-1916_R-5570
+      rgb-command: O-66_R-141
+      selector-27: UP-2070_R-2420
+      rgb-command-2: O-66_R-321
+      selector-28: UP-2071_R-2447
+      rgb-status: O-81_R-140
+      selector-29: P-178_R-114
+      rgb-status-2: O-81_R-322
+      selector-30: P-178_R-5831
+      rgbw-command: O-66_R-117
+      rgbw-command-2: O-66_R-470
+      rgbw-status: O-81_R-132
+      rgbw-status-2: O-81_R-471

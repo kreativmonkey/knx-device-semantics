@@ -1,0 +1,394 @@
+# Separate RGB and RGBW refs select the corresponding colour transport.
+verification: inferred
+blocks:
+  - id: colour-temperature-command
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-command
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-branch-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-4
+          in: [2]
+    datapoints:
+      - com_object: $colour-temperature-command
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-5
+          in: [1]
+        - param: $selector-3
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-command-2
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-2-branch-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-5
+          in: [1]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-6
+          in: [2]
+    datapoints:
+      - com_object: $colour-temperature-command-2
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-3
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-7
+          in: [1, 2]
+    datapoints:
+      - com_object: $colour-temperature-command-3
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-3-branch-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-8
+          in: [2]
+        - param: $selector-7
+          in: [1, 2]
+    datapoints:
+      - com_object: $colour-temperature-command-3
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-4
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-3
+          in: [1]
+        - param: $selector-8
+          in: [2]
+        - param: $selector-7
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-command-4
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-5
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-3
+          in: [0]
+        - param: $selector-7
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-command-5
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-6
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-9
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-10
+          in: [72]
+    datapoints:
+      - com_object: $colour-temperature-command-6
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-7
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-11
+          in: [3]
+        - param: $selector-5
+          in: [1]
+        - param: $selector-12
+          in: [72]
+    datapoints:
+      - com_object: $colour-temperature-command-7
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-8
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-13
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-14
+          in: [72]
+    datapoints:
+      - com_object: $colour-temperature-command-8
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-9
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-15
+          in: [3]
+        - param: $selector-5
+          in: [1]
+        - param: $selector-16
+          in: [72]
+    datapoints:
+      - com_object: $colour-temperature-command-9
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-10
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-7
+          in: [0]
+        - param: $selector-17
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-command-10
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-11
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-7
+          in: [0]
+        - param: $selector-17
+          in: [1]
+        - param: $selector-18
+          in: [2]
+    datapoints:
+      - com_object: $colour-temperature-command-11
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-12
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-7
+          in: [0]
+        - param: $selector-19
+          in: [3]
+        - param: $selector-20
+          in: [72]
+    datapoints:
+      - com_object: $colour-temperature-command-12
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-13
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-7
+          in: [0]
+        - param: $selector-21
+          in: [3]
+        - param: $selector-22
+          in: [72]
+    datapoints:
+      - com_object: $colour-temperature-command-13
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-status
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-23
+          in: [2, 3]
+        - param: $selector-7
+          in: [1, 2]
+    datapoints:
+      - com_object: $colour-temperature-status
+        role: XDR-LightColourTemperatureStatus
+  - id: colour-temperature-status-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-24
+          in: [2, 3]
+    datapoints:
+      - com_object: $colour-temperature-status-2
+        role: XDR-LightColourTemperatureStatus
+  - id: colour-temperature-status-3
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-5
+          in: [1]
+        - param: $selector-25
+          in: [2, 3]
+    datapoints:
+      - com_object: $colour-temperature-status-3
+        role: XDR-LightColourTemperatureStatus
+  - id: colour-temperature-status-4
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-23
+          in: [2, 3]
+        - param: $selector-7
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-status-4
+        role: XDR-LightColourTemperatureStatus
+  - id: colour-temperature-status-5
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-7
+          in: [0]
+        - param: $selector-26
+          in: [2, 3]
+    datapoints:
+      - com_object: $colour-temperature-status-5
+        role: XDR-LightColourTemperatureStatus
+  - id: rgb-command
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-27
+          in: [0]
+    datapoints:
+      - com_object: $rgb-command
+        role: XDR-LightColourCommand
+  - id: rgb-command-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-28
+          in: [0]
+    datapoints:
+      - com_object: $rgb-command-2
+        role: XDR-LightColourCommand
+  - id: rgb-status
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-27
+          in: [0]
+        - param: $selector-29
+          in: [2]
+    datapoints:
+      - com_object: $rgb-status
+        role: XDR-LightColourStatus
+  - id: rgb-status-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-28
+          in: [0]
+        - param: $selector-30
+          in: [2]
+    datapoints:
+      - com_object: $rgb-status-2
+        role: XDR-LightColourStatus
+  - id: rgbw-command
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-27
+          in: [1]
+    datapoints:
+      - com_object: $rgbw-command
+        role: XDR-LightColourCommand
+  - id: rgbw-command-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-28
+          in: [1]
+    datapoints:
+      - com_object: $rgbw-command-2
+        role: XDR-LightColourCommand
+  - id: rgbw-status
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [2]
+        - param: $selector-27
+          in: [1]
+        - param: $selector-29
+          in: [2]
+    datapoints:
+      - com_object: $rgbw-status
+        role: XDR-LightColourStatus
+  - id: rgbw-status-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+        - param: $selector-28
+          in: [1]
+        - param: $selector-30
+          in: [2]
+    datapoints:
+      - com_object: $rgbw-status-2
+        role: XDR-LightColourStatus

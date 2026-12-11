@@ -1,0 +1,92 @@
+manufacturer: M-0083
+application_number: "013F"
+name: Two-output constant-current LED dimmer
+variant: led-constant-current-2f
+versions:
+  - "31"
+includes:
+  - module: mdt/led-central-dimming
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      absolute: O-70_R-10061
+      selector-1: P-1_R-3
+      relative: O-69_R-20
+      switch: O-68_R-10060
+  - module: mdt/led-tunable-white-constant-current
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      absolute: O-36_R-375
+      selector-1: P-1_R-3
+      selector-2: P-2192_R-1112
+      selector-3: P-2197_R-1115
+      absolute-2: O-36_R-206
+      relative: O-39_R-381
+      relative-2: O-39_R-207
+      switch: O-32_R-367
+      staircase: O-33_R-197
+      selector-4: P-1014_R-1009
+      switch-status: O-40_R-383
+      brightness-status: O-43_R-227
+      selector-5: P-19_R-1063
+  - module: mdt/led-tunable-white-subchannel
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      absolute: [O-3_R-7, O-19_R-11]
+      selector-1: P-1_R-3
+      selector-2: P-5_R-1052
+      relative: [O-2_R-6, O-18_R-10]
+      switch: [O-0_R-5, O-16_R-9]
+      switch-status: [O-4_R-8, O-20_R-12]
+      selector-3: P-28_R-1062
+      brightness-status: [O-5_R-3, O-21_R-4]
+  - module: mdt/led-constant-current-output
+    instances: "1..1"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-1
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-3_R-5
+      selector-1: P-1_R-3
+      selector-2: P-1006_R-5
+      selector-3: MD-1_M-1_MI-1_P-3_R-3
+      absolute-2: O-2-3_R-8
+      relative: O-2-2_R-4
+      relative-2: O-2-2_R-7
+      switch: O-2-0_R-3
+      staircase: O-2-1_R-6
+      switch-status: O-2-4_R-1
+      brightness-status: O-2-5_R-2
+  - module: mdt/led-constant-current-secondary-output
+    instances: "1..1"
+    addressing: module_def
+    module_def: MD-1_M-2_MI-1
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-3_R-5
+      selector-1: P-1_R-3
+      selector-2: UP-44_R-13
+      selector-3: P-1037_R-9
+      selector-4: MD-1_M-2_MI-1_P-3_R-3
+      absolute-2: O-2-3_R-8
+      relative: O-2-2_R-4
+      relative-2: O-2-2_R-7
+      switch: O-2-0_R-3
+      staircase: O-2-1_R-6
+      switch-status: O-2-4_R-1
+      brightness-status: O-2-5_R-2
+  - module: mdt/led-constant-current-colour-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      colour-temperature-command: O-35_R-373
+      selector-1: P-1_R-3
+      selector-2: P-2192_R-1112
+      selector-3: P-2197_R-1115
+      colour-temperature-status: O-42_R-226
+      selector-4: P-19_R-1063
