@@ -20,10 +20,10 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-33, O-0_R-10020, O-0_R-10021, O-0_R-10022, O-0_R-11000, O-0_R-11001,
-            O-0_R-11002, O-0_R-11003, O-2_R-10023, O-2_R-10024, O-2_R-10025, O-5_R-35, O-5_R-10026,
-            O-5_R-10027, O-5_R-10028, O-5_R-11028, O-5_R-11029, O-5_R-11030, O-5_R-11031,
-            O-7_R-10029, O-7_R-10030, O-7_R-10031, O-0_R-13]
+      object-1: [O-0_R-33, O-0_R-10020, O-0_R-10021, O-0_R-10022, O-0_R-11000, O-0_R-11001, O-0_R-11002,
+            O-0_R-11003, O-2_R-10023, O-2_R-10024, O-2_R-10025, O-5_R-35, O-5_R-10026, O-5_R-10027,
+            O-5_R-10028, O-5_R-11028, O-5_R-11029, O-5_R-11030, O-5_R-11031, O-7_R-10029, O-7_R-10030,
+            O-7_R-10031, O-0_R-13]
   - module: mdt/binary-input
     alias: mdt/raw-button-input
     blocks: [raw-button-input]
@@ -58,7 +58,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-1_R-32, O-1_R-11011, O-1_R-11012, O-1_R-11013, O-2_R-11010, O-3_R-11024, O-6_R-34,
-        O-6_R-11039, O-6_R-11040, O-6_R-11041, O-7_R-11038, O-8_R-11052]
+            O-6_R-11039, O-6_R-11040, O-6_R-11041, O-7_R-11038, O-8_R-11052]
   - module: mdt/binary-input
     alias: mdt/forced-switch-sender
     blocks: [forced-switch-sender]
@@ -106,9 +106,10 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11020, O-4_R-11021, O-4_R-11022,
-            O-4_R-11023, O-9_R-11046, O-9_R-11047, O-9_R-11048, O-9_R-11049, O-9_R-11050,
-            O-9_R-11051]
+      object-1:
+        - O-4_R-10002
+        - {first: O-4_R-11018, count: 6, stride: [0, 1]}
+        - {first: O-9_R-11046, count: 6, stride: [0, 1]}
 family: binary-input
 derived_activation: true
 coverage:

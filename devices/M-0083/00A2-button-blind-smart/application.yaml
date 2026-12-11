@@ -30,8 +30,8 @@ includes:
     instance_bindings:
       channel: CH-2
       object-1: [O-45_R-112, O-45_R-113, O-50_R-120, O-50_R-121, O-55_R-137, O-55_R-138, O-60_R-154,
-            O-60_R-155, O-65_R-162, O-65_R-184, O-70_R-191, O-70_R-192, O-75_R-199, O-75_R-200,
-            O-80_R-207, O-80_R-208]
+            O-60_R-155, O-65_R-162, O-65_R-184, O-70_R-191, O-70_R-192, O-75_R-199, O-75_R-200, O-80_R-207,
+            O-80_R-208]
   - module: mdt/wired-push-button
     alias: mdt/blind-key-4
     blocks: [blind-key-4]
@@ -75,16 +75,16 @@ includes:
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      mode-1: [P-217_R-1218, P-226_R-1233, P-233_R-1394, P-235_R-1409]
-      object-1: [O-15_R-39, O-17_R-47, O-20_R-66, O-22_R-74]
+      mode-1: &id001 [P-217_R-1218, P-226_R-1233, P-233_R-1394, P-235_R-1409]
+      object-1: &id002 [O-15_R-39, O-17_R-47, O-20_R-66, O-22_R-74]
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-2
     blocks: [switch-key-mode-2]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      mode-1: [P-217_R-1218, P-226_R-1233, P-233_R-1394, P-235_R-1409]
-      object-1: [O-15_R-39, O-17_R-47, O-20_R-66, O-22_R-74]
+      mode-1: *id001
+      object-1: *id002
   - module: mdt/wired-push-button
     alias: mdt/dim-key-3
     blocks: [dim-key-3]
@@ -124,8 +124,8 @@ includes:
     instances: "1..12"
     addressing: name_template
     instance_bindings:
-      object-1: [O-15_R-62, O-15_R-63, O-15_R-42, O-17_R-50, O-15_R-43, O-17_R-51, O-20_R-89,
-            O-20_R-90, O-20_R-69, O-22_R-77, O-20_R-70, O-22_R-78]
+      object-1: [O-15_R-62, O-15_R-63, O-15_R-42, O-17_R-50, O-15_R-43, O-17_R-51, O-20_R-89, O-20_R-90,
+            O-20_R-69, O-22_R-77, O-20_R-70, O-22_R-78]
   - module: mdt/wired-push-button
     alias: mdt/blind-key-7
     blocks: [blind-key-7]

@@ -63,8 +63,8 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
-      object: [O-0_R-69, O-15_R-87, O-30_R-105]
+      channel: &id001 [CH-1, CH-2, CH-3]
+      object: &id002 [O-0_R-69, O-15_R-87, O-30_R-105]
       mode-1: P-15_R-4
   - module: mdt/presence-detector
     alias: mdt/switch-4
@@ -72,8 +72,8 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
-      object: [O-0_R-69, O-15_R-87, O-30_R-105]
+      channel: *id001
+      object: *id002
       mode-1: P-15_R-4
       mode-2: [P-50_R-461, P-386_R-733, P-459_R-989]
   - module: mdt/presence-detector
@@ -82,7 +82,7 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
+      channel: *id001
       object: [O-0_R-71, O-15_R-89, O-30_R-107]
   - module: mdt/presence-detector
     alias: mdt/switch
@@ -91,15 +91,15 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3]
-      object: [O-0_R-176, O-1_R-70, O-2_R-74, O-15_R-177, O-16_R-88, O-17_R-92, O-30_R-178,
-            O-31_R-106, O-32_R-110]
+      object: [O-0_R-176, O-1_R-70, O-2_R-74, O-15_R-177, O-16_R-88, O-17_R-92, O-30_R-178, O-31_R-106,
+            O-32_R-110]
   - module: mdt/presence-detector
     alias: mdt/switch-status
     blocks: [switch-status]
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
+      channel: *id001
       object: [O-6_R-60, O-21_R-78, O-36_R-96]
   - module: mdt/presence-detector
     alias: mdt/scene-trigger-2
@@ -107,7 +107,7 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
+      channel: *id001
       object: [O-0_R-73, O-15_R-91, O-30_R-109]
   - module: mdt/presence-detector
     alias: mdt/external-motion-2
@@ -115,7 +115,7 @@ includes:
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3, CH-4]
+      channel: &id003 [CH-1, CH-2, CH-3, CH-4]
       object: [O-5_R-59, O-20_R-77, O-35_R-95, O-65_R-113]
   - module: mdt/presence-detector
     alias: mdt/function-lock
@@ -123,7 +123,9 @@ includes:
     instances: "1..13"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-4, CH-4, CH-4, CH-5]
+      channel:
+        - {first: CH-1, count: 4, stride: [1], repeat: 3}
+        - CH-5
       object: [O-7_R-61, O-8_R-67, O-9_R-68, O-22_R-79, O-23_R-85, O-24_R-86, O-37_R-97, O-38_R-103,
             O-39_R-104, O-67_R-115, O-68_R-121, O-69_R-122, O-83_R-130]
   - module: mdt/presence-detector
@@ -132,7 +134,7 @@ includes:
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3, CH-4]
+      channel: *id003
       object: [O-8_R-66, O-23_R-84, O-38_R-102, O-68_R-120]
   - module: mdt/presence-detector
     alias: mdt/detection-alarm-2

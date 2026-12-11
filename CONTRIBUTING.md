@@ -81,12 +81,19 @@ records and normalized ETS activation facts, and prints the evidence for the ver
 hash. Add that evidence to `compatible_build_hashes`. Check each source with `--check` and repeat
 the comparison after replacing the canonical fingerprint. [Firmware instructions](AGENTS.md#extend-firmware-coverage)
 
-For reuse across native ETS module instances, select the exact instance path, including any
-nested submodule segments. Use `$key` bindings for slots, channels, object refs or
-application parameters. List bindings follow the include's instance range. Use
-`activation_conditions` for hardware or layout settings that control ETS visibility, and
-`profile_prerequisites` for preset-only checks. An `instance_count_param` adds a
-per-instance visibility condition and a prerequisite that preserves the user's count. [Module instructions](AGENTS.md#reuse-a-module)
+For native ETS module instances, select the ModuleDef or slot and bind local KO and
+parameter refs. For regular flat IDs, bind a series with its first ref, count and
+numeric stride. Use explicit selectors for irregular entries and review the R23 count
+during validation. Repeated profiles can share a preset definition and supply an instance
+and native settings per row. [Module and profile syntax](AGENTS.md#reuse-a-module)
+
+Use `activation_conditions` for hardware or layout visibility in legacy mappings
+and `profile_prerequisites` for preset-only checks. An `instance_count_param` applies
+to a module instance and preserves the user's count when a profile is applied.
+
+`kds build` writes `dist/knx-device-semantics.json.gz`. The 2.0 bundle shares
+templates across applications. Its Python reader expands the same application view
+as format 1.2. [Release reader](README.md#use-the-release-bundle)
 
 Review R05 by separating missing ETS typing from a declared subtype difference. A sourced
 equivalence applies within the listed semantics file or local block and only to its

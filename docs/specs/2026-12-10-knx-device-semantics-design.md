@@ -166,15 +166,58 @@ checks that the conjunction of prerequisites has a value in each native paramete
 
 Generic profile types in `library/profiles.yaml` define what a consumer can offer independently of the device: `id` (dotted, e.g. `button.short-switch-long-blind`, `actuator.switch`, `blind.with-slats`), English `title` (+ optional `translations`), and the blocks/roles a device profile implementing it must provide (e.g. a light-switching sensor block with DR-1 and a sunblind sensor block with DR-5 and DR-6). The validator checks every device profile against its type. This lets a simple UI list "what can this button do" the same way for every manufacturer.
 
+A source file can define shared `presets` and use them from individual profile
+rows. The definition supplies the title, profile type and verification. Each row
+supplies native parameter values, scope, prerequisites and applicable versions.
+For a module preset, the row can name the instance ordinal and derive the provided
+block ID from the definition. The source loader expands each row to a full profile
+before checking settings or scope.
+
+Module includes select native ModuleDefs and slots and bind local ETS refs. Flat
+layouts use regular numeric series with the format-2 fingerprint's stride arithmetic.
+A series starts at `first` and advances each numeric token by the corresponding
+`stride` for up to `count` offsets. `skip` and `repeat` handle gaps and repeated
+values. Ordered slot groups combine native slot selectors and a short list of
+relative refs. A binding can mix regular series with literal exceptions. Expansion
+looks up all resulting identifiers in the full or subset fingerprint for the
+version. R23 displays the number of literal exceptions in each application.
+
 ### 6.5 Release bundle
-`kds build` compiles everything into `dist/knx-device-semantics.json` (plus a JSON Schema): vocabulary, and per application (keyed `manufacturer + application_number + version`) the expanded blocks and profiles with relative IDs. It carries `bundle_version` (semver of the format) and `data_version` (date-based). Consumers pin a release; the YAML source format may change without breaking them.
 
-Bundle format 1.1.0 keeps the canonical `hash` and adds a per-application
-`compatible_build_hashes` list scoped to the entry's version. Consumers accept a
-local build if its hash equals the canonical hash or appears in that list.
+`kds build` produces `dist/knx-device-semantics.json.gz` with deterministic gzip
+metadata. The JSON payload specifies `bundle_version` and the date-based
+`data_version`. Validate the payload against the schema published with the release.
+[Bundle JSON Schema](../../schema/bundle.schema.json)
 
-Bundle format 1.2.0 adds block activation and family coverage. Each application entry
-can identify its family and publishes the review for its firmware version.
+Format 2.0 keeps `vocabulary`, `library` and `families` once. Each application's
+identity is the triple of manufacturer, application number and version. Accept a
+local build when it equals the application's `hash` or appears in its
+`compatible_build_hashes`. An application also carries its family and per-feature
+coverage when available.
+
+`block_templates` and `profile_templates` are ordered global tables. A block
+template contains a typed block and its derived activation, with local slot
+references in place of concrete IDs. A profile template contains a typed profile
+with slots for its identity, title, scope channel, parameter refs and provided block
+IDs. Typed KO references, channels, parameter mappings and authored guards on a
+block use the same local slots. A string slot `@0` addresses the first binding in
+an instance row. A template's integer profile scope instance is the corresponding
+one-based slot position. Static roles, function types, verification and profile
+values live in the templates.
+
+An application's `blocks` and `profiles` are ordered instance tables. Each row
+holds a zero-based template index and a vector of zero-based indexes into the
+application's `bindings` strings. A persisted template activation is a normal
+activation table with the empty ref key for its single block. An empty table
+represents an inactive block. `has_activation` records whether the old application
+view had an activation table.
+
+Consumers migrating from 1.x can pass the release gzip file to
+`kds.bundle.load(path)`. The reader substitutes the bindings, rebuilds each
+application's activation index and returns the expanded 1.2 application view.
+It also reads plain 1.x JSON. Consumers implementing their own reader can resolve
+the ordered templates and rows directly using the published schema. Release tags
+pin the format and the catalog data, so the editable YAML can evolve independently.
 
 ### 6.6 Derived activation
 
@@ -197,7 +240,7 @@ or a branch such as `["all", [0, 3]]`. Branches reference earlier expression ind
 integer threshold. Each ETS module definition stores its local expressions once.
 The placement records bind those selectors to each concrete instance and give that
 instance's visibility guard. A fingerprint `refs` entry addresses a flat ref or a
-placement guard. The bundle table projects module refs into application-relative
+placement guard. The expanded bundle view projects module refs into application-relative
 selectors and indexes them by expanded block ID.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`

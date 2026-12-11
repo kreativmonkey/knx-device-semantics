@@ -1,964 +1,525 @@
+presets:
+  diagnostics-monitor-active-binary:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 1
+    verification: inferred
+  diagnostics-monitor-active-binary-2:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 2
+    verification: inferred
+  diagnostics-monitor-active-binary-3:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 3
+    verification: inferred
+  diagnostics-monitor-active-binary-4:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 4
+    verification: inferred
+  diagnostics-monitor-active-binary-5:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 5
+    verification: inferred
+  diagnostics-monitor-active-binary-6:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 6
+    verification: inferred
+  diagnostics-monitor-active-binary-7:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 7
+    verification: inferred
+  diagnostics-monitor-active-binary-8:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 8
+    verification: inferred
+  diagnostics-monitor-active-binary-9:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 9
+    verification: inferred
+  diagnostics-monitor-active-binary-10:
+    implements: diagnostics.monitor-active-binary
+    title: Monitor a binary group address 10
+    verification: inferred
 profiles:
   - id: logic-monitor-group-1-1-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 1
-    scope: {channel: MD-2_M-2_MI-1_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 1}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-1_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-1_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary
+    scope: MD-2_M-2_MI-1_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#1/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#1/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-1_UP-1_R-1: 2, MD-2_M-2_MI-1_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 1}]
   - id: logic-monitor-group-1-2-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 2
-    scope: {channel: MD-2_M-2_MI-2_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 2}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-2_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-2_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-2
+    scope: MD-2_M-2_MI-2_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#2/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#2/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-2_UP-1_R-1: 2, MD-2_M-2_MI-2_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 2}]
   - id: logic-monitor-group-1-3-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 3
-    scope: {channel: MD-2_M-2_MI-3_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 3}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-3_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-3_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-3
+    scope: MD-2_M-2_MI-3_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#3/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#3/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-3_UP-1_R-1: 2, MD-2_M-2_MI-3_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 3}]
   - id: logic-monitor-group-1-4-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 4
-    scope: {channel: MD-2_M-2_MI-4_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 4}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-4_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-4_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-4
+    scope: MD-2_M-2_MI-4_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#4/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#4/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-4_UP-1_R-1: 2, MD-2_M-2_MI-4_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 4}]
   - id: logic-monitor-group-1-5-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 5
-    scope: {channel: MD-2_M-2_MI-5_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 5}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-5_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-5_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-5
+    scope: MD-2_M-2_MI-5_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#5/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#5/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-5_UP-1_R-1: 2, MD-2_M-2_MI-5_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 5}]
   - id: logic-monitor-group-1-6-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 6
-    scope: {channel: MD-2_M-2_MI-6_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 6}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-6_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-6_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-6
+    scope: MD-2_M-2_MI-6_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#6/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#6/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-6_UP-1_R-1: 2, MD-2_M-2_MI-6_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 6}]
   - id: logic-monitor-group-1-7-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 7
-    scope: {channel: MD-2_M-2_MI-7_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 7}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-7_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-7_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-7
+    scope: MD-2_M-2_MI-7_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#7/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#7/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-7_UP-1_R-1: 2, MD-2_M-2_MI-7_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 7}]
   - id: logic-monitor-group-1-8-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 8
-    scope: {channel: MD-2_M-2_MI-8_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 8}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-8_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-8_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-8
+    scope: MD-2_M-2_MI-8_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#8/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#8/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-8_UP-1_R-1: 2, MD-2_M-2_MI-8_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 8}]
   - id: logic-monitor-group-1-9-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 9
-    scope: {channel: MD-2_M-2_MI-9_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 9}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-9_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-9_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-9
+    scope: MD-2_M-2_MI-9_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#9/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#9/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-9_UP-1_R-1: 2, MD-2_M-2_MI-9_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 9}]
   - id: logic-monitor-group-1-10-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 10
-    scope: {channel: MD-2_M-2_MI-10_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-124_R-943, at_least: 10}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-2_MI-10_UP-1_R-1, value: 2}
-      - {param: MD-2_M-2_MI-10_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-10
+    scope: MD-2_M-2_MI-10_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#10/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#10/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-2_MI-10_UP-1_R-1: 2, MD-2_M-2_MI-10_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-124_R-943,
+            at_least: 10}]
   - id: logic-monitor-group-2-1-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 1
-    scope: {channel: MD-2_M-3_MI-1_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 1}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-1_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-1_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary
+    scope: MD-2_M-3_MI-1_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#11/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#11/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-1_UP-1_R-1: 2, MD-2_M-3_MI-1_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 1}]
   - id: logic-monitor-group-2-2-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 2
-    scope: {channel: MD-2_M-3_MI-2_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 2}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-2_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-2_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-2
+    scope: MD-2_M-3_MI-2_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#12/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#12/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-2_UP-1_R-1: 2, MD-2_M-3_MI-2_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 2}]
   - id: logic-monitor-group-2-3-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 3
-    scope: {channel: MD-2_M-3_MI-3_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 3}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-3_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-3_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-3
+    scope: MD-2_M-3_MI-3_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#13/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#13/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-3_UP-1_R-1: 2, MD-2_M-3_MI-3_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 3}]
   - id: logic-monitor-group-2-4-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 4
-    scope: {channel: MD-2_M-3_MI-4_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 4}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-4_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-4_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-4
+    scope: MD-2_M-3_MI-4_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#14/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#14/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-4_UP-1_R-1: 2, MD-2_M-3_MI-4_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 4}]
   - id: logic-monitor-group-2-5-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 5
-    scope: {channel: MD-2_M-3_MI-5_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 5}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-5_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-5_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-5
+    scope: MD-2_M-3_MI-5_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#15/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#15/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-5_UP-1_R-1: 2, MD-2_M-3_MI-5_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 5}]
   - id: logic-monitor-group-2-6-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 6
-    scope: {channel: MD-2_M-3_MI-6_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 6}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-6_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-6_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-6
+    scope: MD-2_M-3_MI-6_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#16/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#16/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-6_UP-1_R-1: 2, MD-2_M-3_MI-6_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 6}]
   - id: logic-monitor-group-2-7-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 7
-    scope: {channel: MD-2_M-3_MI-7_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 7}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-7_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-7_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-7
+    scope: MD-2_M-3_MI-7_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#17/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#17/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-7_UP-1_R-1: 2, MD-2_M-3_MI-7_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 7}]
   - id: logic-monitor-group-2-8-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 8
-    scope: {channel: MD-2_M-3_MI-8_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 8}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-8_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-8_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-8
+    scope: MD-2_M-3_MI-8_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#18/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#18/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-8_UP-1_R-1: 2, MD-2_M-3_MI-8_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 8}]
   - id: logic-monitor-group-2-9-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 9
-    scope: {channel: MD-2_M-3_MI-9_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 9}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-9_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-9_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-9
+    scope: MD-2_M-3_MI-9_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#19/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#19/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-9_UP-1_R-1: 2, MD-2_M-3_MI-9_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 9}]
   - id: logic-monitor-group-2-10-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 10
-    scope: {channel: MD-2_M-3_MI-10_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-125_R-971, at_least: 10}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-3_MI-10_UP-1_R-1, value: 2}
-      - {param: MD-2_M-3_MI-10_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-10
+    scope: MD-2_M-3_MI-10_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#20/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#20/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-3_MI-10_UP-1_R-1: 2, MD-2_M-3_MI-10_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-125_R-971,
+            at_least: 10}]
   - id: logic-monitor-group-3-1-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 1
-    scope: {channel: MD-2_M-4_MI-1_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 1}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-1_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-1_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary
+    scope: MD-2_M-4_MI-1_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#21/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#21/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-1_UP-1_R-1: 2, MD-2_M-4_MI-1_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 1}]
   - id: logic-monitor-group-3-2-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 2
-    scope: {channel: MD-2_M-4_MI-2_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 2}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-2_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-2_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-2
+    scope: MD-2_M-4_MI-2_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#22/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#22/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-2_UP-1_R-1: 2, MD-2_M-4_MI-2_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 2}]
   - id: logic-monitor-group-3-3-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 3
-    scope: {channel: MD-2_M-4_MI-3_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 3}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-3_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-3_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-3
+    scope: MD-2_M-4_MI-3_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#23/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#23/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-3_UP-1_R-1: 2, MD-2_M-4_MI-3_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 3}]
   - id: logic-monitor-group-3-4-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 4
-    scope: {channel: MD-2_M-4_MI-4_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 4}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-4_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-4_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-4
+    scope: MD-2_M-4_MI-4_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#24/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#24/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-4_UP-1_R-1: 2, MD-2_M-4_MI-4_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 4}]
   - id: logic-monitor-group-3-5-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 5
-    scope: {channel: MD-2_M-4_MI-5_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 5}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-5_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-5_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-5
+    scope: MD-2_M-4_MI-5_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#25/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#25/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-5_UP-1_R-1: 2, MD-2_M-4_MI-5_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 5}]
   - id: logic-monitor-group-3-6-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 6
-    scope: {channel: MD-2_M-4_MI-6_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 6}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-6_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-6_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-6
+    scope: MD-2_M-4_MI-6_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#26/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#26/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-6_UP-1_R-1: 2, MD-2_M-4_MI-6_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 6}]
   - id: logic-monitor-group-3-7-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 7
-    scope: {channel: MD-2_M-4_MI-7_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 7}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-7_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-7_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-7
+    scope: MD-2_M-4_MI-7_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#27/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#27/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-7_UP-1_R-1: 2, MD-2_M-4_MI-7_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 7}]
   - id: logic-monitor-group-3-8-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 8
-    scope: {channel: MD-2_M-4_MI-8_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 8}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-8_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-8_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-8
+    scope: MD-2_M-4_MI-8_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#28/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#28/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-8_UP-1_R-1: 2, MD-2_M-4_MI-8_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 8}]
   - id: logic-monitor-group-3-9-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 9
-    scope: {channel: MD-2_M-4_MI-9_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 9}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-9_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-9_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-9
+    scope: MD-2_M-4_MI-9_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#29/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#29/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-9_UP-1_R-1: 2, MD-2_M-4_MI-9_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 9}]
   - id: logic-monitor-group-3-10-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 10
-    scope: {channel: MD-2_M-4_MI-10_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-126_R-972, at_least: 10}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-4_MI-10_UP-1_R-1, value: 2}
-      - {param: MD-2_M-4_MI-10_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-10
+    scope: MD-2_M-4_MI-10_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#30/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#30/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-4_MI-10_UP-1_R-1: 2, MD-2_M-4_MI-10_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-126_R-972,
+            at_least: 10}]
   - id: logic-monitor-group-4-1-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 1
-    scope: {channel: MD-2_M-5_MI-1_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 1}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-1_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-1_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary
+    scope: MD-2_M-5_MI-1_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#31/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#31/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-1_UP-1_R-1: 2, MD-2_M-5_MI-1_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 1}]
   - id: logic-monitor-group-4-2-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 2
-    scope: {channel: MD-2_M-5_MI-2_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 2}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-2_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-2_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-2
+    scope: MD-2_M-5_MI-2_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#32/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#32/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-2_UP-1_R-1: 2, MD-2_M-5_MI-2_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 2}]
   - id: logic-monitor-group-4-3-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 3
-    scope: {channel: MD-2_M-5_MI-3_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 3}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-3_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-3_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-3
+    scope: MD-2_M-5_MI-3_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#33/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#33/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-3_UP-1_R-1: 2, MD-2_M-5_MI-3_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 3}]
   - id: logic-monitor-group-4-4-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 4
-    scope: {channel: MD-2_M-5_MI-4_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 4}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-4_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-4_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-4
+    scope: MD-2_M-5_MI-4_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#34/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#34/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-4_UP-1_R-1: 2, MD-2_M-5_MI-4_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 4}]
   - id: logic-monitor-group-4-5-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 5
-    scope: {channel: MD-2_M-5_MI-5_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 5}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-5_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-5_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-5
+    scope: MD-2_M-5_MI-5_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#35/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#35/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-5_UP-1_R-1: 2, MD-2_M-5_MI-5_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 5}]
   - id: logic-monitor-group-4-6-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 6
-    scope: {channel: MD-2_M-5_MI-6_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 6}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-6_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-6_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-6
+    scope: MD-2_M-5_MI-6_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#36/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#36/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-6_UP-1_R-1: 2, MD-2_M-5_MI-6_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 6}]
   - id: logic-monitor-group-4-7-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 7
-    scope: {channel: MD-2_M-5_MI-7_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 7}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-7_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-7_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-7
+    scope: MD-2_M-5_MI-7_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#37/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#37/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-7_UP-1_R-1: 2, MD-2_M-5_MI-7_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 7}]
   - id: logic-monitor-group-4-8-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 8
-    scope: {channel: MD-2_M-5_MI-8_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 8}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-8_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-8_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-8
+    scope: MD-2_M-5_MI-8_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#38/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#38/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-8_UP-1_R-1: 2, MD-2_M-5_MI-8_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 8}]
   - id: logic-monitor-group-4-9-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 9
-    scope: {channel: MD-2_M-5_MI-9_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 9}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-9_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-9_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-9
+    scope: MD-2_M-5_MI-9_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#39/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#39/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-9_UP-1_R-1: 2, MD-2_M-5_MI-9_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 9}]
   - id: logic-monitor-group-4-10-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 10
-    scope: {channel: MD-2_M-5_MI-10_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-127_R-973, at_least: 10}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-5_MI-10_UP-1_R-1, value: 2}
-      - {param: MD-2_M-5_MI-10_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-10
+    scope: MD-2_M-5_MI-10_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#40/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#40/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-5_MI-10_UP-1_R-1: 2, MD-2_M-5_MI-10_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-127_R-973,
+            at_least: 10}]
   - id: logic-monitor-group-5-1-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 1
-    scope: {channel: MD-2_M-6_MI-1_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 1}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-1_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-1_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary
+    scope: MD-2_M-6_MI-1_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#41/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#41/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-1_UP-1_R-1: 2, MD-2_M-6_MI-1_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 1}]
   - id: logic-monitor-group-5-2-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 2
-    scope: {channel: MD-2_M-6_MI-2_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 2}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-2_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-2_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-2
+    scope: MD-2_M-6_MI-2_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#42/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#42/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-2_UP-1_R-1: 2, MD-2_M-6_MI-2_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 2}]
   - id: logic-monitor-group-5-3-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 3
-    scope: {channel: MD-2_M-6_MI-3_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 3}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-3_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-3_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-3
+    scope: MD-2_M-6_MI-3_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#43/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#43/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-3_UP-1_R-1: 2, MD-2_M-6_MI-3_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 3}]
   - id: logic-monitor-group-5-4-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 4
-    scope: {channel: MD-2_M-6_MI-4_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 4}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-4_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-4_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-4
+    scope: MD-2_M-6_MI-4_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#44/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#44/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-4_UP-1_R-1: 2, MD-2_M-6_MI-4_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 4}]
   - id: logic-monitor-group-5-5-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 5
-    scope: {channel: MD-2_M-6_MI-5_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 5}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-5_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-5_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-5
+    scope: MD-2_M-6_MI-5_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#45/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#45/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-5_UP-1_R-1: 2, MD-2_M-6_MI-5_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 5}]
   - id: logic-monitor-group-5-6-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 6
-    scope: {channel: MD-2_M-6_MI-6_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 6}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-6_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-6_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-6
+    scope: MD-2_M-6_MI-6_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#46/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#46/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-6_UP-1_R-1: 2, MD-2_M-6_MI-6_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 6}]
   - id: logic-monitor-group-5-7-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 7
-    scope: {channel: MD-2_M-6_MI-7_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 7}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-7_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-7_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-7
+    scope: MD-2_M-6_MI-7_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#47/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#47/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-7_UP-1_R-1: 2, MD-2_M-6_MI-7_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 7}]
   - id: logic-monitor-group-5-8-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 8
-    scope: {channel: MD-2_M-6_MI-8_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 8}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-8_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-8_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-8
+    scope: MD-2_M-6_MI-8_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#48/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#48/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-8_UP-1_R-1: 2, MD-2_M-6_MI-8_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 8}]
   - id: logic-monitor-group-5-9-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 9
-    scope: {channel: MD-2_M-6_MI-9_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 9}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-9_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-9_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-9
+    scope: MD-2_M-6_MI-9_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#49/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#49/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-9_UP-1_R-1: 2, MD-2_M-6_MI-9_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 9}]
   - id: logic-monitor-group-5-10-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 10
-    scope: {channel: MD-2_M-6_MI-10_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-128_R-974, at_least: 10}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-6_MI-10_UP-1_R-1, value: 2}
-      - {param: MD-2_M-6_MI-10_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-10
+    scope: MD-2_M-6_MI-10_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#50/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#50/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-6_MI-10_UP-1_R-1: 2, MD-2_M-6_MI-10_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-128_R-974,
+            at_least: 10}]
   - id: logic-monitor-group-6-1-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 1
-    scope: {channel: MD-2_M-7_MI-1_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 1}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-1_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-1_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary
+    scope: MD-2_M-7_MI-1_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#51/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#51/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-1_UP-1_R-1: 2, MD-2_M-7_MI-1_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 1}]
   - id: logic-monitor-group-6-2-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 2
-    scope: {channel: MD-2_M-7_MI-2_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 2}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-2_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-2_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-2
+    scope: MD-2_M-7_MI-2_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#52/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#52/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-2_UP-1_R-1: 2, MD-2_M-7_MI-2_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 2}]
   - id: logic-monitor-group-6-3-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 3
-    scope: {channel: MD-2_M-7_MI-3_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 3}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-3_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-3_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-3
+    scope: MD-2_M-7_MI-3_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#53/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#53/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-3_UP-1_R-1: 2, MD-2_M-7_MI-3_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 3}]
   - id: logic-monitor-group-6-4-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 4
-    scope: {channel: MD-2_M-7_MI-4_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 4}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-4_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-4_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-4
+    scope: MD-2_M-7_MI-4_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#54/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#54/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-4_UP-1_R-1: 2, MD-2_M-7_MI-4_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 4}]
   - id: logic-monitor-group-6-5-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 5
-    scope: {channel: MD-2_M-7_MI-5_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 5}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-5_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-5_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-5
+    scope: MD-2_M-7_MI-5_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#55/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#55/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-5_UP-1_R-1: 2, MD-2_M-7_MI-5_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 5}]
   - id: logic-monitor-group-6-6-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 6
-    scope: {channel: MD-2_M-7_MI-6_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 6}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-6_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-6_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-6
+    scope: MD-2_M-7_MI-6_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#56/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#56/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-6_UP-1_R-1: 2, MD-2_M-7_MI-6_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 6}]
   - id: logic-monitor-group-6-7-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 7
-    scope: {channel: MD-2_M-7_MI-7_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 7}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-7_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-7_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-7
+    scope: MD-2_M-7_MI-7_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#57/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#57/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-7_UP-1_R-1: 2, MD-2_M-7_MI-7_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 7}]
   - id: logic-monitor-group-6-8-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 8
-    scope: {channel: MD-2_M-7_MI-8_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 8}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-8_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-8_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-8
+    scope: MD-2_M-7_MI-8_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#58/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#58/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-8_UP-1_R-1: 2, MD-2_M-7_MI-8_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 8}]
   - id: logic-monitor-group-6-9-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 9
-    scope: {channel: MD-2_M-7_MI-9_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 9}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-9_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-9_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-9
+    scope: MD-2_M-7_MI-9_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#59/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#59/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-9_UP-1_R-1: 2, MD-2_M-7_MI-9_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 9}]
   - id: logic-monitor-group-6-10-active-binary
-    implements: diagnostics.monitor-active-binary
-    title: Monitor a binary group address 10
-    scope: {channel: MD-2_M-7_MI-10_CH-1}
-    prerequisites:
-      - {param: P-104_R-416, in: [1]}
-      - {param: P-105_R-448, in: [1]}
-      - {param: P-129_R-975, at_least: 10}
-    set:
-      - {param: P-104_R-416, value: 1}
-      - {param: MD-2_M-7_MI-10_UP-1_R-1, value: 2}
-      - {param: MD-2_M-7_MI-10_P-2_R-14, value: 0}
-      - {param: P-105_R-448, value: 1}
+    preset: diagnostics-monitor-active-binary-10
+    scope: MD-2_M-7_MI-10_CH-1
     provides: [mdt/bus-device-monitor-3-slots-1#60/bus-device-monitor-3,
           mdt/bus-device-monitor-2-slots-1#60/bus-device-monitor-2]
-    verification: inferred
+    set: {P-104_R-416: 1, MD-2_M-7_MI-10_UP-1_R-1: 2, MD-2_M-7_MI-10_P-2_R-14: 0, P-105_R-448: 1}
+    prerequisites: [{param: P-104_R-416, in: [1]}, {param: P-105_R-448, in: [1]}, {param: P-129_R-975,
+            at_least: 10}]
   - id: logic-timing-1-timed-switch
     implements: logic.timed-switch
     title: Configure timed switching on logic slot 1

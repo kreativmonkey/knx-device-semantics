@@ -1,14 +1,42 @@
-profiles:
-  - id: binary-input-contact-3-1-switch
+presets:
+  input-light-switch:
     implements: input.light-switch
     title: Switch a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5500_R-5500, value: 0}
-      - {param: UP-5501_R-5501, value: 0}
-    provides: [mdt/switch-key#1/switch-key]
     verification: inferred
+  input-light-dim:
+    implements: input.light-dim
+    title: Switch and dim a light from the input 1
+    verification: inferred
+  input-light-switch-2:
+    implements: input.light-switch
+    title: Switch a light from the input 2
+    verification: inferred
+  input-light-dim-2:
+    implements: input.light-dim
+    title: Switch and dim a light from the input 2
+    verification: inferred
+  input-light-switch-3:
+    implements: input.light-switch
+    title: Switch a light from the input 3
+    verification: inferred
+  input-light-dim-3:
+    implements: input.light-dim
+    title: Switch and dim a light from the input 3
+    verification: inferred
+  input-light-switch-4:
+    implements: input.light-switch
+    title: Switch a light from the input 4
+    verification: inferred
+  input-light-dim-4:
+    implements: input.light-dim
+    title: Switch and dim a light from the input 4
+    verification: inferred
+profiles:
+  - id: binary-input-contact-3-1-switch
+    preset: input-light-switch
+    scope: CH-0
+    provides: [mdt/switch-key#1/switch-key]
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 0}
   - id: binary-input-contact-3-1-contact-state
     implements: input.push-button-raw
     title: Forward contact state 1
@@ -29,24 +57,15 @@ profiles:
     provides: [mdt/blind-key#1/blind-key]
     verification: inferred
   - id: binary-input-contact-3-1-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5500_R-5500, value: 1}
+    preset: input-light-dim
+    scope: CH-0
     provides: [mdt/dim-key-2#1/dim-key-2]
-    verification: inferred
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 1}
   - id: binary-input-contact-3-2-switch
-    implements: input.light-switch
-    title: Switch a light from the input 2
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5559_R-5559, value: 0}
-      - {param: UP-5560_R-5560, value: 0}
+    preset: input-light-switch-2
+    scope: CH-0
     provides: [mdt/switch-key#11/switch-key]
-    verification: inferred
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 0}
   - id: binary-input-contact-3-2-contact-state
     implements: input.push-button-raw
     title: Forward contact state 2
@@ -67,24 +86,15 @@ profiles:
     provides: [mdt/blind-key#2/blind-key]
     verification: inferred
   - id: binary-input-contact-3-2-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 2
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5559_R-5559, value: 1}
+    preset: input-light-dim-2
+    scope: CH-0
     provides: [mdt/dim-key-2#2/dim-key-2]
-    verification: inferred
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 1}
   - id: binary-input-contact-3-3-switch
-    implements: input.light-switch
-    title: Switch a light from the input 3
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5618_R-5618, value: 0}
-      - {param: UP-5619_R-5619, value: 0}
+    preset: input-light-switch-3
+    scope: CH-0
     provides: [mdt/switch-key#21/switch-key]
-    verification: inferred
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 0}
   - id: binary-input-contact-3-3-contact-state
     implements: input.push-button-raw
     title: Forward contact state 3
@@ -105,24 +115,15 @@ profiles:
     provides: [mdt/blind-key#3/blind-key]
     verification: inferred
   - id: binary-input-contact-3-3-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 3
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5618_R-5618, value: 1}
+    preset: input-light-dim-3
+    scope: CH-0
     provides: [mdt/dim-key-2#3/dim-key-2]
-    verification: inferred
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 1}
   - id: binary-input-contact-3-4-switch
-    implements: input.light-switch
-    title: Switch a light from the input 4
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5677_R-5677, value: 0}
-      - {param: UP-5678_R-5678, value: 0}
+    preset: input-light-switch-4
+    scope: CH-0
     provides: [mdt/switch-key#31/switch-key]
-    verification: inferred
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 0}
   - id: binary-input-contact-3-4-contact-state
     implements: input.push-button-raw
     title: Forward contact state 4
@@ -143,14 +144,10 @@ profiles:
     provides: [mdt/blind-key#4/blind-key]
     verification: inferred
   - id: binary-input-contact-3-4-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 4
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5677_R-5677, value: 1}
+    preset: input-light-dim-4
+    scope: CH-0
     provides: [mdt/dim-key-2#4/dim-key-2]
-    verification: inferred
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 1}
   - id: binary-input-contact-3-5-switch
     implements: input.light-switch
     title: Switch a light from the input 5
@@ -570,15 +567,10 @@ profiles:
     provides: [mdt/dim-key-2#15/dim-key-2]
     verification: inferred
   - id: binary-input-contact-4-1-switch
-    implements: input.light-switch
-    title: Switch a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1091_R-1091, value: 2}
-      - {param: UP-6267_R-6267, value: 0}
-      - {param: UP-6268_R-6268, value: 0}
+    preset: input-light-switch
+    scope: CH-0
     provides: [mdt/switch-key#151/switch-key]
-    verification: inferred
+    set: {P-1091_R-1091: 2, UP-6267_R-6267: 0, UP-6268_R-6268: 0}
   - id: binary-input-contact-4-1-contact-state
     implements: input.push-button-raw
     title: Forward contact state 1
@@ -599,155 +591,87 @@ profiles:
     provides: [mdt/blind-key#16/blind-key]
     verification: inferred
   - id: binary-input-contact-4-1-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1091_R-1091, value: 2}
-      - {param: UP-6267_R-6267, value: 1}
+    preset: input-light-dim
+    scope: CH-0
     provides: [mdt/dim-key-2#16/dim-key-2]
-    verification: inferred
+    set: {P-1091_R-1091: 2, UP-6267_R-6267: 1}
   - id: binary-input-paired-1-switch
-    implements: input.light-switch
-    title: Switch a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1007_R-1007, value: 1}
-      - {param: P-1014_R-1014, value: 0}
+    preset: input-light-switch
+    scope: CH-0
     provides: [mdt/switch-key#161/switch-key]
-    verification: inferred
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 0}
   - id: binary-input-paired-1-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1007_R-1007, value: 1}
-      - {param: P-1014_R-1014, value: 1}
+    preset: input-light-dim
+    scope: CH-0
     provides: [mdt/dim-key-2#17/dim-key-2]
-    verification: inferred
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 1}
   - id: binary-input-paired-2-switch
-    implements: input.light-switch
-    title: Switch a light from the input 2
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1021_R-1021, value: 1}
-      - {param: P-1028_R-1028, value: 0}
+    preset: input-light-switch-2
+    scope: CH-0
     provides: [mdt/switch-key#162/switch-key]
-    verification: inferred
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 0}
   - id: binary-input-paired-2-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 2
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1021_R-1021, value: 1}
-      - {param: P-1028_R-1028, value: 1}
+    preset: input-light-dim-2
+    scope: CH-0
     provides: [mdt/dim-key-2#18/dim-key-2]
-    verification: inferred
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 1}
   - id: binary-input-paired-3-switch
-    implements: input.light-switch
-    title: Switch a light from the input 3
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1035_R-1035, value: 1}
-      - {param: P-1042_R-1042, value: 0}
+    preset: input-light-switch-3
+    scope: CH-0
     provides: [mdt/switch-key#163/switch-key]
-    verification: inferred
+    set: {P-1035_R-1035: 1, P-1042_R-1042: 0}
   - id: binary-input-paired-3-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 3
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1035_R-1035, value: 1}
-      - {param: P-1042_R-1042, value: 1}
+    preset: input-light-dim-3
+    scope: CH-0
     provides: [mdt/dim-key-2#19/dim-key-2]
-    verification: inferred
+    set: {P-1035_R-1035: 1, P-1042_R-1042: 1}
   - id: binary-input-paired-4-switch
-    implements: input.light-switch
-    title: Switch a light from the input 4
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1049_R-1049, value: 1}
-      - {param: P-1056_R-1056, value: 0}
+    preset: input-light-switch-4
+    scope: CH-0
     provides: [mdt/switch-key#164/switch-key]
-    verification: inferred
+    set: {P-1049_R-1049: 1, P-1056_R-1056: 0}
   - id: binary-input-paired-4-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 4
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1049_R-1049, value: 1}
-      - {param: P-1056_R-1056, value: 1}
+    preset: input-light-dim-4
+    scope: CH-0
     provides: [mdt/dim-key-2#20/dim-key-2]
-    verification: inferred
+    set: {P-1049_R-1049: 1, P-1056_R-1056: 1}
   - id: binary-input-paired-2-1-switch
-    implements: input.light-switch
-    title: Switch a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1063_R-1063, value: 1}
-      - {param: P-1070_R-1070, value: 0}
+    preset: input-light-switch
+    scope: CH-0
     provides: [mdt/switch-key#165/switch-key]
-    verification: inferred
+    set: {P-1063_R-1063: 1, P-1070_R-1070: 0}
   - id: binary-input-paired-2-1-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 1
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1063_R-1063, value: 1}
-      - {param: P-1070_R-1070, value: 1}
+    preset: input-light-dim
+    scope: CH-0
     provides: [mdt/dim-key-2#21/dim-key-2]
-    verification: inferred
+    set: {P-1063_R-1063: 1, P-1070_R-1070: 1}
   - id: binary-input-paired-2-2-switch
-    implements: input.light-switch
-    title: Switch a light from the input 2
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1077_R-1077, value: 1}
-      - {param: P-1084_R-1084, value: 0}
+    preset: input-light-switch-2
+    scope: CH-0
     provides: [mdt/switch-key#166/switch-key]
-    verification: inferred
+    set: {P-1077_R-1077: 1, P-1084_R-1084: 0}
   - id: binary-input-paired-2-2-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 2
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1077_R-1077, value: 1}
-      - {param: P-1084_R-1084, value: 1}
+    preset: input-light-dim-2
+    scope: CH-0
     provides: [mdt/dim-key-2#22/dim-key-2]
-    verification: inferred
+    set: {P-1077_R-1077: 1, P-1084_R-1084: 1}
   - id: binary-input-paired-2-3-switch
-    implements: input.light-switch
-    title: Switch a light from the input 3
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1091_R-1091, value: 1}
-      - {param: P-1098_R-1098, value: 0}
+    preset: input-light-switch-3
+    scope: CH-0
     provides: [mdt/switch-key#167/switch-key]
-    verification: inferred
+    set: {P-1091_R-1091: 1, P-1098_R-1098: 0}
   - id: binary-input-paired-2-3-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 3
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1091_R-1091, value: 1}
-      - {param: P-1098_R-1098, value: 1}
+    preset: input-light-dim-3
+    scope: CH-0
     provides: [mdt/dim-key-2#23/dim-key-2]
-    verification: inferred
+    set: {P-1091_R-1091: 1, P-1098_R-1098: 1}
   - id: binary-input-paired-2-4-switch
-    implements: input.light-switch
-    title: Switch a light from the input 4
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1105_R-1105, value: 1}
-      - {param: P-1112_R-1112, value: 0}
+    preset: input-light-switch-4
+    scope: CH-0
     provides: [mdt/switch-key#168/switch-key]
-    verification: inferred
+    set: {P-1105_R-1105: 1, P-1112_R-1112: 0}
   - id: binary-input-paired-2-4-dim
-    implements: input.light-dim
-    title: Switch and dim a light from the input 4
-    scope: {channel: CH-0}
-    set:
-      - {param: P-1105_R-1105, value: 1}
-      - {param: P-1112_R-1112, value: 1}
+    preset: input-light-dim-4
+    scope: CH-0
     provides: [mdt/dim-key-2#24/dim-key-2]
-    verification: inferred
+    set: {P-1105_R-1105: 1, P-1112_R-1112: 1}

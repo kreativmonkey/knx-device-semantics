@@ -40,8 +40,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-5_R-6, O-5_R-7, O-5_R-8, O-5_R-9, O-5_R-10, O-5_R-16, O-5_R-17, O-5_R-18, O-5_R-19,
-            O-5_R-20]
+      object: {first: O-5_R-6, count: 15, stride: [0, 1], skip: [5, 6, 7, 8, 9]}
   - module: mdt/room-climate
     alias: mdt/valve-position
     blocks: [valve-position]
@@ -136,8 +135,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-14_R-54, O-14_R-55, O-15_R-56, O-15_R-57, O-40_R-107, O-40_R-346, O-40_R-347,
-            O-40_R-348, O-40_R-349, O-40_R-350, O-40_R-351, O-40_R-356]
+      object: [O-14_R-54, O-14_R-55, O-15_R-56, O-15_R-57, O-40_R-107, O-40_R-346, O-40_R-347, O-40_R-348,
+            O-40_R-349, O-40_R-350, O-40_R-351, O-40_R-356]
   - module: mdt/room-climate
     alias: mdt/carbon-dioxide
     blocks: [carbon-dioxide]
@@ -164,11 +163,15 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-54_R-112, O-54_R-162, O-54_R-213, O-54_R-252, O-54_R-294, O-55_R-113, O-55_R-146,
-            O-55_R-147, O-55_R-148, O-55_R-149, O-55_R-150, O-55_R-151, O-55_R-152, O-55_R-153,
-            O-55_R-154, O-55_R-166, O-55_R-170, O-55_R-174, O-55_R-178, O-55_R-182, O-55_R-186,
-            O-55_R-190, O-55_R-194, O-55_R-198, O-55_R-200, O-55_R-214, O-55_R-218, O-55_R-222,
-            O-55_R-226, O-55_R-230, O-55_R-234, O-55_R-238, O-55_R-242, O-55_R-246, O-55_R-248,
-            O-55_R-256, O-55_R-260, O-55_R-264, O-55_R-268, O-55_R-272, O-55_R-276, O-55_R-280,
-            O-55_R-284, O-55_R-288, O-55_R-290, O-55_R-298, O-55_R-302, O-55_R-306, O-55_R-310,
-            O-55_R-314, O-55_R-318, O-55_R-322, O-55_R-326, O-55_R-330, O-55_R-332]
+      object:
+        - O-54_R-112
+        - O-54_R-162
+        - O-54_R-213
+        - O-54_R-252
+        - O-54_R-294
+        - O-55_R-113
+        - {first: O-55_R-146, count: 21, stride: [0, 1], skip: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+        - {first: O-55_R-170, count: 8, stride: [0, 4]}
+        - O-55_R-200
+        - {first: O-55_R-214, count: 60, stride: [0, 2], skip: [1, 3, 5, 7, 9, 11, 13, 15, 18, 19, 20, 22,
+                24, 26, 28, 30, 32, 34, 36, 39, 40, 41, 43, 45, 47, 49, 51, 53, 55, 57]}

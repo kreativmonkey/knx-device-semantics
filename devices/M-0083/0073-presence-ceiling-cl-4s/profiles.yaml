@@ -1,3 +1,8 @@
+presets:
+  input-light-level:
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    verification: inferred
 profiles:
   - id: presence-occupancy-9-1-occupancy
     implements: sensor.occupancy
@@ -41,14 +46,10 @@ profiles:
     provides: [mdt/switch-3#1/switch-3]
     verification: inferred
   - id: presence-light-channel-9-1-light-level
-    implements: input.light-level
-    title: Send an absolute lighting level 1
-    scope: {channel: CH-1}
-    set:
-      - {param: P-138_R-256, value: 1}
-      - {param: P-1010_R-477, value: 1}
+    preset: input-light-level
+    scope: CH-1
     provides: [mdt/light-level#1/light-level]
-    verification: inferred
+    set: {P-138_R-256: 1, P-1010_R-477: 1}
   - id: presence-light-channel-9-2-light
     implements: input.light-switch
     title: Switch a light from the detector output 2
@@ -98,19 +99,12 @@ profiles:
     provides: [mdt/switch-3#4/switch-3]
     verification: inferred
   - id: presence-light-channel-10-1-light-level
-    implements: input.light-level
-    title: Send an absolute lighting level 1
-    scope: {channel: CH-4}
-    set:
-      - {param: P-790_R-1168, value: 1}
-      - {param: P-846_R-1389, value: 1}
+    preset: input-light-level
+    scope: CH-4
     provides: [mdt/light-level#4/light-level]
-    verification: inferred
+    set: {P-790_R-1168: 1, P-846_R-1389: 1}
   - id: presence-constant-light-3-1-light-level
-    implements: input.light-level
-    title: Send an absolute lighting level 1
-    scope: {channel: CH-5}
-    set:
-      - {param: P-719_R-1936, value: 1}
+    preset: input-light-level
+    scope: CH-5
     provides: [mdt/light-level#5/light-level]
-    verification: inferred
+    set: {P-719_R-1936: 1}

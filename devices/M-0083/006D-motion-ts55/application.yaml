@@ -82,16 +82,16 @@ includes:
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      object: [O-0_R-73, O-1_R-91, O-2_R-95, O-15_R-74, O-16_R-123, O-17_R-127, O-131_R-181,
-            O-131_R-182, O-131_R-187, O-131_R-240, O-132_R-241, O-133_R-192, O-136_R-208,
-            O-136_R-209, O-136_R-214, O-138_R-219]
+      object: [O-0_R-73, O-1_R-91, O-2_R-95, O-15_R-74, O-16_R-123, O-17_R-127, O-131_R-181, O-131_R-182,
+            O-131_R-187, O-131_R-240, O-132_R-241, O-133_R-192, O-136_R-208, O-136_R-209, O-136_R-214,
+            O-138_R-219]
   - module: mdt/presence-detector
     alias: mdt/switch-5
     blocks: [switch-5]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      object: [O-0_R-90, O-15_R-122]
+      object: &id001 [O-0_R-90, O-15_R-122]
       mode-1: P-15_R-4
       mode-2: [P-50_R-381, P-386_R-589]
   - module: mdt/presence-detector
@@ -108,14 +108,14 @@ includes:
     addressing: name_template
     instance_bindings:
       object: [O-6_R-81, O-21_R-113, O-132_R-183, O-132_R-188, O-133_R-199, O-137_R-210, O-137_R-215,
-        O-138_R-226]
+            O-138_R-226]
   - module: mdt/presence-detector
     alias: mdt/switch-6
     blocks: [switch-6]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      object: [O-0_R-90, O-15_R-122]
+      object: *id001
       mode-1: P-15_R-4
     verification: documentation
     source:
@@ -163,8 +163,8 @@ includes:
     instances: "1..10"
     addressing: name_template
     instance_bindings:
-      object: [O-7_R-82, O-8_R-88, O-9_R-89, O-22_R-114, O-23_R-120, O-24_R-121, O-67_R-146,
-            O-68_R-152, O-69_R-153, O-83_R-161]
+      object: [O-7_R-82, O-8_R-88, O-9_R-89, O-22_R-114, O-23_R-120, O-24_R-121, O-67_R-146, O-68_R-152,
+            O-69_R-153, O-83_R-161]
   - module: mdt/presence-detector
     alias: mdt/forced-switch
     blocks: [forced-switch]

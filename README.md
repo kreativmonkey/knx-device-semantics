@@ -7,31 +7,38 @@ metadata for application programs whose manufacturer provides no semantics.
 The bundle contains 328 application versions from seven manufacturers. Its 317 MDT versions
 cover all 232 entries in the current inventory, the two retained owner versions and 83
 additional older versions distributed in the same ETS archives. Of the 83, 54 share their
-product variant and 29 have fingerprint-only entries for different products or layouts. See the [MDT coverage plan](docs/plans/2026-12-11-mdt-family-coverage.md).
-
-The current release format is 1.2.0. Applications with a family review publish
-their feature coverage for the selected firmware.
+product variant and 29 have fingerprint-only entries for different products or layouts. All MDT versions have an assigned family checklist across
+18 families. [MDT coverage plan](docs/plans/2026-12-11-mdt-family-coverage.md)
 
 ## Use the release bundle
 
-Download `knx-device-semantics.json` from the repository's GitHub Releases and pin the
-release you ship. The bundle format has a semantic `bundle_version` and a date-based
-`data_version`. Validate the JSON against [the bundle schema](schema/bundle.schema.json)
-from the same tag.
+Download `knx-device-semantics.json.gz` from GitHub Releases and pin the release you
+ship. The gzip payload is JSON with a semantic `bundle_version` and a date-based
+`data_version`. Validate the decompressed JSON against the schema from the same
+release. [Bundle JSON Schema](schema/bundle.schema.json)
+
+Format 2.0 stores shared block and profile templates at the top level and instance
+tables in each application. Python consumers can load either a 2.0 gzip bundle or
+a 1.x JSON bundle with the same API. The reader returns the expanded 1.2 view for a
+2.0 bundle.
+
+```python
+from kds.bundle import load
+
+bundle = load("knx-device-semantics.json.gz")
+```
 
 Find an application by its manufacturer ID, four-digit application number and two-digit
 version. These hexadecimal codes are strings. Before applying a profile, verify that
 the local build hash equals `hash` or is listed in `compatible_build_hashes` for that
-entry. Its blocks and profiles already contain
-expanded, relative element IDs. Applications come from `devices/`. The fictional
-[worked example](examples/M-FFFF/0001-example) illustrates the source files.
+entry. The expanded blocks and profiles contain concrete relative refs. A reviewed
+application also publishes its family and firmware feature coverage. [Worked example](examples/M-FFFF/0001-example)
 
-An application's `activation.refs` maps block IDs to expression indexes.
+In the expanded view, `activation.refs` maps block IDs to expression indexes.
 An absent block ID in that table means the block is inactive. A null
 `activation` identifies an older fingerprint. Evaluate the expression against
-the current ETS parameter values and apply any authored block `when` as an
-additional condition. The [design](docs/specs/2026-12-10-knx-device-semantics-design.md#66-derived-activation)
-defines the expression format.
+current ETS parameter values and apply any authored block `when` as an additional
+condition. [Bundle format and expressions](docs/specs/2026-12-10-knx-device-semantics-design.md#65-release-bundle)
 
 ## Build and contribute
 
@@ -41,7 +48,7 @@ just validate
 just build
 ```
 
-The build writes `dist/knx-device-semantics.json`. See [CONTRIBUTING.md](CONTRIBUTING.md)
+The build writes `dist/knx-device-semantics.json.gz`. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for a walkthrough and [AGENTS.md](AGENTS.md) for the complete contribution rules.
 
 Tooling uses the [MIT license](LICENSE). Authored catalog data and the fictional

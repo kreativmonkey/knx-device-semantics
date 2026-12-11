@@ -31,12 +31,26 @@ includes:
     instances: "1..14"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-2, CH-7, CH-9, CH-10, CH-7, CH-9, CH-10, MD-2_M-2_MI-1_CH-5,
-            MD-2_M-2_MI-1_CH-5, MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5, MD-2_M-8_MI-1_CH-5,
-            MD-2_M-8_MI-1_CH-5]
-      object-1: [O-1_R-38, O-2_R-39, O-13_R-86, O-25_R-134, O-37_R-182, O-14_R-87, O-26_R-135,
-            O-38_R-183, MD-2_M-2_MI-1_O-2-1_R-1, MD-2_M-2_MI-1_O-2-2_R-2, MD-2_M-5_MI-1_O-2-1_R-1,
-            MD-2_M-5_MI-1_O-2-2_R-2, MD-2_M-8_MI-1_O-2-1_R-1, MD-2_M-8_MI-1_O-2-2_R-2]
+      channel:
+        - CH-2
+        - CH-2
+        - CH-7
+        - CH-9
+        - CH-10
+        - CH-7
+        - CH-9
+        - CH-10
+        - {first: MD-2_M-2_MI-1_CH-5, count: 3, stride: [0, 3, 0, 0], repeat: 2}
+      object-1:
+        - O-1_R-38
+        - O-2_R-39
+        - O-13_R-86
+        - O-25_R-134
+        - O-37_R-182
+        - O-14_R-87
+        - O-26_R-135
+        - O-38_R-183
+        - {slots: [MD-2_M-2_MI-1, MD-2_M-5_MI-1, MD-2_M-8_MI-1], refs: [O-2-1_R-1, O-2-2_R-2]}
   - module: mdt/switch-actuator
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -47,28 +61,26 @@ includes:
             MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-3_M-3_MI-1_CH-6, MD-1_M-4_MI-1_CH-4,
             MD-2_M-5_MI-1_CH-5, MD-3_M-6_MI-1_CH-6, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5,
             MD-3_M-9_MI-1_CH-6]
-      object-1: [O-4_R-17, O-4_R-40, O-4_R-50, O-16_R-65, O-16_R-88, O-16_R-98, O-28_R-136,
-            O-28_R-113, O-28_R-146, O-40_R-194, O-40_R-161, O-40_R-184, MD-1_M-1_MI-1_O-2-4_R-2,
-            MD-2_M-2_MI-1_O-2-4_R-3, MD-3_M-3_MI-1_O-2-4_R-2, MD-1_M-4_MI-1_O-2-4_R-2,
-            MD-2_M-5_MI-1_O-2-4_R-3, MD-3_M-6_MI-1_O-2-4_R-2, MD-1_M-7_MI-1_O-2-4_R-2,
-            MD-2_M-8_MI-1_O-2-4_R-3, MD-3_M-9_MI-1_O-2-4_R-2]
+      object-1: [O-4_R-17, O-4_R-40, O-4_R-50, O-16_R-65, O-16_R-88, O-16_R-98, O-28_R-136, O-28_R-113,
+            O-28_R-146, O-40_R-194, O-40_R-161, O-40_R-184, MD-1_M-1_MI-1_O-2-4_R-2, MD-2_M-2_MI-1_O-2-4_R-3,
+        MD-3_M-3_MI-1_O-2-4_R-2, MD-1_M-4_MI-1_O-2-4_R-2, MD-2_M-5_MI-1_O-2-4_R-3, MD-3_M-6_MI-1_O-2-4_R-2,
+            MD-1_M-7_MI-1_O-2-4_R-2, MD-2_M-8_MI-1_O-2-4_R-3, MD-3_M-9_MI-1_O-2-4_R-2]
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
     instances: "1..28"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-7, CH-9, CH-10, CH-2, CH-7, CH-2, CH-1, CH-7, CH-7, CH-9, CH-9, CH-9, CH-10,
-        CH-10, CH-10, MD-1_M-1_MI-1_CH-4, MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
-        MD-1_M-4_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5,
+      channel: [CH-1, CH-7, CH-9, CH-10, CH-2, CH-7, CH-2, CH-1, CH-7, CH-7, CH-9, CH-9, CH-9, CH-10, CH-10,
+            CH-10, MD-1_M-1_MI-1_CH-4, MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
+            MD-1_M-4_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5,
             MD-1_M-7_MI-1_CH-4, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5, MD-2_M-8_MI-1_CH-5]
-      object-1: [O-6_R-24, O-18_R-72, O-30_R-120, O-42_R-168, O-6_R-47, O-18_R-94, O-6_R-48,
-            O-6_R-25, O-18_R-73, O-18_R-95, O-30_R-121, O-30_R-142, O-30_R-143, O-42_R-169,
-            O-42_R-190, O-42_R-191, MD-1_M-1_MI-1_O-2-6_R-11, MD-1_M-1_MI-1_O-2-6_R-12,
-            MD-2_M-2_MI-1_O-2-6_R-12, MD-2_M-2_MI-1_O-2-6_R-13, MD-1_M-4_MI-1_O-2-6_R-11,
-            MD-1_M-4_MI-1_O-2-6_R-12, MD-2_M-5_MI-1_O-2-6_R-12, MD-2_M-5_MI-1_O-2-6_R-13,
-            MD-1_M-7_MI-1_O-2-6_R-11, MD-1_M-7_MI-1_O-2-6_R-12, MD-2_M-8_MI-1_O-2-6_R-12,
-            MD-2_M-8_MI-1_O-2-6_R-13]
+      object-1: [O-6_R-24, O-18_R-72, O-30_R-120, O-42_R-168, O-6_R-47, O-18_R-94, O-6_R-48, O-6_R-25,
+            O-18_R-73, O-18_R-95, O-30_R-121, O-30_R-142, O-30_R-143, O-42_R-169, O-42_R-190, O-42_R-191,
+            MD-1_M-1_MI-1_O-2-6_R-11, MD-1_M-1_MI-1_O-2-6_R-12, MD-2_M-2_MI-1_O-2-6_R-12,
+            MD-2_M-2_MI-1_O-2-6_R-13, MD-1_M-4_MI-1_O-2-6_R-11, MD-1_M-4_MI-1_O-2-6_R-12,
+            MD-2_M-5_MI-1_O-2-6_R-12, MD-2_M-5_MI-1_O-2-6_R-13, MD-1_M-7_MI-1_O-2-6_R-11,
+            MD-1_M-7_MI-1_O-2-6_R-12, MD-2_M-8_MI-1_O-2-6_R-12, MD-2_M-8_MI-1_O-2-6_R-13]
   - module: mdt/switch-actuator
     alias: mdt/relay-2
     blocks: [relay-2]

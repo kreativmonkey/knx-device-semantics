@@ -24,13 +24,12 @@ includes:
     instance_bindings:
       channel: [MD-1_M-10_MI-1_CH-4, MD-1_M-1_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-1_M-7_MI-1_CH-4,
             MD-1_M-15_MI-1_CH-4, MD-1_M-19_MI-1_CH-4]
-      object-1: [MD-1_M-10_MI-1_O-2-0_R-1, MD-1_M-1_MI-1_O-2-0_R-1, MD-1_M-4_MI-1_O-2-0_R-1,
-            MD-1_M-7_MI-1_O-2-0_R-1, MD-1_M-15_MI-1_O-2-0_R-1, MD-1_M-19_MI-1_O-2-0_R-1]
-      object-2: [MD-1_M-10_MI-1_O-2-7_R-3, MD-1_M-1_MI-1_O-2-7_R-3, MD-1_M-4_MI-1_O-2-7_R-3,
-            MD-1_M-7_MI-1_O-2-7_R-3, MD-1_M-15_MI-1_O-2-7_R-3, MD-1_M-19_MI-1_O-2-7_R-3]
+      object-1: {slots: [MD-1_M-10_MI-1, MD-1_M-1_MI-1, MD-1_M-4_MI-1, MD-1_M-7_MI-1, MD-1_M-15_MI-1,
+              MD-1_M-19_MI-1], refs: [O-2-0_R-1]}
+      object-2: {slots: [MD-1_M-10_MI-1, MD-1_M-1_MI-1, MD-1_M-4_MI-1, MD-1_M-7_MI-1, MD-1_M-15_MI-1,
+              MD-1_M-19_MI-1], refs: [O-2-7_R-3]}
     verification: documentation
-    source:
-      https://www.mdt.de/fileadmin/user_upload/user_upload/download/AZI-0x16-03_MDT_TM_V11_DE.pdf
+    source: https://www.mdt.de/fileadmin/user_upload/user_upload/download/AZI-0x16-03_MDT_TM_V11_DE.pdf
   - module: mdt/switch-actuator
     alias: mdt/relay-2
     blocks: [relay-2]
@@ -154,10 +153,7 @@ includes:
     instances: "1..12"
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-12_MI-1_CH-5, MD-2_M-12_MI-1_CH-5, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
-            MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5, MD-2_M-8_MI-1_CH-5, MD-2_M-8_MI-1_CH-5,
-            MD-2_M-16_MI-1_CH-5, MD-2_M-16_MI-1_CH-5, MD-2_M-20_MI-1_CH-5, MD-2_M-20_MI-1_CH-5]
-      object-1: [MD-2_M-12_MI-1_O-2-1_R-1, MD-2_M-12_MI-1_O-2-2_R-2, MD-2_M-2_MI-1_O-2-1_R-1,
-            MD-2_M-2_MI-1_O-2-2_R-2, MD-2_M-5_MI-1_O-2-1_R-1, MD-2_M-5_MI-1_O-2-2_R-2,
-            MD-2_M-8_MI-1_O-2-1_R-1, MD-2_M-8_MI-1_O-2-2_R-2, MD-2_M-16_MI-1_O-2-1_R-1,
-            MD-2_M-16_MI-1_O-2-2_R-2, MD-2_M-20_MI-1_O-2-1_R-1, MD-2_M-20_MI-1_O-2-2_R-2]
+      channel: {slots: [MD-2_M-12_MI-1, MD-2_M-2_MI-1, MD-2_M-5_MI-1, MD-2_M-8_MI-1, MD-2_M-16_MI-1,
+              MD-2_M-20_MI-1], refs: [CH-5, CH-5]}
+      object-1: {slots: [MD-2_M-12_MI-1, MD-2_M-2_MI-1, MD-2_M-5_MI-1, MD-2_M-8_MI-1, MD-2_M-16_MI-1,
+              MD-2_M-20_MI-1], refs: [O-2-1_R-1, O-2-2_R-2]}

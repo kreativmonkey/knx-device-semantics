@@ -22,17 +22,16 @@ coverage:
 includes:
   - module: mdt/power-and-energy
     alias: mdt/bus-power-supply-diagnostics-secure
-    blocks: [bus-device-monitor-18, bus-device-monitor-19, bus-device-monitor-20,
-          bus-device-monitor-21, bus-device-monitor-22, bus-device-monitor-23, bus-device-monitor-24,
-      bus-device-monitor-25, bus-diagnostics-14, bus-diagnostics-15, bus-diagnostics-16,
-          bus-diagnostics-17, bus-diagnostics-18, bus-diagnostics-19, bus-diagnostics-20,
-          bus-diagnostics-21, bus-diagnostics-22, bus-diagnostics-23,
+    blocks: [bus-device-monitor-18, bus-device-monitor-19, bus-device-monitor-20, bus-device-monitor-21,
+          bus-device-monitor-22, bus-device-monitor-23, bus-device-monitor-24, bus-device-monitor-25,
+          bus-diagnostics-14, bus-diagnostics-15, bus-diagnostics-16, bus-diagnostics-17, bus-diagnostics-18,
+      bus-diagnostics-19, bus-diagnostics-20, bus-diagnostics-21, bus-diagnostics-22, bus-diagnostics-23,
           bus-power-supply-diagnostics-secure-bus-diagnostics,
           bus-power-supply-diagnostics-secure-electrical-meter,
           bus-power-supply-diagnostics-secure-electrical-meter-2, clock-input-4, clock-input-5,
           clock-input-6, device-diagnostics-12, device-diagnostics-13, device-diagnostics-14,
           device-diagnostics-15, device-diagnostics-16, device-diagnostics-17, device-diagnostics-18,
-      device-diagnostics-19, device-diagnostics-20, device-diagnostics-21, device-diagnostics-22,
+          device-diagnostics-19, device-diagnostics-20, device-diagnostics-21, device-diagnostics-22,
           electrical-meter-60, electrical-meter-61, electrical-meter-62, electrical-meter-63,
           electrical-meter-64, electrical-meter-65, electrical-meter-66, electrical-meter-67,
           electrical-meter-68, electrical-meter-69, electrical-meter-70, electrical-meter-71,
@@ -111,8 +110,8 @@ includes:
       bus-diagnostics-12-object-2: O-247_R-46
   - module: mdt/power-and-energy
     alias: mdt/bus-device-monitor
-    blocks: [bus-device-monitor-12, bus-device-monitor-13, bus-device-monitor-14,
-          bus-device-monitor-15, bus-device-monitor-16, bus-device-monitor-17, bus-device-monitor-9,
+    blocks: [bus-device-monitor-12, bus-device-monitor-13, bus-device-monitor-14, bus-device-monitor-15,
+          bus-device-monitor-16, bus-device-monitor-17, bus-device-monitor-9,
           bus-device-monitor-bus-device-monitor, bus-device-monitor-bus-device-monitor-2]
     instances: "1..20"
     addressing: module_def
@@ -143,8 +142,8 @@ includes:
       bus-device-monitor-monitor-binary-set-3: MD-1_M-4_MI-{n}_P-10_R-15
   - module: mdt/power-and-energy
     alias: mdt/bus-device-monitor
-    blocks: [bus-device-monitor-12, bus-device-monitor-13, bus-device-monitor-14,
-          bus-device-monitor-15, bus-device-monitor-16, bus-device-monitor-17, bus-device-monitor-9,
+    blocks: [bus-device-monitor-12, bus-device-monitor-13, bus-device-monitor-14, bus-device-monitor-15,
+          bus-device-monitor-16, bus-device-monitor-17, bus-device-monitor-9,
           bus-device-monitor-bus-device-monitor, bus-device-monitor-bus-device-monitor-2]
     instances: "21..30"
     addressing: module_def
@@ -171,20 +170,14 @@ includes:
       bus-device-monitor-monitor-binary-channel: CH-1
       bus-device-monitor-monitor-binary-prerequisites-1: P-1272_R-1
       bus-device-monitor-monitor-binary-set-1: P-63_R-74
-      bus-device-monitor-monitor-binary-set-2: [MD-2_M-1_MI-1_P-1_R-2, MD-2_M-1_MI-2_P-1_R-2,
-            MD-2_M-1_MI-3_P-1_R-2, MD-2_M-1_MI-4_P-1_R-2, MD-2_M-1_MI-5_P-1_R-2,
-            MD-2_M-1_MI-6_P-1_R-2, MD-2_M-1_MI-7_P-1_R-2, MD-2_M-1_MI-8_P-1_R-2,
-            MD-2_M-1_MI-9_P-1_R-2, MD-2_M-1_MI-10_P-1_R-2]
-      bus-device-monitor-monitor-binary-set-3: [MD-2_M-1_MI-1_P-10_R-15, MD-2_M-1_MI-2_P-10_R-15,
-            MD-2_M-1_MI-3_P-10_R-15, MD-2_M-1_MI-4_P-10_R-15, MD-2_M-1_MI-5_P-10_R-15,
-            MD-2_M-1_MI-6_P-10_R-15, MD-2_M-1_MI-7_P-10_R-15, MD-2_M-1_MI-8_P-10_R-15,
-            MD-2_M-1_MI-9_P-10_R-15, MD-2_M-1_MI-10_P-10_R-15]
-      slot: [MD-2_M-1_MI-1, MD-2_M-1_MI-2, MD-2_M-1_MI-3, MD-2_M-1_MI-4, MD-2_M-1_MI-5,
-            MD-2_M-1_MI-6, MD-2_M-1_MI-7, MD-2_M-1_MI-8, MD-2_M-1_MI-9, MD-2_M-1_MI-10]
+      slot: {first: MD-2_M-1_MI-1, count: 10, stride: [0, 0, 1]}
+    local_parameter_bindings:
+      bus-device-monitor-monitor-binary-set-2: P-1_R-2
+      bus-device-monitor-monitor-binary-set-3: P-10_R-15
   - module: mdt/power-and-energy
     alias: mdt/bus-device-monitor
-    blocks: [bus-device-monitor-12, bus-device-monitor-13, bus-device-monitor-14,
-          bus-device-monitor-15, bus-device-monitor-16, bus-device-monitor-17, bus-device-monitor-9,
+    blocks: [bus-device-monitor-12, bus-device-monitor-13, bus-device-monitor-14, bus-device-monitor-15,
+          bus-device-monitor-16, bus-device-monitor-17, bus-device-monitor-9,
           bus-device-monitor-bus-device-monitor, bus-device-monitor-bus-device-monitor-2]
     instances: "31..100"
     addressing: module_def
@@ -211,65 +204,7 @@ includes:
       bus-device-monitor-monitor-binary-channel: CH-1
       bus-device-monitor-monitor-binary-prerequisites-1: P-1272_R-1
       bus-device-monitor-monitor-binary-set-1: P-63_R-74
-      bus-device-monitor-monitor-binary-set-2: [MD-3_M-2_MI-1_P-1_R-2, MD-3_M-2_MI-2_P-1_R-2,
-            MD-3_M-2_MI-3_P-1_R-2, MD-3_M-2_MI-4_P-1_R-2, MD-3_M-2_MI-5_P-1_R-2,
-            MD-3_M-2_MI-6_P-1_R-2, MD-3_M-2_MI-7_P-1_R-2, MD-3_M-2_MI-8_P-1_R-2,
-            MD-3_M-2_MI-9_P-1_R-2, MD-3_M-2_MI-10_P-1_R-2, MD-3_M-2_MI-11_P-1_R-2,
-            MD-3_M-2_MI-12_P-1_R-2, MD-3_M-2_MI-13_P-1_R-2, MD-3_M-2_MI-14_P-1_R-2,
-            MD-3_M-2_MI-15_P-1_R-2, MD-3_M-2_MI-16_P-1_R-2, MD-3_M-2_MI-17_P-1_R-2,
-            MD-3_M-2_MI-18_P-1_R-2, MD-3_M-2_MI-19_P-1_R-2, MD-3_M-2_MI-20_P-1_R-2,
-            MD-3_M-2_MI-21_P-1_R-2, MD-3_M-2_MI-22_P-1_R-2, MD-3_M-2_MI-23_P-1_R-2,
-            MD-3_M-2_MI-24_P-1_R-2, MD-3_M-2_MI-25_P-1_R-2, MD-3_M-2_MI-26_P-1_R-2,
-            MD-3_M-2_MI-27_P-1_R-2, MD-3_M-2_MI-28_P-1_R-2, MD-3_M-2_MI-29_P-1_R-2,
-            MD-3_M-2_MI-30_P-1_R-2, MD-3_M-2_MI-31_P-1_R-2, MD-3_M-2_MI-32_P-1_R-2,
-            MD-3_M-2_MI-33_P-1_R-2, MD-3_M-2_MI-34_P-1_R-2, MD-3_M-2_MI-35_P-1_R-2,
-            MD-3_M-2_MI-36_P-1_R-2, MD-3_M-2_MI-37_P-1_R-2, MD-3_M-2_MI-38_P-1_R-2,
-            MD-3_M-2_MI-39_P-1_R-2, MD-3_M-2_MI-40_P-1_R-2, MD-3_M-2_MI-41_P-1_R-2,
-            MD-3_M-2_MI-42_P-1_R-2, MD-3_M-2_MI-43_P-1_R-2, MD-3_M-2_MI-44_P-1_R-2,
-            MD-3_M-2_MI-45_P-1_R-2, MD-3_M-2_MI-46_P-1_R-2, MD-3_M-2_MI-47_P-1_R-2,
-            MD-3_M-2_MI-48_P-1_R-2, MD-3_M-2_MI-49_P-1_R-2, MD-3_M-2_MI-50_P-1_R-2,
-            MD-3_M-2_MI-51_P-1_R-2, MD-3_M-2_MI-52_P-1_R-2, MD-3_M-2_MI-53_P-1_R-2,
-            MD-3_M-2_MI-54_P-1_R-2, MD-3_M-2_MI-55_P-1_R-2, MD-3_M-2_MI-56_P-1_R-2,
-            MD-3_M-2_MI-57_P-1_R-2, MD-3_M-2_MI-58_P-1_R-2, MD-3_M-2_MI-59_P-1_R-2,
-            MD-3_M-2_MI-60_P-1_R-2, MD-3_M-2_MI-61_P-1_R-2, MD-3_M-2_MI-62_P-1_R-2,
-            MD-3_M-2_MI-63_P-1_R-2, MD-3_M-2_MI-64_P-1_R-2, MD-3_M-2_MI-65_P-1_R-2,
-            MD-3_M-2_MI-66_P-1_R-2, MD-3_M-2_MI-67_P-1_R-2, MD-3_M-2_MI-68_P-1_R-2,
-            MD-3_M-2_MI-69_P-1_R-2, MD-3_M-2_MI-70_P-1_R-2]
-      bus-device-monitor-monitor-binary-set-3: [MD-3_M-2_MI-1_P-10_R-15, MD-3_M-2_MI-2_P-10_R-15,
-            MD-3_M-2_MI-3_P-10_R-15, MD-3_M-2_MI-4_P-10_R-15, MD-3_M-2_MI-5_P-10_R-15,
-            MD-3_M-2_MI-6_P-10_R-15, MD-3_M-2_MI-7_P-10_R-15, MD-3_M-2_MI-8_P-10_R-15,
-            MD-3_M-2_MI-9_P-10_R-15, MD-3_M-2_MI-10_P-10_R-15, MD-3_M-2_MI-11_P-10_R-15,
-            MD-3_M-2_MI-12_P-10_R-15, MD-3_M-2_MI-13_P-10_R-15, MD-3_M-2_MI-14_P-10_R-15,
-            MD-3_M-2_MI-15_P-10_R-15, MD-3_M-2_MI-16_P-10_R-15, MD-3_M-2_MI-17_P-10_R-15,
-            MD-3_M-2_MI-18_P-10_R-15, MD-3_M-2_MI-19_P-10_R-15, MD-3_M-2_MI-20_P-10_R-15,
-            MD-3_M-2_MI-21_P-10_R-15, MD-3_M-2_MI-22_P-10_R-15, MD-3_M-2_MI-23_P-10_R-15,
-            MD-3_M-2_MI-24_P-10_R-15, MD-3_M-2_MI-25_P-10_R-15, MD-3_M-2_MI-26_P-10_R-15,
-            MD-3_M-2_MI-27_P-10_R-15, MD-3_M-2_MI-28_P-10_R-15, MD-3_M-2_MI-29_P-10_R-15,
-            MD-3_M-2_MI-30_P-10_R-15, MD-3_M-2_MI-31_P-10_R-15, MD-3_M-2_MI-32_P-10_R-15,
-            MD-3_M-2_MI-33_P-10_R-15, MD-3_M-2_MI-34_P-10_R-15, MD-3_M-2_MI-35_P-10_R-15,
-            MD-3_M-2_MI-36_P-10_R-15, MD-3_M-2_MI-37_P-10_R-15, MD-3_M-2_MI-38_P-10_R-15,
-            MD-3_M-2_MI-39_P-10_R-15, MD-3_M-2_MI-40_P-10_R-15, MD-3_M-2_MI-41_P-10_R-15,
-            MD-3_M-2_MI-42_P-10_R-15, MD-3_M-2_MI-43_P-10_R-15, MD-3_M-2_MI-44_P-10_R-15,
-            MD-3_M-2_MI-45_P-10_R-15, MD-3_M-2_MI-46_P-10_R-15, MD-3_M-2_MI-47_P-10_R-15,
-            MD-3_M-2_MI-48_P-10_R-15, MD-3_M-2_MI-49_P-10_R-15, MD-3_M-2_MI-50_P-10_R-15,
-            MD-3_M-2_MI-51_P-10_R-15, MD-3_M-2_MI-52_P-10_R-15, MD-3_M-2_MI-53_P-10_R-15,
-            MD-3_M-2_MI-54_P-10_R-15, MD-3_M-2_MI-55_P-10_R-15, MD-3_M-2_MI-56_P-10_R-15,
-            MD-3_M-2_MI-57_P-10_R-15, MD-3_M-2_MI-58_P-10_R-15, MD-3_M-2_MI-59_P-10_R-15,
-            MD-3_M-2_MI-60_P-10_R-15, MD-3_M-2_MI-61_P-10_R-15, MD-3_M-2_MI-62_P-10_R-15,
-            MD-3_M-2_MI-63_P-10_R-15, MD-3_M-2_MI-64_P-10_R-15, MD-3_M-2_MI-65_P-10_R-15,
-            MD-3_M-2_MI-66_P-10_R-15, MD-3_M-2_MI-67_P-10_R-15, MD-3_M-2_MI-68_P-10_R-15,
-            MD-3_M-2_MI-69_P-10_R-15, MD-3_M-2_MI-70_P-10_R-15]
-      slot: [MD-3_M-2_MI-1, MD-3_M-2_MI-2, MD-3_M-2_MI-3, MD-3_M-2_MI-4, MD-3_M-2_MI-5,
-            MD-3_M-2_MI-6, MD-3_M-2_MI-7, MD-3_M-2_MI-8, MD-3_M-2_MI-9, MD-3_M-2_MI-10,
-            MD-3_M-2_MI-11, MD-3_M-2_MI-12, MD-3_M-2_MI-13, MD-3_M-2_MI-14, MD-3_M-2_MI-15,
-            MD-3_M-2_MI-16, MD-3_M-2_MI-17, MD-3_M-2_MI-18, MD-3_M-2_MI-19, MD-3_M-2_MI-20,
-            MD-3_M-2_MI-21, MD-3_M-2_MI-22, MD-3_M-2_MI-23, MD-3_M-2_MI-24, MD-3_M-2_MI-25,
-            MD-3_M-2_MI-26, MD-3_M-2_MI-27, MD-3_M-2_MI-28, MD-3_M-2_MI-29, MD-3_M-2_MI-30,
-            MD-3_M-2_MI-31, MD-3_M-2_MI-32, MD-3_M-2_MI-33, MD-3_M-2_MI-34, MD-3_M-2_MI-35,
-            MD-3_M-2_MI-36, MD-3_M-2_MI-37, MD-3_M-2_MI-38, MD-3_M-2_MI-39, MD-3_M-2_MI-40,
-            MD-3_M-2_MI-41, MD-3_M-2_MI-42, MD-3_M-2_MI-43, MD-3_M-2_MI-44, MD-3_M-2_MI-45,
-            MD-3_M-2_MI-46, MD-3_M-2_MI-47, MD-3_M-2_MI-48, MD-3_M-2_MI-49, MD-3_M-2_MI-50,
-            MD-3_M-2_MI-51, MD-3_M-2_MI-52, MD-3_M-2_MI-53, MD-3_M-2_MI-54, MD-3_M-2_MI-55,
-            MD-3_M-2_MI-56, MD-3_M-2_MI-57, MD-3_M-2_MI-58, MD-3_M-2_MI-59, MD-3_M-2_MI-60,
-            MD-3_M-2_MI-61, MD-3_M-2_MI-62, MD-3_M-2_MI-63, MD-3_M-2_MI-64, MD-3_M-2_MI-65,
-            MD-3_M-2_MI-66, MD-3_M-2_MI-67, MD-3_M-2_MI-68, MD-3_M-2_MI-69, MD-3_M-2_MI-70]
+      slot: {first: MD-3_M-2_MI-1, count: 70, stride: [0, 0, 1]}
+    local_parameter_bindings:
+      bus-device-monitor-monitor-binary-set-2: P-1_R-2
+      bus-device-monitor-monitor-binary-set-3: P-10_R-15

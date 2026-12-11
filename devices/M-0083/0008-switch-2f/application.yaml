@@ -40,8 +40,8 @@ includes:
     instance_bindings:
       channel: [MD-2_M-1_MI-1_CH-1, MD-1_M-3_MI-1_CH-2, MD-3_M-2_MI-1_CH-3, MD-2_M-4_MI-1_CH-1,
             MD-1_M-5_MI-1_CH-2, MD-3_M-6_MI-1_CH-3]
-      object-1: [MD-2_M-1_MI-1_O-2-4_R-2, MD-1_M-3_MI-1_O-2-4_R-2, MD-3_M-2_MI-1_O-2-4_R-2,
-            MD-2_M-4_MI-1_O-2-4_R-2, MD-1_M-5_MI-1_O-2-4_R-2, MD-3_M-6_MI-1_O-2-4_R-2]
+      object-1: {slots: [MD-2_M-1_MI-1, MD-1_M-3_MI-1, MD-3_M-2_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1,
+              MD-3_M-6_MI-1], refs: [O-2-4_R-2]}
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
@@ -50,9 +50,8 @@ includes:
     instance_bindings:
       channel: [MD-2_M-1_MI-1_CH-1, MD-2_M-1_MI-1_CH-1, MD-1_M-3_MI-1_CH-2, MD-1_M-3_MI-1_CH-2,
             MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-2, MD-1_M-5_MI-1_CH-2]
-      object-1: [MD-2_M-1_MI-1_O-2-6_R-8, MD-2_M-1_MI-1_O-2-6_R-9, MD-1_M-3_MI-1_O-2-6_R-8,
-            MD-1_M-3_MI-1_O-2-6_R-9, MD-2_M-4_MI-1_O-2-6_R-8, MD-2_M-4_MI-1_O-2-6_R-9,
-            MD-1_M-5_MI-1_O-2-6_R-8, MD-1_M-5_MI-1_O-2-6_R-9]
+      object-1: {slots: [MD-2_M-1_MI-1, MD-1_M-3_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1], refs: [O-2-6_R-8,
+              O-2-6_R-9]}
   - module: mdt/switch-actuator
     alias: mdt/staircase-timer
     blocks: [staircase-timer]

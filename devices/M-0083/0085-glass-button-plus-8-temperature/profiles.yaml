@@ -1,463 +1,227 @@
+presets:
+  blind-key:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key
+    block: blind-key
+  dim-key:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key
+    block: dim-key
+  switch-key:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key
+    block: switch-key
+  preset-value-sender:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender
+    block: preset-value-sender
+  scene-sender:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender
+    block: scene-sender
 profiles:
   - id: glass-button-plus-1-blind
-    implements: input.blind
-    title: Move and stop a blind from a button
-    scope: {module: mdt/blind-key, instance: 1}
-    set:
-      - {param: P-1007_R-1007, value: 1}
-      - {param: P-1014_R-1014, value: 2}
-    provides: [mdt/blind-key#1/blind-key]
-    verification: inferred
+    preset: blind-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 2}
   - id: glass-button-plus-1-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 1}
-    set:
-      - {param: P-1007_R-1007, value: 1}
-      - {param: P-1014_R-1014, value: 1}
-    provides: [mdt/dim-key#1/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 1}
   - id: glass-button-plus-1-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 1}
-    set:
-      - {param: P-1007_R-1007, value: 1}
-      - {param: P-1014_R-1014, value: 0}
-    provides: [mdt/switch-key#1/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 0}
   - id: glass-button-plus-2-blind
-    implements: input.blind
-    title: Move and stop a blind from a button
-    scope: {module: mdt/blind-key, instance: 2}
-    set:
-      - {param: P-1021_R-1021, value: 1}
-      - {param: P-1028_R-1028, value: 2}
-    provides: [mdt/blind-key#2/blind-key]
-    verification: inferred
+    preset: blind-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 2}
   - id: glass-button-plus-2-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 2}
-    set:
-      - {param: P-1021_R-1021, value: 1}
-      - {param: P-1028_R-1028, value: 1}
-    provides: [mdt/dim-key#2/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 1}
   - id: glass-button-plus-2-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 2}
-    set:
-      - {param: P-1021_R-1021, value: 1}
-      - {param: P-1028_R-1028, value: 0}
-    provides: [mdt/switch-key#2/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 0}
   - id: glass-button-plus-3-blind
-    implements: input.blind
-    title: Move and stop a blind from a button
-    scope: {module: mdt/blind-key, instance: 3}
-    set:
-      - {param: P-563_R-563, value: 1}
-      - {param: P-566_R-566, value: 2}
-    provides: [mdt/blind-key#3/blind-key]
-    verification: inferred
+    preset: blind-key
+    scope: 3
+    set: {P-563_R-563: 1, P-566_R-566: 2}
   - id: glass-button-plus-3-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 3}
-    set:
-      - {param: P-563_R-563, value: 1}
-      - {param: P-566_R-566, value: 1}
-    provides: [mdt/dim-key#3/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 3
+    set: {P-563_R-563: 1, P-566_R-566: 1}
   - id: glass-button-plus-3-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 3}
-    set:
-      - {param: P-563_R-563, value: 1}
-      - {param: P-566_R-566, value: 0}
-    provides: [mdt/switch-key#3/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 3
+    set: {P-563_R-563: 1, P-566_R-566: 0}
   - id: glass-button-plus-4-blind
-    implements: input.blind
-    title: Move and stop a blind from a button
-    scope: {module: mdt/blind-key, instance: 4}
-    set:
-      - {param: P-564_R-564, value: 1}
-      - {param: P-768_R-768, value: 2}
-    provides: [mdt/blind-key#4/blind-key]
-    verification: inferred
+    preset: blind-key
+    scope: 4
+    set: {P-564_R-564: 1, P-768_R-768: 2}
   - id: glass-button-plus-4-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 4}
-    set:
-      - {param: P-564_R-564, value: 1}
-      - {param: P-768_R-768, value: 1}
-    provides: [mdt/dim-key#4/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 4
+    set: {P-564_R-564: 1, P-768_R-768: 1}
   - id: glass-button-plus-4-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 4}
-    set:
-      - {param: P-564_R-564, value: 1}
-      - {param: P-768_R-768, value: 0}
-    provides: [mdt/switch-key#4/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 4
+    set: {P-564_R-564: 1, P-768_R-768: 0}
   - id: glass-button-plus-layout-2-1-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 5}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5500_R-5500, value: 1}
-    provides: [mdt/dim-key#5/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 5
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 1}
   - id: glass-button-plus-layout-2-1-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 1}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5500_R-5500, value: 0}
-      - {param: UP-5501_R-5501, value: 256}
-      - {param: P-96_R-96, value: 0}
-    provides: [mdt/preset-value-sender#1/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 1
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 256, P-96_R-96: 0}
   - id: glass-button-plus-layout-2-1-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 1}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5500_R-5500, value: 3}
-    provides: [mdt/scene-sender#1/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 1
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 3}
   - id: glass-button-plus-layout-2-1-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 5}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5500_R-5500, value: 0}
-      - {param: UP-5501_R-5501, value: 0}
-    provides: [mdt/switch-key#5/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 5
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 0}
   - id: glass-button-plus-layout-2-2-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 6}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5559_R-5559, value: 1}
-    provides: [mdt/dim-key#6/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 6
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 1}
   - id: glass-button-plus-layout-2-2-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 2}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5559_R-5559, value: 0}
-      - {param: UP-5560_R-5560, value: 256}
-      - {param: P-115_R-115, value: 0}
-    provides: [mdt/preset-value-sender#2/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 256, P-115_R-115: 0}
   - id: glass-button-plus-layout-2-2-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 2}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5559_R-5559, value: 3}
-    provides: [mdt/scene-sender#2/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 3}
   - id: glass-button-plus-layout-2-2-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 6}
-    set:
-      - {param: P-1007_R-1007, value: 2}
-      - {param: UP-5559_R-5559, value: 0}
-      - {param: UP-5560_R-5560, value: 0}
-    provides: [mdt/switch-key#6/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 6
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 0}
   - id: glass-button-plus-layout-2-3-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 7}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5618_R-5618, value: 1}
-    provides: [mdt/dim-key#7/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 7
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 1}
   - id: glass-button-plus-layout-2-3-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 3}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5618_R-5618, value: 0}
-      - {param: UP-5619_R-5619, value: 256}
-      - {param: P-134_R-134, value: 0}
-    provides: [mdt/preset-value-sender#3/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 3
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 256, P-134_R-134: 0}
   - id: glass-button-plus-layout-2-3-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 3}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5618_R-5618, value: 3}
-    provides: [mdt/scene-sender#3/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 3
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 3}
   - id: glass-button-plus-layout-2-3-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 7}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5618_R-5618, value: 0}
-      - {param: UP-5619_R-5619, value: 0}
-    provides: [mdt/switch-key#7/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 7
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 0}
   - id: glass-button-plus-layout-2-4-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 8}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5677_R-5677, value: 1}
-    provides: [mdt/dim-key#8/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 8
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 1}
   - id: glass-button-plus-layout-2-4-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 4}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5677_R-5677, value: 0}
-      - {param: UP-5678_R-5678, value: 256}
-      - {param: P-153_R-153, value: 0}
-    provides: [mdt/preset-value-sender#4/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 4
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 256, P-153_R-153: 0}
   - id: glass-button-plus-layout-2-4-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 4}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5677_R-5677, value: 3}
-    provides: [mdt/scene-sender#4/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 4
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 3}
   - id: glass-button-plus-layout-2-4-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 8}
-    set:
-      - {param: P-1021_R-1021, value: 2}
-      - {param: UP-5677_R-5677, value: 0}
-      - {param: UP-5678_R-5678, value: 0}
-    provides: [mdt/switch-key#8/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 8
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 0}
   - id: glass-button-plus-layout-2-5-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 9}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-691_R-691, value: 1}
-    provides: [mdt/dim-key#9/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 9
+    set: {P-563_R-563: 2, UP-691_R-691: 1}
   - id: glass-button-plus-layout-2-5-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 5}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-691_R-691, value: 0}
-      - {param: UP-692_R-692, value: 256}
-      - {param: P-713_R-713, value: 0}
-    provides: [mdt/preset-value-sender#5/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 5
+    set: {P-563_R-563: 2, UP-691_R-691: 0, UP-692_R-692: 256, P-713_R-713: 0}
   - id: glass-button-plus-layout-2-5-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 5}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-691_R-691, value: 3}
-    provides: [mdt/scene-sender#5/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 5
+    set: {P-563_R-563: 2, UP-691_R-691: 3}
   - id: glass-button-plus-layout-2-5-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 9}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-691_R-691, value: 0}
-      - {param: UP-692_R-692, value: 0}
-    provides: [mdt/switch-key#9/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 9
+    set: {P-563_R-563: 2, UP-691_R-691: 0, UP-692_R-692: 0}
   - id: glass-button-plus-layout-2-6-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 10}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-904_R-904, value: 1}
-    provides: [mdt/dim-key#10/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 10
+    set: {P-564_R-564: 2, UP-904_R-904: 1}
   - id: glass-button-plus-layout-2-6-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 6}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-904_R-904, value: 0}
-      - {param: UP-905_R-905, value: 256}
-      - {param: P-926_R-926, value: 0}
-    provides: [mdt/preset-value-sender#6/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 6
+    set: {P-564_R-564: 2, UP-904_R-904: 0, UP-905_R-905: 256, P-926_R-926: 0}
   - id: glass-button-plus-layout-2-6-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 6}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-904_R-904, value: 3}
-    provides: [mdt/scene-sender#6/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 6
+    set: {P-564_R-564: 2, UP-904_R-904: 3}
   - id: glass-button-plus-layout-2-6-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 10}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-904_R-904, value: 0}
-      - {param: UP-905_R-905, value: 0}
-    provides: [mdt/switch-key#10/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 10
+    set: {P-564_R-564: 2, UP-904_R-904: 0, UP-905_R-905: 0}
   - id: glass-button-plus-layout-3-1-blind
-    implements: input.blind
-    title: Move and stop a blind from a button
-    scope: {module: mdt/blind-key, instance: 5}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-621_R-621, value: 2}
-    provides: [mdt/blind-key#5/blind-key]
-    verification: inferred
+    preset: blind-key
+    scope: 5
+    set: {P-563_R-563: 2, UP-621_R-621: 2}
   - id: glass-button-plus-layout-3-1-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 11}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-621_R-621, value: 1}
-    provides: [mdt/dim-key#11/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 11
+    set: {P-563_R-563: 2, UP-621_R-621: 1}
   - id: glass-button-plus-layout-3-1-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 7}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-621_R-621, value: 0}
-      - {param: UP-622_R-622, value: 258}
-      - {param: P-644_R-644, value: 0}
-    provides: [mdt/preset-value-sender#7/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 7
+    set: {P-563_R-563: 2, UP-621_R-621: 0, UP-622_R-622: 258, P-644_R-644: 0}
   - id: glass-button-plus-layout-3-1-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 7}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-621_R-621, value: 3}
-    provides: [mdt/scene-sender#7/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 7
+    set: {P-563_R-563: 2, UP-621_R-621: 3}
   - id: glass-button-plus-layout-3-1-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 11}
-    set:
-      - {param: P-563_R-563, value: 2}
-      - {param: UP-621_R-621, value: 0}
-      - {param: UP-622_R-622, value: 8}
-    provides: [mdt/switch-key#11/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 11
+    set: {P-563_R-563: 2, UP-621_R-621: 0, UP-622_R-622: 8}
   - id: glass-button-plus-layout-4-1-blind
-    implements: input.blind
-    title: Move and stop a blind from a button
-    scope: {module: mdt/blind-key, instance: 6}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-833_R-833, value: 2}
-    provides: [mdt/blind-key#6/blind-key]
-    verification: inferred
+    preset: blind-key
+    scope: 6
+    set: {P-564_R-564: 2, UP-833_R-833: 2}
   - id: glass-button-plus-layout-4-1-dimmer
-    implements: input.light-dim
-    title: Switch and dim a light
-    scope: {module: mdt/dim-key, instance: 12}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-833_R-833, value: 1}
-    provides: [mdt/dim-key#12/dim-key]
-    verification: inferred
+    preset: dim-key
+    scope: 12
+    set: {P-564_R-564: 2, UP-833_R-833: 1}
   - id: glass-button-plus-layout-4-1-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 8}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-833_R-833, value: 0}
-      - {param: UP-834_R-834, value: 258}
-      - {param: P-856_R-856, value: 0}
-    provides: [mdt/preset-value-sender#8/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 8
+    set: {P-564_R-564: 2, UP-833_R-833: 0, UP-834_R-834: 258, P-856_R-856: 0}
   - id: glass-button-plus-layout-4-1-scene
-    implements: scene.trigger
-    title: Send a scene from a button
-    scope: {module: mdt/scene-sender, instance: 8}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-833_R-833, value: 3}
-    provides: [mdt/scene-sender#8/scene-sender]
-    verification: inferred
+    preset: scene-sender
+    scope: 8
+    set: {P-564_R-564: 2, UP-833_R-833: 3}
   - id: glass-button-plus-layout-4-1-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 12}
-    set:
-      - {param: P-564_R-564, value: 2}
-      - {param: UP-833_R-833, value: 0}
-      - {param: UP-834_R-834, value: 0}
-    provides: [mdt/switch-key#12/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 12
+    set: {P-564_R-564: 2, UP-833_R-833: 0, UP-834_R-834: 0}
   - id: glass-button-plus-layout-5-1-preset
-    implements: button.value-send
-    title: Send a preset value from a button
-    scope: {module: mdt/preset-value-sender, instance: 9}
-    set:
-      - {param: P-21_R-21, value: 1}
-      - {param: P-23_R-23, value: 0}
-      - {param: P-83_R-83, value: 258}
-      - {param: P-214_R-214, value: 0}
-    provides: [mdt/preset-value-sender#9/preset-value-sender]
-    verification: inferred
+    preset: preset-value-sender
+    scope: 9
+    set: {P-21_R-21: 1, P-23_R-23: 0, P-83_R-83: 258, P-214_R-214: 0}
   - id: glass-button-plus-layout-5-1-switch
-    implements: input.light-switch
-    title: Send a switch command
-    scope: {module: mdt/switch-key, instance: 13}
-    set:
-      - {param: P-21_R-21, value: 1}
-      - {param: P-23_R-23, value: 0}
-      - {param: P-83_R-83, value: 2}
-    provides: [mdt/switch-key#13/switch-key]
-    verification: inferred
+    preset: switch-key
+    scope: 13
+    set: {P-21_R-21: 1, P-23_R-23: 0, P-83_R-83: 2}
   - id: glass-button-plus-layout-6-1-temperature
     implements: sensor.room-temperature
     title: Report room temperature

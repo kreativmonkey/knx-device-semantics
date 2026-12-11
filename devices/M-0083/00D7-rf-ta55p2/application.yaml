@@ -49,11 +49,10 @@ includes:
     alias: mdt/rf-button-key
     blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
           preset-value-sender-4, rf-button-key-blind-key, rf-button-key-dim-key,
-          rf-button-key-preset-value-sender, rf-button-key-raw-button-input,
-          rf-button-key-scene-sender, rf-button-key-switch-key, scene-sender, scene-sender-2,
-          switch-key, switch-key-10, switch-key-11, switch-key-12, switch-key-13, switch-key-2,
-          switch-key-3, switch-key-4, switch-key-5, switch-key-6, switch-key-7, switch-key-8,
-          switch-key-9]
+          rf-button-key-preset-value-sender, rf-button-key-raw-button-input, rf-button-key-scene-sender,
+          rf-button-key-switch-key, scene-sender, scene-sender-2, switch-key, switch-key-10, switch-key-11,
+          switch-key-12, switch-key-13, switch-key-2, switch-key-3, switch-key-4, switch-key-5, switch-key-6,
+      switch-key-7, switch-key-8, switch-key-9]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
@@ -71,32 +70,32 @@ includes:
       rf-button-key-blind-key-object-1: [O-0_R-11006, O-5_R-11034]
       rf-button-key-blind-key-object-2: [O-1_R-11007, O-6_R-11035]
       rf-button-key-blind-set-1: P-1007_R-1007
-      rf-button-key-blind-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-button-key-blind-set-2: &id001 [UP-5500_R-5500, UP-5559_R-5559]
       rf-button-key-dim-key-channel: CH-0
       rf-button-key-dim-key-object-1: [O-0_R-11009, O-5_R-11037]
       rf-button-key-dim-key-object-2: [O-1_R-11008, O-6_R-11036]
       rf-button-key-dimming-set-1: P-1007_R-1007
-      rf-button-key-dimming-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-button-key-dimming-set-2: *id001
       rf-button-key-preset-switch-1-set-1: P-1007_R-1007
-      rf-button-key-preset-switch-1-set-2: [UP-5500_R-5500, UP-5559_R-5559]
-      rf-button-key-preset-switch-1-set-3: [UP-5501_R-5501, UP-5560_R-5560]
+      rf-button-key-preset-switch-1-set-2: *id001
+      rf-button-key-preset-switch-1-set-3: &id002 [UP-5501_R-5501, UP-5560_R-5560]
       rf-button-key-preset-switch-1-set-4: [P-46_R-96, P-48_R-115]
       rf-button-key-preset-value-sender-channel: CH-0
       rf-button-key-preset-value-sender-object-1: [O-0_R-11025, O-5_R-11053]
       rf-button-key-raw-button-input-channel: CH-0
       rf-button-key-raw-button-input-object-1: [O-0_R-11004, O-5_R-11032]
       rf-button-key-raw-state-set-1: P-1007_R-1007
-      rf-button-key-raw-state-set-2: [UP-5500_R-5500, UP-5559_R-5559]
-      rf-button-key-raw-state-set-3: [UP-5501_R-5501, UP-5560_R-5560]
+      rf-button-key-raw-state-set-2: *id001
+      rf-button-key-raw-state-set-3: *id002
       rf-button-key-scene-sender-channel: CH-0
       rf-button-key-scene-sender-object-1: [O-2_R-11015, O-7_R-11043]
       rf-button-key-scene-set-1: P-1007_R-1007
-      rf-button-key-scene-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-button-key-scene-set-2: *id001
       rf-button-key-switch-key-channel: CH-0
       rf-button-key-switch-key-object-1: [O-0_R-11000, O-5_R-11028]
       rf-button-key-switch-set-1: P-1007_R-1007
-      rf-button-key-switch-set-2: [UP-5500_R-5500, UP-5559_R-5559]
-      rf-button-key-switch-set-3: [UP-5501_R-5501, UP-5560_R-5560]
+      rf-button-key-switch-set-2: *id001
+      rf-button-key-switch-set-3: *id002
       scene-sender-2-channel: CH-0
       scene-sender-2-object-1: [O-2_R-45, O-7_R-49]
       scene-sender-channel: CH-0
@@ -153,8 +152,8 @@ includes:
     addressing: name_template
     instance_bindings:
       function-lock-channel: CH-0
-      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022,
-            O-4_R-11023, O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-19_R-10]
+      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023,
+            O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-19_R-10]
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-2-channel
     blocks: [status-indicator-7]

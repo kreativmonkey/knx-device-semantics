@@ -78,32 +78,49 @@ includes:
     addressing: name_template
     instance_bindings:
       absolute-5-channel: "CH-{n}"
-      absolute-5-object-1: [O-41_R-66, O-69_R-118, O-97_R-175, O-125_R-235, O-153_R-292, O-181_R-349,
-        O-209_R-406, O-237_R-463, O-265_R-520, O-293_R-577, O-321_R-634, O-349_R-691, O-377_R-748,
-            O-405_R-805, O-433_R-862, O-461_R-919]
-      absolute-5-object-2: [O-40_R-67, O-68_R-115, O-96_R-172, O-124_R-232, O-152_R-289, O-180_R-346,
-        O-208_R-403, O-236_R-460, O-264_R-517, O-292_R-574, O-320_R-631, O-348_R-688, O-376_R-745,
-            O-404_R-802, O-432_R-859, O-460_R-916]
-      absolute-5-object-3: [O-39_R-68, O-67_R-114, O-95_R-171, O-123_R-231, O-151_R-288, O-179_R-345,
-        O-207_R-402, O-235_R-459, O-263_R-516, O-291_R-573, O-319_R-630, O-347_R-687, O-375_R-744,
-            O-403_R-801, O-431_R-858, O-459_R-915]
-      absolute-5-object-4: [O-44_R-65, O-72_R-116, O-100_R-173, O-128_R-233, O-156_R-290,
-            O-184_R-347, O-212_R-404, O-240_R-461, O-268_R-518, O-296_R-575, O-324_R-632,
-            O-352_R-689, O-380_R-746, O-408_R-803, O-436_R-860, O-464_R-917]
-      absolute-5-object-5: [O-45_R-64, O-73_R-117, O-101_R-174, O-129_R-234, O-157_R-291,
-            O-185_R-348, O-213_R-405, O-241_R-462, O-269_R-519, O-297_R-576, O-325_R-633,
-            O-353_R-690, O-381_R-747, O-409_R-804, O-437_R-861, O-465_R-918]
+      absolute-5-object-1:
+        - O-41_R-66
+        - O-69_R-118
+        - O-97_R-175
+        - {first: O-125_R-235, count: 13, stride: [28, 57]}
+      absolute-5-object-2:
+        - O-40_R-67
+        - O-68_R-115
+        - O-96_R-172
+        - {first: O-124_R-232, count: 13, stride: [28, 57]}
+      absolute-5-object-3:
+        - O-39_R-68
+        - O-67_R-114
+        - O-95_R-171
+        - {first: O-123_R-231, count: 13, stride: [28, 57]}
+      absolute-5-object-4:
+        - O-44_R-65
+        - O-72_R-116
+        - O-100_R-173
+        - {first: O-128_R-233, count: 13, stride: [28, 57]}
+      absolute-5-object-5:
+        - O-45_R-64
+        - O-73_R-117
+        - O-101_R-174
+        - {first: O-129_R-234, count: 13, stride: [28, 57]}
       switch-status-2-channel: "CH-{n}"
-      switch-status-2-object-1: [O-44_R-1693, O-72_R-111, O-100_R-168, O-128_R-228, O-156_R-285,
-            O-184_R-342, O-212_R-399, O-240_R-456, O-268_R-513, O-296_R-570, O-324_R-627,
-            O-352_R-684, O-380_R-741, O-408_R-798, O-436_R-855, O-464_R-912]
-      switch-status-2-object-2: [O-45_R-1692, O-73_R-112, O-101_R-169, O-129_R-229, O-157_R-286,
-            O-185_R-343, O-213_R-400, O-241_R-457, O-269_R-514, O-297_R-571, O-325_R-628,
-            O-353_R-685, O-381_R-742, O-409_R-799, O-437_R-856, O-465_R-913]
+      switch-status-2-object-1:
+        - O-44_R-1693
+        - O-72_R-111
+        - O-100_R-168
+        - {first: O-128_R-228, count: 13, stride: [28, 57]}
+      switch-status-2-object-2:
+        - O-45_R-1692
+        - O-73_R-112
+        - O-101_R-169
+        - {first: O-129_R-229, count: 13, stride: [28, 57]}
       preset-dimming-5-channel: "CH-{n}"
-      preset-dimming-5-write-1: [P-50_R-62, P-12_R-21, P-131_R-138, P-181_R-191, P-234_R-247,
-            P-282_R-298, P-330_R-349, P-378_R-400, P-426_R-451, P-474_R-502, P-522_R-553,
-            P-570_R-604, P-618_R-655, P-666_R-706, P-714_R-757, P-762_R-808]
+      preset-dimming-5-write-1:
+        - P-50_R-62
+        - P-12_R-21
+        - P-131_R-138
+        - P-181_R-191
+        - {first: P-234_R-247, count: 12, stride: [48, 51]}
       preset-dimming-5-precondition-1: P-175_R-184
   - module: mdt/dali-gateway
     alias: mdt/dali-line-1-group-features
@@ -112,62 +129,65 @@ includes:
     addressing: name_template
     instance_bindings:
       rgb-command-2-channel: "CH-{n}"
-      rgb-command-2-object-1: [O-49_R-11, O-77_R-154, O-105_R-214, O-133_R-271, O-161_R-328,
-            O-189_R-385, O-217_R-442, O-245_R-499, O-273_R-556, O-301_R-613, O-329_R-670,
-            O-357_R-727, O-385_R-784, O-413_R-841, O-441_R-898, O-469_R-955]
-      rgb-command-2-object-2: [O-58_R-55, O-86_R-153, O-114_R-213, O-142_R-270, O-170_R-327,
-            O-198_R-384, O-226_R-441, O-254_R-498, O-282_R-555, O-310_R-612, O-338_R-669,
-            O-366_R-726, O-394_R-783, O-422_R-840, O-450_R-897, O-478_R-954]
+      rgb-command-2-object-1:
+        - O-49_R-11
+        - O-77_R-154
+        - {first: O-105_R-214, count: 14, stride: [28, 57]}
+      rgb-command-2-object-2:
+        - O-58_R-55
+        - O-86_R-153
+        - {first: O-114_R-213, count: 14, stride: [28, 57]}
       rgbw-command-2-channel: "CH-{n}"
-      rgbw-command-2-object-1: [O-49_R-12, O-77_R-151, O-105_R-211, O-133_R-268, O-161_R-325,
-            O-189_R-382, O-217_R-439, O-245_R-496, O-273_R-553, O-301_R-610, O-329_R-667,
-            O-357_R-724, O-385_R-781, O-413_R-838, O-441_R-895, O-469_R-952]
-      rgbw-command-2-object-2: [O-58_R-60, O-86_R-152, O-114_R-212, O-142_R-269, O-170_R-326,
-            O-198_R-383, O-226_R-440, O-254_R-497, O-282_R-554, O-310_R-611, O-338_R-668,
-            O-366_R-725, O-394_R-782, O-422_R-839, O-450_R-896, O-478_R-953]
+      rgbw-command-2-object-1:
+        - O-49_R-12
+        - O-77_R-151
+        - {first: O-105_R-211, count: 14, stride: [28, 57]}
+      rgbw-command-2-object-2:
+        - O-58_R-60
+        - O-86_R-152
+        - {first: O-114_R-212, count: 14, stride: [28, 57]}
       colour-temperature-command-channel: "CH-{n}"
-      colour-temperature-command-object-1: [O-49_R-10, O-77_R-129, O-105_R-186, O-133_R-246,
-            O-161_R-303, O-189_R-360, O-217_R-417, O-245_R-474, O-273_R-531, O-301_R-588,
-            O-329_R-645, O-357_R-702, O-385_R-759, O-413_R-816, O-441_R-873, O-469_R-930]
-      colour-temperature-command-object-2: [O-58_R-54, O-86_R-130, O-114_R-187, O-142_R-247,
-            O-170_R-304, O-198_R-361, O-226_R-418, O-254_R-475, O-282_R-532, O-310_R-589,
-            O-338_R-646, O-366_R-703, O-394_R-760, O-422_R-817, O-450_R-874, O-478_R-931]
+      colour-temperature-command-object-1:
+        - O-49_R-10
+        - O-77_R-129
+        - O-105_R-186
+        - {first: O-133_R-246, count: 13, stride: [28, 57]}
+      colour-temperature-command-object-2:
+        - O-58_R-54
+        - O-86_R-130
+        - O-114_R-187
+        - {first: O-142_R-247, count: 13, stride: [28, 57]}
   - module: mdt/dali-gateway
     alias: mdt/dali-line-2-group
     blocks: [absolute-6, switch-status-2]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      absolute-6-channel: [CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27, CH-28, CH-29, CH-30,
-            CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      absolute-6-object-1: [O-681_R-1160, O-709_R-1217, O-737_R-1274, O-765_R-1331, O-793_R-1388,
-            O-821_R-1445, O-849_R-1502, O-877_R-1559, O-905_R-1616, O-933_R-1673, O-961_R-1732,
-            O-989_R-1789, O-1017_R-1846, O-1045_R-1903, O-1073_R-1960, O-1101_R-2017]
-      absolute-6-object-2: [O-680_R-1157, O-708_R-1214, O-736_R-1271, O-764_R-1328, O-792_R-1385,
-            O-820_R-1442, O-848_R-1499, O-876_R-1556, O-904_R-1613, O-932_R-1670, O-960_R-1729,
-            O-988_R-1786, O-1016_R-1843, O-1044_R-1900, O-1072_R-1957, O-1100_R-2014]
-      absolute-6-object-3: [O-679_R-1156, O-707_R-1213, O-735_R-1270, O-763_R-1327, O-791_R-1384,
-            O-819_R-1441, O-847_R-1498, O-875_R-1555, O-903_R-1612, O-931_R-1669, O-959_R-1728,
-            O-987_R-1785, O-1015_R-1842, O-1043_R-1899, O-1071_R-1956, O-1099_R-2013]
-      absolute-6-object-4: [O-684_R-1158, O-712_R-1215, O-740_R-1272, O-768_R-1329, O-796_R-1386,
-            O-824_R-1443, O-852_R-1500, O-880_R-1557, O-908_R-1614, O-936_R-1671, O-964_R-1730,
-            O-992_R-1787, O-1020_R-1844, O-1048_R-1901, O-1076_R-1958, O-1104_R-2015]
-      absolute-6-object-5: [O-685_R-1159, O-713_R-1216, O-741_R-1273, O-769_R-1330, O-797_R-1387,
-            O-825_R-1444, O-853_R-1501, O-881_R-1558, O-909_R-1615, O-937_R-1672, O-965_R-1731,
-            O-993_R-1788, O-1021_R-1845, O-1049_R-1902, O-1077_R-1959, O-1105_R-2016]
-      switch-status-2-channel: [CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27, CH-28, CH-29, CH-30,
-        CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      switch-status-2-object-1: [O-684_R-1153, O-712_R-1210, O-740_R-1267, O-768_R-1324,
-            O-796_R-1381, O-824_R-1438, O-852_R-1495, O-880_R-1552, O-908_R-1609, O-936_R-1666,
-            O-964_R-1725, O-992_R-1782, O-1020_R-1839, O-1048_R-1896, O-1076_R-1953, O-1104_R-2010]
-      switch-status-2-object-2: [O-685_R-1154, O-713_R-1211, O-741_R-1268, O-769_R-1325,
-            O-797_R-1382, O-825_R-1439, O-853_R-1496, O-881_R-1553, O-909_R-1610, O-937_R-1667,
-            O-965_R-1726, O-993_R-1783, O-1021_R-1840, O-1049_R-1897, O-1077_R-1954, O-1105_R-2011]
-      preset-dimming-6-channel: [CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27, CH-28, CH-29,
-            CH-30, CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      preset-dimming-6-write-1: [P-843_R-894, P-889_R-945, P-935_R-996, P-981_R-1047, P-1027_R-1098,
-            P-1073_R-1149, P-1119_R-1200, P-1165_R-1251, P-1211_R-1302, P-1257_R-1353, P-1303_R-1404,
-        P-1349_R-1455, P-1395_R-1506, P-1441_R-1557, P-1487_R-1608, P-1533_R-1659]
+      absolute-6-channel: &id001 {first: CH-21, count: 16, stride: [1]}
+      absolute-6-object-1:
+        - {first: O-681_R-1160, count: 10, stride: [28, 57]}
+        - {first: O-961_R-1732, count: 6, stride: [28, 57]}
+      absolute-6-object-2:
+        - {first: O-680_R-1157, count: 10, stride: [28, 57]}
+        - {first: O-960_R-1729, count: 6, stride: [28, 57]}
+      absolute-6-object-3:
+        - {first: O-679_R-1156, count: 10, stride: [28, 57]}
+        - {first: O-959_R-1728, count: 6, stride: [28, 57]}
+      absolute-6-object-4:
+        - {first: O-684_R-1158, count: 10, stride: [28, 57]}
+        - {first: O-964_R-1730, count: 6, stride: [28, 57]}
+      absolute-6-object-5:
+        - {first: O-685_R-1159, count: 10, stride: [28, 57]}
+        - {first: O-965_R-1731, count: 6, stride: [28, 57]}
+      switch-status-2-channel: *id001
+      switch-status-2-object-1:
+        - {first: O-684_R-1153, count: 10, stride: [28, 57]}
+        - {first: O-964_R-1725, count: 6, stride: [28, 57]}
+      switch-status-2-object-2:
+        - {first: O-685_R-1154, count: 10, stride: [28, 57]}
+        - {first: O-965_R-1726, count: 6, stride: [28, 57]}
+      preset-dimming-6-channel: *id001
+      preset-dimming-6-write-1: {first: P-843_R-894, count: 16, stride: [46, 51]}
       preset-dimming-6-precondition-1: P-175_R-184
   - module: mdt/dali-gateway
     alias: mdt/dali-line-2-group-features
@@ -175,123 +195,147 @@ includes:
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      rgb-command-2-channel: [CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27, CH-28, CH-29, CH-30,
-            CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      rgb-command-2-object-1: [O-689_R-1202, O-717_R-1259, O-745_R-1316, O-773_R-1373, O-801_R-1430,
-            O-829_R-1487, O-857_R-1544, O-885_R-1601, O-913_R-1658, O-941_R-1717, O-969_R-1774,
-            O-997_R-1831, O-1025_R-1888, O-1053_R-1945, O-1081_R-2002, O-1109_R-2059]
-      rgb-command-2-object-2: [O-698_R-1201, O-726_R-1258, O-754_R-1315, O-782_R-1372, O-810_R-1429,
-            O-838_R-1486, O-866_R-1543, O-894_R-1600, O-922_R-1657, O-950_R-1716, O-978_R-1773,
-            O-1006_R-1830, O-1034_R-1887, O-1062_R-1944, O-1090_R-2001, O-1118_R-2058]
-      rgbw-command-2-channel: [CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27, CH-28, CH-29, CH-30,
-            CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      rgbw-command-2-object-1: [O-689_R-1181, O-717_R-1238, O-745_R-1295, O-773_R-1352, O-801_R-1409,
-        O-829_R-1466, O-857_R-1523, O-885_R-1580, O-913_R-1637, O-941_R-1696, O-969_R-1753,
-            O-997_R-1810, O-1025_R-1867, O-1053_R-1924, O-1081_R-1981, O-1109_R-2038]
-      rgbw-command-2-object-2: [O-698_R-1182, O-726_R-1239, O-754_R-1296, O-782_R-1353, O-810_R-1410,
-        O-838_R-1467, O-866_R-1524, O-894_R-1581, O-922_R-1638, O-950_R-1697, O-978_R-1754,
-            O-1006_R-1811, O-1034_R-1868, O-1062_R-1925, O-1090_R-1982, O-1118_R-2039]
-      colour-temperature-command-channel: [CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27, CH-28,
-            CH-29, CH-30, CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      colour-temperature-command-object-1: [O-689_R-1171, O-717_R-1228, O-745_R-1285, O-773_R-1342,
-            O-801_R-1399, O-829_R-1456, O-857_R-1513, O-885_R-1570, O-913_R-1627, O-941_R-1684,
-            O-969_R-1743, O-997_R-1800, O-1025_R-1857, O-1053_R-1914, O-1081_R-1971, O-1109_R-2028]
-      colour-temperature-command-object-2: [O-698_R-1172, O-726_R-1229, O-754_R-1286, O-782_R-1343,
-            O-810_R-1400, O-838_R-1457, O-866_R-1514, O-894_R-1571, O-922_R-1628, O-950_R-1685,
-            O-978_R-1744, O-1006_R-1801, O-1034_R-1858, O-1062_R-1915, O-1090_R-1972, O-1118_R-2029]
+      rgb-command-2-channel: *id001
+      rgb-command-2-object-1:
+        - {first: O-689_R-1202, count: 9, stride: [28, 57]}
+        - {first: O-941_R-1717, count: 7, stride: [28, 57]}
+      rgb-command-2-object-2:
+        - {first: O-698_R-1201, count: 9, stride: [28, 57]}
+        - {first: O-950_R-1716, count: 7, stride: [28, 57]}
+      rgbw-command-2-channel: *id001
+      rgbw-command-2-object-1:
+        - {first: O-689_R-1181, count: 9, stride: [28, 57]}
+        - {first: O-941_R-1696, count: 7, stride: [28, 57]}
+      rgbw-command-2-object-2:
+        - {first: O-698_R-1182, count: 9, stride: [28, 57]}
+        - {first: O-950_R-1697, count: 7, stride: [28, 57]}
+      colour-temperature-command-channel: *id001
+      colour-temperature-command-object-1:
+        - {first: O-689_R-1171, count: 10, stride: [28, 57]}
+        - {first: O-969_R-1743, count: 6, stride: [28, 57]}
+      colour-temperature-command-object-2:
+        - {first: O-698_R-1172, count: 10, stride: [28, 57]}
+        - {first: O-978_R-1744, count: 6, stride: [28, 57]}
   - module: mdt/dali-gateway
     alias: mdt/lock
     blocks: [lock]
     instances: "1..96"
     addressing: name_template
     instance_bindings:
-      lock-channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-4, CH-4, CH-4, CH-5,
-            CH-5, CH-5, CH-6, CH-6, CH-6, CH-7, CH-7, CH-7, CH-8, CH-8, CH-8, CH-9, CH-9, CH-9,
-            CH-10, CH-10, CH-10, CH-11, CH-11, CH-11, CH-12, CH-12, CH-12, CH-13, CH-13, CH-13,
-            CH-14, CH-14, CH-14, CH-15, CH-15, CH-15, CH-16, CH-16, CH-16, CH-21, CH-21, CH-21,
-            CH-22, CH-22, CH-22, CH-23, CH-23, CH-23, CH-24, CH-24, CH-24, CH-25, CH-25, CH-25,
-            CH-26, CH-26, CH-26, CH-27, CH-27, CH-27, CH-28, CH-28, CH-28, CH-29, CH-29, CH-29,
-            CH-30, CH-30, CH-30, CH-31, CH-31, CH-31, CH-32, CH-32, CH-32, CH-33, CH-33, CH-33,
-            CH-34, CH-34, CH-34, CH-35, CH-35, CH-35, CH-36, CH-36, CH-36]
+      lock-channel: {first: CH-1, count: 36, stride: [1], repeat: 3, skip: [16, 17, 18, 19]}
       lock-object-1: [O-43_R-23, O-43_R-77, O-43_R-80, O-71_R-2, O-71_R-106, O-71_R-108, O-99_R-161,
             O-99_R-163, O-99_R-165, O-127_R-221, O-127_R-223, O-127_R-225, O-155_R-278, O-155_R-280,
-            O-155_R-282, O-183_R-335, O-183_R-337, O-183_R-339, O-211_R-392, O-211_R-394,
-            O-211_R-396, O-239_R-449, O-239_R-451, O-239_R-453, O-267_R-506, O-267_R-508,
-            O-267_R-510, O-295_R-563, O-295_R-565, O-295_R-567, O-323_R-620, O-323_R-622,
-            O-323_R-624, O-351_R-677, O-351_R-679, O-351_R-681, O-379_R-734, O-379_R-736,
-            O-379_R-738, O-407_R-791, O-407_R-793, O-407_R-795, O-435_R-848, O-435_R-850,
-            O-435_R-852, O-463_R-905, O-463_R-907, O-463_R-909, O-683_R-1146, O-683_R-1148,
-            O-683_R-1150, O-711_R-1203, O-711_R-1205, O-711_R-1207, O-739_R-1260, O-739_R-1262,
-            O-739_R-1264, O-767_R-1317, O-767_R-1319, O-767_R-1321, O-795_R-1374, O-795_R-1376,
-            O-795_R-1378, O-823_R-1431, O-823_R-1433, O-823_R-1435, O-851_R-1488, O-851_R-1490,
-            O-851_R-1492, O-879_R-1545, O-879_R-1547, O-879_R-1549, O-907_R-1602, O-907_R-1604,
-            O-907_R-1606, O-935_R-1659, O-935_R-1661, O-935_R-1663, O-963_R-1718, O-963_R-1720,
-            O-963_R-1722, O-991_R-1775, O-991_R-1777, O-991_R-1779, O-1019_R-1832, O-1019_R-1834,
-            O-1019_R-1836, O-1047_R-1889, O-1047_R-1891, O-1047_R-1893, O-1075_R-1946, O-1075_R-1948,
-        O-1075_R-1950, O-1103_R-2003, O-1103_R-2005, O-1103_R-2007]
+            O-155_R-282, O-183_R-335, O-183_R-337, O-183_R-339, O-211_R-392, O-211_R-394, O-211_R-396,
+            O-239_R-449, O-239_R-451, O-239_R-453, O-267_R-506, O-267_R-508, O-267_R-510, O-295_R-563,
+            O-295_R-565, O-295_R-567, O-323_R-620, O-323_R-622, O-323_R-624, O-351_R-677, O-351_R-679,
+            O-351_R-681, O-379_R-734, O-379_R-736, O-379_R-738, O-407_R-791, O-407_R-793, O-407_R-795,
+            O-435_R-848, O-435_R-850, O-435_R-852, O-463_R-905, O-463_R-907, O-463_R-909, O-683_R-1146,
+            O-683_R-1148, O-683_R-1150, O-711_R-1203, O-711_R-1205, O-711_R-1207, O-739_R-1260, O-739_R-1262,
+        O-739_R-1264, O-767_R-1317, O-767_R-1319, O-767_R-1321, O-795_R-1374, O-795_R-1376, O-795_R-1378,
+            O-823_R-1431, O-823_R-1433, O-823_R-1435, O-851_R-1488, O-851_R-1490, O-851_R-1492, O-879_R-1545,
+        O-879_R-1547, O-879_R-1549, O-907_R-1602, O-907_R-1604, O-907_R-1606, O-935_R-1659, O-935_R-1661,
+            O-935_R-1663, O-963_R-1718, O-963_R-1720, O-963_R-1722, O-991_R-1775, O-991_R-1777, O-991_R-1779,
+        O-1019_R-1832, O-1019_R-1834, O-1019_R-1836, O-1047_R-1889, O-1047_R-1891, O-1047_R-1893,
+            O-1075_R-1946, O-1075_R-1948, O-1075_R-1950, O-1103_R-2003, O-1103_R-2005, O-1103_R-2007]
   - module: mdt/dali-gateway
     alias: mdt/fault-status
     blocks: [fault-status]
     instances: "1..196"
     addressing: name_template
     instance_bindings:
-      fault-status-channel: [CH-1, CH-1, CH-17, CH-17, CH-18, CH-18, CH-18, CH-2, CH-2, CH-3, CH-3,
-            CH-4, CH-4, CH-5, CH-5, CH-6, CH-6, CH-7, CH-7, CH-8, CH-8, CH-9, CH-9, CH-10, CH-10,
-            CH-11, CH-11, CH-12, CH-12, CH-13, CH-13, CH-14, CH-14, CH-15, CH-15, CH-16, CH-16,
-            CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18,
-            CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18,
-            CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18,
-            CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18,
-            CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18, CH-18,
-            CH-18, CH-20, CH-20, CH-21, CH-21, CH-22, CH-22, CH-23, CH-23, CH-24, CH-24, CH-25,
-            CH-25, CH-26, CH-26, CH-27, CH-27, CH-28, CH-28, CH-29, CH-29, CH-30, CH-30, CH-31,
-            CH-31, CH-32, CH-32, CH-33, CH-33, CH-34, CH-34, CH-35, CH-35, CH-36, CH-36, CH-37,
-            CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37,
-            CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37,
-            CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37,
-            CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37,
-            CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37, CH-37,
-            CH-37, CH-37, CH-37]
-      fault-status-object-1: [O-46_R-29, O-48_R-28, O-14_R-34, O-12_R-48, O-487_R-89, O-488_R-44,
-            O-489_R-203, O-74_R-120, O-76_R-122, O-102_R-177, O-104_R-179, O-130_R-237, O-132_R-239,
-            O-158_R-294, O-160_R-296, O-186_R-351, O-188_R-353, O-214_R-408, O-216_R-410,
-            O-242_R-465, O-244_R-467, O-270_R-522, O-272_R-524, O-298_R-579, O-300_R-581,
-            O-326_R-636, O-328_R-638, O-354_R-693, O-356_R-695, O-382_R-750, O-384_R-752,
-            O-410_R-807, O-412_R-809, O-438_R-864, O-440_R-866, O-466_R-921, O-468_R-923,
-            O-490_R-962, O-491_R-963, O-492_R-964, O-493_R-965, O-494_R-966, O-495_R-967,
-            O-496_R-968, O-497_R-969, O-498_R-970, O-499_R-971, O-500_R-972, O-501_R-973,
-            O-502_R-974, O-503_R-975, O-504_R-976, O-505_R-977, O-506_R-978, O-507_R-979,
-            O-508_R-980, O-509_R-981, O-510_R-982, O-511_R-983, O-512_R-984, O-513_R-985,
-            O-514_R-986, O-515_R-987, O-516_R-988, O-517_R-989, O-518_R-990, O-519_R-991,
-            O-520_R-992, O-521_R-993, O-522_R-994, O-523_R-995, O-524_R-996, O-525_R-997,
-            O-526_R-998, O-527_R-999, O-528_R-1000, O-529_R-1001, O-530_R-1002, O-531_R-1003,
-            O-532_R-1004, O-533_R-1005, O-534_R-1006, O-535_R-1007, O-536_R-1008, O-537_R-1009,
-            O-538_R-1010, O-539_R-1011, O-540_R-1012, O-541_R-1013, O-542_R-1014, O-543_R-1015,
-            O-544_R-1016, O-545_R-1017, O-546_R-1018, O-547_R-1019, O-548_R-1020, O-549_R-1021,
-            O-550_R-1022, O-652_R-1103, O-654_R-1113, O-686_R-1162, O-688_R-1164, O-714_R-1219,
-            O-716_R-1221, O-742_R-1276, O-744_R-1278, O-770_R-1333, O-772_R-1335, O-798_R-1390,
-            O-800_R-1392, O-826_R-1447, O-828_R-1449, O-854_R-1504, O-856_R-1506, O-882_R-1561,
-            O-884_R-1563, O-910_R-1618, O-912_R-1620, O-938_R-1675, O-940_R-1677, O-966_R-1734,
-            O-968_R-1736, O-994_R-1791, O-996_R-1793, O-1022_R-1848, O-1024_R-1850, O-1050_R-1905,
-            O-1052_R-1907, O-1078_R-1962, O-1080_R-1964, O-1106_R-2019, O-1108_R-2021, O-1127_R-2060,
-        O-1128_R-2061, O-1129_R-2062, O-1130_R-2063, O-1131_R-2064, O-1132_R-2065, O-1133_R-2066,
-            O-1134_R-2067, O-1135_R-2068, O-1136_R-2069, O-1137_R-2070, O-1138_R-2071, O-1139_R-2072,
-        O-1140_R-2073, O-1141_R-2074, O-1142_R-2075, O-1143_R-2076, O-1144_R-2077, O-1145_R-2078,
-            O-1146_R-2079, O-1147_R-2080, O-1148_R-2081, O-1149_R-2082, O-1150_R-2083, O-1151_R-2084,
-        O-1152_R-2085, O-1153_R-2086, O-1154_R-2087, O-1155_R-2088, O-1156_R-2089, O-1157_R-2090,
-            O-1158_R-2091, O-1159_R-2092, O-1160_R-2093, O-1161_R-2094, O-1162_R-2095, O-1163_R-2096,
-        O-1164_R-2097, O-1165_R-2098, O-1166_R-2099, O-1167_R-2100, O-1168_R-2101, O-1169_R-2102,
-            O-1170_R-2103, O-1171_R-2104, O-1172_R-2105, O-1173_R-2106, O-1174_R-2107, O-1175_R-2108,
-        O-1176_R-2109, O-1177_R-2110, O-1178_R-2111, O-1179_R-2112, O-1180_R-2113, O-1181_R-2114,
-            O-1182_R-2115, O-1183_R-2116, O-1184_R-2117, O-1185_R-2118, O-1186_R-2119, O-1187_R-2120,
-        O-1188_R-2121, O-1189_R-2122, O-1190_R-2123]
+      fault-status-channel:
+        - CH-1
+        - CH-1
+        - CH-17
+        - CH-17
+        - CH-18
+        - CH-18
+        - CH-18
+        - {first: CH-2, count: 17, stride: [1], repeat: 2, skip: [15]}
+        - {first: CH-18, count: 59, stride: [0]}
+        - {first: CH-20, count: 18, stride: [1], repeat: 2}
+        - {first: CH-37, count: 62, stride: [0]}
+      fault-status-object-1:
+        - O-46_R-29
+        - O-48_R-28
+        - O-14_R-34
+        - O-12_R-48
+        - O-487_R-89
+        - O-488_R-44
+        - O-489_R-203
+        - O-74_R-120
+        - O-76_R-122
+        - O-102_R-177
+        - O-104_R-179
+        - O-130_R-237
+        - O-132_R-239
+        - O-158_R-294
+        - O-160_R-296
+        - O-186_R-351
+        - O-188_R-353
+        - O-214_R-408
+        - O-216_R-410
+        - O-242_R-465
+        - O-244_R-467
+        - O-270_R-522
+        - O-272_R-524
+        - O-298_R-579
+        - O-300_R-581
+        - O-326_R-636
+        - O-328_R-638
+        - O-354_R-693
+        - O-356_R-695
+        - O-382_R-750
+        - O-384_R-752
+        - O-410_R-807
+        - O-412_R-809
+        - O-438_R-864
+        - O-440_R-866
+        - O-466_R-921
+        - O-468_R-923
+        - {first: O-490_R-962, count: 61, stride: [1, 1]}
+        - O-652_R-1103
+        - O-654_R-1113
+        - O-686_R-1162
+        - O-688_R-1164
+        - O-714_R-1219
+        - O-716_R-1221
+        - O-742_R-1276
+        - O-744_R-1278
+        - O-770_R-1333
+        - O-772_R-1335
+        - O-798_R-1390
+        - O-800_R-1392
+        - O-826_R-1447
+        - O-828_R-1449
+        - O-854_R-1504
+        - O-856_R-1506
+        - O-882_R-1561
+        - O-884_R-1563
+        - O-910_R-1618
+        - O-912_R-1620
+        - O-938_R-1675
+        - O-940_R-1677
+        - O-966_R-1734
+        - O-968_R-1736
+        - O-994_R-1791
+        - O-996_R-1793
+        - O-1022_R-1848
+        - O-1024_R-1850
+        - O-1050_R-1905
+        - O-1052_R-1907
+        - O-1078_R-1962
+        - O-1080_R-1964
+        - O-1106_R-2019
+        - O-1108_R-2021
+        - {first: O-1127_R-2060, count: 64, stride: [1, 1]}
   - module: mdt/dali-gateway
     alias: mdt/lamp-failure
     blocks: [fault-status]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      fault-status-channel: [CH-17, CH-20]
+      fault-status-channel: &id002 [CH-17, CH-20]
       fault-status-object-1: [O-16_R-35, O-656_R-1114]
   - module: mdt/dali-gateway
     alias: mdt/control-gear-failure
@@ -299,7 +343,7 @@ includes:
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      fault-status-channel: [CH-17, CH-20]
+      fault-status-channel: *id002
       fault-status-object-1: [O-18_R-36, O-658_R-1115]
   - module: mdt/dali-gateway
     alias: mdt/bus-fault
@@ -307,7 +351,7 @@ includes:
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      fault-status-channel: [CH-17, CH-20]
+      fault-status-channel: *id002
       fault-status-object-1: [O-13_R-49, O-653_R-1104]
   - module: mdt/dali-gateway
     alias: mdt/hue-command
@@ -315,60 +359,59 @@ includes:
     instances: "1..34"
     addressing: name_template
     instance_bindings:
-      hue-command-channel: [CH-1, CH-17, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9, CH-10,
-            CH-11, CH-12, CH-13, CH-14, CH-15, CH-16, CH-20, CH-21, CH-22, CH-23, CH-24, CH-25,
-            CH-26, CH-27, CH-28, CH-29, CH-30, CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      hue-command-object-1: [O-50_R-84, O-5_R-32, O-78_R-155, O-106_R-215, O-134_R-272, O-162_R-329,
-            O-190_R-386, O-218_R-443, O-246_R-500, O-274_R-557, O-302_R-614, O-330_R-671,
-            O-358_R-728, O-386_R-785, O-414_R-842, O-442_R-899, O-470_R-956, O-645_R-1125,
-            O-690_R-1195, O-718_R-1252, O-746_R-1309, O-774_R-1366, O-802_R-1423, O-830_R-1480,
-            O-858_R-1537, O-886_R-1594, O-914_R-1651, O-942_R-1710, O-970_R-1767, O-998_R-1824,
-            O-1026_R-1881, O-1054_R-1938, O-1082_R-1995, O-1110_R-2052]
+      hue-command-channel: &id003
+        - CH-1
+        - CH-17
+        - {first: CH-2, count: 35, stride: [1], skip: [15, 16, 17]}
+      hue-command-object-1:
+        - O-50_R-84
+        - O-5_R-32
+        - O-78_R-155
+        - {first: O-106_R-215, count: 14, stride: [28, 57]}
+        - O-645_R-1125
+        - {first: O-690_R-1195, count: 9, stride: [28, 57]}
+        - {first: O-942_R-1710, count: 7, stride: [28, 57]}
   - module: mdt/dali-gateway
     alias: mdt/saturation-command
     blocks: [saturation-command]
     instances: "1..34"
     addressing: name_template
     instance_bindings:
-      saturation-command-channel: [CH-1, CH-17, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9,
-            CH-10, CH-11, CH-12, CH-13, CH-14, CH-15, CH-16, CH-20, CH-21, CH-22, CH-23, CH-24,
-            CH-25, CH-26, CH-27, CH-28, CH-29, CH-30, CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      saturation-command-object-1: [O-51_R-85, O-6_R-46, O-79_R-156, O-107_R-216, O-135_R-273,
-            O-163_R-330, O-191_R-387, O-219_R-444, O-247_R-501, O-275_R-558, O-303_R-615,
-            O-331_R-672, O-359_R-729, O-387_R-786, O-415_R-843, O-443_R-900, O-471_R-957,
-            O-646_R-1126, O-691_R-1196, O-719_R-1253, O-747_R-1310, O-775_R-1367, O-803_R-1424,
-            O-831_R-1481, O-859_R-1538, O-887_R-1595, O-915_R-1652, O-943_R-1711, O-971_R-1768,
-            O-999_R-1825, O-1027_R-1882, O-1055_R-1939, O-1083_R-1996, O-1111_R-2053]
+      saturation-command-channel: *id003
+      saturation-command-object-1:
+        - O-51_R-85
+        - O-6_R-46
+        - O-79_R-156
+        - {first: O-107_R-216, count: 14, stride: [28, 57]}
+        - O-646_R-1126
+        - {first: O-691_R-1196, count: 9, stride: [28, 57]}
+        - {first: O-943_R-1711, count: 7, stride: [28, 57]}
   - module: mdt/dali-gateway
     alias: mdt/hue-status
     blocks: [hue-command]
     instances: "1..32"
     addressing: name_template
     instance_bindings:
-      hue-command-channel: [CH-1, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9, CH-10, CH-11,
-            CH-12, CH-13, CH-14, CH-15, CH-16, CH-21, CH-22, CH-23, CH-24, CH-25, CH-26, CH-27,
-            CH-28, CH-29, CH-30, CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      hue-command-object-1: [O-59_R-90, O-87_R-159, O-115_R-219, O-143_R-276, O-171_R-333,
-            O-199_R-390, O-227_R-447, O-255_R-504, O-283_R-561, O-311_R-618, O-339_R-675,
-            O-367_R-732, O-395_R-789, O-423_R-846, O-451_R-903, O-479_R-960, O-699_R-1199,
-            O-727_R-1256, O-755_R-1313, O-783_R-1370, O-811_R-1427, O-839_R-1484, O-867_R-1541,
-            O-895_R-1598, O-923_R-1655, O-951_R-1714, O-979_R-1771, O-1007_R-1828, O-1035_R-1885,
-            O-1063_R-1942, O-1091_R-1999, O-1119_R-2056]
+      hue-command-channel: &id004 {first: CH-1, count: 36, stride: [1], skip: [16, 17, 18, 19]}
+      hue-command-object-1:
+        - O-59_R-90
+        - O-87_R-159
+        - {first: O-115_R-219, count: 14, stride: [28, 57]}
+        - {first: O-699_R-1199, count: 9, stride: [28, 57]}
+        - {first: O-951_R-1714, count: 7, stride: [28, 57]}
   - module: mdt/dali-gateway
     alias: mdt/saturation-status
     blocks: [saturation-command]
     instances: "1..32"
     addressing: name_template
     instance_bindings:
-      saturation-command-channel: [CH-1, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9, CH-10,
-            CH-11, CH-12, CH-13, CH-14, CH-15, CH-16, CH-21, CH-22, CH-23, CH-24, CH-25, CH-26,
-            CH-27, CH-28, CH-29, CH-30, CH-31, CH-32, CH-33, CH-34, CH-35, CH-36]
-      saturation-command-object-1: [O-60_R-91, O-88_R-160, O-116_R-220, O-144_R-277, O-172_R-334,
-            O-200_R-391, O-228_R-448, O-256_R-505, O-284_R-562, O-312_R-619, O-340_R-676,
-            O-368_R-733, O-396_R-790, O-424_R-847, O-452_R-904, O-480_R-961, O-700_R-1200,
-            O-728_R-1257, O-756_R-1314, O-784_R-1371, O-812_R-1428, O-840_R-1485, O-868_R-1542,
-            O-896_R-1599, O-924_R-1656, O-952_R-1715, O-980_R-1772, O-1008_R-1829, O-1036_R-1886,
-            O-1064_R-1943, O-1092_R-2000, O-1120_R-2057]
+      saturation-command-channel: *id004
+      saturation-command-object-1:
+        - O-60_R-91
+        - O-88_R-160
+        - {first: O-116_R-220, count: 14, stride: [28, 57]}
+        - {first: O-700_R-1200, count: 9, stride: [28, 57]}
+        - {first: O-952_R-1715, count: 7, stride: [28, 57]}
   - module: mdt/dali-gateway
     alias: mdt/scenes
     blocks: [scenes]

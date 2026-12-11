@@ -50,12 +50,11 @@ includes:
       continuous-demand-2-channel: MD-2_M-{n}_MI-1_CH-1
       continuous-demand-2-object-1: MD-2_M-{n}_MI-1_O-2-1_R-53
       preset-switching-demand-2-channel: MD-2_M-{n}_MI-1_CH-1
-      preset-switching-demand-2-write-1: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
+      preset-switching-demand-2-write-1: &id001 [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
             P-46_R-112]
       preset-switching-demand-2-write-2: MD-2_M-{n}_MI-1_P-3_R-3
       preset-continuous-demand-2-channel: MD-2_M-{n}_MI-1_CH-1
-      preset-continuous-demand-2-write-1: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
-            P-46_R-112]
+      preset-continuous-demand-2-write-1: *id001
       preset-continuous-demand-2-write-2: MD-2_M-{n}_MI-1_P-3_R-3
   - module: mdt/heating-actuator
     alias: mdt/heating-controller
@@ -99,8 +98,7 @@ includes:
       setpoint-status-2-2-channel: MD-2_M-{n}_MI-1_CH-1
       setpoint-status-2-2-object-1: MD-2_M-{n}_MI-1_O-2-8_R-33
       preset-thermostat-2-channel: MD-2_M-{n}_MI-1_CH-1
-      preset-thermostat-2-write-1: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
-            P-46_R-112]
+      preset-thermostat-2-write-1: *id001
       preset-thermostat-2-write-2: MD-2_M-{n}_MI-1_P-3_R-3
       preset-thermostat-2-write-3: MD-2_M-{n}_MI-1_P-5_R-5
       preset-thermostat-2-write-4: MD-2_M-{n}_MI-1_P-19_R-31
@@ -145,8 +143,7 @@ includes:
     instances: 1..12
     addressing: name_template
     instance_bindings:
-      valve-status-2-channel: [CH-1, CH-1, CH-2, CH-2, CH-3, CH-3, CH-4, CH-4, CH-5, CH-5, CH-6,
-            CH-6]
+      valve-status-2-channel: {first: CH-1, count: 6, stride: [1], repeat: 2}
       valve-status-2-object-1: [O-14_R-121, O-15_R-126, O-54_R-42, O-55_R-43, O-94_R-25, O-95_R-26,
             O-134_R-29, O-135_R-30, O-174_R-31, O-175_R-39, O-215_R-40, O-214_R-41]
   - module: mdt/heating-actuator
@@ -180,10 +177,8 @@ includes:
     addressing: name_template
     instance_bindings:
       valve-status-2-channel: MD-2_M-1_MI-1_CH-1
-      valve-status-2-object-1: [MD-2_M-1_MI-1_O-2-15_R-50, MD-2_M-1_MI-1_O-2-12_R-55,
-            MD-2_M-1_MI-1_O-2-13_R-56, MD-2_M-1_MI-1_O-2-14_R-62, MD-2_M-1_MI-1_O-2-12_R-66,
-            MD-2_M-1_MI-1_O-2-15_R-68, MD-2_M-1_MI-1_O-2-15_R-71, MD-2_M-1_MI-1_O-2-14_R-67,
-            MD-2_M-1_MI-1_O-2-15_R-54]
+      valve-status-2-object-1: {slots: [MD-2_M-1_MI-1], refs: [O-2-15_R-50, O-2-12_R-55, O-2-13_R-56,
+              O-2-14_R-62, O-2-12_R-66, O-2-15_R-68, O-2-15_R-71, O-2-14_R-67, O-2-15_R-54]}
   - module: mdt/heating-actuator
     alias: mdt/priority-input
     blocks: [priority-input-2]
@@ -214,18 +209,9 @@ includes:
     instances: "1..18"
     addressing: name_template
     instance_bindings:
-      lock-2-channel: [MD-2_M-1_MI-1_CH-1, MD-2_M-1_MI-1_CH-1, MD-2_M-1_MI-1_CH-1,
-            MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-3_MI-1_CH-1,
-            MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-4_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1]
-      lock-2-object-1: [MD-2_M-1_MI-1_O-2-30_R-63, MD-2_M-1_MI-1_O-2-31_R-64,
-            MD-2_M-1_MI-1_O-2-38_R-73, MD-2_M-2_MI-1_O-2-30_R-63, MD-2_M-2_MI-1_O-2-31_R-64,
-            MD-2_M-2_MI-1_O-2-38_R-73, MD-2_M-3_MI-1_O-2-30_R-63, MD-2_M-3_MI-1_O-2-31_R-64,
-            MD-2_M-3_MI-1_O-2-38_R-73, MD-2_M-4_MI-1_O-2-30_R-63, MD-2_M-4_MI-1_O-2-31_R-64,
-            MD-2_M-4_MI-1_O-2-38_R-73, MD-2_M-5_MI-1_O-2-30_R-63, MD-2_M-5_MI-1_O-2-31_R-64,
-            MD-2_M-5_MI-1_O-2-38_R-73, MD-2_M-6_MI-1_O-2-30_R-63, MD-2_M-6_MI-1_O-2-31_R-64,
-            MD-2_M-6_MI-1_O-2-38_R-73]
+      lock-2-channel: {first: MD-2_M-1_MI-1_CH-1, count: 6, stride: [0, 1, 0, 0], repeat: 3}
+      lock-2-object-1: {slots: {first: MD-2_M-1_MI-1, count: 6, stride: [0, 1, 0]}, refs: [O-2-30_R-63,
+              O-2-31_R-64, O-2-38_R-73]}
   - module: mdt/heating-actuator
     alias: mdt/fault-status-2
     blocks: [fault-status-2]
@@ -240,34 +226,10 @@ includes:
     instances: "1..45"
     addressing: name_template
     instance_bindings:
-      valve-status-2-channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1,
-            MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1,
-            MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1,
-            MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1,
-            MD-2_M-5_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1]
-      valve-status-2-object-1: [MD-2_M-2_MI-1_O-2-15_R-50, MD-2_M-2_MI-1_O-2-12_R-55,
-            MD-2_M-2_MI-1_O-2-13_R-56, MD-2_M-2_MI-1_O-2-14_R-62, MD-2_M-2_MI-1_O-2-12_R-66,
-            MD-2_M-2_MI-1_O-2-15_R-68, MD-2_M-2_MI-1_O-2-15_R-71, MD-2_M-2_MI-1_O-2-14_R-67,
-            MD-2_M-2_MI-1_O-2-15_R-54, MD-2_M-3_MI-1_O-2-15_R-50, MD-2_M-3_MI-1_O-2-12_R-55,
-            MD-2_M-3_MI-1_O-2-13_R-56, MD-2_M-3_MI-1_O-2-14_R-62, MD-2_M-3_MI-1_O-2-12_R-66,
-            MD-2_M-3_MI-1_O-2-15_R-68, MD-2_M-3_MI-1_O-2-15_R-71, MD-2_M-3_MI-1_O-2-14_R-67,
-            MD-2_M-3_MI-1_O-2-15_R-54, MD-2_M-4_MI-1_O-2-15_R-50, MD-2_M-4_MI-1_O-2-12_R-55,
-            MD-2_M-4_MI-1_O-2-13_R-56, MD-2_M-4_MI-1_O-2-14_R-62, MD-2_M-4_MI-1_O-2-12_R-66,
-            MD-2_M-4_MI-1_O-2-15_R-68, MD-2_M-4_MI-1_O-2-15_R-71, MD-2_M-4_MI-1_O-2-14_R-67,
-            MD-2_M-4_MI-1_O-2-15_R-54, MD-2_M-5_MI-1_O-2-15_R-50, MD-2_M-5_MI-1_O-2-12_R-55,
-            MD-2_M-5_MI-1_O-2-13_R-56, MD-2_M-5_MI-1_O-2-14_R-62, MD-2_M-5_MI-1_O-2-12_R-66,
-            MD-2_M-5_MI-1_O-2-15_R-68, MD-2_M-5_MI-1_O-2-15_R-71, MD-2_M-5_MI-1_O-2-14_R-67,
-            MD-2_M-5_MI-1_O-2-15_R-54, MD-2_M-6_MI-1_O-2-15_R-50, MD-2_M-6_MI-1_O-2-12_R-55,
-            MD-2_M-6_MI-1_O-2-13_R-56, MD-2_M-6_MI-1_O-2-14_R-62, MD-2_M-6_MI-1_O-2-12_R-66,
-            MD-2_M-6_MI-1_O-2-15_R-68, MD-2_M-6_MI-1_O-2-15_R-71, MD-2_M-6_MI-1_O-2-14_R-67,
-            MD-2_M-6_MI-1_O-2-15_R-54]
+      valve-status-2-channel: {first: MD-2_M-2_MI-1_CH-1, count: 5, stride: [0, 1, 0, 0], repeat: 9}
+      valve-status-2-object-1: {slots: {first: MD-2_M-2_MI-1, count: 5, stride: [0, 1, 0]}, refs: [
+              O-2-15_R-50, O-2-12_R-55, O-2-13_R-56, O-2-14_R-62, O-2-12_R-66, O-2-15_R-68, O-2-15_R-71,
+              O-2-14_R-67, O-2-15_R-54]}
     versions: ['32']
   - module: mdt/heating-actuator
     alias: mdt/valve-status-11
@@ -275,35 +237,12 @@ includes:
     instances: "1..51"
     addressing: name_template
     instance_bindings:
-      valve-status-2-channel: [MD-2_M-1_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1,
-            MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1,
-            MD-2_M-3_MI-1_CH-1, MD-2_M-3_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1,
-            MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1,
-            MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1,
-            MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1]
-      valve-status-2-object-1: [MD-2_M-1_MI-1_O-2-15_R-76, MD-2_M-2_MI-1_O-2-15_R-50,
-            MD-2_M-2_MI-1_O-2-12_R-55, MD-2_M-2_MI-1_O-2-13_R-56, MD-2_M-2_MI-1_O-2-14_R-62,
-            MD-2_M-2_MI-1_O-2-12_R-66, MD-2_M-2_MI-1_O-2-15_R-68, MD-2_M-2_MI-1_O-2-15_R-71,
-            MD-2_M-2_MI-1_O-2-14_R-67, MD-2_M-2_MI-1_O-2-15_R-54, MD-2_M-2_MI-1_O-2-15_R-76,
-            MD-2_M-3_MI-1_O-2-15_R-50, MD-2_M-3_MI-1_O-2-12_R-55, MD-2_M-3_MI-1_O-2-13_R-56,
-            MD-2_M-3_MI-1_O-2-14_R-62, MD-2_M-3_MI-1_O-2-12_R-66, MD-2_M-3_MI-1_O-2-15_R-68,
-            MD-2_M-3_MI-1_O-2-15_R-71, MD-2_M-3_MI-1_O-2-14_R-67, MD-2_M-3_MI-1_O-2-15_R-54,
-            MD-2_M-3_MI-1_O-2-15_R-76, MD-2_M-4_MI-1_O-2-15_R-50, MD-2_M-4_MI-1_O-2-12_R-55,
-            MD-2_M-4_MI-1_O-2-13_R-56, MD-2_M-4_MI-1_O-2-14_R-62, MD-2_M-4_MI-1_O-2-12_R-66,
-            MD-2_M-4_MI-1_O-2-15_R-68, MD-2_M-4_MI-1_O-2-15_R-71, MD-2_M-4_MI-1_O-2-14_R-67,
-            MD-2_M-4_MI-1_O-2-15_R-54, MD-2_M-4_MI-1_O-2-15_R-76, MD-2_M-5_MI-1_O-2-15_R-50,
-            MD-2_M-5_MI-1_O-2-12_R-55, MD-2_M-5_MI-1_O-2-13_R-56, MD-2_M-5_MI-1_O-2-14_R-62,
-            MD-2_M-5_MI-1_O-2-12_R-66, MD-2_M-5_MI-1_O-2-15_R-68, MD-2_M-5_MI-1_O-2-15_R-71,
-            MD-2_M-5_MI-1_O-2-14_R-67, MD-2_M-5_MI-1_O-2-15_R-54, MD-2_M-5_MI-1_O-2-15_R-76,
-            MD-2_M-6_MI-1_O-2-15_R-50, MD-2_M-6_MI-1_O-2-12_R-55, MD-2_M-6_MI-1_O-2-13_R-56,
-            MD-2_M-6_MI-1_O-2-14_R-62, MD-2_M-6_MI-1_O-2-12_R-66, MD-2_M-6_MI-1_O-2-15_R-68,
-            MD-2_M-6_MI-1_O-2-15_R-71, MD-2_M-6_MI-1_O-2-14_R-67, MD-2_M-6_MI-1_O-2-15_R-54,
-            MD-2_M-6_MI-1_O-2-15_R-76]
+      valve-status-2-channel:
+        - MD-2_M-1_MI-1_CH-1
+        - {first: MD-2_M-2_MI-1_CH-1, count: 5, stride: [0, 1, 0, 0], repeat: 10}
+      valve-status-2-object-1:
+        - MD-2_M-1_MI-1_O-2-15_R-76
+        - {slots: {first: MD-2_M-2_MI-1, count: 5, stride: [0, 1, 0]}, refs: [O-2-15_R-50, O-2-12_R-55,
+                O-2-13_R-56, O-2-14_R-62, O-2-12_R-66, O-2-15_R-68, O-2-15_R-71, O-2-14_R-67, O-2-15_R-54,
+                O-2-15_R-76]}
     versions: ['34']

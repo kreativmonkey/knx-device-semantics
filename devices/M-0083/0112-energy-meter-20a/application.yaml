@@ -13,8 +13,8 @@ coverage:
     active-power: covered
     energy: covered
     tariff: covered
-    costs: {open: The tariff rate and cost refs have no DPT. Verify the configured scale and cent or
-        euro encoding.}
+    costs: {open: The tariff rate and cost refs have no DPT. Verify the configured scale and cent or euro
+        encoding.}
     power-quality: covered
     supply-fault: covered
     redundant-supply: not_present
@@ -26,8 +26,8 @@ coverage:
     active-power: covered
     energy: covered
     tariff: covered
-    costs: {open: The tariff rate and cost refs have no DPT. Verify the configured scale and cent or
-        euro encoding.}
+    costs: {open: The tariff rate and cost refs have no DPT. Verify the configured scale and cent or euro
+        encoding.}
     power-quality: covered
     supply-fault: covered
     redundant-supply: not_present
@@ -255,12 +255,8 @@ includes:
     module_def: $slot
     instance_bindings:
       electrical-meter-14-channel: CH-4
-      electrical-meter-14-mode-1: [MD-2_M-4_MI-1_P-37_R-37, MD-2_M-5_MI-1_P-37_R-37,
-            MD-2_M-6_MI-1_P-37_R-37]
       electrical-meter-14-object-1: O-2-0_R-1
       electrical-meter-16-channel: CH-4
-      electrical-meter-16-mode-1: [MD-2_M-4_MI-1_P-37_R-37, MD-2_M-5_MI-1_P-37_R-37,
-            MD-2_M-6_MI-1_P-37_R-37]
       electrical-meter-16-object-1: O-2-0_R-2
       electrical-meter-17-channel: CH-4
       electrical-meter-17-object-1: O-2-6_R-4
@@ -304,20 +300,19 @@ includes:
       electrical-meter-54-channel: CH-4
       electrical-meter-54-object-1: O-2-9_R-8
       electrical-meter-57-channel: CH-4
-      electrical-meter-57-mode-1: [MD-2_M-4_MI-1_P-1_R-1, MD-2_M-5_MI-1_P-1_R-1,
-            MD-2_M-6_MI-1_P-1_R-1]
       electrical-meter-57-object-1: O-2-17_R-21
       energy-meter-generation-phase-electrical-meter-channel: CH-4
       energy-meter-generation-phase-electrical-meter-object-1: O-2-0_R-1
       energy-meter-generation-phase-electrical-meter-object-2: O-2-17_R-21
       energy-meter-generation-phase-electricity-channel: CH-4
-      energy-meter-generation-phase-electricity-set-1: [MD-2_M-4_MI-1_P-1_R-1, MD-2_M-5_MI-1_P-1_R-1,
-        MD-2_M-6_MI-1_P-1_R-1]
-      energy-meter-generation-phase-electricity-set-2: [MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
-        MD-2_M-6_MI-1_P-2_R-2]
-      energy-meter-generation-phase-electricity-set-3: [MD-2_M-4_MI-1_P-37_R-37,
-            MD-2_M-5_MI-1_P-37_R-37, MD-2_M-6_MI-1_P-37_R-37]
       slot: [MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1]
+    local_parameter_bindings:
+      electrical-meter-14-mode-1: P-37_R-37
+      electrical-meter-16-mode-1: P-37_R-37
+      electrical-meter-57-mode-1: P-1_R-1
+      energy-meter-generation-phase-electricity-set-1: P-1_R-1
+      energy-meter-generation-phase-electricity-set-2: P-2_R-2
+      energy-meter-generation-phase-electricity-set-3: P-37_R-37
   - module: mdt/power-and-energy
     alias: mdt/energy-meter-common
     blocks: [bus-diagnostics-13, clock-input-4, device-diagnostics-12, electrical-meter-58,

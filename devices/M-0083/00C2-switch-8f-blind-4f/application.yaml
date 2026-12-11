@@ -30,103 +30,103 @@ includes:
     instances: 1..8
     addressing: name_template
     instance_bindings:
-      switch-2-channel: [MD-3_M-1_MI-1_CH-2, MD-3_M-5_MI-1_CH-2, MD-3_M-13_MI-1_CH-2,
-            MD-3_M-17_MI-1_CH-2, MD-3_M-23_MI-1_CH-2, MD-3_M-27_MI-1_CH-2, MD-3_M-33_MI-1_CH-2,
-            MD-3_M-37_MI-1_CH-2]
-      switch-2-object-1: [MD-3_M-1_MI-1_O-2-31_R-1, MD-3_M-5_MI-1_O-2-31_R-1,
-            MD-3_M-13_MI-1_O-2-31_R-1, MD-3_M-17_MI-1_O-2-31_R-1, MD-3_M-23_MI-1_O-2-31_R-1,
-            MD-3_M-27_MI-1_O-2-31_R-1, MD-3_M-33_MI-1_O-2-31_R-1, MD-3_M-37_MI-1_O-2-31_R-1]
-      switch-2-object-2: [MD-3_M-1_MI-1_O-2-38_R-3, MD-3_M-5_MI-1_O-2-38_R-3,
-            MD-3_M-13_MI-1_O-2-38_R-3, MD-3_M-17_MI-1_O-2-38_R-3, MD-3_M-23_MI-1_O-2-38_R-3,
-            MD-3_M-27_MI-1_O-2-38_R-3, MD-3_M-33_MI-1_O-2-38_R-3, MD-3_M-37_MI-1_O-2-38_R-3]
-      preset-switch-2-channel: [MD-3_M-1_MI-1_CH-2, MD-3_M-5_MI-1_CH-2, MD-3_M-13_MI-1_CH-2,
-            MD-3_M-17_MI-1_CH-2, MD-3_M-23_MI-1_CH-2, MD-3_M-27_MI-1_CH-2, MD-3_M-33_MI-1_CH-2,
-            MD-3_M-37_MI-1_CH-2]
-      preset-switch-2-write-1: [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036, P-32_R-1048,
+      switch-2-channel: &id001
+        - {first: MD-3_M-1_MI-1_CH-2, count: 14, stride: [0, 2, 0, 0], skip: [1, 3, 4, 5, 7, 9, 10, 12]}
+        - MD-3_M-33_MI-1_CH-2
+        - MD-3_M-37_MI-1_CH-2
+      switch-2-object-1:
+        - {first: MD-3_M-1_MI-1_O-2-31_R-1, count: 14, stride: [0, 2, 0, 0, 0, 0], skip: [1, 3, 4, 5, 7, 9,
+                10, 12]}
+        - MD-3_M-33_MI-1_O-2-31_R-1
+        - MD-3_M-37_MI-1_O-2-31_R-1
+      switch-2-object-2:
+        - {first: MD-3_M-1_MI-1_O-2-38_R-3, count: 14, stride: [0, 2, 0, 0, 0, 0], skip: [1, 3, 4, 5, 7, 9,
+                10, 12]}
+        - MD-3_M-33_MI-1_O-2-38_R-3
+        - MD-3_M-37_MI-1_O-2-38_R-3
+      preset-switch-2-channel: *id001
+      preset-switch-2-write-1: &id003 [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036, P-32_R-1048,
             P-32_R-1048, P-44_R-1060, P-44_R-1060]
-      preset-switch-2-write-2: [P-237_R-1177, P-238_R-1184, P-239_R-1185, P-240_R-1192, P-241_R-1199,
-        P-242_R-1206, P-243_R-1213, P-244_R-1220]
+      preset-switch-2-write-2: &id004
+        - P-237_R-1177
+        - P-238_R-1184
+        - {first: P-239_R-1185, count: 6, stride: [1, 7]}
   - module: mdt/universal-room-actuator
     alias: mdt/universal-staircase
     blocks: [staircase, manual-switch]
     instances: 1..8
     addressing: name_template
     instance_bindings:
-      staircase-channel: [MD-5_M-2_MI-1_CH-3, MD-5_M-6_MI-1_CH-3, MD-5_M-14_MI-1_CH-3,
-            MD-5_M-18_MI-1_CH-3, MD-5_M-24_MI-1_CH-3, MD-5_M-28_MI-1_CH-3, MD-5_M-34_MI-1_CH-3,
-            MD-5_M-38_MI-1_CH-3]
-      staircase-object-1: [MD-5_M-2_MI-1_O-2-32_R-1, MD-5_M-6_MI-1_O-2-32_R-1,
-            MD-5_M-14_MI-1_O-2-32_R-1, MD-5_M-18_MI-1_O-2-32_R-1, MD-5_M-24_MI-1_O-2-32_R-1,
-            MD-5_M-28_MI-1_O-2-32_R-1, MD-5_M-34_MI-1_O-2-32_R-1, MD-5_M-38_MI-1_O-2-32_R-1]
-      staircase-object-2: [MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-6_MI-1_O-2-38_R-4,
-            MD-5_M-14_MI-1_O-2-38_R-4, MD-5_M-18_MI-1_O-2-38_R-4, MD-5_M-24_MI-1_O-2-38_R-4,
-            MD-5_M-28_MI-1_O-2-38_R-4, MD-5_M-34_MI-1_O-2-38_R-4, MD-5_M-38_MI-1_O-2-38_R-4]
-      manual-switch-channel: [MD-5_M-2_MI-1_CH-3, MD-5_M-6_MI-1_CH-3, MD-5_M-14_MI-1_CH-3,
-            MD-5_M-18_MI-1_CH-3, MD-5_M-24_MI-1_CH-3, MD-5_M-28_MI-1_CH-3, MD-5_M-34_MI-1_CH-3,
-            MD-5_M-38_MI-1_CH-3]
-      manual-switch-object-1: [MD-5_M-2_MI-1_O-2-31_R-5, MD-5_M-6_MI-1_O-2-31_R-5,
-            MD-5_M-14_MI-1_O-2-31_R-5, MD-5_M-18_MI-1_O-2-31_R-5, MD-5_M-24_MI-1_O-2-31_R-5,
-            MD-5_M-28_MI-1_O-2-31_R-5, MD-5_M-34_MI-1_O-2-31_R-5, MD-5_M-38_MI-1_O-2-31_R-5]
-      preset-staircase-channel: [MD-5_M-2_MI-1_CH-3, MD-5_M-6_MI-1_CH-3, MD-5_M-14_MI-1_CH-3,
-            MD-5_M-18_MI-1_CH-3, MD-5_M-24_MI-1_CH-3, MD-5_M-28_MI-1_CH-3, MD-5_M-34_MI-1_CH-3,
-            MD-5_M-38_MI-1_CH-3]
-      preset-staircase-write-1: [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036, P-32_R-1048,
-            P-32_R-1048, P-44_R-1060, P-44_R-1060]
-      preset-staircase-write-2: [P-237_R-1177, P-238_R-1184, P-239_R-1185, P-240_R-1192,
-            P-241_R-1199, P-242_R-1206, P-243_R-1213, P-244_R-1220]
+      staircase-channel: &id002
+        - {first: MD-5_M-2_MI-1_CH-3, count: 14, stride: [0, 2, 0, 0], skip: [1, 3, 4, 5, 7, 9, 10, 12]}
+        - MD-5_M-34_MI-1_CH-3
+        - MD-5_M-38_MI-1_CH-3
+      staircase-object-1:
+        - {first: MD-5_M-2_MI-1_O-2-32_R-1, count: 14, stride: [0, 2, 0, 0, 0, 0], skip: [1, 3, 4, 5, 7, 9,
+                10, 12]}
+        - MD-5_M-34_MI-1_O-2-32_R-1
+        - MD-5_M-38_MI-1_O-2-32_R-1
+      staircase-object-2:
+        - {first: MD-5_M-2_MI-1_O-2-38_R-4, count: 14, stride: [0, 2, 0, 0, 0, 0], skip: [1, 3, 4, 5, 7, 9,
+                10, 12]}
+        - MD-5_M-34_MI-1_O-2-38_R-4
+        - MD-5_M-38_MI-1_O-2-38_R-4
+      manual-switch-channel: *id002
+      manual-switch-object-1:
+        - {first: MD-5_M-2_MI-1_O-2-31_R-5, count: 14, stride: [0, 2, 0, 0, 0, 0], skip: [1, 3, 4, 5, 7, 9,
+                10, 12]}
+        - MD-5_M-34_MI-1_O-2-31_R-5
+        - MD-5_M-38_MI-1_O-2-31_R-5
+      preset-staircase-channel: *id002
+      preset-staircase-write-1: *id003
+      preset-staircase-write-2: *id004
   - module: mdt/universal-room-actuator
     alias: mdt/universal-pwm-valve
     blocks: [continuous-demand]
     instances: 1..8
     addressing: name_template
     instance_bindings:
-      continuous-demand-channel: [MD-7_M-4_MI-1_CH-5, MD-7_M-8_MI-1_CH-5, MD-7_M-16_MI-1_CH-5,
-            MD-7_M-20_MI-1_CH-5, MD-7_M-26_MI-1_CH-5, MD-7_M-30_MI-1_CH-5, MD-7_M-36_MI-1_CH-5,
-            MD-7_M-40_MI-1_CH-5]
-      continuous-demand-object-1: [MD-7_M-4_MI-1_O-2-42_R-2, MD-7_M-8_MI-1_O-2-42_R-2,
-            MD-7_M-16_MI-1_O-2-42_R-2, MD-7_M-20_MI-1_O-2-42_R-2, MD-7_M-26_MI-1_O-2-42_R-2,
-            MD-7_M-30_MI-1_O-2-42_R-2, MD-7_M-36_MI-1_O-2-42_R-2, MD-7_M-40_MI-1_O-2-42_R-2]
-      preset-continuous-demand-channel: [MD-7_M-4_MI-1_CH-5, MD-7_M-8_MI-1_CH-5, MD-7_M-16_MI-1_CH-5,
-        MD-7_M-20_MI-1_CH-5, MD-7_M-26_MI-1_CH-5, MD-7_M-30_MI-1_CH-5, MD-7_M-36_MI-1_CH-5,
-            MD-7_M-40_MI-1_CH-5]
-      preset-continuous-demand-write-1: [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036,
-            P-32_R-1048, P-32_R-1048, P-44_R-1060, P-44_R-1060]
-      preset-continuous-demand-write-2: [P-237_R-1177, P-238_R-1184, P-239_R-1185, P-240_R-1192,
-            P-241_R-1199, P-242_R-1206, P-243_R-1213, P-244_R-1220]
+      continuous-demand-channel: &id005
+        - {first: MD-7_M-4_MI-1_CH-5, count: 14, stride: [0, 2, 0, 0], skip: [1, 3, 4, 5, 7, 9, 10, 12]}
+        - MD-7_M-36_MI-1_CH-5
+        - MD-7_M-40_MI-1_CH-5
+      continuous-demand-object-1:
+        - {first: MD-7_M-4_MI-1_O-2-42_R-2, count: 14, stride: [0, 2, 0, 0, 0, 0], skip: [1, 3, 4, 5, 7, 9,
+                10, 12]}
+        - MD-7_M-36_MI-1_O-2-42_R-2
+        - MD-7_M-40_MI-1_O-2-42_R-2
+      preset-continuous-demand-channel: *id005
+      preset-continuous-demand-write-1: *id003
+      preset-continuous-demand-write-2: *id004
   - module: mdt/universal-room-actuator
     alias: mdt/universal-blind
     blocks: [movement, position-command, position-status, wind-alarm, rain-alarm]
     instances: 1..4
     addressing: name_template
     instance_bindings:
-      movement-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
+      movement-channel: &id006 [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
             MD-1_M-31_MI-1_CH-2]
-      movement-object-1: [MD-1_M-10_MI-1_O-2-31_R-1, MD-1_M-11_MI-1_O-2-31_R-1,
-            MD-1_M-21_MI-1_O-2-31_R-1, MD-1_M-31_MI-1_O-2-31_R-1]
-      movement-object-2: [MD-1_M-10_MI-1_O-2-32_R-2, MD-1_M-11_MI-1_O-2-32_R-2,
-            MD-1_M-21_MI-1_O-2-32_R-2, MD-1_M-31_MI-1_O-2-32_R-2]
-      position-command-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2]
+      movement-object-1: [MD-1_M-10_MI-1_O-2-31_R-1, MD-1_M-11_MI-1_O-2-31_R-1, MD-1_M-21_MI-1_O-2-31_R-1,
+            MD-1_M-31_MI-1_O-2-31_R-1]
+      movement-object-2: [MD-1_M-10_MI-1_O-2-32_R-2, MD-1_M-11_MI-1_O-2-32_R-2, MD-1_M-21_MI-1_O-2-32_R-2,
+            MD-1_M-31_MI-1_O-2-32_R-2]
+      position-command-channel: *id006
       position-command-object-1: [MD-1_M-10_MI-1_O-2-38_R-4, MD-1_M-11_MI-1_O-2-38_R-4,
             MD-1_M-21_MI-1_O-2-38_R-4, MD-1_M-31_MI-1_O-2-38_R-4]
       position-command-object-2: [MD-1_M-10_MI-1_O-2-39_R-5, MD-1_M-11_MI-1_O-2-39_R-5,
             MD-1_M-21_MI-1_O-2-39_R-5, MD-1_M-31_MI-1_O-2-39_R-5]
-      position-status-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2]
+      position-status-channel: *id006
       position-status-object-1: [MD-1_M-10_MI-1_O-2-40_R-7, MD-1_M-11_MI-1_O-2-40_R-7,
             MD-1_M-21_MI-1_O-2-40_R-7, MD-1_M-31_MI-1_O-2-40_R-7]
       position-status-object-2: [MD-1_M-10_MI-1_O-2-41_R-8, MD-1_M-11_MI-1_O-2-41_R-8,
             MD-1_M-21_MI-1_O-2-41_R-8, MD-1_M-31_MI-1_O-2-41_R-8]
-      wind-alarm-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2]
+      wind-alarm-channel: *id006
       wind-alarm-object-1: [MD-1_M-10_MI-1_O-2-50_R-18, MD-1_M-11_MI-1_O-2-50_R-18,
             MD-1_M-21_MI-1_O-2-50_R-18, MD-1_M-31_MI-1_O-2-50_R-18]
-      rain-alarm-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2]
+      rain-alarm-channel: *id006
       rain-alarm-object-1: [MD-1_M-10_MI-1_O-2-51_R-19, MD-1_M-11_MI-1_O-2-51_R-19,
             MD-1_M-21_MI-1_O-2-51_R-19, MD-1_M-31_MI-1_O-2-51_R-19]
-      preset-blind-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2]
+      preset-blind-channel: *id006
       preset-blind-write-1: [P-4_R-1024, P-20_R-1036, P-32_R-1048, P-44_R-1060]
       preset-blind-write-2: [P-154_R-1170, P-152_R-1168, P-226_R-1255, P-227_R-1256]
   - module: mdt/universal-room-actuator
@@ -135,24 +135,20 @@ includes:
     instances: 1..4
     addressing: name_template
     instance_bindings:
-      movement-2-channel: [MD-2_M-9_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
+      movement-2-channel: &id007 [MD-2_M-9_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
             MD-2_M-32_MI-1_CH-4]
-      movement-2-object-1: [MD-2_M-9_MI-1_O-2-31_R-3, MD-2_M-12_MI-1_O-2-31_R-3,
-            MD-2_M-22_MI-1_O-2-31_R-3, MD-2_M-32_MI-1_O-2-31_R-3]
-      position-command-2-channel: [MD-2_M-9_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4]
+      movement-2-object-1: [MD-2_M-9_MI-1_O-2-31_R-3, MD-2_M-12_MI-1_O-2-31_R-3, MD-2_M-22_MI-1_O-2-31_R-3,
+            MD-2_M-32_MI-1_O-2-31_R-3]
+      position-command-2-channel: *id007
       position-command-2-object-1: [MD-2_M-9_MI-1_O-2-38_R-7, MD-2_M-12_MI-1_O-2-38_R-7,
             MD-2_M-22_MI-1_O-2-38_R-7, MD-2_M-32_MI-1_O-2-38_R-7]
-      position-status-2-channel: [MD-2_M-9_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4]
+      position-status-2-channel: *id007
       position-status-2-object-1: [MD-2_M-9_MI-1_O-2-40_R-9, MD-2_M-12_MI-1_O-2-40_R-9,
             MD-2_M-22_MI-1_O-2-40_R-9, MD-2_M-32_MI-1_O-2-40_R-9]
-      wind-alarm-channel: [MD-2_M-9_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4]
+      wind-alarm-channel: *id007
       wind-alarm-object-1: [MD-2_M-9_MI-1_O-2-50_R-19, MD-2_M-12_MI-1_O-2-50_R-19,
             MD-2_M-22_MI-1_O-2-50_R-19, MD-2_M-32_MI-1_O-2-50_R-19]
-      rain-alarm-channel: [MD-2_M-9_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4]
+      rain-alarm-channel: *id007
       rain-alarm-object-1: [MD-2_M-9_MI-1_O-2-51_R-20, MD-2_M-12_MI-1_O-2-51_R-20,
             MD-2_M-22_MI-1_O-2-51_R-20, MD-2_M-32_MI-1_O-2-51_R-20]
   - module: mdt/universal-room-actuator
@@ -197,119 +193,146 @@ includes:
     instances: "1..100"
     addressing: name_template
     instance_bindings:
-      lock-2-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2,
-            MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2,
-            MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4,
-            MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4,
-            MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4, MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3,
-            MD-6_M-3_MI-1_CH-4, MD-7_M-4_MI-1_CH-5, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3,
-            MD-6_M-7_MI-1_CH-4, MD-7_M-8_MI-1_CH-5, MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2,
-            MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2,
-            MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-2_M-12_MI-1_CH-4,
-            MD-2_M-12_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-12_MI-1_CH-4,
-            MD-2_M-12_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-2_M-12_MI-1_CH-4, MD-3_M-13_MI-1_CH-2,
-            MD-5_M-14_MI-1_CH-3, MD-6_M-15_MI-1_CH-4, MD-7_M-16_MI-1_CH-5, MD-3_M-17_MI-1_CH-2,
-            MD-5_M-18_MI-1_CH-3, MD-6_M-19_MI-1_CH-4, MD-7_M-20_MI-1_CH-5, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2,
-            MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
-            MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
-            MD-3_M-23_MI-1_CH-2, MD-5_M-24_MI-1_CH-3, MD-6_M-25_MI-1_CH-4, MD-7_M-26_MI-1_CH-5,
-            MD-3_M-27_MI-1_CH-2, MD-5_M-28_MI-1_CH-3, MD-6_M-29_MI-1_CH-4, MD-7_M-30_MI-1_CH-5,
-            MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2,
-            MD-1_M-31_MI-1_CH-2, MD-2_M-32_MI-1_CH-4, MD-2_M-32_MI-1_CH-4, MD-2_M-32_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4, MD-2_M-32_MI-1_CH-4, MD-2_M-32_MI-1_CH-4, MD-2_M-32_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4, MD-3_M-33_MI-1_CH-2, MD-5_M-34_MI-1_CH-3, MD-6_M-35_MI-1_CH-4,
-            MD-7_M-36_MI-1_CH-5, MD-3_M-37_MI-1_CH-2, MD-5_M-38_MI-1_CH-3, MD-6_M-39_MI-1_CH-4,
-            MD-7_M-40_MI-1_CH-5]
-      lock-2-object-1: [MD-1_M-10_MI-1_O-2-53_R-17, MD-1_M-10_MI-1_O-2-48_R-22,
-            MD-1_M-10_MI-1_O-2-48_R-23, MD-1_M-10_MI-1_O-2-49_R-24, MD-1_M-10_MI-1_O-2-49_R-25,
-            MD-1_M-10_MI-1_O-2-47_R-26, MD-1_M-10_MI-1_O-2-47_R-27, MD-1_M-10_MI-1_O-2-57_R-36,
-            MD-1_M-10_MI-1_O-2-57_R-38, MD-2_M-9_MI-1_O-2-53_R-18, MD-2_M-9_MI-1_O-2-48_R-23,
-            MD-2_M-9_MI-1_O-2-48_R-24, MD-2_M-9_MI-1_O-2-49_R-25, MD-2_M-9_MI-1_O-2-49_R-26,
-            MD-2_M-9_MI-1_O-2-47_R-27, MD-2_M-9_MI-1_O-2-47_R-28, MD-2_M-9_MI-1_O-2-57_R-37,
-            MD-3_M-1_MI-1_O-2-35_R-2, MD-5_M-2_MI-1_O-2-35_R-3, MD-6_M-3_MI-1_O-2-35_R-2,
-            MD-7_M-4_MI-1_O-2-35_R-1, MD-3_M-5_MI-1_O-2-35_R-2, MD-5_M-6_MI-1_O-2-35_R-3,
-            MD-6_M-7_MI-1_O-2-35_R-2, MD-7_M-8_MI-1_O-2-35_R-1, MD-1_M-11_MI-1_O-2-53_R-17,
-            MD-1_M-11_MI-1_O-2-48_R-22, MD-1_M-11_MI-1_O-2-48_R-23, MD-1_M-11_MI-1_O-2-49_R-24,
-            MD-1_M-11_MI-1_O-2-49_R-25, MD-1_M-11_MI-1_O-2-47_R-26, MD-1_M-11_MI-1_O-2-47_R-27,
-            MD-1_M-11_MI-1_O-2-57_R-36, MD-1_M-11_MI-1_O-2-57_R-38, MD-2_M-12_MI-1_O-2-53_R-18,
-            MD-2_M-12_MI-1_O-2-48_R-23, MD-2_M-12_MI-1_O-2-48_R-24, MD-2_M-12_MI-1_O-2-49_R-25,
-            MD-2_M-12_MI-1_O-2-49_R-26, MD-2_M-12_MI-1_O-2-47_R-27, MD-2_M-12_MI-1_O-2-47_R-28,
-            MD-2_M-12_MI-1_O-2-57_R-37, MD-3_M-13_MI-1_O-2-35_R-2, MD-5_M-14_MI-1_O-2-35_R-3,
-            MD-6_M-15_MI-1_O-2-35_R-2, MD-7_M-16_MI-1_O-2-35_R-1, MD-3_M-17_MI-1_O-2-35_R-2,
-            MD-5_M-18_MI-1_O-2-35_R-3, MD-6_M-19_MI-1_O-2-35_R-2, MD-7_M-20_MI-1_O-2-35_R-1,
-            MD-1_M-21_MI-1_O-2-53_R-17, MD-1_M-21_MI-1_O-2-48_R-22, MD-1_M-21_MI-1_O-2-48_R-23,
-            MD-1_M-21_MI-1_O-2-49_R-24, MD-1_M-21_MI-1_O-2-49_R-25, MD-1_M-21_MI-1_O-2-47_R-26,
-            MD-1_M-21_MI-1_O-2-47_R-27, MD-1_M-21_MI-1_O-2-57_R-36, MD-1_M-21_MI-1_O-2-57_R-38,
-            MD-2_M-22_MI-1_O-2-53_R-18, MD-2_M-22_MI-1_O-2-48_R-23, MD-2_M-22_MI-1_O-2-48_R-24,
-            MD-2_M-22_MI-1_O-2-49_R-25, MD-2_M-22_MI-1_O-2-49_R-26, MD-2_M-22_MI-1_O-2-47_R-27,
-            MD-2_M-22_MI-1_O-2-47_R-28, MD-2_M-22_MI-1_O-2-57_R-37, MD-3_M-23_MI-1_O-2-35_R-2,
-            MD-5_M-24_MI-1_O-2-35_R-3, MD-6_M-25_MI-1_O-2-35_R-2, MD-7_M-26_MI-1_O-2-35_R-1,
-            MD-3_M-27_MI-1_O-2-35_R-2, MD-5_M-28_MI-1_O-2-35_R-3, MD-6_M-29_MI-1_O-2-35_R-2,
-            MD-7_M-30_MI-1_O-2-35_R-1, MD-1_M-31_MI-1_O-2-53_R-17, MD-1_M-31_MI-1_O-2-48_R-22,
-            MD-1_M-31_MI-1_O-2-48_R-23, MD-1_M-31_MI-1_O-2-49_R-24, MD-1_M-31_MI-1_O-2-49_R-25,
-            MD-1_M-31_MI-1_O-2-47_R-26, MD-1_M-31_MI-1_O-2-47_R-27, MD-1_M-31_MI-1_O-2-57_R-36,
-            MD-1_M-31_MI-1_O-2-57_R-38, MD-2_M-32_MI-1_O-2-53_R-18, MD-2_M-32_MI-1_O-2-48_R-23,
-            MD-2_M-32_MI-1_O-2-48_R-24, MD-2_M-32_MI-1_O-2-49_R-25, MD-2_M-32_MI-1_O-2-49_R-26,
-            MD-2_M-32_MI-1_O-2-47_R-27, MD-2_M-32_MI-1_O-2-47_R-28, MD-2_M-32_MI-1_O-2-57_R-37,
-            MD-3_M-33_MI-1_O-2-35_R-2, MD-5_M-34_MI-1_O-2-35_R-3, MD-6_M-35_MI-1_O-2-35_R-2,
-            MD-7_M-36_MI-1_O-2-35_R-1, MD-3_M-37_MI-1_O-2-35_R-2, MD-5_M-38_MI-1_O-2-35_R-3,
-            MD-6_M-39_MI-1_O-2-35_R-2, MD-7_M-40_MI-1_O-2-35_R-1]
+      lock-2-channel:
+        - {first: MD-1_M-10_MI-1_CH-2, count: 9, stride: [0, 0, 0, 0]}
+        - {first: MD-2_M-9_MI-1_CH-4, count: 8, stride: [0, 0, 0, 0]}
+        - MD-3_M-1_MI-1_CH-2
+        - MD-5_M-2_MI-1_CH-3
+        - MD-6_M-3_MI-1_CH-4
+        - MD-7_M-4_MI-1_CH-5
+        - MD-3_M-5_MI-1_CH-2
+        - MD-5_M-6_MI-1_CH-3
+        - MD-6_M-7_MI-1_CH-4
+        - MD-7_M-8_MI-1_CH-5
+        - {first: MD-1_M-11_MI-1_CH-2, count: 9, stride: [0, 0, 0, 0]}
+        - {first: MD-2_M-12_MI-1_CH-4, count: 8, stride: [0, 0, 0, 0]}
+        - MD-3_M-13_MI-1_CH-2
+        - MD-5_M-14_MI-1_CH-3
+        - MD-6_M-15_MI-1_CH-4
+        - MD-7_M-16_MI-1_CH-5
+        - MD-3_M-17_MI-1_CH-2
+        - MD-5_M-18_MI-1_CH-3
+        - MD-6_M-19_MI-1_CH-4
+        - MD-7_M-20_MI-1_CH-5
+        - {first: MD-1_M-21_MI-1_CH-2, count: 9, stride: [0, 0, 0, 0]}
+        - {first: MD-2_M-22_MI-1_CH-4, count: 8, stride: [0, 0, 0, 0]}
+        - MD-3_M-23_MI-1_CH-2
+        - MD-5_M-24_MI-1_CH-3
+        - MD-6_M-25_MI-1_CH-4
+        - MD-7_M-26_MI-1_CH-5
+        - MD-3_M-27_MI-1_CH-2
+        - MD-5_M-28_MI-1_CH-3
+        - MD-6_M-29_MI-1_CH-4
+        - MD-7_M-30_MI-1_CH-5
+        - {first: MD-1_M-31_MI-1_CH-2, count: 9, stride: [0, 0, 0, 0]}
+        - {first: MD-2_M-32_MI-1_CH-4, count: 8, stride: [0, 0, 0, 0]}
+        - MD-3_M-33_MI-1_CH-2
+        - MD-5_M-34_MI-1_CH-3
+        - MD-6_M-35_MI-1_CH-4
+        - MD-7_M-36_MI-1_CH-5
+        - MD-3_M-37_MI-1_CH-2
+        - MD-5_M-38_MI-1_CH-3
+        - MD-6_M-39_MI-1_CH-4
+        - MD-7_M-40_MI-1_CH-5
+      lock-2-object-1:
+        - {slots: [MD-1_M-10_MI-1], refs: [O-2-53_R-17, O-2-48_R-22, O-2-48_R-23, O-2-49_R-24, O-2-49_R-25,
+                O-2-47_R-26, O-2-47_R-27, O-2-57_R-36, O-2-57_R-38]}
+        - {slots: [MD-2_M-9_MI-1], refs: [O-2-53_R-18, O-2-48_R-23, O-2-48_R-24, O-2-49_R-25, O-2-49_R-26,
+                O-2-47_R-27, O-2-47_R-28, O-2-57_R-37]}
+        - MD-3_M-1_MI-1_O-2-35_R-2
+        - MD-5_M-2_MI-1_O-2-35_R-3
+        - MD-6_M-3_MI-1_O-2-35_R-2
+        - MD-7_M-4_MI-1_O-2-35_R-1
+        - MD-3_M-5_MI-1_O-2-35_R-2
+        - MD-5_M-6_MI-1_O-2-35_R-3
+        - MD-6_M-7_MI-1_O-2-35_R-2
+        - MD-7_M-8_MI-1_O-2-35_R-1
+        - {slots: [MD-1_M-11_MI-1], refs: [O-2-53_R-17, O-2-48_R-22, O-2-48_R-23, O-2-49_R-24, O-2-49_R-25,
+                O-2-47_R-26, O-2-47_R-27, O-2-57_R-36, O-2-57_R-38]}
+        - {slots: [MD-2_M-12_MI-1], refs: [O-2-53_R-18, O-2-48_R-23, O-2-48_R-24, O-2-49_R-25, O-2-49_R-26,
+                O-2-47_R-27, O-2-47_R-28, O-2-57_R-37]}
+        - MD-3_M-13_MI-1_O-2-35_R-2
+        - MD-5_M-14_MI-1_O-2-35_R-3
+        - MD-6_M-15_MI-1_O-2-35_R-2
+        - MD-7_M-16_MI-1_O-2-35_R-1
+        - MD-3_M-17_MI-1_O-2-35_R-2
+        - MD-5_M-18_MI-1_O-2-35_R-3
+        - MD-6_M-19_MI-1_O-2-35_R-2
+        - MD-7_M-20_MI-1_O-2-35_R-1
+        - {slots: [MD-1_M-21_MI-1], refs: [O-2-53_R-17, O-2-48_R-22, O-2-48_R-23, O-2-49_R-24, O-2-49_R-25,
+                O-2-47_R-26, O-2-47_R-27, O-2-57_R-36, O-2-57_R-38]}
+        - {slots: [MD-2_M-22_MI-1], refs: [O-2-53_R-18, O-2-48_R-23, O-2-48_R-24, O-2-49_R-25, O-2-49_R-26,
+                O-2-47_R-27, O-2-47_R-28, O-2-57_R-37]}
+        - MD-3_M-23_MI-1_O-2-35_R-2
+        - MD-5_M-24_MI-1_O-2-35_R-3
+        - MD-6_M-25_MI-1_O-2-35_R-2
+        - MD-7_M-26_MI-1_O-2-35_R-1
+        - MD-3_M-27_MI-1_O-2-35_R-2
+        - MD-5_M-28_MI-1_O-2-35_R-3
+        - MD-6_M-29_MI-1_O-2-35_R-2
+        - MD-7_M-30_MI-1_O-2-35_R-1
+        - {slots: [MD-1_M-31_MI-1], refs: [O-2-53_R-17, O-2-48_R-22, O-2-48_R-23, O-2-49_R-24, O-2-49_R-25,
+                O-2-47_R-26, O-2-47_R-27, O-2-57_R-36, O-2-57_R-38]}
+        - {slots: [MD-2_M-32_MI-1], refs: [O-2-53_R-18, O-2-48_R-23, O-2-48_R-24, O-2-49_R-25, O-2-49_R-26,
+                O-2-47_R-27, O-2-47_R-28, O-2-57_R-37]}
+        - MD-3_M-33_MI-1_O-2-35_R-2
+        - MD-5_M-34_MI-1_O-2-35_R-3
+        - MD-6_M-35_MI-1_O-2-35_R-2
+        - MD-7_M-36_MI-1_O-2-35_R-1
+        - MD-3_M-37_MI-1_O-2-35_R-2
+        - MD-5_M-38_MI-1_O-2-35_R-3
+        - MD-6_M-39_MI-1_O-2-35_R-2
+        - MD-7_M-40_MI-1_O-2-35_R-1
   - module: mdt/universal-room-actuator
     alias: mdt/scenes
     blocks: [scenes]
     instances: "1..48"
     addressing: name_template
     instance_bindings:
-      scenes-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-2_M-9_MI-1_CH-4,
-            MD-2_M-9_MI-1_CH-4, MD-3_M-1_MI-1_CH-2, MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3,
-            MD-5_M-2_MI-1_CH-3, MD-3_M-5_MI-1_CH-2, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3,
-            MD-5_M-6_MI-1_CH-3, MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-2_M-12_MI-1_CH-4,
-            MD-2_M-12_MI-1_CH-4, MD-3_M-13_MI-1_CH-2, MD-3_M-13_MI-1_CH-2, MD-5_M-14_MI-1_CH-3,
-            MD-5_M-14_MI-1_CH-3, MD-3_M-17_MI-1_CH-2, MD-3_M-17_MI-1_CH-2, MD-5_M-18_MI-1_CH-3,
-            MD-5_M-18_MI-1_CH-3, MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2, MD-2_M-22_MI-1_CH-4,
-            MD-2_M-22_MI-1_CH-4, MD-3_M-23_MI-1_CH-2, MD-3_M-23_MI-1_CH-2, MD-5_M-24_MI-1_CH-3,
-            MD-5_M-24_MI-1_CH-3, MD-3_M-27_MI-1_CH-2, MD-3_M-27_MI-1_CH-2, MD-5_M-28_MI-1_CH-3,
-            MD-5_M-28_MI-1_CH-3, MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2, MD-2_M-32_MI-1_CH-4,
-            MD-2_M-32_MI-1_CH-4, MD-3_M-33_MI-1_CH-2, MD-3_M-33_MI-1_CH-2, MD-5_M-34_MI-1_CH-3,
-            MD-5_M-34_MI-1_CH-3, MD-3_M-37_MI-1_CH-2, MD-3_M-37_MI-1_CH-2, MD-5_M-38_MI-1_CH-3,
-            MD-5_M-38_MI-1_CH-3]
-      scenes-object-1: [MD-1_M-10_MI-1_O-2-34_R-28, MD-1_M-10_MI-1_O-2-34_R-29,
-            MD-2_M-9_MI-1_O-2-34_R-29, MD-2_M-9_MI-1_O-2-34_R-30, MD-3_M-1_MI-1_O-2-37_R-11,
-            MD-3_M-1_MI-1_O-2-37_R-12, MD-5_M-2_MI-1_O-2-37_R-12, MD-5_M-2_MI-1_O-2-37_R-13,
-            MD-3_M-5_MI-1_O-2-37_R-11, MD-3_M-5_MI-1_O-2-37_R-12, MD-5_M-6_MI-1_O-2-37_R-12,
-            MD-5_M-6_MI-1_O-2-37_R-13, MD-1_M-11_MI-1_O-2-34_R-28, MD-1_M-11_MI-1_O-2-34_R-29,
-            MD-2_M-12_MI-1_O-2-34_R-29, MD-2_M-12_MI-1_O-2-34_R-30, MD-3_M-13_MI-1_O-2-37_R-11,
-            MD-3_M-13_MI-1_O-2-37_R-12, MD-5_M-14_MI-1_O-2-37_R-12, MD-5_M-14_MI-1_O-2-37_R-13,
-            MD-3_M-17_MI-1_O-2-37_R-11, MD-3_M-17_MI-1_O-2-37_R-12, MD-5_M-18_MI-1_O-2-37_R-12,
-            MD-5_M-18_MI-1_O-2-37_R-13, MD-1_M-21_MI-1_O-2-34_R-28, MD-1_M-21_MI-1_O-2-34_R-29,
-            MD-2_M-22_MI-1_O-2-34_R-29, MD-2_M-22_MI-1_O-2-34_R-30, MD-3_M-23_MI-1_O-2-37_R-11,
-            MD-3_M-23_MI-1_O-2-37_R-12, MD-5_M-24_MI-1_O-2-37_R-12, MD-5_M-24_MI-1_O-2-37_R-13,
-            MD-3_M-27_MI-1_O-2-37_R-11, MD-3_M-27_MI-1_O-2-37_R-12, MD-5_M-28_MI-1_O-2-37_R-12,
-            MD-5_M-28_MI-1_O-2-37_R-13, MD-1_M-31_MI-1_O-2-34_R-28, MD-1_M-31_MI-1_O-2-34_R-29,
-            MD-2_M-32_MI-1_O-2-34_R-29, MD-2_M-32_MI-1_O-2-34_R-30, MD-3_M-33_MI-1_O-2-37_R-11,
-            MD-3_M-33_MI-1_O-2-37_R-12, MD-5_M-34_MI-1_O-2-37_R-12, MD-5_M-34_MI-1_O-2-37_R-13,
-            MD-3_M-37_MI-1_O-2-37_R-11, MD-3_M-37_MI-1_O-2-37_R-12, MD-5_M-38_MI-1_O-2-37_R-12,
-            MD-5_M-38_MI-1_O-2-37_R-13]
+      scenes-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4,
+            MD-3_M-1_MI-1_CH-2, MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3, MD-5_M-2_MI-1_CH-3,
+            MD-3_M-5_MI-1_CH-2, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3, MD-5_M-6_MI-1_CH-3,
+            MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2, MD-2_M-12_MI-1_CH-4, MD-2_M-12_MI-1_CH-4,
+            MD-3_M-13_MI-1_CH-2, MD-3_M-13_MI-1_CH-2, MD-5_M-14_MI-1_CH-3, MD-5_M-14_MI-1_CH-3,
+            MD-3_M-17_MI-1_CH-2, MD-3_M-17_MI-1_CH-2, MD-5_M-18_MI-1_CH-3, MD-5_M-18_MI-1_CH-3,
+            MD-1_M-21_MI-1_CH-2, MD-1_M-21_MI-1_CH-2, MD-2_M-22_MI-1_CH-4, MD-2_M-22_MI-1_CH-4,
+            MD-3_M-23_MI-1_CH-2, MD-3_M-23_MI-1_CH-2, MD-5_M-24_MI-1_CH-3, MD-5_M-24_MI-1_CH-3,
+            MD-3_M-27_MI-1_CH-2, MD-3_M-27_MI-1_CH-2, MD-5_M-28_MI-1_CH-3, MD-5_M-28_MI-1_CH-3,
+            MD-1_M-31_MI-1_CH-2, MD-1_M-31_MI-1_CH-2, MD-2_M-32_MI-1_CH-4, MD-2_M-32_MI-1_CH-4,
+            MD-3_M-33_MI-1_CH-2, MD-3_M-33_MI-1_CH-2, MD-5_M-34_MI-1_CH-3, MD-5_M-34_MI-1_CH-3,
+            MD-3_M-37_MI-1_CH-2, MD-3_M-37_MI-1_CH-2, MD-5_M-38_MI-1_CH-3, MD-5_M-38_MI-1_CH-3]
+      scenes-object-1: [MD-1_M-10_MI-1_O-2-34_R-28, MD-1_M-10_MI-1_O-2-34_R-29, MD-2_M-9_MI-1_O-2-34_R-29,
+            MD-2_M-9_MI-1_O-2-34_R-30, MD-3_M-1_MI-1_O-2-37_R-11, MD-3_M-1_MI-1_O-2-37_R-12,
+            MD-5_M-2_MI-1_O-2-37_R-12, MD-5_M-2_MI-1_O-2-37_R-13, MD-3_M-5_MI-1_O-2-37_R-11,
+            MD-3_M-5_MI-1_O-2-37_R-12, MD-5_M-6_MI-1_O-2-37_R-12, MD-5_M-6_MI-1_O-2-37_R-13,
+            MD-1_M-11_MI-1_O-2-34_R-28, MD-1_M-11_MI-1_O-2-34_R-29, MD-2_M-12_MI-1_O-2-34_R-29,
+            MD-2_M-12_MI-1_O-2-34_R-30, MD-3_M-13_MI-1_O-2-37_R-11, MD-3_M-13_MI-1_O-2-37_R-12,
+            MD-5_M-14_MI-1_O-2-37_R-12, MD-5_M-14_MI-1_O-2-37_R-13, MD-3_M-17_MI-1_O-2-37_R-11,
+            MD-3_M-17_MI-1_O-2-37_R-12, MD-5_M-18_MI-1_O-2-37_R-12, MD-5_M-18_MI-1_O-2-37_R-13,
+            MD-1_M-21_MI-1_O-2-34_R-28, MD-1_M-21_MI-1_O-2-34_R-29, MD-2_M-22_MI-1_O-2-34_R-29,
+            MD-2_M-22_MI-1_O-2-34_R-30, MD-3_M-23_MI-1_O-2-37_R-11, MD-3_M-23_MI-1_O-2-37_R-12,
+            MD-5_M-24_MI-1_O-2-37_R-12, MD-5_M-24_MI-1_O-2-37_R-13, MD-3_M-27_MI-1_O-2-37_R-11,
+            MD-3_M-27_MI-1_O-2-37_R-12, MD-5_M-28_MI-1_O-2-37_R-12, MD-5_M-28_MI-1_O-2-37_R-13,
+            MD-1_M-31_MI-1_O-2-34_R-28, MD-1_M-31_MI-1_O-2-34_R-29, MD-2_M-32_MI-1_O-2-34_R-29,
+            MD-2_M-32_MI-1_O-2-34_R-30, MD-3_M-33_MI-1_O-2-37_R-11, MD-3_M-33_MI-1_O-2-37_R-12,
+            MD-5_M-34_MI-1_O-2-37_R-12, MD-5_M-34_MI-1_O-2-37_R-13, MD-3_M-37_MI-1_O-2-37_R-11,
+            MD-3_M-37_MI-1_O-2-37_R-12, MD-5_M-38_MI-1_O-2-37_R-12, MD-5_M-38_MI-1_O-2-37_R-13]
   - module: mdt/universal-room-actuator
     alias: mdt/forced-switch
     blocks: [forced-switch]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      forced-switch-channel: [MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3, MD-3_M-5_MI-1_CH-2,
-            MD-5_M-6_MI-1_CH-3, MD-3_M-13_MI-1_CH-2, MD-5_M-14_MI-1_CH-3, MD-3_M-17_MI-1_CH-2,
-            MD-5_M-18_MI-1_CH-3, MD-3_M-23_MI-1_CH-2, MD-5_M-24_MI-1_CH-3, MD-3_M-27_MI-1_CH-2,
-            MD-5_M-28_MI-1_CH-3, MD-3_M-33_MI-1_CH-2, MD-5_M-34_MI-1_CH-3, MD-3_M-37_MI-1_CH-2,
-            MD-5_M-38_MI-1_CH-3]
-      forced-switch-object-1: [MD-3_M-1_MI-1_O-2-36_R-5, MD-5_M-2_MI-1_O-2-36_R-9,
-            MD-3_M-5_MI-1_O-2-36_R-5, MD-5_M-6_MI-1_O-2-36_R-9, MD-3_M-13_MI-1_O-2-36_R-5,
-            MD-5_M-14_MI-1_O-2-36_R-9, MD-3_M-17_MI-1_O-2-36_R-5, MD-5_M-18_MI-1_O-2-36_R-9,
-            MD-3_M-23_MI-1_O-2-36_R-5, MD-5_M-24_MI-1_O-2-36_R-9, MD-3_M-27_MI-1_O-2-36_R-5,
-            MD-5_M-28_MI-1_O-2-36_R-9, MD-3_M-33_MI-1_O-2-36_R-5, MD-5_M-34_MI-1_O-2-36_R-9,
-            MD-3_M-37_MI-1_O-2-36_R-5, MD-5_M-38_MI-1_O-2-36_R-9]
+      forced-switch-channel: [MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3,
+        MD-3_M-13_MI-1_CH-2, MD-5_M-14_MI-1_CH-3, MD-3_M-17_MI-1_CH-2, MD-5_M-18_MI-1_CH-3,
+            MD-3_M-23_MI-1_CH-2, MD-5_M-24_MI-1_CH-3, MD-3_M-27_MI-1_CH-2, MD-5_M-28_MI-1_CH-3,
+            MD-3_M-33_MI-1_CH-2, MD-5_M-34_MI-1_CH-3, MD-3_M-37_MI-1_CH-2, MD-5_M-38_MI-1_CH-3]
+      forced-switch-object-1: [MD-3_M-1_MI-1_O-2-36_R-5, MD-5_M-2_MI-1_O-2-36_R-9, MD-3_M-5_MI-1_O-2-36_R-5,
+            MD-5_M-6_MI-1_O-2-36_R-9, MD-3_M-13_MI-1_O-2-36_R-5, MD-5_M-14_MI-1_O-2-36_R-9,
+            MD-3_M-17_MI-1_O-2-36_R-5, MD-5_M-18_MI-1_O-2-36_R-9, MD-3_M-23_MI-1_O-2-36_R-5,
+            MD-5_M-24_MI-1_O-2-36_R-9, MD-3_M-27_MI-1_O-2-36_R-5, MD-5_M-28_MI-1_O-2-36_R-9,
+            MD-3_M-33_MI-1_O-2-36_R-5, MD-5_M-34_MI-1_O-2-36_R-9, MD-3_M-37_MI-1_O-2-36_R-5,
+            MD-5_M-38_MI-1_O-2-36_R-9]
   - module: mdt/universal-room-actuator
     alias: mdt/priority-input
     blocks: [priority-input]
@@ -342,14 +365,7 @@ includes:
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      staircase-2-channel: [MD-5_M-2_MI-1_CH-3, MD-5_M-2_MI-1_CH-3, MD-5_M-6_MI-1_CH-3,
-            MD-5_M-6_MI-1_CH-3, MD-5_M-14_MI-1_CH-3, MD-5_M-14_MI-1_CH-3, MD-5_M-18_MI-1_CH-3,
-            MD-5_M-18_MI-1_CH-3, MD-5_M-24_MI-1_CH-3, MD-5_M-24_MI-1_CH-3, MD-5_M-28_MI-1_CH-3,
-            MD-5_M-28_MI-1_CH-3, MD-5_M-34_MI-1_CH-3, MD-5_M-34_MI-1_CH-3, MD-5_M-38_MI-1_CH-3,
-            MD-5_M-38_MI-1_CH-3]
-      staircase-2-object-1: [MD-5_M-2_MI-1_O-2-32_R-1, MD-5_M-2_MI-1_O-2-33_R-2,
-            MD-5_M-6_MI-1_O-2-32_R-1, MD-5_M-6_MI-1_O-2-33_R-2, MD-5_M-14_MI-1_O-2-32_R-1,
-            MD-5_M-14_MI-1_O-2-33_R-2, MD-5_M-18_MI-1_O-2-32_R-1, MD-5_M-18_MI-1_O-2-33_R-2,
-            MD-5_M-24_MI-1_O-2-32_R-1, MD-5_M-24_MI-1_O-2-33_R-2, MD-5_M-28_MI-1_O-2-32_R-1,
-            MD-5_M-28_MI-1_O-2-33_R-2, MD-5_M-34_MI-1_O-2-32_R-1, MD-5_M-34_MI-1_O-2-33_R-2,
-            MD-5_M-38_MI-1_O-2-32_R-1, MD-5_M-38_MI-1_O-2-33_R-2]
+      staircase-2-channel: {slots: [MD-5_M-2_MI-1, MD-5_M-6_MI-1, MD-5_M-14_MI-1, MD-5_M-18_MI-1,
+              MD-5_M-24_MI-1, MD-5_M-28_MI-1, MD-5_M-34_MI-1, MD-5_M-38_MI-1], refs: [CH-3, CH-3]}
+      staircase-2-object-1: {slots: [MD-5_M-2_MI-1, MD-5_M-6_MI-1, MD-5_M-14_MI-1, MD-5_M-18_MI-1,
+              MD-5_M-24_MI-1, MD-5_M-28_MI-1, MD-5_M-34_MI-1, MD-5_M-38_MI-1], refs: [O-2-32_R-1, O-2-33_R-2]}

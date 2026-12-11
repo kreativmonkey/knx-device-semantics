@@ -27,377 +27,199 @@ coverage:
 includes:
   - module: mdt/room-climate
     alias: mdt/climate-native-zone
-    blocks: [zone-cooling-continuous, zone-heating-continuous, zone-heating-pwm,
-          zone-heating-setpoints, zone-room-temperature-input, zone-select-operating-mode]
+    blocks: [zone-cooling-continuous, zone-heating-continuous, zone-heating-pwm, zone-heating-setpoints,
+          zone-room-temperature-input, zone-select-operating-mode]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      zone-cooling-continuous-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-8_MI-1_CH-1]
-      zone-cooling-continuous-object: [MD-1_M-1_MI-1_O-2-18_R-67, MD-1_M-2_MI-1_O-2-18_R-67,
-            MD-1_M-3_MI-1_O-2-18_R-67, MD-1_M-4_MI-1_O-2-18_R-67, MD-1_M-5_MI-1_O-2-18_R-67,
-            MD-1_M-6_MI-1_O-2-18_R-67, MD-1_M-7_MI-1_O-2-18_R-67, MD-1_M-8_MI-1_O-2-18_R-67]
-      zone-heating-continuous-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-8_MI-1_CH-1]
-      zone-heating-continuous-object: [MD-1_M-1_MI-1_O-2-17_R-62, MD-1_M-2_MI-1_O-2-17_R-62,
-            MD-1_M-3_MI-1_O-2-17_R-62, MD-1_M-4_MI-1_O-2-17_R-62, MD-1_M-5_MI-1_O-2-17_R-62,
-            MD-1_M-6_MI-1_O-2-17_R-62, MD-1_M-7_MI-1_O-2-17_R-62, MD-1_M-8_MI-1_O-2-17_R-62]
-      zone-heating-pwm-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-8_MI-1_CH-1]
-      zone-heating-pwm-object: [MD-1_M-1_MI-1_O-2-17_R-63, MD-1_M-2_MI-1_O-2-17_R-63,
-            MD-1_M-3_MI-1_O-2-17_R-63, MD-1_M-4_MI-1_O-2-17_R-63, MD-1_M-5_MI-1_O-2-17_R-63,
-            MD-1_M-6_MI-1_O-2-17_R-63, MD-1_M-7_MI-1_O-2-17_R-63, MD-1_M-8_MI-1_O-2-17_R-63]
-      zone-heating-setpoints-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-8_MI-1_CH-1]
-      zone-heating-setpoints-object: [MD-1_M-1_MI-1_O-2-7_R-10, MD-1_M-2_MI-1_O-2-7_R-10,
-            MD-1_M-3_MI-1_O-2-7_R-10, MD-1_M-4_MI-1_O-2-7_R-10, MD-1_M-5_MI-1_O-2-7_R-10,
-            MD-1_M-6_MI-1_O-2-7_R-10, MD-1_M-7_MI-1_O-2-7_R-10, MD-1_M-8_MI-1_O-2-7_R-10]
-      zone-room-temperature-input-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      zone-room-temperature-input-object: [MD-1_M-1_MI-1_O-2-1_R-1, MD-1_M-2_MI-1_O-2-1_R-1,
-            MD-1_M-3_MI-1_O-2-1_R-1, MD-1_M-4_MI-1_O-2-1_R-1, MD-1_M-5_MI-1_O-2-1_R-1,
-            MD-1_M-6_MI-1_O-2-1_R-1, MD-1_M-7_MI-1_O-2-1_R-1, MD-1_M-8_MI-1_O-2-1_R-1]
-      zone-select-operating-mode-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      zone-select-operating-mode-object: [MD-1_M-1_MI-1_O-2-22_R-12, MD-1_M-2_MI-1_O-2-22_R-12,
-            MD-1_M-3_MI-1_O-2-22_R-12, MD-1_M-4_MI-1_O-2-22_R-12, MD-1_M-5_MI-1_O-2-22_R-12,
-            MD-1_M-6_MI-1_O-2-22_R-12, MD-1_M-7_MI-1_O-2-22_R-12, MD-1_M-8_MI-1_O-2-22_R-12]
+      zone-cooling-continuous-channel: &id001 {first: MD-1_M-1_MI-1_CH-1, count: 8, stride: [0, 1, 0, 0]}
+      zone-cooling-continuous-object: {first: MD-1_M-1_MI-1_O-2-18_R-67, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      zone-heating-continuous-channel: *id001
+      zone-heating-continuous-object: {first: MD-1_M-1_MI-1_O-2-17_R-62, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      zone-heating-pwm-channel: *id001
+      zone-heating-pwm-object: {first: MD-1_M-1_MI-1_O-2-17_R-63, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      zone-heating-setpoints-channel: *id001
+      zone-heating-setpoints-object: {first: MD-1_M-1_MI-1_O-2-7_R-10, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      zone-room-temperature-input-channel: *id001
+      zone-room-temperature-input-object: {first: MD-1_M-1_MI-1_O-2-1_R-1, count: 8, stride: [0, 1, 0, 0, 0,
+              0]}
+      zone-select-operating-mode-channel: *id001
+      zone-select-operating-mode-object: {first: MD-1_M-1_MI-1_O-2-22_R-12, count: 8, stride: [0, 1, 0, 0, 0,
+          0]}
   - module: mdt/room-climate
     alias: mdt/heating-cooling-selection
     blocks: [heating-cooling-selection]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-39_R-72, MD-1_M-2_MI-1_O-2-39_R-72, MD-1_M-3_MI-1_O-2-39_R-72,
-            MD-1_M-4_MI-1_O-2-39_R-72, MD-1_M-5_MI-1_O-2-39_R-72, MD-1_M-6_MI-1_O-2-39_R-72,
-            MD-1_M-7_MI-1_O-2-39_R-72, MD-1_M-8_MI-1_O-2-39_R-72]
-      mode-1: [MD-1_M-1_MI-1_P-15_R-15, MD-1_M-2_MI-1_P-15_R-15, MD-1_M-3_MI-1_P-15_R-15,
-            MD-1_M-4_MI-1_P-15_R-15, MD-1_M-5_MI-1_P-15_R-15, MD-1_M-6_MI-1_P-15_R-15,
-            MD-1_M-7_MI-1_P-15_R-15, MD-1_M-8_MI-1_P-15_R-15]
+      channel: *id001
+      object: &id002 {first: MD-1_M-1_MI-1_O-2-39_R-72, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      mode-1: &id003 {first: MD-1_M-1_MI-1_P-15_R-15, count: 8, stride: [0, 1, 0, 0, 0]}
   - module: mdt/room-climate
     alias: mdt/heating-cooling-selection-2
     blocks: [heating-cooling-selection-2]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-39_R-72, MD-1_M-2_MI-1_O-2-39_R-72, MD-1_M-3_MI-1_O-2-39_R-72,
-            MD-1_M-4_MI-1_O-2-39_R-72, MD-1_M-5_MI-1_O-2-39_R-72, MD-1_M-6_MI-1_O-2-39_R-72,
-            MD-1_M-7_MI-1_O-2-39_R-72, MD-1_M-8_MI-1_O-2-39_R-72]
-      mode-1: [MD-1_M-1_MI-1_P-15_R-15, MD-1_M-2_MI-1_P-15_R-15, MD-1_M-3_MI-1_P-15_R-15,
-            MD-1_M-4_MI-1_P-15_R-15, MD-1_M-5_MI-1_P-15_R-15, MD-1_M-6_MI-1_P-15_R-15,
-            MD-1_M-7_MI-1_P-15_R-15, MD-1_M-8_MI-1_P-15_R-15]
+      channel: *id001
+      object: *id002
+      mode-1: *id003
   - module: mdt/room-climate
     alias: mdt/heating-cooling-selection-5
     blocks: [heating-cooling-selection-5]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-40_R-71, MD-1_M-2_MI-1_O-2-40_R-71, MD-1_M-3_MI-1_O-2-40_R-71,
-            MD-1_M-4_MI-1_O-2-40_R-71, MD-1_M-5_MI-1_O-2-40_R-71, MD-1_M-6_MI-1_O-2-40_R-71,
-            MD-1_M-7_MI-1_O-2-40_R-71, MD-1_M-8_MI-1_O-2-40_R-71]
+      channel: *id001
+      object: {first: MD-1_M-1_MI-1_O-2-40_R-71, count: 8, stride: [0, 1, 0, 0, 0, 0]}
   - module: mdt/room-climate
     alias: mdt/valve-position
     blocks: [valve-position]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-18_R-81, MD-1_M-1_MI-1_O-2-17_R-73, MD-1_M-2_MI-1_O-2-18_R-81,
-            MD-1_M-2_MI-1_O-2-17_R-73, MD-1_M-3_MI-1_O-2-18_R-81, MD-1_M-3_MI-1_O-2-17_R-73,
-            MD-1_M-4_MI-1_O-2-18_R-81, MD-1_M-4_MI-1_O-2-17_R-73, MD-1_M-5_MI-1_O-2-18_R-81,
-            MD-1_M-5_MI-1_O-2-17_R-73, MD-1_M-6_MI-1_O-2-18_R-81, MD-1_M-6_MI-1_O-2-17_R-73,
-            MD-1_M-7_MI-1_O-2-18_R-81, MD-1_M-7_MI-1_O-2-17_R-73, MD-1_M-8_MI-1_O-2-18_R-81,
-            MD-1_M-8_MI-1_O-2-17_R-73]
+      channel: &id004 {first: MD-1_M-1_MI-1_CH-1, count: 8, stride: [0, 1, 0, 0], repeat: 2}
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-18_R-81, O-2-17_R-73]}
   - module: mdt/room-climate
     alias: mdt/valve-switch
     blocks: [valve-switch]
     instances: "1..48"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1,
-            MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1,
-            MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-18_R-82, MD-1_M-1_MI-1_O-2-18_R-84, MD-1_M-1_MI-1_O-2-18_R-68,
-            MD-1_M-1_MI-1_O-2-18_R-70, MD-1_M-1_MI-1_O-2-17_R-74, MD-1_M-1_MI-1_O-2-17_R-76,
-            MD-1_M-2_MI-1_O-2-18_R-82, MD-1_M-2_MI-1_O-2-18_R-84, MD-1_M-2_MI-1_O-2-18_R-68,
-            MD-1_M-2_MI-1_O-2-18_R-70, MD-1_M-2_MI-1_O-2-17_R-74, MD-1_M-2_MI-1_O-2-17_R-76,
-            MD-1_M-3_MI-1_O-2-18_R-82, MD-1_M-3_MI-1_O-2-18_R-84, MD-1_M-3_MI-1_O-2-18_R-68,
-            MD-1_M-3_MI-1_O-2-18_R-70, MD-1_M-3_MI-1_O-2-17_R-74, MD-1_M-3_MI-1_O-2-17_R-76,
-            MD-1_M-4_MI-1_O-2-18_R-82, MD-1_M-4_MI-1_O-2-18_R-84, MD-1_M-4_MI-1_O-2-18_R-68,
-            MD-1_M-4_MI-1_O-2-18_R-70, MD-1_M-4_MI-1_O-2-17_R-74, MD-1_M-4_MI-1_O-2-17_R-76,
-            MD-1_M-5_MI-1_O-2-18_R-82, MD-1_M-5_MI-1_O-2-18_R-84, MD-1_M-5_MI-1_O-2-18_R-68,
-            MD-1_M-5_MI-1_O-2-18_R-70, MD-1_M-5_MI-1_O-2-17_R-74, MD-1_M-5_MI-1_O-2-17_R-76,
-            MD-1_M-6_MI-1_O-2-18_R-82, MD-1_M-6_MI-1_O-2-18_R-84, MD-1_M-6_MI-1_O-2-18_R-68,
-            MD-1_M-6_MI-1_O-2-18_R-70, MD-1_M-6_MI-1_O-2-17_R-74, MD-1_M-6_MI-1_O-2-17_R-76,
-            MD-1_M-7_MI-1_O-2-18_R-82, MD-1_M-7_MI-1_O-2-18_R-84, MD-1_M-7_MI-1_O-2-18_R-68,
-            MD-1_M-7_MI-1_O-2-18_R-70, MD-1_M-7_MI-1_O-2-17_R-74, MD-1_M-7_MI-1_O-2-17_R-76,
-            MD-1_M-8_MI-1_O-2-18_R-82, MD-1_M-8_MI-1_O-2-18_R-84, MD-1_M-8_MI-1_O-2-18_R-68,
-            MD-1_M-8_MI-1_O-2-18_R-70, MD-1_M-8_MI-1_O-2-17_R-74, MD-1_M-8_MI-1_O-2-17_R-76]
+      channel: {first: MD-1_M-1_MI-1_CH-1, count: 8, stride: [0, 1, 0, 0], repeat: 6}
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-18_R-82, O-2-18_R-84,
+              O-2-18_R-68, O-2-18_R-70, O-2-17_R-74, O-2-17_R-76]}
   - module: mdt/room-climate
     alias: mdt/valve-position-2
     blocks: [valve-position-2]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-17_R-77, MD-1_M-2_MI-1_O-2-17_R-77, MD-1_M-3_MI-1_O-2-17_R-77,
-            MD-1_M-4_MI-1_O-2-17_R-77, MD-1_M-5_MI-1_O-2-17_R-77, MD-1_M-6_MI-1_O-2-17_R-77,
-            MD-1_M-7_MI-1_O-2-17_R-77, MD-1_M-8_MI-1_O-2-17_R-77]
+      channel: *id001
+      object: {first: MD-1_M-1_MI-1_O-2-17_R-77, count: 8, stride: [0, 1, 0, 0, 0, 0]}
   - module: mdt/room-climate
     alias: mdt/valve-switch-2
     blocks: [valve-switch-2]
     instances: "1..24"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-17_R-78, MD-1_M-1_MI-1_O-2-17_R-80, MD-1_M-1_MI-1_O-2-17_R-65,
-            MD-1_M-2_MI-1_O-2-17_R-78, MD-1_M-2_MI-1_O-2-17_R-80, MD-1_M-2_MI-1_O-2-17_R-65,
-            MD-1_M-3_MI-1_O-2-17_R-78, MD-1_M-3_MI-1_O-2-17_R-80, MD-1_M-3_MI-1_O-2-17_R-65,
-            MD-1_M-4_MI-1_O-2-17_R-78, MD-1_M-4_MI-1_O-2-17_R-80, MD-1_M-4_MI-1_O-2-17_R-65,
-            MD-1_M-5_MI-1_O-2-17_R-78, MD-1_M-5_MI-1_O-2-17_R-80, MD-1_M-5_MI-1_O-2-17_R-65,
-            MD-1_M-6_MI-1_O-2-17_R-78, MD-1_M-6_MI-1_O-2-17_R-80, MD-1_M-6_MI-1_O-2-17_R-65,
-            MD-1_M-7_MI-1_O-2-17_R-78, MD-1_M-7_MI-1_O-2-17_R-80, MD-1_M-7_MI-1_O-2-17_R-65,
-            MD-1_M-8_MI-1_O-2-17_R-78, MD-1_M-8_MI-1_O-2-17_R-80, MD-1_M-8_MI-1_O-2-17_R-65]
+      channel: {first: MD-1_M-1_MI-1_CH-1, count: 8, stride: [0, 1, 0, 0], repeat: 3}
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-17_R-78, O-2-17_R-80,
+              O-2-17_R-65]}
   - module: mdt/room-climate
     alias: mdt/setpoint
     blocks: [setpoint]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-13_R-26, MD-1_M-1_MI-1_O-2-13_R-44, MD-1_M-2_MI-1_O-2-13_R-26,
-            MD-1_M-2_MI-1_O-2-13_R-44, MD-1_M-3_MI-1_O-2-13_R-26, MD-1_M-3_MI-1_O-2-13_R-44,
-            MD-1_M-4_MI-1_O-2-13_R-26, MD-1_M-4_MI-1_O-2-13_R-44, MD-1_M-5_MI-1_O-2-13_R-26,
-            MD-1_M-5_MI-1_O-2-13_R-44, MD-1_M-6_MI-1_O-2-13_R-26, MD-1_M-6_MI-1_O-2-13_R-44,
-            MD-1_M-7_MI-1_O-2-13_R-26, MD-1_M-7_MI-1_O-2-13_R-44, MD-1_M-8_MI-1_O-2-13_R-26,
-            MD-1_M-8_MI-1_O-2-13_R-44]
+      channel: *id004
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-13_R-26, O-2-13_R-44]}
   - module: mdt/room-climate
     alias: mdt/operating-mode
     blocks: [operating-mode]
     instances: "1..32"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1,
-            MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1,
-            MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1,
-            MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1,
-            MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-27_R-29, MD-1_M-1_MI-1_O-2-27_R-47, MD-1_M-1_MI-1_O-2-28_R-31,
-            MD-1_M-1_MI-1_O-2-28_R-49, MD-1_M-2_MI-1_O-2-27_R-29, MD-1_M-2_MI-1_O-2-27_R-47,
-            MD-1_M-2_MI-1_O-2-28_R-31, MD-1_M-2_MI-1_O-2-28_R-49, MD-1_M-3_MI-1_O-2-27_R-29,
-            MD-1_M-3_MI-1_O-2-27_R-47, MD-1_M-3_MI-1_O-2-28_R-31, MD-1_M-3_MI-1_O-2-28_R-49,
-            MD-1_M-4_MI-1_O-2-27_R-29, MD-1_M-4_MI-1_O-2-27_R-47, MD-1_M-4_MI-1_O-2-28_R-31,
-            MD-1_M-4_MI-1_O-2-28_R-49, MD-1_M-5_MI-1_O-2-27_R-29, MD-1_M-5_MI-1_O-2-27_R-47,
-            MD-1_M-5_MI-1_O-2-28_R-31, MD-1_M-5_MI-1_O-2-28_R-49, MD-1_M-6_MI-1_O-2-27_R-29,
-            MD-1_M-6_MI-1_O-2-27_R-47, MD-1_M-6_MI-1_O-2-28_R-31, MD-1_M-6_MI-1_O-2-28_R-49,
-            MD-1_M-7_MI-1_O-2-27_R-29, MD-1_M-7_MI-1_O-2-27_R-47, MD-1_M-7_MI-1_O-2-28_R-31,
-            MD-1_M-7_MI-1_O-2-28_R-49, MD-1_M-8_MI-1_O-2-27_R-29, MD-1_M-8_MI-1_O-2-27_R-47,
-            MD-1_M-8_MI-1_O-2-28_R-31, MD-1_M-8_MI-1_O-2-28_R-49]
+      channel: {first: MD-1_M-1_MI-1_CH-1, count: 8, stride: [0, 1, 0, 0], repeat: 4}
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-27_R-29, O-2-27_R-47,
+              O-2-28_R-31, O-2-28_R-49]}
   - module: mdt/room-climate
     alias: mdt/window-contact
     blocks: [window-contact]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-34_R-60, MD-1_M-2_MI-1_O-2-34_R-60, MD-1_M-3_MI-1_O-2-34_R-60,
-            MD-1_M-4_MI-1_O-2-34_R-60, MD-1_M-5_MI-1_O-2-34_R-60, MD-1_M-6_MI-1_O-2-34_R-60,
-            MD-1_M-7_MI-1_O-2-34_R-60, MD-1_M-8_MI-1_O-2-34_R-60]
+      channel: *id001
+      object: {first: MD-1_M-1_MI-1_O-2-34_R-60, count: 8, stride: [0, 1, 0, 0, 0, 0]}
   - module: mdt/room-climate
     alias: mdt/comfort-setpoint-2
     blocks: [comfort-setpoint-2]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-8_R-17, MD-1_M-2_MI-1_O-2-8_R-17, MD-1_M-3_MI-1_O-2-8_R-17,
-            MD-1_M-4_MI-1_O-2-8_R-17, MD-1_M-5_MI-1_O-2-8_R-17, MD-1_M-6_MI-1_O-2-8_R-17,
-            MD-1_M-7_MI-1_O-2-8_R-17, MD-1_M-8_MI-1_O-2-8_R-17]
-      mode-1: [MD-1_M-1_MI-1_P-13_R-13, MD-1_M-2_MI-1_P-13_R-13, MD-1_M-3_MI-1_P-13_R-13,
-            MD-1_M-4_MI-1_P-13_R-13, MD-1_M-5_MI-1_P-13_R-13, MD-1_M-6_MI-1_P-13_R-13,
-            MD-1_M-7_MI-1_P-13_R-13, MD-1_M-8_MI-1_P-13_R-13]
-      mode-2: [MD-1_M-1_MI-1_P-15_R-15, MD-1_M-2_MI-1_P-15_R-15, MD-1_M-3_MI-1_P-15_R-15,
-            MD-1_M-4_MI-1_P-15_R-15, MD-1_M-5_MI-1_P-15_R-15, MD-1_M-6_MI-1_P-15_R-15,
-            MD-1_M-7_MI-1_P-15_R-15, MD-1_M-8_MI-1_P-15_R-15]
+      channel: *id001
+      object: &id005 {first: MD-1_M-1_MI-1_O-2-8_R-17, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      mode-1: &id006 {first: MD-1_M-1_MI-1_P-13_R-13, count: 8, stride: [0, 1, 0, 0, 0]}
+      mode-2: *id003
   - module: mdt/room-climate
     alias: mdt/comfort-setpoint-3
     blocks: [comfort-setpoint-3]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-8_R-17, MD-1_M-2_MI-1_O-2-8_R-17, MD-1_M-3_MI-1_O-2-8_R-17,
-            MD-1_M-4_MI-1_O-2-8_R-17, MD-1_M-5_MI-1_O-2-8_R-17, MD-1_M-6_MI-1_O-2-8_R-17,
-            MD-1_M-7_MI-1_O-2-8_R-17, MD-1_M-8_MI-1_O-2-8_R-17]
-      mode-1: [MD-1_M-1_MI-1_P-13_R-13, MD-1_M-2_MI-1_P-13_R-13, MD-1_M-3_MI-1_P-13_R-13,
-            MD-1_M-4_MI-1_P-13_R-13, MD-1_M-5_MI-1_P-13_R-13, MD-1_M-6_MI-1_P-13_R-13,
-            MD-1_M-7_MI-1_P-13_R-13, MD-1_M-8_MI-1_P-13_R-13]
-      mode-2: [MD-1_M-1_MI-1_P-52_R-60, MD-1_M-2_MI-1_P-52_R-60, MD-1_M-3_MI-1_P-52_R-60,
-            MD-1_M-4_MI-1_P-52_R-60, MD-1_M-5_MI-1_P-52_R-60, MD-1_M-6_MI-1_P-52_R-60,
-            MD-1_M-7_MI-1_P-52_R-60, MD-1_M-8_MI-1_P-52_R-60]
+      channel: *id001
+      object: *id005
+      mode-1: *id006
+      mode-2: &id008 {first: MD-1_M-1_MI-1_P-52_R-60, count: 8, stride: [0, 1, 0, 0, 0]}
   - module: mdt/room-climate
     alias: mdt/comfort-setpoint-4
     blocks: [comfort-setpoint-4]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-8_R-22, MD-1_M-1_MI-1_O-2-8_R-40, MD-1_M-2_MI-1_O-2-8_R-22,
-            MD-1_M-2_MI-1_O-2-8_R-40, MD-1_M-3_MI-1_O-2-8_R-22, MD-1_M-3_MI-1_O-2-8_R-40,
-            MD-1_M-4_MI-1_O-2-8_R-22, MD-1_M-4_MI-1_O-2-8_R-40, MD-1_M-5_MI-1_O-2-8_R-22,
-            MD-1_M-5_MI-1_O-2-8_R-40, MD-1_M-6_MI-1_O-2-8_R-22, MD-1_M-6_MI-1_O-2-8_R-40,
-            MD-1_M-7_MI-1_O-2-8_R-22, MD-1_M-7_MI-1_O-2-8_R-40, MD-1_M-8_MI-1_O-2-8_R-22,
-            MD-1_M-8_MI-1_O-2-8_R-40]
+      channel: *id004
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-8_R-22, O-2-8_R-40]}
   - module: mdt/room-climate
     alias: mdt/standby-setpoint
     blocks: [standby-setpoint]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-9_R-18, MD-1_M-2_MI-1_O-2-9_R-18, MD-1_M-3_MI-1_O-2-9_R-18,
-            MD-1_M-4_MI-1_O-2-9_R-18, MD-1_M-5_MI-1_O-2-9_R-18, MD-1_M-6_MI-1_O-2-9_R-18,
-            MD-1_M-7_MI-1_O-2-9_R-18, MD-1_M-8_MI-1_O-2-9_R-18]
-      mode-1: [MD-1_M-1_MI-1_P-13_R-13, MD-1_M-2_MI-1_P-13_R-13, MD-1_M-3_MI-1_P-13_R-13,
-            MD-1_M-4_MI-1_P-13_R-13, MD-1_M-5_MI-1_P-13_R-13, MD-1_M-6_MI-1_P-13_R-13,
-            MD-1_M-7_MI-1_P-13_R-13, MD-1_M-8_MI-1_P-13_R-13]
-      mode-2: [MD-1_M-1_MI-1_P-15_R-15, MD-1_M-2_MI-1_P-15_R-15, MD-1_M-3_MI-1_P-15_R-15,
-            MD-1_M-4_MI-1_P-15_R-15, MD-1_M-5_MI-1_P-15_R-15, MD-1_M-6_MI-1_P-15_R-15,
-            MD-1_M-7_MI-1_P-15_R-15, MD-1_M-8_MI-1_P-15_R-15]
+      channel: *id001
+      object: &id007 {first: MD-1_M-1_MI-1_O-2-9_R-18, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      mode-1: *id006
+      mode-2: *id003
   - module: mdt/room-climate
     alias: mdt/standby-setpoint-2
     blocks: [standby-setpoint-2]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-9_R-18, MD-1_M-2_MI-1_O-2-9_R-18, MD-1_M-3_MI-1_O-2-9_R-18,
-            MD-1_M-4_MI-1_O-2-9_R-18, MD-1_M-5_MI-1_O-2-9_R-18, MD-1_M-6_MI-1_O-2-9_R-18,
-            MD-1_M-7_MI-1_O-2-9_R-18, MD-1_M-8_MI-1_O-2-9_R-18]
-      mode-1: [MD-1_M-1_MI-1_P-13_R-13, MD-1_M-2_MI-1_P-13_R-13, MD-1_M-3_MI-1_P-13_R-13,
-            MD-1_M-4_MI-1_P-13_R-13, MD-1_M-5_MI-1_P-13_R-13, MD-1_M-6_MI-1_P-13_R-13,
-            MD-1_M-7_MI-1_P-13_R-13, MD-1_M-8_MI-1_P-13_R-13]
-      mode-2: [MD-1_M-1_MI-1_P-52_R-60, MD-1_M-2_MI-1_P-52_R-60, MD-1_M-3_MI-1_P-52_R-60,
-            MD-1_M-4_MI-1_P-52_R-60, MD-1_M-5_MI-1_P-52_R-60, MD-1_M-6_MI-1_P-52_R-60,
-            MD-1_M-7_MI-1_P-52_R-60, MD-1_M-8_MI-1_P-52_R-60]
+      channel: *id001
+      object: *id007
+      mode-1: *id006
+      mode-2: *id008
   - module: mdt/room-climate
     alias: mdt/night-setpoint
     blocks: [night-setpoint]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-10_R-19, MD-1_M-2_MI-1_O-2-10_R-19, MD-1_M-3_MI-1_O-2-10_R-19,
-            MD-1_M-4_MI-1_O-2-10_R-19, MD-1_M-5_MI-1_O-2-10_R-19, MD-1_M-6_MI-1_O-2-10_R-19,
-            MD-1_M-7_MI-1_O-2-10_R-19, MD-1_M-8_MI-1_O-2-10_R-19]
-      mode-1: [MD-1_M-1_MI-1_P-13_R-13, MD-1_M-2_MI-1_P-13_R-13, MD-1_M-3_MI-1_P-13_R-13,
-            MD-1_M-4_MI-1_P-13_R-13, MD-1_M-5_MI-1_P-13_R-13, MD-1_M-6_MI-1_P-13_R-13,
-            MD-1_M-7_MI-1_P-13_R-13, MD-1_M-8_MI-1_P-13_R-13]
-      mode-2: [MD-1_M-1_MI-1_P-15_R-15, MD-1_M-2_MI-1_P-15_R-15, MD-1_M-3_MI-1_P-15_R-15,
-            MD-1_M-4_MI-1_P-15_R-15, MD-1_M-5_MI-1_P-15_R-15, MD-1_M-6_MI-1_P-15_R-15,
-            MD-1_M-7_MI-1_P-15_R-15, MD-1_M-8_MI-1_P-15_R-15]
+      channel: *id001
+      object: &id009 {first: MD-1_M-1_MI-1_O-2-10_R-19, count: 8, stride: [0, 1, 0, 0, 0, 0]}
+      mode-1: *id006
+      mode-2: *id003
   - module: mdt/room-climate
     alias: mdt/night-setpoint-2
     blocks: [night-setpoint-2]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-10_R-19, MD-1_M-2_MI-1_O-2-10_R-19, MD-1_M-3_MI-1_O-2-10_R-19,
-            MD-1_M-4_MI-1_O-2-10_R-19, MD-1_M-5_MI-1_O-2-10_R-19, MD-1_M-6_MI-1_O-2-10_R-19,
-            MD-1_M-7_MI-1_O-2-10_R-19, MD-1_M-8_MI-1_O-2-10_R-19]
-      mode-1: [MD-1_M-1_MI-1_P-13_R-13, MD-1_M-2_MI-1_P-13_R-13, MD-1_M-3_MI-1_P-13_R-13,
-            MD-1_M-4_MI-1_P-13_R-13, MD-1_M-5_MI-1_P-13_R-13, MD-1_M-6_MI-1_P-13_R-13,
-            MD-1_M-7_MI-1_P-13_R-13, MD-1_M-8_MI-1_P-13_R-13]
-      mode-2: [MD-1_M-1_MI-1_P-52_R-60, MD-1_M-2_MI-1_P-52_R-60, MD-1_M-3_MI-1_P-52_R-60,
-            MD-1_M-4_MI-1_P-52_R-60, MD-1_M-5_MI-1_P-52_R-60, MD-1_M-6_MI-1_P-52_R-60,
-            MD-1_M-7_MI-1_P-52_R-60, MD-1_M-8_MI-1_P-52_R-60]
+      channel: *id001
+      object: *id009
+      mode-1: *id006
+      mode-2: *id008
   - module: mdt/room-climate
     alias: mdt/frost-setpoint
     blocks: [frost-setpoint]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-11_R-20, MD-1_M-1_MI-1_O-2-11_R-39, MD-1_M-2_MI-1_O-2-11_R-20,
-            MD-1_M-2_MI-1_O-2-11_R-39, MD-1_M-3_MI-1_O-2-11_R-20, MD-1_M-3_MI-1_O-2-11_R-39,
-            MD-1_M-4_MI-1_O-2-11_R-20, MD-1_M-4_MI-1_O-2-11_R-39, MD-1_M-5_MI-1_O-2-11_R-20,
-            MD-1_M-5_MI-1_O-2-11_R-39, MD-1_M-6_MI-1_O-2-11_R-20, MD-1_M-6_MI-1_O-2-11_R-39,
-            MD-1_M-7_MI-1_O-2-11_R-20, MD-1_M-7_MI-1_O-2-11_R-39, MD-1_M-8_MI-1_O-2-11_R-20,
-            MD-1_M-8_MI-1_O-2-11_R-39]
+      channel: *id004
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-11_R-20, O-2-11_R-39]}
   - module: mdt/room-climate
     alias: mdt/function-lock
     blocks: [function-lock]
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
-            MD-1_M-3_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-6_MI-1_CH-1,
-            MD-1_M-7_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-35_R-35, MD-1_M-1_MI-1_O-2-36_R-53, MD-1_M-2_MI-1_O-2-35_R-35,
-            MD-1_M-2_MI-1_O-2-36_R-53, MD-1_M-3_MI-1_O-2-35_R-35, MD-1_M-3_MI-1_O-2-36_R-53,
-            MD-1_M-4_MI-1_O-2-35_R-35, MD-1_M-4_MI-1_O-2-36_R-53, MD-1_M-5_MI-1_O-2-35_R-35,
-            MD-1_M-5_MI-1_O-2-36_R-53, MD-1_M-6_MI-1_O-2-35_R-35, MD-1_M-6_MI-1_O-2-36_R-53,
-            MD-1_M-7_MI-1_O-2-35_R-35, MD-1_M-7_MI-1_O-2-36_R-53, MD-1_M-8_MI-1_O-2-35_R-35,
-            MD-1_M-8_MI-1_O-2-36_R-53]
+      channel: *id004
+      object: {slots: {first: MD-1_M-1_MI-1, count: 8, stride: [0, 1, 0]}, refs: [O-2-35_R-35, O-2-36_R-53]}
   - module: mdt/room-climate
     alias: mdt/condensation-alarm
     blocks: [condensation-alarm]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-3_MI-1_CH-1, MD-1_M-4_MI-1_CH-1,
-            MD-1_M-5_MI-1_CH-1, MD-1_M-6_MI-1_CH-1, MD-1_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-1]
-      object: [MD-1_M-1_MI-1_O-2-32_R-56, MD-1_M-2_MI-1_O-2-32_R-56, MD-1_M-3_MI-1_O-2-32_R-56,
-            MD-1_M-4_MI-1_O-2-32_R-56, MD-1_M-5_MI-1_O-2-32_R-56, MD-1_M-6_MI-1_O-2-32_R-56,
-            MD-1_M-7_MI-1_O-2-32_R-56, MD-1_M-8_MI-1_O-2-32_R-56]
+      channel: *id001
+      object: {first: MD-1_M-1_MI-1_O-2-32_R-56, count: 8, stride: [0, 1, 0, 0, 0, 0]}

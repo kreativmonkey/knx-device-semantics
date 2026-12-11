@@ -65,6 +65,9 @@ contributions, and builds the release bundle.
    just test
    ```
 
+The build writes the gzip release bundle to `dist/knx-device-semantics.json.gz`.
+The corresponding JSON Schema covers its decompressed content.
+
 Run `just` to see the recipes. To check a subset, pass its paths to `kds validate` while keeping the
 repository root as the working directory. Run full validation before contributing.
 
@@ -112,6 +115,14 @@ used by profiles need an unambiguous reverse lookup. Set `provides` to the local
 the configured channel implements. The settings must activate every provided block and the
 blocks must meet the profile type's role requirements. Every provided block must belong to the
 specified scope. Whole-application scope can provide any block in the application.
+
+When an application repeats the same native preset across many instances, give it a
+`presets` definition with `implements`, `title` and `verification`. A `profiles` entry
+with `preset` supplies the profile `id`, a `scope` and a `set` mapping from parameter
+refs to values. If the definition has `module` and a local `block`, the entry can use
+the instance number as its scope and derive `provides`. A channel ID can also be used
+as scope, with an explicit `provides` list. Use a full profile for property settings
+or per-profile text. Both forms expand before validation and packaging.
 
 ## Extend firmware coverage
 
@@ -187,6 +198,21 @@ parameter ref through the include's `parameter_bindings` mapping. Use this for c
 shared by multiple module instances on the same line. Use `instance_bindings` to supply a
 shared selector or a list of concrete selectors ordered by the inclusive instance range.
 Bindings for parameters use application-relative refs.
+
+Use an ETS ModuleDef with local KO and parameter selectors when the layout repeats.
+`local_parameter_bindings` maps a module's named parameter selector to a native ref in
+the selected slot. Use `instance_bindings` with a series for regular flat IDs and slot
+IDs. The series uses the format-2 fingerprint's numeric stride convention. For example,
+`{first: O-10_R-1, count: 8, stride: [100, 0]}` advances the object number by 100 for
+each instance and keeps the ref number fixed. `skip` omits zero-based offsets, and
+`repeat` repeats each retained value.
+
+A column can combine series and individual exceptions in order. A segment
+`{slots: <slot series or list>, refs: [O-4_R-1, O-4_R-2]}` appends the local refs to
+each slot. For a qualified KO selector emitted by such a segment use
+`addressing: name_template`. Use a literal list for irregular IDs. R23 reports the
+number of explicit entries per application. Every resolved ref must be in the fingerprint
+for the covered version.
 
 The fingerprint contains concrete instance IDs for fixed slots and possible instance IDs for
 bounded repeats. Nested submodules retain their ETS paths. For example, an include can select
@@ -293,6 +319,7 @@ leave the fingerprint's DPT empty.
 | R20 | Derived activation blocks reject authored guards implied by ETS visibility. |
 | R21 | Family reviews cover every checklist feature for each published firmware. |
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
+| R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names

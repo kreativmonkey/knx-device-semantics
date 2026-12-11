@@ -49,10 +49,10 @@ includes:
           preset-value-sender-8, rf-binary-input-key-blind-key, rf-binary-input-key-dim-key,
           rf-binary-input-key-preset-value-sender, rf-binary-input-key-pulse-counter,
           rf-binary-input-key-raw-button-input, rf-binary-input-key-scene-sender,
-          rf-binary-input-key-switch-key, scene-sender-3, scene-sender-4, switch-key-14,
-          switch-key-15, switch-key-16, switch-key-17, switch-key-18, switch-key-19, switch-key-20,
-          switch-key-21, switch-key-22, switch-key-23, switch-key-24, switch-key-25, switch-key-26,
-          switch-key-27, switch-key-28]
+          rf-binary-input-key-switch-key, scene-sender-3, scene-sender-4, switch-key-14, switch-key-15,
+          switch-key-16, switch-key-17, switch-key-18, switch-key-19, switch-key-20, switch-key-21,
+          switch-key-22, switch-key-23, switch-key-24, switch-key-25, switch-key-26, switch-key-27,
+          switch-key-28]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
@@ -64,31 +64,31 @@ includes:
       rf-binary-input-key-blind-key-object-1: [O-0_R-11006, O-5_R-11034]
       rf-binary-input-key-blind-key-object-2: [O-1_R-11007, O-6_R-11035]
       rf-binary-input-key-blind-set-1: P-1007_R-1007
-      rf-binary-input-key-blind-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-binary-input-key-blind-set-2: &id001 [UP-5500_R-5500, UP-5559_R-5559]
       rf-binary-input-key-dim-key-object-1: [O-0_R-11009, O-5_R-11037]
       rf-binary-input-key-dim-key-object-2: [O-1_R-11008, O-6_R-11036]
       rf-binary-input-key-dimming-set-1: P-1007_R-1007
-      rf-binary-input-key-dimming-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-binary-input-key-dimming-set-2: *id001
       rf-binary-input-key-preset-switch-1-set-1: P-1007_R-1007
-      rf-binary-input-key-preset-switch-1-set-2: [UP-5500_R-5500, UP-5559_R-5559]
-      rf-binary-input-key-preset-switch-1-set-3: [UP-5501_R-5501, UP-5560_R-5560]
+      rf-binary-input-key-preset-switch-1-set-2: *id001
+      rf-binary-input-key-preset-switch-1-set-3: &id002 [UP-5501_R-5501, UP-5560_R-5560]
       rf-binary-input-key-preset-switch-1-set-4: [P-7_R-7, P-14_R-14]
       rf-binary-input-key-preset-value-sender-object-1: [O-0_R-11025, O-5_R-11053]
       rf-binary-input-key-pulse-count-set-1: P-1007_R-1007
-      rf-binary-input-key-pulse-count-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-binary-input-key-pulse-count-set-2: *id001
       rf-binary-input-key-pulse-counter-object-1: [O-3_R-11016, O-8_R-11044]
       rf-binary-input-key-pulse-counter-object-2: [O-0_R-11017, O-5_R-11045]
       rf-binary-input-key-raw-button-input-object-1: [O-0_R-11004, O-5_R-11032]
       rf-binary-input-key-raw-state-set-1: P-1007_R-1007
-      rf-binary-input-key-raw-state-set-2: [UP-5500_R-5500, UP-5559_R-5559]
-      rf-binary-input-key-raw-state-set-3: [UP-5501_R-5501, UP-5560_R-5560]
+      rf-binary-input-key-raw-state-set-2: *id001
+      rf-binary-input-key-raw-state-set-3: *id002
       rf-binary-input-key-scene-sender-object-1: [O-2_R-11015, O-7_R-11043]
       rf-binary-input-key-scene-set-1: P-1007_R-1007
-      rf-binary-input-key-scene-set-2: [UP-5500_R-5500, UP-5559_R-5559]
+      rf-binary-input-key-scene-set-2: *id001
       rf-binary-input-key-switch-key-object-1: [O-0_R-11000, O-5_R-11028]
       rf-binary-input-key-switch-set-1: P-1007_R-1007
-      rf-binary-input-key-switch-set-2: [UP-5500_R-5500, UP-5559_R-5559]
-      rf-binary-input-key-switch-set-3: [UP-5501_R-5501, UP-5560_R-5560]
+      rf-binary-input-key-switch-set-2: *id001
+      rf-binary-input-key-switch-set-3: *id002
       scene-sender-3-object-1: [O-0_R-15, O-5_R-19]
       scene-sender-4-object-1: [O-2_R-17, O-7_R-22]
       switch-key-14-object-1: [O-0_R-11001, O-5_R-11029]
@@ -119,6 +119,7 @@ includes:
     instances: "1..13"
     addressing: name_template
     instance_bindings:
-      function-lock-2-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11020, O-4_R-11021,
-            O-4_R-11022, O-4_R-11023, O-9_R-11046, O-9_R-11047, O-9_R-11048, O-9_R-11049,
-            O-9_R-11050, O-9_R-11051]
+      function-lock-2-object-1:
+        - O-4_R-10002
+        - {first: O-4_R-11018, count: 6, stride: [0, 1]}
+        - {first: O-9_R-11046, count: 6, stride: [0, 1]}

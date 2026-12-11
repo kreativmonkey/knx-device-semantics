@@ -44,7 +44,7 @@ includes:
       absolute-9-object-3: [O-0_R-10000, O-15_R-10015, O-30_R-10030, O-45_R-10045]
       absolute-2-object-1: [O-3_R-67, O-18_R-69, O-33_R-71, O-48_R-73]
       absolute-2-object-2: [O-2_R-66, O-17_R-68, O-32_R-70, O-47_R-72]
-      absolute-2-object-3: [O-1_R-10001, O-16_R-10016, O-31_R-10031, O-46_R-10046]
+      absolute-2-object-3: &id002 [O-1_R-10001, O-16_R-10016, O-31_R-10031, O-46_R-10046]
       switch-status-object-1: [O-4_R-10004, O-19_R-10019, O-34_R-10034, O-49_R-10049]
       switch-status-object-2: [O-5_R-10005, O-20_R-10020, O-35_R-10035, O-50_R-10050]
       preset-dimming-8-write-1: [P-1006_R-1006, P-1037_R-1037, P-1068_R-1068, P-1099_R-1099]
@@ -70,9 +70,9 @@ includes:
     instances: 1..3
     addressing: name_template
     instance_bindings:
-      brightness-status-3-object-1: [O-35_R-5, O-20_R-4, O-5_R-3]
+      brightness-status-3-object-1: &id001 [O-35_R-5, O-20_R-4, O-5_R-3]
       brightness-status-3-mode-1: P-1_R-1
-      brightness-status-branch-2-object-1: [O-35_R-5, O-20_R-4, O-5_R-3]
+      brightness-status-branch-2-object-1: *id001
       brightness-status-branch-2-mode-1: P-1_R-1
   - module: mdt/dimmer-actuator
     alias: mdt/led-white-colour-feedback
@@ -97,15 +97,15 @@ includes:
     instances: 1..4
     addressing: name_template
     instance_bindings:
-      staircase-2-object-1: [O-1_R-10001, O-16_R-10016, O-31_R-10031, O-46_R-10046]
+      staircase-2-object-1: *id002
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock-2]
     instances: 1..10
     addressing: name_template
     instance_bindings:
-      lock-2-object-1: [O-6_R-10006, O-7_R-10007, O-21_R-10021, O-22_R-10022, O-36_R-10036,
-            O-37_R-10037, O-51_R-10051, O-52_R-10052, O-81_R-14, O-81_R-25]
+      lock-2-object-1: [O-6_R-10006, O-7_R-10007, O-21_R-10021, O-22_R-10022, O-36_R-10036, O-37_R-10037,
+            O-51_R-10051, O-52_R-10052, O-81_R-14, O-81_R-25]
   - module: mdt/dimmer-actuator
     alias: mdt/scenes
     blocks: [scenes]

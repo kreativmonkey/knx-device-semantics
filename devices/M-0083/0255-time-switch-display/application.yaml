@@ -14,10 +14,13 @@ includes:
     instance_bindings:
       object-1: O-2-1_R-1
       object-2: O-2-2_R-2
-      preset-set-1: [P-1023_R-2657, P-1024_R-2660, P-2212_R-2663, P-2576_R-2666, P-2953_R-2669,
-            P-3320_R-2672, P-3687_R-2675, P-4054_R-2678, P-4421_R-2681, P-4791_R-2684, P-5161_R-2687,
-        P-5531_R-2690, P-5901_R-2693, P-6271_R-2696, P-6641_R-2699, P-7011_R-2702, P-7381_R-2705,
-            P-7751_R-2708, P-8121_R-2711, P-8491_R-2714]
+      preset-set-1: &id001
+        - P-1023_R-2657
+        - P-1024_R-2660
+        - P-2212_R-2663
+        - P-2576_R-2666
+        - {first: P-2953_R-2669, count: 5, stride: [367, 3]}
+        - {first: P-4791_R-2684, count: 11, stride: [370, 3]}
       preset-set-2: MD-1_M-{n}_MI-1_P-3_R-3
   - module: mdt/logic-and-timing
     alias: mdt/blind-key-2-preset-1
@@ -29,10 +32,7 @@ includes:
       object-1: O-2-0_R-24
       object-2: O-2-2_R-26
       object-3: O-2-4_R-28
-      preset-set-1: [P-1023_R-2657, P-1024_R-2660, P-2212_R-2663, P-2576_R-2666, P-2953_R-2669,
-            P-3320_R-2672, P-3687_R-2675, P-4054_R-2678, P-4421_R-2681, P-4791_R-2684, P-5161_R-2687,
-        P-5531_R-2690, P-5901_R-2693, P-6271_R-2696, P-6641_R-2699, P-7011_R-2702, P-7381_R-2705,
-            P-7751_R-2708, P-8121_R-2711, P-8491_R-2714]
+      preset-set-1: *id001
       preset-set-2: MD-1_M-{n}_MI-1_P-3_R-3
   - module: mdt/logic-and-timing
     alias: mdt/blind-key-3-preset-1
@@ -43,10 +43,7 @@ includes:
     instance_bindings:
       object-1: O-2-0_R-29
       object-2: O-2-2_R-31
-      preset-set-1: [P-1023_R-2657, P-1024_R-2660, P-2212_R-2663, P-2576_R-2666, P-2953_R-2669,
-            P-3320_R-2672, P-3687_R-2675, P-4054_R-2678, P-4421_R-2681, P-4791_R-2684, P-5161_R-2687,
-        P-5531_R-2690, P-5901_R-2693, P-6271_R-2696, P-6641_R-2699, P-7011_R-2702, P-7381_R-2705,
-            P-7751_R-2708, P-8121_R-2711, P-8491_R-2714]
+      preset-set-1: *id001
       preset-set-2: MD-1_M-{n}_MI-1_P-3_R-3
   - module: mdt/logic-and-timing
     alias: mdt/dim-key-2-preset-1
@@ -58,10 +55,7 @@ includes:
       object-1: O-2-0_R-32
       object-2: O-2-1_R-33
       object-3: O-2-2_R-34
-      preset-set-1: [P-1023_R-2657, P-1024_R-2660, P-2212_R-2663, P-2576_R-2666, P-2953_R-2669,
-            P-3320_R-2672, P-3687_R-2675, P-4054_R-2678, P-4421_R-2681, P-4791_R-2684, P-5161_R-2687,
-        P-5531_R-2690, P-5901_R-2693, P-6271_R-2696, P-6641_R-2699, P-7011_R-2702, P-7381_R-2705,
-            P-7751_R-2708, P-8121_R-2711, P-8491_R-2714]
+      preset-set-1: *id001
       preset-set-2: MD-1_M-{n}_MI-1_P-3_R-3
   - module: mdt/logic-and-timing
     alias: mdt/thermostat-control-3-slots-1
@@ -74,7 +68,7 @@ includes:
       object-2: O-2-2_R-23
   - module: mdt/logic-and-timing
     alias: mdt/preset-value-sender-slots-1
-    blocks: &id001 [preset-value-sender]
+    blocks: &id002 [preset-value-sender]
     instances: "1..20"
     addressing: module_def
     module_def: MD-1_M-{n}_MI-1
@@ -82,7 +76,7 @@ includes:
       object-1: O-2-1_R-5
   - module: mdt/logic-and-timing
     alias: mdt/preset-value-sender-slots-2
-    blocks: *id001
+    blocks: *id002
     instances: "1..20"
     addressing: module_def
     module_def: MD-1_M-{n}_MI-1
@@ -90,7 +84,7 @@ includes:
       object-1: O-2-1_R-7
   - module: mdt/logic-and-timing
     alias: mdt/preset-value-sender-slots-3
-    blocks: *id001
+    blocks: *id002
     instances: "1..20"
     addressing: module_def
     module_def: MD-1_M-{n}_MI-1
@@ -98,7 +92,7 @@ includes:
       object-1: O-2-1_R-10
   - module: mdt/logic-and-timing
     alias: mdt/preset-value-sender-slots-4
-    blocks: *id001
+    blocks: *id002
     instances: "1..20"
     addressing: module_def
     module_def: MD-1_M-{n}_MI-1
@@ -106,7 +100,7 @@ includes:
       object-1: O-2-1_R-12
   - module: mdt/logic-and-timing
     alias: mdt/preset-value-sender-slots-5
-    blocks: *id001
+    blocks: *id002
     instances: "1..20"
     addressing: module_def
     module_def: MD-1_M-{n}_MI-1
@@ -120,10 +114,7 @@ includes:
     module_def: MD-1_M-{n}_MI-1
     instance_bindings:
       object-1: O-2-1_R-9
-      preset-set-1: [P-1023_R-2657, P-1024_R-2660, P-2212_R-2663, P-2576_R-2666, P-2953_R-2669,
-            P-3320_R-2672, P-3687_R-2675, P-4054_R-2678, P-4421_R-2681, P-4791_R-2684, P-5161_R-2687,
-        P-5531_R-2690, P-5901_R-2693, P-6271_R-2696, P-6641_R-2699, P-7011_R-2702, P-7381_R-2705,
-            P-7751_R-2708, P-8121_R-2711, P-8491_R-2714]
+      preset-set-1: *id001
       preset-set-2: MD-1_M-{n}_MI-1_P-3_R-3
       preset-set-3: MD-1_M-{n}_MI-1_P-6_R-6
   - module: mdt/logic-and-timing
@@ -206,8 +197,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-6
-      object-1: [O-166_R-48, O-171_R-56, O-176_R-64, O-181_R-72, O-186_R-80, O-191_R-88, O-196_R-96,
-            O-201_R-104]
+      object-1: &id003 {first: O-166_R-48, count: 8, stride: [5, 8]}
   - module: mdt/logic-and-timing
     alias: mdt/scene-sender-2
     blocks: [scene-sender-2]
@@ -215,8 +205,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-6
-      object-1: [O-166_R-49, O-171_R-57, O-176_R-65, O-181_R-73, O-186_R-81, O-191_R-89, O-196_R-97,
-            O-201_R-105]
+      object-1: {first: O-166_R-49, count: 8, stride: [5, 8]}
   - module: mdt/logic-and-timing
     alias: mdt/preset-value-sender-2
     blocks: [preset-value-sender-2]
@@ -225,8 +214,8 @@ includes:
     instance_bindings:
       channel: CH-6
       object-1: [O-166_R-50, O-166_R-51, O-171_R-58, O-171_R-59, O-176_R-66, O-176_R-67, O-181_R-74,
-            O-181_R-75, O-186_R-82, O-186_R-83, O-191_R-90, O-191_R-91, O-196_R-98, O-196_R-99,
-            O-201_R-106, O-201_R-107]
+            O-181_R-75, O-186_R-82, O-186_R-83, O-191_R-90, O-191_R-91, O-196_R-98, O-196_R-99, O-201_R-106,
+            O-201_R-107]
   - module: mdt/logic-and-timing
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -241,13 +230,9 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-5
-      object-1: [O-145_R-143, MD-1_M-1_MI-1_O-2-5_R-35, MD-1_M-2_MI-1_O-2-5_R-35,
-            MD-1_M-3_MI-1_O-2-5_R-35, MD-1_M-4_MI-1_O-2-5_R-35, MD-1_M-5_MI-1_O-2-5_R-35,
-            MD-1_M-6_MI-1_O-2-5_R-35, MD-1_M-7_MI-1_O-2-5_R-35, MD-1_M-8_MI-1_O-2-5_R-35,
-            MD-1_M-9_MI-1_O-2-5_R-35, MD-1_M-10_MI-1_O-2-5_R-35, MD-1_M-11_MI-1_O-2-5_R-35,
-            MD-1_M-12_MI-1_O-2-5_R-35, MD-1_M-13_MI-1_O-2-5_R-35, MD-1_M-14_MI-1_O-2-5_R-35,
-            MD-1_M-15_MI-1_O-2-5_R-35, MD-1_M-16_MI-1_O-2-5_R-35, MD-1_M-17_MI-1_O-2-5_R-35,
-            MD-1_M-18_MI-1_O-2-5_R-35, MD-1_M-19_MI-1_O-2-5_R-35, MD-1_M-20_MI-1_O-2-5_R-35]
+      object-1:
+        - O-145_R-143
+        - {first: MD-1_M-1_MI-1_O-2-5_R-35, count: 20, stride: [0, 1, 0, 0, 0, 0]}
   - module: mdt/logic-and-timing
     alias: mdt/extra-boolean-logic-4
     blocks: [boolean-logic-4]
@@ -255,8 +240,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-6
-      object-1: [O-166_R-48, O-171_R-56, O-176_R-64, O-181_R-72, O-186_R-80, O-191_R-88, O-196_R-96,
-            O-201_R-104]
+      object-1: *id003
   - module: mdt/logic-and-timing
     alias: mdt/extra-boolean-logic-3
     blocks: [boolean-logic-3]
@@ -265,10 +249,10 @@ includes:
     instance_bindings:
       channel: CH-6
       object-1: [O-162_R-52, O-163_R-53, O-164_R-54, O-165_R-55, O-167_R-60, O-168_R-61, O-169_R-62,
-            O-170_R-63, O-172_R-68, O-173_R-69, O-174_R-70, O-175_R-71, O-177_R-76, O-178_R-77,
-            O-179_R-78, O-180_R-79, O-182_R-84, O-183_R-85, O-184_R-86, O-185_R-87, O-187_R-92,
-            O-188_R-93, O-189_R-94, O-190_R-95, O-192_R-100, O-193_R-101, O-194_R-102, O-195_R-103,
-            O-197_R-108, O-198_R-109, O-199_R-110, O-200_R-111]
+            O-170_R-63, O-172_R-68, O-173_R-69, O-174_R-70, O-175_R-71, O-177_R-76, O-178_R-77, O-179_R-78,
+            O-180_R-79, O-182_R-84, O-183_R-85, O-184_R-86, O-185_R-87, O-187_R-92, O-188_R-93, O-189_R-94,
+            O-190_R-95, O-192_R-100, O-193_R-101, O-194_R-102, O-195_R-103, O-197_R-108, O-198_R-109,
+            O-199_R-110, O-200_R-111]
 family: logic-and-timing
 derived_activation: true
 coverage:

@@ -21,8 +21,7 @@ coverage:
     priority: not_present
     scenes: not_present
     day-night: not_present
-    diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on
-        hardware.}
+    diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on hardware.}
     metering: not_present
 includes:
   - module: mdt/dimmer-actuator
@@ -32,7 +31,7 @@ includes:
     addressing: name_template
     instance_bindings:
       switch-channel: CH-0
-      switch-object-1: [O-0_R-10000, O-15_R-10015, O-30_R-10030, O-45_R-10045, O-60_R-10060]
+      switch-object-1: {first: O-0_R-10000, count: 5, stride: [15, 15]}
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase]
@@ -72,5 +71,5 @@ includes:
     addressing: name_template
     instance_bindings:
       lock-channel: CH-0
-      lock-object-1: [O-6_R-10006, O-7_R-10007, O-21_R-10021, O-22_R-10022, O-36_R-10036,
-            O-37_R-10037, O-51_R-10051, O-52_R-10052]
+      lock-object-1: [O-6_R-10006, O-7_R-10007, O-21_R-10021, O-22_R-10022, O-36_R-10036, O-37_R-10037,
+            O-51_R-10051, O-52_R-10052]

@@ -22,7 +22,7 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
+      channel: &id001 [CH-1, CH-2, CH-3]
       object-1: [O-0_R-10000, O-36_R-85, O-72_R-176]
       object-2: [O-4_R-10005, O-40_R-119, O-76_R-179]
   - module: mdt/switch-actuator
@@ -31,7 +31,7 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
+      channel: *id001
       object-1: [O-1_R-10009, O-37_R-125, O-73_R-185]
   - module: mdt/switch-actuator
     alias: mdt/function-lock
@@ -40,15 +40,14 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: [CH-1, CH-1, CH-0, CH-2, CH-2, CH-3, CH-3]
-      object-1: [O-2_R-10002, O-2_R-10010, O-109_R-107, O-38_R-117, O-38_R-118, O-74_R-177,
-            O-74_R-178]
+      object-1: [O-2_R-10002, O-2_R-10010, O-109_R-107, O-38_R-117, O-38_R-118, O-74_R-177, O-74_R-178]
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-2, CH-3]
+      channel: *id001
       object-1: [O-3_R-10004, O-39_R-124, O-75_R-184]
   - module: mdt/switch-actuator
     alias: mdt/electrical-meter
@@ -57,8 +56,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3]
-      object-1: [O-8_R-9, O-8_R-10, O-8_R-11, O-44_R-135, O-44_R-136, O-44_R-137, O-80_R-222,
-            O-80_R-223, O-80_R-224]
+      object-1: [O-8_R-9, O-8_R-10, O-8_R-11, O-44_R-135, O-44_R-136, O-44_R-137, O-80_R-222, O-80_R-223,
+            O-80_R-224]
   - module: mdt/switch-actuator
     alias: mdt/relay-3
     blocks: [relay-3]

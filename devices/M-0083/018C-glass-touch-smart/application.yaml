@@ -75,11 +75,14 @@ includes:
     instances: 1..8
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-2, MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-3_CH-1,
-            MD-9_M-23_MI-4_CH-1, MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-6_CH-1]
-      object-1: [O-111_R-107, O-150_R-257, MD-9_M-23_MI-1_O-2-1_R-22, MD-9_M-23_MI-2_O-2-1_R-22,
-            MD-9_M-23_MI-3_O-2-1_R-22, MD-9_M-23_MI-4_O-2-1_R-22, MD-9_M-23_MI-5_O-2-1_R-22,
-            MD-9_M-23_MI-6_O-2-1_R-22]
+      channel:
+        - CH-2
+        - CH-2
+        - {first: MD-9_M-23_MI-1_CH-1, count: 6, stride: [0, 0, 1, 0]}
+      object-1:
+        - O-111_R-107
+        - O-150_R-257
+        - {first: MD-9_M-23_MI-1_O-2-1_R-22, count: 6, stride: [0, 0, 1, 0, 0, 0]}
   - module: mdt/glass-control
     alias: mdt/hvac-unit
     blocks: [hvac-unit]
@@ -95,794 +98,251 @@ includes:
     instances: 1..70
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1,
-            MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-213, MD-2_M-2_MI-1_O-2-4_R-218, MD-2_M-2_MI-2_O-2-0_R-213,
-            MD-2_M-2_MI-2_O-2-4_R-218, MD-2_M-2_MI-3_O-2-0_R-213, MD-2_M-2_MI-3_O-2-4_R-218,
-            MD-2_M-2_MI-4_O-2-0_R-213, MD-2_M-2_MI-4_O-2-4_R-218, MD-2_M-2_MI-5_O-2-0_R-213,
-            MD-2_M-2_MI-5_O-2-4_R-218, MD-2_M-2_MI-6_O-2-0_R-213, MD-2_M-2_MI-6_O-2-4_R-218,
-            MD-2_M-2_MI-7_O-2-0_R-213, MD-2_M-2_MI-7_O-2-4_R-218, MD-2_M-2_MI-8_O-2-0_R-213,
-            MD-2_M-2_MI-8_O-2-4_R-218, MD-2_M-6_MI-1_O-2-0_R-213, MD-2_M-6_MI-1_O-2-4_R-218,
-            MD-2_M-6_MI-2_O-2-0_R-213, MD-2_M-6_MI-2_O-2-4_R-218, MD-2_M-6_MI-3_O-2-0_R-213,
-            MD-2_M-6_MI-3_O-2-4_R-218, MD-2_M-6_MI-4_O-2-0_R-213, MD-2_M-6_MI-4_O-2-4_R-218,
-            MD-2_M-6_MI-5_O-2-0_R-213, MD-2_M-6_MI-5_O-2-4_R-218, MD-2_M-6_MI-6_O-2-0_R-213,
-            MD-2_M-6_MI-6_O-2-4_R-218, MD-2_M-6_MI-7_O-2-0_R-213, MD-2_M-6_MI-7_O-2-4_R-218,
-            MD-2_M-6_MI-8_O-2-0_R-213, MD-2_M-6_MI-8_O-2-4_R-218, MD-2_M-7_MI-1_O-2-0_R-213,
-            MD-2_M-7_MI-1_O-2-4_R-218, MD-2_M-7_MI-2_O-2-0_R-213, MD-2_M-7_MI-2_O-2-4_R-218,
-            MD-2_M-7_MI-3_O-2-0_R-213, MD-2_M-7_MI-3_O-2-4_R-218, MD-2_M-7_MI-4_O-2-0_R-213,
-            MD-2_M-7_MI-4_O-2-4_R-218, MD-2_M-7_MI-5_O-2-0_R-213, MD-2_M-7_MI-5_O-2-4_R-218,
-            MD-2_M-7_MI-6_O-2-0_R-213, MD-2_M-7_MI-6_O-2-4_R-218, MD-2_M-7_MI-7_O-2-0_R-213,
-            MD-2_M-7_MI-7_O-2-4_R-218, MD-2_M-7_MI-8_O-2-0_R-213, MD-2_M-7_MI-8_O-2-4_R-218,
-            MD-2_M-8_MI-1_O-2-0_R-213, MD-2_M-8_MI-1_O-2-4_R-218, MD-2_M-8_MI-2_O-2-0_R-213,
-            MD-2_M-8_MI-2_O-2-4_R-218, MD-2_M-8_MI-3_O-2-0_R-213, MD-2_M-8_MI-3_O-2-4_R-218,
-            MD-2_M-8_MI-4_O-2-0_R-213, MD-2_M-8_MI-4_O-2-4_R-218, MD-2_M-8_MI-5_O-2-0_R-213,
-            MD-2_M-8_MI-5_O-2-4_R-218, MD-2_M-8_MI-6_O-2-0_R-213, MD-2_M-8_MI-6_O-2-4_R-218,
-            MD-2_M-8_MI-7_O-2-0_R-213, MD-2_M-8_MI-7_O-2-4_R-218, MD-2_M-8_MI-8_O-2-0_R-213,
-            MD-2_M-8_MI-8_O-2-4_R-218, MD-10_M-18_MI-1_O-2-0_R-213, MD-10_M-18_MI-1_O-2-4_R-218,
-            MD-10_M-19_MI-1_O-2-0_R-213, MD-10_M-19_MI-1_O-2-4_R-218, MD-11_M-20_MI-1_O-2-0_R-213,
-            MD-11_M-20_MI-1_O-2-4_R-218]
-      object-2: [MD-2_M-2_MI-1_O-2-1_R-214, MD-2_M-2_MI-1_O-2-5_R-221, MD-2_M-2_MI-2_O-2-1_R-214,
-            MD-2_M-2_MI-2_O-2-5_R-221, MD-2_M-2_MI-3_O-2-1_R-214, MD-2_M-2_MI-3_O-2-5_R-221,
-            MD-2_M-2_MI-4_O-2-1_R-214, MD-2_M-2_MI-4_O-2-5_R-221, MD-2_M-2_MI-5_O-2-1_R-214,
-            MD-2_M-2_MI-5_O-2-5_R-221, MD-2_M-2_MI-6_O-2-1_R-214, MD-2_M-2_MI-6_O-2-5_R-221,
-            MD-2_M-2_MI-7_O-2-1_R-214, MD-2_M-2_MI-7_O-2-5_R-221, MD-2_M-2_MI-8_O-2-1_R-214,
-            MD-2_M-2_MI-8_O-2-5_R-221, MD-2_M-6_MI-1_O-2-1_R-214, MD-2_M-6_MI-1_O-2-5_R-221,
-            MD-2_M-6_MI-2_O-2-1_R-214, MD-2_M-6_MI-2_O-2-5_R-221, MD-2_M-6_MI-3_O-2-1_R-214,
-            MD-2_M-6_MI-3_O-2-5_R-221, MD-2_M-6_MI-4_O-2-1_R-214, MD-2_M-6_MI-4_O-2-5_R-221,
-            MD-2_M-6_MI-5_O-2-1_R-214, MD-2_M-6_MI-5_O-2-5_R-221, MD-2_M-6_MI-6_O-2-1_R-214,
-            MD-2_M-6_MI-6_O-2-5_R-221, MD-2_M-6_MI-7_O-2-1_R-214, MD-2_M-6_MI-7_O-2-5_R-221,
-            MD-2_M-6_MI-8_O-2-1_R-214, MD-2_M-6_MI-8_O-2-5_R-221, MD-2_M-7_MI-1_O-2-1_R-214,
-            MD-2_M-7_MI-1_O-2-5_R-221, MD-2_M-7_MI-2_O-2-1_R-214, MD-2_M-7_MI-2_O-2-5_R-221,
-            MD-2_M-7_MI-3_O-2-1_R-214, MD-2_M-7_MI-3_O-2-5_R-221, MD-2_M-7_MI-4_O-2-1_R-214,
-            MD-2_M-7_MI-4_O-2-5_R-221, MD-2_M-7_MI-5_O-2-1_R-214, MD-2_M-7_MI-5_O-2-5_R-221,
-            MD-2_M-7_MI-6_O-2-1_R-214, MD-2_M-7_MI-6_O-2-5_R-221, MD-2_M-7_MI-7_O-2-1_R-214,
-            MD-2_M-7_MI-7_O-2-5_R-221, MD-2_M-7_MI-8_O-2-1_R-214, MD-2_M-7_MI-8_O-2-5_R-221,
-            MD-2_M-8_MI-1_O-2-1_R-214, MD-2_M-8_MI-1_O-2-5_R-221, MD-2_M-8_MI-2_O-2-1_R-214,
-            MD-2_M-8_MI-2_O-2-5_R-221, MD-2_M-8_MI-3_O-2-1_R-214, MD-2_M-8_MI-3_O-2-5_R-221,
-            MD-2_M-8_MI-4_O-2-1_R-214, MD-2_M-8_MI-4_O-2-5_R-221, MD-2_M-8_MI-5_O-2-1_R-214,
-            MD-2_M-8_MI-5_O-2-5_R-221, MD-2_M-8_MI-6_O-2-1_R-214, MD-2_M-8_MI-6_O-2-5_R-221,
-            MD-2_M-8_MI-7_O-2-1_R-214, MD-2_M-8_MI-7_O-2-5_R-221, MD-2_M-8_MI-8_O-2-1_R-214,
-            MD-2_M-8_MI-8_O-2-5_R-221, MD-10_M-18_MI-1_O-2-1_R-214, MD-10_M-18_MI-1_O-2-5_R-221,
-            MD-10_M-19_MI-1_O-2-1_R-214, MD-10_M-19_MI-1_O-2-5_R-221, MD-11_M-20_MI-1_O-2-1_R-214,
-            MD-11_M-20_MI-1_O-2-5_R-221]
+      channel: &id002 {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1,
+                count: 8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1,
+              MD-11_M-20_MI-1], refs: [CH-1, CH-1]}
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1,
+              MD-11_M-20_MI-1], refs: [O-2-0_R-213, O-2-4_R-218]}
+      object-2: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1,
+              MD-11_M-20_MI-1], refs: [O-2-1_R-214, O-2-5_R-221]}
   - module: mdt/glass-control
     alias: mdt/blind-key-13
     blocks: [blind-key-13]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-3_R-216, MD-2_M-2_MI-2_O-2-3_R-216, MD-2_M-2_MI-3_O-2-3_R-216,
-            MD-2_M-2_MI-4_O-2-3_R-216, MD-2_M-2_MI-5_O-2-3_R-216, MD-2_M-2_MI-6_O-2-3_R-216,
-            MD-2_M-2_MI-7_O-2-3_R-216, MD-2_M-2_MI-8_O-2-3_R-216, MD-2_M-6_MI-1_O-2-3_R-216,
-            MD-2_M-6_MI-2_O-2-3_R-216, MD-2_M-6_MI-3_O-2-3_R-216, MD-2_M-6_MI-4_O-2-3_R-216,
-            MD-2_M-6_MI-5_O-2-3_R-216, MD-2_M-6_MI-6_O-2-3_R-216, MD-2_M-6_MI-7_O-2-3_R-216,
-            MD-2_M-6_MI-8_O-2-3_R-216, MD-2_M-7_MI-1_O-2-3_R-216, MD-2_M-7_MI-2_O-2-3_R-216,
-            MD-2_M-7_MI-3_O-2-3_R-216, MD-2_M-7_MI-4_O-2-3_R-216, MD-2_M-7_MI-5_O-2-3_R-216,
-            MD-2_M-7_MI-6_O-2-3_R-216, MD-2_M-7_MI-7_O-2-3_R-216, MD-2_M-7_MI-8_O-2-3_R-216,
-            MD-2_M-8_MI-1_O-2-3_R-216, MD-2_M-8_MI-2_O-2-3_R-216, MD-2_M-8_MI-3_O-2-3_R-216,
-            MD-2_M-8_MI-4_O-2-3_R-216, MD-2_M-8_MI-5_O-2-3_R-216, MD-2_M-8_MI-6_O-2-3_R-216,
-            MD-2_M-8_MI-7_O-2-3_R-216, MD-2_M-8_MI-8_O-2-3_R-216]
+      channel: &id001 {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1,
+                count: 8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [CH-1]}
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-3_R-216]}
   - module: mdt/glass-control
     alias: mdt/blind-key-5
     blocks: [blind-key-5]
     instances: 1..33
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-1_R-217, MD-2_M-2_MI-2_O-2-1_R-217, MD-2_M-2_MI-3_O-2-1_R-217,
-            MD-2_M-2_MI-4_O-2-1_R-217, MD-2_M-2_MI-5_O-2-1_R-217, MD-2_M-2_MI-6_O-2-1_R-217,
-            MD-2_M-2_MI-7_O-2-1_R-217, MD-2_M-2_MI-8_O-2-1_R-217, MD-2_M-6_MI-1_O-2-1_R-217,
-            MD-2_M-6_MI-2_O-2-1_R-217, MD-2_M-6_MI-3_O-2-1_R-217, MD-2_M-6_MI-4_O-2-1_R-217,
-            MD-2_M-6_MI-5_O-2-1_R-217, MD-2_M-6_MI-6_O-2-1_R-217, MD-2_M-6_MI-7_O-2-1_R-217,
-            MD-2_M-6_MI-8_O-2-1_R-217, MD-2_M-7_MI-1_O-2-1_R-217, MD-2_M-7_MI-2_O-2-1_R-217,
-            MD-2_M-7_MI-3_O-2-1_R-217, MD-2_M-7_MI-4_O-2-1_R-217, MD-2_M-7_MI-5_O-2-1_R-217,
-            MD-2_M-7_MI-6_O-2-1_R-217, MD-2_M-7_MI-7_O-2-1_R-217, MD-2_M-7_MI-8_O-2-1_R-217,
-            MD-2_M-8_MI-1_O-2-1_R-217, MD-2_M-8_MI-2_O-2-1_R-217, MD-2_M-8_MI-3_O-2-1_R-217,
-            MD-2_M-8_MI-4_O-2-1_R-217, MD-2_M-8_MI-5_O-2-1_R-217, MD-2_M-8_MI-6_O-2-1_R-217,
-            MD-2_M-8_MI-7_O-2-1_R-217, MD-2_M-8_MI-8_O-2-1_R-217, MD-11_M-20_MI-1_O-2-1_R-217]
+      channel: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+              stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-8_MI-1,
+              count: 8, stride: [0, 0, 1]}, MD-11_M-20_MI-1], refs: [CH-1]}
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-11_M-20_MI-1], refs: [O-2-1_R-217]}
   - module: mdt/glass-control
     alias: mdt/blind-key-4
     blocks: [blind-key-4]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-5_R-12, MD-2_M-2_MI-2_O-2-5_R-12, MD-2_M-2_MI-3_O-2-5_R-12,
-            MD-2_M-2_MI-4_O-2-5_R-12, MD-2_M-2_MI-5_O-2-5_R-12, MD-2_M-2_MI-6_O-2-5_R-12,
-            MD-2_M-2_MI-7_O-2-5_R-12, MD-2_M-2_MI-8_O-2-5_R-12, MD-2_M-6_MI-1_O-2-5_R-12,
-            MD-2_M-6_MI-2_O-2-5_R-12, MD-2_M-6_MI-3_O-2-5_R-12, MD-2_M-6_MI-4_O-2-5_R-12,
-            MD-2_M-6_MI-5_O-2-5_R-12, MD-2_M-6_MI-6_O-2-5_R-12, MD-2_M-6_MI-7_O-2-5_R-12,
-            MD-2_M-6_MI-8_O-2-5_R-12, MD-2_M-7_MI-1_O-2-5_R-12, MD-2_M-7_MI-2_O-2-5_R-12,
-            MD-2_M-7_MI-3_O-2-5_R-12, MD-2_M-7_MI-4_O-2-5_R-12, MD-2_M-7_MI-5_O-2-5_R-12,
-            MD-2_M-7_MI-6_O-2-5_R-12, MD-2_M-7_MI-7_O-2-5_R-12, MD-2_M-7_MI-8_O-2-5_R-12,
-            MD-2_M-8_MI-1_O-2-5_R-12, MD-2_M-8_MI-2_O-2-5_R-12, MD-2_M-8_MI-3_O-2-5_R-12,
-            MD-2_M-8_MI-4_O-2-5_R-12, MD-2_M-8_MI-5_O-2-5_R-12, MD-2_M-8_MI-6_O-2-5_R-12,
-            MD-2_M-8_MI-7_O-2-5_R-12, MD-2_M-8_MI-8_O-2-5_R-12]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-5_R-12]}
   - module: mdt/glass-control
     alias: mdt/colour-control-sensor
     blocks: [colour-control-sensor]
     instances: 1..70
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1,
-            MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-206, MD-2_M-2_MI-1_O-2-0_R-15, MD-2_M-2_MI-2_O-2-0_R-206,
-            MD-2_M-2_MI-2_O-2-0_R-15, MD-2_M-2_MI-3_O-2-0_R-206, MD-2_M-2_MI-3_O-2-0_R-15,
-            MD-2_M-2_MI-4_O-2-0_R-206, MD-2_M-2_MI-4_O-2-0_R-15, MD-2_M-2_MI-5_O-2-0_R-206,
-            MD-2_M-2_MI-5_O-2-0_R-15, MD-2_M-2_MI-6_O-2-0_R-206, MD-2_M-2_MI-6_O-2-0_R-15,
-            MD-2_M-2_MI-7_O-2-0_R-206, MD-2_M-2_MI-7_O-2-0_R-15, MD-2_M-2_MI-8_O-2-0_R-206,
-            MD-2_M-2_MI-8_O-2-0_R-15, MD-2_M-6_MI-1_O-2-0_R-206, MD-2_M-6_MI-1_O-2-0_R-15,
-            MD-2_M-6_MI-2_O-2-0_R-206, MD-2_M-6_MI-2_O-2-0_R-15, MD-2_M-6_MI-3_O-2-0_R-206,
-            MD-2_M-6_MI-3_O-2-0_R-15, MD-2_M-6_MI-4_O-2-0_R-206, MD-2_M-6_MI-4_O-2-0_R-15,
-            MD-2_M-6_MI-5_O-2-0_R-206, MD-2_M-6_MI-5_O-2-0_R-15, MD-2_M-6_MI-6_O-2-0_R-206,
-            MD-2_M-6_MI-6_O-2-0_R-15, MD-2_M-6_MI-7_O-2-0_R-206, MD-2_M-6_MI-7_O-2-0_R-15,
-            MD-2_M-6_MI-8_O-2-0_R-206, MD-2_M-6_MI-8_O-2-0_R-15, MD-2_M-7_MI-1_O-2-0_R-206,
-            MD-2_M-7_MI-1_O-2-0_R-15, MD-2_M-7_MI-2_O-2-0_R-206, MD-2_M-7_MI-2_O-2-0_R-15,
-            MD-2_M-7_MI-3_O-2-0_R-206, MD-2_M-7_MI-3_O-2-0_R-15, MD-2_M-7_MI-4_O-2-0_R-206,
-            MD-2_M-7_MI-4_O-2-0_R-15, MD-2_M-7_MI-5_O-2-0_R-206, MD-2_M-7_MI-5_O-2-0_R-15,
-            MD-2_M-7_MI-6_O-2-0_R-206, MD-2_M-7_MI-6_O-2-0_R-15, MD-2_M-7_MI-7_O-2-0_R-206,
-            MD-2_M-7_MI-7_O-2-0_R-15, MD-2_M-7_MI-8_O-2-0_R-206, MD-2_M-7_MI-8_O-2-0_R-15,
-            MD-2_M-8_MI-1_O-2-0_R-206, MD-2_M-8_MI-1_O-2-0_R-15, MD-2_M-8_MI-2_O-2-0_R-206,
-            MD-2_M-8_MI-2_O-2-0_R-15, MD-2_M-8_MI-3_O-2-0_R-206, MD-2_M-8_MI-3_O-2-0_R-15,
-            MD-2_M-8_MI-4_O-2-0_R-206, MD-2_M-8_MI-4_O-2-0_R-15, MD-2_M-8_MI-5_O-2-0_R-206,
-            MD-2_M-8_MI-5_O-2-0_R-15, MD-2_M-8_MI-6_O-2-0_R-206, MD-2_M-8_MI-6_O-2-0_R-15,
-            MD-2_M-8_MI-7_O-2-0_R-206, MD-2_M-8_MI-7_O-2-0_R-15, MD-2_M-8_MI-8_O-2-0_R-206,
-            MD-2_M-8_MI-8_O-2-0_R-15, MD-10_M-18_MI-1_O-2-0_R-206, MD-10_M-18_MI-1_O-2-0_R-15,
-            MD-10_M-19_MI-1_O-2-0_R-206, MD-10_M-19_MI-1_O-2-0_R-15, MD-11_M-20_MI-1_O-2-0_R-206,
-            MD-11_M-20_MI-1_O-2-0_R-15]
+      channel: *id002
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1,
+              MD-11_M-20_MI-1], refs: [O-2-0_R-206, O-2-0_R-15]}
   - module: mdt/glass-control
     alias: mdt/colour-control-sensor-3
     blocks: [colour-control-sensor-3]
     instances: 1..64
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-4_R-154, MD-2_M-2_MI-1_O-2-5_R-160, MD-2_M-2_MI-2_O-2-4_R-154,
-            MD-2_M-2_MI-2_O-2-5_R-160, MD-2_M-2_MI-3_O-2-4_R-154, MD-2_M-2_MI-3_O-2-5_R-160,
-            MD-2_M-2_MI-4_O-2-4_R-154, MD-2_M-2_MI-4_O-2-5_R-160, MD-2_M-2_MI-5_O-2-4_R-154,
-            MD-2_M-2_MI-5_O-2-5_R-160, MD-2_M-2_MI-6_O-2-4_R-154, MD-2_M-2_MI-6_O-2-5_R-160,
-            MD-2_M-2_MI-7_O-2-4_R-154, MD-2_M-2_MI-7_O-2-5_R-160, MD-2_M-2_MI-8_O-2-4_R-154,
-            MD-2_M-2_MI-8_O-2-5_R-160, MD-2_M-6_MI-1_O-2-4_R-154, MD-2_M-6_MI-1_O-2-5_R-160,
-            MD-2_M-6_MI-2_O-2-4_R-154, MD-2_M-6_MI-2_O-2-5_R-160, MD-2_M-6_MI-3_O-2-4_R-154,
-            MD-2_M-6_MI-3_O-2-5_R-160, MD-2_M-6_MI-4_O-2-4_R-154, MD-2_M-6_MI-4_O-2-5_R-160,
-            MD-2_M-6_MI-5_O-2-4_R-154, MD-2_M-6_MI-5_O-2-5_R-160, MD-2_M-6_MI-6_O-2-4_R-154,
-            MD-2_M-6_MI-6_O-2-5_R-160, MD-2_M-6_MI-7_O-2-4_R-154, MD-2_M-6_MI-7_O-2-5_R-160,
-            MD-2_M-6_MI-8_O-2-4_R-154, MD-2_M-6_MI-8_O-2-5_R-160, MD-2_M-7_MI-1_O-2-4_R-154,
-            MD-2_M-7_MI-1_O-2-5_R-160, MD-2_M-7_MI-2_O-2-4_R-154, MD-2_M-7_MI-2_O-2-5_R-160,
-            MD-2_M-7_MI-3_O-2-4_R-154, MD-2_M-7_MI-3_O-2-5_R-160, MD-2_M-7_MI-4_O-2-4_R-154,
-            MD-2_M-7_MI-4_O-2-5_R-160, MD-2_M-7_MI-5_O-2-4_R-154, MD-2_M-7_MI-5_O-2-5_R-160,
-            MD-2_M-7_MI-6_O-2-4_R-154, MD-2_M-7_MI-6_O-2-5_R-160, MD-2_M-7_MI-7_O-2-4_R-154,
-            MD-2_M-7_MI-7_O-2-5_R-160, MD-2_M-7_MI-8_O-2-4_R-154, MD-2_M-7_MI-8_O-2-5_R-160,
-            MD-2_M-8_MI-1_O-2-4_R-154, MD-2_M-8_MI-1_O-2-5_R-160, MD-2_M-8_MI-2_O-2-4_R-154,
-            MD-2_M-8_MI-2_O-2-5_R-160, MD-2_M-8_MI-3_O-2-4_R-154, MD-2_M-8_MI-3_O-2-5_R-160,
-            MD-2_M-8_MI-4_O-2-4_R-154, MD-2_M-8_MI-4_O-2-5_R-160, MD-2_M-8_MI-5_O-2-4_R-154,
-            MD-2_M-8_MI-5_O-2-5_R-160, MD-2_M-8_MI-6_O-2-4_R-154, MD-2_M-8_MI-6_O-2-5_R-160,
-            MD-2_M-8_MI-7_O-2-4_R-154, MD-2_M-8_MI-7_O-2-5_R-160, MD-2_M-8_MI-8_O-2-4_R-154,
-            MD-2_M-8_MI-8_O-2-5_R-160]
-      object-2: [MD-2_M-2_MI-1_O-2-5_R-155, MD-2_M-2_MI-1_O-2-6_R-161, MD-2_M-2_MI-2_O-2-5_R-155,
-            MD-2_M-2_MI-2_O-2-6_R-161, MD-2_M-2_MI-3_O-2-5_R-155, MD-2_M-2_MI-3_O-2-6_R-161,
-            MD-2_M-2_MI-4_O-2-5_R-155, MD-2_M-2_MI-4_O-2-6_R-161, MD-2_M-2_MI-5_O-2-5_R-155,
-            MD-2_M-2_MI-5_O-2-6_R-161, MD-2_M-2_MI-6_O-2-5_R-155, MD-2_M-2_MI-6_O-2-6_R-161,
-            MD-2_M-2_MI-7_O-2-5_R-155, MD-2_M-2_MI-7_O-2-6_R-161, MD-2_M-2_MI-8_O-2-5_R-155,
-            MD-2_M-2_MI-8_O-2-6_R-161, MD-2_M-6_MI-1_O-2-5_R-155, MD-2_M-6_MI-1_O-2-6_R-161,
-            MD-2_M-6_MI-2_O-2-5_R-155, MD-2_M-6_MI-2_O-2-6_R-161, MD-2_M-6_MI-3_O-2-5_R-155,
-            MD-2_M-6_MI-3_O-2-6_R-161, MD-2_M-6_MI-4_O-2-5_R-155, MD-2_M-6_MI-4_O-2-6_R-161,
-            MD-2_M-6_MI-5_O-2-5_R-155, MD-2_M-6_MI-5_O-2-6_R-161, MD-2_M-6_MI-6_O-2-5_R-155,
-            MD-2_M-6_MI-6_O-2-6_R-161, MD-2_M-6_MI-7_O-2-5_R-155, MD-2_M-6_MI-7_O-2-6_R-161,
-            MD-2_M-6_MI-8_O-2-5_R-155, MD-2_M-6_MI-8_O-2-6_R-161, MD-2_M-7_MI-1_O-2-5_R-155,
-            MD-2_M-7_MI-1_O-2-6_R-161, MD-2_M-7_MI-2_O-2-5_R-155, MD-2_M-7_MI-2_O-2-6_R-161,
-            MD-2_M-7_MI-3_O-2-5_R-155, MD-2_M-7_MI-3_O-2-6_R-161, MD-2_M-7_MI-4_O-2-5_R-155,
-            MD-2_M-7_MI-4_O-2-6_R-161, MD-2_M-7_MI-5_O-2-5_R-155, MD-2_M-7_MI-5_O-2-6_R-161,
-            MD-2_M-7_MI-6_O-2-5_R-155, MD-2_M-7_MI-6_O-2-6_R-161, MD-2_M-7_MI-7_O-2-5_R-155,
-            MD-2_M-7_MI-7_O-2-6_R-161, MD-2_M-7_MI-8_O-2-5_R-155, MD-2_M-7_MI-8_O-2-6_R-161,
-            MD-2_M-8_MI-1_O-2-5_R-155, MD-2_M-8_MI-1_O-2-6_R-161, MD-2_M-8_MI-2_O-2-5_R-155,
-            MD-2_M-8_MI-2_O-2-6_R-161, MD-2_M-8_MI-3_O-2-5_R-155, MD-2_M-8_MI-3_O-2-6_R-161,
-            MD-2_M-8_MI-4_O-2-5_R-155, MD-2_M-8_MI-4_O-2-6_R-161, MD-2_M-8_MI-5_O-2-5_R-155,
-            MD-2_M-8_MI-5_O-2-6_R-161, MD-2_M-8_MI-6_O-2-5_R-155, MD-2_M-8_MI-6_O-2-6_R-161,
-            MD-2_M-8_MI-7_O-2-5_R-155, MD-2_M-8_MI-7_O-2-6_R-161, MD-2_M-8_MI-8_O-2-5_R-155,
-            MD-2_M-8_MI-8_O-2-6_R-161]
+      channel: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+              stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-8_MI-1,
+              count: 8, stride: [0, 0, 1]}], refs: [CH-1, CH-1]}
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-4_R-154, O-2-5_R-160]}
+      object-2: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-5_R-155, O-2-6_R-161]}
   - module: mdt/glass-control
     alias: mdt/dim-key-5
     blocks: [dim-key-5]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-209, MD-2_M-2_MI-2_O-2-0_R-209, MD-2_M-2_MI-3_O-2-0_R-209,
-            MD-2_M-2_MI-4_O-2-0_R-209, MD-2_M-2_MI-5_O-2-0_R-209, MD-2_M-2_MI-6_O-2-0_R-209,
-            MD-2_M-2_MI-7_O-2-0_R-209, MD-2_M-2_MI-8_O-2-0_R-209, MD-2_M-6_MI-1_O-2-0_R-209,
-            MD-2_M-6_MI-2_O-2-0_R-209, MD-2_M-6_MI-3_O-2-0_R-209, MD-2_M-6_MI-4_O-2-0_R-209,
-            MD-2_M-6_MI-5_O-2-0_R-209, MD-2_M-6_MI-6_O-2-0_R-209, MD-2_M-6_MI-7_O-2-0_R-209,
-            MD-2_M-6_MI-8_O-2-0_R-209, MD-2_M-7_MI-1_O-2-0_R-209, MD-2_M-7_MI-2_O-2-0_R-209,
-            MD-2_M-7_MI-3_O-2-0_R-209, MD-2_M-7_MI-4_O-2-0_R-209, MD-2_M-7_MI-5_O-2-0_R-209,
-            MD-2_M-7_MI-6_O-2-0_R-209, MD-2_M-7_MI-7_O-2-0_R-209, MD-2_M-7_MI-8_O-2-0_R-209,
-            MD-2_M-8_MI-1_O-2-0_R-209, MD-2_M-8_MI-2_O-2-0_R-209, MD-2_M-8_MI-3_O-2-0_R-209,
-            MD-2_M-8_MI-4_O-2-0_R-209, MD-2_M-8_MI-5_O-2-0_R-209, MD-2_M-8_MI-6_O-2-0_R-209,
-            MD-2_M-8_MI-7_O-2-0_R-209, MD-2_M-8_MI-8_O-2-0_R-209]
-      object-2: [MD-2_M-2_MI-1_O-2-1_R-210, MD-2_M-2_MI-2_O-2-1_R-210, MD-2_M-2_MI-3_O-2-1_R-210,
-            MD-2_M-2_MI-4_O-2-1_R-210, MD-2_M-2_MI-5_O-2-1_R-210, MD-2_M-2_MI-6_O-2-1_R-210,
-            MD-2_M-2_MI-7_O-2-1_R-210, MD-2_M-2_MI-8_O-2-1_R-210, MD-2_M-6_MI-1_O-2-1_R-210,
-            MD-2_M-6_MI-2_O-2-1_R-210, MD-2_M-6_MI-3_O-2-1_R-210, MD-2_M-6_MI-4_O-2-1_R-210,
-            MD-2_M-6_MI-5_O-2-1_R-210, MD-2_M-6_MI-6_O-2-1_R-210, MD-2_M-6_MI-7_O-2-1_R-210,
-            MD-2_M-6_MI-8_O-2-1_R-210, MD-2_M-7_MI-1_O-2-1_R-210, MD-2_M-7_MI-2_O-2-1_R-210,
-            MD-2_M-7_MI-3_O-2-1_R-210, MD-2_M-7_MI-4_O-2-1_R-210, MD-2_M-7_MI-5_O-2-1_R-210,
-            MD-2_M-7_MI-6_O-2-1_R-210, MD-2_M-7_MI-7_O-2-1_R-210, MD-2_M-7_MI-8_O-2-1_R-210,
-            MD-2_M-8_MI-1_O-2-1_R-210, MD-2_M-8_MI-2_O-2-1_R-210, MD-2_M-8_MI-3_O-2-1_R-210,
-            MD-2_M-8_MI-4_O-2-1_R-210, MD-2_M-8_MI-5_O-2-1_R-210, MD-2_M-8_MI-6_O-2-1_R-210,
-            MD-2_M-8_MI-7_O-2-1_R-210, MD-2_M-8_MI-8_O-2-1_R-210]
-      object-3: [MD-2_M-2_MI-1_O-2-4_R-212, MD-2_M-2_MI-2_O-2-4_R-212, MD-2_M-2_MI-3_O-2-4_R-212,
-            MD-2_M-2_MI-4_O-2-4_R-212, MD-2_M-2_MI-5_O-2-4_R-212, MD-2_M-2_MI-6_O-2-4_R-212,
-            MD-2_M-2_MI-7_O-2-4_R-212, MD-2_M-2_MI-8_O-2-4_R-212, MD-2_M-6_MI-1_O-2-4_R-212,
-            MD-2_M-6_MI-2_O-2-4_R-212, MD-2_M-6_MI-3_O-2-4_R-212, MD-2_M-6_MI-4_O-2-4_R-212,
-            MD-2_M-6_MI-5_O-2-4_R-212, MD-2_M-6_MI-6_O-2-4_R-212, MD-2_M-6_MI-7_O-2-4_R-212,
-            MD-2_M-6_MI-8_O-2-4_R-212, MD-2_M-7_MI-1_O-2-4_R-212, MD-2_M-7_MI-2_O-2-4_R-212,
-            MD-2_M-7_MI-3_O-2-4_R-212, MD-2_M-7_MI-4_O-2-4_R-212, MD-2_M-7_MI-5_O-2-4_R-212,
-            MD-2_M-7_MI-6_O-2-4_R-212, MD-2_M-7_MI-7_O-2-4_R-212, MD-2_M-7_MI-8_O-2-4_R-212,
-            MD-2_M-8_MI-1_O-2-4_R-212, MD-2_M-8_MI-2_O-2-4_R-212, MD-2_M-8_MI-3_O-2-4_R-212,
-            MD-2_M-8_MI-4_O-2-4_R-212, MD-2_M-8_MI-5_O-2-4_R-212, MD-2_M-8_MI-6_O-2-4_R-212,
-            MD-2_M-8_MI-7_O-2-4_R-212, MD-2_M-8_MI-8_O-2-4_R-212]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-0_R-209]}
+      object-2: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-1_R-210]}
+      object-3: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-4_R-212]}
   - module: mdt/glass-control
     alias: mdt/dim-key-6
     blocks: [dim-key-6]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-1_R-164, MD-2_M-2_MI-2_O-2-1_R-164, MD-2_M-2_MI-3_O-2-1_R-164,
-            MD-2_M-2_MI-4_O-2-1_R-164, MD-2_M-2_MI-5_O-2-1_R-164, MD-2_M-2_MI-6_O-2-1_R-164,
-            MD-2_M-2_MI-7_O-2-1_R-164, MD-2_M-2_MI-8_O-2-1_R-164, MD-2_M-6_MI-1_O-2-1_R-164,
-            MD-2_M-6_MI-2_O-2-1_R-164, MD-2_M-6_MI-3_O-2-1_R-164, MD-2_M-6_MI-4_O-2-1_R-164,
-            MD-2_M-6_MI-5_O-2-1_R-164, MD-2_M-6_MI-6_O-2-1_R-164, MD-2_M-6_MI-7_O-2-1_R-164,
-            MD-2_M-6_MI-8_O-2-1_R-164, MD-2_M-7_MI-1_O-2-1_R-164, MD-2_M-7_MI-2_O-2-1_R-164,
-            MD-2_M-7_MI-3_O-2-1_R-164, MD-2_M-7_MI-4_O-2-1_R-164, MD-2_M-7_MI-5_O-2-1_R-164,
-            MD-2_M-7_MI-6_O-2-1_R-164, MD-2_M-7_MI-7_O-2-1_R-164, MD-2_M-7_MI-8_O-2-1_R-164,
-            MD-2_M-8_MI-1_O-2-1_R-164, MD-2_M-8_MI-2_O-2-1_R-164, MD-2_M-8_MI-3_O-2-1_R-164,
-            MD-2_M-8_MI-4_O-2-1_R-164, MD-2_M-8_MI-5_O-2-1_R-164, MD-2_M-8_MI-6_O-2-1_R-164,
-            MD-2_M-8_MI-7_O-2-1_R-164, MD-2_M-8_MI-8_O-2-1_R-164]
-      object-2: [MD-2_M-2_MI-1_O-2-2_R-165, MD-2_M-2_MI-2_O-2-2_R-165, MD-2_M-2_MI-3_O-2-2_R-165,
-            MD-2_M-2_MI-4_O-2-2_R-165, MD-2_M-2_MI-5_O-2-2_R-165, MD-2_M-2_MI-6_O-2-2_R-165,
-            MD-2_M-2_MI-7_O-2-2_R-165, MD-2_M-2_MI-8_O-2-2_R-165, MD-2_M-6_MI-1_O-2-2_R-165,
-            MD-2_M-6_MI-2_O-2-2_R-165, MD-2_M-6_MI-3_O-2-2_R-165, MD-2_M-6_MI-4_O-2-2_R-165,
-            MD-2_M-6_MI-5_O-2-2_R-165, MD-2_M-6_MI-6_O-2-2_R-165, MD-2_M-6_MI-7_O-2-2_R-165,
-            MD-2_M-6_MI-8_O-2-2_R-165, MD-2_M-7_MI-1_O-2-2_R-165, MD-2_M-7_MI-2_O-2-2_R-165,
-            MD-2_M-7_MI-3_O-2-2_R-165, MD-2_M-7_MI-4_O-2-2_R-165, MD-2_M-7_MI-5_O-2-2_R-165,
-            MD-2_M-7_MI-6_O-2-2_R-165, MD-2_M-7_MI-7_O-2-2_R-165, MD-2_M-7_MI-8_O-2-2_R-165,
-            MD-2_M-8_MI-1_O-2-2_R-165, MD-2_M-8_MI-2_O-2-2_R-165, MD-2_M-8_MI-3_O-2-2_R-165,
-            MD-2_M-8_MI-4_O-2-2_R-165, MD-2_M-8_MI-5_O-2-2_R-165, MD-2_M-8_MI-6_O-2-2_R-165,
-            MD-2_M-8_MI-7_O-2-2_R-165, MD-2_M-8_MI-8_O-2-2_R-165]
-      object-3: [MD-2_M-2_MI-1_O-2-3_R-166, MD-2_M-2_MI-2_O-2-3_R-166, MD-2_M-2_MI-3_O-2-3_R-166,
-            MD-2_M-2_MI-4_O-2-3_R-166, MD-2_M-2_MI-5_O-2-3_R-166, MD-2_M-2_MI-6_O-2-3_R-166,
-            MD-2_M-2_MI-7_O-2-3_R-166, MD-2_M-2_MI-8_O-2-3_R-166, MD-2_M-6_MI-1_O-2-3_R-166,
-            MD-2_M-6_MI-2_O-2-3_R-166, MD-2_M-6_MI-3_O-2-3_R-166, MD-2_M-6_MI-4_O-2-3_R-166,
-            MD-2_M-6_MI-5_O-2-3_R-166, MD-2_M-6_MI-6_O-2-3_R-166, MD-2_M-6_MI-7_O-2-3_R-166,
-            MD-2_M-6_MI-8_O-2-3_R-166, MD-2_M-7_MI-1_O-2-3_R-166, MD-2_M-7_MI-2_O-2-3_R-166,
-            MD-2_M-7_MI-3_O-2-3_R-166, MD-2_M-7_MI-4_O-2-3_R-166, MD-2_M-7_MI-5_O-2-3_R-166,
-            MD-2_M-7_MI-6_O-2-3_R-166, MD-2_M-7_MI-7_O-2-3_R-166, MD-2_M-7_MI-8_O-2-3_R-166,
-            MD-2_M-8_MI-1_O-2-3_R-166, MD-2_M-8_MI-2_O-2-3_R-166, MD-2_M-8_MI-3_O-2-3_R-166,
-            MD-2_M-8_MI-4_O-2-3_R-166, MD-2_M-8_MI-5_O-2-3_R-166, MD-2_M-8_MI-6_O-2-3_R-166,
-            MD-2_M-8_MI-7_O-2-3_R-166, MD-2_M-8_MI-8_O-2-3_R-166]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-1_R-164]}
+      object-2: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-2_R-165]}
+      object-3: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-3_R-166]}
   - module: mdt/glass-control
     alias: mdt/dim-key-7
     blocks: [dim-key-7]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-2_R-171, MD-2_M-2_MI-2_O-2-2_R-171, MD-2_M-2_MI-3_O-2-2_R-171,
-            MD-2_M-2_MI-4_O-2-2_R-171, MD-2_M-2_MI-5_O-2-2_R-171, MD-2_M-2_MI-6_O-2-2_R-171,
-            MD-2_M-2_MI-7_O-2-2_R-171, MD-2_M-2_MI-8_O-2-2_R-171, MD-2_M-6_MI-1_O-2-2_R-171,
-            MD-2_M-6_MI-2_O-2-2_R-171, MD-2_M-6_MI-3_O-2-2_R-171, MD-2_M-6_MI-4_O-2-2_R-171,
-            MD-2_M-6_MI-5_O-2-2_R-171, MD-2_M-6_MI-6_O-2-2_R-171, MD-2_M-6_MI-7_O-2-2_R-171,
-            MD-2_M-6_MI-8_O-2-2_R-171, MD-2_M-7_MI-1_O-2-2_R-171, MD-2_M-7_MI-2_O-2-2_R-171,
-            MD-2_M-7_MI-3_O-2-2_R-171, MD-2_M-7_MI-4_O-2-2_R-171, MD-2_M-7_MI-5_O-2-2_R-171,
-            MD-2_M-7_MI-6_O-2-2_R-171, MD-2_M-7_MI-7_O-2-2_R-171, MD-2_M-7_MI-8_O-2-2_R-171,
-            MD-2_M-8_MI-1_O-2-2_R-171, MD-2_M-8_MI-2_O-2-2_R-171, MD-2_M-8_MI-3_O-2-2_R-171,
-            MD-2_M-8_MI-4_O-2-2_R-171, MD-2_M-8_MI-5_O-2-2_R-171, MD-2_M-8_MI-6_O-2-2_R-171,
-            MD-2_M-8_MI-7_O-2-2_R-171, MD-2_M-8_MI-8_O-2-2_R-171]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-2_R-171]}
   - module: mdt/glass-control
     alias: mdt/dim-key-2
     blocks: [dim-key-2]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-5_R-174, MD-2_M-2_MI-2_O-2-5_R-174, MD-2_M-2_MI-3_O-2-5_R-174,
-            MD-2_M-2_MI-4_O-2-5_R-174, MD-2_M-2_MI-5_O-2-5_R-174, MD-2_M-2_MI-6_O-2-5_R-174,
-            MD-2_M-2_MI-7_O-2-5_R-174, MD-2_M-2_MI-8_O-2-5_R-174, MD-2_M-6_MI-1_O-2-5_R-174,
-            MD-2_M-6_MI-2_O-2-5_R-174, MD-2_M-6_MI-3_O-2-5_R-174, MD-2_M-6_MI-4_O-2-5_R-174,
-            MD-2_M-6_MI-5_O-2-5_R-174, MD-2_M-6_MI-6_O-2-5_R-174, MD-2_M-6_MI-7_O-2-5_R-174,
-            MD-2_M-6_MI-8_O-2-5_R-174, MD-2_M-7_MI-1_O-2-5_R-174, MD-2_M-7_MI-2_O-2-5_R-174,
-            MD-2_M-7_MI-3_O-2-5_R-174, MD-2_M-7_MI-4_O-2-5_R-174, MD-2_M-7_MI-5_O-2-5_R-174,
-            MD-2_M-7_MI-6_O-2-5_R-174, MD-2_M-7_MI-7_O-2-5_R-174, MD-2_M-7_MI-8_O-2-5_R-174,
-            MD-2_M-8_MI-1_O-2-5_R-174, MD-2_M-8_MI-2_O-2-5_R-174, MD-2_M-8_MI-3_O-2-5_R-174,
-            MD-2_M-8_MI-4_O-2-5_R-174, MD-2_M-8_MI-5_O-2-5_R-174, MD-2_M-8_MI-6_O-2-5_R-174,
-            MD-2_M-8_MI-7_O-2-5_R-174, MD-2_M-8_MI-8_O-2-5_R-174]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-5_R-174]}
   - module: mdt/glass-control
     alias: mdt/dim-key-8
     blocks: [dim-key-8]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-6_R-196, MD-2_M-2_MI-2_O-2-6_R-196, MD-2_M-2_MI-3_O-2-6_R-196,
-            MD-2_M-2_MI-4_O-2-6_R-196, MD-2_M-2_MI-5_O-2-6_R-196, MD-2_M-2_MI-6_O-2-6_R-196,
-            MD-2_M-2_MI-7_O-2-6_R-196, MD-2_M-2_MI-8_O-2-6_R-196, MD-2_M-6_MI-1_O-2-6_R-196,
-            MD-2_M-6_MI-2_O-2-6_R-196, MD-2_M-6_MI-3_O-2-6_R-196, MD-2_M-6_MI-4_O-2-6_R-196,
-            MD-2_M-6_MI-5_O-2-6_R-196, MD-2_M-6_MI-6_O-2-6_R-196, MD-2_M-6_MI-7_O-2-6_R-196,
-            MD-2_M-6_MI-8_O-2-6_R-196, MD-2_M-7_MI-1_O-2-6_R-196, MD-2_M-7_MI-2_O-2-6_R-196,
-            MD-2_M-7_MI-3_O-2-6_R-196, MD-2_M-7_MI-4_O-2-6_R-196, MD-2_M-7_MI-5_O-2-6_R-196,
-            MD-2_M-7_MI-6_O-2-6_R-196, MD-2_M-7_MI-7_O-2-6_R-196, MD-2_M-7_MI-8_O-2-6_R-196,
-            MD-2_M-8_MI-1_O-2-6_R-196, MD-2_M-8_MI-2_O-2-6_R-196, MD-2_M-8_MI-3_O-2-6_R-196,
-            MD-2_M-8_MI-4_O-2-6_R-196, MD-2_M-8_MI-5_O-2-6_R-196, MD-2_M-8_MI-6_O-2-6_R-196,
-            MD-2_M-8_MI-7_O-2-6_R-196, MD-2_M-8_MI-8_O-2-6_R-196]
-      object-2: [MD-2_M-2_MI-1_O-2-4_R-207, MD-2_M-2_MI-2_O-2-4_R-207, MD-2_M-2_MI-3_O-2-4_R-207,
-            MD-2_M-2_MI-4_O-2-4_R-207, MD-2_M-2_MI-5_O-2-4_R-207, MD-2_M-2_MI-6_O-2-4_R-207,
-            MD-2_M-2_MI-7_O-2-4_R-207, MD-2_M-2_MI-8_O-2-4_R-207, MD-2_M-6_MI-1_O-2-4_R-207,
-            MD-2_M-6_MI-2_O-2-4_R-207, MD-2_M-6_MI-3_O-2-4_R-207, MD-2_M-6_MI-4_O-2-4_R-207,
-            MD-2_M-6_MI-5_O-2-4_R-207, MD-2_M-6_MI-6_O-2-4_R-207, MD-2_M-6_MI-7_O-2-4_R-207,
-            MD-2_M-6_MI-8_O-2-4_R-207, MD-2_M-7_MI-1_O-2-4_R-207, MD-2_M-7_MI-2_O-2-4_R-207,
-            MD-2_M-7_MI-3_O-2-4_R-207, MD-2_M-7_MI-4_O-2-4_R-207, MD-2_M-7_MI-5_O-2-4_R-207,
-            MD-2_M-7_MI-6_O-2-4_R-207, MD-2_M-7_MI-7_O-2-4_R-207, MD-2_M-7_MI-8_O-2-4_R-207,
-            MD-2_M-8_MI-1_O-2-4_R-207, MD-2_M-8_MI-2_O-2-4_R-207, MD-2_M-8_MI-3_O-2-4_R-207,
-            MD-2_M-8_MI-4_O-2-4_R-207, MD-2_M-8_MI-5_O-2-4_R-207, MD-2_M-8_MI-6_O-2-4_R-207,
-            MD-2_M-8_MI-7_O-2-4_R-207, MD-2_M-8_MI-8_O-2-4_R-207]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-6_R-196]}
+      object-2: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-4_R-207]}
   - module: mdt/glass-control
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
     instances: 1..164
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1,
-            MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1,
-            MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1,
-            MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1,
-            MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1,
-            MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1,
-            MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1,
-            MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1,
-            MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1,
-            MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1,
-            MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1,
-            MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1,
-            MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1,
-            MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1,
-            MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-1_CH-1,
-            MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-2_CH-1,
-            MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-3_CH-1,
-            MD-9_M-23_MI-4_CH-1, MD-9_M-23_MI-4_CH-1, MD-9_M-23_MI-4_CH-1, MD-9_M-23_MI-4_CH-1,
-            MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-5_CH-1,
-            MD-9_M-23_MI-6_CH-1, MD-9_M-23_MI-6_CH-1, MD-9_M-23_MI-6_CH-1, MD-9_M-23_MI-6_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1,
-            MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1,
-            MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-199, MD-2_M-2_MI-1_O-2-0_R-200, MD-2_M-2_MI-1_O-2-0_R-203,
-            MD-2_M-2_MI-1_O-2-0_R-204, MD-2_M-2_MI-2_O-2-0_R-199, MD-2_M-2_MI-2_O-2-0_R-200,
-            MD-2_M-2_MI-2_O-2-0_R-203, MD-2_M-2_MI-2_O-2-0_R-204, MD-2_M-2_MI-3_O-2-0_R-199,
-            MD-2_M-2_MI-3_O-2-0_R-200, MD-2_M-2_MI-3_O-2-0_R-203, MD-2_M-2_MI-3_O-2-0_R-204,
-            MD-2_M-2_MI-4_O-2-0_R-199, MD-2_M-2_MI-4_O-2-0_R-200, MD-2_M-2_MI-4_O-2-0_R-203,
-            MD-2_M-2_MI-4_O-2-0_R-204, MD-2_M-2_MI-5_O-2-0_R-199, MD-2_M-2_MI-5_O-2-0_R-200,
-            MD-2_M-2_MI-5_O-2-0_R-203, MD-2_M-2_MI-5_O-2-0_R-204, MD-2_M-2_MI-6_O-2-0_R-199,
-            MD-2_M-2_MI-6_O-2-0_R-200, MD-2_M-2_MI-6_O-2-0_R-203, MD-2_M-2_MI-6_O-2-0_R-204,
-            MD-2_M-2_MI-7_O-2-0_R-199, MD-2_M-2_MI-7_O-2-0_R-200, MD-2_M-2_MI-7_O-2-0_R-203,
-            MD-2_M-2_MI-7_O-2-0_R-204, MD-2_M-2_MI-8_O-2-0_R-199, MD-2_M-2_MI-8_O-2-0_R-200,
-            MD-2_M-2_MI-8_O-2-0_R-203, MD-2_M-2_MI-8_O-2-0_R-204, MD-2_M-6_MI-1_O-2-0_R-199,
-            MD-2_M-6_MI-1_O-2-0_R-200, MD-2_M-6_MI-1_O-2-0_R-203, MD-2_M-6_MI-1_O-2-0_R-204,
-            MD-2_M-6_MI-2_O-2-0_R-199, MD-2_M-6_MI-2_O-2-0_R-200, MD-2_M-6_MI-2_O-2-0_R-203,
-            MD-2_M-6_MI-2_O-2-0_R-204, MD-2_M-6_MI-3_O-2-0_R-199, MD-2_M-6_MI-3_O-2-0_R-200,
-            MD-2_M-6_MI-3_O-2-0_R-203, MD-2_M-6_MI-3_O-2-0_R-204, MD-2_M-6_MI-4_O-2-0_R-199,
-            MD-2_M-6_MI-4_O-2-0_R-200, MD-2_M-6_MI-4_O-2-0_R-203, MD-2_M-6_MI-4_O-2-0_R-204,
-            MD-2_M-6_MI-5_O-2-0_R-199, MD-2_M-6_MI-5_O-2-0_R-200, MD-2_M-6_MI-5_O-2-0_R-203,
-            MD-2_M-6_MI-5_O-2-0_R-204, MD-2_M-6_MI-6_O-2-0_R-199, MD-2_M-6_MI-6_O-2-0_R-200,
-            MD-2_M-6_MI-6_O-2-0_R-203, MD-2_M-6_MI-6_O-2-0_R-204, MD-2_M-6_MI-7_O-2-0_R-199,
-            MD-2_M-6_MI-7_O-2-0_R-200, MD-2_M-6_MI-7_O-2-0_R-203, MD-2_M-6_MI-7_O-2-0_R-204,
-            MD-2_M-6_MI-8_O-2-0_R-199, MD-2_M-6_MI-8_O-2-0_R-200, MD-2_M-6_MI-8_O-2-0_R-203,
-            MD-2_M-6_MI-8_O-2-0_R-204, MD-2_M-7_MI-1_O-2-0_R-199, MD-2_M-7_MI-1_O-2-0_R-200,
-            MD-2_M-7_MI-1_O-2-0_R-203, MD-2_M-7_MI-1_O-2-0_R-204, MD-2_M-7_MI-2_O-2-0_R-199,
-            MD-2_M-7_MI-2_O-2-0_R-200, MD-2_M-7_MI-2_O-2-0_R-203, MD-2_M-7_MI-2_O-2-0_R-204,
-            MD-2_M-7_MI-3_O-2-0_R-199, MD-2_M-7_MI-3_O-2-0_R-200, MD-2_M-7_MI-3_O-2-0_R-203,
-            MD-2_M-7_MI-3_O-2-0_R-204, MD-2_M-7_MI-4_O-2-0_R-199, MD-2_M-7_MI-4_O-2-0_R-200,
-            MD-2_M-7_MI-4_O-2-0_R-203, MD-2_M-7_MI-4_O-2-0_R-204, MD-2_M-7_MI-5_O-2-0_R-199,
-            MD-2_M-7_MI-5_O-2-0_R-200, MD-2_M-7_MI-5_O-2-0_R-203, MD-2_M-7_MI-5_O-2-0_R-204,
-            MD-2_M-7_MI-6_O-2-0_R-199, MD-2_M-7_MI-6_O-2-0_R-200, MD-2_M-7_MI-6_O-2-0_R-203,
-            MD-2_M-7_MI-6_O-2-0_R-204, MD-2_M-7_MI-7_O-2-0_R-199, MD-2_M-7_MI-7_O-2-0_R-200,
-            MD-2_M-7_MI-7_O-2-0_R-203, MD-2_M-7_MI-7_O-2-0_R-204, MD-2_M-7_MI-8_O-2-0_R-199,
-            MD-2_M-7_MI-8_O-2-0_R-200, MD-2_M-7_MI-8_O-2-0_R-203, MD-2_M-7_MI-8_O-2-0_R-204,
-            MD-2_M-8_MI-1_O-2-0_R-199, MD-2_M-8_MI-1_O-2-0_R-200, MD-2_M-8_MI-1_O-2-0_R-203,
-            MD-2_M-8_MI-1_O-2-0_R-204, MD-2_M-8_MI-2_O-2-0_R-199, MD-2_M-8_MI-2_O-2-0_R-200,
-            MD-2_M-8_MI-2_O-2-0_R-203, MD-2_M-8_MI-2_O-2-0_R-204, MD-2_M-8_MI-3_O-2-0_R-199,
-            MD-2_M-8_MI-3_O-2-0_R-200, MD-2_M-8_MI-3_O-2-0_R-203, MD-2_M-8_MI-3_O-2-0_R-204,
-            MD-2_M-8_MI-4_O-2-0_R-199, MD-2_M-8_MI-4_O-2-0_R-200, MD-2_M-8_MI-4_O-2-0_R-203,
-            MD-2_M-8_MI-4_O-2-0_R-204, MD-2_M-8_MI-5_O-2-0_R-199, MD-2_M-8_MI-5_O-2-0_R-200,
-            MD-2_M-8_MI-5_O-2-0_R-203, MD-2_M-8_MI-5_O-2-0_R-204, MD-2_M-8_MI-6_O-2-0_R-199,
-            MD-2_M-8_MI-6_O-2-0_R-200, MD-2_M-8_MI-6_O-2-0_R-203, MD-2_M-8_MI-6_O-2-0_R-204,
-            MD-2_M-8_MI-7_O-2-0_R-199, MD-2_M-8_MI-7_O-2-0_R-200, MD-2_M-8_MI-7_O-2-0_R-203,
-            MD-2_M-8_MI-7_O-2-0_R-204, MD-2_M-8_MI-8_O-2-0_R-199, MD-2_M-8_MI-8_O-2-0_R-200,
-            MD-2_M-8_MI-8_O-2-0_R-203, MD-2_M-8_MI-8_O-2-0_R-204, MD-9_M-23_MI-1_O-2-1_R-5,
-            MD-9_M-23_MI-1_O-2-1_R-7, MD-9_M-23_MI-1_O-2-1_R-12, MD-9_M-23_MI-1_O-2-1_R-14,
-            MD-9_M-23_MI-2_O-2-1_R-5, MD-9_M-23_MI-2_O-2-1_R-7, MD-9_M-23_MI-2_O-2-1_R-12,
-            MD-9_M-23_MI-2_O-2-1_R-14, MD-9_M-23_MI-3_O-2-1_R-5, MD-9_M-23_MI-3_O-2-1_R-7,
-            MD-9_M-23_MI-3_O-2-1_R-12, MD-9_M-23_MI-3_O-2-1_R-14, MD-9_M-23_MI-4_O-2-1_R-5,
-            MD-9_M-23_MI-4_O-2-1_R-7, MD-9_M-23_MI-4_O-2-1_R-12, MD-9_M-23_MI-4_O-2-1_R-14,
-            MD-9_M-23_MI-5_O-2-1_R-5, MD-9_M-23_MI-5_O-2-1_R-7, MD-9_M-23_MI-5_O-2-1_R-12,
-            MD-9_M-23_MI-5_O-2-1_R-14, MD-9_M-23_MI-6_O-2-1_R-5, MD-9_M-23_MI-6_O-2-1_R-7,
-            MD-9_M-23_MI-6_O-2-1_R-12, MD-9_M-23_MI-6_O-2-1_R-14, MD-10_M-18_MI-1_O-2-0_R-199,
-            MD-10_M-18_MI-1_O-2-0_R-200, MD-10_M-18_MI-1_O-2-0_R-203, MD-10_M-18_MI-1_O-2-0_R-204,
-            MD-10_M-19_MI-1_O-2-0_R-199, MD-10_M-19_MI-1_O-2-0_R-200, MD-10_M-19_MI-1_O-2-0_R-203,
-            MD-10_M-19_MI-1_O-2-0_R-204, MD-11_M-20_MI-1_O-2-0_R-199, MD-11_M-20_MI-1_O-2-0_R-200,
-            MD-11_M-20_MI-1_O-2-0_R-203, MD-11_M-20_MI-1_O-2-0_R-204]
+      channel: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+              stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-8_MI-1,
+              count: 8, stride: [0, 0, 1]}, {first: MD-9_M-23_MI-1, count: 6, stride: [0, 0, 1]},
+              MD-10_M-18_MI-1, MD-10_M-19_MI-1, MD-11_M-20_MI-1], refs: [CH-1, CH-1, CH-1, CH-1]}
+      object-1:
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-0_R-199, O-2-0_R-200, O-2-0_R-203,
+            O-2-0_R-204]}
+        - {slots: {first: MD-9_M-23_MI-1, count: 6, stride: [0, 0, 1]}, refs: [O-2-1_R-5, O-2-1_R-7,
+                O-2-1_R-12, O-2-1_R-14]}
+        - {slots: [MD-10_M-18_MI-1, MD-10_M-19_MI-1, MD-11_M-20_MI-1], refs: [O-2-0_R-199, O-2-0_R-200,
+                O-2-0_R-203, O-2-0_R-204]}
   - module: mdt/glass-control
     alias: mdt/raw-button-input
     blocks: [raw-button-input]
     instances: 1..34
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-323, MD-2_M-2_MI-2_O-2-0_R-323, MD-2_M-2_MI-3_O-2-0_R-323,
-            MD-2_M-2_MI-4_O-2-0_R-323, MD-2_M-2_MI-5_O-2-0_R-323, MD-2_M-2_MI-6_O-2-0_R-323,
-            MD-2_M-2_MI-7_O-2-0_R-323, MD-2_M-2_MI-8_O-2-0_R-323, MD-2_M-6_MI-1_O-2-0_R-323,
-            MD-2_M-6_MI-2_O-2-0_R-323, MD-2_M-6_MI-3_O-2-0_R-323, MD-2_M-6_MI-4_O-2-0_R-323,
-            MD-2_M-6_MI-5_O-2-0_R-323, MD-2_M-6_MI-6_O-2-0_R-323, MD-2_M-6_MI-7_O-2-0_R-323,
-            MD-2_M-6_MI-8_O-2-0_R-323, MD-2_M-7_MI-1_O-2-0_R-323, MD-2_M-7_MI-2_O-2-0_R-323,
-            MD-2_M-7_MI-3_O-2-0_R-323, MD-2_M-7_MI-4_O-2-0_R-323, MD-2_M-7_MI-5_O-2-0_R-323,
-            MD-2_M-7_MI-6_O-2-0_R-323, MD-2_M-7_MI-7_O-2-0_R-323, MD-2_M-7_MI-8_O-2-0_R-323,
-            MD-2_M-8_MI-1_O-2-0_R-323, MD-2_M-8_MI-2_O-2-0_R-323, MD-2_M-8_MI-3_O-2-0_R-323,
-            MD-2_M-8_MI-4_O-2-0_R-323, MD-2_M-8_MI-5_O-2-0_R-323, MD-2_M-8_MI-6_O-2-0_R-323,
-            MD-2_M-8_MI-7_O-2-0_R-323, MD-2_M-8_MI-8_O-2-0_R-323, MD-10_M-18_MI-1_O-2-0_R-4,
-            MD-10_M-19_MI-1_O-2-0_R-4]
+      channel: &id003 {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1,
+                count: 8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1], refs: [CH-1]}
+      object-1:
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-0_R-323]}
+        - MD-10_M-18_MI-1_O-2-0_R-4
+        - MD-10_M-19_MI-1_O-2-0_R-4
   - module: mdt/glass-control
     alias: mdt/scene-sender
     blocks: [scene-sender]
     instances: 1..87
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-8_M-14_MI-1_CH-1, MD-8_M-14_MI-2_CH-1, MD-8_M-14_MI-3_CH-1, MD-8_M-14_MI-4_CH-1,
-            MD-8_M-16_MI-1_CH-1, MD-8_M-16_MI-2_CH-1, MD-8_M-16_MI-3_CH-1, MD-8_M-16_MI-4_CH-1,
-            MD-8_M-16_MI-5_CH-1, MD-8_M-16_MI-6_CH-1, MD-8_M-16_MI-7_CH-1, MD-8_M-16_MI-8_CH-1,
-            MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-4_CH-1,
-            MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-6_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1,
-            MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-142, MD-2_M-2_MI-1_O-2-0_R-143, MD-2_M-2_MI-2_O-2-0_R-142,
-            MD-2_M-2_MI-2_O-2-0_R-143, MD-2_M-2_MI-3_O-2-0_R-142, MD-2_M-2_MI-3_O-2-0_R-143,
-            MD-2_M-2_MI-4_O-2-0_R-142, MD-2_M-2_MI-4_O-2-0_R-143, MD-2_M-2_MI-5_O-2-0_R-142,
-            MD-2_M-2_MI-5_O-2-0_R-143, MD-2_M-2_MI-6_O-2-0_R-142, MD-2_M-2_MI-6_O-2-0_R-143,
-            MD-2_M-2_MI-7_O-2-0_R-142, MD-2_M-2_MI-7_O-2-0_R-143, MD-2_M-2_MI-8_O-2-0_R-142,
-            MD-2_M-2_MI-8_O-2-0_R-143, MD-2_M-6_MI-1_O-2-0_R-142, MD-2_M-6_MI-1_O-2-0_R-143,
-            MD-2_M-6_MI-2_O-2-0_R-142, MD-2_M-6_MI-2_O-2-0_R-143, MD-2_M-6_MI-3_O-2-0_R-142,
-            MD-2_M-6_MI-3_O-2-0_R-143, MD-2_M-6_MI-4_O-2-0_R-142, MD-2_M-6_MI-4_O-2-0_R-143,
-            MD-2_M-6_MI-5_O-2-0_R-142, MD-2_M-6_MI-5_O-2-0_R-143, MD-2_M-6_MI-6_O-2-0_R-142,
-            MD-2_M-6_MI-6_O-2-0_R-143, MD-2_M-6_MI-7_O-2-0_R-142, MD-2_M-6_MI-7_O-2-0_R-143,
-            MD-2_M-6_MI-8_O-2-0_R-142, MD-2_M-6_MI-8_O-2-0_R-143, MD-2_M-7_MI-1_O-2-0_R-142,
-            MD-2_M-7_MI-1_O-2-0_R-143, MD-2_M-7_MI-2_O-2-0_R-142, MD-2_M-7_MI-2_O-2-0_R-143,
-            MD-2_M-7_MI-3_O-2-0_R-142, MD-2_M-7_MI-3_O-2-0_R-143, MD-2_M-7_MI-4_O-2-0_R-142,
-            MD-2_M-7_MI-4_O-2-0_R-143, MD-2_M-7_MI-5_O-2-0_R-142, MD-2_M-7_MI-5_O-2-0_R-143,
-            MD-2_M-7_MI-6_O-2-0_R-142, MD-2_M-7_MI-6_O-2-0_R-143, MD-2_M-7_MI-7_O-2-0_R-142,
-            MD-2_M-7_MI-7_O-2-0_R-143, MD-2_M-7_MI-8_O-2-0_R-142, MD-2_M-7_MI-8_O-2-0_R-143,
-            MD-2_M-8_MI-1_O-2-0_R-142, MD-2_M-8_MI-1_O-2-0_R-143, MD-2_M-8_MI-2_O-2-0_R-142,
-            MD-2_M-8_MI-2_O-2-0_R-143, MD-2_M-8_MI-3_O-2-0_R-142, MD-2_M-8_MI-3_O-2-0_R-143,
-            MD-2_M-8_MI-4_O-2-0_R-142, MD-2_M-8_MI-4_O-2-0_R-143, MD-2_M-8_MI-5_O-2-0_R-142,
-            MD-2_M-8_MI-5_O-2-0_R-143, MD-2_M-8_MI-6_O-2-0_R-142, MD-2_M-8_MI-6_O-2-0_R-143,
-            MD-2_M-8_MI-7_O-2-0_R-142, MD-2_M-8_MI-7_O-2-0_R-143, MD-2_M-8_MI-8_O-2-0_R-142,
-            MD-2_M-8_MI-8_O-2-0_R-143, MD-8_M-14_MI-1_O-2-9_R-70, MD-8_M-14_MI-2_O-2-9_R-70,
-            MD-8_M-14_MI-3_O-2-9_R-70, MD-8_M-14_MI-4_O-2-9_R-70, MD-8_M-16_MI-1_O-2-9_R-70,
-            MD-8_M-16_MI-2_O-2-9_R-70, MD-8_M-16_MI-3_O-2-9_R-70, MD-8_M-16_MI-4_O-2-9_R-70,
-            MD-8_M-16_MI-5_O-2-9_R-70, MD-8_M-16_MI-6_O-2-9_R-70, MD-8_M-16_MI-7_O-2-9_R-70,
-            MD-8_M-16_MI-8_O-2-9_R-70, MD-9_M-23_MI-1_O-2-1_R-9, MD-9_M-23_MI-2_O-2-1_R-9,
-            MD-9_M-23_MI-3_O-2-1_R-9, MD-9_M-23_MI-4_O-2-1_R-9, MD-9_M-23_MI-5_O-2-1_R-9,
-            MD-9_M-23_MI-6_O-2-1_R-9, MD-10_M-18_MI-1_O-2-0_R-142, MD-10_M-18_MI-1_O-2-0_R-143,
-            MD-10_M-19_MI-1_O-2-0_R-142, MD-10_M-19_MI-1_O-2-0_R-143, MD-11_M-20_MI-1_O-2-0_R-202]
+      channel:
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [CH-1, CH-1]}
+        - {slots: [MD-8_M-14_MI-1, MD-8_M-14_MI-2, MD-8_M-14_MI-3, MD-8_M-14_MI-4, {first: MD-8_M-16_MI-1,
+                  count: 8, stride: [0, 0, 1]}, {first: MD-9_M-23_MI-1, count: 6, stride: [0, 0, 1]},
+                MD-10_M-18_MI-1], refs: [CH-1]}
+        - MD-10_M-18_MI-1_CH-1
+        - MD-10_M-19_MI-1_CH-1
+        - MD-10_M-19_MI-1_CH-1
+        - MD-11_M-20_MI-1_CH-1
+      object-1:
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-0_R-142, O-2-0_R-143]}
+        - {slots: [MD-8_M-14_MI-1, MD-8_M-14_MI-2, MD-8_M-14_MI-3, MD-8_M-14_MI-4, {first: MD-8_M-16_MI-1,
+                  count: 8, stride: [0, 0, 1]}], refs: [O-2-9_R-70]}
+        - {first: MD-9_M-23_MI-1_O-2-1_R-9, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+        - {slots: [MD-10_M-18_MI-1, MD-10_M-19_MI-1], refs: [O-2-0_R-142, O-2-0_R-143]}
+        - MD-11_M-20_MI-1_O-2-0_R-202
   - module: mdt/glass-control
     alias: mdt/switch-key
     blocks: [switch-key]
     instances: 1..146
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1,
-            MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1,
-            MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1,
-            MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1,
-            MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1,
-            MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1,
-            MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1,
-            MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1,
-            MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1,
-            MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1,
-            MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1,
-            MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1,
-            MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1,
-            MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1,
-            MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-4_CH-1,
-            MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-6_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1,
-            MD-10_M-19_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1,
-            MD-11_M-20_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-194, MD-2_M-2_MI-1_O-2-3_R-197, MD-2_M-2_MI-1_O-2-2_R-3,
-            MD-2_M-2_MI-1_O-2-4_R-47, MD-2_M-2_MI-2_O-2-0_R-194, MD-2_M-2_MI-2_O-2-3_R-197,
-            MD-2_M-2_MI-2_O-2-2_R-3, MD-2_M-2_MI-2_O-2-4_R-47, MD-2_M-2_MI-3_O-2-0_R-194,
-            MD-2_M-2_MI-3_O-2-3_R-197, MD-2_M-2_MI-3_O-2-2_R-3, MD-2_M-2_MI-3_O-2-4_R-47,
-            MD-2_M-2_MI-4_O-2-0_R-194, MD-2_M-2_MI-4_O-2-3_R-197, MD-2_M-2_MI-4_O-2-2_R-3,
-            MD-2_M-2_MI-4_O-2-4_R-47, MD-2_M-2_MI-5_O-2-0_R-194, MD-2_M-2_MI-5_O-2-3_R-197,
-            MD-2_M-2_MI-5_O-2-2_R-3, MD-2_M-2_MI-5_O-2-4_R-47, MD-2_M-2_MI-6_O-2-0_R-194,
-            MD-2_M-2_MI-6_O-2-3_R-197, MD-2_M-2_MI-6_O-2-2_R-3, MD-2_M-2_MI-6_O-2-4_R-47,
-            MD-2_M-2_MI-7_O-2-0_R-194, MD-2_M-2_MI-7_O-2-3_R-197, MD-2_M-2_MI-7_O-2-2_R-3,
-            MD-2_M-2_MI-7_O-2-4_R-47, MD-2_M-2_MI-8_O-2-0_R-194, MD-2_M-2_MI-8_O-2-3_R-197,
-            MD-2_M-2_MI-8_O-2-2_R-3, MD-2_M-2_MI-8_O-2-4_R-47, MD-2_M-6_MI-1_O-2-0_R-194,
-            MD-2_M-6_MI-1_O-2-3_R-197, MD-2_M-6_MI-1_O-2-2_R-3, MD-2_M-6_MI-1_O-2-4_R-47,
-            MD-2_M-6_MI-2_O-2-0_R-194, MD-2_M-6_MI-2_O-2-3_R-197, MD-2_M-6_MI-2_O-2-2_R-3,
-            MD-2_M-6_MI-2_O-2-4_R-47, MD-2_M-6_MI-3_O-2-0_R-194, MD-2_M-6_MI-3_O-2-3_R-197,
-            MD-2_M-6_MI-3_O-2-2_R-3, MD-2_M-6_MI-3_O-2-4_R-47, MD-2_M-6_MI-4_O-2-0_R-194,
-            MD-2_M-6_MI-4_O-2-3_R-197, MD-2_M-6_MI-4_O-2-2_R-3, MD-2_M-6_MI-4_O-2-4_R-47,
-            MD-2_M-6_MI-5_O-2-0_R-194, MD-2_M-6_MI-5_O-2-3_R-197, MD-2_M-6_MI-5_O-2-2_R-3,
-            MD-2_M-6_MI-5_O-2-4_R-47, MD-2_M-6_MI-6_O-2-0_R-194, MD-2_M-6_MI-6_O-2-3_R-197,
-            MD-2_M-6_MI-6_O-2-2_R-3, MD-2_M-6_MI-6_O-2-4_R-47, MD-2_M-6_MI-7_O-2-0_R-194,
-            MD-2_M-6_MI-7_O-2-3_R-197, MD-2_M-6_MI-7_O-2-2_R-3, MD-2_M-6_MI-7_O-2-4_R-47,
-            MD-2_M-6_MI-8_O-2-0_R-194, MD-2_M-6_MI-8_O-2-3_R-197, MD-2_M-6_MI-8_O-2-2_R-3,
-            MD-2_M-6_MI-8_O-2-4_R-47, MD-2_M-7_MI-1_O-2-0_R-194, MD-2_M-7_MI-1_O-2-3_R-197,
-            MD-2_M-7_MI-1_O-2-2_R-3, MD-2_M-7_MI-1_O-2-4_R-47, MD-2_M-7_MI-2_O-2-0_R-194,
-            MD-2_M-7_MI-2_O-2-3_R-197, MD-2_M-7_MI-2_O-2-2_R-3, MD-2_M-7_MI-2_O-2-4_R-47,
-            MD-2_M-7_MI-3_O-2-0_R-194, MD-2_M-7_MI-3_O-2-3_R-197, MD-2_M-7_MI-3_O-2-2_R-3,
-            MD-2_M-7_MI-3_O-2-4_R-47, MD-2_M-7_MI-4_O-2-0_R-194, MD-2_M-7_MI-4_O-2-3_R-197,
-            MD-2_M-7_MI-4_O-2-2_R-3, MD-2_M-7_MI-4_O-2-4_R-47, MD-2_M-7_MI-5_O-2-0_R-194,
-            MD-2_M-7_MI-5_O-2-3_R-197, MD-2_M-7_MI-5_O-2-2_R-3, MD-2_M-7_MI-5_O-2-4_R-47,
-            MD-2_M-7_MI-6_O-2-0_R-194, MD-2_M-7_MI-6_O-2-3_R-197, MD-2_M-7_MI-6_O-2-2_R-3,
-            MD-2_M-7_MI-6_O-2-4_R-47, MD-2_M-7_MI-7_O-2-0_R-194, MD-2_M-7_MI-7_O-2-3_R-197,
-            MD-2_M-7_MI-7_O-2-2_R-3, MD-2_M-7_MI-7_O-2-4_R-47, MD-2_M-7_MI-8_O-2-0_R-194,
-            MD-2_M-7_MI-8_O-2-3_R-197, MD-2_M-7_MI-8_O-2-2_R-3, MD-2_M-7_MI-8_O-2-4_R-47,
-            MD-2_M-8_MI-1_O-2-0_R-194, MD-2_M-8_MI-1_O-2-3_R-197, MD-2_M-8_MI-1_O-2-2_R-3,
-            MD-2_M-8_MI-1_O-2-4_R-47, MD-2_M-8_MI-2_O-2-0_R-194, MD-2_M-8_MI-2_O-2-3_R-197,
-            MD-2_M-8_MI-2_O-2-2_R-3, MD-2_M-8_MI-2_O-2-4_R-47, MD-2_M-8_MI-3_O-2-0_R-194,
-            MD-2_M-8_MI-3_O-2-3_R-197, MD-2_M-8_MI-3_O-2-2_R-3, MD-2_M-8_MI-3_O-2-4_R-47,
-            MD-2_M-8_MI-4_O-2-0_R-194, MD-2_M-8_MI-4_O-2-3_R-197, MD-2_M-8_MI-4_O-2-2_R-3,
-            MD-2_M-8_MI-4_O-2-4_R-47, MD-2_M-8_MI-5_O-2-0_R-194, MD-2_M-8_MI-5_O-2-3_R-197,
-            MD-2_M-8_MI-5_O-2-2_R-3, MD-2_M-8_MI-5_O-2-4_R-47, MD-2_M-8_MI-6_O-2-0_R-194,
-            MD-2_M-8_MI-6_O-2-3_R-197, MD-2_M-8_MI-6_O-2-2_R-3, MD-2_M-8_MI-6_O-2-4_R-47,
-            MD-2_M-8_MI-7_O-2-0_R-194, MD-2_M-8_MI-7_O-2-3_R-197, MD-2_M-8_MI-7_O-2-2_R-3,
-            MD-2_M-8_MI-7_O-2-4_R-47, MD-2_M-8_MI-8_O-2-0_R-194, MD-2_M-8_MI-8_O-2-3_R-197,
-            MD-2_M-8_MI-8_O-2-2_R-3, MD-2_M-8_MI-8_O-2-4_R-47, MD-9_M-23_MI-1_O-2-1_R-1,
-            MD-9_M-23_MI-2_O-2-1_R-1, MD-9_M-23_MI-3_O-2-1_R-1, MD-9_M-23_MI-4_O-2-1_R-1,
-            MD-9_M-23_MI-5_O-2-1_R-1, MD-9_M-23_MI-6_O-2-1_R-1, MD-10_M-18_MI-1_O-2-0_R-194,
-            MD-10_M-18_MI-1_O-2-3_R-197, MD-10_M-18_MI-1_O-2-4_R-47, MD-10_M-18_MI-1_O-2-2_R-82,
-            MD-10_M-19_MI-1_O-2-0_R-194, MD-10_M-19_MI-1_O-2-3_R-197, MD-10_M-19_MI-1_O-2-4_R-47,
-            MD-10_M-19_MI-1_O-2-2_R-82, MD-11_M-20_MI-1_O-2-0_R-194, MD-11_M-20_MI-1_O-2-2_R-3,
-            MD-11_M-20_MI-1_O-2-3_R-4, MD-11_M-20_MI-1_O-2-4_R-59]
+      channel:
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [CH-1, CH-1, CH-1, CH-1]}
+        - {first: MD-9_M-23_MI-1_CH-1, count: 6, stride: [0, 0, 1, 0]}
+        - {slots: [MD-10_M-18_MI-1, MD-10_M-19_MI-1, MD-11_M-20_MI-1], refs: [CH-1, CH-1, CH-1, CH-1]}
+      object-1:
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-0_R-194, O-2-3_R-197, O-2-2_R-3,
+                O-2-4_R-47]}
+        - {first: MD-9_M-23_MI-1_O-2-1_R-1, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+        - {slots: [MD-10_M-18_MI-1, MD-10_M-19_MI-1], refs: [O-2-0_R-194, O-2-3_R-197, O-2-4_R-47,
+                O-2-2_R-82]}
+        - {slots: [MD-11_M-20_MI-1], refs: [O-2-0_R-194, O-2-2_R-3, O-2-3_R-4, O-2-4_R-59]}
   - module: mdt/glass-control
     alias: mdt/switch-key-3
     blocks: [switch-key-3]
     instances: 1..34
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-3_R-211, MD-2_M-2_MI-2_O-2-3_R-211, MD-2_M-2_MI-3_O-2-3_R-211,
-            MD-2_M-2_MI-4_O-2-3_R-211, MD-2_M-2_MI-5_O-2-3_R-211, MD-2_M-2_MI-6_O-2-3_R-211,
-            MD-2_M-2_MI-7_O-2-3_R-211, MD-2_M-2_MI-8_O-2-3_R-211, MD-2_M-6_MI-1_O-2-3_R-211,
-            MD-2_M-6_MI-2_O-2-3_R-211, MD-2_M-6_MI-3_O-2-3_R-211, MD-2_M-6_MI-4_O-2-3_R-211,
-            MD-2_M-6_MI-5_O-2-3_R-211, MD-2_M-6_MI-6_O-2-3_R-211, MD-2_M-6_MI-7_O-2-3_R-211,
-            MD-2_M-6_MI-8_O-2-3_R-211, MD-2_M-7_MI-1_O-2-3_R-211, MD-2_M-7_MI-2_O-2-3_R-211,
-            MD-2_M-7_MI-3_O-2-3_R-211, MD-2_M-7_MI-4_O-2-3_R-211, MD-2_M-7_MI-5_O-2-3_R-211,
-            MD-2_M-7_MI-6_O-2-3_R-211, MD-2_M-7_MI-7_O-2-3_R-211, MD-2_M-7_MI-8_O-2-3_R-211,
-            MD-2_M-8_MI-1_O-2-3_R-211, MD-2_M-8_MI-2_O-2-3_R-211, MD-2_M-8_MI-3_O-2-3_R-211,
-            MD-2_M-8_MI-4_O-2-3_R-211, MD-2_M-8_MI-5_O-2-3_R-211, MD-2_M-8_MI-6_O-2-3_R-211,
-            MD-2_M-8_MI-7_O-2-3_R-211, MD-2_M-8_MI-8_O-2-3_R-211, MD-10_M-18_MI-1_O-2-3_R-211,
-            MD-10_M-19_MI-1_O-2-3_R-211]
+      channel: *id003
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1], refs: [
+              O-2-3_R-211]}
   - module: mdt/glass-control
     alias: mdt/thermostat-control-8
     blocks: [thermostat-control-8]
     instances: 1..32
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-2_R-321, MD-2_M-2_MI-2_O-2-2_R-321, MD-2_M-2_MI-3_O-2-2_R-321,
-            MD-2_M-2_MI-4_O-2-2_R-321, MD-2_M-2_MI-5_O-2-2_R-321, MD-2_M-2_MI-6_O-2-2_R-321,
-            MD-2_M-2_MI-7_O-2-2_R-321, MD-2_M-2_MI-8_O-2-2_R-321, MD-2_M-6_MI-1_O-2-2_R-321,
-            MD-2_M-6_MI-2_O-2-2_R-321, MD-2_M-6_MI-3_O-2-2_R-321, MD-2_M-6_MI-4_O-2-2_R-321,
-            MD-2_M-6_MI-5_O-2-2_R-321, MD-2_M-6_MI-6_O-2-2_R-321, MD-2_M-6_MI-7_O-2-2_R-321,
-            MD-2_M-6_MI-8_O-2-2_R-321, MD-2_M-7_MI-1_O-2-2_R-321, MD-2_M-7_MI-2_O-2-2_R-321,
-            MD-2_M-7_MI-3_O-2-2_R-321, MD-2_M-7_MI-4_O-2-2_R-321, MD-2_M-7_MI-5_O-2-2_R-321,
-            MD-2_M-7_MI-6_O-2-2_R-321, MD-2_M-7_MI-7_O-2-2_R-321, MD-2_M-7_MI-8_O-2-2_R-321,
-            MD-2_M-8_MI-1_O-2-2_R-321, MD-2_M-8_MI-2_O-2-2_R-321, MD-2_M-8_MI-3_O-2-2_R-321,
-            MD-2_M-8_MI-4_O-2-2_R-321, MD-2_M-8_MI-5_O-2-2_R-321, MD-2_M-8_MI-6_O-2-2_R-321,
-            MD-2_M-8_MI-7_O-2-2_R-321, MD-2_M-8_MI-8_O-2-2_R-321]
-      object-2: [MD-2_M-2_MI-1_O-2-5_R-326, MD-2_M-2_MI-2_O-2-5_R-326, MD-2_M-2_MI-3_O-2-5_R-326,
-            MD-2_M-2_MI-4_O-2-5_R-326, MD-2_M-2_MI-5_O-2-5_R-326, MD-2_M-2_MI-6_O-2-5_R-326,
-            MD-2_M-2_MI-7_O-2-5_R-326, MD-2_M-2_MI-8_O-2-5_R-326, MD-2_M-6_MI-1_O-2-5_R-326,
-            MD-2_M-6_MI-2_O-2-5_R-326, MD-2_M-6_MI-3_O-2-5_R-326, MD-2_M-6_MI-4_O-2-5_R-326,
-            MD-2_M-6_MI-5_O-2-5_R-326, MD-2_M-6_MI-6_O-2-5_R-326, MD-2_M-6_MI-7_O-2-5_R-326,
-            MD-2_M-6_MI-8_O-2-5_R-326, MD-2_M-7_MI-1_O-2-5_R-326, MD-2_M-7_MI-2_O-2-5_R-326,
-            MD-2_M-7_MI-3_O-2-5_R-326, MD-2_M-7_MI-4_O-2-5_R-326, MD-2_M-7_MI-5_O-2-5_R-326,
-            MD-2_M-7_MI-6_O-2-5_R-326, MD-2_M-7_MI-7_O-2-5_R-326, MD-2_M-7_MI-8_O-2-5_R-326,
-            MD-2_M-8_MI-1_O-2-5_R-326, MD-2_M-8_MI-2_O-2-5_R-326, MD-2_M-8_MI-3_O-2-5_R-326,
-            MD-2_M-8_MI-4_O-2-5_R-326, MD-2_M-8_MI-5_O-2-5_R-326, MD-2_M-8_MI-6_O-2-5_R-326,
-            MD-2_M-8_MI-7_O-2-5_R-326, MD-2_M-8_MI-8_O-2-5_R-326]
-      object-3: [MD-2_M-2_MI-1_O-2-4_R-327, MD-2_M-2_MI-2_O-2-4_R-327, MD-2_M-2_MI-3_O-2-4_R-327,
-            MD-2_M-2_MI-4_O-2-4_R-327, MD-2_M-2_MI-5_O-2-4_R-327, MD-2_M-2_MI-6_O-2-4_R-327,
-            MD-2_M-2_MI-7_O-2-4_R-327, MD-2_M-2_MI-8_O-2-4_R-327, MD-2_M-6_MI-1_O-2-4_R-327,
-            MD-2_M-6_MI-2_O-2-4_R-327, MD-2_M-6_MI-3_O-2-4_R-327, MD-2_M-6_MI-4_O-2-4_R-327,
-            MD-2_M-6_MI-5_O-2-4_R-327, MD-2_M-6_MI-6_O-2-4_R-327, MD-2_M-6_MI-7_O-2-4_R-327,
-            MD-2_M-6_MI-8_O-2-4_R-327, MD-2_M-7_MI-1_O-2-4_R-327, MD-2_M-7_MI-2_O-2-4_R-327,
-            MD-2_M-7_MI-3_O-2-4_R-327, MD-2_M-7_MI-4_O-2-4_R-327, MD-2_M-7_MI-5_O-2-4_R-327,
-            MD-2_M-7_MI-6_O-2-4_R-327, MD-2_M-7_MI-7_O-2-4_R-327, MD-2_M-7_MI-8_O-2-4_R-327,
-            MD-2_M-8_MI-1_O-2-4_R-327, MD-2_M-8_MI-2_O-2-4_R-327, MD-2_M-8_MI-3_O-2-4_R-327,
-            MD-2_M-8_MI-4_O-2-4_R-327, MD-2_M-8_MI-5_O-2-4_R-327, MD-2_M-8_MI-6_O-2-4_R-327,
-            MD-2_M-8_MI-7_O-2-4_R-327, MD-2_M-8_MI-8_O-2-4_R-327]
+      channel: *id001
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-2_R-321]}
+      object-2: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-5_R-326]}
+      object-3: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-4_R-327]}
   - module: mdt/glass-control
     alias: mdt/colour-control-sensor-2
     blocks: [colour-control-sensor-2]
@@ -896,8 +356,7 @@ includes:
     instances: 1..4
     addressing: name_template
     instance_bindings:
-      object-1: [MD-6_M-13_MI-1_O-2-0_R-15, MD-6_M-13_MI-1_O-2-0_R-16, MD-6_M-13_MI-1_O-2-0_R-19,
-            MD-6_M-13_MI-1_O-2-0_R-20]
+      object-1: {slots: [MD-6_M-13_MI-1], refs: [O-2-0_R-15, O-2-0_R-16, O-2-0_R-19, O-2-0_R-20]}
   - module: mdt/glass-control
     alias: mdt/scene-sender-2
     blocks: [scene-sender-2]
@@ -918,28 +377,20 @@ includes:
     instances: 1..6
     addressing: name_template
     instance_bindings:
-      channel: [MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-4_CH-1,
-            MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-6_CH-1]
-      object-1: [MD-9_M-23_MI-1_O-2-0_R-24, MD-9_M-23_MI-2_O-2-0_R-24, MD-9_M-23_MI-3_O-2-0_R-24,
-            MD-9_M-23_MI-4_O-2-0_R-24, MD-9_M-23_MI-5_O-2-0_R-24, MD-9_M-23_MI-6_O-2-0_R-24]
-      object-2: [MD-9_M-23_MI-1_O-2-2_R-26, MD-9_M-23_MI-2_O-2-2_R-26, MD-9_M-23_MI-3_O-2-2_R-26,
-            MD-9_M-23_MI-4_O-2-2_R-26, MD-9_M-23_MI-5_O-2-2_R-26, MD-9_M-23_MI-6_O-2-2_R-26]
-      object-3: [MD-9_M-23_MI-1_O-2-4_R-28, MD-9_M-23_MI-2_O-2-4_R-28, MD-9_M-23_MI-3_O-2-4_R-28,
-            MD-9_M-23_MI-4_O-2-4_R-28, MD-9_M-23_MI-5_O-2-4_R-28, MD-9_M-23_MI-6_O-2-4_R-28]
+      channel: &id004 {first: MD-9_M-23_MI-1_CH-1, count: 6, stride: [0, 0, 1, 0]}
+      object-1: {first: MD-9_M-23_MI-1_O-2-0_R-24, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+      object-2: {first: MD-9_M-23_MI-1_O-2-2_R-26, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+      object-3: {first: MD-9_M-23_MI-1_O-2-4_R-28, count: 6, stride: [0, 0, 1, 0, 0, 0]}
   - module: mdt/glass-control
     alias: mdt/dim-key-9
     blocks: [dim-key-9]
     instances: 1..6
     addressing: name_template
     instance_bindings:
-      channel: [MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-2_CH-1, MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-4_CH-1,
-            MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-6_CH-1]
-      object-1: [MD-9_M-23_MI-1_O-2-0_R-32, MD-9_M-23_MI-2_O-2-0_R-32, MD-9_M-23_MI-3_O-2-0_R-32,
-            MD-9_M-23_MI-4_O-2-0_R-32, MD-9_M-23_MI-5_O-2-0_R-32, MD-9_M-23_MI-6_O-2-0_R-32]
-      object-2: [MD-9_M-23_MI-1_O-2-1_R-33, MD-9_M-23_MI-2_O-2-1_R-33, MD-9_M-23_MI-3_O-2-1_R-33,
-            MD-9_M-23_MI-4_O-2-1_R-33, MD-9_M-23_MI-5_O-2-1_R-33, MD-9_M-23_MI-6_O-2-1_R-33]
-      object-3: [MD-9_M-23_MI-1_O-2-2_R-34, MD-9_M-23_MI-2_O-2-2_R-34, MD-9_M-23_MI-3_O-2-2_R-34,
-            MD-9_M-23_MI-4_O-2-2_R-34, MD-9_M-23_MI-5_O-2-2_R-34, MD-9_M-23_MI-6_O-2-2_R-34]
+      channel: *id004
+      object-1: {first: MD-9_M-23_MI-1_O-2-0_R-32, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+      object-2: {first: MD-9_M-23_MI-1_O-2-1_R-33, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+      object-3: {first: MD-9_M-23_MI-1_O-2-2_R-34, count: 6, stride: [0, 0, 1, 0, 0, 0]}
   - module: mdt/glass-control
     alias: mdt/dim-key
     blocks: [dim-key]
@@ -947,63 +398,48 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: [MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-10_M-18_MI-1_O-2-0_R-209, MD-10_M-19_MI-1_O-2-0_R-209,
-            MD-11_M-20_MI-1_O-2-0_R-209]
-      object-2: [MD-10_M-18_MI-1_O-2-1_R-210, MD-10_M-19_MI-1_O-2-1_R-210,
-            MD-11_M-20_MI-1_O-2-1_R-210]
+      object-1: [MD-10_M-18_MI-1_O-2-0_R-209, MD-10_M-19_MI-1_O-2-0_R-209, MD-11_M-20_MI-1_O-2-0_R-209]
+      object-2: [MD-10_M-18_MI-1_O-2-1_R-210, MD-10_M-19_MI-1_O-2-1_R-210, MD-11_M-20_MI-1_O-2-1_R-210]
   - module: mdt/glass-control
     alias: mdt/function-lock
     blocks: [function-lock]
     instances: "1..83"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-2, CH-2, CH-2, CH-7, CH-7, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1, MD-8_M-14_MI-1_CH-1, MD-8_M-14_MI-1_CH-1,
-            MD-8_M-14_MI-1_CH-1, MD-8_M-14_MI-2_CH-1, MD-8_M-14_MI-2_CH-1, MD-8_M-14_MI-2_CH-1,
-            MD-8_M-14_MI-3_CH-1, MD-8_M-14_MI-3_CH-1, MD-8_M-14_MI-3_CH-1, MD-8_M-14_MI-4_CH-1,
-            MD-8_M-14_MI-4_CH-1, MD-8_M-14_MI-4_CH-1, MD-8_M-16_MI-1_CH-1, MD-8_M-16_MI-1_CH-1,
-            MD-8_M-16_MI-1_CH-1, MD-8_M-16_MI-2_CH-1, MD-8_M-16_MI-2_CH-1, MD-8_M-16_MI-2_CH-1,
-            MD-8_M-16_MI-3_CH-1, MD-8_M-16_MI-3_CH-1, MD-8_M-16_MI-3_CH-1, MD-8_M-16_MI-4_CH-1,
-            MD-8_M-16_MI-4_CH-1, MD-8_M-16_MI-4_CH-1, MD-8_M-16_MI-5_CH-1, MD-8_M-16_MI-5_CH-1,
-            MD-8_M-16_MI-5_CH-1, MD-8_M-16_MI-6_CH-1, MD-8_M-16_MI-6_CH-1, MD-8_M-16_MI-6_CH-1,
-            MD-8_M-16_MI-7_CH-1, MD-8_M-16_MI-7_CH-1, MD-8_M-16_MI-7_CH-1, MD-8_M-16_MI-8_CH-1,
-            MD-8_M-16_MI-8_CH-1, MD-8_M-16_MI-8_CH-1, MD-9_M-23_MI-1_CH-1, MD-9_M-23_MI-2_CH-1,
-            MD-9_M-23_MI-3_CH-1, MD-9_M-23_MI-4_CH-1, MD-9_M-23_MI-5_CH-1, MD-9_M-23_MI-6_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [O-119_R-112, O-120_R-129, O-158_R-262, O-159_R-279, O-1101_R-188, O-1101_R-189,
-            MD-2_M-2_MI-1_O-2-9_R-193, MD-2_M-2_MI-2_O-2-9_R-193, MD-2_M-2_MI-3_O-2-9_R-193,
-            MD-2_M-2_MI-4_O-2-9_R-193, MD-2_M-2_MI-5_O-2-9_R-193, MD-2_M-2_MI-6_O-2-9_R-193,
-            MD-2_M-2_MI-7_O-2-9_R-193, MD-2_M-2_MI-8_O-2-9_R-193, MD-2_M-6_MI-1_O-2-9_R-193,
-            MD-2_M-6_MI-2_O-2-9_R-193, MD-2_M-6_MI-3_O-2-9_R-193, MD-2_M-6_MI-4_O-2-9_R-193,
-            MD-2_M-6_MI-5_O-2-9_R-193, MD-2_M-6_MI-6_O-2-9_R-193, MD-2_M-6_MI-7_O-2-9_R-193,
-            MD-2_M-6_MI-8_O-2-9_R-193, MD-2_M-7_MI-1_O-2-9_R-193, MD-2_M-7_MI-2_O-2-9_R-193,
-            MD-2_M-7_MI-3_O-2-9_R-193, MD-2_M-7_MI-4_O-2-9_R-193, MD-2_M-7_MI-5_O-2-9_R-193,
-            MD-2_M-7_MI-6_O-2-9_R-193, MD-2_M-7_MI-7_O-2-9_R-193, MD-2_M-7_MI-8_O-2-9_R-193,
-            MD-2_M-8_MI-1_O-2-9_R-193, MD-2_M-8_MI-2_O-2-9_R-193, MD-2_M-8_MI-3_O-2-9_R-193,
-            MD-2_M-8_MI-4_O-2-9_R-193, MD-2_M-8_MI-5_O-2-9_R-193, MD-2_M-8_MI-6_O-2-9_R-193,
-            MD-2_M-8_MI-7_O-2-9_R-193, MD-2_M-8_MI-8_O-2-9_R-193, MD-8_M-14_MI-1_O-2-8_R-59,
-            MD-8_M-14_MI-1_O-2-8_R-73, MD-8_M-14_MI-1_O-2-8_R-83, MD-8_M-14_MI-2_O-2-8_R-59,
-            MD-8_M-14_MI-2_O-2-8_R-73, MD-8_M-14_MI-2_O-2-8_R-83, MD-8_M-14_MI-3_O-2-8_R-59,
-            MD-8_M-14_MI-3_O-2-8_R-73, MD-8_M-14_MI-3_O-2-8_R-83, MD-8_M-14_MI-4_O-2-8_R-59,
-            MD-8_M-14_MI-4_O-2-8_R-73, MD-8_M-14_MI-4_O-2-8_R-83, MD-8_M-16_MI-1_O-2-8_R-59,
-            MD-8_M-16_MI-1_O-2-8_R-73, MD-8_M-16_MI-1_O-2-8_R-83, MD-8_M-16_MI-2_O-2-8_R-59,
-            MD-8_M-16_MI-2_O-2-8_R-73, MD-8_M-16_MI-2_O-2-8_R-83, MD-8_M-16_MI-3_O-2-8_R-59,
-            MD-8_M-16_MI-3_O-2-8_R-73, MD-8_M-16_MI-3_O-2-8_R-83, MD-8_M-16_MI-4_O-2-8_R-59,
-            MD-8_M-16_MI-4_O-2-8_R-73, MD-8_M-16_MI-4_O-2-8_R-83, MD-8_M-16_MI-5_O-2-8_R-59,
-            MD-8_M-16_MI-5_O-2-8_R-73, MD-8_M-16_MI-5_O-2-8_R-83, MD-8_M-16_MI-6_O-2-8_R-59,
-            MD-8_M-16_MI-6_O-2-8_R-73, MD-8_M-16_MI-6_O-2-8_R-83, MD-8_M-16_MI-7_O-2-8_R-59,
-            MD-8_M-16_MI-7_O-2-8_R-73, MD-8_M-16_MI-7_O-2-8_R-83, MD-8_M-16_MI-8_O-2-8_R-59,
-            MD-8_M-16_MI-8_O-2-8_R-73, MD-8_M-16_MI-8_O-2-8_R-83, MD-9_M-23_MI-1_O-2-5_R-35,
-            MD-9_M-23_MI-2_O-2-5_R-35, MD-9_M-23_MI-3_O-2-5_R-35, MD-9_M-23_MI-4_O-2-5_R-35,
-            MD-9_M-23_MI-5_O-2-5_R-35, MD-9_M-23_MI-6_O-2-5_R-35, MD-10_M-18_MI-1_O-2-9_R-193,
-            MD-10_M-19_MI-1_O-2-9_R-193, MD-11_M-20_MI-1_O-2-9_R-193]
+      channel:
+        - CH-2
+        - CH-2
+        - CH-2
+        - CH-2
+        - CH-7
+        - CH-7
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-8_M-14_MI-1], refs: [CH-1]}
+        - MD-8_M-14_MI-1_CH-1
+        - MD-8_M-14_MI-1_CH-1
+        - {slots: [MD-8_M-14_MI-2, MD-8_M-14_MI-3, MD-8_M-14_MI-4, {first: MD-8_M-16_MI-1, count: 8, stride: [
+                  0, 0, 1]}], refs: [CH-1, CH-1, CH-1]}
+        - {first: MD-9_M-23_MI-1_CH-1, count: 6, stride: [0, 0, 1, 0]}
+        - MD-10_M-18_MI-1_CH-1
+        - MD-10_M-19_MI-1_CH-1
+        - MD-11_M-20_MI-1_CH-1
+      object-1:
+        - O-119_R-112
+        - O-120_R-129
+        - O-158_R-262
+        - O-159_R-279
+        - O-1101_R-188
+        - O-1101_R-189
+        - {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+                  stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                  MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-9_R-193]}
+        - {slots: [MD-8_M-14_MI-1, MD-8_M-14_MI-2, MD-8_M-14_MI-3, MD-8_M-14_MI-4, {first: MD-8_M-16_MI-1,
+                  count: 8, stride: [0, 0, 1]}], refs: [O-2-8_R-59, O-2-8_R-73, O-2-8_R-83]}
+        - {first: MD-9_M-23_MI-1_O-2-5_R-35, count: 6, stride: [0, 0, 1, 0, 0, 0]}
+        - MD-10_M-18_MI-1_O-2-9_R-193
+        - MD-10_M-19_MI-1_O-2-9_R-193
+        - MD-11_M-20_MI-1_O-2-9_R-193
   - module: mdt/glass-control
     alias: mdt/function-lock-2
     blocks: [function-lock-2]
@@ -1060,183 +496,26 @@ includes:
     instances: "1..35"
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-10_M-18_MI-1_CH-1, MD-10_M-19_MI-1_CH-1, MD-11_M-20_MI-1_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-0_R-104, MD-2_M-2_MI-2_O-2-0_R-104, MD-2_M-2_MI-3_O-2-0_R-104,
-            MD-2_M-2_MI-4_O-2-0_R-104, MD-2_M-2_MI-5_O-2-0_R-104, MD-2_M-2_MI-6_O-2-0_R-104,
-            MD-2_M-2_MI-7_O-2-0_R-104, MD-2_M-2_MI-8_O-2-0_R-104, MD-2_M-6_MI-1_O-2-0_R-104,
-            MD-2_M-6_MI-2_O-2-0_R-104, MD-2_M-6_MI-3_O-2-0_R-104, MD-2_M-6_MI-4_O-2-0_R-104,
-            MD-2_M-6_MI-5_O-2-0_R-104, MD-2_M-6_MI-6_O-2-0_R-104, MD-2_M-6_MI-7_O-2-0_R-104,
-            MD-2_M-6_MI-8_O-2-0_R-104, MD-2_M-7_MI-1_O-2-0_R-104, MD-2_M-7_MI-2_O-2-0_R-104,
-            MD-2_M-7_MI-3_O-2-0_R-104, MD-2_M-7_MI-4_O-2-0_R-104, MD-2_M-7_MI-5_O-2-0_R-104,
-            MD-2_M-7_MI-6_O-2-0_R-104, MD-2_M-7_MI-7_O-2-0_R-104, MD-2_M-7_MI-8_O-2-0_R-104,
-            MD-2_M-8_MI-1_O-2-0_R-104, MD-2_M-8_MI-2_O-2-0_R-104, MD-2_M-8_MI-3_O-2-0_R-104,
-            MD-2_M-8_MI-4_O-2-0_R-104, MD-2_M-8_MI-5_O-2-0_R-104, MD-2_M-8_MI-6_O-2-0_R-104,
-            MD-2_M-8_MI-7_O-2-0_R-104, MD-2_M-8_MI-8_O-2-0_R-104, MD-10_M-18_MI-1_O-2-0_R-104,
-            MD-10_M-19_MI-1_O-2-0_R-104, MD-11_M-20_MI-1_O-2-0_R-104]
+      channel: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+              stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-8_MI-1,
+              count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1, MD-11_M-20_MI-1], refs: [CH-1]}
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}, MD-10_M-18_MI-1, MD-10_M-19_MI-1,
+              MD-11_M-20_MI-1], refs: [O-2-0_R-104]}
   - module: mdt/glass-control
     alias: mdt/review-status-indicator
     blocks: [status-indicator]
     instances: "1..256"
     addressing: name_template
     instance_bindings:
-      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
-            MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1, MD-2_M-2_MI-2_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1,
-            MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1, MD-2_M-2_MI-3_CH-1,
-            MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1, MD-2_M-2_MI-4_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1,
-            MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1, MD-2_M-2_MI-5_CH-1,
-            MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1, MD-2_M-2_MI-6_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1,
-            MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1, MD-2_M-2_MI-7_CH-1,
-            MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1, MD-2_M-2_MI-8_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1, MD-2_M-6_MI-1_CH-1,
-            MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1, MD-2_M-6_MI-2_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1,
-            MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1, MD-2_M-6_MI-3_CH-1,
-            MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1, MD-2_M-6_MI-4_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1,
-            MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1, MD-2_M-6_MI-5_CH-1,
-            MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1, MD-2_M-6_MI-6_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1,
-            MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1, MD-2_M-6_MI-7_CH-1,
-            MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1, MD-2_M-6_MI-8_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1,
-            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1,
-            MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1, MD-2_M-7_MI-2_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1,
-            MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1, MD-2_M-7_MI-3_CH-1,
-            MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1, MD-2_M-7_MI-4_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1,
-            MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1, MD-2_M-7_MI-5_CH-1,
-            MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1, MD-2_M-7_MI-6_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1,
-            MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1, MD-2_M-7_MI-7_CH-1,
-            MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1, MD-2_M-7_MI-8_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1,
-            MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1,
-            MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1, MD-2_M-8_MI-2_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1,
-            MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1, MD-2_M-8_MI-3_CH-1,
-            MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1, MD-2_M-8_MI-4_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1,
-            MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1, MD-2_M-8_MI-5_CH-1,
-            MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1, MD-2_M-8_MI-6_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1,
-            MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1, MD-2_M-8_MI-7_CH-1,
-            MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1,
-            MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1, MD-2_M-8_MI-8_CH-1]
-      object-1: [MD-2_M-2_MI-1_O-2-4_R-176, MD-2_M-2_MI-1_O-2-5_R-177, MD-2_M-2_MI-1_O-2-6_R-178,
-            MD-2_M-2_MI-1_O-2-7_R-179, MD-2_M-2_MI-1_O-2-0_R-186, MD-2_M-2_MI-1_O-2-1_R-187,
-            MD-2_M-2_MI-1_O-2-2_R-188, MD-2_M-2_MI-1_O-2-3_R-189, MD-2_M-2_MI-2_O-2-4_R-176,
-            MD-2_M-2_MI-2_O-2-5_R-177, MD-2_M-2_MI-2_O-2-6_R-178, MD-2_M-2_MI-2_O-2-7_R-179,
-            MD-2_M-2_MI-2_O-2-0_R-186, MD-2_M-2_MI-2_O-2-1_R-187, MD-2_M-2_MI-2_O-2-2_R-188,
-            MD-2_M-2_MI-2_O-2-3_R-189, MD-2_M-2_MI-3_O-2-4_R-176, MD-2_M-2_MI-3_O-2-5_R-177,
-            MD-2_M-2_MI-3_O-2-6_R-178, MD-2_M-2_MI-3_O-2-7_R-179, MD-2_M-2_MI-3_O-2-0_R-186,
-            MD-2_M-2_MI-3_O-2-1_R-187, MD-2_M-2_MI-3_O-2-2_R-188, MD-2_M-2_MI-3_O-2-3_R-189,
-            MD-2_M-2_MI-4_O-2-4_R-176, MD-2_M-2_MI-4_O-2-5_R-177, MD-2_M-2_MI-4_O-2-6_R-178,
-            MD-2_M-2_MI-4_O-2-7_R-179, MD-2_M-2_MI-4_O-2-0_R-186, MD-2_M-2_MI-4_O-2-1_R-187,
-            MD-2_M-2_MI-4_O-2-2_R-188, MD-2_M-2_MI-4_O-2-3_R-189, MD-2_M-2_MI-5_O-2-4_R-176,
-            MD-2_M-2_MI-5_O-2-5_R-177, MD-2_M-2_MI-5_O-2-6_R-178, MD-2_M-2_MI-5_O-2-7_R-179,
-            MD-2_M-2_MI-5_O-2-0_R-186, MD-2_M-2_MI-5_O-2-1_R-187, MD-2_M-2_MI-5_O-2-2_R-188,
-            MD-2_M-2_MI-5_O-2-3_R-189, MD-2_M-2_MI-6_O-2-4_R-176, MD-2_M-2_MI-6_O-2-5_R-177,
-            MD-2_M-2_MI-6_O-2-6_R-178, MD-2_M-2_MI-6_O-2-7_R-179, MD-2_M-2_MI-6_O-2-0_R-186,
-            MD-2_M-2_MI-6_O-2-1_R-187, MD-2_M-2_MI-6_O-2-2_R-188, MD-2_M-2_MI-6_O-2-3_R-189,
-            MD-2_M-2_MI-7_O-2-4_R-176, MD-2_M-2_MI-7_O-2-5_R-177, MD-2_M-2_MI-7_O-2-6_R-178,
-            MD-2_M-2_MI-7_O-2-7_R-179, MD-2_M-2_MI-7_O-2-0_R-186, MD-2_M-2_MI-7_O-2-1_R-187,
-            MD-2_M-2_MI-7_O-2-2_R-188, MD-2_M-2_MI-7_O-2-3_R-189, MD-2_M-2_MI-8_O-2-4_R-176,
-            MD-2_M-2_MI-8_O-2-5_R-177, MD-2_M-2_MI-8_O-2-6_R-178, MD-2_M-2_MI-8_O-2-7_R-179,
-            MD-2_M-2_MI-8_O-2-0_R-186, MD-2_M-2_MI-8_O-2-1_R-187, MD-2_M-2_MI-8_O-2-2_R-188,
-            MD-2_M-2_MI-8_O-2-3_R-189, MD-2_M-6_MI-1_O-2-4_R-176, MD-2_M-6_MI-1_O-2-5_R-177,
-            MD-2_M-6_MI-1_O-2-6_R-178, MD-2_M-6_MI-1_O-2-7_R-179, MD-2_M-6_MI-1_O-2-0_R-186,
-            MD-2_M-6_MI-1_O-2-1_R-187, MD-2_M-6_MI-1_O-2-2_R-188, MD-2_M-6_MI-1_O-2-3_R-189,
-            MD-2_M-6_MI-2_O-2-4_R-176, MD-2_M-6_MI-2_O-2-5_R-177, MD-2_M-6_MI-2_O-2-6_R-178,
-            MD-2_M-6_MI-2_O-2-7_R-179, MD-2_M-6_MI-2_O-2-0_R-186, MD-2_M-6_MI-2_O-2-1_R-187,
-            MD-2_M-6_MI-2_O-2-2_R-188, MD-2_M-6_MI-2_O-2-3_R-189, MD-2_M-6_MI-3_O-2-4_R-176,
-            MD-2_M-6_MI-3_O-2-5_R-177, MD-2_M-6_MI-3_O-2-6_R-178, MD-2_M-6_MI-3_O-2-7_R-179,
-            MD-2_M-6_MI-3_O-2-0_R-186, MD-2_M-6_MI-3_O-2-1_R-187, MD-2_M-6_MI-3_O-2-2_R-188,
-            MD-2_M-6_MI-3_O-2-3_R-189, MD-2_M-6_MI-4_O-2-4_R-176, MD-2_M-6_MI-4_O-2-5_R-177,
-            MD-2_M-6_MI-4_O-2-6_R-178, MD-2_M-6_MI-4_O-2-7_R-179, MD-2_M-6_MI-4_O-2-0_R-186,
-            MD-2_M-6_MI-4_O-2-1_R-187, MD-2_M-6_MI-4_O-2-2_R-188, MD-2_M-6_MI-4_O-2-3_R-189,
-            MD-2_M-6_MI-5_O-2-4_R-176, MD-2_M-6_MI-5_O-2-5_R-177, MD-2_M-6_MI-5_O-2-6_R-178,
-            MD-2_M-6_MI-5_O-2-7_R-179, MD-2_M-6_MI-5_O-2-0_R-186, MD-2_M-6_MI-5_O-2-1_R-187,
-            MD-2_M-6_MI-5_O-2-2_R-188, MD-2_M-6_MI-5_O-2-3_R-189, MD-2_M-6_MI-6_O-2-4_R-176,
-            MD-2_M-6_MI-6_O-2-5_R-177, MD-2_M-6_MI-6_O-2-6_R-178, MD-2_M-6_MI-6_O-2-7_R-179,
-            MD-2_M-6_MI-6_O-2-0_R-186, MD-2_M-6_MI-6_O-2-1_R-187, MD-2_M-6_MI-6_O-2-2_R-188,
-            MD-2_M-6_MI-6_O-2-3_R-189, MD-2_M-6_MI-7_O-2-4_R-176, MD-2_M-6_MI-7_O-2-5_R-177,
-            MD-2_M-6_MI-7_O-2-6_R-178, MD-2_M-6_MI-7_O-2-7_R-179, MD-2_M-6_MI-7_O-2-0_R-186,
-            MD-2_M-6_MI-7_O-2-1_R-187, MD-2_M-6_MI-7_O-2-2_R-188, MD-2_M-6_MI-7_O-2-3_R-189,
-            MD-2_M-6_MI-8_O-2-4_R-176, MD-2_M-6_MI-8_O-2-5_R-177, MD-2_M-6_MI-8_O-2-6_R-178,
-            MD-2_M-6_MI-8_O-2-7_R-179, MD-2_M-6_MI-8_O-2-0_R-186, MD-2_M-6_MI-8_O-2-1_R-187,
-            MD-2_M-6_MI-8_O-2-2_R-188, MD-2_M-6_MI-8_O-2-3_R-189, MD-2_M-7_MI-1_O-2-4_R-176,
-            MD-2_M-7_MI-1_O-2-5_R-177, MD-2_M-7_MI-1_O-2-6_R-178, MD-2_M-7_MI-1_O-2-7_R-179,
-            MD-2_M-7_MI-1_O-2-0_R-186, MD-2_M-7_MI-1_O-2-1_R-187, MD-2_M-7_MI-1_O-2-2_R-188,
-            MD-2_M-7_MI-1_O-2-3_R-189, MD-2_M-7_MI-2_O-2-4_R-176, MD-2_M-7_MI-2_O-2-5_R-177,
-            MD-2_M-7_MI-2_O-2-6_R-178, MD-2_M-7_MI-2_O-2-7_R-179, MD-2_M-7_MI-2_O-2-0_R-186,
-            MD-2_M-7_MI-2_O-2-1_R-187, MD-2_M-7_MI-2_O-2-2_R-188, MD-2_M-7_MI-2_O-2-3_R-189,
-            MD-2_M-7_MI-3_O-2-4_R-176, MD-2_M-7_MI-3_O-2-5_R-177, MD-2_M-7_MI-3_O-2-6_R-178,
-            MD-2_M-7_MI-3_O-2-7_R-179, MD-2_M-7_MI-3_O-2-0_R-186, MD-2_M-7_MI-3_O-2-1_R-187,
-            MD-2_M-7_MI-3_O-2-2_R-188, MD-2_M-7_MI-3_O-2-3_R-189, MD-2_M-7_MI-4_O-2-4_R-176,
-            MD-2_M-7_MI-4_O-2-5_R-177, MD-2_M-7_MI-4_O-2-6_R-178, MD-2_M-7_MI-4_O-2-7_R-179,
-            MD-2_M-7_MI-4_O-2-0_R-186, MD-2_M-7_MI-4_O-2-1_R-187, MD-2_M-7_MI-4_O-2-2_R-188,
-            MD-2_M-7_MI-4_O-2-3_R-189, MD-2_M-7_MI-5_O-2-4_R-176, MD-2_M-7_MI-5_O-2-5_R-177,
-            MD-2_M-7_MI-5_O-2-6_R-178, MD-2_M-7_MI-5_O-2-7_R-179, MD-2_M-7_MI-5_O-2-0_R-186,
-            MD-2_M-7_MI-5_O-2-1_R-187, MD-2_M-7_MI-5_O-2-2_R-188, MD-2_M-7_MI-5_O-2-3_R-189,
-            MD-2_M-7_MI-6_O-2-4_R-176, MD-2_M-7_MI-6_O-2-5_R-177, MD-2_M-7_MI-6_O-2-6_R-178,
-            MD-2_M-7_MI-6_O-2-7_R-179, MD-2_M-7_MI-6_O-2-0_R-186, MD-2_M-7_MI-6_O-2-1_R-187,
-            MD-2_M-7_MI-6_O-2-2_R-188, MD-2_M-7_MI-6_O-2-3_R-189, MD-2_M-7_MI-7_O-2-4_R-176,
-            MD-2_M-7_MI-7_O-2-5_R-177, MD-2_M-7_MI-7_O-2-6_R-178, MD-2_M-7_MI-7_O-2-7_R-179,
-            MD-2_M-7_MI-7_O-2-0_R-186, MD-2_M-7_MI-7_O-2-1_R-187, MD-2_M-7_MI-7_O-2-2_R-188,
-            MD-2_M-7_MI-7_O-2-3_R-189, MD-2_M-7_MI-8_O-2-4_R-176, MD-2_M-7_MI-8_O-2-5_R-177,
-            MD-2_M-7_MI-8_O-2-6_R-178, MD-2_M-7_MI-8_O-2-7_R-179, MD-2_M-7_MI-8_O-2-0_R-186,
-            MD-2_M-7_MI-8_O-2-1_R-187, MD-2_M-7_MI-8_O-2-2_R-188, MD-2_M-7_MI-8_O-2-3_R-189,
-            MD-2_M-8_MI-1_O-2-4_R-176, MD-2_M-8_MI-1_O-2-5_R-177, MD-2_M-8_MI-1_O-2-6_R-178,
-            MD-2_M-8_MI-1_O-2-7_R-179, MD-2_M-8_MI-1_O-2-0_R-186, MD-2_M-8_MI-1_O-2-1_R-187,
-            MD-2_M-8_MI-1_O-2-2_R-188, MD-2_M-8_MI-1_O-2-3_R-189, MD-2_M-8_MI-2_O-2-4_R-176,
-            MD-2_M-8_MI-2_O-2-5_R-177, MD-2_M-8_MI-2_O-2-6_R-178, MD-2_M-8_MI-2_O-2-7_R-179,
-            MD-2_M-8_MI-2_O-2-0_R-186, MD-2_M-8_MI-2_O-2-1_R-187, MD-2_M-8_MI-2_O-2-2_R-188,
-            MD-2_M-8_MI-2_O-2-3_R-189, MD-2_M-8_MI-3_O-2-4_R-176, MD-2_M-8_MI-3_O-2-5_R-177,
-            MD-2_M-8_MI-3_O-2-6_R-178, MD-2_M-8_MI-3_O-2-7_R-179, MD-2_M-8_MI-3_O-2-0_R-186,
-            MD-2_M-8_MI-3_O-2-1_R-187, MD-2_M-8_MI-3_O-2-2_R-188, MD-2_M-8_MI-3_O-2-3_R-189,
-            MD-2_M-8_MI-4_O-2-4_R-176, MD-2_M-8_MI-4_O-2-5_R-177, MD-2_M-8_MI-4_O-2-6_R-178,
-            MD-2_M-8_MI-4_O-2-7_R-179, MD-2_M-8_MI-4_O-2-0_R-186, MD-2_M-8_MI-4_O-2-1_R-187,
-            MD-2_M-8_MI-4_O-2-2_R-188, MD-2_M-8_MI-4_O-2-3_R-189, MD-2_M-8_MI-5_O-2-4_R-176,
-            MD-2_M-8_MI-5_O-2-5_R-177, MD-2_M-8_MI-5_O-2-6_R-178, MD-2_M-8_MI-5_O-2-7_R-179,
-            MD-2_M-8_MI-5_O-2-0_R-186, MD-2_M-8_MI-5_O-2-1_R-187, MD-2_M-8_MI-5_O-2-2_R-188,
-            MD-2_M-8_MI-5_O-2-3_R-189, MD-2_M-8_MI-6_O-2-4_R-176, MD-2_M-8_MI-6_O-2-5_R-177,
-            MD-2_M-8_MI-6_O-2-6_R-178, MD-2_M-8_MI-6_O-2-7_R-179, MD-2_M-8_MI-6_O-2-0_R-186,
-            MD-2_M-8_MI-6_O-2-1_R-187, MD-2_M-8_MI-6_O-2-2_R-188, MD-2_M-8_MI-6_O-2-3_R-189,
-            MD-2_M-8_MI-7_O-2-4_R-176, MD-2_M-8_MI-7_O-2-5_R-177, MD-2_M-8_MI-7_O-2-6_R-178,
-            MD-2_M-8_MI-7_O-2-7_R-179, MD-2_M-8_MI-7_O-2-0_R-186, MD-2_M-8_MI-7_O-2-1_R-187,
-            MD-2_M-8_MI-7_O-2-2_R-188, MD-2_M-8_MI-7_O-2-3_R-189, MD-2_M-8_MI-8_O-2-4_R-176,
-            MD-2_M-8_MI-8_O-2-5_R-177, MD-2_M-8_MI-8_O-2-6_R-178, MD-2_M-8_MI-8_O-2-7_R-179,
-            MD-2_M-8_MI-8_O-2-0_R-186, MD-2_M-8_MI-8_O-2-1_R-187, MD-2_M-8_MI-8_O-2-2_R-188,
-            MD-2_M-8_MI-8_O-2-3_R-189]
+      channel: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count: 8,
+              stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-8_MI-1,
+              count: 8, stride: [0, 0, 1]}], refs: [CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1]}
+      object-1: {slots: [{first: MD-2_M-2_MI-1, count: 8, stride: [0, 0, 1]}, {first: MD-2_M-6_MI-1, count:
+                8, stride: [0, 0, 1]}, {first: MD-2_M-7_MI-1, count: 8, stride: [0, 0, 1]}, {first:
+                MD-2_M-8_MI-1, count: 8, stride: [0, 0, 1]}], refs: [O-2-4_R-176, O-2-5_R-177, O-2-6_R-178,
+              O-2-7_R-179, O-2-0_R-186, O-2-1_R-187, O-2-2_R-188, O-2-3_R-189]}
   - module: mdt/glass-control
     alias: mdt/review-display-panel-4
     blocks: [display-panel-4]

@@ -57,22 +57,24 @@ includes:
     instances: "1..39"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-3, CH-3, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2,
-            CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3,
-        CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3]
+      channel:
+        - CH-2
+        - CH-3
+        - CH-3
+        - {first: CH-2, count: 12, stride: [0]}
+        - {first: CH-3, count: 24, stride: [0]}
       object: [O-74_R-256, O-84_R-368, O-94_R-464, O-74_R-264, O-74_R-270, O-76_R-276, O-79_R-320,
-            O-79_R-326, O-81_R-332, O-74_R-265, O-74_R-271, O-76_R-277, O-79_R-321, O-79_R-327,
-            O-81_R-333, O-84_R-374, O-84_R-380, O-86_R-386, O-84_R-375, O-84_R-381, O-86_R-387,
-            O-89_R-416, O-89_R-422, O-91_R-428, O-89_R-417, O-89_R-423, O-91_R-429, O-94_R-470,
-            O-94_R-476, O-96_R-482, O-94_R-471, O-94_R-477, O-96_R-483, O-99_R-512, O-99_R-518,
-            O-101_R-524, O-99_R-513, O-99_R-519, O-101_R-525]
+            O-79_R-326, O-81_R-332, O-74_R-265, O-74_R-271, O-76_R-277, O-79_R-321, O-79_R-327, O-81_R-333,
+            O-84_R-374, O-84_R-380, O-86_R-386, O-84_R-375, O-84_R-381, O-86_R-387, O-89_R-416, O-89_R-422,
+            O-91_R-428, O-89_R-417, O-89_R-423, O-91_R-429, O-94_R-470, O-94_R-476, O-96_R-482, O-94_R-471,
+            O-94_R-477, O-96_R-483, O-99_R-512, O-99_R-518, O-101_R-524, O-99_R-513, O-99_R-519, O-101_R-525]
   - module: mdt/room-climate
     alias: mdt/switch-2
     blocks: [switch-2]
     instances: "1..7"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3]
+      channel: &id001 [CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3]
       object-1: [O-74_R-257, O-84_R-369, O-94_R-465, O-84_R-392, O-89_R-434, O-94_R-488, O-99_R-530]
       object-2: [O-75_R-258, O-85_R-370, O-95_R-466, O-85_R-393, O-90_R-435, O-95_R-489, O-100_R-531]
   - module: mdt/room-climate
@@ -280,7 +282,7 @@ includes:
     instances: "1..7"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3]
+      channel: *id001
       object-1: [O-74_R-259, O-84_R-371, O-94_R-467, O-84_R-395, O-89_R-437, O-94_R-491, O-99_R-533]
       object-2: [O-75_R-260, O-85_R-372, O-95_R-468, O-85_R-396, O-90_R-438, O-95_R-492, O-100_R-534]
   - module: mdt/room-climate
@@ -289,26 +291,31 @@ includes:
     instances: "1..36"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-3, CH-3,
-            CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3,
-        CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3]
+      channel:
+        - {first: CH-2, count: 12, stride: [0]}
+        - {first: CH-3, count: 24, stride: [0]}
       object: [O-74_R-273, O-74_R-274, O-74_R-267, O-74_R-268, O-76_R-279, O-76_R-280, O-79_R-329,
-            O-79_R-330, O-79_R-323, O-79_R-324, O-81_R-335, O-81_R-336, O-84_R-383, O-84_R-384,
-            O-84_R-377, O-84_R-378, O-86_R-389, O-86_R-390, O-89_R-425, O-89_R-426, O-89_R-419,
-            O-89_R-420, O-91_R-431, O-91_R-432, O-94_R-479, O-94_R-480, O-94_R-473, O-94_R-474,
-            O-96_R-485, O-96_R-486, O-99_R-521, O-99_R-522, O-99_R-515, O-99_R-516, O-101_R-527,
-            O-101_R-528]
+            O-79_R-330, O-79_R-323, O-79_R-324, O-81_R-335, O-81_R-336, O-84_R-383, O-84_R-384, O-84_R-377,
+            O-84_R-378, O-86_R-389, O-86_R-390, O-89_R-425, O-89_R-426, O-89_R-419, O-89_R-420, O-91_R-431,
+            O-91_R-432, O-94_R-479, O-94_R-480, O-94_R-473, O-94_R-474, O-96_R-485, O-96_R-486, O-99_R-521,
+            O-99_R-522, O-99_R-515, O-99_R-516, O-101_R-527, O-101_R-528]
   - module: mdt/room-climate
     alias: mdt/scene-trigger
     blocks: [scene-trigger]
     instances: "1..18"
     addressing: name_template
     instance_bindings:
-      channel: [CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3,
-            CH-3, CH-3, CH-3, CH-3]
+      channel:
+        - CH-2
+        - CH-2
+        - CH-2
+        - CH-2
+        - CH-2
+        - CH-2
+        - {first: CH-3, count: 12, stride: [0]}
       object: [O-74_R-275, O-74_R-269, O-76_R-281, O-79_R-331, O-79_R-325, O-81_R-337, O-84_R-385,
-            O-84_R-379, O-86_R-391, O-89_R-427, O-89_R-421, O-91_R-433, O-94_R-481, O-94_R-475,
-            O-96_R-487, O-99_R-523, O-99_R-517, O-101_R-529]
+            O-84_R-379, O-86_R-391, O-89_R-427, O-89_R-421, O-91_R-433, O-94_R-481, O-94_R-475, O-96_R-487,
+            O-99_R-523, O-99_R-517, O-101_R-529]
   - module: mdt/room-climate
     alias: mdt/switch-status
     blocks: [switch-status]
@@ -408,12 +415,11 @@ includes:
     instances: "1..22"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-2,
-            CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2]
-      object: [O-28_R-99, O-29_R-117, O-37_R-197, O-37_R-198, O-78_R-263, O-78_R-295, O-83_R-351,
-            O-88_R-373, O-88_R-399, O-93_R-441, O-98_R-469, O-103_R-537, O-98_R-495, O-78_R-296,
-            O-78_R-297, O-78_R-298, O-78_R-299, O-83_R-352, O-83_R-353, O-83_R-354, O-83_R-355,
-            O-104_R-641]
+      channel: [CH-1, CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-3, CH-3, CH-3, CH-2, CH-2,
+            CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2]
+      object: [O-28_R-99, O-29_R-117, O-37_R-197, O-37_R-198, O-78_R-263, O-78_R-295, O-83_R-351, O-88_R-373,
+        O-88_R-399, O-93_R-441, O-98_R-469, O-103_R-537, O-98_R-495, O-78_R-296, O-78_R-297, O-78_R-298,
+            O-78_R-299, O-83_R-352, O-83_R-353, O-83_R-354, O-83_R-355, O-104_R-641]
   - module: mdt/room-climate
     alias: mdt/frost-heat-protection-mode-input
     blocks: [frost-heat-protection-mode-input]
