@@ -1,10 +1,13 @@
+from __future__ import annotations
+
 import json
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Generator, Iterator
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
+from functools import partial
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from typing import IO, Literal, cast
@@ -12,6 +15,7 @@ from zipfile import ZipFile
 
 from lxml import etree
 
+from kds.activation import Activation, combine, negate
 from kds.appdata import (
   AppId,
   ApplicationData,
@@ -341,9 +345,20 @@ def _qualified(identifier: str, prefix: str, definition: str) -> str:
   return f"{prefix}_{module_element_id(identifier.removeprefix(definition))}"
 
 
-def _with_module_instances(app: ApplicationData, records: _Records) -> ApplicationData:
+def _with_module_instances(
+  app: ApplicationData, records: _Records, layouts: dict[str, list[_DynamicNode]]
+) -> ApplicationData:
+  active_paths: dict[str, list[Activation]] = defaultdict(list)
+
+  def activation() -> dict[str, Activation]:
+    return {ref: combine("any", paths) for ref, paths in active_paths.items()}
+
+  layout_guards = {owner: _layout_guards(tree) for owner, tree in layouts.items()}
+  root_refs, _ = layout_guards.get("", ({}, {}))
+  for identifier, condition in root_refs.items():
+    active_paths[identifier].append(condition)
   if not records.instances:
-    return app
+    return replace(app, activation=activation())
   app_id = app.app_id
   instantiated = {
     relative_id(item.definition, app_id)
@@ -393,6 +408,7 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
     enclosing_channel: str | None = None,
     enclosing_arguments: dict[str, int | None] | None = None,
     repeat_path: tuple[int, ...] = (),
+    inherited_guard: Activation = True,
   ) -> None:
     instance_id = module_element_id(relative_id(instance.id, app_id))
     if instance.skipped is not None or instance.definition is None:
@@ -403,6 +419,17 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
       warnings.append(f"Module {instance_id} omitted: missing ModuleDef {module}")
       return
     ancestors = enclosing_prefixes or {}
+    owner = relative_id(instance.owner, app_id) if instance.owner is not None else ""
+    _, parent_placements = layout_guards.get(owner, ({}, {}))
+    placement = parent_placements.get(relative_id(instance.id, app_id), False)
+
+    def qualify(ref: str, prefixes: dict[str, str]) -> str:
+      ref_owner = owner_of(ref)
+      if ref_owner in prefixes:
+        return _qualified(ref, prefixes[ref_owner], ref_owner.partition("_")[0] + "_")
+      return ref
+
+    placement = _bind_activation(placement, lambda ref: qualify(ref, ancestors))
     limit = _repeat_limit(instance.repeat, parameter_refs)
     if limit is None:
       warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
@@ -457,6 +484,14 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
         for channel in template.channels
       )
       prefixes = ancestors | {module: prefix}
+      repeat_guard: Activation = True
+      if instance.repeat is not None and (count_ref := instance.repeat.get("ParameterRefId")):
+        repeat_guard = ("at_least", qualify(relative_id(count_ref, app_id), ancestors), ordinal)
+      guard = combine("all", (inherited_guard, placement, repeat_guard))
+      local_refs, _ = layout_guards.get(module, ({}, {}))
+      for identifier, condition in local_refs.items():
+        local_guard = _bind_activation(condition, partial(qualify, prefixes=prefixes))
+        active_paths[qualify(identifier, prefixes)].append(combine("all", (guard, local_guard)))
       for obj, number in instance_objects:
         channel = obj.channel
         if channel is not None and (owner := owner_of(channel)) in prefixes:
@@ -479,7 +514,7 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
         for param in template.parameters
       )
       for child in placements[instance.definition]:
-        project(child, prefix, prefixes, parent, arguments, (*path, 1))
+        project(child, prefix, prefixes, parent, arguments, (*path, 1), guard)
 
   for instance in placements[None]:
     project(instance)
@@ -492,6 +527,7 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
     warnings=tuple(warnings),
     module_instances=tuple(instances),
     module_templates=templates,
+    activation=activation(),
   )
 
 
@@ -526,7 +562,8 @@ def read_application(
     com_objects=tuple(_objects(records, app, labels)),
     parameters=tuple(_parameters(records, app, labels)),
   )
-  return _with_module_instances(application, records)
+  layouts, digest = _activation_facts(path, application)
+  return _with_module_instances(replace(application, activation_sha256=digest), records, layouts)
 
 
 def report_application_warnings(app: ApplicationData) -> None:
@@ -552,12 +589,15 @@ _DYNAMIC_ATTRIBUTES = {
   "ModuleDefRefId",
   "Number",
   "IsDefault",
+  "default",
 }
-_DYNAMIC_LAYOUT = {"dynamic", "channelindependentblock", "parameterblock", "parameterseparator"}
+_DYNAMIC_LAYOUT = {"dynamic", "channelindependentblock", "parameterseparator"}
 type _DynamicNode = tuple[str, dict[str, str], list[_DynamicNode]]
 
 
-def activation_digest(path: Path, app: ApplicationData) -> str:
+def _activation_facts(
+  path: Path, app: ApplicationData
+) -> tuple[dict[str, list[_DynamicNode]], str]:
   with _application_stream(path, app.app_id.full) as stream:
     parser = etree.XMLParser(
       resolve_entities=False, no_network=True, remove_comments=True, remove_pis=True
@@ -618,5 +658,90 @@ def activation_digest(path: Path, app: ApplicationData) -> str:
     for point in app.com_objects
     if point.dpt is None
   )
-  serialized = json.dumps([1, layouts, defaults, sizes], sort_keys=True, separators=(",", ":"))
-  return sha256(serialized.encode()).hexdigest()
+  serialized = json.dumps([2, layouts, defaults, sizes], sort_keys=True, separators=(",", ":"))
+  return dict(layouts), sha256(serialized.encode()).hexdigest()
+
+
+def _branch_test(ref: str, test: str) -> Activation:
+  match = re.fullmatch(r"(<=|>=|!=|=|<|>)\s*([+-]?(?:0[xX][0-9a-fA-F]+|\d+))", test)
+  if match is None:
+    try:
+      return "in", ref, tuple(sorted({_number(part) for part in test.split()}))
+    except ValueError as error:
+      raise ValueError(f"Unsupported ETS choose test for {ref}: {test!r}") from error
+  operator, raw = match.groups()
+  value = _number(raw)
+  match operator:
+    case "=":
+      return "in", ref, (value,)
+    case "!=":
+      return "not_in", ref, (value,)
+    case "<":
+      return "below", ref, value
+    case "<=":
+      return "below", ref, value + 1
+    case ">":
+      return "at_least", ref, value + 1
+    case _:
+      return "at_least", ref, value
+
+
+def _layout_guards(
+  tree: list[_DynamicNode],
+) -> tuple[dict[str, Activation], dict[str, Activation]]:
+  refs: dict[str, list[Activation]] = defaultdict(list)
+  modules: dict[str, list[Activation]] = defaultdict(list)
+
+  def walk(nodes: list[_DynamicNode], guard: Activation, repeat: Activation = True) -> None:
+    for tag, attrs, children in nodes:
+      if tag == "choose":
+        selector = attrs.get("ParamRefId") or attrs["ParameterRefId"]
+        tested = [
+          (_branch_test(selector, branch["test"]), body)
+          for name, branch, body in children
+          if name == "when" and "test" in branch
+        ]
+        for condition, body in tested:
+          walk(body, combine("all", (guard, condition)), repeat)
+        default = combine("all", (negate(condition) for condition, _ in tested))
+        for name, branch, body in children:
+          if name == "when" and "test" not in branch:
+            walk(body, combine("all", (guard, default)), repeat)
+      elif tag == "repeat":
+        if ref := attrs.get("ParameterRefId"):
+          count: Activation = ("at_least", ref, 1)
+        else:
+          count = _number(attrs.get("Count", "0")) >= 1
+        walk(children, guard, combine("all", (repeat, count)))
+      elif tag == "module":
+        if identifier := attrs.get("Id"):
+          modules[identifier].append(guard)
+      else:
+        identifier = (
+          attrs.get("RefId")
+          if tag in {"comobjectrefref", "parameterrefref"}
+          else attrs.get("ParamRefId")
+          if tag == "parameterblock"
+          else None
+        )
+        if identifier is not None:
+          refs[identifier].append(combine("all", (guard, repeat)))
+        walk(children, guard, repeat)
+
+  walk(tree, True)
+  return (
+    {ref: combine("any", paths) for ref, paths in refs.items()},
+    {module: combine("any", paths) for module, paths in modules.items()},
+  )
+
+
+def _bind_activation(condition: Activation, qualify: Callable[[str], str]) -> Activation:
+  match condition:
+    case bool():
+      return condition
+    case ("all" | "any" as op, terms):
+      return combine(op, (_bind_activation(term, qualify) for term in terms))
+    case ("in" | "not_in" as op, ref, values):
+      return op, qualify(ref), values
+    case ("at_least" | "below" as op, ref, value):
+      return op, qualify(ref), value

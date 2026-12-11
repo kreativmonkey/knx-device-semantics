@@ -21,7 +21,6 @@ from kds.fingerprint import (
 )
 from kds.model import ApplicationFile, BuildCompatibility
 from kds.source import (
-  activation_digest,
   list_applications,
   read_application,
   report_application_warnings,
@@ -96,9 +95,9 @@ def _run(args: Namespace) -> int:
         canonical = read_application(canonical_source, fingerprint.application_id)
         proof = compare_builds(
           canonical,
-          activation_digest(canonical_source, canonical),
+          canonical.activation_sha256,
           app,
-          activation_digest(source, app),
+          app.activation_sha256,
           root,
           target_variant,
         )
@@ -111,7 +110,7 @@ def _run(args: Namespace) -> int:
             root,
             target_variant,
             compatible_builds=proofs,
-            activation_sha256=activation_digest(source, app) if app.app_id.hash in proofs else None,
+            activation_sha256=app.activation_sha256 if app.app_id.hash in proofs else None,
           )
         )
       else:

@@ -16,6 +16,7 @@ from typing import IO, Any, Literal, cast
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 
+from kds.activation import ActivationTable
 from kds.appdata import (
   AppId,
   ApplicationData,
@@ -71,6 +72,7 @@ class Fingerprint(BaseModel):
   module_defs: list[_Record]
   com_objects: list[ComObjectFingerprint]
   parameters: list[ParameterFingerprint]
+  activation: ActivationTable | None = None
   _sha256: str | None = PrivateAttr(default=None)
   _templates: dict[str, dict[str, tuple[str, ...]]] = PrivateAttr(default_factory=dict)
 
@@ -245,6 +247,11 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     "com_object_series": object_series,
     "parameters": parameters,
     "parameter_series": parameter_series,
+    **(
+      {"activation": ActivationTable.from_refs(app.activation).model_dump(mode="json")}
+      if app.activation is not None
+      else {}
+    ),
   }
 
 
@@ -360,9 +367,9 @@ def check_fingerprint(
 
 def compare_builds(
   canonical: ApplicationData,
-  canonical_activation: str,
+  canonical_activation: str | None,
   alternate: ApplicationData,
-  alternate_activation: str,
+  alternate_activation: str | None,
   root: Path,
   variant: str,
 ) -> BuildCompatibility:
@@ -371,10 +378,10 @@ def compare_builds(
   if stored != _fingerprint_bytes(canonical):
     raise ValueError(f"{path} differs from the canonical ETS source")
   fingerprint = _read_fingerprint(path, stored)
+  if canonical_activation is None or canonical_activation != alternate_activation:
+    raise ValueError("The normalized activation facts differ between builds")
   if not _matching_build_records(alternate, fingerprint):
     raise ValueError("The expanded fingerprint records differ between builds")
-  if canonical_activation != alternate_activation:
-    raise ValueError("The normalized activation facts differ between builds")
   return BuildCompatibility(
     fingerprint_sha256=sha256(stored).hexdigest(), activation_sha256=canonical_activation
   )
@@ -382,6 +389,8 @@ def compare_builds(
 
 def _expand_fingerprint(data: Row) -> Fingerprint:
   metadata = data.copy()
+  if (activation := metadata.get("activation")) is not None:
+    metadata["activation"] = ActivationTable.model_validate_json(json.dumps(activation))
   modules = metadata.pop("module_defs")
   instances = metadata.pop("module_instances")
   enums = metadata.pop("enum_values")

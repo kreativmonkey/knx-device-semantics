@@ -2,6 +2,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
+from kds.activation import Activation
+
 _APP_ID = re.compile(
   r"(M-[0-9A-F]{4})_A-([0-9A-F]{4})-([0-9A-F]{2})-([0-9A-F]{4})(?:-([A-Z0-9]+))?"
 )
@@ -104,3 +106,5 @@ class ApplicationData:
   warnings: tuple[str, ...] = ()
   module_instances: tuple[ModuleInstanceInfo, ...] = ()
   module_templates: dict[str, ModuleTemplate] = field(default_factory=dict[str, ModuleTemplate])
+  activation: dict[str, Activation] | None = None
+  activation_sha256: str | None = None
