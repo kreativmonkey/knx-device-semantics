@@ -1,7 +1,9 @@
+from collections import defaultdict
 from collections.abc import Iterator
+from math import ceil, floor
 from pathlib import Path
 
-from kds.fingerprint import Fingerprint
+from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
 from kds.validate.rules_refs import allowed_value
@@ -108,10 +110,42 @@ def _property_setting(
   return matches.pop()
 
 
-def _condition(condition: Condition, settings: dict[str, int]) -> bool:
-  if condition.param not in settings:
-    return False
-  value = settings[condition.param]
+def _possible(
+  domains: list[ParameterFingerprint],
+  conditions: list[Condition],
+  upper_bound: int | None = None,
+) -> bool:
+  candidates: set[int] | None = None
+  excluded: set[int] = set()
+  lower = max(
+    (ceil(record.minimum) for record in domains if record.minimum is not None), default=None
+  )
+  upper = min(
+    (floor(record.maximum) for record in domains if record.maximum is not None), default=None
+  )
+  if upper_bound is not None:
+    upper = upper_bound if upper is None else min(upper, upper_bound)
+  allowed = [record.values for record in domains if record.values is not None]
+  for condition in conditions:
+    if condition.in_ is not None:
+      allowed.append(condition.in_)
+    elif condition.at_least is not None:
+      lower = condition.at_least if lower is None else max(lower, condition.at_least)
+    else:
+      excluded.update(condition.not_in or [])
+  for values in allowed:
+    candidates = set(values) if candidates is None else candidates.intersection(values)
+  if candidates is not None:
+    return any(
+      (lower is None or value >= lower) and (upper is None or value <= upper)
+      for value in candidates - excluded
+    )
+  if lower is None or upper is None:
+    return True
+  return upper - lower + 1 > sum(lower <= value <= upper for value in excluded)
+
+
+def _condition(condition: Condition, value: int) -> bool:
   if condition.in_ is not None:
     return value in condition.in_
   if condition.at_least is not None:
@@ -119,21 +153,26 @@ def _condition(condition: Condition, settings: dict[str, int]) -> bool:
   return value not in (condition.not_in or [])
 
 
-def _satisfied(when: When, settings: dict[str, int], prerequisites: list[Condition]) -> bool:
+def _satisfied(
+  when: When,
+  settings: dict[str, int],
+  prerequisites: dict[str, list[Condition]],
+  fp: Fingerprint,
+) -> bool:
   def guaranteed(condition: Condition) -> bool:
-    if condition.param in settings:
-      return _condition(condition, settings)
-    return any(
-      prerequisite.param == condition.param
-      and (
-        prerequisite == condition
-        or (
-          prerequisite.in_
-          and all(_condition(condition, {condition.param: value}) for value in prerequisite.in_)
-        )
-      )
-      for prerequisite in prerequisites
-    )
+    record = fp.param_by_id.get(condition.param)
+    if record is None:
+      return False
+    native = record.parameter
+    if native in settings:
+      return _condition(condition, settings[native])
+    if not (clauses := prerequisites.get(native)):
+      return False
+    domains = [record, *(fp.param_by_id[clause.param] for clause in clauses)]
+    if condition.at_least is not None:
+      return not _possible(domains, clauses, upper_bound=condition.at_least - 1)
+    opposite = Condition(param=condition.param, not_in=condition.in_, **{"in": condition.not_in})
+    return not _possible(domains, [*clauses, opposite])
 
   if when.all is not None:
     return all(guaranteed(condition) for condition in when.all)
@@ -176,14 +215,16 @@ def profile_settings(
         f"{key}.value",
         f"Value {value} is outside the domain of {param} in version {fp.version}",
       )
-    elif param in values and values[param] != value:
+    elif record.parameter in values and values[record.parameter] != value:
       yield Finding("R06", "error", file, key, f"Conflicting settings for {param}")
     else:
-      values[param] = value
+      values[record.parameter] = value
 
+  prerequisite_groups: dict[str, list[Condition]] = defaultdict(list)
   for i, condition in enumerate(profile.prerequisites):
     key = f"{path}.prerequisites[{i}]"
-    if condition.param not in fp.param_by_id:
+    record = fp.param_by_id.get(condition.param)
+    if record is None:
       yield Finding(
         "R02",
         "error",
@@ -191,13 +232,26 @@ def profile_settings(
         f"{key}.param",
         f"Unknown prerequisite parameter {condition.param} in version {fp.version}",
       )
-    elif condition.param in values and not _condition(condition, values):
+    else:
+      prerequisite_groups[record.parameter].append(condition)
+      if record.parameter in values and not _condition(condition, values[record.parameter]):
+        yield Finding(
+          "R08", "error", file, key, f"Profile setting contradicts prerequisite {condition.param}"
+        )
+
+  for native, clauses in prerequisite_groups.items():
+    if not _possible([fp.param_by_id[clause.param] for clause in clauses], clauses):
       yield Finding(
-        "R08", "error", file, key, f"Profile setting contradicts prerequisite {condition.param}"
+        "R08",
+        "error",
+        file,
+        f"{path}.prerequisites",
+        f"Prerequisites have no possible value for {native} in version {fp.version}",
       )
+      return
 
   for block in provided:
-    if block.when is not None and not _satisfied(block.when, values, profile.prerequisites):
+    if block.when is not None and not _satisfied(block.when, values, prerequisite_groups, fp):
       yield Finding(
         "R08",
         "error",
