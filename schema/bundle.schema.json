@@ -90,6 +90,10 @@
       "title": "Block",
       "type": "object"
     },
+    "BuildHash": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
     "BundleApplication": {
       "additionalProperties": false,
       "properties": {
@@ -109,9 +113,14 @@
           "type": "string"
         },
         "hash": {
-          "pattern": "^[0-9A-F]{4}$",
-          "title": "Hash",
-          "type": "string"
+          "$ref": "#/$defs/BuildHash"
+        },
+        "compatible_build_hashes": {
+          "items": {
+            "$ref": "#/$defs/BuildHash"
+          },
+          "title": "Compatible Build Hashes",
+          "type": "array"
         },
         "name": {
           "title": "Name",
@@ -1283,7 +1292,7 @@
   "additionalProperties": false,
   "properties": {
     "bundle_version": {
-      "const": "1.0.0",
+      "const": "1.1.0",
       "title": "Bundle Version",
       "type": "string"
     },

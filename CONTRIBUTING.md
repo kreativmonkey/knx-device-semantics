@@ -50,3 +50,9 @@ Validate both versions with the shared YAML and retain the new version only if v
 Use `gzip -dc` to inspect a fingerprint.
 With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
 [Firmware instructions](AGENTS.md#extend-firmware-coverage)
+
+For a second build with the same version, keep the canonical fingerprint. Add the
+second build hash under that version in `compatible_build_hashes` in `application.yaml`.
+Run `kds fingerprint --check` with the second build's archive and application ID.
+Keep the hash only if the check confirms that the expanded fingerprints agree.
+Recheck the compatible builds when the canonical fingerprint changes.

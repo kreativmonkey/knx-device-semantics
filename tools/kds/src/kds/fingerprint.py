@@ -4,6 +4,8 @@ import os
 import re
 import zlib
 from collections import defaultdict
+from collections.abc import Collection
+from dataclasses import replace
 from functools import cached_property
 from io import BytesIO, TextIOWrapper
 from itertools import pairwise
@@ -13,7 +15,14 @@ from typing import IO, Any, Literal, cast
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 
-from kds.appdata import AppId, ApplicationData, ComObjectInfo, ParameterInfo, module_element_id
+from kds.appdata import (
+  AppId,
+  ApplicationData,
+  ComObjectInfo,
+  ParameterInfo,
+  module_element_id,
+  parse_app_id,
+)
 from kds.series import Row, compact_series, expand_series
 
 _VARIANT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -281,13 +290,27 @@ def _write_gzip(stream: IO[bytes], data: dict[str, Any]) -> None:
     _write_compact(text, data)
 
 
-def check_fingerprint(app: ApplicationData, root: Path, variant: str) -> Path:
+def check_fingerprint(
+  app: ApplicationData, root: Path, variant: str, *, compatible_build_hashes: Collection[str] = ()
+) -> Path:
   path = fingerprint_path(root, app.app_id, variant)
+  data = make_fingerprint(app)
   buffer = BytesIO()
-  _write_gzip(buffer, make_fingerprint(app))
-  if path.read_bytes() != buffer.getvalue():
-    raise ValueError(f"{path} differs from the generated fingerprint")
-  return path
+  _write_gzip(buffer, data)
+  if path.read_bytes() == buffer.getvalue():
+    return path
+  if app.app_id.hash in compatible_build_hashes:
+    canonical = load_fingerprint(path)
+    canonical_id = parse_app_id(canonical.application_id)
+    if canonical.hash != app.app_id.hash and canonical_id == replace(
+      app.app_id, hash=canonical.hash, suffix=canonical_id.suffix
+    ):
+      ignore = {"application_id", "hash"}
+      if canonical.model_dump(exclude=ignore) == _expand_fingerprint(data).model_dump(
+        exclude=ignore
+      ):
+        return path
+  raise ValueError(f"{path} differs from the generated fingerprint")
 
 
 def _expand_fingerprint(data: Row) -> Fingerprint:

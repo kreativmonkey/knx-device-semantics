@@ -21,6 +21,7 @@ def test_bundle_matches_schema(
   assert main(["vocab", "update", str(_MASTER)]) == 0
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
     file.write(
+      'compatible_build_hashes: {"10": ["EEEE"]}\n'
       'includes: [{module: example/button, instances: "1..2", addressing: name_template}]\n'
     )
   module = tmp_path / "modules/example/button"
@@ -41,7 +42,7 @@ def test_bundle_matches_schema(
   schema = json.loads((_ROOT / "schema/bundle.schema.json").read_text(encoding="utf-8"))
   Draft202012Validator.check_schema(schema)
   Draft202012Validator(schema).validate(document)  # pyright: ignore[reportUnknownMemberType]
-  assert document["bundle_version"] == "1.0.0"
+  assert document["bundle_version"] == "1.1.0"
   assert document["data_version"] == "2026.12.10"
   assert len(document["vocabulary"]["standard"]["datapoint_roles"]) == 3
   application = document["applications"][0]
@@ -54,6 +55,8 @@ def test_bundle_matches_schema(
     "0001",
     "10",
   )
+  assert application["hash"] == "ABCD"
+  assert application["compatible_build_hashes"] == ["EEEE"]
   first, second = application["blocks"]
   assert first["id"] == "example/button#1/button-1"
   assert first["source"] == "https://example.com/manual"
@@ -61,6 +64,24 @@ def test_bundle_matches_schema(
   assert second["datapoints"][0]["com_object"] == "O-12_R-1"
   assert first["when"]["all"][0]["in"] == [1]
   assert first["parameters"][0]["map"] == {"1": 20}
+
+
+@pytest.mark.parametrize(
+  ("aliases", "rule"),
+  [
+    ('{"11": ["EEEE"]}', "R03"),
+    ('{"10": ["ABCD"]}', "R15"),
+    ('{"10": ["EEEE", "EEEE"]}', "R15"),
+  ],
+)
+def test_invalid_compatible_builds_prevent_bundle(
+  tmp_path: Path, application_xml: Path, aliases: str, rule: str
+) -> None:
+  app_dir = scaffold(read_application(application_xml), tmp_path, "example")
+  with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
+    file.write(f"compatible_build_hashes: {aliases}\n")
+  with pytest.raises(ValueError, match=rf"compatible_build_hashes.*{rule}"):
+    build_bundle(tmp_path, "2026.12.10")
 
 
 def test_build_refuses_invalid_repo(
