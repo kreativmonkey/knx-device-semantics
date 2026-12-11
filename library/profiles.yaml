@@ -45,3 +45,75 @@ profile_types:
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
         roles: [DR-1]
+  - id: input.light-dim
+    title: Switch and dim a light
+    description: Configure an input to send switching and relative dimming commands.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles: [DR-1, DR-3]
+  - id: input.light-level
+    title: Send an absolute lighting level
+    description: Configure a sensor to send an absolute dimming command.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles: [DR-14]
+  - id: input.blind
+    title: Move and stop a blind from an input
+    description: Configure an input to send movement and step or stop commands.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5, DR-6]
+  - id: sensor.analog-voltage
+    title: Measure an analog voltage
+    description: Reports voltage measured at an analog input.
+    requires:
+      - block: XFB-AnalogInput
+        roles: [XDR-MeasuredSignalVoltage]
+  - id: sensor.analog-current
+    title: Measure an analog current
+    description: Reports current measured at an analog input.
+    requires:
+      - block: XFB-AnalogInput
+        roles: [XDR-MeasuredSignalCurrent]
+  - id: actuator.analog-level
+    title: Set an analog output level
+    description: Sets and reports the analog output level as a percentage.
+    requires:
+      - block: XFB-AnalogOutput
+        roles: [XDR-AnalogOutputRatioCommand]
+      - block: XFB-AnalogOutput
+        roles: [XDR-AnalogOutputRatioStatus]
+  - id: schedule.shade
+    title: Move a shade on a schedule
+    description: Sends scheduled movement commands to a blind or shutter.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5]
+  - id: schedule.scene
+    title: Send a scene on a schedule
+    description: Sends configured scenes at the user's scheduled times.
+    requires:
+      - block: XFB-SceneSender
+        roles: [XDR-SceneTrigger]
+  - id: logic.timed-switch
+    title: Send timed switching commands
+    description: Configures a timer to send binary switching commands.
+    requires:
+      - block: FB-Light.20Switching.20Sensor.20Basic
+        roles: [DR-1]
+  - id: gateway.diagnostics
+    title: Report gateway diagnostics
+    description: Exposes a communication error indication and text diagnostics.
+    requires:
+      - block: XFB-DeviceDiagnostics
+        roles: [XDR-CommunicationError]
+      - block: XFB-DeviceDiagnostics
+        roles: [XDR-DiagnosticText]
+  - id: monitor.binary-device
+    title: Monitor a binary group address
+    description: Actively checks a binary group address and reports a supervision alarm.
+    requires:
+      - block: XFB-DeviceSupervision
+        roles: [XDR-SupervisedValue]
+      - block: XFB-DeviceSupervision
+        roles: [XDR-SupervisionAlarm]
