@@ -74,6 +74,10 @@ tuples. Expanded IDs and module scopes follow the shared modules. The pilot adde
 8,014 block instances and 14 presets. A separate satisfiability check found an
 ETS configuration for each of the 15,827 pilot block instances.
 
+An assignment-path review identified 496 presets in `0090`, `0091` and `04C1`
+where changing the button orientation can make ETS rewrite a selector from the
+preset. These presets check the matching orientation before applying their writes.
+
 Both versions of `018A` cover 14 features. The integrated-proximity feature records
 `not_present` for the glass hardware. The common ETS program also serves the
 Smart 86, whose integrated sensor is documented separately. The glass panel's
