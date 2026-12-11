@@ -1,3 +1,4 @@
+import re
 from typing import Annotated, Literal, Self
 
 from pydantic import (
@@ -262,15 +263,33 @@ class ExtensionsFile(_SourceModel):
 type _DptSubtype = Annotated[str, StringConstraints(pattern=r"^DPST-[0-9]+-[0-9]+$")]
 
 
+type _ScopePath = Annotated[
+  str,
+  StringConstraints(
+    pattern=r"^(?:devices|examples|modules)/[^/#]+/[^/#]+/semantics\.yaml(?:#[^#]+)?$"
+  ),
+]
 type _ScopedRefs = Annotated[list[_Text], Field(min_length=1)]
 
 
 class DptEquivalence(_SourceModel):
   role: _Text
   dpts: list[_DptSubtype] = Field(min_length=1)
-  contexts: dict[_Text, _ScopedRefs] = Field(min_length=1)
+  contexts: dict[_ScopePath, _ScopedRefs] = Field(min_length=1)
   rationale: _Text
   source: HttpUrl
+
+  @field_validator("contexts")
+  @classmethod
+  def check_ref_patterns(cls, contexts: dict[str, list[str]]) -> dict[str, list[str]]:
+    for refs in contexts.values():
+      for ref in refs:
+        if ref.startswith("pattern:"):
+          try:
+            re.compile(ref.removeprefix("pattern:"))
+          except re.error as error:
+            raise ValueError(f"Invalid DPT equivalence ref pattern {ref!r}: {error}") from error
+    return contexts
 
 
 class DptEquivalencesFile(_SourceModel):

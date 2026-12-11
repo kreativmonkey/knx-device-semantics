@@ -20,7 +20,7 @@
           },
           "minProperties": 1,
           "propertyNames": {
-            "$ref": "#/$defs/_Text"
+            "$ref": "#/$defs/_ScopePath"
           },
           "title": "Contexts",
           "type": "object"
@@ -48,6 +48,10 @@
     },
     "_DptSubtype": {
       "pattern": "^DPST-[0-9]+-[0-9]+$",
+      "type": "string"
+    },
+    "_ScopePath": {
+      "pattern": "^(?:devices|examples|modules)/[^/#]+/[^/#]+/semantics\\.yaml(?:#[^#]+)?$",
       "type": "string"
     },
     "_ScopedRefs": {

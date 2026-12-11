@@ -4,6 +4,7 @@ import pytest
 
 from kds.expand import expand_application
 from kds.repo import Repo, load_repo
+from kds.validate.rules_refs import block_fingerprint
 
 _ROOT = Path(__file__).parents[3]
 
@@ -47,3 +48,60 @@ def test_legacy_temperature_humidity_version_reuses_current_variant(mdt_repo: Re
   coupler = mdt_repo.applications[devices / "0035-line-coupler"]
   assert coupler.application.versions == ["30", "31"]
   assert not list(devices.glob("*-archive"))
+
+
+def test_rf_rocker_equivalence_checks_the_actual_stop_reference(mdt_repo: Repo) -> None:
+  entry = mdt_repo.applications[_ROOT / "devices/M-0083/00C9-rf-gta8"]
+  expanded = expand_application(mdt_repo, entry, "11")
+  fingerprint = entry.fingerprints["11"]
+  blocks = {block.id: block for block in expanded.blocks}
+  blind = blocks["mdt/rf-button-rocker#1/blind"]
+  switch = blocks["mdt/rf-button-rocker#1/switch"]
+  move, stop = blind.datapoints
+  (switch_point,) = switch.datapoints
+  assert (stop.com_object, switch_point.com_object) == ("O-1_R-10001", "O-0_R-38")
+  assert fingerprint.ko_by_id[stop.com_object].dpt == "DPST-1-1"
+  assert fingerprint.ko_by_id[switch_point.com_object].dpt == "DPST-1-1"
+
+  file, path = expanded.block_origins[expanded.blocks.index(blind)]
+  assert list(block_fingerprint(blind, fingerprint, mdt_repo.vocab, file, path)) == []
+  wrong_stop = stop.model_copy(update={"com_object": switch_point.com_object})
+  wrong_blind = blind.model_copy(update={"datapoints": [move, wrong_stop]})
+  (finding,) = block_fingerprint(wrong_blind, fingerprint, mdt_repo.vocab, file, path)
+  assert (finding.rule, finding.severity, finding.yaml_path) == (
+    "R05",
+    "warning",
+    f"{path}.datapoints[1].com_object",
+  )
+
+
+def test_virtual_button_binary_blind_refs_are_scoped_to_the_module(mdt_repo: Repo) -> None:
+  entry = mdt_repo.applications[_ROOT / "devices/M-00FA/A012-raumcontroller"]
+  expanded = expand_application(mdt_repo, entry, "55")
+  blind = next(block for block in expanded.blocks if block.id == "openknx/virtual-button#1/blind")
+  fingerprint = entry.fingerprints["55"]
+  assert [point.role for point in blind.datapoints] == ["DR-5", "DR-6"]
+  assert {fingerprint.ko_by_id[point.com_object].dpt for point in blind.datapoints} == {"DPST-1-1"}
+  file, path = expanded.block_origins[expanded.blocks.index(blind)]
+  assert list(block_fingerprint(blind, fingerprint, mdt_repo.vocab, file, path)) == []
+  findings = list(
+    block_fingerprint(blind, fingerprint, mdt_repo.vocab, entry.dir / file.name, path)
+  )
+  assert [(f.rule, f.severity) for f in findings] == [("R05", "warning"), ("R05", "warning")]
+
+
+def test_native_equivalence_applies_across_slots_in_the_evidenced_block(mdt_repo: Repo) -> None:
+  entry = mdt_repo.applications[_ROOT / "devices/M-0083/0070-visualization-object-server"]
+  expanded = expand_application(mdt_repo, entry, "32")
+  fingerprint = entry.fingerprints["32"]
+  for instance in (1, 200):
+    blind = next(
+      block
+      for block in expanded.blocks
+      if block.id == f"mdt/visualization-layout-2#{instance}/blind-1"
+    )
+    file, path = expanded.block_origins[expanded.blocks.index(blind)]
+    assert not list(block_fingerprint(blind, fingerprint, mdt_repo.vocab, file, path))
+    outside_scope = blind.model_copy(update={"id": f"mdt/visualization-layout-2#{instance}/other"})
+    (warning,) = block_fingerprint(outside_scope, fingerprint, mdt_repo.vocab, file, path)
+    assert (warning.rule, warning.severity) == ("R05", "warning")

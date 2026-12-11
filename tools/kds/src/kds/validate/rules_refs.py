@@ -200,6 +200,7 @@ def block_fingerprint(
   block: Block, fp: Fingerprint, vocab: Vocab, file: Path, path: str
 ) -> Iterator[Finding]:
   version = fp.version
+  source = "/".join(file.parts[-4:])
   if block.channel is not None and block.channel not in fp.channel_ids:
     yield _missing(file, f"{path}.channel", "channel", block.channel, version)
   for i, datapoint in enumerate(block.datapoints):
@@ -240,7 +241,7 @@ def block_fingerprint(
       elif _subtype_mismatch(
         actual,
         expected,
-        vocab.equivalent_dpts.get(("/".join(file.parts[-4:]), datapoint.role, ko.id), set()),
+        vocab.equivalent_dpts(source, block.id, datapoint.role, ko.id),
       ):
         yield Finding(
           "R05",

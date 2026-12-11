@@ -64,6 +64,9 @@ application parameters. List bindings follow the include's instance range. Use
 `profile_prerequisites` for preset-only checks. An `instance_count_param` adds a
 per-instance visibility condition and a prerequisite that preserves the user's count. [Module instructions](AGENTS.md#reuse-a-module)
 
-Review R05 by separating missing ETS typing from a declared subtype difference. An existing
-equivalence applies to the listed role and the exact expanded refs in its source semantics
-file. New equivalences need a rationale and a public source for that mapping. Preserve evidence for objects whose DPT is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)
+Review R05 by separating missing ETS typing from a declared subtype difference. A sourced
+equivalence applies within the listed semantics file or local block and only to its
+selected ref. A native ref can cover the same function in repeated ETS module instances.
+Use a full ref pattern for a stable numbering template. Verify the ETS mode and provide
+a rationale and public source for the function. Preserve evidence for objects whose DPT
+is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)

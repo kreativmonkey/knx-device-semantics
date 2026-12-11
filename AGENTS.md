@@ -248,12 +248,19 @@ Findings identify a file, YAML path and numbered rule. For example, a duplicate 
 Warnings allow validation and builds to complete. Resolve errors before contributing.
 Use [the DPT equivalences](vocab/dpt-equivalences.yaml) for established differences between
 a role's standard subtype and the subtype declared in ETS. Each entry lists the role, accepted
-subtypes, a rationale and a public source. Its `contexts` map names the source semantics
-files and the exact expanded refs covered by that evidence. Add an equivalence only for a
-documented mapping with the same DPT main type. Keep a reference-selection comment where the active
-ref still needs explanation. Missing DPTs have their own R05 warning because the checker
-cannot verify the wire format. Keep any local evidence for an untyped ref and leave the
-fingerprint's DPT empty.
+subtypes, a rationale and a public source. In `contexts`, use the source device or module's
+`semantics.yaml` path. Append `#<block-id>` to limit the entry to one local block.
+List exact relative refs for flattened applications. Use `native:O-…_R-…` for the
+same verified ref across ETS module instances. A `pattern:` selector matches the
+entire expanded ref and can cover stable reference-number templates. Anchor a repeated
+pattern to the specific function ref, such as a distinctive `R-` suffix.
+
+Add an equivalence only for a documented function with the same DPT main type. Check in
+ETS that the selected ref belongs to the configured mode, especially when switch, dimming
+and blind modes share an object number. Keep a reference-selection comment where the
+active ref still needs explanation. Missing DPTs have their own R05 warning because the
+checker cannot verify the wire format. Keep any local evidence for an untyped ref and
+leave the fingerprint's DPT empty.
 
 | Rule | Check |
 |---|---|

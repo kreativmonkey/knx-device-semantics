@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -172,13 +173,32 @@ class Vocab:
   equivalences: list[DptEquivalence] = field(default_factory=list[DptEquivalence])
 
   @cached_property
-  def equivalent_dpts(self) -> dict[tuple[str, str, str], set[str]]:
-    result: dict[tuple[str, str, str], set[str]] = {}
+  def _equivalence_contexts(
+    self,
+  ) -> dict[tuple[str, str], list[tuple[str, re.Pattern[str], list[str]]]]:
+    contexts: dict[tuple[str, str], list[tuple[str, re.Pattern[str], list[str]]]] = {}
     for equivalence in self.equivalences:
-      for context, refs in equivalence.contexts.items():
+      for location, refs in equivalence.contexts.items():
+        file, _, block = location.partition("#")
+        rules = contexts.setdefault((file, equivalence.role), [])
         for ref in refs:
-          result.setdefault((context, equivalence.role, ref), set()).update(equivalence.dpts)
-    return result
+          if ref.startswith("native:"):
+            pattern = f".+_MI-[0-9-]+_(?:SM-[0-9]+_)*{re.escape(ref.removeprefix('native:'))}"
+          elif ref.startswith("pattern:"):
+            pattern = ref.removeprefix("pattern:")
+          else:
+            pattern = re.escape(ref)
+          rules.append((block, re.compile(pattern), equivalence.dpts))
+    return contexts
+
+  def equivalent_dpts(self, file: str, block_id: str, role: str, ref: str) -> set[str]:
+    local_block = block_id.partition("#")[2].partition("/")[2] if "#" in block_id else block_id
+    return {
+      dpt
+      for block, pattern, dpts in self._equivalence_contexts.get((file, role), [])
+      if (not block or block == local_block) and pattern.fullmatch(ref)
+      for dpt in dpts
+    }
 
   @cached_property
   def _roles(self) -> dict[str, VocabEntry]:

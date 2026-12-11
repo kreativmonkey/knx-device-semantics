@@ -260,3 +260,20 @@ def test_equivalence_leaves_other_refs_in_the_same_block_visible(
     semantics.read_text().replace("com_object: O-10_R-1", "com_object: O-11_R-1")
   )
   assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
+
+
+def test_invalid_equivalence_ref_pattern_is_reported_by_validation(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(tmp_path)
+  (root / "vocab/dpt-equivalences.yaml").write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-1-11]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: ['pattern:[']}\n"
+    "    rationale: The example uses a one-bit state as its switch command.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  (finding,) = validate(root)
+  assert (finding.rule, finding.severity) == ("R01", "error")
+  assert "Invalid DPT equivalence ref pattern" in finding.message
