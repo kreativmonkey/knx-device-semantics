@@ -209,7 +209,7 @@ def test_fingerprint_check_accepts_only_declared_equivalent_builds(
 
 @pytest.mark.parametrize("change", ["test", "default", "untyped-size"])
 def test_declared_hash_does_not_certify_changed_activation(
-  tmp_path: Path, application_xml: Path, change: str
+  tmp_path: Path, application_xml: Path, change: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
   original = application_xml.read_text()
   full = "M-FFFF_A-0001-10-ABCD"
@@ -228,17 +228,29 @@ def test_declared_hash_does_not_certify_changed_activation(
   root = ["--root", str(tmp_path), "--variant", "example"]
   assert main(["scaffold", str(canonical), *root]) == 0
   path = fingerprint_path(tmp_path, read_application(canonical).app_id, "example")
-  with (path.parent.parent / "application.yaml").open("a") as file:
-    file.write('compatible_build_hashes: {"10": ["EEEE"]}\n')
+  metadata = path.parent.parent / "application.yaml"
+  document = metadata.read_text()
+  metadata.write_text(document + 'compatible_build_hashes: {"10": ["EEEE"]}\n')
   changed = {
     "test": ('test="1"', 'test="2"'),
     "default": ('Name="Mode" Value="1"', 'Name="Mode" Value="3"'),
     "untyped-size": ('ObjectSize="1 Bit"', 'ObjectSize="2 Bit"'),
   }[change]
   alternative = tmp_path / "other.xml"
-  alternative.write_text(original.replace("ABCD", "EEEE").replace(*changed, 1))
-  assert main(["fingerprint", str(alternative), *root, "--check"]) == 1
-  assert main(["fingerprint", str(alternative), *root, "--compare", str(canonical)]) == 1
+  xml = original.replace("ABCD", "EEEE")
+  alternative.write_text(xml.replace(*changed, 1))
+  args = ["fingerprint", str(alternative), *root]
+  assert main([*args, "--check"]) == 1
+  assert main([*args, "--compare", str(canonical)]) == 1
+
+  alternative.write_text(xml)
+  capsys.readouterr()
+  assert main([*args, "--compare", str(canonical)]) == 0
+  metadata.write_text(document + f"compatible_build_hashes: {capsys.readouterr().out}")
+  assert main([*args, "--check"]) == 0
+  alternative.write_text(xml.replace(*changed, 1))
+  assert main([*args, "--check"]) == 1
+  assert "different activation facts" in capsys.readouterr().err
 
 
 def test_fingerprint_warns_about_unprojected_modules(
