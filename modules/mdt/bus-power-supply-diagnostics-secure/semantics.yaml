@@ -1,0 +1,508 @@
+# ETS uses the selected current, voltage and operating-time formats to
+# expose the corresponding communication-object refs.
+verification: inferred
+blocks:
+  - id: heartbeat
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-1_R-1
+        role: XDR-DeviceHeartbeat
+  - id: bus-reset
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-2_R-2
+        role: XDR-BusReset
+  - id: time
+    block: XFB-ClockInput
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-3_R-3
+        role: XDR-TimeInput
+  - id: date
+    block: XFB-ClockInput
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-4_R-4
+        role: XDR-DateInput
+  - id: date-time
+    block: XFB-ClockInput
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-5_R-5
+        role: XDR-DateTimeInput
+  - id: current-milliamps-integer
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-17_R-21, in: [0]}
+    datapoints:
+      - com_object: O-6_R-19
+        role: XDR-ElectricalCurrent
+  - id: current-milliamps-float
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-17_R-21, in: [1]}
+    datapoints:
+      - com_object: O-6_R-20
+        role: XDR-ElectricalCurrent
+  - id: current-amps
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-17_R-21, in: [2]}
+    datapoints:
+      - com_object: O-6_R-21
+        role: XDR-ElectricalCurrent
+  - id: voltage-volts-four-byte
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-26_R-32, in: [0]}
+    datapoints:
+      - com_object: O-7_R-29
+        role: XDR-ElectricalVoltage
+  - id: voltage-volts-two-byte
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-26_R-32, in: [1]}
+    datapoints:
+      - com_object: O-7_R-30
+        role: XDR-ElectricalVoltage
+  - id: bus-load
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-8_R-36
+        role: XDR-BusLoad
+  - id: current-high
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-20_R-24, in: [1]}
+    datapoints:
+      - com_object: O-9_R-22
+        role: XDR-ThresholdExceeded
+        name: Bus current
+  - id: voltage-low
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-29_R-35, in: [1]}
+    datapoints:
+      - com_object: O-11_R-31
+        role: XDR-ThresholdUnderrun
+        name: Bus voltage
+  - id: temperature-alarm
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-13_R-17, in: [1]}
+    datapoints:
+      - com_object: O-12_R-18
+        role: XDR-ThresholdExceeded
+        name: Temperature alarm
+  - id: temperature-warning
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-9_R-13, in: [1]}
+    datapoints:
+      - com_object: O-13_R-17
+        role: XDR-ThresholdExceeded
+        name: Temperature warning
+  - id: bus-load-high
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-37_R-45, in: [1]}
+    datapoints:
+      - com_object: O-14_R-37
+        role: XDR-ThresholdExceeded
+        name: Bus traffic
+  - id: current-max-milliamps-integer
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-25_R-31, in: [1]}
+        - {param: P-17_R-21, in: [0]}
+    datapoints:
+      - com_object: O-15_R-23
+        role: XDR-MaximumCurrent
+  - id: current-max-milliamps-float
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-25_R-31, in: [1]}
+        - {param: P-17_R-21, in: [1]}
+    datapoints:
+      - com_object: O-15_R-25
+        role: XDR-MaximumCurrent
+  - id: current-max-amps
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-25_R-31, in: [1]}
+        - {param: P-17_R-21, in: [2]}
+    datapoints:
+      - com_object: O-15_R-27
+        role: XDR-MaximumCurrent
+  - id: current-min-milliamps-integer
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-25_R-31, in: [1]}
+        - {param: P-17_R-21, in: [0]}
+    datapoints:
+      - com_object: O-16_R-24
+        role: XDR-MinimumCurrent
+  - id: current-min-milliamps-float
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-25_R-31, in: [1]}
+        - {param: P-17_R-21, in: [1]}
+    datapoints:
+      - com_object: O-16_R-26
+        role: XDR-MinimumCurrent
+  - id: current-min-amps
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-25_R-31, in: [1]}
+        - {param: P-17_R-21, in: [2]}
+    datapoints:
+      - com_object: O-16_R-28
+        role: XDR-MinimumCurrent
+  - id: voltage-max-volts-four-byte
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-34_R-42, in: [1]}
+        - {param: P-26_R-32, in: [0]}
+    datapoints:
+      - com_object: O-17_R-32
+        role: XDR-MaximumVoltage
+  - id: voltage-max-volts-two-byte
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-34_R-42, in: [1]}
+        - {param: P-26_R-32, in: [1]}
+    datapoints:
+      - com_object: O-17_R-34
+        role: XDR-MaximumVoltage
+  - id: voltage-min-volts-four-byte
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-34_R-42, in: [1]}
+        - {param: P-26_R-32, in: [0]}
+    datapoints:
+      - com_object: O-18_R-33
+        role: XDR-MinimumVoltage
+  - id: voltage-min-volts-two-byte
+    block: XFB-ElectricalMeter
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-34_R-42, in: [1]}
+        - {param: P-26_R-32, in: [1]}
+    datapoints:
+      - com_object: O-18_R-35
+        role: XDR-MinimumVoltage
+  - id: bus-load-max
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-42_R-53, in: [1]}
+    datapoints:
+      - com_object: O-19_R-38
+        role: XDR-MaximumBusLoad
+  - id: bus-load-min
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-42_R-53, in: [1]}
+    datapoints:
+      - com_object: O-20_R-39
+        role: XDR-MinimumBusLoad
+  - id: request-measurements
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-21_R-6
+        role: XDR-MeasurementRequest
+  - id: reset-extrema
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-22_R-7
+        role: XDR-MeasurementExtremaReset
+  - id: group-1-fault
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-223_R-47
+        role: XDR-SupervisionFault
+        name: Device group 1
+  - id: group-2-fault
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-224_R-48
+        role: XDR-SupervisionFault
+        name: Device group 2
+  - id: group-3-fault
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-225_R-49
+        role: XDR-SupervisionFault
+        name: Device group 3
+  - id: group-4-fault
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-226_R-50
+        role: XDR-SupervisionFault
+        name: Device group 4
+  - id: group-5-fault
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-227_R-51
+        role: XDR-SupervisionFault
+        name: Device group 5
+  - id: group-1-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+        - {param: P-73_R-84, in: [1]}
+    datapoints:
+      - com_object: O-228_R-55
+        role: DR-1
+  - id: group-2-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+        - {param: P-73_R-84, in: [1]}
+    datapoints:
+      - com_object: O-229_R-56
+        role: DR-1
+  - id: group-3-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+        - {param: P-73_R-84, in: [1]}
+    datapoints:
+      - com_object: O-230_R-57
+        role: DR-1
+  - id: group-4-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+        - {param: P-73_R-84, in: [1]}
+    datapoints:
+      - com_object: O-231_R-58
+        role: DR-1
+  - id: group-5-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+        - {param: P-73_R-84, in: [1]}
+    datapoints:
+      - com_object: O-232_R-59
+        role: DR-1
+  - id: any-device-fault
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-233_R-52
+        role: XDR-SupervisionFault
+        name: All monitored devices
+  - id: supervision-lock
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-234_R-53
+        role: XDR-SupervisionLock
+  - id: supervision-status
+    block: XFB-BusDeviceMonitor
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-63_R-74, in: [1]}
+    datapoints:
+      - com_object: O-235_R-54
+        role: XDR-SupervisionStatus
+  - id: event-message
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-236_R-40
+        role: XDR-DiagnosticEventText
+  - id: log-entry
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-237_R-41
+        role: XDR-DiagnosticLogEntry
+  - id: log-scroll
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-238_R-42
+        role: XDR-DiagnosticLogScroll
+  - id: log-select
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-239_R-43
+        role: XDR-DiagnosticLogSelect
+  - id: log-reset
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: O-240_R-44
+        role: XDR-DiagnosticLogReset
+  - id: operating-time-hours
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-5_R-6, in: [1]}
+        - {param: P-6_R-7, in: [0]}
+    datapoints:
+      - com_object: O-241_R-9
+        role: XDR-OperatingDuration
+  - id: operating-time-since-restart-hours
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-5_R-6, in: [1]}
+        - {param: P-6_R-7, in: [0]}
+    datapoints:
+      - com_object: O-242_R-10
+        role: XDR-OperatingDurationSinceRestart
+  - id: operating-time-reset
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-5_R-6, in: [1]}
+    datapoints:
+      - com_object: O-243_R-8
+        role: XDR-OperatingDurationReset
+  - id: operating-time-seconds
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-5_R-6, in: [1]}
+        - {param: P-6_R-7, in: [1]}
+    datapoints:
+      - com_object: O-244_R-11
+        role: XDR-OperatingDuration
+  - id: operating-time-since-restart-seconds
+    block: XFB-DeviceDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+        - {param: P-5_R-6, in: [1]}
+        - {param: P-6_R-7, in: [1]}
+    datapoints:
+      - com_object: O-245_R-12
+        role: XDR-OperatingDurationSinceRestart

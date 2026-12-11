@@ -1,0 +1,102 @@
+# The ETS monitoring mode selects the polled or received ref.
+# The object-length setting selects its encoding.
+verification: inferred
+blocks:
+  - id: failure
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, at_least: 1}
+    datapoints:
+      - com_object: O-4-0_R-1
+        role: XDR-SupervisionFault
+  - id: polled-binary
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [2]}
+        - {param: P-10_R-11, in: [0]}
+    datapoints:
+      - com_object: O-2-0_R-3
+        role: XDR-SupervisionPolledValue
+  - id: polled-one-byte
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [2]}
+        - {param: P-10_R-11, in: [1]}
+    datapoints:
+      - com_object: O-2-0_R-4
+        role: XDR-SupervisionPolledValue
+  - id: polled-two-byte
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [2]}
+        - {param: P-10_R-11, in: [2]}
+    datapoints:
+      - com_object: O-2-0_R-5
+        role: XDR-SupervisionPolledValue
+  - id: polled-four-byte
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [2]}
+        - {param: P-10_R-11, in: [3]}
+    datapoints:
+      - com_object: O-2-0_R-6
+        role: XDR-SupervisionPolledValue
+  - id: received-binary
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [3]}
+        - {param: P-10_R-15, in: [0]}
+    datapoints:
+      - com_object: O-2-0_R-8
+        role: XDR-SupervisionIncomingValue
+  - id: received-one-byte
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [3]}
+        - {param: P-10_R-15, in: [1]}
+    datapoints:
+      - com_object: O-2-0_R-9
+        role: XDR-SupervisionIncomingValue
+  - id: received-two-byte
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [3]}
+        - {param: P-10_R-15, in: [2]}
+    datapoints:
+      - com_object: O-2-0_R-10
+        role: XDR-SupervisionIncomingValue
+  - id: received-four-byte
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    when:
+      all:
+        - {param: $monitor-enabled, in: [1]}
+        - {param: P-1_R-2, in: [3]}
+        - {param: P-10_R-15, in: [3]}
+    datapoints:
+      - com_object: O-2-0_R-11
+        role: XDR-SupervisionIncomingValue

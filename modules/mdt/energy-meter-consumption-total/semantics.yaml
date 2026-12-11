@@ -1,0 +1,245 @@
+# The ETS format selectors choose distinct refs for watts or kilowatts
+# and for the intermediate register in Wh or kWh.
+verification: inferred
+blocks:
+  - id: power-and-energy-watts
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-125_R-81, in: [0]}
+        - {param: P-165_R-123, in: [1]}
+    datapoints:
+      - com_object: O-5_R-7
+        role: XDR-ActivePower
+      - com_object: O-18_R-18
+        role: XDR-ImportedEnergy
+  - id: power-only-watts
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-125_R-81, in: [0]}
+        - {param: P-165_R-123, in: [0]}
+    datapoints:
+      - com_object: O-5_R-7
+        role: XDR-ActivePower
+  - id: power-and-energy-kilowatts
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-125_R-81, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+    datapoints:
+      - com_object: O-5_R-8
+        role: XDR-ActivePower
+      - com_object: O-18_R-18
+        role: XDR-ImportedEnergy
+  - id: power-only-kilowatts
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-125_R-81, in: [1]}
+        - {param: P-165_R-123, in: [0]}
+    datapoints:
+      - com_object: O-5_R-8
+        role: XDR-ActivePower
+  - id: power-low
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-135_R-105, in: [1]}
+    datapoints:
+      - com_object: O-9_R-17
+        role: XDR-ThresholdUnderrun
+        name: Power
+  - id: power-high-1
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-128_R-84, in: [1]}
+    datapoints:
+      - com_object: O-10_R-14
+        role: XDR-ThresholdExceeded
+        name: Power limit 1
+  - id: power-high-2
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-128_R-84, in: [1]}
+        - {param: P-176_R-91, in: [1]}
+    datapoints:
+      - com_object: O-11_R-15
+        role: XDR-ThresholdExceeded
+        name: Power limit 2
+  - id: power-high-3
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-128_R-84, in: [1]}
+        - {param: P-179_R-98, in: [1]}
+    datapoints:
+      - com_object: O-12_R-16
+        role: XDR-ThresholdExceeded
+        name: Power limit 3
+  - id: intermediate-total-watt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+        - {param: P-164_R-134, in: [0]}
+    datapoints:
+      - com_object: O-13_R-31
+        role: XDR-ImportedEnergy
+        name: Intermediate register, total
+  - id: intermediate-total-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+        - {param: P-164_R-134, in: [1]}
+    datapoints:
+      - com_object: O-13_R-34
+        role: XDR-ImportedEnergy
+        name: Intermediate register, total
+  - id: intermediate-day-watt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+        - {param: P-164_R-134, in: [0]}
+    datapoints:
+      - com_object: O-15_R-32
+        role: XDR-ImportedEnergy
+        name: Intermediate register, day
+  - id: intermediate-day-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+        - {param: P-164_R-134, in: [1]}
+    datapoints:
+      - com_object: O-15_R-35
+        role: XDR-ImportedEnergy
+        name: Intermediate register, day
+  - id: intermediate-night-watt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+        - {param: P-164_R-134, in: [0]}
+    datapoints:
+      - com_object: O-16_R-33
+        role: XDR-ImportedEnergy
+        name: Intermediate register, night
+  - id: intermediate-night-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+        - {param: P-164_R-134, in: [1]}
+    datapoints:
+      - com_object: O-16_R-36
+        role: XDR-ImportedEnergy
+        name: Intermediate register, night
+  - id: intermediate-reset
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-1_R-133, in: [1]}
+    datapoints:
+      - com_object: O-17_R-26
+        role: XDR-MeterRegisterReset
+        name: Intermediate register
+  - id: main-day-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+    datapoints:
+      - com_object: O-20_R-19
+        role: XDR-ImportedEnergy
+        name: Main register, day
+  - id: main-night-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+    datapoints:
+      - com_object: O-21_R-20
+        role: XDR-ImportedEnergy
+        name: Main register, night
+  - id: main-reset
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+    datapoints:
+      - com_object: O-22_R-21
+        role: XDR-MeterRegisterReset
+        name: Main register
+  - id: meter-event-a
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-182_R-145, at_least: 1}
+    datapoints:
+      - com_object: O-23_R-37
+        role: XDR-MeterEvent
+        name: Meter event A
+  - id: meter-event-b
+    block: XFB-ElectricalMeter
+    channel: CH-1
+    when:
+      all:
+        - {param: P-124_R-80, in: [1]}
+        - {param: P-165_R-123, in: [1]}
+        - {param: P-197_R-181, at_least: 1}
+    datapoints:
+      - com_object: O-24_R-38
+        role: XDR-MeterEvent
+        name: Meter event B

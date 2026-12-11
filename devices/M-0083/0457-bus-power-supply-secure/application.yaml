@@ -1,0 +1,118 @@
+manufacturer: M-0083
+application_number: "0457"
+name: Secure bus power supply with diagnostics
+variant: bus-power-supply-secure
+versions:
+  - "10"
+includes:
+  - module: mdt/bus-power-supply-diagnostics-secure
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/bus-power-supply-redundancy-secure
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/bus-device-monitor
+    instances: "1..20"
+    addressing: module_def
+    module_def: MD-1_M-4_MI-{n}
+    parameter_bindings:
+      monitor-enabled: P-63_R-74
+      device-selection: P-1272_R-1
+  - module: mdt/bus-device-monitor
+    instances: "21..30"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot:
+        - MD-2_M-1_MI-1
+        - MD-2_M-1_MI-2
+        - MD-2_M-1_MI-3
+        - MD-2_M-1_MI-4
+        - MD-2_M-1_MI-5
+        - MD-2_M-1_MI-6
+        - MD-2_M-1_MI-7
+        - MD-2_M-1_MI-8
+        - MD-2_M-1_MI-9
+        - MD-2_M-1_MI-10
+    parameter_bindings:
+      monitor-enabled: P-63_R-74
+      device-selection: P-1272_R-1
+  - module: mdt/bus-device-monitor
+    instances: "31..100"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot:
+        - MD-3_M-2_MI-1
+        - MD-3_M-2_MI-2
+        - MD-3_M-2_MI-3
+        - MD-3_M-2_MI-4
+        - MD-3_M-2_MI-5
+        - MD-3_M-2_MI-6
+        - MD-3_M-2_MI-7
+        - MD-3_M-2_MI-8
+        - MD-3_M-2_MI-9
+        - MD-3_M-2_MI-10
+        - MD-3_M-2_MI-11
+        - MD-3_M-2_MI-12
+        - MD-3_M-2_MI-13
+        - MD-3_M-2_MI-14
+        - MD-3_M-2_MI-15
+        - MD-3_M-2_MI-16
+        - MD-3_M-2_MI-17
+        - MD-3_M-2_MI-18
+        - MD-3_M-2_MI-19
+        - MD-3_M-2_MI-20
+        - MD-3_M-2_MI-21
+        - MD-3_M-2_MI-22
+        - MD-3_M-2_MI-23
+        - MD-3_M-2_MI-24
+        - MD-3_M-2_MI-25
+        - MD-3_M-2_MI-26
+        - MD-3_M-2_MI-27
+        - MD-3_M-2_MI-28
+        - MD-3_M-2_MI-29
+        - MD-3_M-2_MI-30
+        - MD-3_M-2_MI-31
+        - MD-3_M-2_MI-32
+        - MD-3_M-2_MI-33
+        - MD-3_M-2_MI-34
+        - MD-3_M-2_MI-35
+        - MD-3_M-2_MI-36
+        - MD-3_M-2_MI-37
+        - MD-3_M-2_MI-38
+        - MD-3_M-2_MI-39
+        - MD-3_M-2_MI-40
+        - MD-3_M-2_MI-41
+        - MD-3_M-2_MI-42
+        - MD-3_M-2_MI-43
+        - MD-3_M-2_MI-44
+        - MD-3_M-2_MI-45
+        - MD-3_M-2_MI-46
+        - MD-3_M-2_MI-47
+        - MD-3_M-2_MI-48
+        - MD-3_M-2_MI-49
+        - MD-3_M-2_MI-50
+        - MD-3_M-2_MI-51
+        - MD-3_M-2_MI-52
+        - MD-3_M-2_MI-53
+        - MD-3_M-2_MI-54
+        - MD-3_M-2_MI-55
+        - MD-3_M-2_MI-56
+        - MD-3_M-2_MI-57
+        - MD-3_M-2_MI-58
+        - MD-3_M-2_MI-59
+        - MD-3_M-2_MI-60
+        - MD-3_M-2_MI-61
+        - MD-3_M-2_MI-62
+        - MD-3_M-2_MI-63
+        - MD-3_M-2_MI-64
+        - MD-3_M-2_MI-65
+        - MD-3_M-2_MI-66
+        - MD-3_M-2_MI-67
+        - MD-3_M-2_MI-68
+        - MD-3_M-2_MI-69
+        - MD-3_M-2_MI-70
+    parameter_bindings:
+      monitor-enabled: P-63_R-74
+      device-selection: P-1272_R-1
