@@ -1,0 +1,779 @@
+verification: documentation
+source: https://r-knx.ru/views/mysite.ru/files/product_files/GVS_Push-Button-Sensor-with-LCD%2C55mm_UM_V1.2_20230412_EN.pdf
+blocks:
+  - id: button-1-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-5
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-150_R-176
+          in: [1]
+        - param: UP-199_R-214
+          in: [0]
+        - param: UP-198_R-213
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-148_R-72
+        role: DR-1
+  - id: button-1-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-6
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-150_R-176
+          in: [2]
+        - param: UP-198_R-216
+          in: [1, 2, 3]
+        - param: UP-216_R-262
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-148_R-98
+        role: DR-1
+      - com_object: O-149_R-100
+        role: DR-3
+  - id: button-1-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-12
+    when:
+      all:
+        - param: UP-150_R-176
+          in: [5]
+    datapoints:
+      - com_object: O-148_R-161
+        role: DR-5
+      - com_object: O-149_R-162
+        role: DR-6
+  - id: rocker-1-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-56
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-164_R-198
+          in: [1]
+        - param: UP-197_R-423
+          in: [0]
+        - param: UP-200_R-432
+          in: [0]
+    datapoints:
+      - com_object: O-148_R-234
+        role: DR-1
+  - id: rocker-1-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-57
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-164_R-198
+          in: [2]
+    datapoints:
+      - com_object: O-148_R-248
+        role: DR-1
+      - com_object: O-149_R-249
+        role: DR-3
+  - id: rocker-1-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-59
+    when:
+      all:
+        - param: UP-164_R-198
+          in: [5]
+    datapoints:
+      - com_object: O-148_R-263
+        role: DR-5
+      - com_object: O-149_R-264
+        role: DR-6
+  - id: button-2-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-42
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-151_R-177
+          in: [1]
+        - param: UP-732_R-892
+          in: [0]
+        - param: UP-731_R-891
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-156_R-224
+        role: DR-1
+  - id: button-2-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-43
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-151_R-177
+          in: [2]
+        - param: UP-731_R-894
+          in: [1, 2, 3]
+        - param: UP-750_R-940
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-156_R-414
+        role: DR-1
+      - com_object: O-157_R-416
+        role: DR-3
+  - id: button-2-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-49
+    when:
+      all:
+        - param: P-151_R-177
+          in: [5]
+    datapoints:
+      - com_object: O-156_R-477
+        role: DR-5
+      - com_object: O-157_R-478
+        role: DR-6
+  - id: button-3-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-61
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-152_R-178
+          in: [1]
+        - param: UP-926_R-1103
+          in: [0]
+        - param: UP-729_R-888
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-164_R-548
+        role: DR-1
+  - id: button-3-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-62
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-152_R-178
+          in: [2]
+        - param: UP-729_R-1315
+          in: [1, 2, 3]
+        - param: UP-943_R-1153
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-164_R-562
+        role: DR-1
+      - com_object: O-165_R-564
+        role: DR-3
+  - id: button-3-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-68
+    when:
+      all:
+        - param: UP-152_R-178
+          in: [5]
+    datapoints:
+      - com_object: O-164_R-625
+        role: DR-5
+      - com_object: O-165_R-626
+        role: DR-6
+  - id: rocker-2-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-89
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-165_R-199
+          in: [1]
+        - param: UP-927_R-1107
+          in: [0]
+        - param: UP-928_R-1108
+          in: [0]
+    datapoints:
+      - com_object: O-164_R-2029
+        role: DR-1
+  - id: rocker-2-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-90
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-165_R-199
+          in: [2]
+    datapoints:
+      - com_object: O-164_R-2043
+        role: DR-1
+      - com_object: O-165_R-2044
+        role: DR-3
+  - id: rocker-2-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-92
+    when:
+      all:
+        - param: UP-165_R-199
+          in: [5]
+    datapoints:
+      - com_object: O-164_R-2058
+        role: DR-5
+      - com_object: O-165_R-2059
+        role: DR-6
+  - id: button-4-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-75
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-153_R-179
+          in: [1]
+        - param: UP-1117_R-1319
+          in: [0]
+        - param: UP-1116_R-1318
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-172_R-696
+        role: DR-1
+  - id: button-4-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-76
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-153_R-179
+          in: [2]
+        - param: UP-1116_R-1321
+          in: [1, 2, 3]
+        - param: UP-1132_R-1367
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-172_R-710
+        role: DR-1
+      - com_object: O-173_R-712
+        role: DR-3
+  - id: button-4-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-82
+    when:
+      all:
+        - param: P-153_R-179
+          in: [5]
+    datapoints:
+      - com_object: O-172_R-773
+        role: DR-5
+      - com_object: O-173_R-774
+        role: DR-6
+  - id: rocker-3-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-124
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-166_R-200
+          in: [1]
+        - param: UP-930_R-3022
+          in: [0]
+        - param: UP-1304_R-1536
+          in: [0]
+    datapoints:
+      - com_object: O-180_R-2074
+        role: DR-1
+  - id: rocker-3-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-125
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-166_R-200
+          in: [2]
+    datapoints:
+      - com_object: O-180_R-2088
+        role: DR-1
+      - com_object: O-181_R-2089
+        role: DR-3
+  - id: rocker-3-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-127
+    when:
+      all:
+        - param: UP-166_R-200
+          in: [5]
+    datapoints:
+      - com_object: O-180_R-2103
+        role: DR-5
+      - com_object: O-181_R-2104
+        role: DR-6
+  - id: button-5-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-94
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-156_R-190
+          in: [1]
+        - param: UP-1287_R-1531
+          in: [0]
+        - param: UP-979_R-1190
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-180_R-844
+        role: DR-1
+  - id: button-5-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-95
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-156_R-190
+          in: [2]
+        - param: UP-979_R-3245
+          in: [1, 2, 3]
+        - param: UP-1321_R-1582
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-180_R-858
+        role: DR-1
+      - com_object: O-181_R-860
+        role: DR-3
+  - id: button-5-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-101
+    when:
+      all:
+        - param: UP-156_R-190
+          in: [5]
+    datapoints:
+      - com_object: O-180_R-921
+        role: DR-5
+      - com_object: O-181_R-922
+        role: DR-6
+  - id: button-6-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-108
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-157_R-191
+          in: [1]
+        - param: UP-1503_R-1754
+          in: [0]
+        - param: UP-1502_R-1753
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-188_R-992
+        role: DR-1
+  - id: button-6-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-109
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-157_R-191
+          in: [2]
+        - param: UP-1502_R-1756
+          in: [1, 2, 3]
+        - param: UP-1518_R-1802
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-188_R-1006
+        role: DR-1
+      - com_object: O-189_R-1008
+        role: DR-3
+  - id: button-6-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-115
+    when:
+      all:
+        - param: UP-157_R-191
+          in: [5]
+    datapoints:
+      - com_object: O-188_R-1069
+        role: DR-5
+      - com_object: O-189_R-1070
+        role: DR-6
+  - id: button-7-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-129
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-158_R-192
+          in: [1]
+        - param: UP-1360_R-1964
+          in: [0]
+        - param: UP-1693_R-2050
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-196_R-1140
+        role: DR-1
+  - id: button-7-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-130
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-158_R-192
+          in: [2]
+        - param: UP-1693_R-3401
+          in: [1, 2, 3]
+        - param: UP-1707_R-2014
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-196_R-1154
+        role: DR-1
+      - com_object: O-197_R-1156
+        role: DR-3
+  - id: button-7-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-136
+    when:
+      all:
+        - param: UP-158_R-192
+          in: [5]
+    datapoints:
+      - com_object: O-196_R-1218
+        role: DR-5
+      - com_object: O-197_R-1219
+        role: DR-6
+  - id: rocker-4-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-157
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-167_R-201
+          in: [1]
+        - param: UP-1357_R-3332
+          in: [0]
+        - param: UP-1500_R-1969
+          in: [0]
+    datapoints:
+      - com_object: O-196_R-2119
+        role: DR-1
+  - id: rocker-4-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-158
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-167_R-201
+          in: [2]
+    datapoints:
+      - com_object: O-196_R-2133
+        role: DR-1
+      - com_object: O-197_R-2134
+        role: DR-3
+  - id: rocker-4-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-160
+    when:
+      all:
+        - param: UP-167_R-201
+          in: [5]
+    datapoints:
+      - com_object: O-196_R-2148
+        role: DR-5
+      - com_object: O-197_R-2149
+        role: DR-6
+  - id: button-8-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-143
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-159_R-193
+          in: [1]
+        - param: UP-1881_R-2178
+          in: [0]
+        - param: UP-1880_R-2177
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-204_R-1289
+        role: DR-1
+  - id: button-8-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-144
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-159_R-193
+          in: [2]
+        - param: UP-1880_R-2180
+          in: [1, 2, 3]
+        - param: UP-1896_R-2226
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-204_R-1303
+        role: DR-1
+      - com_object: O-205_R-1305
+        role: DR-3
+  - id: button-8-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-150
+    when:
+      all:
+        - param: P-159_R-193
+          in: [5]
+    datapoints:
+      - com_object: O-204_R-1366
+        role: DR-5
+      - com_object: O-205_R-1367
+        role: DR-6
+  - id: button-9-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-162
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-160_R-194
+          in: [1]
+        - param: UP-1743_R-2388
+          in: [0]
+        - param: UP-1742_R-3428
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-212_R-1437
+        role: DR-1
+  - id: button-9-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-163
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-160_R-194
+          in: [2]
+        - param: UP-1742_R-3429
+          in: [1, 2, 3]
+        - param: UP-2085_R-2438
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-212_R-1451
+        role: DR-1
+      - com_object: O-213_R-1453
+        role: DR-3
+  - id: button-9-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-169
+    when:
+      all:
+        - param: UP-160_R-194
+          in: [5]
+    datapoints:
+      - com_object: O-212_R-1514
+        role: DR-5
+      - com_object: O-213_R-1515
+        role: DR-6
+  - id: rocker-5-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-190
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-168_R-202
+          in: [1]
+        - param: UP-1694_R-3426
+          in: [0]
+        - param: UP-1746_R-2393
+          in: [0]
+    datapoints:
+      - com_object: O-212_R-2164
+        role: DR-1
+  - id: rocker-5-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-191
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-168_R-202
+          in: [2]
+    datapoints:
+      - com_object: O-212_R-2178
+        role: DR-1
+      - com_object: O-213_R-2179
+        role: DR-3
+  - id: rocker-5-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-193
+    when:
+      all:
+        - param: UP-168_R-202
+          in: [5]
+    datapoints:
+      - com_object: O-212_R-2193
+        role: DR-5
+      - com_object: O-213_R-2194
+        role: DR-6
+  - id: button-10-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-176
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-161_R-195
+          in: [1]
+        - param: UP-2259_R-2602
+          in: [0]
+        - param: UP-2258_R-2601
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-220_R-1585
+        role: DR-1
+  - id: button-10-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-177
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-161_R-195
+          in: [2]
+        - param: UP-2258_R-2604
+          in: [1, 2, 3]
+        - param: UP-2274_R-2650
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-220_R-1599
+        role: DR-1
+      - com_object: O-221_R-1601
+        role: DR-3
+  - id: button-10-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-183
+    when:
+      all:
+        - param: P-161_R-195
+          in: [5]
+    datapoints:
+      - com_object: O-220_R-1662
+        role: DR-5
+      - com_object: O-221_R-1663
+        role: DR-6
+  - id: button-11-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-195
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-162_R-196
+          in: [1]
+        - param: UP-2072_R-2813
+          in: [0]
+        - param: UP-2071_R-2812
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-228_R-1733
+        role: DR-1
+  - id: button-11-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-196
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-162_R-196
+          in: [2]
+        - param: UP-2071_R-3522
+          in: [1, 2, 3]
+        - param: UP-2463_R-2862
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-228_R-1747
+        role: DR-1
+      - com_object: O-229_R-1749
+        role: DR-3
+  - id: button-11-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-202
+    when:
+      all:
+        - param: UP-162_R-196
+          in: [5]
+    datapoints:
+      - com_object: O-228_R-1810
+        role: DR-5
+      - com_object: O-229_R-1811
+        role: DR-6
+  - id: rocker-6-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-223
+    function_types: [FT-1]
+    when:
+      all:
+        - param: UP-169_R-203
+          in: [1]
+        - param: UP-2070_R-3506
+          in: [0]
+        - param: UP-2120_R-2817
+          in: [0]
+    datapoints:
+      - com_object: O-228_R-2209
+        role: DR-1
+  - id: rocker-6-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-224
+    function_types: [FT-6]
+    when:
+      all:
+        - param: UP-169_R-203
+          in: [2]
+    datapoints:
+      - com_object: O-228_R-2223
+        role: DR-1
+      - com_object: O-229_R-2224
+        role: DR-3
+  - id: rocker-6-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-226
+    when:
+      all:
+        - param: UP-169_R-203
+          in: [5]
+    datapoints:
+      - com_object: O-228_R-2238
+        role: DR-5
+      - com_object: O-229_R-2239
+        role: DR-6
+  - id: button-12-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-209
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-163_R-197
+          in: [1]
+        - param: UP-2637_R-3026
+          in: [0]
+        - param: UP-2636_R-3025
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-236_R-1881
+        role: DR-1
+  - id: button-12-dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-210
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-163_R-197
+          in: [2]
+        - param: UP-2636_R-3028
+          in: [1, 2, 3]
+        - param: UP-2652_R-3074
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-236_R-1895
+        role: DR-1
+      - com_object: O-237_R-1897
+        role: DR-3
+  - id: button-12-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-216
+    when:
+      all:
+        - param: P-163_R-197
+          in: [5]
+    datapoints:
+      - com_object: O-236_R-1958
+        role: DR-5
+      - com_object: O-237_R-1959
+        role: DR-6
+  - id: indoor-climate
+    block: XFB-IndoorClimateSensor
+    channel: CH-2
+    datapoints:
+      - com_object: O-5_R-21
+        role: DR-9
+      - com_object: O-8_R-22
+        role: XDR-RelativeHumidity

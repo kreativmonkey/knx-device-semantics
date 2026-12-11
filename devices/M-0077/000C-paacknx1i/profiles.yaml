@@ -1,0 +1,98 @@
+source: https://www.hms-networks.com/docs/default-source/products/intesis/manuals-and-guides---manuals/user-manual-inknxpan001i000.pdf#page=45
+profiles:
+  - id: input-1
+    implements: input.push-button-raw
+    title: Forward button state from input 1
+    scope:
+      channel: CH-0
+    set:
+      - param: P-171_R-196
+        value: 1
+      - param: P-37_R-39
+        value: 0
+      - param: UP-40_R-15  # Rising edge action On sends payload 1.
+        value: 0
+      - param: UP-41_R-43  # Falling edge action Off sends payload 0.
+        value: 1
+      - param: P-34_R-37
+        value: 0
+      - param: P-36_R-38
+        value: 255
+      - param: UP-39_R-41
+        value: 255
+      - param: UP-43_R-45
+        value: 255
+    provides: [input-1]
+    verification: documentation
+  - id: input-2
+    implements: input.push-button-raw
+    title: Forward button state from input 2
+    scope:
+      channel: CH-0
+    set:
+      - param: P-33_R-36
+        value: 1
+      - param: P-61_R-84
+        value: 0
+      - param: UP-84_R-101  # Rising edge action On sends payload 1.
+        value: 0
+      - param: UP-91_R-102  # Falling edge action Off sends payload 0.
+        value: 1
+      - param: P-46_R-63
+        value: 0
+      - param: P-48_R-82
+        value: 255
+      - param: UP-81_R-92
+        value: 255
+      - param: UP-92_R-116
+        value: 255
+    provides: [input-2]
+    verification: documentation
+  - id: input-3
+    implements: input.push-button-raw
+    title: Forward button state from input 3
+    scope:
+      channel: CH-0
+    set:
+      - param: P-45_R-61
+        value: 1
+      - param: P-116_R-134
+        value: 0
+      - param: UP-119_R-142  # Rising edge action On sends payload 1.
+        value: 0
+      - param: UP-120_R-145  # Falling edge action Off sends payload 0.
+        value: 1
+      - param: P-107_R-130
+        value: 0
+      - param: P-114_R-132
+        value: 255
+      - param: UP-117_R-138
+        value: 255
+      - param: UP-121_R-146
+        value: 255
+    provides: [input-3]
+    verification: documentation
+  - id: input-4
+    implements: input.push-button-raw
+    title: Forward button state from input 4
+    scope:
+      channel: CH-0
+    set:
+      - param: P-102_R-123
+        value: 1
+      - param: P-139_R-182
+        value: 0
+      - param: UP-142_R-194  # Rising edge action On sends payload 1.
+        value: 0
+      - param: UP-145_R-197  # Falling edge action Off sends payload 0.
+        value: 1
+      - param: P-132_R-164
+        value: 0
+      - param: P-138_R-171
+        value: 255
+      - param: UP-140_R-183
+        value: 255
+      - param: UP-146_R-202
+        value: 255
+    provides: [input-4]
+    verification: documentation

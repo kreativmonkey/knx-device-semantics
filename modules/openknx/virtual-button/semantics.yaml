@@ -1,0 +1,60 @@
+verification: documentation
+source: https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
+blocks:
+  - id: input
+    block: XFB-RawButtonInput
+    channel: CH-BTN
+    when:
+      all:
+        - param: "UP-50{n:02d}001_R-50{n:02d}00101"
+          in: [1]
+        - param: "UP-50{n:02d}091_R-50{n:02d}09109"
+          in: [0]
+    datapoints:
+      - com_object: "name:BTN_{n}In1"
+        # Select the 1-bit input ref exposed by the raw input mode.
+        ref: "R-50{n:02d}01102"
+        role: XDR-RawButton
+  - id: light
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-BTN
+    function_types: [FT-1]
+    when:
+      all:
+        - param: "UP-50{n:02d}001_R-50{n:02d}00101"
+          in: [1]
+        - param: "UP-50{n:02d}100_R-50{n:02d}10001"
+          in: [1]
+        - param: "UP-50{n:02d}101_R-50{n:02d}10101"
+          in: [0]
+        - param: "UP-50{n:02d}102_R-50{n:02d}10201"
+          in: [1]
+    datapoints:
+      - com_object: "name:BTN_{n}Out1"
+        ref: "R-50{n:02d}10101"
+        role: DR-1
+      - com_object: "name:BTN_{n}Out1Status"
+        role: DR-2  # ETS uses DPT 1.011 for binary switching feedback.
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-BTN
+    function_types: [FT-7]
+    when:
+      all:
+        - param: "UP-50{n:02d}001_R-50{n:02d}00101"
+          in: [1]
+        - param: "UP-50{n:02d}200_R-50{n:02d}20001"
+          in: [1]
+        - param: "UP-50{n:02d}201_R-50{n:02d}20101"
+          in: [1]
+        - param: "UP-50{n:02d}202_R-50{n:02d}20201"
+          in: [0]
+        - param: "UP-50{n:02d}291_R-50{n:02d}29101"
+          in: [1, 2]
+    datapoints:
+      - com_object: "name:BTN_{n}Out2"
+        ref: "R-50{n:02d}10201"
+        role: DR-5  # Long-press up/down mode sends DPT 1.008 semantics on a DPT 1.001 ref.
+      - com_object: "name:BTN_{n}Out5"
+        ref: "R-50{n:02d}10501"
+        role: DR-6  # Long-press release sends DPT 1.007 stop on a DPT 1.001 ref.

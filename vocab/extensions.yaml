@@ -1,0 +1,86 @@
+roles:
+  - id: XDR-RawButton
+    name: Raw button state
+    description: Reports the pressed or released state of a button contact.
+    dpt: [DPST-1-1]
+    rationale: A raw state can feed logic that interprets the press independently of a function command.
+  - id: XDR-Occupancy
+    name: Occupancy state
+    description: Reports whether a monitored area is occupied.
+    dpt: [DPST-1-2, DPST-1-1, DPST-1-18]
+    rationale: The standard switching roles describe load control or feedback. Occupancy is independent of the load.
+  - id: XDR-Illuminance
+    name: Measured illuminance
+    description: Reports the measured illuminance in lux.
+    dpt: [DPST-9-4]
+    rationale: The standard brightness block has no DatapointRole for the measured value.
+  - id: XDR-RelativeHumidity
+    name: Relative humidity
+    description: Reports relative humidity as a percentage.
+    dpt: [DPST-9-7]
+    rationale: The standard room climate roles cover temperature and HVAC demand.
+  - id: XDR-ImportedEnergy
+    name: Imported active energy
+    description: Reports the cumulative active energy drawn from the supply.
+    dpt: [DPST-13-13]
+    rationale: The standard vocabulary has no role for a cumulative electrical energy register.
+  - id: XDR-ActivePower
+    name: Measured active power
+    description: Reports instantaneous active power in watts.
+    dpt: [DPST-14-56]
+    rationale: The standard vocabulary has no role for an electrical power measurement.
+  - id: XDR-FanStageCommand
+    name: Requested fan stage
+    description: Selects an operating level for the fan.
+    dpt: [DPST-5-10]
+    rationale: HVAC units expose a fan selector separately from the standard heating and cooling mode.
+  - id: XDR-ActiveFanStage
+    name: Active fan stage
+    description: Reports the current fan operating level.
+    dpt: [DPST-5-10]
+    rationale: The current fan level is separate from the requested level and from the standard heating and cooling
+      mode.
+  - id: XDR-LightColourCommand
+    name: Light colour command
+    description: Sets the combined colour channels of a light.
+    dpt: [DPST-232-600, DPST-251-600]
+    rationale: The standard dimming command specifies brightness only.
+  - id: XDR-LightColourStatus
+    name: Light colour feedback
+    description: Reports the current combined colour channels of a light.
+    dpt: [DPST-232-600, DPST-251-600]
+    rationale: The standard dimming feedback specifies brightness only.
+blocks:
+  - id: XFB-RawButtonInput
+    name: Raw button input
+    description: Makes a button contact state available to downstream logic.
+    roles: [XDR-RawButton]
+    rationale: The standard function blocks describe specific functions such as switching and shading.
+  - id: XFB-PresenceSensor
+    name: Presence sensor
+    description: Reports occupancy of a monitored area.
+    roles: [XDR-Occupancy]
+    rationale: The standard vocabulary has no block for reporting room occupancy.
+  - id: XFB-IndoorClimateSensor
+    name: Indoor climate sensor
+    description: Reports room temperature or humidity readings.
+    roles: [DR-9, XDR-RelativeHumidity]
+    rationale: The standard vocabulary has a room temperature role but no block for ambient measurements.
+  - id: XFB-ElectricalMeter
+    name: Electrical meter
+    description: Reports energy registers and power measurements.
+    roles: [XDR-ImportedEnergy, XDR-ActivePower]
+    rationale: The standard vocabulary has no electrical meter block.
+  - id: XFB-HvacUnit
+    name: HVAC unit
+    description: Controls air treatment through fan levels and a room temperature target.
+    roles: [XDR-FanStageCommand, XDR-ActiveFanStage, DR-10]
+    rationale: The standard vocabulary has thermostat roles but no function block for combined fan and temperature
+      controls.
+  - id: XFB-ColourActuator
+    name: Colour actuator
+    description: Controls and reports combined light colour values.
+    roles: [XDR-LightColourCommand, XDR-LightColourStatus]
+    rationale: Colour choice is independent of the brightness model in the basic dimming block.
+    standard_candidate: FB-Dimming.20Actuator.20Basic
+properties: []

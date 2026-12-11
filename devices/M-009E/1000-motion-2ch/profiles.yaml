@@ -1,0 +1,34 @@
+source: https://www.digitalhomesystems.com.au/documentation/BES_SR570000_Manual.pdf
+profiles:
+  - id: motion-1
+    implements: sensor.occupancy
+    title: Report motion and timeout on channel 1
+    scope:
+      channel: CH-1
+    set:
+      - param: P-14_R-1
+        value: 1
+      - param: P-17_R-2
+        value: 1
+      - param: P-1_R-4103
+        value: 1
+      - param: P-2_R-4104
+        value: 0
+    provides: [motion-1]
+    verification: documentation
+  - id: motion-2
+    implements: sensor.occupancy
+    title: Report motion and timeout on channel 2
+    scope:
+      channel: CH-2
+    set:
+      - param: P-19_R-4
+        value: 1
+      - param: P-18_R-3
+        value: 1
+      - param: P-28_R-13
+        value: 1
+      - param: P-27_R-12
+        value: 0
+    provides: [motion-2]
+    verification: documentation
