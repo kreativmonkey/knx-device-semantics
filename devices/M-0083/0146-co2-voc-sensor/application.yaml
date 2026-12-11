@@ -1,0 +1,20 @@
+manufacturer: M-0083
+application_number: "0146"
+name: Room air quality sensor with temperature control
+variant: co2-voc-sensor
+versions:
+  - "10"
+  - "12"
+includes:
+  - module: mdt/climate-heat-cool-5
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-air-quality-sensor
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-air-quality-thermostat
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-air-quality-thermostat-setpoints
+    instances: "1..1"
+    addressing: name_template

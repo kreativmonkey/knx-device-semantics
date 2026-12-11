@@ -1,0 +1,14 @@
+profiles:
+  - id: scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/led-indicator-layout-4
+      instance: 1
+    set:
+      - param: $scene-gate-1
+        value: 1
+      - param: $scene-gate-2
+        value: 2
+    provides: [scene]
+    verification: inferred

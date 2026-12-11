@@ -1,0 +1,14 @@
+verification: inferred
+blocks:
+  - id: supply-status
+    block: XFB-BusDiagnostics
+    when:
+      all:
+        - {param: P-1272_R-1, not_in: [255]}
+    datapoints:
+      - com_object: name:StatusPSU_1
+        role: XDR-PowerSupplyStatus
+        name: Power supply 1
+      - com_object: name:StatusPSU_2
+        role: XDR-PowerSupplyStatus
+        name: Power supply 2

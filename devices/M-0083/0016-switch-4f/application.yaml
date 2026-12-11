@@ -1,0 +1,31 @@
+manufacturer: M-0083
+application_number: "0016"
+name: 4-output relay actuator
+variant: switch-4f
+versions:
+  - "32"
+includes:
+  - module: mdt/switch
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      command: O-0_R-16
+      feedback: O-7_R-18
+      channel: CH-1
+      mode: P-5037_R-16
+  - module: mdt/switch
+    instances: "2..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-7_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-1_MI-1
+        - MD-1_M-4_MI-1
+        - MD-1_M-7_MI-1
+      mode:
+        - P-61_R-19
+        - P-194_R-22
+        - P-301_R-25

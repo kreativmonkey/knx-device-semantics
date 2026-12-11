@@ -1,0 +1,115 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [0]}
+    # These refs are used when the scheduler sends binary switching commands.
+    datapoints:
+      - {com_object: O-2-1_R-1, role: DR-1}
+      - {com_object: O-2-2_R-2, role: DR-2}
+  - id: blinds
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [4]}
+    datapoints:
+      - {com_object: O-2-0_R-24, role: DR-5}
+      - {com_object: O-2-2_R-26, role: DR-15}
+      - {com_object: O-2-4_R-28, role: DR-16}
+  - id: shutter
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [5]}
+    datapoints:
+      - {com_object: O-2-0_R-29, role: DR-5}
+      - {com_object: O-2-2_R-31, role: DR-15}
+  - id: dimming
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [6]}
+    datapoints:
+      - {com_object: O-2-0_R-32, role: DR-1}
+      - {com_object: O-2-1_R-33, role: DR-14}
+      - {com_object: O-2-2_R-34, role: DR-4}
+  - id: hvac-mode
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [3]}
+    datapoints:
+      - {com_object: O-2-1_R-22, role: DR-12}
+      - {com_object: O-2-2_R-23, role: DR-12}
+  - id: percent-value
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [1]}
+        - {param: P-6_R-6, in: [2]}
+    datapoints:
+      - {com_object: O-2-1_R-5, role: XDR-PresetValue}
+  - id: byte-value
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [1]}
+        - {param: P-6_R-6, in: [3]}
+    datapoints:
+      - {com_object: O-2-1_R-7, role: XDR-PresetValue}
+  - id: scene
+    block: XFB-SceneSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [1]}
+        - {param: P-6_R-6, in: [4]}
+    datapoints:
+      - {com_object: O-2-1_R-9, role: XDR-SceneTrigger}
+  - id: colour-temperature
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [1]}
+        - {param: P-6_R-6, in: [6]}
+    datapoints:
+      - {com_object: O-2-1_R-10, role: XDR-PresetValue}
+  - id: temperature
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [1]}
+        - {param: P-6_R-6, in: [7]}
+    datapoints:
+      - {com_object: O-2-1_R-12, role: XDR-PresetValue}
+  - id: illuminance
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: P-3_R-3, in: [1]}
+        - {param: P-6_R-6, in: [8]}
+    datapoints:
+      - {com_object: O-2-1_R-14, role: XDR-PresetValue}

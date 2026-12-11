@@ -4,3 +4,30 @@ name: Four-output blind actuator
 variant: blind-4f
 versions:
   - "38"
+compatible_build_hashes:
+  "38":
+    "19FE":
+      fingerprint_sha256: "7d101608d19dd4b96945d6b8ec7f558ab4e71f6a99ebc1477f19b628ca2b55e7"
+      activation_sha256: "36aa7aca70a5ecd2ea2532064b6edd53dafa6e0129ecafeeff922ac13975e297"
+includes:
+  - module: mdt/blind-flat
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      command:
+        - O-23_R-113
+        - O-52_R-13
+        - O-81_R-97
+        - O-110_R-55
+      feedback:
+        - O-24_R-114
+        - O-53_R-14
+        - O-82_R-128
+        - O-111_R-99
+      mode:
+        - P-10000_R-10000
+        - P-11000_R-11000
+        - P-12000_R-12000
+        - P-13000_R-13000
+    verification: documentation
+    source: https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_THB_Jalousieaktor_02.pdf#page=17

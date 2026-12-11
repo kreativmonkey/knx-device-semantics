@@ -1,0 +1,16 @@
+profiles:
+  - id: thermostat
+    implements: actuator.heating-thermostat
+    title: Use the thermostat on zone {n}
+    scope:
+      module: mdt/heating-controller-flat
+      instance: 1
+    set:
+      - param: $demand-mode
+        value: 3
+      - param: $thermal-mode
+        value: 1
+      - param: $heating-setpoint-interval
+        value: 0
+    provides: [temperature, comfort-setpoint]
+    verification: inferred

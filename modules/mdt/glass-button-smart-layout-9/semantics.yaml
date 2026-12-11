@@ -1,0 +1,268 @@
+verification: inferred
+blocks:
+  - id: blind-1
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [2]
+    datapoints:
+      - com_object: O-2-0_R-202
+        role: DR-5
+      - com_object: O-2-1_R-203  # ETS labels this 1-bit ref as the blind's stop/step command.
+        role: DR-6
+      - com_object: O-2-3_R-205
+        role: DR-15
+  - id: blind-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [2]
+        - param: P-96_R-408
+          in: [0]
+        - param: P-97_R-411
+          in: [1]
+    datapoints:
+      - com_object: O-2-4_R-206
+        role: DR-5
+      - com_object: O-2-5_R-207  # ETS labels this 1-bit ref as the blind's stop/step command.
+        role: DR-6
+  - id: colour
+    block: XFB-ColourControlSensor
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [4]
+        - param: P-19_R-38
+          in: [0]
+        - param: P-20_R-40
+          in: [9]
+        - param: P-28_R-58
+          in: [1]
+    datapoints:
+      - com_object: O-2-0_R-27
+        role: XDR-LightColourCommand
+  - id: dimmer-1
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [1]
+    datapoints:
+      - com_object: O-2-0_R-208
+        role: DR-1
+      - com_object: O-2-1_R-209
+        role: DR-3
+  - id: dimmer-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [1]
+        - param: P-150_R-787
+          in: [0]
+    datapoints:
+      - com_object: O-2-3_R-216
+        role: DR-4
+  - id: preset-1
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [4]
+        - param: P-19_R-38
+          in: [0]
+        - param: P-20_R-40
+          in: [2]
+    datapoints:
+      - com_object: O-2-0_R-15
+        role: XDR-PresetValue
+  - id: preset-2
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [4]
+        - param: P-19_R-38
+          in: [0]
+        - param: P-20_R-40
+          in: [3]
+    datapoints:
+      - com_object: O-2-0_R-17
+        role: XDR-PresetValue
+  - id: preset-3
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [4]
+        - param: P-19_R-38
+          in: [0]
+        - param: P-20_R-40
+          in: [7]
+    datapoints:
+      - com_object: O-2-0_R-23
+        role: XDR-PresetValue
+  - id: preset-4
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [4]
+        - param: P-19_R-38
+          in: [0]
+        - param: P-20_R-40
+          in: [8]
+    datapoints:
+      - com_object: O-2-0_R-25
+        role: XDR-PresetValue
+  - id: scene-1
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [3]
+        - param: P-95_R-402
+          in: [0]
+    datapoints:
+      - com_object: O-2-2_R-200
+        role: XDR-SceneTrigger
+  - id: scene-2
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [3]
+        - param: P-95_R-402
+          in: [1]
+    datapoints:
+      - com_object: O-2-2_R-201
+        role: XDR-SceneTrigger
+  - id: switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [0]
+        - param: P-4_R-4
+          in: [0]
+    datapoints:
+      - com_object: O-2-0_R-1
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [0]
+        - param: P-4_R-4
+          in: [0]
+        - param: P-9_R-9
+          in: [1]
+        - param: P-11_R-12
+          in: [1]
+    datapoints:
+      - com_object: O-2-4_R-4
+        role: DR-1
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [0]
+        - param: P-4_R-4
+          in: [1]
+    datapoints:
+      - com_object: O-2-0_R-5
+        role: DR-1
+      - com_object: O-2-1_R-6
+        role: DR-2
+  - id: switch-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [7]
+        - param: P-86_R-346
+          in: [0, 1]
+    datapoints:
+      - com_object: O-2-2_R-179
+        role: DR-1
+  - id: switch-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [7]
+        - param: P-86_R-346
+          in: [2]
+    datapoints:
+      - com_object: O-2-2_R-181
+        role: DR-1
+      - com_object: O-2-3_R-182
+        role: DR-2
+  - id: switch-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [1]
+    datapoints:
+      - com_object: O-2-2_R-210
+        role: DR-2
+  - id: thermostat
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [2]
+        - param: P-2_R-2
+          in: [8]
+    datapoints:
+      - com_object: O-2-0_R-199
+        role: DR-12

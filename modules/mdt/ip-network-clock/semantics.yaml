@@ -1,0 +1,21 @@
+verification: inferred
+blocks:
+  - id: date-and-time
+    block: XFB-NetworkClock
+    channel: CH-1
+    when:
+      all:
+        - {param: P-138_R-138, in: [2]}
+    datapoints:
+      - com_object: O-2_R-31
+        role: XDR-TimeOutput
+      - com_object: O-3_R-47
+        role: XDR-DateOutput
+      - com_object: O-4_R-32
+        role: XDR-DateTimeOutput
+  - id: synchronization-fault
+    block: XFB-NetworkClock
+    channel: CH-1
+    datapoints:
+      - com_object: O-53_R-3
+        role: XDR-ClockSyncFault

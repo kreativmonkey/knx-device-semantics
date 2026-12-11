@@ -1,0 +1,135 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-0
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [0]}
+    datapoints:
+      - {com_object: $switch, role: DR-1}
+  - id: dimming
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-0
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [1]}
+    datapoints:
+      - {com_object: $dimming-1, role: DR-1}
+      - {com_object: $dimming-2, role: DR-3}
+      - {com_object: $dimming-3, role: DR-4}
+  - id: shutter
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-0
+    function_types: [FT-7]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [2]}
+    datapoints:
+      - {com_object: $shutter-1, role: DR-5}
+      - {com_object: $shutter-2, role: DR-6}
+      - {com_object: $shutter-3, role: DR-15}
+  - id: scene
+    block: XFB-SceneSender
+    channel: CH-0
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [3]}
+    # The scene mode supplies a scene command with no DPT ID in the product data.
+    datapoints:
+      - {com_object: $scene, role: XDR-SceneTrigger}
+  - id: hvac-mode
+    block: XFB-ThermostatControl
+    channel: CH-0
+    function_types: [FT-8]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [4]}
+    # The HVAC mode branch supplies a mode command with no DPT ID in the product data.
+    datapoints:
+      - {com_object: $hvac-mode, role: DR-12}
+  - id: setpoint
+    block: XFB-ThermostatControl
+    channel: CH-0
+    function_types: [FT-8]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [5]}
+        - {param: $setpoint-kind, in: [0]}
+    datapoints:
+      - {com_object: $setpoint, role: DR-10}
+  - id: percentage
+    block: XFB-PresetValueSender
+    channel: CH-0
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [3]}
+    datapoints:
+      - {com_object: $percentage, role: XDR-PresetValue}
+  - id: byte-value
+    block: XFB-PresetValueSender
+    channel: CH-0
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [2]}
+    # The value mode specifies an unsigned byte without a DPT ID.
+    datapoints:
+      - {com_object: $byte-value, role: XDR-PresetValue}
+  - id: setpoint-status-absolute
+    block: XFB-ThermostatControl
+    channel: CH-0
+    function_types: [FT-8]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [5]}
+        - {param: $setpoint-kind, in: [0]}
+        - {param: $setpoint-format-absolute, in: [0]}
+    datapoints:
+      - {com_object: $setpoint-status-absolute, role: DR-10}
+  - id: setpoint-status-relative
+    block: XFB-ThermostatControl
+    channel: CH-0
+    function_types: [FT-8]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [5]}
+        - {param: $setpoint-kind, in: [1]}
+        - {param: $setpoint-format-relative, in: [0]}
+        - {param: $setpoint-display-relative, in: [0]}
+    datapoints:
+      - {com_object: $setpoint-status-relative, role: DR-10}
+  - id: setpoint-status-step
+    block: XFB-ThermostatControl
+    channel: CH-0
+    function_types: [FT-8]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: $mode, in: [0]}
+        - {param: $value-kind, in: [5]}
+        - {param: $setpoint-kind, in: [1]}
+        - {param: $setpoint-format-step, in: [1]}
+    datapoints:
+      - {com_object: $setpoint-status-step, role: DR-10}

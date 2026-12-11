@@ -1,0 +1,628 @@
+manufacturer: M-0083
+application_number: "04C0"
+name: Secure configurable push button
+variant: button-light-secure
+versions: ["10"]
+includes:
+  - module: mdt/button-auxiliary-12
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: P-6_R-1
+      mode-2: [P-183_R-1180, P-190_R-1209, P-197_R-1238, P-204_R-1267]
+      mode-3: [P-187_R-1186, P-194_R-1215, P-201_R-1244, P-208_R-1273]
+      channel: CH-2
+      switch: [O-73_R-78, O-76_R-86, O-79_R-94, O-82_R-102]
+      mode-4: [P-187_R-1198, P-194_R-1227, P-201_R-1256, P-208_R-1285]
+      switch-2: [O-73_R-82, O-76_R-90, O-79_R-98, O-82_R-106]
+  - module: mdt/button-auxiliary-13
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: P-6_R-1
+      mode-2: [P-183_R-1180, P-190_R-1209, P-197_R-1238, P-204_R-1267]
+      mode-3: [P-187_R-1186, P-194_R-1215, P-201_R-1244, P-208_R-1273]
+      channel: CH-2
+      scene: [O-73_R-79, O-76_R-87, O-79_R-95, O-82_R-103]
+      mode-4: [P-187_R-1198, P-194_R-1227, P-201_R-1256, P-208_R-1285]
+      scene-2: [O-73_R-83, O-76_R-91, O-79_R-99, O-82_R-107]
+  - module: mdt/button-auxiliary-14
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: P-6_R-1
+      mode-2: [P-183_R-1180, P-190_R-1209, P-197_R-1238, P-204_R-1267]
+      mode-3: [P-187_R-1186, P-194_R-1215, P-201_R-1244, P-208_R-1273]
+      channel: CH-2
+      value: [O-73_R-80, O-76_R-88, O-79_R-96, O-82_R-104]
+      mode-4: [P-187_R-1198, P-194_R-1227, P-201_R-1256, P-208_R-1285]
+      value-2: [O-73_R-84, O-76_R-92, O-79_R-100, O-82_R-108]
+  - module: mdt/button-climate-3
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      mode: P-6_R-1
+      mode-2: P-245_R-747
+      mode-3: P-246_R-748
+      channel: CH-3
+      temperature: O-83_R-118
+  - module: mdt/button-secure-key
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [0]
+      - param: P-13_R-35
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-15_MI-1, MD-1_M-19_MI-1]
+  - module: mdt/button-secure-key
+    instances: "3..3"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [0]
+      - param: P-13_R-35
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-17_MI-1]
+  - module: mdt/button-secure-key
+    instances: "4..5"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [1]
+      - param: P-13_R-42
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-18_MI-1, MD-1_M-20_MI-1]
+  - module: mdt/button-secure-key
+    instances: "6..6"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [1]
+      - param: P-13_R-42
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-21_MI-1]
+  - module: mdt/button-secure-key
+    instances: "7..8"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [2]
+      - param: P-13_R-42
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-23_MI-1, MD-1_M-24_MI-1]
+  - module: mdt/button-secure-key
+    instances: "9..9"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [2]
+      - param: P-13_R-42
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-28_MI-1]
+  - module: mdt/button-secure-key
+    instances: "10..13"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [0]
+      - param: $mount-mode-3
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1]
+      mount-mode-3: [P-13_R-35, P-13_R-35, P-15_R-38, P-15_R-38]
+  - module: mdt/button-secure-key
+    instances: "14..15"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [0]
+      - param: $mount-mode-3
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-61_MI-1, MD-1_M-70_MI-1]
+      mount-mode-3: [P-13_R-35, P-15_R-38]
+  - module: mdt/button-secure-key
+    instances: "16..19"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [1]
+      - param: $mount-mode-3
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1]
+      mount-mode-3: [P-13_R-42, P-13_R-42, P-15_R-43, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "20..21"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [1]
+      - param: $mount-mode-3
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-73_MI-1, MD-1_M-82_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "22..25"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [2]
+      - param: $mount-mode-3
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1]
+      mount-mode-3: [P-13_R-42, P-13_R-42, P-15_R-43, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "26..27"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [2]
+      - param: $mount-mode-3
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-85_MI-1, MD-1_M-91_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "28..31"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [3]
+      - param: $mount-mode-3
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1]
+      mount-mode-3: [P-13_R-42, P-13_R-42, P-15_R-43, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "32..33"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [3]
+      - param: $mount-mode-3
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-100_MI-1, MD-1_M-101_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "34..37"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [4]
+      - param: $mount-mode-3
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1]
+      mount-mode-3: [P-13_R-42, P-13_R-42, P-15_R-43, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "38..39"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [4]
+      - param: $mount-mode-3
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-102_MI-1, MD-1_M-106_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "40..43"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [11, 12]
+      - param: $mount-mode-2
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1]
+      mount-mode-2: [P-13_R-35, P-13_R-35, P-15_R-38, P-15_R-38]
+  - module: mdt/button-secure-key
+    instances: "44..45"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [11, 12]
+      - param: $mount-mode-2
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-126_MI-1, MD-1_M-127_MI-1]
+      mount-mode-2: [P-13_R-35, P-15_R-38]
+  - module: mdt/button-secure-key
+    instances: "46..47"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [13]
+      - param: P-13_R-35
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-119_MI-1, MD-1_M-120_MI-1]
+  - module: mdt/button-secure-key
+    instances: "48..48"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [13]
+      - param: P-13_R-35
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-130_MI-1]
+  - module: mdt/button-secure-key
+    instances: "49..52"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [14]
+      - param: $mount-mode-2
+        in: [2]
+    instance_bindings:
+      slot: [MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1]
+      mount-mode-2: [P-13_R-42, P-13_R-42, P-15_R-43, P-15_R-43]
+  - module: mdt/button-secure-key
+    instances: "53..54"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [14]
+      - param: $mount-mode-2
+        in: [3]
+    instance_bindings:
+      slot: [MD-1_M-122_MI-1, MD-1_M-132_MI-1]
+      mount-mode-2: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-rocker
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [0]
+      - param: P-13_R-35
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-16_MI-1]
+  - module: mdt/button-secure-rocker
+    instances: "2..2"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [1]
+      - param: P-13_R-42
+        in: [1]
+    instance_bindings:
+      slot: [MD-3_M-4_MI-1]
+  - module: mdt/button-secure-rocker
+    instances: "3..3"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [7, 8]
+      - param: P-282_R-2
+        in: [2]
+      - param: P-13_R-42
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-22_MI-1]
+  - module: mdt/button-secure-rocker
+    instances: "4..5"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [0]
+      - param: $mount-mode-3
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-34_MI-1, MD-2_M-115_MI-1]
+      mount-mode-3: [P-13_R-35, P-15_R-38]
+  - module: mdt/button-secure-rocker
+    instances: "6..7"
+    addressing: module_def
+    module_def: MD-3
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [1]
+      - param: $mount-mode-3
+        in: [1]
+    instance_bindings:
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-rocker
+    instances: "8..9"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [2]
+      - param: $mount-mode-3
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-40_MI-1, MD-2_M-49_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-rocker
+    instances: "10..11"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [3]
+      - param: $mount-mode-3
+        in: [1]
+    instance_bindings:
+      slot: [MD-3_M-8_MI-1, MD-2_M-55_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-rocker
+    instances: "12..13"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [9, 10]
+      - param: P-283_R-8
+        in: [4]
+      - param: $mount-mode-3
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-58_MI-1, MD-3_M-9_MI-1]
+      mount-mode-3: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-rocker
+    instances: "14..15"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [11, 12]
+      - param: $mount-mode-2
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-94_MI-1, MD-2_M-67_MI-1]
+      mount-mode-2: [P-13_R-35, P-15_R-38]
+  - module: mdt/button-secure-rocker
+    instances: "16..16"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [13]
+      - param: P-13_R-35
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-118_MI-1]
+  - module: mdt/button-secure-rocker
+    instances: "17..18"
+    addressing: module_def
+    module_def: $slot
+    activation_conditions:
+      - param: P-6_R-1
+        in: [14]
+      - param: $mount-mode-2
+        in: [1]
+    instance_bindings:
+      slot: [MD-2_M-121_MI-1, MD-2_M-1_MI-1]
+      mount-mode-2: [P-13_R-42, P-15_R-43]
+  - module: mdt/button-secure-slap-key
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      layout: P-11_R-52
+      mode: P-12_R-160
+      mode-2: P-421_R-612
+      channel: CH-4
+      switch: O-50_R-178
+      switch-2: O-50_R-179
+      switch-3: O-50_R-180
+      feedback: O-51_R-181
+      mode-3: P-424_R-640
+      switch-4: O-52_R-191
+      switch-5: O-52_R-192
+      feedback-2: O-53_R-193
+      function: P-29_R-161
+      switch-mode: P-31_R-163
+      switch-6: O-50_R-6
+      switch-7: O-50_R-9
+      feedback-3: O-51_R-10
+      mode-4: P-51_R-529
+      switch-8: O-50_R-144
+      mode-5: P-53_R-565
+      switch-9: O-52_R-156
+      switch-10: O-50_R-145
+      feedback-4: O-51_R-146
+      switch-11: O-52_R-157
+      feedback-5: O-53_R-158
+      mode-6: P-35_R-168
+      switch-12: O-52_R-7
+      mode-7: P-35_R-179
+      switch-13: O-52_R-11
+      mode-8: P-40_R-197
+      mode-9: P-41_R-199
+      switch-14: O-50_R-14
+      mode-10: P-36_R-171
+      switch-15: O-54_R-8
+      mode-11: P-36_R-182
+      switch-16: O-54_R-12
+      mode-12: P-43_R-220
+      mode-13: P-45_R-230
+      switch-17: O-52_R-44
+      mode-14: P-35_R-221
+      switch-18: O-52_R-24
+      mode-15: P-36_R-224
+      switch-19: O-54_R-34
+      mode-16: P-48_R-516
+      mode-17: UP-462_R-281
+      mode-18: P-47_R-280
+      mode-19: UP-473_R-519
+      switch-20: O-52_R-143
+      mode-20: UP-474_R-520
+      mode-21: UP-475_R-521
+      mode-22: UP-476_R-522
+      mode-23: UP-477_R-523
+      mode-24: UP-478_R-524
+      switch-21: O-50_R-175
+      feedback-6: O-52_R-177
+      relative: O-51_R-176
+      move: O-50_R-170
+      stop: O-51_R-171
+      mode-25: P-56_R-599
+      mode-26: P-420_R-602
+      move-2: O-54_R-173
+      stop-2: O-55_R-174
+      pressed-value: UP-431_R-187
+      released-value: UP-427_R-188
+      release-delay: P-38_R-189
+      state: O-50_R-13
+      mode-27: P-55_R-593
+      scene: O-52_R-168
+      scene-2: O-52_R-169
+      mode-28: P-422_R-619
+      scene-3: O-50_R-185
+      mode-29: P-422_R-647
+      scene-4: O-52_R-197
+      scene-5: O-50_R-18
+      mode-30: P-47_R-252
+      scene-6: O-50_R-137
+      mode-31: P-47_R-542
+      scene-7: O-50_R-150
+      mode-32: P-54_R-571
+      scene-8: O-52_R-162
+      scene-9: O-52_R-48
+      scene-10: O-52_R-28
+      scene-11: O-54_R-38
+      value: O-50_R-183
+      value-2: O-50_R-184
+      value-3: O-50_R-186
+      value-4: O-50_R-187
+      value-5: O-50_R-188
+      value-6: O-52_R-195
+      value-7: O-52_R-196
+      value-8: O-52_R-198
+      value-9: O-52_R-199
+      value-10: O-52_R-200
+      value-11: O-50_R-16
+      value-12: O-50_R-17
+      value-13: O-50_R-19
+      value-14: O-50_R-20
+      value-15: O-50_R-21
+      value-16: O-50_R-55
+      value-17: O-50_R-56
+      value-18: O-50_R-138
+      value-19: O-50_R-139
+      value-20: O-50_R-140
+      value-21: O-50_R-148
+      value-22: O-52_R-160
+      value-23: O-50_R-149
+      value-24: O-52_R-161
+      value-25: O-50_R-151
+      value-26: O-52_R-163
+      value-27: O-50_R-152
+      value-28: O-52_R-164
+      value-29: O-50_R-153
+      value-30: O-52_R-165
+      mode-33: P-423_R-635
+      value-31: O-50_R-189
+      mode-34: P-46_R-662
+      value-32: O-52_R-201
+      value-33: O-52_R-46
+      value-34: O-52_R-47
+      value-35: O-52_R-49
+      value-36: O-52_R-50
+      value-37: O-52_R-51
+      mode-35: P-42_R-217
+      value-38: O-50_R-22
+      mode-36: P-42_R-275
+      mode-37: P-42_R-319
+      value-39: O-50_R-141
+      mode-38: P-42_R-558
+      value-40: O-50_R-154
+      mode-39: P-46_R-587
+      value-41: O-52_R-166
+      value-42: O-52_R-26
+      value-43: O-52_R-27
+      value-44: O-52_R-29
+      value-45: O-52_R-30
+      value-46: O-52_R-31
+      mode-40: P-46_R-248
+      value-47: O-52_R-52
+      value-48: O-54_R-36
+      value-49: O-54_R-37
+      value-50: O-54_R-39
+      value-51: O-54_R-40
+      value-52: O-54_R-41
+      value-53: O-52_R-32
+      value-54: O-54_R-42

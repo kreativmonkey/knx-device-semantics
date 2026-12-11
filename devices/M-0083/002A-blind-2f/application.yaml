@@ -1,0 +1,20 @@
+manufacturer: M-0083
+application_number: "002A"
+name: 2-output blind actuator
+variant: blind-2f
+versions:
+  - "38"
+includes:
+  - module: mdt/blind-flat
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      command:
+        - O-23_R-113
+        - O-52_R-13
+      feedback:
+        - O-24_R-114
+        - O-53_R-14
+      mode:
+        - P-10000_R-10000
+        - P-11000_R-11000

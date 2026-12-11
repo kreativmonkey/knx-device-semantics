@@ -1,0 +1,245 @@
+verification: inferred
+blocks:
+  - id: temperature
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+    datapoints:
+      - com_object: $temperature
+        role: DR-9
+  - id: comfort-setpoint
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [1]
+        - param: $heating-setpoint-interval
+          in: [0]
+    datapoints:
+      - com_object: $comfort-setpoint
+        role: DR-10
+  - id: comfort-setpoint-2
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [1]
+        - param: $heating-setpoint-interval
+          not_in: [0]
+    datapoints:
+      - com_object: $comfort-setpoint-2
+        role: DR-10
+  - id: comfort-setpoint-3
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [2]
+        - param: $cooling-setpoint-interval
+          in: [0]
+    datapoints:
+      - com_object: $comfort-setpoint-3
+        role: DR-10
+  - id: comfort-setpoint-4
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [2]
+        - param: $cooling-setpoint-interval
+          not_in: [0]
+    datapoints:
+      - com_object: $comfort-setpoint-4
+        role: DR-10
+  - id: comfort-setpoint-5
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [3]
+        - param: $combined-setpoint-interval
+          in: [0]
+    datapoints:
+      - com_object: $comfort-setpoint-5
+        role: DR-10
+  - id: comfort-setpoint-6
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [3]
+        - param: $combined-setpoint-interval
+          not_in: [0]
+    datapoints:
+      - com_object: $comfort-setpoint-6
+        role: DR-10
+  - id: mode-command
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [1]
+        - param: $selector-6
+          in: [0]
+    datapoints:
+      - com_object: $mode-command
+        role: DR-12
+  - id: mode-command-2
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [1]
+        - param: $selector-6
+          in: [1]
+    datapoints:
+      - com_object: $mode-command-2
+        role: DR-12
+  - id: mode-command-3
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [2]
+        - param: $selector-7
+          in: [0]
+    datapoints:
+      - com_object: $mode-command-3
+        role: DR-12
+  - id: mode-command-4
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [2]
+        - param: $selector-7
+          in: [1]
+    datapoints:
+      - com_object: $mode-command-4
+        role: DR-12
+  - id: mode-command-5
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [3]
+        - param: $selector-8
+          in: [0]
+    datapoints:
+      - com_object: $mode-command-5
+        role: DR-12
+  - id: mode-command-6
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [3]
+        - param: $selector-8
+          in: [1]
+    datapoints:
+      - com_object: $mode-command-6
+        role: DR-12
+  - id: mode-status
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [1]
+        - param: $selector-9
+          in: [1]
+    datapoints:
+      - com_object: $mode-status
+        role: DR-12
+  - id: mode-status-2
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [2]
+        - param: $selector-10
+          in: [1]
+    datapoints:
+      - com_object: $mode-status-2
+        role: DR-12
+  - id: mode-status-3
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [3]
+        - param: $selector-11
+          in: [1]
+    datapoints:
+      - com_object: $mode-status-3
+        role: DR-12
+  - id: setpoint-status
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [1]
+        - param: $selector-12
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-status
+        role: DR-10
+  - id: setpoint-status-2
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [2]
+        - param: $selector-13
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-status-2
+        role: DR-10
+  - id: setpoint-status-3
+    block: XFB-HeatingZone
+    when:
+      all:
+        - param: $demand-mode
+          in: [3]
+        - param: $thermal-mode
+          in: [3]
+        - param: $selector-14
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-status-3
+        role: DR-10

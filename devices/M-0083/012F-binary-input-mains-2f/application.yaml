@@ -1,0 +1,53 @@
+manufacturer: M-0083
+application_number: "012F"
+name: Two-channel mains binary input
+variant: binary-input-mains-2f
+versions:
+  - "16"
+includes:
+  - module: mdt/binary-input-contact
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      switch-channel: CH-0
+      switch-mode: P-1007_R-1007
+      switch-mode-2: [UP-5500_R-5500, UP-5559_R-5559]
+      switch-subfunction: [UP-5501_R-5501, UP-5560_R-5560]
+      switch-output: [O-0_R-33, O-5_R-35]
+      switch-2-setting: [P-5504_R-5504, P-5563_R-5563]
+      switch-2-output: [O-0_R-10020, O-5_R-10026]
+      switch-3-output: [O-0_R-10021, O-5_R-10027]
+      switch-4-output: [O-0_R-10022, O-5_R-10028]
+      switch-5-output: [O-0_R-11000, O-5_R-11028]
+      switch-6-output: [O-0_R-11001, O-5_R-11029]
+      switch-7-output: [O-0_R-11002, O-5_R-11030]
+      switch-8-output: [O-0_R-11003, O-5_R-11031]
+      contact-state-output: [O-0_R-11004, O-5_R-11032]
+      contact-state-2-output: [O-0_R-11005, O-5_R-11033]
+      blind-move: [O-0_R-11006, O-5_R-11034]
+      blind-step-stop: [O-1_R-11007, O-6_R-11035]
+      dim-switch: [O-0_R-11009, O-5_R-11037]
+      dim-dim: [O-1_R-11008, O-6_R-11036]
+      contact-state-3-output: [O-0_R-11014, O-5_R-11042]
+      switch-feedback-output: [O-1_R-32, O-6_R-34]
+      switch-feedback-2-output: [O-1_R-11011, O-6_R-11039]
+      switch-feedback-3-output: [O-1_R-11012, O-6_R-11040]
+      switch-feedback-4-output: [O-1_R-11013, O-6_R-11041]
+      switch-9-setting: [P-5505_R-5505, P-5564_R-5564]
+      switch-9-output: [O-2_R-10023, O-7_R-10029]
+      switch-10-output: [O-2_R-10024, O-7_R-10030]
+      switch-11-output: [O-2_R-10025, O-7_R-10031]
+      switch-feedback-5-output: [O-2_R-11010, O-7_R-11038]
+      switch-feedback-6-output: [O-3_R-11024, O-8_R-11052]
+  - module: mdt/binary-input-paired
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch-channel: CH-0
+      switch-mode: P-1007_R-1007
+      switch-setting: P-1014_R-1014
+      switch-output: O-0_R-13
+      blind-move: O-0_R-10000
+      blind-step-stop: O-1_R-10001
+      dim-switch: O-0_R-10004
+      dim-dim: O-1_R-10003

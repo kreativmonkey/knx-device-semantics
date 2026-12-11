@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: setpoint-feedback
+    block: XFB-RoomSetpointControl
+    channel: CH-1
+    when:
+      all:
+        - param: $setpoint-feedback-enable
+          in: [1]
+    datapoints:
+      - com_object: $setpoint-feedback
+        role: DR-10

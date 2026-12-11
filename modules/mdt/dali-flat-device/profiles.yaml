@@ -1,0 +1,35 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $selector-3
+        value: 0
+    provides: [absolute]
+    verification: inferred
+    prerequisites:
+      - param: $selector-1
+        in: [0]
+      - param: $selector-2
+        in: [16]
+      - param: $selector-4
+        in: [6]
+  - id: switch
+    implements: actuator.switch
+    title: Configure single DALI relay device {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $selector-3
+        value: 0
+    provides: [relay-switch]
+    verification: inferred
+    prerequisites:
+      - param: $selector-1
+        in: [0]
+      - param: $selector-2
+        in: [16]
+      - param: $selector-4
+        in: [7]

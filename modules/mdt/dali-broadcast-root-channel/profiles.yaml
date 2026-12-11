@@ -1,0 +1,11 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure DALI broadcast line {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $broadcast-enable
+        value: 1
+    provides: [absolute]
+    verification: inferred

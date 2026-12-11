@@ -1,0 +1,16 @@
+verification: inferred
+blocks:
+  - id: weather-status
+    block: XFB-WeatherStatusDisplay
+    channel: $weather-status-channel-1
+    when:
+      all:
+        - param: $weather-status-gate-1
+          in: [1]
+    datapoints:
+      - com_object: $weather-status-object-1
+        role: XDR-Illuminance
+      - com_object: $weather-status-object-2
+        role: DR-8
+      - com_object: $weather-status-object-3
+        role: DR-7

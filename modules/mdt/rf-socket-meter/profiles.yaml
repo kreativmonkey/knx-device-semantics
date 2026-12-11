@@ -1,0 +1,31 @@
+profiles:
+  - id: total-energy-and-watts
+    title: Report total energy and active power in watts
+    implements: meter.electricity-import
+    scope:
+      module: mdt/rf-socket-meter
+      instance: 1
+    set:
+      - param: $energy-enabled
+        value: 1
+      - param: $power-enabled
+        value: 1
+      - param: $power-format
+        value: 0
+    provides: [total-energy-and-watts]
+    verification: inferred
+  - id: total-energy-and-kilowatts
+    title: Report total energy and active power in kilowatts
+    implements: meter.electricity-import
+    scope:
+      module: mdt/rf-socket-meter
+      instance: 1
+    set:
+      - param: $energy-enabled
+        value: 1
+      - param: $power-enabled
+        value: 1
+      - param: $power-format
+        value: 1
+    provides: [total-energy-and-kilowatts]
+    verification: inferred

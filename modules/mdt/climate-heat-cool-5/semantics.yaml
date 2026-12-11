@@ -1,0 +1,37 @@
+verification: inferred
+blocks:
+  - id: changeover-1
+    block: XFB-HvacUnit
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-123_R-276
+          in: [0]
+        - param: P-167_R-481
+          in: [1]
+    datapoints:
+      - com_object: O-93_R-161
+        role: XDR-HeatingCoolingSelection
+  - id: changeover-1-alternative-2
+    block: XFB-HvacUnit
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-123_R-276
+          in: [1]
+        - param: P-167_R-482
+          in: [1]
+    datapoints:
+      - com_object: O-93_R-161
+        role: XDR-HeatingCoolingSelection
+  - id: changeover-status-3
+    block: XFB-HvacUnit
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+    datapoints:
+      - com_object: O-94_R-160
+        role: XDR-HeatingCoolingSelection

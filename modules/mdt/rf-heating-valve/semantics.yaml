@@ -1,0 +1,90 @@
+verification: inferred
+blocks:
+  - id: internal-setpoint
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $channel
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2, 3]
+        - param: $controller-mode
+          in: [0]
+    datapoints:
+      - com_object: $setpoint-command
+        role: DR-10
+      - com_object: $setpoint-status
+        role: DR-10
+  - id: external-setpoint
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $channel-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2]
+        - param: $controller-mode
+          in: [1]
+    datapoints:
+      - com_object: $external-setpoint-command
+        role: DR-10
+      - com_object: $external-setpoint-status
+        role: DR-10
+  - id: valve-command
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $channel-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2, 3]
+        - param: $controller-mode
+          in: [1]
+    datapoints:
+      - com_object: $valve-command
+        role: DR-11
+  - id: valve-feedback
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $channel
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2, 3]
+        - param: $controller-mode
+          in: [0, 1]
+        - param: $valve-feedback-condition-3
+          in: [1]
+    datapoints:
+      - com_object: $valve-feedback
+        role: DR-11
+  - id: external-temperature
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $channel
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2, 3]
+        - param: $controller-mode
+          in: [0, 1]
+        - param: $external-temperature-condition-3
+          in: [1]
+    datapoints:
+      - com_object: $external-temperature
+        role: DR-9
+  - id: window-contact
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: $channel
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2, 3]
+        - param: $controller-mode
+          in: [0]
+        - param: $window-contact-condition-3
+          in: [1]
+    datapoints:
+      - com_object: $window-contact
+        role: DR-13

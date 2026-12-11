@@ -1,0 +1,36 @@
+manufacturer: M-0083
+application_number: "0156"
+name: Four-line DALI broadcast gateway
+variant: dali-broadcast-4f
+versions:
+  - "10"
+includes:
+  - module: mdt/dali-output-broadcast
+    instances: "1..4"
+    addressing: module_def
+    module_def: "MD-2_M-3_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      absolute: O-2-2_R-14
+      relative: O-2-1_R-11
+      switch: O-2-0_R-10
+      switch-status: O-2-5_R-12
+      brightness-status: O-2-6_R-13
+  - module: mdt/dali-output-broadcast-features
+    instances: "1..4"
+    addressing: module_def
+    module_def: "MD-2_M-3_MI-{n}"
+    instance_bindings:
+      channel: CH-1
+      rgb-command: O-2-11_R-47
+      selector-1: "MD-2_M-3_MI-{n}_P-30_R-33"
+      selector-2: "MD-2_M-3_MI-{n}_UP-44_R-47"
+      rgbw-command: O-2-11_R-26
+      selector-3: "MD-2_M-3_MI-{n}_UP-40_R-43"
+      colour-temperature-command: O-2-12_R-16
+      rgb-status: O-2-23_R-46
+      rgbw-status: O-2-23_R-27
+      colour-temperature-status: O-2-24_R-18
+      active-power: O-2-35_R-6
+      selector-4: "MD-2_M-3_MI-{n}_P-250_R-263"
+      selector-5: "MD-2_M-3_MI-{n}_P-11_R-13"

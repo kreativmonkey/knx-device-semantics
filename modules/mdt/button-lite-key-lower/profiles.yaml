@@ -1,0 +1,95 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch a light (lower key of rocker {n})
+    scope:
+      module: mdt/button-lite-key-lower
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 0
+      - param: $switch-mode
+        value: 0
+    provides: [switch]
+    verification: inferred
+  - id: dim
+    implements: input.light-dim
+    title: Switch and dim a light (lower key of rocker {n})
+    scope:
+      module: mdt/button-lite-key-lower
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 1
+    provides: [dim]
+    verification: inferred
+  - id: blind
+    implements: input.blind
+    title: Move and stop a blind (lower key of rocker {n})
+    scope:
+      module: mdt/button-lite-key-lower
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 2
+    provides: [blind]
+    verification: inferred
+  - id: raw
+    implements: input.push-button-raw
+    title: Forward press and release (lower key of rocker {n})
+    scope:
+      module: mdt/button-lite-key-lower
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 0
+      - param: $switch-mode
+        value: 2
+      - param: $pressed-value
+        value: 1
+      - param: $released-value
+        value: 0
+      - param: $release-delay
+        value: 0
+    provides: [raw]
+    verification: inferred
+  - id: scene
+    implements: scene.trigger
+    title: Send a scene (lower key of rocker {n})
+    scope:
+      module: mdt/button-lite-key-lower
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 3
+      - param: $mode-32
+        value: 0
+    provides: [scene]
+    verification: inferred
+  - id: value
+    implements: button.value-send
+    title: Send a preset value (lower key of rocker {n})
+    scope:
+      module: mdt/button-lite-key-lower
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 4
+      - param: $mode-5
+        value: 0
+      - param: $mode-6
+        value: 2
+    provides: [value]
+    verification: inferred

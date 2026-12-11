@@ -1,0 +1,122 @@
+verification: inferred
+blocks:
+  - id: operation
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [2, 3, 4]}
+        - {param: $polarity, in: [0]}
+    datapoints:
+      - {com_object: O-2-1_R-10, role: XDR-OperationState}
+  - id: alarm
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [2, 3, 4]}
+        - {param: $polarity, in: [1]}
+    datapoints:
+      - {com_object: O-2-1_R-9, role: XDR-SupervisionFault}
+  - id: active-binary-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [2]}
+        - {param: P-2_R-14, in: [0]}
+    datapoints:
+      - {com_object: O-2-0_R-1, role: XDR-SupervisionPolledValue}
+  - id: active-percentage-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [2]}
+        - {param: P-2_R-14, in: [1]}
+    datapoints:
+      - {com_object: O-2-0_R-2, role: XDR-SupervisionPolledValue}
+  - id: active-temperature-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [2]}
+        - {param: P-2_R-14, in: [2]}
+    datapoints:
+      - {com_object: O-2-0_R-3, role: XDR-SupervisionPolledValue}
+  - id: active-counter-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [2]}
+        - {param: P-2_R-14, in: [3]}
+    datapoints:
+      - {com_object: O-2-0_R-4, role: XDR-SupervisionPolledValue}
+  - id: passive-binary-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [3]}
+        - {param: P-2_R-14, in: [0]}
+    datapoints:
+      - {com_object: O-2-0_R-5, role: XDR-SupervisionIncomingValue}
+  - id: passive-percentage-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [3]}
+        - {param: P-2_R-14, in: [1]}
+    datapoints:
+      - {com_object: O-2-0_R-6, role: XDR-SupervisionIncomingValue}
+  - id: passive-temperature-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [3]}
+        - {param: P-2_R-14, in: [2]}
+    datapoints:
+      - {com_object: O-2-0_R-7, role: XDR-SupervisionIncomingValue}
+  - id: passive-counter-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [3]}
+        - {param: P-2_R-14, in: [3]}
+    datapoints:
+      - {com_object: O-2-0_R-8, role: XDR-SupervisionIncomingValue}
+  - id: battery-input
+    block: XFB-BusDeviceMonitor
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $enabled, in: [1]}
+        - {param: UP-1_R-1, in: [4]}
+    datapoints:
+      - {com_object: O-2-0_R-2, role: XDR-SupervisionIncomingValue}

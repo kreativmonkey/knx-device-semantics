@@ -1,0 +1,328 @@
+profiles:
+  - id: room-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope:
+      channel: CH-1
+    set:
+      - param: P-23_R-139
+        value: 0
+    provides:
+      - mdt/climate-temperature-weighted#1/temperature
+    verification: inferred
+  - id: indoor-humidity
+    implements: sensor.relative-humidity
+    title: Report indoor humidity
+    scope:
+      channel: CH-1
+    set:
+      - param: P-35_R-151
+        value: 0
+    provides:
+      - mdt/climate-indoor-humidity#1/relative-humidity
+      - mdt/climate-indoor-humidity#1/absolute-humidity
+    verification: inferred
+  - id: heating-continuous
+    implements: climate.heating-continuous
+    title: Room heating with continuous output
+    scope:
+      application: true
+    set:
+      - param: UP-575_R-177
+        value: 1
+      - param: P-148_R-352
+        value: 0
+      - param: P-23_R-139
+        value: 0
+      - param: P-135_R-209
+        value: 1
+      - param: P-558_R-176
+        value: 0
+    provides:
+      - mdt/climate-room-controller#1/heating-continuous
+      - mdt/climate-room-controller#1/heating-setpoints
+      - mdt/climate-room-controller#1/select-operating-mode
+      - mdt/climate-temperature-weighted#1/temperature
+      - mdt/climate-room-controller#1/effective-setpoint-1
+    verification: inferred
+  - id: heating-pwm
+    implements: climate.heating-switching
+    title: Room heating with PWM output
+    scope:
+      application: true
+    set:
+      - param: UP-575_R-177
+        value: 1
+      - param: P-148_R-352
+        value: 1
+      - param: P-23_R-139
+        value: 0
+      - param: P-135_R-209
+        value: 1
+      - param: P-558_R-176
+        value: 0
+    provides:
+      - mdt/climate-room-controller#1/heating-pwm
+      - mdt/climate-room-controller#1/heating-setpoints
+      - mdt/climate-room-controller#1/select-operating-mode
+      - mdt/climate-temperature-weighted#1/temperature
+      - mdt/climate-room-controller#1/effective-setpoint-1
+    verification: inferred
+  - id: cooling-continuous
+    implements: climate.cooling-continuous
+    title: Room cooling with continuous output
+    scope:
+      application: true
+    set:
+      - param: UP-575_R-177
+        value: 2
+      - param: P-158_R-373
+        value: 0
+      - param: P-23_R-139
+        value: 0
+      - param: P-135_R-258
+        value: 1
+      - param: P-558_R-176
+        value: 0
+    provides:
+      - mdt/climate-room-controller#1/cooling-continuous
+      - mdt/climate-room-controller#1/heating-setpoints
+      - mdt/climate-room-controller#1/select-operating-mode
+      - mdt/climate-temperature-weighted#1/temperature
+      - mdt/climate-room-controller#1/effective-setpoint-2
+    verification: inferred
+  - id: remote-setpoint
+    implements: climate.room-setpoint-extension
+    title: Adjust a remote room temperature setpoint
+    scope:
+      application: true
+    set:
+      - param: P-558_R-176
+        value: 1
+      - param: P-227_R-858
+        value: 2
+    provides:
+      - mdt/climate-remote-setpoint-command#1/setpoint-command
+      - mdt/climate-remote-setpoint-feedback#1/setpoint-feedback
+    verification: inferred
+  - id: light-switch-1
+    implements: input.light-switch
+    title: Light switch from buttons 1
+    scope:
+      channel: CH-2
+    set:
+      - param: P-204_R-849
+        value: 1
+      - param: P-210_R-915
+        value: 0
+    provides:
+      - mdt/climate-button-light-switch#1/light-switch
+    verification: inferred
+  - id: dimming-1
+    implements: input.light-dim
+    title: Dimming controls from buttons 1
+    scope:
+      channel: CH-2
+    set:
+      - param: P-204_R-849
+        value: 1
+      - param: P-210_R-915
+        value: 1
+    provides:
+      - mdt/climate-button-dimming#1/dimming
+    verification: inferred
+  - id: blind-1
+    implements: input.blind
+    title: Blind controls from buttons 1
+    scope:
+      channel: CH-2
+    set:
+      - param: P-204_R-849
+        value: 1
+      - param: P-210_R-915
+        value: 2
+    provides:
+      - mdt/climate-button-blind#1/blind
+    verification: inferred
+  - id: light-switch-2
+    implements: input.light-switch
+    title: Light switch from binary input 2
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 1
+      - param: P-368_R-1412
+        value: 0
+    provides:
+      - mdt/climate-button-light-switch#2/light-switch
+    verification: inferred
+  - id: dimming-2
+    implements: input.light-dim
+    title: Dimming controls from binary input 2
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 1
+      - param: P-368_R-1412
+        value: 1
+    provides:
+      - mdt/climate-button-dimming#2/dimming
+    verification: inferred
+  - id: blind-2
+    implements: input.blind
+    title: Blind controls from binary input 2
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 1
+      - param: P-368_R-1412
+        value: 2
+    provides:
+      - mdt/climate-button-blind#2/blind
+    verification: inferred
+  - id: dimming-3
+    implements: input.light-dim
+    title: Dimming controls from binary input 3
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 2
+      - param: P-383_R-1473
+        value: 2
+    provides:
+      - mdt/climate-button-dimming-2#1/dimming
+    verification: inferred
+  - id: blind-3
+    implements: input.blind
+    title: Blind controls from binary input 3
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 2
+      - param: P-383_R-1473
+        value: 3
+    provides:
+      - mdt/climate-button-blind-2#1/blind
+    verification: inferred
+  - id: dimming-4
+    implements: input.light-dim
+    title: Dimming controls from binary input 4
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 2
+      - param: P-451_R-1537
+        value: 2
+    provides:
+      - mdt/climate-button-dimming-2#2/dimming
+    verification: inferred
+  - id: blind-4
+    implements: input.blind
+    title: Blind controls from binary input 4
+    scope:
+      channel: CH-3
+    set:
+      - param: P-363_R-1408
+        value: 2
+      - param: P-451_R-1537
+        value: 3
+    provides:
+      - mdt/climate-button-blind-2#2/blind
+    verification: inferred
+  - id: light-switch-3
+    implements: input.light-switch
+    title: Light switch from binary input 3
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 1
+      - param: P-485_R-1620
+        value: 0
+    provides:
+      - mdt/climate-button-light-switch#3/light-switch
+    verification: inferred
+  - id: dimming-5
+    implements: input.light-dim
+    title: Dimming controls from binary input 5
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 1
+      - param: P-485_R-1620
+        value: 1
+    provides:
+      - mdt/climate-button-dimming#3/dimming
+    verification: inferred
+  - id: blind-5
+    implements: input.blind
+    title: Blind controls from binary input 5
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 1
+      - param: P-485_R-1620
+        value: 2
+    provides:
+      - mdt/climate-button-blind#3/blind
+    verification: inferred
+  - id: dimming-6
+    implements: input.light-dim
+    title: Dimming controls from binary input 6
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 2
+      - param: P-495_R-1681
+        value: 2
+    provides:
+      - mdt/climate-button-dimming-2#3/dimming
+    verification: inferred
+  - id: blind-6
+    implements: input.blind
+    title: Blind controls from binary input 6
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 2
+      - param: P-495_R-1681
+        value: 3
+    provides:
+      - mdt/climate-button-blind-2#3/blind
+    verification: inferred
+  - id: dimming-7
+    implements: input.light-dim
+    title: Dimming controls from binary input 7
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 2
+      - param: P-545_R-1761
+        value: 2
+    provides:
+      - mdt/climate-button-dimming-2#4/dimming
+    verification: inferred
+  - id: blind-7
+    implements: input.blind
+    title: Blind controls from binary input 7
+    scope:
+      channel: CH-3
+    set:
+      - param: P-481_R-1616
+        value: 2
+      - param: P-545_R-1761
+        value: 3
+    provides:
+      - mdt/climate-button-blind-2#4/blind
+    verification: inferred

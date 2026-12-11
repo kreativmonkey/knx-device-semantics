@@ -1,0 +1,44 @@
+manufacturer: M-0083
+application_number: "00E9"
+name: RF switched socket with energy metering
+variant: rf-azk1st
+versions:
+  - "10"
+includes:
+  - module: mdt/rf-socket
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch-command: O-0_R-10000
+      switch-feedback: O-5_R-10005
+      channel: CH-0
+      output-function: P-1019_R-1019
+      staircase-command: O-1_R-10009
+      staircase-feedback: O-5_R-10013
+  - module: mdt/rf-socket-central
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      central-switch-command: O-21_R-5
+      channel: CH-0
+      central-visibility: P-1000_R-1000
+  - module: mdt/rf-socket-meter
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      total-energy: O-12_R-16
+      power-watts: O-8_R-6
+      channel: CH-0
+      energy-enabled: P-58_R-64
+      power-enabled: P-22_R-22
+      power-format: P-23_R-23
+      power-kilowatts: O-8_R-7
+      energy-wh: O-11_R-2
+      intermediate-energy-wh-condition-2: P-59_R-65
+      energy-kwh: O-11_R-17
+      current-unsigned: O-9_R-9
+      current-unsigned-condition-1: P-39_R-40
+      current-unsigned-condition-2: P-38_R-39
+      current-float16: O-9_R-10
+      current-float32: O-9_R-11
+      voltage: O-10_R-1

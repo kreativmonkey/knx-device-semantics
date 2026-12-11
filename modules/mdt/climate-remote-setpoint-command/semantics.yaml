@@ -1,0 +1,14 @@
+verification: inferred
+blocks:
+  - id: setpoint-command
+    block: XFB-RoomSetpointControl
+    channel: CH-2
+    when:
+      all:
+        - param: $setpoint-command-gate-1
+          in: [1]
+        - param: $setpoint-command-gate-2
+          in: [2]
+    datapoints:
+      - com_object: $setpoint-command
+        role: DR-10

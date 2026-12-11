@@ -1,0 +1,49 @@
+manufacturer: M-0083
+application_number: "022B"
+name: 2-key 55 mm push button with temperature sensor
+variant: button-55-temperature
+versions:
+  - "20"
+  - "21"
+includes:
+  - module: mdt/button-55-key
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1]
+      layout: P-8_R-16
+  - module: mdt/button-55-rocker
+    instances: "1..1"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      layout: P-8_R-16
+  - module: mdt/button-auxiliary
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
+      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
+      channel: CH-3
+      scene: [O-22_R-1121, O-25_R-1129, O-28_R-1137, O-31_R-1145]
+      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
+      scene-2: [O-22_R-1125, O-25_R-1133, O-28_R-1141, O-31_R-1149]
+  - module: mdt/button-auxiliary-2
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
+      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
+      channel: CH-3
+      value: [O-22_R-1122, O-25_R-1130, O-28_R-1138, O-31_R-1146]
+      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
+      value-2: [O-22_R-1126, O-25_R-1134, O-28_R-1142, O-31_R-1150]
+  - module: mdt/button-climate
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      mode: P-1_R-4
+      mode-2: P-5_R-5
+      channel: CH-1
+      temperature: O-38_R-2

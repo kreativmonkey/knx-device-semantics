@@ -1,0 +1,40 @@
+verification: inferred
+blocks:
+  - id: remote-mode-command
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $remote-mode-command-gate-1
+          in: [1]
+        - param: $remote-mode-command-gate-2
+          in: [1]
+    datapoints:
+      - com_object: $remote-mode-command
+        role: DR-12
+  - id: remote-mode-command-alternative-2
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $remote-mode-command-gate-1
+          in: [1]
+        - param: $remote-mode-command-gate-2
+          in: [0, 2, 3, 4, 5]
+        - param: $remote-mode-command-alternative-2-gate-3
+          in: [1]
+    datapoints:
+      - com_object: $remote-mode-command
+        role: DR-12
+  - id: remote-mode-feedback
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $remote-mode-command-gate-1
+          in: [1]
+        - param: $remote-mode-feedback-gate-2
+          in: [1]
+    datapoints:
+      - com_object: $remote-mode-feedback
+        role: DR-12

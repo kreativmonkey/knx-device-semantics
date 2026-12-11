@@ -1,0 +1,155 @@
+manufacturer: M-0083
+application_number: "0400"
+name: Configurable secure relay actuator
+variant: switch-secure
+versions:
+  - "10"
+includes:
+  - module: mdt/switch
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot: MD-1_M-93_MI-1
+      mode: P-177_R-21
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 1
+  - module: mdt/switch
+    instances: "2..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot: MD-1_M-1_MI-1
+      mode: P-61_R-23
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 2
+  - module: mdt/switch
+    instances: "3..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-4_MI-1
+        - MD-1_M-7_MI-1
+      mode:
+        - P-194_R-25
+        - P-301_R-27
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 4
+  - module: mdt/switch
+    instances: "5..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-10_MI-1
+        - MD-1_M-13_MI-1
+        - MD-1_M-16_MI-1
+        - MD-1_M-19_MI-1
+      mode:
+        - P-408_R-29
+        - P-515_R-31
+        - P-622_R-33
+        - P-729_R-35
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 5
+  - module: mdt/switch
+    instances: "9..12"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-22_MI-1
+        - MD-1_M-25_MI-1
+        - MD-1_M-28_MI-1
+        - MD-1_M-31_MI-1
+      mode:
+        - P-836_R-37
+        - P-943_R-39
+        - P-1054_R-41
+        - P-1161_R-43
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 6
+  - module: mdt/switch
+    instances: "13..16"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-34_MI-1
+        - MD-1_M-37_MI-1
+        - MD-1_M-40_MI-1
+        - MD-1_M-43_MI-1
+      mode:
+        - P-1268_R-45
+        - P-1375_R-47
+        - P-1482_R-49
+        - P-1589_R-51
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 7
+  - module: mdt/switch
+    instances: "17..20"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-46_MI-1
+        - MD-1_M-49_MI-1
+        - MD-1_M-52_MI-1
+        - MD-1_M-55_MI-1
+      mode:
+        - P-1696_R-53
+        - P-1803_R-55
+        - P-1910_R-57
+        - P-2017_R-59
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 8
+  - module: mdt/switch
+    instances: "21..24"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-0_R-1
+      feedback: O-2-10_R-3
+      channel: CH-4
+      slot:
+        - MD-1_M-58_MI-1
+        - MD-1_M-61_MI-1
+        - MD-1_M-64_MI-1
+        - MD-1_M-67_MI-1
+      mode:
+        - P-127_R-61
+        - P-133_R-63
+        - P-139_R-65
+        - P-145_R-67
+    profile_prerequisites:
+      - param: P-90_R-70
+        at_least: 9

@@ -1,0 +1,34 @@
+verification: inferred
+blocks:
+  - id: scene-1
+    block: XFB-SceneSender
+    channel: SM-4_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [3]
+        - param: SM-4_P-4_R-4
+          in: [0]
+    datapoints:
+      - com_object: SM-4_O-3-2_R-1
+        role: XDR-SceneTrigger
+  - id: scene-2
+    block: XFB-SceneSender
+    channel: SM-4_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [3]
+        - param: SM-4_P-4_R-4
+          in: [1]
+    datapoints:
+      - com_object: SM-4_O-3-2_R-2
+        role: XDR-SceneTrigger

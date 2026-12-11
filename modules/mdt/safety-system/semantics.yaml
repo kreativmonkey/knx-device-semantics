@@ -1,0 +1,97 @@
+verification: inferred
+blocks:
+  - id: arm-1
+    block: XFB-SystemProtection
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-20_R-20, in: [0]}
+        - {param: P-23_R-23, in: [1]}
+    datapoints:
+      - {com_object: O-227_R-1155, role: XDR-ProtectionCommand}
+  - id: arm-2
+    block: XFB-SystemProtection
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-20_R-20, in: [1]}
+    datapoints:
+      - {com_object: O-227_R-1155, role: XDR-ProtectionCommand}
+  - id: acknowledge
+    block: XFB-SystemProtection
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-26_R-26, in: [1]}
+    datapoints:
+      - {com_object: O-228_R-1156, role: XDR-ProtectionAcknowledge}
+  - id: armed
+    block: XFB-SystemProtection
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-29_R-29, in: [1]}
+    datapoints:
+      - {com_object: O-230_R-2, role: XDR-OperationState}
+  - id: programming-alarm
+    block: XFB-SystemProtection
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-35_R-35, in: [1]}
+    datapoints:
+      - {com_object: O-231_R-7, role: XDR-ProgrammingAttemptAlarm}
+  - id: heartbeat
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    datapoints:
+      - {com_object: O-0_R-1, role: XDR-DeviceHeartbeat}
+  - id: uptime-short
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-12, in: [1]}
+        - {param: P-1168_R-1768, in: [0]}
+    datapoints:
+      - {com_object: O-223_R-12, role: XDR-OperatingDurationSinceRestart}
+  - id: uptime-long
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-12, in: [1]}
+        - {param: P-1168_R-1768, in: [1]}
+    datapoints:
+      - {com_object: O-226_R-1154, role: XDR-OperatingDurationSinceRestart}
+  - id: runtime-short
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-12, in: [1]}
+        - {param: P-1168_R-1768, in: [0]}
+    datapoints:
+      - {com_object: O-222_R-11, role: XDR-OperatingDuration}
+  - id: runtime-long
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-12, in: [1]}
+        - {param: P-1168_R-1768, in: [1]}
+    datapoints:
+      - {com_object: O-225_R-1153, role: XDR-OperatingDuration}
+  - id: runtime-reset
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-12, in: [1]}
+    datapoints:
+      - {com_object: O-224_R-13, role: XDR-OperatingDurationReset}
+  - id: event-text
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    datapoints:
+      - {com_object: O-217_R-61, role: XDR-DiagnosticText}

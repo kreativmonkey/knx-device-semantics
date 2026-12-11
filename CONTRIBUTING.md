@@ -46,7 +46,24 @@ uv run kds build
 
 For a firmware update, fingerprint the new version and run `kds diff` against a covered
 version. Review the reported changes and provisionally add the new version to `application.yaml`.
-Validate both versions with the shared YAML and retain the new version only if validation passes.
+Check the shared mappings against ETS activation for both builds, then validate both versions
+in the combined entry. Use a separate product or layout variant if the shared mappings cannot
+apply. A fingerprint-only entry can retain that version's identity while its semantics are pending.
 Use `gzip -dc` to inspect a fingerprint.
 With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
-[Firmware instructions](AGENTS.md#extend-firmware-coverage)
+Before declaring an alternate build, use `kds fingerprint --compare <canonical-source>`
+with the alternate source. The command checks the canonical fingerprint, compares the expanded
+records and normalized ETS activation facts, and prints the evidence for the version and build
+hash. Add that evidence to `compatible_build_hashes`. Check each source with `--check` and repeat
+the comparison after replacing the canonical fingerprint. [Firmware instructions](AGENTS.md#extend-firmware-coverage)
+
+For reuse across native ETS module instances, select the exact instance path, including any
+nested submodule segments. Use `$key` bindings for slots, channels, object refs or
+application parameters. List bindings follow the include's instance range. Use
+`activation_conditions` for hardware or layout settings that control ETS visibility, and
+`profile_prerequisites` for preset-only checks. An `instance_count_param` adds a
+per-instance visibility condition and a prerequisite that preserves the user's count. [Module instructions](AGENTS.md#reuse-a-module)
+
+Review R05 by separating missing ETS typing from a declared subtype difference. An existing
+equivalence applies to the listed role and the exact expanded refs in its source semantics
+file. New equivalences need a rationale and a public source for that mapping. Preserve evidence for objects whose DPT is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)

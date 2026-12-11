@@ -1,0 +1,27 @@
+# Normal and timed dimming can use separate ETS refs for the same object number.
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $selector-1
+          in: [0]
+        - param: $selector-2
+          in: [0]
+    datapoints:
+      - com_object: $switch
+        role: DR-1
+      - com_object: $switch-status-2
+        role: DR-2
+  - id: switch-status
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $selector-1
+          in: [1]
+    datapoints:
+      - com_object: $switch-status
+        role: DR-2

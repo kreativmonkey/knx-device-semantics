@@ -4,3 +4,43 @@ name: Six-output relay with power metering
 variant: switch-6f-power
 versions:
   - "12"
+compatible_build_hashes:
+  "12":
+    "C950":
+      fingerprint_sha256: "406c6412893905c0dbd50b8041d103418d2553c6a3361532518c63c212369333"
+      activation_sha256: "41fa492169a165d02b2584cdf4b30f4fe721fc23af12a15e147b2e3c81475ad2"
+includes:
+  - module: mdt/switch
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      command:
+        - O-0_R-10000
+        - O-36_R-85
+        - O-72_R-176
+        - O-108_R-5
+        - O-144_R-116
+        - O-180_R-311
+      feedback:
+        - O-4_R-10005
+        - O-40_R-119
+        - O-76_R-179
+        - O-112_R-56
+        - O-148_R-246
+        - O-184_R-314
+      channel:
+        - CH-1
+        - CH-2
+        - CH-3
+        - CH-4
+        - CH-5
+        - CH-6
+      mode:
+        - P-1019_R-1019
+        - P-213_R-297
+        - P-303_R-411
+        - P-536_R-775
+        - P-695_R-1007
+        - P-854_R-1242
+    verification: documentation
+    source: https://www.mdt.de/download/MDT_TM_AZI_01_Switch_Actuator_active_power_measurement.pdf

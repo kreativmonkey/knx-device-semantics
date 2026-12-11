@@ -1,0 +1,31 @@
+manufacturer: M-0083
+application_number: "0129"
+name: 4-output blind actuator with travel detection
+variant: blind-4f-travel
+versions:
+  - "43"
+includes:
+  - module: mdt/blind
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      command: O-23_R-29
+      feedback: O-24_R-30
+      channel: CH-3
+      mode: P-1_R-944
+  - module: mdt/blind
+    instances: "2..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-23_R-1
+      feedback: O-2-24_R-2
+      channel: CH-1
+      slot:
+        - MD-1_M-3_MI-1
+        - MD-1_M-5_MI-1
+        - MD-1_M-1_MI-1
+      mode:
+        - P-122_R-945
+        - P-123_R-946
+        - P-124_R-947

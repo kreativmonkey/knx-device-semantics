@@ -1,0 +1,83 @@
+profiles:
+  - id: illuminance-east-2
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $illuminance-east-setting
+        value: 1
+      - param: $illuminance-east-reporting
+        value: 2
+    provides: [illuminance-east-2]
+    verification: inferred
+  - id: illuminance-south-2
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $illuminance-south-setting
+        value: 1
+      - param: $illuminance-south-reporting
+        value: 2
+    provides: [illuminance-south-2]
+    verification: inferred
+  - id: illuminance-west-2
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $illuminance-west-setting
+        value: 1
+      - param: $illuminance-west-reporting
+        value: 2
+    provides: [illuminance-west-2]
+    verification: inferred
+  - id: illuminance-twilight
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $illuminance-twilight-setting
+        value: 1
+    provides: [illuminance-twilight]
+    verification: inferred
+  - id: wind-alarm
+    implements: sensor.wind-alarm
+    title: Report a high-wind alarm {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $wind-alarm-setting
+        value: 1
+      - param: $wind-alarm-setting-2
+        value: 1
+      - param: $wind-alarm-setting-3
+        value: 1
+      - param: $wind-alarm-setting-4
+        value: 2
+    provides: [wind-alarm]
+    verification: inferred
+  - id: wind-speed
+    implements: sensor.wind-speed
+    title: Report wind speed {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $wind-alarm-setting
+        value: 1
+    provides: [wind-speed]
+    verification: inferred
+  - id: temperature
+    implements: sensor.outdoor-temperature
+    title: Report outdoor temperature {n}
+    scope:
+      channel: $illuminance-east-channel
+    set:
+      - param: $temperature-setting
+        value: 1
+    provides: [temperature]
+    verification: inferred

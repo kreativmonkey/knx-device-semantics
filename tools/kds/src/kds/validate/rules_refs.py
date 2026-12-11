@@ -22,9 +22,10 @@ def main_dpts(dpts: set[str]) -> set[int]:
   return {main for main, _ in dpt_numbers(dpts)}
 
 
-def _subtype_mismatch(actual: set[str], expected: set[str]) -> bool:
+def _subtype_mismatch(actual: set[str], expected: set[str], equivalents: set[str]) -> bool:
   recorded, supported = dpt_numbers(actual), dpt_numbers(expected)
   common = {main for main, _ in recorded} & {main for main, _ in supported}
+  supported |= dpt_numbers(equivalents)
   for main in common:
     found = {subtype for number, subtype in recorded if number == main}
     allowed = {subtype for number, subtype in supported if number == main}
@@ -34,6 +35,31 @@ def _subtype_mismatch(actual: set[str], expected: set[str]) -> bool:
     if not found or not allowed or found & allowed:
       return False
   return bool(common)
+
+
+def dpt_equivalence_findings(vocab: Vocab, root: Path) -> Iterator[Finding]:
+  file = root / "vocab/dpt-equivalences.yaml"
+  seen: set[tuple[str, str, str, str]] = set()
+  for index, entry in enumerate(vocab.equivalences):
+    base = f"equivalences[{index}]"
+    if vocab.role(entry.role) is None:
+      yield Finding("R04", "error", file, f"{base}.role", f"Unknown role {entry.role}")
+      continue
+    expected = main_dpts(vocab.dpts_for_role(entry.role))
+    for i, dpt in enumerate(entry.dpts):
+      path = f"{base}.dpts[{i}]"
+      for context, refs in entry.contexts.items():
+        for ref in refs:
+          key = context, entry.role, ref, dpt
+          if key in seen:
+            yield Finding(
+              "R07", "error", file, path, f"Duplicate equivalence for {entry.role} on {ref}"
+            )
+          seen.add(key)
+      if not main_dpts({dpt}) <= expected:
+        yield Finding(
+          "R05", "error", file, path, f"DPT {dpt} has the wrong main type for {entry.role}"
+        )
 
 
 def allowed_value(parameter: ParameterFingerprint, value: int) -> bool:
@@ -105,6 +131,24 @@ def version_findings(entry: AppEntry) -> Iterator[Finding]:
   for i, version in enumerate(versions):
     if version not in entry.fingerprints:
       yield Finding("R03", "error", file, f"versions[{i}]", f"Missing fingerprint for {version}")
+  for version, compatible in app.compatible_build_hashes.items():
+    path = f"compatible_build_hashes.{version}"
+    if version not in versions:
+      yield Finding("R03", "error", file, path, f"Version {version} is not listed")
+    fingerprint = entry.fingerprints.get(version)
+    for build_hash, evidence in compatible.items():
+      if fingerprint is not None and build_hash == fingerprint.hash:
+        yield Finding(
+          "R15", "error", file, f"{path}.{build_hash}", f"Duplicate build hash {build_hash}"
+        )
+      if fingerprint is not None and evidence.fingerprint_sha256 != fingerprint.sha256:
+        yield Finding(
+          "R15",
+          "error",
+          file,
+          f"{path}.{build_hash}",
+          "Compatibility evidence does not match the canonical fingerprint",
+        )
   hashes: dict[str, str] = {}
   for key, fp in entry.fingerprints.items():
     fp_file = entry.dir / "fingerprints" / f"{key}{FINGERPRINT_SUFFIX}"
@@ -180,7 +224,9 @@ def block_fingerprint(
     if ko is None:
       yield _missing(file, key, "communication object", datapoint.com_object, version)
     elif ko.dpt is None:
-      yield Finding("R05", "warning", file, key, f"{ko.id} has no DPT in version {version}")
+      yield Finding(
+        "R05", "warning", file, key, f"{ko.id} has no DPT for {datapoint.role} in version {version}"
+      )
     elif vocab.role(datapoint.role) is not None:
       actual, expected = set(ko.dpt.split()), vocab.dpts_for_role(datapoint.role, function_types)
       if not main_dpts(actual) & main_dpts(expected):
@@ -191,7 +237,11 @@ def block_fingerprint(
           key,
           f"DPT {ko.dpt} on {ko.id} is incompatible with {datapoint.role} in version {version}",
         )
-      elif _subtype_mismatch(actual, expected):
+      elif _subtype_mismatch(
+        actual,
+        expected,
+        vocab.equivalent_dpts.get(("/".join(file.parts[-4:]), datapoint.role, ko.id), set()),
+      ):
         yield Finding(
           "R05",
           "warning",
@@ -238,7 +288,7 @@ def include_fingerprint(entry: AppEntry, fp: Fingerprint) -> Iterator[Finding]:
       continue
     for instance in module_instances(include):
       try:
-        identity = module_instance_id(include.module_def, instance)
+        identity = module_instance_id(include, instance)
       except ValueError:
         continue  # Expansion reports the invalid template.
       if identity not in ids:

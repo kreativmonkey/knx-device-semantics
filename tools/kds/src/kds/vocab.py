@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 from typing import Any, cast
@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
-from kds.model import ExtensionsFile
+from kds.model import DptEquivalence, ExtensionsFile
 from kds.source import Element
 
 type VocabEntry = dict[str, Any]
@@ -169,6 +169,16 @@ def _index(entries: list[VocabEntry]) -> dict[str, VocabEntry]:
 class Vocab:
   standard: VocabData
   extensions: VocabData
+  equivalences: list[DptEquivalence] = field(default_factory=list[DptEquivalence])
+
+  @cached_property
+  def equivalent_dpts(self) -> dict[tuple[str, str, str], set[str]]:
+    result: dict[tuple[str, str, str], set[str]] = {}
+    for equivalence in self.equivalences:
+      for context, refs in equivalence.contexts.items():
+        for ref in refs:
+          result.setdefault((context, equivalence.role, ref), set()).update(equivalence.dpts)
+    return result
 
   @cached_property
   def _roles(self) -> dict[str, VocabEntry]:

@@ -1,0 +1,35 @@
+# Use the refs exposed by the selected control or feedback mode.
+verification: inferred
+blocks:
+  - id: absolute
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $operating-mode
+          not_in: [1]
+    datapoints:
+      - com_object: $absolute
+        role: DR-14
+      - com_object: $relative
+        role: DR-3
+      - com_object: $switch
+        role: DR-1
+      - com_object: $switch-status
+        role: DR-2
+      - com_object: $brightness-status
+        role: DR-4
+  - id: switch-status-2
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $operating-mode
+          in: [1]
+    datapoints:
+      - com_object: $switch-status-2
+        role: DR-2
+      - com_object: $brightness-status-2
+        role: DR-4

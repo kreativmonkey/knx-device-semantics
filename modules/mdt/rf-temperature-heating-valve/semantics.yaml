@@ -1,0 +1,14 @@
+verification: inferred
+blocks:
+  - id: temperature
+    block: XFB-IndoorClimateSensor
+    channel: $channel
+    when:
+      all:
+        - param: $hardware-type
+          in: [1, 2, 3]
+        - param: $temperature-enabled
+          in: [1]
+    datapoints:
+      - com_object: $temperature
+        role: DR-9

@@ -1,0 +1,61 @@
+manufacturer: M-0083
+application_number: "0228"
+name: 8-key 55 mm push button with temperature sensor
+variant: button-55-temperature
+versions:
+  - "20"
+  - "21"
+includes:
+  - module: mdt/button-55-key
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1, MD-2_M-8_MI-1,
+            MD-2_M-10_MI-1, MD-2_M-11_MI-1]
+      layout: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26, P-26_R-31, P-26_R-31]
+  - module: mdt/button-55-rocker
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1]
+      layout: [P-8_R-16, P-9_R-21, P-5_R-26, P-26_R-31]
+  - module: mdt/button-auxiliary
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
+      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
+      channel: CH-3
+      scene: [O-82_R-1121, O-85_R-1129, O-88_R-1137, O-91_R-1145]
+      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
+      scene-2: [O-82_R-1125, O-85_R-1133, O-88_R-1141, O-91_R-1149]
+  - module: mdt/button-auxiliary-2
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
+      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
+      channel: CH-3
+      value: [O-82_R-1122, O-85_R-1130, O-88_R-1138, O-91_R-1146]
+      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
+      value-2: [O-82_R-1126, O-85_R-1134, O-88_R-1142, O-91_R-1150]
+  - module: mdt/button-auxiliary-3
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
+      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
+      channel: CH-3
+      switch: [O-82_R-1120, O-85_R-1128, O-88_R-1136, O-91_R-1144]
+      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
+      switch-2: [O-82_R-1124, O-85_R-1132, O-88_R-1140, O-91_R-1148]
+  - module: mdt/button-climate
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      mode: P-1_R-4
+      mode-2: P-44_R-5
+      channel: CH-1
+      temperature: O-110_R-2

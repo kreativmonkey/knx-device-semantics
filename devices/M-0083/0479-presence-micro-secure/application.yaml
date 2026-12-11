@@ -1,0 +1,62 @@
+manufacturer: M-0083
+application_number: "0479"
+name: Compact secure presence sensor
+variant: presence-micro-secure
+versions:
+  - "10"
+includes:
+  - module: mdt/presence-occupancy-9
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      day-night: P-4_R-4
+      setting: P-143_R-115
+      mode: P-299_R-271
+      day-occupied: UP-438_R-272
+      day-vacant: UP-439_R-273
+      operating-mode: P-287_R-256
+      send-filter: UP-450_R-299
+      output: O-19_R-115
+  - module: mdt/presence-occupancy-night-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      day-night: P-4_R-4
+      setting: P-143_R-115
+      mode: P-299_R-271
+      day-occupied: UP-438_R-274
+      day-vacant: UP-439_R-275
+      operating-mode: P-287_R-256
+      send-filter: UP-450_R-299
+      night-occupied: UP-440_R-276
+      night-vacant: UP-441_R-277
+      output: O-19_R-115
+  - module: mdt/presence-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setting: P-138_R-99
+      output: O-49_R-66
+  - module: mdt/presence-illuminance-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      output: O-51_R-64
+  - module: mdt/presence-light-channel-9
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      light-channel: CH-1
+      light-setting: P-96_R-112
+      light-mode: P-205_R-164
+      light-day-night: P-4_R-4
+      light-output: O-4_R-77
+      light-2-day-night-2: P-206_R-169
+      light-day-output: O-4_R-78
+      light-level-output: O-4_R-80
+      light-night-output: O-5_R-79
+      light-additional-setting-2: P-215_R-198
+      light-additional-output: O-6_R-83
+      light-feedback-output: O-10_R-70

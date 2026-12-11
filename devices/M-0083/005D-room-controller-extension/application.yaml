@@ -1,0 +1,112 @@
+manufacturer: M-0083
+application_number: "005D"
+name: Room controller extension with display
+variant: room-controller-extension
+versions:
+  - "13"
+  - "14"
+includes:
+  - module: mdt/climate-ventilation-stage-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      stage-status-1-enable: P-169_R-464
+      stage-status-1: O-42_R-155
+  - module: mdt/climate-button-light-switch
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      light-switch-gate-1: P-204_R-849
+      light-switch-gate-2: P-210_R-915
+      light-switch: O-74_R-224
+  - module: mdt/climate-button-dimming
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      dimming-gate-1: P-204_R-849
+      dimming-gate-2: P-210_R-915
+      dimming: O-74_R-225
+      dimming-secondary: O-75_R-226
+  - module: mdt/climate-temperature-weighted
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      temperature: O-53_R-85
+      external-room-temperature: O-54_R-86
+  - module: mdt/climate-indoor-humidity
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      relative-humidity: O-61_R-93
+      absolute-humidity: O-69_R-96
+  - module: mdt/climate-remote-setpoint-command
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setpoint-command-gate-1: P-190_R-848
+      setpoint-command-gate-2: P-227_R-858
+      setpoint-command: O-0_R-116
+  - module: mdt/climate-remote-setpoint-feedback-2
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-remote-operating-mode-2
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-ventilation-manual
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      stage-command-enable: P-169_R-464
+      stage-command: O-47_R-158
+  - module: mdt/climate-button-blind
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      blind-gate-1: P-204_R-849
+      blind-gate-2: P-210_R-915
+      blind: O-74_R-227
+      blind-secondary: O-75_R-228
+  - module: mdt/climate-room-panel-single-controls
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      preset-value-1: O-74_R-241
+      preset-value-2: O-74_R-242
+      preset-value-3: O-74_R-235
+      preset-value-4: O-74_R-236
+      preset-value-5: O-76_R-247
+      preset-value-6: O-76_R-248
+      preset-value-7: O-79_R-296
+      preset-value-8: O-79_R-297
+      preset-value-9: O-79_R-291
+      preset-value-10: O-79_R-292
+      preset-value-11: O-81_R-301
+      preset-value-12: O-81_R-302
+      scene-1: O-74_R-243
+      scene-2: O-74_R-237
+      scene-3: O-76_R-249
+      scene-4: O-79_R-298
+      scene-5: O-79_R-293
+      scene-6: O-81_R-303
+      switch-1: O-74_R-232
+      switch-2: O-74_R-238
+      switch-3: O-76_R-244
+      switch-4: O-79_R-288
+      switch-5: O-79_R-294
+      switch-6: O-81_R-299
+      toggle-1: O-74_R-233
+      toggle-1-feedback: O-75_R-234
+      toggle-2: O-74_R-239
+      toggle-2-feedback: O-75_R-240
+      toggle-3: O-76_R-245
+      toggle-4: O-79_R-289
+      toggle-4-feedback: O-80_R-290
+      toggle-5: O-79_R-67
+      toggle-5-feedback: O-80_R-295
+      toggle-6: O-81_R-68
+  - module: mdt/climate-heat-cool-2
+    instances: "1..1"
+    addressing: name_template

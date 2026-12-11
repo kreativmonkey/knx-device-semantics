@@ -1,0 +1,59 @@
+profiles:
+  - id: preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope:
+      module: mdt/glass-touch-layout-11
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 3
+      - param: P-394_R-1
+        value: 1
+      - param: P-3_R-12
+        value: 1
+      - param: P-6_R-15
+        value: 2
+    provides: [preset-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [3]
+  - id: scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/glass-touch-layout-11
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 3
+      - param: P-394_R-1
+        value: 1
+      - param: P-3_R-12
+        value: 1
+      - param: P-6_R-15
+        value: 4
+    provides: [scene]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [3]
+  - id: switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope:
+      module: mdt/glass-touch-layout-11
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 3
+      - param: P-394_R-1
+        value: 1
+      - param: P-3_R-12
+        value: 0
+    provides: [switch]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [3]

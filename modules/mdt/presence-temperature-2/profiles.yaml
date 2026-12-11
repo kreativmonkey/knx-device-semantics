@@ -1,0 +1,14 @@
+profiles:
+  - id: temperature
+    implements: sensor.room-temperature
+    title: Report room temperature {n}
+    scope:
+      module: mdt/presence-temperature-2
+      instance: 1
+    set:
+      - param: $setting
+        value: 1
+      - param: $setting-2
+        value: 0
+    provides: [temperature]
+    verification: inferred

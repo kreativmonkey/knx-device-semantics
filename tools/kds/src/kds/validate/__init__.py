@@ -16,6 +16,7 @@ from kds.validate.rules_profiles import (
 from kds.validate.rules_refs import (
   block_fingerprint,
   block_vocabulary,
+  dpt_equivalence_findings,
   duplicate_ids,
   include_fingerprint,
   module_ref_on_device,
@@ -143,6 +144,7 @@ def validate_repo(repo: Repo, root: Path) -> list[Finding]:
     findings.extend(_source_findings(module, repo))
     findings.extend(_module_profiles(module, types))
   findings.extend(_release_keys(repo))
+  findings.extend(dpt_equivalence_findings(repo.vocab, root))
   findings.extend(library_findings(repo, root))
   return sorted(set(findings), key=lambda f: (f.file, f.yaml_path, f.rule, f.severity, f.message))
 

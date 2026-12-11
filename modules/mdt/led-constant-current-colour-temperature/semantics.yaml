@@ -1,0 +1,41 @@
+# Separate RGB and RGBW refs select the corresponding colour transport.
+verification: inferred
+blocks:
+  - id: colour-temperature-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [0]
+    datapoints:
+      - com_object: $colour-temperature-command
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-command-branch-2
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [2]
+    datapoints:
+      - com_object: $colour-temperature-command
+        role: XDR-LightColourTemperatureCommand
+  - id: colour-temperature-status
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-4
+          in: [2, 3]
+    datapoints:
+      - com_object: $colour-temperature-status
+        role: XDR-LightColourTemperatureStatus

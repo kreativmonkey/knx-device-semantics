@@ -1,0 +1,17 @@
+verification: inferred
+blocks:
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $channel
+    when:
+      all:
+        - param: $blind-gate-1
+          in: [1]
+        - param: $blind-gate-2
+          in: [2]
+    datapoints:
+      - com_object: $blind
+        role: DR-5
+      - com_object: $blind-secondary
+        role: DR-6

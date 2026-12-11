@@ -1,0 +1,113 @@
+manufacturer: M-0083
+application_number: "00C2"
+name: Relay and blind actuator with eight relay outputs
+variant: switch-8f-blind-4f
+versions:
+  - "41"
+includes:
+  - module: mdt/switch-paired
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-31_R-1
+      feedback: O-2-38_R-3
+      channel: CH-2
+      shared-mode: [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036, P-32_R-1048, P-32_R-1048,
+            P-44_R-1060, P-44_R-1060]
+      mode: [P-237_R-1177, P-238_R-1184, P-239_R-1185, P-240_R-1192, P-241_R-1199, P-242_R-1206,
+            P-243_R-1213, P-244_R-1220]
+      slot: [MD-3_M-1_MI-1, MD-3_M-5_MI-1, MD-3_M-13_MI-1, MD-3_M-17_MI-1, MD-3_M-23_MI-1,
+            MD-3_M-27_MI-1, MD-3_M-33_MI-1, MD-3_M-37_MI-1]
+  - module: mdt/universal-staircase
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-3
+      staircase: O-2-32_R-1
+      pair-mode: [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036, P-32_R-1048, P-32_R-1048,
+            P-44_R-1060, P-44_R-1060]
+      relay-mode: [P-237_R-1177, P-238_R-1184, P-239_R-1185, P-240_R-1192, P-241_R-1199,
+            P-242_R-1206, P-243_R-1213, P-244_R-1220]
+      status: O-2-38_R-4
+      manual-switch: O-2-31_R-5
+      manual-switch-enable: [MD-5_M-2_MI-1_P-4_R-4, MD-5_M-6_MI-1_P-4_R-4, MD-5_M-14_MI-1_P-4_R-4,
+            MD-5_M-18_MI-1_P-4_R-4, MD-5_M-24_MI-1_P-4_R-4, MD-5_M-28_MI-1_P-4_R-4,
+            MD-5_M-34_MI-1_P-4_R-4, MD-5_M-38_MI-1_P-4_R-4]
+      slot: [MD-5_M-2_MI-1, MD-5_M-6_MI-1, MD-5_M-14_MI-1, MD-5_M-18_MI-1, MD-5_M-24_MI-1,
+            MD-5_M-28_MI-1, MD-5_M-34_MI-1, MD-5_M-38_MI-1]
+  - module: mdt/universal-pwm-valve
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-5
+      continuous-demand: O-2-42_R-2
+      pair-mode: [P-4_R-1024, P-4_R-1024, P-20_R-1036, P-20_R-1036, P-32_R-1048, P-32_R-1048,
+            P-44_R-1060, P-44_R-1060]
+      relay-mode: [P-237_R-1177, P-238_R-1184, P-239_R-1185, P-240_R-1192, P-241_R-1199,
+            P-242_R-1206, P-243_R-1213, P-244_R-1220]
+      slot: [MD-7_M-4_MI-1, MD-7_M-8_MI-1, MD-7_M-16_MI-1, MD-7_M-20_MI-1, MD-7_M-26_MI-1,
+            MD-7_M-30_MI-1, MD-7_M-36_MI-1, MD-7_M-40_MI-1]
+  - module: mdt/universal-blind
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-2
+      movement: O-2-31_R-1
+      pair-mode: [P-4_R-1024, P-20_R-1036, P-32_R-1048, P-44_R-1060]
+      blind-type: [P-154_R-1170, P-152_R-1168, P-226_R-1255, P-227_R-1256]
+      step-stop: O-2-32_R-2
+      position-command: O-2-38_R-4
+      position-enable: [MD-1_M-10_MI-1_P-17_R-18, MD-1_M-11_MI-1_P-17_R-18, MD-1_M-21_MI-1_P-17_R-18,
+            MD-1_M-31_MI-1_P-17_R-18]
+      slat-command: O-2-39_R-5
+      position-status: O-2-40_R-7
+      position-feedback-enable: [MD-1_M-10_MI-1_P-25_R-26, MD-1_M-11_MI-1_P-25_R-26, MD-1_M-21_MI-1_P-25_R-26,
+            MD-1_M-31_MI-1_P-25_R-26]
+      slat-status: O-2-41_R-8
+      wind-alarm: O-2-50_R-18
+      wind-alarm-enable: [MD-1_M-10_MI-1_P-57_R-88, MD-1_M-11_MI-1_P-57_R-88, MD-1_M-21_MI-1_P-57_R-88,
+            MD-1_M-31_MI-1_P-57_R-88]
+      rain-alarm: O-2-51_R-19
+      alarm-mode: [MD-1_M-10_MI-1_P-44_R-45, MD-1_M-11_MI-1_P-44_R-45, MD-1_M-21_MI-1_P-44_R-45,
+            MD-1_M-31_MI-1_P-44_R-45]
+      rain-alarm-enable: [MD-1_M-10_MI-1_P-64_R-98, MD-1_M-11_MI-1_P-64_R-98, MD-1_M-21_MI-1_P-64_R-98,
+            MD-1_M-31_MI-1_P-64_R-98]
+      slot: [MD-1_M-10_MI-1, MD-1_M-11_MI-1, MD-1_M-21_MI-1, MD-1_M-31_MI-1]
+  - module: mdt/universal-shutter
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-4
+      movement: O-2-31_R-3
+      pair-mode: [P-4_R-1024, P-20_R-1036, P-32_R-1048, P-44_R-1060]
+      blind-type: [P-154_R-1170, P-152_R-1168, P-226_R-1255, P-227_R-1256]
+      movement-mode: [MD-2_M-9_MI-1_P-12_R-13, MD-2_M-12_MI-1_P-12_R-13, MD-2_M-22_MI-1_P-12_R-13,
+            MD-2_M-32_MI-1_P-12_R-13]
+      position-command: O-2-38_R-7
+      position-enable: [MD-2_M-9_MI-1_P-20_R-21, MD-2_M-12_MI-1_P-20_R-21, MD-2_M-22_MI-1_P-20_R-21,
+            MD-2_M-32_MI-1_P-20_R-21]
+      position-status: O-2-40_R-9
+      position-feedback-enable: [MD-2_M-9_MI-1_P-27_R-28, MD-2_M-12_MI-1_P-27_R-28, MD-2_M-22_MI-1_P-27_R-28,
+            MD-2_M-32_MI-1_P-27_R-28]
+      wind-alarm: O-2-50_R-19
+      wind-alarm-enable: [MD-2_M-9_MI-1_P-59_R-90, MD-2_M-12_MI-1_P-59_R-90, MD-2_M-22_MI-1_P-59_R-90,
+            MD-2_M-32_MI-1_P-59_R-90]
+      rain-alarm: O-2-51_R-20
+      alarm-mode: [MD-2_M-9_MI-1_P-46_R-47, MD-2_M-12_MI-1_P-46_R-47, MD-2_M-22_MI-1_P-46_R-47,
+            MD-2_M-32_MI-1_P-46_R-47]
+      rain-alarm-enable: [MD-2_M-9_MI-1_P-66_R-100, MD-2_M-12_MI-1_P-66_R-100, MD-2_M-22_MI-1_P-66_R-100,
+            MD-2_M-32_MI-1_P-66_R-100]
+      slot: [MD-2_M-9_MI-1, MD-2_M-12_MI-1, MD-2_M-22_MI-1, MD-2_M-32_MI-1]
+  - module: mdt/universal-central
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      central-movement: O-1_R-1
+      central-position: O-4_R-4
+      central-slat-position: O-5_R-5
+      central-switch: O-8_R-7

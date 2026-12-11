@@ -1,0 +1,29 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Send switching from input {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $selector-2
+        value: 0
+      - param: $selector-3
+        value: 0
+    provides: [switch]
+    verification: inferred
+    prerequisites:
+      - param: $selector-1
+        in: [2]
+  - id: contact-state
+    implements: input.push-button-raw
+    title: Forward the contact state from input {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $selector-2
+        value: 5
+    provides: [contact-state]
+    verification: inferred
+    prerequisites:
+      - param: $selector-1
+        in: [2]

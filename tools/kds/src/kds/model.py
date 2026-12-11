@@ -13,6 +13,7 @@ from pydantic.json_schema import JsonSchemaValue
 
 type Verification = Literal["device", "documentation", "inferred"]
 type LanguageCode = Annotated[str, StringConstraints(pattern=r"^[a-z]{2}-[A-Z]{2}$")]
+type BuildHash = Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
 
 type _Text = Annotated[str, StringConstraints(pattern=r"\S")]
 type _Name = Annotated[str, StringConstraints(max_length=60, pattern=r"\S")]
@@ -75,8 +76,15 @@ class ModuleInclude(_SourceModel):
   param_offset: int | None = None
   stride: int | None = None
   parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
+  instance_bindings: dict[str, str | list[str]] = Field(default_factory=dict[str, str | list[str]])
+  activation_conditions: list[Condition] = Field(
+    default_factory=list[Condition],
+    description="Application parameter conditions for every block and profile in this include.",
+  )
   profile_prerequisites: list[Condition] = Field(default_factory=list[Condition])
   instance_count_param: str | None = None
+  verification: Verification | None = None
+  source: HttpUrl | None = None
 
   @property
   def scope_id(self) -> str:
@@ -90,6 +98,25 @@ class ModuleInclude(_SourceModel):
       raise ValueError("The instance range must be in ascending order")
     return instances
 
+  @model_validator(mode="after")
+  def check_bindings(self) -> Self:
+    first, last = map(int, self.instances.split(".."))
+    count = last - first + 1
+    for key, values in self.instance_bindings.items():
+      if isinstance(values, list) and len(values) != count:
+        raise ValueError(f"Instance binding {key!r} requires {count} values")
+    if self.verification == "documentation" and self.source is None:
+      raise ValueError("Documentation requires a source URL")
+    return self
+
+
+type _Sha256 = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
+
+
+class BuildCompatibility(_SourceModel):
+  fingerprint_sha256: _Sha256
+  activation_sha256: _Sha256
+
 
 class ApplicationFile(_SourceModel):
   manufacturer: _Manufacturer
@@ -97,6 +124,9 @@ class ApplicationFile(_SourceModel):
   name: _Name
   variant: _Variant
   versions: list[_Version] = Field(min_length=1)
+  compatible_build_hashes: dict[_Version, dict[BuildHash, BuildCompatibility]] = Field(
+    default_factory=dict[_Version, dict[BuildHash, BuildCompatibility]]
+  )
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
 
 
@@ -227,6 +257,24 @@ class ExtensionsFile(_SourceModel):
   roles: list[ExtensionRole]
   blocks: list[ExtensionBlock]
   properties: list[ExtensionProperty]
+
+
+type _DptSubtype = Annotated[str, StringConstraints(pattern=r"^DPST-[0-9]+-[0-9]+$")]
+
+
+type _ScopedRefs = Annotated[list[_Text], Field(min_length=1)]
+
+
+class DptEquivalence(_SourceModel):
+  role: _Text
+  dpts: list[_DptSubtype] = Field(min_length=1)
+  contexts: dict[_Text, _ScopedRefs] = Field(min_length=1)
+  rationale: _Text
+  source: HttpUrl
+
+
+class DptEquivalencesFile(_SourceModel):
+  equivalences: list[DptEquivalence] = Field(default_factory=list[DptEquivalence])
 
 
 class RequiredBlock(_SourceModel):

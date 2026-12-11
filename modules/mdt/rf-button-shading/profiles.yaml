@@ -1,0 +1,27 @@
+profiles:
+  - id: blind
+    title: Select blind control on relay pair {n}
+    implements: actuator.blind
+    scope:
+      module: mdt/rf-button-shading
+      instance: 1
+    set:
+      - param: $output-layout
+        value: 0
+      - param: $shading-function
+        value: 0
+    provides: [blind]
+    verification: inferred
+  - id: shutter
+    title: Select shutter control on relay pair {n}
+    implements: actuator.blind
+    scope:
+      module: mdt/rf-button-shading
+      instance: 1
+    set:
+      - param: $output-layout
+        value: 0
+      - param: $shading-function
+        value: 1
+    provides: [shutter]
+    verification: inferred

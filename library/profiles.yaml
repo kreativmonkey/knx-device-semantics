@@ -4,44 +4,390 @@ profile_types:
     description: Exposes the current contact state so a separate device can interpret presses.
     requires:
       - block: XFB-RawButtonInput
-        roles: [XDR-RawButton]
+        roles:
+          - XDR-RawButton
   - id: actuator.switch
     title: Switch an output
     description: Controls a switched output and reports its state.
     requires:
       - block: FB-Light.20Switching.20Actuator.20Basic
-        roles: [DR-1, DR-2]
+        roles:
+          - DR-1
+          - DR-2
   - id: actuator.blind
     title: Move and stop a blind
     description: Controls blind movement and supports stopping or stepping the blind.
     requires:
       - block: FB-Sunblind.20Actuator.20Basic
-        roles: [DR-5, DR-6]
+        roles:
+          - DR-5
+          - DR-6
   - id: button.short-switch-long-blind
     title: Switch on a short press and move a blind on a hold
-    description: Interprets a raw button state as a light command or a blind command based on press duration.
+    description: Interprets a raw button state as a light command or a blind command based on press
+      duration.
     requires:
       - block: XFB-RawButtonInput
-        roles: [XDR-RawButton]
+        roles:
+          - XDR-RawButton
       - block: FB-Light.20Switching.20Sensor.20Basic
-        roles: [DR-1]
+        roles:
+          - DR-1
       - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-        roles: [DR-5, DR-6]
+        roles:
+          - DR-5
+          - DR-6
   - id: sensor.occupancy
     title: Report occupancy
     description: Publishes the current occupancy state.
     requires:
       - block: XFB-PresenceSensor
-        roles: [XDR-Occupancy]
+        roles:
+          - XDR-Occupancy
   - id: meter.electricity-import
     title: Report imported electricity
     description: Publishes an imported energy register and instantaneous active power.
     requires:
       - block: XFB-ElectricalMeter
-        roles: [XDR-ImportedEnergy, XDR-ActivePower]
+        roles:
+          - XDR-ImportedEnergy
+          - XDR-ActivePower
   - id: input.light-switch
     title: Light switch input
     description: Configure a sensor input to send a standard binary lighting command.
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
-        roles: [DR-1]
+        roles:
+          - DR-1
+  - id: actuator.dim
+    title: Set absolute light brightness
+    description: Configures a lighting output that takes a brightness target as a percentage.
+    requires:
+      - block: FB-Dimming.20Actuator.20Basic
+        roles:
+          - DR-14
+  - id: actuator.heating-switching
+    title: Control a heating valve with a binary command
+    description: Configures a zone to receive an external one-bit heating demand.
+    requires:
+      - block: XFB-HeatingZone
+        roles:
+          - DR-17
+  - id: actuator.heating-continuous
+    title: Control a heating valve with a percentage command
+    description: Configures a zone to receive a continuous heating demand from an external controller.
+    requires:
+      - block: XFB-HeatingZone
+        roles:
+          - DR-11
+  - id: actuator.heating-thermostat
+    title: Use an integrated room temperature controller
+    description: Configures a heating zone with an external room temperature and a comfort setpoint.
+    requires:
+      - block: XFB-HeatingZone
+        roles:
+          - DR-9
+      - block: XFB-HeatingZone
+        roles:
+          - DR-10
+  - id: button.value-send
+    title: Send a preset value from a button
+    description: Configures an input to send a selectable preset value.
+    requires:
+      - block: XFB-PresetValueSender
+        roles:
+          - XDR-PresetValue
+  - id: input.light-dim
+    title: Switch and dim a light
+    description: Configure an input to send switching and relative dimming commands.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles:
+          - DR-1
+          - DR-3
+  - id: input.light-level
+    title: Send an absolute lighting level
+    description: Configure a sensor to send an absolute dimming command.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles:
+          - DR-14
+  - id: input.blind
+    title: Move and stop a blind from an input
+    description: Configure an input to send movement and step or stop commands.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles:
+          - DR-5
+          - DR-6
+  - id: sensor.illuminance
+    title: Report indoor illuminance
+    description: Make the indoor light measurement available in lux.
+    requires:
+      - block: FB-Indoor.20Brightness.20Sensor
+        roles:
+          - XDR-Illuminance
+  - id: sensor.room-temperature
+    title: Report room temperature
+    description: Make the indoor temperature measurement available to the bus.
+    requires:
+      - block: XFB-IndoorClimateSensor
+        roles:
+          - DR-9
+  - id: sensor.relative-humidity
+    title: Report relative humidity
+    description: Make the room humidity measurement available as a percentage.
+    requires:
+      - block: XFB-IndoorClimateSensor
+        roles:
+          - XDR-RelativeHumidity
+  - id: sensor.carbon-dioxide
+    title: Report carbon dioxide
+    description: Make the measured carbon dioxide concentration available in parts per million.
+    requires:
+      - block: XFB-AirQualitySensor
+        roles:
+          - XDR-CarbonDioxide
+  - id: sensor.outdoor-illuminance
+    title: Report outdoor illuminance
+    description: Make an outdoor daylight or twilight measurement available in lux.
+    requires:
+      - block: XFB-WeatherSensor
+        roles:
+          - XDR-Illuminance
+  - id: sensor.outdoor-temperature
+    title: Report outdoor temperature
+    description: Make the outdoor temperature measurement available to the bus.
+    requires:
+      - block: XFB-WeatherSensor
+        roles:
+          - XDR-OutdoorTemperature
+  - id: sensor.wind-speed
+    title: Report wind speed
+    description: Make the measured wind speed available in metres per second.
+    requires:
+      - block: XFB-WeatherSensor
+        roles:
+          - XDR-WindSpeed
+  - id: sensor.wind-alarm
+    title: Report a high-wind alarm
+    description: Make a binary wind threshold alarm available for sun protection.
+    requires:
+      - block: XFB-WeatherSensor
+        roles:
+          - DR-7
+  - id: sensor.rain
+    title: Report rain
+    description: Make a binary rain indication available for sun protection.
+    requires:
+      - block: XFB-WeatherSensor
+        roles:
+          - DR-8
+  - id: sensor.water-leak
+    title: Report a water leak
+    description: Make the binary alarm from a water leakage detector available.
+    requires:
+      - block: XFB-WaterLeakSensor
+        roles:
+          - XDR-WaterLeak
+  - id: meter.pulse-electricity
+    title: Measure electricity from pulses
+    description: Configure a pulse input to report accumulated electrical energy and active power.
+    requires:
+      - block: XFB-PulseElectricityMeter
+        roles:
+          - XDR-AccumulatedElectricalEnergy
+          - XDR-ActivePower
+  - id: display.binary-indicator
+    title: Display a binary status
+    description: Uses a binary feedback telegram to drive a visual status indicator.
+    requires:
+      - block: XFB-StatusIndicator
+        roles:
+          - DR-2
+  - id: button.colour
+    title: Send a light colour command
+    description: Configures a control surface to send a combined colour telegram.
+    requires:
+      - block: XFB-ColourControlSensor
+        roles:
+          - XDR-LightColourCommand
+  - id: climate.heating-continuous
+    title: Regulate heating with continuous demand
+    description: Configures a room controller to accept a temperature target and send percentage heating
+      demand.
+    requires:
+      - block: XFB-ThermostatControl
+        roles:
+          - DR-10
+      - block: XFB-ThermostatControl
+        roles:
+          - DR-11
+  - id: climate.heating-switching
+    title: Regulate heating with binary demand
+    description: Configures a room controller to accept a temperature target and send one-bit heating
+      demand.
+    requires:
+      - block: XFB-ThermostatControl
+        roles:
+          - DR-10
+      - block: XFB-ThermostatControl
+        roles:
+          - DR-17
+  - id: climate.air-conditioner
+    title: Control air conditioner power and temperature
+    description: Exposes power control, power feedback and the equipment temperature setpoint.
+    requires:
+      - block: XFB-HvacUnit
+        roles:
+          - DR-1
+          - DR-2
+          - DR-10
+  - id: climate.room-setpoint-extension
+    title: Adjust a remote room temperature setpoint
+    description: Configures a control to send a temperature target and receive setpoint feedback.
+    requires:
+      - block: XFB-RoomSetpointControl
+        roles:
+          - DR-10
+  - id: climate.fan-stage
+    title: Control enumerated fan stages
+    description: Exposes the fan stage command and its feedback using numeric stage values.
+    requires:
+      - block: XFB-HvacUnit
+        roles:
+          - XDR-FanStageCommand
+          - XDR-ActiveFanStage
+  # Continuous heating and cooling expose the same roles through distinct demand modes.
+  - id: climate.cooling-continuous
+    title: Regulate cooling with continuous demand
+    description: Configures a room controller to accept a temperature target and send percentage cooling
+      demand.
+    requires:
+      - block: XFB-ThermostatControl
+        roles:
+          - DR-10
+      - block: XFB-ThermostatControl
+        roles:
+          - DR-11
+  - id: sensor.window-contact
+    title: Report a window contact
+    description: Publishes the open or closed state of a window for use by a controller.
+    requires:
+      - block: XFB-WindowContactSensor
+        roles:
+          - DR-13
+  - id: input.pulse-counter
+    title: Count input pulses
+    description: Reports the count of pulses on a binary input and exposes the reset command.
+    requires:
+      - block: XFB-PulseCounter
+        roles:
+          - XDR-PulseCount
+          - XDR-PulseCountReset
+  - id: clock.publish
+    title: Publish date and time
+    description: Enables a network clock to send its current date and time.
+    requires:
+      - block: XFB-NetworkClock
+        roles:
+          - XDR-TimeOutput
+          - XDR-DateOutput
+          - XDR-DateTimeOutput
+  - id: meter.electricity-generation
+    title: Report generated electricity
+    description: Publishes a generated energy register and instantaneous active power.
+    requires:
+      - block: XFB-ElectricalMeter
+        roles:
+          - XDR-GeneratedEnergy
+          - XDR-ActivePower
+  - id: diagnostics.bus-overview
+    title: Report bus diagnostics
+    description: Exposes bus load, current and voltage measurements.
+    requires:
+      - block: XFB-BusDiagnostics
+        roles:
+          - XDR-BusLoad
+      - block: XFB-ElectricalMeter
+        roles:
+          - XDR-ElectricalCurrent
+      - block: XFB-ElectricalMeter
+        roles:
+          - XDR-ElectricalVoltage
+  - id: diagnostics.monitor-binary
+    title: Monitor a binary group address
+    description: Monitors received telegrams on a binary group address and reports failures.
+    requires:
+      - block: XFB-BusDeviceMonitor
+        roles:
+          - XDR-SupervisionFault
+      - block: XFB-BusDeviceMonitor
+        roles:
+          - XDR-SupervisionIncomingValue
+  - id: sensor.analog-voltage
+    title: Measure an analog voltage
+    description: Reports voltage measured at an analog input.
+    requires:
+      - block: XFB-AnalogInput
+        roles:
+          - XDR-ElectricalVoltage
+  - id: sensor.analog-current
+    title: Measure an analog current
+    description: Reports current measured at an analog input.
+    requires:
+      - block: XFB-AnalogInput
+        roles:
+          - XDR-ElectricalCurrent
+  - id: actuator.analog-level
+    title: Set an analog output level
+    description: Sets and reports the analog output level as a percentage.
+    requires:
+      - block: XFB-AnalogOutput
+        roles:
+          - XDR-AnalogOutputRatioCommand
+      - block: XFB-AnalogOutput
+        roles:
+          - XDR-AnalogOutputRatioStatus
+  - id: schedule.shade
+    title: Move a shade on a schedule
+    description: Sends scheduled movement commands to a blind or shutter.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles:
+          - DR-5
+  - id: logic.timed-switch
+    title: Send timed switching commands
+    description: Sends binary switching commands from a schedule or timer.
+    requires:
+      - block: FB-Light.20Switching.20Sensor.20Basic
+        roles:
+          - DR-1
+  - id: gateway.diagnostics
+    title: Report gateway diagnostics
+    description: Exposes a communication error indication and text diagnostics.
+    requires:
+      - block: XFB-DeviceDiagnostics
+        roles:
+          - XDR-CommunicationError
+      - block: XFB-DeviceDiagnostics
+        roles:
+          - XDR-DiagnosticText
+  - id: scene.trigger
+    title: Trigger a configured scene
+    description: Sends a scene telegram in response to an input or a scheduled event.
+    requires:
+      - block: XFB-SceneSender
+        roles:
+          - XDR-SceneTrigger
+  # Active monitoring sends group reads. The passive preset observes incoming telegrams.
+  - id: diagnostics.monitor-active-binary
+    title: Poll a binary group address
+    description: Actively checks a binary group address and reports a supervision alarm.
+    requires:
+      - block: XFB-BusDeviceMonitor
+        roles:
+          - XDR-SupervisionPolledValue
+      - block: XFB-BusDeviceMonitor
+        roles:
+          - XDR-SupervisionFault

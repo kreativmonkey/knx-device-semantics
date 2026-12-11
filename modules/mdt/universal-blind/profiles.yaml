@@ -1,0 +1,13 @@
+profiles:
+  - id: blind
+    implements: actuator.blind
+    title: Move and stop blind {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $pair-mode
+        value: 0
+      - param: $blind-type
+        value: 0
+    provides: [movement]
+    verification: inferred

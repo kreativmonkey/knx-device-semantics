@@ -1,0 +1,27 @@
+profiles:
+  - id: switch
+    title: Select relay switching on output {n}
+    implements: actuator.switch
+    scope:
+      module: mdt/rf-button-relay
+      instance: 1
+    set:
+      - param: $output-layout
+        value: 1
+      - param: $output-function
+        value: 1
+    provides: [switch]
+    verification: inferred
+  - id: staircase
+    title: Select staircase timing on output {n}
+    implements: actuator.switch
+    scope:
+      module: mdt/rf-button-relay
+      instance: 1
+    set:
+      - param: $output-layout
+        value: 1
+      - param: $output-function
+        value: 2
+    provides: [staircase]
+    verification: inferred

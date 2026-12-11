@@ -1,0 +1,82 @@
+verification: inferred
+blocks:
+  - id: rgb-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $group-assignment
+          in: [16, 32, 255]
+        - param: $device-type
+          in: [8, 65]
+        - param: $colour-format
+          in: [7]
+    datapoints:
+      - com_object: $rgb-command
+        role: XDR-LightColourCommand
+      - com_object: $rgb-status
+        role: XDR-LightColourStatus
+  - id: xy-colour-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $group-assignment
+          in: [16, 32, 255]
+        - param: $device-type
+          in: [8, 65]
+        - param: $colour-format
+          in: [5]
+    datapoints:
+      - com_object: $xy-colour-command
+        role: XDR-LightColourCommand
+      - com_object: $xy-colour-status
+        role: XDR-LightColourStatus
+  - id: rgbw-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $group-assignment
+          in: [16, 32, 255]
+        - param: $device-type
+          in: [8, 65]
+        - param: $colour-format
+          in: [6]
+    datapoints:
+      - com_object: $rgbw-command
+        role: XDR-LightColourCommand
+      - com_object: $rgbw-status
+        role: XDR-LightColourStatus
+  - id: colour-temperature-command
+    block: XFB-ColourActuator
+    channel: $channel
+    when:
+      all:
+        - param: $group-assignment
+          in: [16, 32, 255]
+        - param: $device-type
+          in: [8, 65]
+        - param: $colour-format
+          in: [4]
+    datapoints:
+      - com_object: $colour-temperature-command
+        role: XDR-LightColourTemperatureCommand
+      - com_object: $colour-temperature-status
+        role: XDR-LightColourTemperatureStatus
+  - id: active-power
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $device-type
+          in: [0, 2, 3, 4, 5, 6, 7, 8]
+        - param: $line-metering-mode
+          in: [1, 2]
+        - param: $device-metering-enable
+          in: [1]
+        - param: $line-metering-mode
+          in: [1]
+    datapoints:
+      - com_object: $active-power
+        role: XDR-ActivePower

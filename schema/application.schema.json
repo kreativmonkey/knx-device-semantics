@@ -1,5 +1,26 @@
 {
   "$defs": {
+    "BuildCompatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint_sha256": {
+          "$ref": "#/$defs/_Sha256"
+        },
+        "activation_sha256": {
+          "$ref": "#/$defs/_Sha256"
+        }
+      },
+      "required": [
+        "fingerprint_sha256",
+        "activation_sha256"
+      ],
+      "title": "BuildCompatibility",
+      "type": "object"
+    },
+    "BuildHash": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
     "Condition": {
       "additionalProperties": false,
       "oneOf": [
@@ -190,6 +211,31 @@
           "title": "Parameter Bindings",
           "type": "object"
         },
+        "instance_bindings": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Instance Bindings",
+          "type": "object"
+        },
+        "activation_conditions": {
+          "description": "Application parameter conditions for every block and profile in this include.",
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Activation Conditions",
+          "type": "array"
+        },
         "profile_prerequisites": {
           "items": {
             "$ref": "#/$defs/Condition"
@@ -208,6 +254,32 @@
           ],
           "default": null,
           "title": "Instance Count Param"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
         }
       },
       "required": [
@@ -217,6 +289,14 @@
       ],
       "title": "ModuleInclude",
       "type": "object"
+    },
+    "Verification": {
+      "enum": [
+        "device",
+        "documentation",
+        "inferred"
+      ],
+      "type": "string"
     },
     "_ApplicationNumber": {
       "pattern": "^[0-9A-F]{4}$",
@@ -237,6 +317,10 @@
     "_Name": {
       "maxLength": 60,
       "pattern": "\\S",
+      "type": "string"
+    },
+    "_Sha256": {
+      "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },
     "_Variant": {
@@ -269,6 +353,22 @@
       "minItems": 1,
       "title": "Versions",
       "type": "array"
+    },
+    "compatible_build_hashes": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/BuildCompatibility"
+        },
+        "propertyNames": {
+          "$ref": "#/$defs/BuildHash"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Compatible Build Hashes",
+      "type": "object"
     },
     "includes": {
       "items": {

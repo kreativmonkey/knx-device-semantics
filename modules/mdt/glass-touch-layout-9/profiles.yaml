@@ -1,0 +1,21 @@
+profiles:
+  - id: scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/glass-touch-layout-9
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-2_R-3
+        value: 2
+      - param: P-140_R-199
+        value: 1
+      - param: P-156_R-222
+        value: 2
+    provides: [scene]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]

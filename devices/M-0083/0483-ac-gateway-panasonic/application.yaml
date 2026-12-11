@@ -1,0 +1,42 @@
+manufacturer: M-0083
+application_number: "0483"
+name: Air conditioner gateway for Panasonic units
+variant: ac-gateway-panasonic
+versions:
+  - "15"
+includes:
+  - module: mdt/climate-heat-cool-7
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      changeover-1: O-4_R-5
+      changeover-status-2: O-70_R-105
+  - module: mdt/climate-ac-gateway
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      power-status: O-66_R-101
+      setpoint-command: O-37_R-48
+  - module: mdt/climate-ac-external-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      external-room-temperature-enable: P-144_R-144
+      external-room-temperature: O-39_R-49
+  - module: mdt/climate-ac-setpoint-status
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setpoint-status: O-101_R-200
+  - module: mdt/climate-ac-mode
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      mode-command: O-3_R-4
+      mode-status: O-69_R-104
+  - module: mdt/climate-ac-five-speed-fan
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-ac-temperature-enabled
+    instances: "1..1"
+    addressing: name_template

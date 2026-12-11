@@ -1,0 +1,260 @@
+verification: inferred
+blocks:
+  - id: preset-value-1
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-1-gate-3
+          in: [3]
+        - param: $preset-value-1-gate-4
+          in: [0]
+    datapoints:
+      - com_object: $preset-value-1
+        role: XDR-PresetValue
+  - id: preset-value-2
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-1-gate-3
+          in: [3]
+        - param: $preset-value-1-gate-4
+          in: [1]
+    datapoints:
+      - com_object: $preset-value-2
+        role: XDR-PresetValue
+  - id: preset-value-3
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [5]
+        - param: $preset-value-3-gate-3
+          in: [0]
+    datapoints:
+      - com_object: $preset-value-3
+        role: XDR-PresetValue
+  - id: preset-value-4
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [5]
+        - param: $preset-value-3-gate-3
+          in: [1]
+    datapoints:
+      - com_object: $preset-value-4
+        role: XDR-PresetValue
+  - id: preset-value-5
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-5-gate-3
+          in: [3]
+        - param: $preset-value-5-gate-4
+          in: [0]
+    datapoints:
+      - com_object: $preset-value-5
+        role: XDR-PresetValue
+  - id: preset-value-6
+    block: XFB-PresetValueSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-5-gate-3
+          in: [3]
+        - param: $preset-value-5-gate-4
+          in: [1]
+    datapoints:
+      - com_object: $preset-value-6
+        role: XDR-PresetValue
+  - id: scene-1
+    block: XFB-SceneSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-1-gate-3
+          in: [3]
+        - param: $preset-value-1-gate-4
+          in: [2]
+    datapoints:
+      - com_object: $scene-1
+        role: XDR-SceneTrigger
+  - id: scene-2
+    block: XFB-SceneSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [5]
+        - param: $preset-value-3-gate-3
+          in: [2]
+    datapoints:
+      - com_object: $scene-2
+        role: XDR-SceneTrigger
+  - id: scene-3
+    block: XFB-SceneSender
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-5-gate-3
+          in: [3]
+        - param: $preset-value-5-gate-4
+          in: [2]
+    datapoints:
+      - com_object: $scene-3
+        role: XDR-SceneTrigger
+  - id: switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [0]
+        - param: $switch-1-gate-3
+          in: [0]
+    datapoints:
+      - com_object: $switch-1
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-1-gate-3
+          in: [0, 1]
+    datapoints:
+      - com_object: $switch-2
+        role: DR-1
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-5-gate-3
+          in: [0, 1]
+    datapoints:
+      - com_object: $switch-3
+        role: DR-1
+  - id: toggle-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [0]
+        - param: $switch-1-gate-3
+          in: [1]
+    datapoints:
+      - com_object: $toggle-1
+        role: DR-1
+  - id: toggle-1-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [0]
+        - param: $switch-1-gate-3
+          in: [1]
+    datapoints:
+      - com_object: $toggle-1-feedback
+        role: DR-2
+  - id: toggle-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-1-gate-3
+          in: [2]
+    datapoints:
+      - com_object: $toggle-2
+        role: DR-1
+  - id: toggle-2-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-1-gate-3
+          in: [2]
+    datapoints:
+      - com_object: $toggle-2-feedback
+        role: DR-2
+  - id: toggle-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: CH-3
+    when:
+      all:
+        - param: $preset-value-1-gate-1
+          in: [2]
+        - param: $preset-value-1-gate-2
+          in: [1]
+        - param: $preset-value-5-gate-3
+          in: [2]
+    datapoints:
+      - com_object: $toggle-3
+        role: DR-1

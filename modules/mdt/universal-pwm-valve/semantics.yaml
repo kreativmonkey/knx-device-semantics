@@ -1,0 +1,15 @@
+verification: inferred
+blocks:
+  - id: continuous-demand
+    block: XFB-HeatingZone
+    channel: $channel
+    function_types: [FT-9]
+    when:
+      all:
+        - param: $pair-mode
+          in: [1]
+        - param: $relay-mode
+          in: [17]
+    datapoints:
+      - com_object: $continuous-demand
+        role: DR-11

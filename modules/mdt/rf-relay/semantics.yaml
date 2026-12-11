@@ -1,0 +1,29 @@
+# Select the feedback reference for the active relay mode.
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    channel: $channel
+    when:
+      all:
+        - param: $output-function
+          in: [1]
+    datapoints:
+      - com_object: $switch-command
+        role: DR-1
+      - com_object: $switch-feedback
+        role: DR-2
+  - id: staircase
+    block: FB-Light.20Switching.20Actuator.20Basic
+    function_types: [FT-1]
+    channel: $channel
+    when:
+      all:
+        - param: $output-function
+          in: [2]
+    datapoints:
+      - com_object: $staircase-command
+        role: DR-1
+      - com_object: $staircase-feedback
+        role: DR-2

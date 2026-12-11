@@ -1,0 +1,31 @@
+verification: inferred
+blocks:
+  - id: light-level
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $light-level-setting, in: [1]}
+    datapoints:
+      - com_object: $light-level-output
+        role: DR-14
+  - id: light-level-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $light-level-setting, in: [1]}
+        - {param: $light-level-2-setting-2, in: [3, 7]}
+    datapoints:
+      - com_object: $light-level-2-output
+        role: DR-14
+  - id: light-level-3
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $light-level-setting, in: [1]}
+        - {param: $light-level-2-setting-2, in: [5, 7]}
+    datapoints:
+      - com_object: $light-level-3-output
+        role: DR-14

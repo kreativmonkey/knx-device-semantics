@@ -1,0 +1,133 @@
+verification: inferred
+blocks:
+  - id: timed-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [1, 2, 3]}
+        - {param: UP-387_R-1039, in: [0]}
+    datapoints:
+      - {com_object: O-2-1_R-794, role: DR-1}
+  - id: timed-scene
+    block: XFB-SceneSender
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [1, 2, 3]}
+        - {param: UP-387_R-1039, in: [1]}
+    datapoints:
+      - {com_object: O-2-1_R-795, role: XDR-SceneTrigger}
+  - id: timed-byte-value
+    block: XFB-PresetValueSender
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [1, 2, 3]}
+        - {param: UP-387_R-1039, in: [2]}
+    datapoints:
+      - {com_object: O-2-1_R-796, role: XDR-PresetValue}
+  - id: timed-percent-value
+    block: XFB-PresetValueSender
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [1, 2, 3]}
+        - {param: UP-387_R-1039, in: [3]}
+    datapoints:
+      - {com_object: O-2-1_R-797, role: XDR-PresetValue}
+  - id: follow-up-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [13]}
+        - {param: UP-387_R-1058, in: [0]}
+    datapoints:
+      - {com_object: O-2-1_R-801, role: DR-1}
+  - id: follow-up-scene
+    block: XFB-SceneSender
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [13]}
+        - {param: UP-387_R-1058, in: [1]}
+    datapoints:
+      - {com_object: O-2-1_R-802, role: XDR-SceneTrigger}
+  - id: follow-up-byte-value
+    block: XFB-PresetValueSender
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [13]}
+        - {param: UP-387_R-1058, in: [2]}
+    datapoints:
+      - {com_object: O-2-1_R-803, role: XDR-PresetValue}
+  - id: follow-up-percent-value
+    block: XFB-PresetValueSender
+    channel: CH-1
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [13]}
+        - {param: UP-387_R-1058, in: [3]}
+    datapoints:
+      - {com_object: O-2-1_R-804, role: XDR-PresetValue}
+  - id: flashing-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [5]}
+    datapoints:
+      - {com_object: O-2-0_R-785, role: DR-1}
+      - {com_object: O-2-1_R-786, role: DR-2}
+  - id: flashing-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [5]}
+        - {param: P-383_R-1035, at_least: 2}
+    datapoints:
+      - {com_object: O-2-2_R-788, role: DR-1}
+      - {com_object: O-2-3_R-789, role: DR-2}
+  - id: flashing-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [5]}
+        - {param: P-383_R-1035, at_least: 3}
+    datapoints:
+      - {com_object: O-2-4_R-790, role: DR-1}
+      - {com_object: O-2-5_R-791, role: DR-2}
+  - id: flashing-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: UP-2_R-5, in: [12]}
+        - {param: UP-379_R-1004, in: [5]}
+        - {param: P-383_R-1035, at_least: 4}
+    datapoints:
+      - {com_object: O-2-6_R-792, role: DR-1}
+      - {com_object: O-2-7_R-793, role: DR-2}

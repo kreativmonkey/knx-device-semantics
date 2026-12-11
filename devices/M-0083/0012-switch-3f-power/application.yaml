@@ -1,0 +1,27 @@
+manufacturer: M-0083
+application_number: "0012"
+name: 3-output relay with power metering
+variant: switch-3f-power
+versions:
+  - "12"
+includes:
+  - module: mdt/switch
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      command:
+        - O-0_R-10000
+        - O-36_R-85
+        - O-72_R-176
+      feedback:
+        - O-4_R-10005
+        - O-40_R-119
+        - O-76_R-179
+      channel:
+        - CH-1
+        - CH-2
+        - CH-3
+      mode:
+        - P-1019_R-1019
+        - P-213_R-297
+        - P-303_R-411

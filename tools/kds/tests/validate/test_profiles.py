@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from kds.fingerprint import write_fingerprint
+from kds.source import read_application
 from kds.validate import validate
 
 
@@ -46,3 +48,57 @@ def test_application_scope_accepts_blocks_without_channels(
     "implements: actuator.switch, scope: {application: true}, set: [], provides: [switch]}]\n",
   )
   assert validate(root) == []
+
+
+@pytest.mark.parametrize(("precondition", "valid"), [("[1]", True), ("[0, 1]", False)])
+def test_profile_can_preserve_a_setting_that_activates_its_block(
+  tmp_path: Path, make_repo: Callable[..., Path], precondition: str, valid: bool
+) -> None:
+  root = make_repo(
+    tmp_path,
+    profiles="profiles:\n"
+    "  - id: profile\n"
+    "    title: Preserve switching mode\n"
+    "    verification: inferred\n"
+    "    implements: actuator.switch\n"
+    "    scope: {channel: CH-1}\n"
+    f"    prerequisites: [{{param: P-1_R-1, in: {precondition}}}]\n"
+    "    set: []\n"
+    "    provides: [switch]\n",
+  )
+  assert {finding.rule for finding in validate(root)} == (set() if valid else {"R08"})
+
+
+@pytest.mark.parametrize(
+  "prerequisites",
+  [
+    "[{param: P-1_R-1, in: [1]}, {param: P-1_R-2, in: [0]}]",
+    "[{param: P-1_R-1, in: [1]}, {param: P-2_R-2, at_least: 100000}]",
+  ],
+)
+def test_profile_prerequisite_conjunction_requires_a_native_value(
+  tmp_path: Path, make_repo: Callable[..., Path], prerequisites: str
+) -> None:
+  root = make_repo(
+    tmp_path,
+    profiles="profiles:\n"
+    "  - id: profile\n"
+    "    title: Preserve switching mode\n"
+    "    verification: inferred\n"
+    "    implements: actuator.switch\n"
+    "    scope: {channel: CH-1}\n"
+    f"    prerequisites: {prerequisites}\n"
+    "    set: []\n"
+    "    provides: [switch]\n",
+  )
+  app_id = "M-FFFF_A-0001-10-ABCD"
+  fixture = Path(__file__).parents[1] / "fixtures" / f"{app_id}.xml"
+  source = tmp_path / "alias.xml"
+  source.write_text(
+    fixture.read_text().replace(
+      "<ParameterRefs>",
+      f'<ParameterRefs><ParameterRef Id="{app_id}_P-1_R-2" RefId="{app_id}_P-1"/>',
+    )
+  )
+  write_fingerprint(read_application(source), root, "example")
+  assert any("no possible value" in finding.message for finding in validate(root))

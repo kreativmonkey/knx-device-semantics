@@ -1,0 +1,64 @@
+profiles:
+  - id: continuous-heating
+    implements: climate.heating-continuous
+    title: Zone {n} heating with continuous output
+    scope:
+      module: mdt/climate-native-zone
+      instance: 1
+    set:
+      - param: $zone-enabled
+        value: 1
+      - param: P-13_R-13
+        value: 1
+      - param: P-83_R-126
+        value: 0
+      - param: P-38_R-43
+        value: 1
+    provides:
+      - heating-continuous
+      - heating-setpoints
+      - room-temperature-input
+      - select-operating-mode
+    verification: inferred
+  - id: pwm-heating
+    implements: climate.heating-switching
+    title: Zone {n} heating with PWM output
+    scope:
+      module: mdt/climate-native-zone
+      instance: 1
+    set:
+      - param: $zone-enabled
+        value: 1
+      - param: P-13_R-13
+        value: 1
+      - param: P-83_R-126
+        value: 1
+      - param: P-38_R-43
+        value: 1
+    provides:
+      - heating-pwm
+      - heating-setpoints
+      - room-temperature-input
+      - select-operating-mode
+    verification: inferred
+  - id: continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone {n} cooling with continuous output
+    scope:
+      module: mdt/climate-native-zone
+      instance: 1
+    set:
+      - param: $zone-enabled
+        value: 1
+      - param: P-13_R-13
+        value: 2
+      - param: P-100_R-150
+        value: 0
+      - param: P-38_R-88
+        value: 1
+    provides:
+      - cooling-continuous
+      - heating-setpoints
+      - room-temperature-input
+      - select-operating-mode
+    verification: inferred

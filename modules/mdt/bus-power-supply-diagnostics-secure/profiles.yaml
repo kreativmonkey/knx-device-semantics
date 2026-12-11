@@ -1,0 +1,33 @@
+profiles:
+  - id: bus-overview-1
+    implements: diagnostics.bus-overview
+    title: Report bus load, current and voltage (redundant supply)
+    scope:
+      application: true
+    prerequisites:
+      - {param: P-1272_R-1, in: [1]}
+    set:
+      - param: P-1272_R-1
+        value: 1
+      - param: P-17_R-21
+        value: 2
+      - param: P-26_R-32
+        value: 0
+    provides: [bus-load, current-amps, voltage-volts-four-byte]
+    verification: inferred
+  - id: bus-overview-2
+    implements: diagnostics.bus-overview
+    title: Report bus load, current and voltage (single supply)
+    scope:
+      application: true
+    prerequisites:
+      - {param: P-1272_R-1, in: [2]}
+    set:
+      - param: P-1272_R-1
+        value: 2
+      - param: P-17_R-21
+        value: 2
+      - param: P-26_R-32
+        value: 0
+    provides: [bus-load, current-amps, voltage-volts-four-byte]
+    verification: inferred

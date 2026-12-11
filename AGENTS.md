@@ -93,8 +93,9 @@ Intesis input 1, `O-120_R-14` is the binary switching ref. ETS uses `O-120_R-16`
 and `O-120_R-76` for blind control.
 
 A block's optional `when` uses one of `all` and `any`, containing clauses with a relative
-`param` and either `in` or `not_in` followed by an integer list. The validator uses explicit
-profile settings to establish each clause's parameter value.
+`param` and `in`, `not_in` or `at_least`. The validator uses explicit profile settings or
+matching profile prerequisites to establish whether a clause holds.
+A preset can preserve the existing value of a shared selector by using a matching prerequisite.
 
 In `profiles.yaml`, give each profile a unique local `id`, an English `title`, the generic
 `implements` ID, and a `scope` for a channel, module instance, or whole application.
@@ -119,11 +120,26 @@ uv run kds diff devices/M-FFFF/0001-example 10 11
 Substitute the device's IDs and versions. Review added and removed IDs, DPT, flag and parameter
 domain changes, and YAML paths reported for removed references. Provisionally add the new version
 to `application.yaml`, then validate both versions with the shared semantics and profiles.
-Keep the version listed only if validation passes.
-If the structure differs, narrow or split coverage by product variant and version. For a build
-hash conflict, review both builds before deliberately replacing the fingerprint with
-`kds fingerprint --force`. Add `--check` to a fingerprint command to compare the generated
-gzip bytes without writing files. Then re-run full validation and the build.
+Keep the version listed only if validation passes and its ETS activation agrees with the shared
+mappings. A version with a different layout can have its own product variant and fingerprint.
+
+Keep one canonical fingerprint per version. Compare a same-version alternate with both local ETS
+sources before adding it. The comparison requires matching expanded fingerprint records and
+normalized activation facts. The facts cover dynamic reference paths, guards, repeats, assignments,
+parameter defaults, and the size of untyped communication objects.
+
+```sh
+uv run kds fingerprint local/alternate.knxprod --app M-FFFF_A-0001-10-BEEF \
+  --variant example --compare local/canonical.knxprod
+```
+
+Copy the reported version/build mapping into `compatible_build_hashes` in `application.yaml`.
+Each build's evidence contains the SHA-256 of the reviewed canonical fingerprint and the shared
+activation digest. Run `kds fingerprint --check` for both builds. The canonical build compares
+gzip bytes. An alternate checks the recorded evidence and the expanded records. Reapprove all
+alternates after changing the canonical fingerprint. For a build that fails comparison, write its
+fingerprint in a separate catalog root for review. Review both builds before deliberately replacing
+the published canonical with `kds fingerprint --force`. Then re-run validation and build.
 
 ## Reuse a module
 
@@ -161,24 +177,56 @@ instance. Use an include `alias` when the same reusable module appears in indepe
 numbered families. The alias forms the expanded block ID prefix and becomes the module ID in
 expanded profile scopes. Bind a module selector such as `$dt8-enable` to an application-relative
 parameter ref through the include's `parameter_bindings` mapping. Use this for conditions
-shared by multiple module instances on the same line.
+shared by multiple module instances on the same line. Use `instance_bindings` to supply a
+shared selector or a list of concrete selectors ordered by the inclusive instance range.
+Bindings for parameters use application-relative refs.
 
 The fingerprint contains concrete instance IDs for fixed slots and possible instance IDs for
-bounded repeats. Allocator-dependent KO numbers are null. Consumers must match possible IDs
-against the active objects of the local project. The fingerprint command warns on unsupported
-instance layouts.
+bounded repeats. Nested submodules retain their ETS paths. For example, an include can select
+`MD-1_M-{n}_MI-1_SM-1_M-1_MI-1` and use the selector `SM-1_O-2_R-1` inside that instance.
+Numeric `BaseValue` arguments inherit the parent value. Allocator-dependent KO numbers are
+null. Consumers match possible IDs against active objects in their project. The fingerprint
+command warns on unsupported layouts, including nested repeats it cannot bound.
 
 Expansion qualifies module block IDs as `<module-id>#<instance>/<local-id>`. A device
 profile can set `scope: {module: openknx/virtual-button, instance: 3}` and provide an
 expanded block such as `openknx/virtual-button#3/input`. Verify every instance across all
 covered versions.
 
-Use `instance_count_param` on an include when a global count controls instance visibility.
-Expansion adds a profile prerequisite using `at_least: <instance>`. Use
-`profile_prerequisites` for other include-wide preconditions, such as a module enable flag.
-Consumers must check all exported `prerequisites` against current values before applying
-`set`. When a profile needs a larger count, let the user enable the instance and preserve
-any already higher count.
+Use `activation_conditions` when an ETS selector determines the presence of the module or
+its refs. Expansion adds these conditions to each block's `when.all` and each profile's
+`prerequisites`. Use `profile_prerequisites` for preconditions that apply only to using
+the preset. Consumers check the prerequisites against current values before applying `set`.
+
+When an ETS count enables the first N instances, set `instance_count_param`. Expansion
+adds `at_least: <instance>` on that parameter to both the block's `when.all` and the
+profile's `prerequisites`. Keep the count out of the preset's writes so a higher
+configured count remains intact. Use local `when.all` conditions with either include guard.
+
+The include below selects two native slots. The list supplies one slot per ordinal in
+`instances`. A module can use `$channel` in a channel field and `$command` in a
+communication-object selector. The `$layout` parameter selector resolves application-wide.
+
+```yaml
+manufacturer: M-FFFF
+application_number: "0001"
+name: Example input module
+variant: example
+versions: ["10"]
+includes:
+  - module: example/button
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-1_M-2_MI-1, MD-1_M-7_MI-1]
+      channel: CH-1
+      command: O-2_R-1
+      layout: P-7_R-1
+    activation_conditions: [{param: $layout, in: [1]}]
+    profile_prerequisites: [{param: P-8_R-1, in: [1]}]
+    instance_count_param: P-9_R-1
+```
 
 ## Verification levels
 
@@ -198,9 +246,14 @@ they cite a more specific source.
 Findings identify a file, YAML path and numbered rule. For example, a duplicate ID appears as
 `devices/M-FFFF/0001-example/semantics.yaml:blocks[1].id: R07 error: Duplicate ID switch`.
 Warnings allow validation and builds to complete. Resolve errors before contributing.
-An R05 subtype warning is acceptable when the manufacturer's data and documentation confirm the
-datapoint's behaviour. Add a YAML comment explaining the mapping. OpenKNX virtual-button outputs
-use a DPT 1.001 ref for long-press up/down and release step/stop telegrams.
+Use [the DPT equivalences](vocab/dpt-equivalences.yaml) for established differences between
+a role's standard subtype and the subtype declared in ETS. Each entry lists the role, accepted
+subtypes, a rationale and a public source. Its `contexts` map names the source semantics
+files and the exact expanded refs covered by that evidence. Add an equivalence only for a
+documented mapping with the same DPT main type. Keep a reference-selection comment where the active
+ref still needs explanation. Missing DPTs have their own R05 warning because the checker
+cannot verify the wire format. Keep any local evidence for an untyped ref and leave the
+fingerprint's DPT empty.
 
 | Rule | Check |
 |---|---|
@@ -208,17 +261,17 @@ use a DPT 1.001 ref for long-press up/down and release step/stop telegrams.
 | R02 | Every referenced channel, KO, parameter and module instance exists in the fingerprint for each covered version. |
 | R03 | Versions match the fingerprints and the application path matches its manufacturer, application number and variant. |
 | R04 | Every referenced block, role, FunctionType and property exists in the vocabulary. |
-| R05 | A standard role must occur in a declared FunctionType if any are declared. Its KO DPT must match the applicable role's main number. Missing DPTs and mismatching explicit subtypes warn. |
+| R05 | A standard role must occur in a declared FunctionType if any are declared. A KO must match the role's DPT main number. Missing DPTs and subtypes outside the role and its documented equivalences warn. |
 | R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
 | R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
-| R08 | Profile settings satisfy the conditions of every provided block. |
+| R08 | Profile prerequisites have a common value in each native parameter domain. Profile settings and prerequisites activate every provided block. |
 | R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
 | R10 | Each extension and profile type is used by a real device or module. |
 | R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |
 | R12 | An extension with the same normalized name and equivalent DPTs as a standard role is an error. Similar roles with overlapping DPTs and blocks with identical role sets warn. |
 | R13 | Required English text fields are populated and translation keys use KNX language codes. |
 | R14 | Short names have at most 60 characters and text fields follow the source schemas. |
-| R15 | A version has no conflicting fingerprint hashes. |
+| R15 | Each version has one canonical fingerprint, and any compatible hashes are uniquely listed for that version. |
 | R16 | Each declared module instance resolves. Reference ambiguity that uses a deterministic fallback warns. |
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
 | R18 | Each datapoint of an extension block uses a role listed by that block. |

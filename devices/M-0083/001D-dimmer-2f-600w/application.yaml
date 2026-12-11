@@ -1,0 +1,27 @@
+manufacturer: M-0083
+application_number: "001D"
+name: Two-output 600 W mains dimmer
+variant: dimmer-2f-600w
+versions:
+  - "13"
+includes:
+  - module: mdt/dimmer-central-switch-value
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      absolute: O-61_R-10061
+      switch: O-60_R-10060
+  - module: mdt/dimmer-output-legacy
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      absolute: [O-3_R-10070, O-18_R-10085]
+      selector-1: [P-1130_R-1130, P-1161_R-1161]
+      relative: [O-2_R-10069, O-17_R-10084]
+      switch: [O-0_R-10067, O-15_R-10082]
+      selector-2: [P-1138_R-1138, P-1169_R-1169]
+      staircase: [O-1_R-10068, O-16_R-10083]
+      switch-status: [O-4_R-10071, O-19_R-10086]
+      brightness-status: [O-5_R-10072, O-20_R-10087]

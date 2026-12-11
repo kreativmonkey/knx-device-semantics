@@ -81,18 +81,21 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     assert not all(_matches(c, defaults) for c in hidden["prerequisites"])
     if has_enable:
       assert not all(_matches(c, {count: 4, enable: 0}) for c in hidden["prerequisites"])
-    for current in (4, 10):
-      assert all(_matches(c, {count: current, enable: 1}) for c in hidden["prerequisites"])
     local = {setting["param"]: setting["value"] for setting in hidden["set"]}
     assert expected.isdisjoint(local)
-    blocks = [b for b in _active(app, local) if b["id"] in hidden["provides"]]
-    assert {b["id"] for b in blocks} == set(hidden["provides"])
-    assert {
-      point["com_object"]
-      for b in blocks
-      for point in b["datapoints"]
-      if point["role"] == "XDR-RawButton"
-    } == {input_ko}
+    provided = set(hidden["provides"])
+    assert provided.isdisjoint(b["id"] for b in _active(app, defaults | local))
+    for current in (4, 10):
+      state = {count: current, enable: 1}
+      assert all(_matches(c, state) for c in hidden["prerequisites"])
+      blocks = [b for b in _active(app, state | local) if b["id"] in provided]
+      assert {b["id"] for b in blocks} == provided
+      assert {
+        point["com_object"]
+        for b in blocks
+        for point in b["datapoints"]
+        if point["role"] == "XDR-RawButton"
+      } == {input_ko}
 
   switches = [("0011", "12", 6), ("00C0", "41", 24), ("0211", "31", 6), ("0317", "30", 12)]
   blinds = [("0029", "38", 4), ("0128", "43", 8)]
@@ -116,6 +119,20 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     and block["datapoints"][0]["com_object"] == "MD-2_M-3_MI-64_O-5-12_R-64"
     for block in dali["blocks"]
   )
+
+
+@pytest.mark.parametrize("number", ["0400", "0402"])
+def test_secure_relay_profiles_preserve_the_device_selection(
+  apps: dict[tuple[str, str, str], dict[str, Any]], number: str
+) -> None:
+  profiles = {profile["title"]: profile for profile in apps["M-0083", number, "10"]["profiles"]}
+  assert len(profiles) == 24
+  for title, minimum in (("Switch output A", 1), ("Switch output B", 2), ("Switch output X", 9)):
+    profile = profiles[title]
+    (prerequisite,) = profile["prerequisites"]
+    assert prerequisite["param"] == "P-90_R-70"
+    assert prerequisite["at_least"] == minimum
+    assert {item["param"] for item in profile["set"]}.isdisjoint({"P-90_R-70"})
 
 
 def _matches(condition: dict[str, Any], values: dict[str, int]) -> bool:
@@ -218,10 +235,15 @@ def test_gira_dali_colour_requires_its_line_dt8_enable(
 def _assert_channels(
   app: dict[str, Any], functional_block: str, required_roles: set[str], count: int
 ) -> None:
-  blocks = [block for block in app["blocks"] if block["block"] == functional_block]
+  # The reference chain uses the documented configurations. The applications can
+  # also expose inferred modes with different objects and activation conditions.
+  blocks = [
+    block
+    for block in app["blocks"]
+    if block["block"] == functional_block and block["verification"] == "documentation"
+  ]
   assert len(blocks) == count
   ko_ids = {dp["com_object"] for block in blocks for dp in block["datapoints"]}
   assert len(ko_ids) == count * len(required_roles)
   for block in blocks:
     assert {dp["role"] for dp in block["datapoints"]} == required_roles
-    assert block["verification"] == "documentation"

@@ -1,0 +1,22 @@
+manufacturer: M-0083
+application_number: "00F7"
+name: Secure RF window contact
+variant: rf-fkw
+versions:
+  - "10"
+includes:
+  - module: mdt/rf-window-contact
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      state: O-2_R-2
+      channel: CH-1
+      timeout: O-3_R-10
+      window-open-timeout-condition-1: P-34_R-51
+  - module: mdt/rf-temperature-enabled
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      temperature: O-4_R-3
+      channel: CH-4
+      temperature-enabled: P-10_R-8

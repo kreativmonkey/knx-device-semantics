@@ -1,0 +1,390 @@
+manufacturer: M-0083
+application_number: "0043"
+name: Six-zone surface-mounted temperature controller
+variant: temperature-controller-6f
+versions:
+  - "13"
+includes:
+  - module: mdt/climate-temperature-input-10-2
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      room-temperature-input-1-gate-1:
+        - P-175_R-175
+        - P-5_R-5
+        - P-285_R-285
+        - P-425_R-425
+        - P-565_R-565
+        - P-705_R-705
+      room-temperature-input-1-gate-2:
+        - P-843_R-843
+        - P-1715_R-1715
+        - P-1716_R-1716
+        - P-1717_R-1717
+        - P-1780_R-1780
+        - P-1718_R-1718
+      room-temperature-input-1:
+        - O-5_R-522
+        - O-38_R-261
+        - O-71_R-164
+        - O-104_R-244
+        - O-137_R-324
+        - O-170_R-404
+      room-temperature-input-2:
+        - O-5_R-175
+        - O-38_R-264
+        - O-71_R-410
+        - O-104_R-540
+        - O-137_R-567
+        - O-170_R-594
+      room-temperature-input-3:
+        - O-5_R-178
+        - O-38_R-326
+        - O-71_R-413
+        - O-104_R-543
+        - O-137_R-570
+        - O-170_R-597
+      room-temperature-input-4:
+        - O-5_R-181
+        - O-38_R-329
+        - O-71_R-417
+        - O-104_R-546
+        - O-137_R-573
+        - O-170_R-600
+      room-temperature-input-5:
+        - O-5_R-184
+        - O-38_R-332
+        - O-71_R-420
+        - O-104_R-549
+        - O-137_R-576
+        - O-170_R-603
+      room-temperature-input-6:
+        - O-5_R-246
+        - O-38_R-336
+        - O-71_R-423
+        - O-104_R-552
+        - O-137_R-579
+        - O-170_R-606
+      room-temperature-input-7:
+        - O-5_R-249
+        - O-38_R-339
+        - O-71_R-528
+        - O-104_R-555
+        - O-137_R-582
+        - O-170_R-609
+      room-temperature-input-8:
+        - O-5_R-252
+        - O-38_R-342
+        - O-71_R-531
+        - O-104_R-558
+        - O-137_R-585
+        - O-170_R-612
+      room-temperature-input-9:
+        - O-5_R-256
+        - O-38_R-375
+        - O-71_R-534
+        - O-104_R-561
+        - O-137_R-588
+        - O-170_R-615
+      room-temperature-input-10:
+        - O-5_R-259
+        - O-38_R-407
+        - O-71_R-537
+        - O-104_R-564
+        - O-137_R-591
+        - O-170_R-618
+  - module: mdt/climate-legacy-zone
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      zone-enabled:
+        - P-175_R-175
+        - P-5_R-5
+        - P-285_R-285
+        - P-425_R-425
+        - P-565_R-565
+        - P-705_R-705
+      controller-mode:
+        - P-66_R-66
+        - P-129_R-129
+        - P-300_R-300
+        - P-440_R-440
+        - P-580_R-580
+        - P-720_R-720
+      cooling-output-type:
+        - P-97_R-97
+        - P-244_R-244
+        - P-384_R-384
+        - P-524_R-524
+        - P-664_R-664
+        - P-804_R-804
+      cooling-continuous:
+        - O-9_R-10
+        - O-42_R-153
+        - O-75_R-233
+        - O-108_R-313
+        - O-141_R-393
+        - O-174_R-473
+      combined-output-layout:
+        - P-141_R-141
+        - P-275_R-275
+        - P-415_R-415
+        - P-555_R-555
+        - P-695_R-695
+        - P-835_R-835
+      cooling-in-combined-mode-output-type:
+        - P-97_R-98
+        - P-244_R-245
+        - P-384_R-385
+        - P-524_R-525
+        - P-664_R-665
+        - P-804_R-805
+      cooling-in-combined-mode-continuous:
+        - O-9_R-78
+        - O-42_R-156
+        - O-75_R-236
+        - O-108_R-316
+        - O-141_R-396
+        - O-174_R-476
+      cooling-in-combined-mode-pwm:
+        - O-9_R-79
+        - O-42_R-157
+        - O-75_R-237
+        - O-108_R-317
+        - O-141_R-397
+        - O-174_R-477
+      cooling-in-combined-mode-two-point:
+        - O-9_R-80
+        - O-42_R-158
+        - O-75_R-238
+        - O-108_R-318
+        - O-141_R-398
+        - O-174_R-478
+      cooling-pwm:
+        - O-9_R-70
+        - O-42_R-154
+        - O-75_R-234
+        - O-108_R-314
+        - O-141_R-394
+        - O-174_R-474
+      cooling-two-point:
+        - O-9_R-71
+        - O-42_R-155
+        - O-75_R-235
+        - O-108_R-315
+        - O-141_R-395
+        - O-174_R-475
+      heating-output-type:
+        - P-67_R-67
+        - P-208_R-208
+        - P-348_R-348
+        - P-488_R-488
+        - P-628_R-628
+        - P-768_R-768
+      heating-continuous:
+        - O-8_R-9
+        - O-41_R-144
+        - O-74_R-224
+        - O-107_R-304
+        - O-140_R-384
+        - O-173_R-464
+      heating-cooling-shared-output-type:
+        - P-67_R-68
+        - P-208_R-209
+        - P-348_R-349
+        - P-488_R-489
+        - P-628_R-629
+        - P-768_R-769
+      heating-cooling-shared-continuous:
+        - O-8_R-72
+        - O-41_R-147
+        - O-74_R-227
+        - O-107_R-307
+        - O-140_R-387
+        - O-173_R-467
+      heating-cooling-shared-pwm:
+        - O-8_R-73
+        - O-41_R-148
+        - O-74_R-228
+        - O-107_R-308
+        - O-140_R-388
+        - O-173_R-468
+      heating-cooling-shared-two-point:
+        - O-8_R-74
+        - O-41_R-149
+        - O-74_R-229
+        - O-107_R-309
+        - O-140_R-389
+        - O-173_R-469
+      heating-in-combined-mode-output-type:
+        - P-67_R-69
+        - P-208_R-210
+        - P-348_R-350
+        - P-488_R-490
+        - P-628_R-630
+        - P-768_R-770
+      heating-in-combined-mode-continuous:
+        - O-8_R-75
+        - O-41_R-150
+        - O-74_R-230
+        - O-107_R-310
+        - O-140_R-390
+        - O-173_R-470
+      heating-in-combined-mode-pwm:
+        - O-8_R-76
+        - O-41_R-151
+        - O-74_R-231
+        - O-107_R-311
+        - O-140_R-391
+        - O-173_R-471
+      heating-in-combined-mode-two-point:
+        - O-8_R-77
+        - O-41_R-152
+        - O-74_R-232
+        - O-107_R-312
+        - O-140_R-392
+        - O-173_R-472
+      heating-pwm:
+        - O-8_R-68
+        - O-41_R-145
+        - O-74_R-225
+        - O-107_R-305
+        - O-140_R-385
+        - O-173_R-465
+      heating-two-point:
+        - O-8_R-69
+        - O-41_R-146
+        - O-74_R-226
+        - O-107_R-306
+        - O-140_R-386
+        - O-173_R-466
+      heating-target:
+        - O-6_R-7
+        - O-39_R-109
+        - O-72_R-189
+        - O-105_R-269
+        - O-138_R-349
+        - O-171_R-429
+      heating-current-target:
+        - O-24_R-25
+        - O-57_R-112
+        - O-90_R-192
+        - O-123_R-272
+        - O-156_R-352
+        - O-189_R-432
+      cooling-target:
+        - O-6_R-46
+        - O-39_R-110
+        - O-72_R-190
+        - O-105_R-270
+        - O-138_R-350
+        - O-171_R-430
+      cooling-current-target:
+        - O-24_R-47
+        - O-57_R-113
+        - O-90_R-193
+        - O-123_R-273
+        - O-156_R-353
+        - O-189_R-433
+      heating-cooling-target:
+        - O-6_R-55
+        - O-39_R-111
+        - O-72_R-191
+        - O-105_R-271
+        - O-138_R-351
+        - O-171_R-431
+      heating-cooling-current-target:
+        - O-24_R-56
+        - O-57_R-114
+        - O-90_R-194
+        - O-123_R-274
+        - O-156_R-354
+        - O-189_R-434
+  - module: mdt/climate-temperature-source-10
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      temperature-gate-1:
+        - P-175_R-175
+        - P-5_R-5
+        - P-285_R-285
+        - P-425_R-425
+        - P-565_R-565
+        - P-705_R-705
+      temperature-gate-2:
+        - P-843_R-843
+        - P-1715_R-1715
+        - P-1716_R-1716
+        - P-1717_R-1717
+        - P-1780_R-1780
+        - P-1718_R-1718
+      temperature:
+        - O-0_R-1
+        - O-33_R-6
+        - O-66_R-19
+        - O-99_R-20
+        - O-132_R-21
+        - O-165_R-24
+      temperature-source-2:
+        - O-0_R-172
+        - O-33_R-262
+        - O-66_R-408
+        - O-99_R-538
+        - O-132_R-565
+        - O-165_R-592
+      temperature-source-3:
+        - O-0_R-176
+        - O-33_R-295
+        - O-66_R-411
+        - O-99_R-541
+        - O-132_R-568
+        - O-165_R-595
+      temperature-source-4:
+        - O-0_R-179
+        - O-33_R-327
+        - O-66_R-415
+        - O-99_R-544
+        - O-132_R-571
+        - O-165_R-598
+      temperature-source-5:
+        - O-0_R-182
+        - O-33_R-330
+        - O-66_R-418
+        - O-99_R-547
+        - O-132_R-574
+        - O-165_R-601
+      temperature-source-6:
+        - O-0_R-215
+        - O-33_R-333
+        - O-66_R-421
+        - O-99_R-550
+        - O-132_R-577
+        - O-165_R-604
+      temperature-source-7:
+        - O-0_R-247
+        - O-33_R-337
+        - O-66_R-424
+        - O-99_R-553
+        - O-132_R-580
+        - O-165_R-607
+      temperature-source-8:
+        - O-0_R-250
+        - O-33_R-340
+        - O-66_R-529
+        - O-99_R-556
+        - O-132_R-583
+        - O-165_R-610
+      temperature-source-9:
+        - O-0_R-253
+        - O-33_R-343
+        - O-66_R-532
+        - O-99_R-559
+        - O-132_R-586
+        - O-165_R-613
+      temperature-source-10:
+        - O-0_R-257
+        - O-33_R-405
+        - O-66_R-535
+        - O-99_R-562
+        - O-132_R-589
+        - O-165_R-616

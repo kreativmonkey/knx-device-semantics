@@ -1,0 +1,129 @@
+profiles:
+  - id: blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 3
+      - param: UP-254_R-112
+        value: 1
+    provides: [blind-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
+  - id: colour
+    implements: button.colour
+    title: Send a light colour command
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 11
+      - param: UP-407_R-1295
+        value: 23
+    provides: [colour-3]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
+  - id: dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 2
+    provides: [dimmer-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
+  - id: preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 4
+      - param: UP-127_R-208
+        value: 4
+      - param: P-129_R-211
+        value: 3
+    provides: [preset-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
+  - id: raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 50
+      - param: UP-420_R-2145
+        value: 1
+      - param: UP-422_R-2146
+        value: 0
+    provides: [raw]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
+  - id: scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 10
+      - param: UP-406_R-1235
+        value: 0
+    provides: [scene-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
+  - id: switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope:
+      module: mdt/glass-touch-layout-7
+      instance: 1
+    set:
+      - param: $hardware-selection
+        value: 2
+      - param: P-107_R-5
+        value: 1
+      - param: UP-110_R-6
+        value: 1
+    provides: [switch-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-selection
+        in: [2]
