@@ -1,0 +1,166 @@
+manufacturer: M-0083
+application_number: "005F"
+name: Room temperature controller with object interface
+variant: room-controller-object
+versions:
+  - "14"
+includes:
+  - module: mdt/climate-ventilation-stage-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      stage-status-1-enable: P-169_R-464
+      stage-status-1: O-42_R-187
+  - module: mdt/climate-button-light-switch
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      light-switch-gate-1: [P-363_R-1408, P-481_R-1616]
+      light-switch-gate-2: [P-368_R-1412, P-485_R-1620]
+      light-switch: [O-84_R-256, O-94_R-352]
+  - module: mdt/climate-button-dimming
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      dimming-gate-1: [P-363_R-1408, P-481_R-1616]
+      dimming-gate-2: [P-368_R-1412, P-485_R-1620]
+      dimming: [O-84_R-257, O-94_R-353]
+      dimming-secondary: [O-85_R-258, O-95_R-354]
+  - module: mdt/climate-button-dimming-2
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      dimming-gate-1: [P-363_R-1408, P-363_R-1408, P-481_R-1616, P-481_R-1616]
+      dimming-gate-2: [P-383_R-1473, P-451_R-1537, P-495_R-1681, P-545_R-1761]
+      dimming: [O-84_R-280, O-89_R-338, O-94_R-376, O-99_R-418]
+      dimming-secondary: [O-85_R-281, O-90_R-339, O-95_R-377, O-100_R-419]
+  - module: mdt/climate-temperature-weighted
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      temperature: O-53_R-53
+      external-room-temperature: O-54_R-54
+  - module: mdt/climate-indoor-humidity
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      relative-humidity: O-61_R-61
+      absolute-humidity: O-69_R-64
+  - module: mdt/climate-room-controller
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      controller-mode: UP-575_R-177
+      cooling-output-type: P-158_R-373
+      cooling-continuous: O-11_R-129
+      combined-output-layout: P-167_R-388
+      cooling-in-combined-mode-output-type: P-158_R-436
+      cooling-in-combined-mode-continuous: O-11_R-143
+      cooling-in-combined-mode-pwm: O-11_R-144
+      cooling-in-combined-mode-two-point: O-11_R-146
+      cooling-pwm: O-11_R-130
+      cooling-two-point: O-11_R-132
+      heating-output-type: P-148_R-352
+      heating-continuous: O-10_R-124
+      heating-cooling-shared-output-type: P-148_R-391
+      heating-cooling-shared-continuous: O-10_R-135
+      heating-cooling-shared-pwm: O-10_R-136
+      heating-cooling-shared-two-point: O-10_R-138
+      heating-in-combined-mode-output-type: P-148_R-420
+      heating-in-combined-mode-continuous: O-10_R-139
+      heating-in-combined-mode-pwm: O-10_R-140
+      heating-in-combined-mode-two-point: O-10_R-142
+      heating-pwm: O-10_R-125
+      heating-two-point: O-10_R-127
+      heating-setpoints: O-0_R-70
+      select-operating-mode: O-15_R-72
+      effective-setpoint-1-gate-2: P-135_R-209
+      effective-setpoint-1: O-6_R-86
+      effective-setpoint-2-gate-2: P-135_R-258
+      effective-setpoint-2: O-6_R-104
+      operating-mode-status-1-gate-2: P-411_R-224
+      operating-mode-status-1: O-20_R-89
+      operating-mode-status-2-gate-2: P-411_R-268
+      operating-mode-status-2: O-20_R-107
+      window-contact-gate-2: P-132_R-288
+      window-contact-gate-3: P-414_R-289
+      window-contact: O-27_R-122
+  - module: mdt/climate-room-controller-setpoints
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      comfort-setpoint-1-gate-1: UP-575_R-177
+      comfort-setpoint-1-gate-2: P-115_R-184
+      comfort-setpoint-1-gate-3: UP-419_R-194
+      comfort-setpoint-1: O-1_R-77
+      comfort-setpoint-1-alternative-2-gate-2: P-421_R-234
+      comfort-setpoint-1-alternative-2-gate-3: UP-419_R-243
+      comfort-setpoint-1-2: O-1_R-82
+      comfort-setpoint-1-3: O-1_R-100
+      standby-setpoint-2: O-2_R-78
+      night-setpoint-3: O-3_R-79
+      frost-setpoint-4: O-4_R-80
+      frost-setpoint-4-2: O-4_R-99
+  - module: mdt/climate-ventilation-manual
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      stage-command-enable: P-169_R-464
+      stage-command: O-47_R-190
+  - module: mdt/climate-button-blind
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      blind-gate-1: [P-363_R-1408, P-481_R-1616]
+      blind-gate-2: [P-368_R-1412, P-485_R-1620]
+      blind: [O-84_R-259, O-94_R-355]
+      blind-secondary: [O-85_R-260, O-95_R-356]
+  - module: mdt/climate-button-blind-2
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      blind-gate-1: [P-363_R-1408, P-363_R-1408, P-481_R-1616, P-481_R-1616]
+      blind-gate-2: [P-383_R-1473, P-451_R-1537, P-495_R-1681, P-545_R-1761]
+      blind: [O-84_R-283, O-89_R-341, O-94_R-379, O-99_R-421]
+      blind-secondary: [O-85_R-284, O-90_R-342, O-95_R-380, O-100_R-422]
+  - module: mdt/climate-binary-input-single-controls
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      preset-value-1-gate-1: P-363_R-1408
+      preset-value-1-gate-2: [P-383_R-1473, P-451_R-1537]
+      preset-value-1-gate-3: [P-388_R-1489, P-456_R-1553]
+      preset-value-1-gate-4: [P-392_R-1490, P-457_R-1554]
+      preset-value-1: [O-84_R-271, O-89_R-329]
+      preset-value-2: [O-84_R-272, O-89_R-330]
+      preset-value-3-gate-3: [P-386_R-1482, P-454_R-1546]
+      preset-value-3: [O-84_R-265, O-89_R-323]
+      preset-value-4: [O-84_R-266, O-89_R-324]
+      preset-value-5-gate-3: [P-393_R-1494, P-458_R-1558]
+      preset-value-5-gate-4: [P-394_R-1495, P-459_R-1559]
+      preset-value-5: [O-86_R-277, O-91_R-335]
+      preset-value-6: [O-86_R-278, O-91_R-336]
+      scene-1: [O-84_R-273, O-89_R-331]
+      scene-2: [O-84_R-267, O-89_R-325]
+      scene-3: [O-86_R-279, O-91_R-337]
+      switch-1-gate-3: [P-384_R-1475, P-452_R-1539]
+      switch-1: [O-84_R-262, O-89_R-320]
+      switch-2: [O-84_R-268, O-89_R-326]
+      switch-3: [O-86_R-274, O-91_R-332]
+      toggle-1: [O-84_R-263, O-89_R-321]
+      toggle-1-feedback: [O-85_R-264, O-90_R-322]
+      toggle-2: [O-84_R-269, O-89_R-327]
+      toggle-2-feedback: [O-85_R-270, O-90_R-328]
+      toggle-3: [O-86_R-275, O-91_R-333]
+  - module: mdt/climate-binary-input-single-controls-2
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-binary-input-single-controls-3
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-heat-cool-3
+    instances: "1..1"
+    addressing: name_template

@@ -1,0 +1,19 @@
+manufacturer: M-0083
+application_number: "005E"
+name: Room temperature and humidity sensor
+variant: temperature-humidity-sensor
+versions:
+  - "14"
+includes:
+  - module: mdt/climate-temperature-weighted
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      temperature: O-53_R-133
+      external-room-temperature: O-54_R-134
+  - module: mdt/climate-indoor-humidity
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      relative-humidity: O-61_R-141
+      absolute-humidity: O-69_R-144

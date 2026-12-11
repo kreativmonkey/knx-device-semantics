@@ -1,0 +1,371 @@
+# The application-level zone flag enables the module instance. Each ref follows its ETS mode branch.
+verification: inferred
+blocks:
+  - id: cooling-continuous
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [2]
+        - param: P-100_R-150
+          in: [0]
+    datapoints:
+      - com_object: O-2-18_R-67
+        role: DR-11
+  - id: cooling-in-combined-mode-continuous
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [1]
+        - param: P-100_R-213
+          in: [0]
+    datapoints:
+      - com_object: O-2-18_R-81
+        role: DR-11
+  - id: cooling-in-combined-mode-pwm
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [1]
+        - param: P-100_R-213
+          in: [1]
+    datapoints:
+      - com_object: O-2-18_R-82
+        role: DR-17
+  - id: cooling-in-combined-mode-two-point
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [1]
+        - param: P-100_R-213
+          in: [2]
+    datapoints:
+      - com_object: O-2-18_R-84
+        role: DR-17
+  - id: cooling-pwm
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [2]
+        - param: P-100_R-150
+          in: [1]
+    datapoints:
+      - com_object: O-2-18_R-68
+        role: DR-17
+  - id: cooling-two-point
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [2]
+        - param: P-100_R-150
+          in: [2]
+    datapoints:
+      - com_object: O-2-18_R-70
+        role: DR-17
+  - id: heating-continuous
+    block: XFB-ThermostatControl
+    function_types: [FT-9]
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1]
+        - param: P-83_R-126
+          in: [0]
+    datapoints:
+      - com_object: O-2-17_R-62
+        role: DR-11
+  - id: heating-cooling-shared-continuous
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [0]
+        - param: P-83_R-168
+          in: [0]
+    datapoints:
+      - com_object: O-2-17_R-73
+        role: DR-11
+  - id: heating-cooling-shared-pwm
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [0]
+        - param: P-83_R-168
+          in: [1]
+    datapoints:
+      - com_object: O-2-17_R-74
+        role: DR-17
+  - id: heating-cooling-shared-two-point
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [0]
+        - param: P-83_R-168
+          in: [2]
+    datapoints:
+      - com_object: O-2-17_R-76
+        role: DR-17
+  - id: heating-in-combined-mode-continuous
+    block: XFB-ThermostatControl
+    function_types: [FT-9]
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [1]
+        - param: P-83_R-198
+          in: [0]
+    datapoints:
+      - com_object: O-2-17_R-77
+        role: DR-11
+  - id: heating-in-combined-mode-pwm
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [1]
+        - param: P-83_R-198
+          in: [1]
+    datapoints:
+      - com_object: O-2-17_R-78
+        role: DR-17
+  - id: heating-in-combined-mode-two-point
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-109_R-165
+          in: [1]
+        - param: P-83_R-198
+          in: [2]
+    datapoints:
+      - com_object: O-2-17_R-80
+        role: DR-17
+  - id: heating-pwm
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1]
+        - param: P-83_R-126
+          in: [1]
+    datapoints:
+      - com_object: O-2-17_R-63
+        role: DR-17
+  - id: heating-two-point
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1]
+        - param: P-83_R-126
+          in: [2]
+    datapoints:
+      - com_object: O-2-17_R-65
+        role: DR-17
+  - id: heating-setpoints
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-2-7_R-10
+        role: DR-10
+  - id: select-operating-mode
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-2-22_R-12
+        role: DR-12
+  - id: effective-setpoint-1
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1, 3]
+        - param: P-38_R-43
+          in: [1]
+    datapoints:
+      - com_object: O-2-13_R-26
+        role: DR-10
+  - id: effective-setpoint-2
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [2]
+        - param: P-38_R-88
+          in: [1]
+    datapoints:
+      - com_object: O-2-13_R-44
+        role: DR-10
+  - id: operating-mode-status-1
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1, 3]
+        - param: P-45_R-53
+          in: [1]
+    datapoints:
+      - com_object: O-2-27_R-29
+        role: DR-12
+  - id: operating-mode-status-2
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [2]
+        - param: P-45_R-98
+          in: [1]
+    datapoints:
+      - com_object: O-2-27_R-47
+        role: DR-12
+  - id: window-contact
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1, 2, 3]
+        - param: P-77_R-120
+          in: [1]
+        - param: P-78_R-121
+          in: [0]
+    datapoints:
+      - com_object: O-2-34_R-60
+        role: DR-13
+  - id: room-temperature-input
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+    datapoints:
+      - com_object: O-2-1_R-1
+        role: DR-9
+  - id: secondary-operating-mode-status-1
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [1, 3]
+        - param: P-46_R-54
+          in: [1]
+    datapoints:
+      - com_object: O-2-28_R-31
+        role: DR-12
+  - id: secondary-operating-mode-status-2
+    block: XFB-ThermostatControl
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [2]
+        - param: P-46_R-99
+          in: [1]
+    datapoints:
+      - com_object: O-2-28_R-49
+        role: DR-12

@@ -1,0 +1,68 @@
+manufacturer: M-0083
+application_number: "0047"
+name: Glass room temperature controller
+variant: glass-room-controller
+versions:
+  - "12"
+includes:
+  - module: mdt/climate-legacy-room
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      controller-mode: P-558_R-558
+      cooling-output-type: P-391_R-391
+      cooling-continuous: O-10_R-258
+      combined-output-layout: P-415_R-415
+      cooling-in-combined-mode-output-type: P-391_R-505
+      cooling-in-combined-mode-continuous: O-10_R-271
+      cooling-in-combined-mode-pwm: O-10_R-272
+      cooling-in-combined-mode-two-point: O-10_R-273
+      cooling-pwm: O-10_R-259
+      cooling-two-point: O-10_R-260
+      heating-output-type: P-359_R-359
+      heating-continuous: O-8_R-254
+      heating-cooling-shared-output-type: P-359_R-417
+      heating-cooling-shared-continuous: O-8_R-263
+      heating-cooling-shared-pwm: O-8_R-264
+      heating-cooling-shared-two-point: O-8_R-265
+      heating-in-combined-mode-output-type: P-359_R-472
+      heating-in-combined-mode-continuous: O-8_R-267
+      heating-in-combined-mode-pwm: O-8_R-268
+      heating-in-combined-mode-two-point: O-8_R-269
+      heating-pwm: O-8_R-255
+      heating-two-point: O-8_R-256
+      heating-target: O-6_R-21
+      heating-current-target: O-29_R-93
+      cooling-target: O-6_R-22
+      cooling-current-target: O-29_R-94
+      heating-cooling-target: O-6_R-23
+      heating-cooling-current-target: O-29_R-95
+  - module: mdt/climate-temperature-input-10
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-temperature-source-10-2
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-ventilation-stage
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-button-light-switch
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      light-switch-gate-1: P-160_R-160
+      light-switch-gate-2: P-161_R-161
+      light-switch: O-61_R-64
+  - module: mdt/climate-button-dimming
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      dimming-gate-1: P-160_R-160
+      dimming-gate-2: P-161_R-161
+      dimming: O-61_R-65
+      dimming-secondary: O-62_R-115
+  - module: mdt/climate-legacy-panel-single-controls
+    instances: "1..1"
+    addressing: name_template

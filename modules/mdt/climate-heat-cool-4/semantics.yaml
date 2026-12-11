@@ -1,0 +1,47 @@
+# The application-level zone flag enables the module instance. Each ref follows its ETS mode branch.
+verification: inferred
+blocks:
+  - id: changeover-1
+    block: XFB-HvacUnit
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-15_R-15
+          in: [0]
+        - param: P-110_R-166
+          in: [1]
+    datapoints:
+      - com_object: O-2-39_R-72
+        role: XDR-HeatingCoolingSelection
+  - id: changeover-1-alternative-2
+    block: XFB-HvacUnit
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+        - param: P-15_R-15
+          in: [1]
+        - param: P-110_R-167
+          in: [1]
+    datapoints:
+      - com_object: O-2-39_R-72
+        role: XDR-HeatingCoolingSelection
+  - id: changeover-status-3
+    block: XFB-HvacUnit
+    channel: CH-1
+    when:
+      all:
+        - param: $zone-enabled
+          in: [1]
+        - param: P-13_R-13
+          in: [3]
+    datapoints:
+      - com_object: O-2-40_R-71
+        role: XDR-HeatingCoolingSelection

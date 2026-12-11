@@ -1,0 +1,45 @@
+manufacturer: M-0083
+application_number: "0041"
+name: Flush-mounted room temperature controller
+variant: room-controller-up
+versions:
+  - "14"
+includes:
+  - module: mdt/climate-legacy-room
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      controller-mode: P-558_R-558
+      cooling-output-type: P-589_R-589
+      cooling-continuous: O-10_R-40
+      combined-output-layout: P-634_R-634
+      cooling-in-combined-mode-output-type: P-589_R-590
+      cooling-in-combined-mode-continuous: O-10_R-43
+      cooling-in-combined-mode-pwm: O-10_R-44
+      cooling-in-combined-mode-two-point: O-10_R-45
+      cooling-pwm: O-10_R-41
+      cooling-two-point: O-10_R-42
+      heating-output-type: P-559_R-559
+      heating-continuous: O-8_R-27
+      heating-cooling-shared-output-type: P-559_R-560
+      heating-cooling-shared-continuous: O-8_R-30
+      heating-cooling-shared-pwm: O-8_R-31
+      heating-cooling-shared-two-point: O-8_R-32
+      heating-in-combined-mode-output-type: P-559_R-561
+      heating-in-combined-mode-continuous: O-8_R-33
+      heating-in-combined-mode-pwm: O-8_R-34
+      heating-in-combined-mode-two-point: O-8_R-35
+      heating-pwm: O-8_R-28
+      heating-two-point: O-8_R-29
+      heating-target: O-6_R-21
+      heating-current-target: O-29_R-93
+      cooling-target: O-6_R-22
+      cooling-current-target: O-29_R-94
+      heating-cooling-target: O-6_R-23
+      heating-cooling-current-target: O-29_R-95
+  - module: mdt/climate-temperature-source-3
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-temperature-input-10
+    instances: "1..1"
+    addressing: name_template

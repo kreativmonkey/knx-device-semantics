@@ -1,0 +1,45 @@
+manufacturer: M-0083
+application_number: "0044"
+name: Room temperature controller with local dial
+variant: room-controller-dial
+versions:
+  - "14"
+includes:
+  - module: mdt/climate-legacy-room
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      controller-mode: P-27_R-27
+      cooling-output-type: P-104_R-104
+      cooling-continuous: O-10_R-147
+      combined-output-layout: P-118_R-118
+      cooling-in-combined-mode-output-type: P-104_R-170
+      cooling-in-combined-mode-continuous: O-10_R-160
+      cooling-in-combined-mode-pwm: O-10_R-161
+      cooling-in-combined-mode-two-point: O-10_R-162
+      cooling-pwm: O-10_R-148
+      cooling-two-point: O-10_R-149
+      heating-output-type: P-86_R-86
+      heating-continuous: O-8_R-143
+      heating-cooling-shared-output-type: P-86_R-120
+      heating-cooling-shared-continuous: O-8_R-152
+      heating-cooling-shared-pwm: O-8_R-153
+      heating-cooling-shared-two-point: O-8_R-154
+      heating-in-combined-mode-output-type: P-86_R-151
+      heating-in-combined-mode-continuous: O-8_R-156
+      heating-in-combined-mode-pwm: O-8_R-157
+      heating-in-combined-mode-two-point: O-8_R-158
+      heating-pwm: O-8_R-144
+      heating-two-point: O-8_R-145
+      heating-target: O-6_R-102
+      heating-current-target: O-29_R-103
+      cooling-target: O-6_R-115
+      cooling-current-target: O-29_R-116
+      heating-cooling-target: O-6_R-128
+      heating-cooling-current-target: O-29_R-129
+  - module: mdt/climate-temperature-input-10
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/climate-room-temperature
+    instances: "1..1"
+    addressing: name_template

@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: stage-status-1
+    block: XFB-HvacUnit
+    channel: CH-1
+    when:
+      all:
+        - param: $stage-status-1-enable
+          in: [1, 2, 3, 4]
+    datapoints:
+      - com_object: $stage-status-1
+        role: XDR-ActiveFanStage

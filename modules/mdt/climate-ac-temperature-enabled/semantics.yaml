@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: return-temperature
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-319_R-349
+          in: [1]
+    datapoints:
+      - com_object: O-102_R-138
+        role: DR-9

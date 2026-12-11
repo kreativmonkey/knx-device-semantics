@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: room-temperature-input
+    block: XFB-ThermostatControl
+    channel: CH-0
+    when:
+      all:
+        - param: $room-temperature-input-enable
+          in: [1]
+    datapoints:
+      - com_object: $room-temperature-input
+        role: DR-9

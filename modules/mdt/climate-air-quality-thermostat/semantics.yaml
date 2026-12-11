@@ -1,0 +1,267 @@
+# ETS selects separate refs for continuous PI, PWM and two-point demand.
+verification: inferred
+blocks:
+  - id: cooling-continuous
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [2]
+        - param: P-213_R-465
+          in: [0]
+    datapoints:
+      - com_object: O-72_R-156
+        role: DR-11
+  - id: cooling-in-combined-mode-continuous
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [1]
+        - param: P-213_R-528
+          in: [0]
+    datapoints:
+      - com_object: O-72_R-170
+        role: DR-11
+  - id: cooling-in-combined-mode-pwm
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [1]
+        - param: P-213_R-528
+          in: [1]
+    datapoints:
+      - com_object: O-72_R-171
+        role: DR-17
+  - id: cooling-in-combined-mode-two-point
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [1]
+        - param: P-213_R-528
+          in: [2]
+    datapoints:
+      - com_object: O-72_R-173
+        role: DR-17
+  - id: cooling-pwm
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [2]
+        - param: P-213_R-465
+          in: [1]
+    datapoints:
+      - com_object: O-72_R-157
+        role: DR-17
+  - id: cooling-two-point
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [2]
+        - param: P-213_R-465
+          in: [2]
+    datapoints:
+      - com_object: O-72_R-159
+        role: DR-17
+  - id: heating-continuous
+    block: XFB-ThermostatControl
+    function_types: [FT-9]
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1]
+        - param: P-199_R-444
+          in: [0]
+    datapoints:
+      - com_object: O-71_R-151
+        role: DR-11
+  - id: heating-cooling-shared-continuous
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [0]
+        - param: P-199_R-483
+          in: [0]
+    datapoints:
+      - com_object: O-71_R-162
+        role: DR-11
+  - id: heating-cooling-shared-pwm
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [0]
+        - param: P-199_R-483
+          in: [1]
+    datapoints:
+      - com_object: O-71_R-163
+        role: DR-17
+  - id: heating-cooling-shared-two-point
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [0]
+        - param: P-199_R-483
+          in: [2]
+    datapoints:
+      - com_object: O-71_R-165
+        role: DR-17
+  - id: heating-in-combined-mode-continuous
+    block: XFB-ThermostatControl
+    function_types: [FT-9]
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [1]
+        - param: P-199_R-512
+          in: [0]
+    datapoints:
+      - com_object: O-71_R-166
+        role: DR-11
+  - id: heating-in-combined-mode-pwm
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [1]
+        - param: P-199_R-512
+          in: [1]
+    datapoints:
+      - com_object: O-71_R-167
+        role: DR-17
+  - id: heating-in-combined-mode-two-point
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [3]
+        - param: P-120_R-480
+          in: [1]
+        - param: P-199_R-512
+          in: [2]
+    datapoints:
+      - com_object: O-71_R-169
+        role: DR-17
+  - id: heating-pwm
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1]
+        - param: P-199_R-444
+          in: [1]
+    datapoints:
+      - com_object: O-71_R-152
+        role: DR-17
+  - id: heating-two-point
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1]
+        - param: P-199_R-444
+          in: [2]
+    datapoints:
+      - com_object: O-71_R-154
+        role: DR-17
+  - id: heating-setpoints
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-61_R-97
+        role: DR-10
+  - id: select-operating-mode
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: O-76_R-99
+        role: DR-12
+  - id: effective-setpoint-1
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1, 3]
+        - param: P-140_R-301
+          in: [1]
+    datapoints:
+      - com_object: O-67_R-117
+        role: DR-10
+  - id: effective-setpoint-2
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [2]
+        - param: P-140_R-350
+          in: [1]
+    datapoints:
+      - com_object: O-67_R-135
+        role: DR-10
+  - id: operating-mode-status-1
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1, 3]
+        - param: P-121_R-316
+          in: [1]
+    datapoints:
+      - com_object: O-81_R-120
+        role: DR-12
+  - id: operating-mode-status-2
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [2]
+        - param: P-121_R-360
+          in: [1]
+    datapoints:
+      - com_object: O-81_R-138
+        role: DR-12
+  - id: window-contact
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: UP-177_R-272
+          in: [1, 2, 3]
+        - param: P-170_R-380
+          in: [1]
+        - param: P-171_R-381
+          in: [0]
+    datapoints:
+      - com_object: O-88_R-105
+        role: DR-13

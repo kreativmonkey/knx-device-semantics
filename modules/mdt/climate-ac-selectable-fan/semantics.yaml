@@ -1,0 +1,87 @@
+# The ETS settings select the ref for the fan representation or mode encoding.
+verification: inferred
+blocks:
+  - id: fan-scaling-2-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-9_R-9
+          in: [1]
+        - param: P-75_R-75
+          in: [2]
+    datapoints:
+      - com_object: O-10_R-37
+        role: XDR-FanSpeedCommand
+      - com_object: O-56_R-25
+        role: XDR-ActiveFanSpeed
+  - id: fan-scaling-3-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-9_R-9
+          in: [1]
+        - param: P-75_R-75
+          in: [3]
+    datapoints:
+      - com_object: O-10_R-22
+        role: XDR-FanSpeedCommand
+      - com_object: O-56_R-51
+        role: XDR-ActiveFanSpeed
+  - id: fan-scaling-4-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-9_R-9
+          in: [1]
+        - param: P-75_R-75
+          in: [4]
+    datapoints:
+      - com_object: O-10_R-36
+        role: XDR-FanSpeedCommand
+      - com_object: O-56_R-44
+        role: XDR-ActiveFanSpeed
+  - id: fan-stage-2-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-9_R-9
+          in: [1]
+        - param: P-75_R-75
+          in: [2]
+    datapoints:
+      - com_object: O-9_R-38
+        role: XDR-FanStageCommand
+      - com_object: O-55_R-103
+        role: XDR-ActiveFanStage
+  - id: fan-stage-3-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-9_R-9
+          in: [1]
+        - param: P-75_R-75
+          in: [3]
+    datapoints:
+      - com_object: O-9_R-34
+        role: XDR-FanStageCommand
+      - com_object: O-55_R-41
+        role: XDR-ActiveFanStage
+  - id: fan-stage-4-speeds
+    block: XFB-HvacUnit
+    channel: CH-0
+    when:
+      all:
+        - param: P-9_R-9
+          in: [1]
+        - param: P-75_R-75
+          in: [4]
+    datapoints:
+      - com_object: O-9_R-128
+        role: XDR-FanStageCommand
+      - com_object: O-55_R-160
+        role: XDR-ActiveFanStage
