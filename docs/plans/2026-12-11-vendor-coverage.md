@@ -1,283 +1,185 @@
-# KNX manufacturer coverage for private homes
+# Curated KNX coverage for private homes
 
-Research snapshot for 11 December 2026. Start with **Gira, JUNG, ABB / Busch-Jaeger
-and Theben**, subject to clearing the source terms below. Pilot a wall control,
-a switch or blind actuator, and a heating or presence device before expanding
-each family. Gira is the first choice because it combines the strongest adoption
-evidence after MDT with an existing [DALI mapping] and public per-product files.
-Theben gives the first batch a full-database candidate and adds heating, shading,
-and sensing. Hager / Berker ranks high on demand and has an explicit license
-restriction on the proposed workflow.
+Start with Gira, JUNG, ABB / Busch-Jaeger and Theben. Batch A covers common wall
+controls, room controls, lighting, shading, floor heating, presence and weather.
+Batch B covers specialist products. Each row selects one order number and one
+application version. New coverage grows through [contributions from device owners](../../CONTRIBUTING.md#add-your-own-device). Download the individual product
+file for the selected order number and keep it local. Publish only the referenced
+subset fingerprint alongside the original semantic mappings.
 
-## Evidence and counting
+## How to read the shortlist
 
-- The [1Home project study] analyzed more than 10,000 anonymized ETS files from
-  1Home Bridge users worldwide. The percentages below are its published
-  manufacturer figures. The sample skews toward installations using 1Home and
-  includes installed generations. There is no DACH residential market-share
-  denominator. The separate [1Home wall-control survey] reports Gira at 20% and
-  JUNG at 10% among its respondents, which gives JUNG a higher residential
-  priority than the global brand figures alone suggest.
-- Read the [KnowNX residential selection guide], the [KNX Germany member list],
-  KNX Association's [Munich home case study], the [Swiss KNX directory], and
-  selected discussions on KNX-User-Forum, Home Assistant, and OpenKNX-related
-  topics. The [KNX-User-Forum presence discussion] compares Steinel and B.E.G.
-  The [OpenKNX presence documentation] links its release thread, and the
-  [Austrian presence thread] compares the OpenKNX device with Steinel. Search
-  indexing on the forums was uneven. These threads support product-family
-  selection. The ordering among specialists has low confidence.
-- **Index** counts distinct application numbers in the owner's 25 November
-  2026 alternative-catalog snapshot, taking the greatest hexadecimal version
-  per manufacturer ID and application number. **KNXprod** counts those numbers
-  for which at least one entry at that latest version is explicitly indexed as
-  `.knxprod`. A number can have multiple builds or serve different products in
-  different versions. Keep co-branded manufacturer IDs distinct. The count is
-  a starting inventory, with legacy and commercial entries present.
-- **Current check** counts latest-index numbers with an order-number or product
-  family match in the cited current listing or sampled product pages. PDF
-  matches are candidates after normalizing SKU spacing and punctuation. A
-  product match alone cannot establish that its indexed version is the one
-  offered today. A partial list, unmatched SKU, or omitted application number
-  leaves current status open. The table flags archive and discontinued examples
-  where identified. The complete current application counts remain unknown
-  because the public product lists do not cross-reference every SKU to an ETS
-  application number and build. Product data introduced after the snapshot can
-  also be missing.
-- **Blocked** means a required sign-in or a public clause that conflicts with
-  the planned acquisition or publication. **Unclear** means the available terms
-  leave that route or the reuse of the proposed fields unresolved. **OK** would
-  require a clear basis for both acquisition and the proposed publication.
-  No route reviewed here reached that threshold. Where no ETS-specific use
-  clause was public, the table quotes the best available notice or the vendor's
-  statement of the source's intended use. The access findings describe public
-  pages and their links. No ETS payload was requested, so a last-step prompt
-  or a package-specific license could still surface.
+- **Relevance** describes an installed example, a family in the 1Home sample, or
+  a residential use documented by the manufacturer. The 1Home project study
+  samples its own customers worldwide. It supplies evidence for product families
+  without establishing sales ranks for individual current DACH SKUs. [Project study](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=3) · [Wall-control survey](https://www.1home.io/blog/best-push-buttons-for-your-new-smart-home-survey-results/).
+- **Version** is the highest indexed version attributable to that product/application
+  in the local alternative-catalog snapshot of 25 November 2026. Applications and
+  versions are hexadecimal. Model families, order-number patterns and distinct
+  hardware revisions can share an application number. Check the full identity and
+  version in the official file before creating a catalog entry. Where a product
+  page lists several downloads, choose the named product or family file.
+- **Access** was checked on public download pages. The eight pilot vendors remain
+  unclear for reuse under the prior source and terms review. Confirm the basis
+  for local parsing and publication before integrating their data.
+- **Publication** depends on the referenced-subset fingerprint tooling documented
+  in the [contribution guide](../../CONTRIBUTING.md#add-your-own-device). The
+  assessment covers individual programs and versions. Raw product files and
+  manufacturer text stay out of Git.
 
-## Priorities
+## Batch A
 
-| Rank and manufacturer | Residential evidence and relevant lines | Index / KNXprod and current check | Official ETS source and access | Terms and recommended batch |
-| --- | --- | --- | --- | --- |
-| **1. Gira** · `0008` | 17.8% in the 1Home project study. G1 is installed on every floor in the Munich case. Tastsensor 3 is common in existing homes. Start with **System 55 Tastsensor 4**, switching/blind and heating actuators, Mini presence, DALI Gateway Colour, G1 and X1. [Current KNX range] · [Munich case] · [HA Gira thread] | **450 / 388**. 76 numbers matched against the Swiss assortment. The per-product download list also carries Tastsensor 2 and InfoTerminal Touch as legacy ETS2/3 entries. [Assortment] · [Product files] | [Gira ETS download hub] links a complete **ETS4** database and public individual archives, including modern ETS5/6 applications. A current complete ETS5/6 mirror was not identified. | **Unclear.** “Alle Rechte vorbehalten.” The AppShop terms address a separate account-based channel. The public per-product ETS route has no explicit grant for the extracted fields. **A.** [Gira imprint] · [AppShop terms] |
-| **2. JUNG** · `0004` | 8.7% in the project study and 10% in the wall-control survey. Start with **F 40 and F 50** rockers and controllers in A, AS, CD and LS, **F 10**, **LS TOUCH**, switching/blind actuators, heating and Mini presence. [JUNG KNX catalogue] · [Wall-control survey] | **468 / 393**. Current range confirms F 10, F 40, F 50 and LS TOUCH. One F 50 compact room-controller number matched by model family. Full subtotal unverified. The catalogue exposes a separate discontinued-products section. [Current manual sensors] · [F 50 compact room controller] · [Discontinued products] | Public [KNX 2900 page] exposes full ETS5 and older mixed-version databases. Individual files live on the product download pages. | **Unclear.** “Datenbank ETS5” labels the public file. The imprint and sales terms give no ETS extraction or publication grant for this route. **A.** [KNX 2900 page] · [JUNG imprint] · [JUNG sales terms] |
-| **3. ABB / Busch-Jaeger** · `0002` / `0007` | 7.4% ABB and 4.9% Busch-Jaeger in the project study. **SA/S Combi and Standard**, **JRA/S** blinds and **VAA/S** heating have residential uses. For walls and panels, prioritize **Busch-Tenton**, **SmartTouch** and **IQTouch**. [ABB i-bus range] · [Busch residential panel launch] · [HA Powernet thread] | ABB **554 / 509**, Busch-Jaeger **417 / 351**. Current ABB energy-switch SKU `2CDG110272R0011` matches one application. The SmartTouch 7/10 family shares application number `6136` across brands and generations, so the latest row alone cannot inventory both. Busch `6136/100 C-102` is listed in its archive. [ABB 2026 price list] · [Busch SmartTouch 7] · [Busch archive example] | [Busch software] links the complete **ETS5 Applications Busch-Installationsbus KNX** package via ABB and has archived full databases. [ABB support] points to the ABB and Busch per-product catalogues. No separate current complete ABB i-bus package verified. Public pages, with some device-specific DCA or plug-in requirements. | **Unclear.** ABB's general site terms prohibit automation that “sends more requests to our servers than a human can reasonably produce.” The clause is rate-based and expressly scoped to `www.abb.com`. Confirm terms for ABB Library, the Busch archive and the underlying ETS payload. **A.** [ABB site terms] · [Busch imprint] |
-| **4. Hager / Berker** · `0009` / `0006` | 6.5% Hager and 5.0% Berker in the project study. **TXA/TXM** switch and blind, heating, **Berker B./K./Q.** KNX buttons and room controls, domovea where it exposes KNX functions. [Hager actuators] · [Berker sensors] · [HA domovea thread] | Hager **536 / 492**, Berker **453 / 378**. Spot checks match Hager's **TXA608D** to one number and Berker's **756627xx** to one. The support archive separates older Hager and Berker packages, including the old Berker ETS3 database. [Hager product] · [Berker product] · [Hager archive] | Public [complete ETS5 database] labeled catalogue program from May 2021, with [per-product sources] and a historical archive. | **Blocked.** “die Produktdatenbank oder Applikationssoftware in einem nicht von der KNX anerkannten Software-Werkzeug zu verwenden” is explicitly prohibited by §2. The standalone parser needs a separate permission route. **Hold.** [Database license] |
-| **5. Schneider Electric / Merten** · `0064` / `000C` | 4.7% Schneider and 5.1% Merten in the project study. Prioritize **System M/System Design KNX** buttons, Multi-Touch Pro, **SpaceLogic KNX** switching/blind and heating, and installed ARGUS presence/motion. [Merten KNX range] · [Project study by category] | Schneider **188 / 149**, Merten **442 / 228**. 37 and 16 numbers respectively had SKU hits in the 2026 Merten catalogue. The ARGUS generations in the project study need SKU-specific lifecycle checks against that catalogue. [Merten 2026 catalogue] | Public `.knxprod` listings [by part number on se.com]. Schneider's [support note] directs readers to product pages. No current DACH complete database verified. | **Blocked on se.com.** §4 permits consultation only within its stated license and says “keinerlei Reproduktionen dieser Website oder eines Teils davon oder ihres Inhalts auf jeglichen Medien vorzunehmen” without permission, outside the stated private exception. This conflicts with republishing downloaded KO names. A product-specific grant or alternative manufacturer-approved route would resolve this. **Hold.** [German site terms] |
-| **6. Zennio** · `0071` | 6.7% in the project study, with EyeZen and MAXinBOX in category rankings. **MAXinBOX/MINiBOX**, **ALLinBOX**, **Tecla and Z35/Z50**, **QUAD**, **EyeZen** and heat/cool controls are relevant in homes. [Current multifunction actuators] · [HA home installation] | **311 / 309**. Six current examples match across MAXinBOX 24 v2, 16 v4, 8 v4, 66 v3 and 1212, and MINiBOX 40 v3. Zennio labels the original QUAD discontinued and points to its replacement. [Current actuator list] · [QUAD lifecycle] | Public [application-program repository] and per-product ETS tabs with old versions. A single complete archive was not identified. | **Blocked for automation.** The site prohibits “Employing automated data extraction tools (scraping, bots) without prior express written authorization.” It also restricts transformation of protected site content. **Hold.** [Legal notice §2] |
-| **7. Theben** · `0048` | 1.9% in the project study. **MIX2/FIX**, **iON**, field-mounted **DU/JU/HM**, **theRonda/theMura**, **Meteodata** and room climate cover common home needs. Separate the ETS S-Mode range from LUXORliving-only products. [Theben KNX range] · [HA Theben RF thread] | **215 / 192**. 119 numbers had SKU hits in the manufacturer's 2026 Spanish catalogue, a regional cross-check. The German range confirms the pilot families. Off-list older products remain unclassified. [Theben 2026 catalogue] · [German KNX range] | Public **KNXprod-KNX Database (All Products)** on the [training case page], plus product-specific files. Its separate link to acquire an ETS license concerns commissioning. | **Unclear.** The listing says “KNXprod-KNX Database (All Products)”. The linked sales terms address supply and warranties. No ETS download-specific grant for the proposed fields was found. **A.** [Training case page] · [Theben sales terms] |
-| **8. Siemens** · `0001` | 3.1% in the project study. Focus residential **GAMMA** N 53x switch, blind, dimmer, flush switch/binary inputs and room units. Desigo, commercial building management and regional HVAC ranges are outside this batch. [GAMMA 2026 catalogue] | **394 / 367**. Three N 53x switching application numbers match the current 4-, 8- and 12-output families. Historical instabus SKUs such as `5WG1 522-1AB02` occur in the old ETS3 listing and need separate lifecycle checks. [N 53x manual] · [Historical listing] | Public [2023 complete GAMMA databases] and [per-product search], with older ETS exports. The bulk page identifies its publication year, so check the product search for newer changes. | **Blocked.** The linked Siemens terms forbid “Text- oder Data-Mining zu betreiben” and expressly include automated scraping and data extraction from Digital Services. They also limit use and separation of parts of software. **Hold.** [GAMMA download footer] · [Siemens terms §4 and §6] |
-| **9. Feller** · `001E` | 2.1% in the project study. Switzerland priority for **EDIZIO/Design KNX**, RGB Secure buttons, room controls, installed **pirios KNX** and switch/blind actuators. Feller is in the Swiss KNX directory and describes residential accessibility projects. [Swiss directory] · [Feller KNX range] · [RGB Secure] | **156 / 83**. The official 2026 price list confirms current ranges. Two DALI numbers match `36163-01-A.REG` and `36163-02-A.REG` in Feller's system documentation and product records. Keep old pirios generations separate pending exact order-number and availability checks. [Feller price list] · [Feller DALI product records] | Official [Download Center] and ETS Online Catalogue per the [Feller KNX system documentation, p. 94]. The public web catalogue is JavaScript-driven. A current full archive and the final link's access conditions were not verified. | **Blocked on the Feller website route.** §4 says “keinerlei Reproduktionen dieser Website oder eines Teils davon oder ihres Inhalts auf jeglichen Medien vorzunehmen” without permission outside the stated private exception. This conflicts with publishing copied names. The ETS Online Catalogue route has separate terms to check. **Hold.** [Feller imprint and website terms] |
-| **10. Elsner Elektronik** · `00C9` | Specialist with several products in the residential weather survey. Start with **Windancer**, **Suntracer** residential models, **P04/P03** installed weather sensors and **Cala/eTR** indoor climate. Windancer 2.0 already advertises Smart Linking and semantic assignments. Inspect those before adding fallback mappings. [Weather survey] · [Windancer residential use] | **202 / 194**. 65 numbers had SKU hits in the November 2026 price list. The price list carries some P03 items as replacements. Treat them as support cases where the listed SKU is a spare. [Elsner price list] | Public individual catalogue pages provide product documents and downloads. Elsner describes the ETS file on the **Downloads** tab in the [Windancer commissioning manual, p. 10]. The [service hub] also offers price and product-marketing files. No whole ETS database verified. | **Unclear.** “© 2026 Elsner Elektronik GmbH” is the public notice. The sales terms reserve rights in supplied materials and the service hub's image-use guidance covers images. The ETS metadata reuse terms remain unclear. **B.** [Service hub] · [Elsner sales terms] |
-| **11. Steinel** · `008E` | Residential specialist for discreet ceiling sensors and outdoor detection. **IR Quattro MICRO**, **True Presence** and **sensIQ/iHF**. The Austrian home-building forum discusses True Presence alongside OpenKNX presence modules. [Austrian presence thread] · [Steinel KNX range] | **54 / 54**. Two IR Quattro MICRO / True Presence numbers matched the current product examples, and the same True Presence EAN is listed for another indexed number. Recheck old Gen 3000/Control PRO separately. [IR Quattro MICRO] · [True Presence] | Public [KNX software portal] by EAN or product name. Its selection UI can package multiple files. Individual product pages list downloads. No published full ETS archive verified. | **Unclear.** The imprint states “© Copyright”. The product page and download portal give no express ETS metadata reuse terms. **B.** [Steinel imprint] |
-| **12. B.E.G.** · `00C8` | Added because **PD11-DX** appears in the 1Home occupancy ranking and small ceiling sensors matter in private rooms. Prioritize **PD11 Flat**, PD2 and corresponding KNX Secure detectors where the housing or detection area suits homes. [Project study, occupancy] · [PD11] | **51 / 46**. 24 numbers had SKU hits in the 2026 catalogue. Older PD11 generation files remain public, including an ETS3/4 entry. Verify current-versus-legacy SKUs separately. [2026 product catalogue] · [PD11] | Public product pages have a **KNX Produktdatenbank** download, with an additional [media center] and ETS descriptions. No complete public database verified. | **Unclear.** PD11 says “Die Produktdatenbank zum Importieren in die ETS-Datenbank kann von der B.E.G.-Homepage heruntergeladen werden.” The statement covers ETS import and gives no reuse grant. **B.** [PD11 download notice] · [B.E.G. imprint] |
-| **13. Weinzierl** · `00C5` | Specialist for **IP Interface 731/732 and secure successors**, IP routers, USB sticks and TP/RF couplers. The 731 appears in separate HA setup and troubleshooting threads. Include compact **KNX IO** only where application semantics exist. [HA 731 setup] · [HA Weinzierl troubleshooting] · [Weinzierl range] | **87 / 84**. 57 numbers had SKU or model hits in the product catalogue. Reconcile catalogue model 731 and newer secure models individually. A listed predecessor or retained download alone gives no retirement date. [Device catalogue] | Public [download matrix] offers per-device ETS data, also linked from product pages. Site navigation has a separate login and the ETS links are visible on the public page. No full database verified. | **Unclear.** “Copyright © 2026 Weinzierl Engineering GmbH.” The public download page gives no extraction or redistribution grant. **B.** [Weinzierl imprint] |
-| **14. Enertex** · `00A6` | Smaller DACH specialist for **KNX SmartMeter²**, **960³** supplies, **IP Secure** interfaces, **LED Dimmsequenzer** and **ViTa**. An Austrian home-build thread specifies Enertex 1173 and 1168. [Enertex range] · [Austrian component thread] | **19 / 19**. At least 12 numbers match current download or product-list SKUs. The vendor archives SynOhr, 960 v1/v2 and early IP products. Exclude old 960 `0003` from the current count even though the next generation shares its base order number. [Current downloads] · [Enertex archive] | Public [per-product ETS downloads] and an archive. No full database or account requirement shown. | **Unclear.** The current download page describes the file as “ETS Applikation”. The public source lists ETS packages and version notes, with no reuse grant for the extracted fields. **C.** [Download notes] · [Enertex legal contact page] |
-| **15. Lingg & Janke** · `00E1` | Smaller specialist for **Exclusiv 55** switches, secure relay/blind and push-button interfaces, and **Smart Metering** for electricity, water and heat. Direct residential adoption evidence is sparse compared with Gira/JUNG. [Current products] · [Specialist distributor] | **52 / 49**. 27 numbers had SKU hits against the 2026 price list. Verify older quick/eco+ and standard products individually against the current Secure portfolio. [2026 price list] | Public [Lingg & Janke ETS downloads], with separate Secure, standard, quick/eco+ and Smart Metering listings. The standard listing offers individual device files. No complete current archive verified. | **Unclear.** The legacy KNX Quick imprint limits “Verwertung außerhalb der Grenzen des Urheberrechtes” without written consent. Its scope is the Quick site and it supplies no permission for the main ETS download route. **C.** [Quick imprint] · [Main imprint] |
-| **16. Basalte** · `0081` | Premium residential specialist. Added because the wall-control survey names **Sentido** and two **Auro** variants occur in the project study's motion ranking. **Deseo** and **Fibonacci** are part of the same high-end wall-control segment. [Wall-control survey] · [Project study by category] · [Austrian distributor] | **8 / 6**. Auro and Sentido SKUs have current listing evidence, with older variants in the index. Current application subtotal unverified across generations. [Sentido registry] · [Deseo range] | [Basalte World] is the identified manufacturer route for professional resources. The [Auro manual] is public. Current ETS application files were not verified on the public product pages. | **Blocked on the professional portal.** “Log in to discover basalte.world.” The sales terms separately cover webshop accounts. An ungated first-party ETS payload and permission for publication remain unverified. **Hold.** [Basalte World] · [Basalte sales terms §5] |
-| **17. Interra** · `0107` | Added because **ITR415** appears in the project study's occupancy ranking and Interra has an Austrian catalogue. The **ITR415 presence** and **iSwitch** controls have residential uses. [Project study, occupancy] · [KNX registry] · [Austrian catalogue] | **64 / 59**. One ITR415 family match confirmed against the current registry and range. Current and retired actuator/SKU totals remain open. [Current sensor range] | The official [all-ETS database page] points to a Google Drive folder. [Product documentation] and product pages also provide individual ETS software. The folder listing was readable without signing in and displayed individual `.knxprod` files. | **Unclear.** “Alle Rechte vorbehalten.” The Austrian imprint reserves rights and the global product documentation page does not specify extraction or reuse rights. **Later.** [Interra Austrian imprint] |
-| **18. Insta** · `000A` | Its [OEM portfolio] covers residential switch, blind, dimming, heating, DALI and button interfaces under customers' labels. Prioritize the retail brand and its native application identity where customers encounter the device. | **86 / 60**. 13 numbers have references matching the current OEM listing, including one indexed placeholder. Insta lists earlier DMX and DALI gateways in its explicit product archive. A match does not establish a public source under `000A`. [OEM catalogue] · [Insta archive] | [Insta downloads] offers selected archived software and [current OEM pages] list product references. No comprehensive public current `000A` package verified. Seek a direct manufacturer source for current Insta-ID applications. | **Blocked for publishing website-derived content.** “Vervielfältigung in jeglicher Art und Form ist ohne unser ausdrückliches und schriftliches Einverständnis nicht gestattet.” Current payload access is unresolved. **Hold.** [Insta imprint] |
+### Gira
 
-Percentages in the table come from the [1Home project study]. The inventory groups
-retail brands for planning while retaining distinct identities for ETS matching.
-It excludes separately indexed ABB Elettrocondutture (`000E`, 17), ABB Schweiz
-CMC (`001D`, 32), ABB Xiamen (`0225`, 1), Siemens HK/China (`00CA`, 2),
-Siemens HVAC (`00FD`, 96) and Schneider Electric MG (`00F9`, 109) from the
-DACH private-home batch totals.
+ETS manufacturer `M-0008`.
 
-## Batches and expected reuse
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wall control | Tastsensor 4.55 Komfort, 2-gang | `5046 00` | `1182` | `22` | System 55 wall control for lights, shading and scenes. Gira is the strongest wall-control brand in the 1Home survey after MDT. [Source](https://www.1home.io/blog/best-push-buttons-for-your-new-smart-home-survey-results/) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/504600) |
+| Room panel | G1 XS, PoE version | `2073 12` | `F020` | `30` | The Munich home uses G1 panels on every floor. The XS is the selected current panel variant. [Source](https://knx.org/de/node/101097) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/207312) |
+| Switch actuator | Standard 16-fold switch / 8-fold blind actuator | `5028 00` | `20DB` | `26` | The installed-project sample ranks Gira's earlier 16/8 combination. Start with the current standard cabinet model. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=7) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/502800) |
+| Blind actuator | Flush-mounted 2-fold switch / 1-fold blind actuator | `5062 00` | `20DE` | `22` | One shutter and local binary inputs suit a single-room retrofit. Gira flush-mounted blind actuators appear in the installed-project sample. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=7) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/506200) |
+| Dimmer | 4-fold Comfort dimming actuator | `2025 00` | `3030` | `23` | Central dimming for four independently wired lighting circuits in the Gira home range. [Source](https://partner.gira.de/systeme/knx-system/details.html) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/202500) |
+| Heating actuator | 6-fold heating actuator with controller | `2139 00` | `20E0` | `22` | Six independent valve outputs cover a residential underfloor heating manifold. [Source](https://katalog.gira.de/de-DE/datenblatt/213900) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/213900) |
+| Presence detector | Mini Comfort, white | `2222 530` | `A01A` | `23` | The Mini Comfort family ranks in the installed occupancy sample. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=8) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/2222530) |
+| Weather station | Weather Station Plus | `2074 00` | `B00D` | `30` | The exact Plus model appears in the residential weather station survey. [Source](https://www.1home.io/blog/knx-weather-station-survey-results/) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/207400) |
+| DALI gateway | DALI Gateway Colour, 1-fold | `2111 00` | `C031` | `22` | Single-line lighting gateway for a home with DALI dimming or colour. The repository already maps the two-line sibling. [Source](https://partner.gira.de/systeme/knx-system/details.html) | [Product downloads](https://katalog.gira.de/de-DE/datenblatt/211100) |
+| Installed predecessor | Tastsensor 3 Komfort, 3-gang | `5133 00` | `10D7` | `11` | The 3-gang Comfort model ranks in the installed wall-control sample. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=4) | [Legacy .vd4](https://katalog.gira.de/de-DE/datenblatt/513300) |
 
-Start the ten vendors below in three batches as their download and publication
-terms clear. Each batch starts with one current product per family and a known
-installed predecessor where availability and rights allow. Focus on the normal
-switch, blind, dimming, heating and input modes first. Confirm the native ref,
-selector and parameter domain against each ETS generation. The [MDT plan]
-documents the applicable pilot and archive workflow.
+The existing [Gira DALI module](../../modules/gira/dali-output/module.yaml)
+supports the two-line sibling. Use it as a template after checking the one-line
+application's refs. The Tastsensor 3 download is a legacy `.vd4`. Its listed
+version came from indexed ETS data. Integration depends on an owner-provided
+current-tool-compatible source.
 
-| Batch | Manufacturer | Expected pilot families and reuse candidates |
-| --- | --- | --- |
-| **A** | Gira | Tastsensor 4 and installed Tastsensor 3, switch/blind combination actuators, heating and DALI Colour. Reuse `input.light-switch`, `input.light-dim`, `input.blind`, and `actuator.switch` / `actuator.blind`. Use `mdt/switch-paired`, `mdt/blind-flat` and `mdt/heating-valve` as layout templates. Check the existing `gira/dali-output` bindings before expanding DALI coverage. |
-| **A** | JUNG | F 40/F 50 and F 10, LS TOUCH, switch/blind actuators and floor heating. Compare against Gira and the MDT `button-55-key`, `button-55-rocker` and `heating-valve` layouts. Reuse the switch, dim, blind and heat/cool library profiles by behavior. |
-| **A** | ABB / Busch-Jaeger | SA/S Combi and Standard, JRA/S, Tenton and SmartTouch. Reuse `actuator.switch`, `actuator.blind` and the input profiles. Compare `mdt/switch`, `mdt/blind`, `mdt/button-climate` and MDT's DALI guard patterns against ABB/BJE's own layouts. Review energy sensing separately on supported relays. |
-| **A** | Theben | MIX2/FIX switch, blind, dim and heating, iON controls and theRonda/theMura occupancy. Compare `mdt/switch`, `mdt/blind`, `mdt/heating-valve` and `mdt/presence-occupancy` with native module layouts. Reuse `actuator.dim`, both actuator heating profiles and `sensor.occupancy` where DPTs and modes fit. |
-| **B** | Elsner | Windancer, Suntracer and Cala/eTR. Model legacy weather variants only after confirming native semantics on current releases. Compare `mdt/weather-facade-station`, `mdt/weather-rain` and MDT climate modules. Reuse wind speed, wind alarm, rain, outdoor temperature/illuminance and room-climate library profiles. |
-| **B** | Steinel | IR Quattro MICRO, True Presence and residential outdoor movement. Compare `mdt/presence-occupancy`, `mdt/presence-illuminance` and MDT constant-light modules. Reuse `sensor.occupancy` and `sensor.illuminance`. Confirm occupancy versus motion, light-threshold gates and nighttime objects separately. |
-| **B** | B.E.G. | PD11 Flat/PD2 and current Secure replacements. Reuse `sensor.occupancy` and `sensor.illuminance` using MDT presence module patterns. Verify constant-light outputs and alternate refs on each ETS generation. |
-| **B** | Weinzierl | 731-series IP interfaces, Secure routers/USB sticks and couplers first, then KNX IO relay and input devices. Use the MDT interface fingerprint approach for transport. Apply `gateway.diagnostics` only if a device exposes suitable KOs. Reuse `actuator.switch` and `input.push-button-raw` for compatible I/O. |
-| **C** | Enertex | SmartMeter², supplies and infrastructure, LED Dimmsequenzer, ViTa. Use `mdt/energy-meter-consumption-total` and `mdt/led-tunable-white-standalone` as comparisons. Reuse `meter.electricity-import`, `actuator.dim` and `sensor.occupancy` where roles match. |
-| **C** | Lingg & Janke | Exclusiv 55 and secure binary interfaces, switch/shutter actuators and electricity meters. Compare `mdt/button-55-key`, `mdt/binary-input-contact`, `mdt/switch` and `mdt/blind`. Reuse `input.push-button-raw`, `actuator.switch`, `actuator.blind` and `meter.electricity-import` where the required measurements exist. |
+### JUNG
 
-The [profile library] is directly reusable when the same roles and function
-semantics apply. MDT module YAML binds native ETS layouts. Treat it as a
-template until IDs, active references and guards match across the selected
-products and versions. For known OEM relatives, compare the ETS layouts before
-sharing module definitions. Preserve separate manufacturer/application identities
-and apply the existing same-version build evidence rules within each identity.
+ETS manufacturer `M-0004`.
 
-Prioritize Hager / Berker and Zennio for source permission requests, then
-Schneider / Merten, Siemens and Feller. If those routes clear, take Hager and
-Schneider alongside the next switch, blind and wall-control work, Zennio
-alongside the next multifunction/room-control work, and Feller in a Switzerland
-pilot. Limit any follow-up batch to four vendors. Ask about local parsing and
-publication of IDs, numbers, DPTs, flags, domains and short KO names explicitly.
-Raw ETS files and manufacturer help text remain local under the existing
-repository rules. The fingerprint exception in [LICENSE-DATA] remains in force.
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wall control | F 10 Standard, 2-gang, LS/CD | `LSCD10721ST` | `1154` | `22` | JUNG is among the three leading wall-control brands in the home survey. F 10 is the current simple rocker option. [Source](https://www.1home.io/blog/best-push-buttons-for-your-new-smart-home-survey-results/) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/LSCD10721ST) |
+| Room controller | LS TOUCH with frame LS 990 | `LS 459 D 1S WW` | `5017` | `51` | Designed for individual rooms. Combines setpoint, lighting and shading control. [Source](https://www.jung-group.com/de-DE/Produkte/Systeme/KNX-Gebaeudetechnik/LS-Touch/) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/LS459D1SWW) |
+| Switch actuator | Secure 16-fold switch / 8-fold blind actuator | `230161SR` | `20D6` | `26` | JUNG's installed 16/8 REG generation ranks in the survey. This is the current Secure cabinet option. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=7) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/230161SR) |
+| Blind actuator | 4-fold AC / 2-fold DC blind actuator | `2504 REGHE` | `20A8` | `12` | A dedicated four-drive cabinet unit for residential shading, within JUNG's published KNX range. [Source](https://www.jung-group.com/de-DE/Katalog/KNX/Produkte/) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/2504REGHE) |
+| Dimmer | 4-fold LED universal dimmer | `390041SR` | `3030` | `23` | Four LED lighting circuits fit a small central cabinet. [Source](https://www.jung-group.com/de-DE/Katalog/KNX/Produkte/) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/390041SR) |
+| Heating actuator | 6-fold heating actuator with controller | `360061SR` | `20E0` | `23` | Six heating zones suit a residential manifold and local room regulation. [Source](https://www.jung-group.com/de-DE/Katalog/KNX/Produkte/) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/360061SR) |
+| Presence detector | Mini Universal, alpine white | `3361-1 M WW` | `A011` | `13` | The Mini family appears in the installed occupancy sample. This indexed model still has an individual official file. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=8) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/3361-1MWW) |
+| Weather station | Universal Weather Station | `2225 WSU` | `B00D` | `30` | The Universal family appears in the residential weather survey. [Source](https://www.1home.io/blog/knx-weather-station-survey-results/) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/2225WSU) |
+| Installed predecessor | 8-fold switch / 4-fold blind actuator | `2308.16 REGHE` | `2080` | `12` | The REG 2006 line appears in the installed shading sample. This smaller sibling represents existing 8/4 cabinets. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=7) | [Product downloads](https://www.jung-group.com/de-DE/downloads/product/2308.16REGHE) |
 
-## Reproduce the index counts
+Use the individual KNX product downloads. The newer
+[Secure Mini presence detector](https://www.jung-group.com/de-DE/downloads/product/339001SLE)
+has an official product file, but its identity and version were not verifiable
+from this index. The listed Mini Universal covers the documented installed family.
 
-Set `catalog` to the owner's `alternative_catalog_54032973075f93e9f5ca.json.gz`.
-The array in the count expression can be narrowed to one manufacturer. Product
-checks use the public listings cited in the table and require a separate SKU join.
+### ABB / Busch-Jaeger
 
-```sh
-zcat "$catalog" | jq -r '
-  [.index.entries[] as $entry | $entry.programs[]?
-   | select(.manufacturerId | IN(
-       "0001","0002","0004","0006","0007","0008","0009","000A","000C","001E",
-       "0048","0064","0071","0081","008E","00A6","00C5","00C8","00C9","00E1","0107"))
-   | select((.applicationNumber | type) == "string" and (.version | type) == "string")
-   | select((.applicationNumber | test("^[0-9A-Fa-f]{4}$"))
-         and (.version | test("^[0-9A-Fa-f]{2}$")))
-   | {manufacturerId, applicationNumber: (.applicationNumber | ascii_upcase),
-      version: (.version | ascii_upcase), format: $entry.fileType}]
-  | group_by(.manufacturerId)[]
-  | .[0].manufacturerId as $id
-  | group_by(.applicationNumber)
-  | map(max_by(.version).version as $latest | map(select(.version == $latest)))
-  | [$id, length, (map(select(any(.[]; .format == "knxprod"))) | length)]
-  | @tsv'
-```
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wall control | Busch-Tenton Gen. 2, 8-fold | `2CKA006330A0258` | `M-0007 / 4758` | `11` | Busch-Jaeger markets Tenton as a flexible wall control for lighting, scenes and shading. [Source](https://www.busch-jaeger.de/produkt/busch-tenton) | [Product downloads](https://www.busch-jaeger.de/online-katalog/detail/2CKA006330A0258) |
+| Room controller | KNX flush-mounted room thermostat | `2CKA006134A0318` | `M-0007 / 0818` | `41` | Room-level heating and cooling control with local setpoint and display. [Source](https://www.busch-jaeger.de/online-katalog/detail/2CKA006134A0318) | [Product downloads](https://www.busch-jaeger.de/online-katalog/detail/2CKA006134A0318) |
+| Switch actuator | SAH/S16.16.7.1 Combi | `2CDG110251R0011` | `M-0002 / A0D0` | `23` | The installed-project sample includes ABB multi-channel relays. Select the home-size switch/shade Combi. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=5) | [Product downloads](https://new.abb.com/products/2CDG110251R0011/sah-s16-16-7-1) |
+| Blind actuator | JRA/S4.230.5.2 with travel detection | `2CDG110289R0011` | `M-0002 / B105` | `20` | The JRA/S family appears in the installed shading sample. Four 230 V outputs suit a small residential cabinet. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=7) | [Product downloads](https://new.abb.com/products/2CDG110289R0011/jra-s4-230-5-2) |
+| Dimmer | UD/S4.315.2.1 LED dimmer | `2CKA006197A0057` | `M-0002 / 4A24` | `23` | Four dimmed LED circuits represent the ABB/BJE central lighting family. [Source](https://www.busch-jaeger.de/files/files_ONLINE/ReleaseNotes%20UD_Sx.315.2.x%20v019AKK108466A0107.pdf?download=1#page=3) | [Product downloads](https://new.abb.com/products/2CKA006197A0057/ud-s4-315-2-1) |
+| Heating actuator | VAA/A6.24.2, 6-fold floor heating controller | `2CDG120061R0011` | `M-0002 / 490A` | `10` | Purpose-built six-zone controller for floor-heating manifolds. [Source](https://catalogo-generale.abb.com/abb-i-bus-knx/riscaldamento-ventilazione-e-condizionamento-dellaria/2CDG120061R0011) | [Product downloads](https://new.abb.com/products/2CDG120061R0011/vaa-a6-24-2) |
+| Presence detector | Busch Mini Premium, white 6131/21-24 | `2CKA006132A0331` | `M-0007 / 3121` | `43` | Compact KNX ceiling detector with light control for individual rooms. [Source](https://www.busch-jaeger.de/produkt/busch-praesenzmelder-knx-mini) | [Product downloads](https://www.busch-jaeger.de/online-katalog/detail/2CKA006132A0331) |
+| Weather unit | 6190/10-101 with separate sensor | `2CKA006190A0044` | `M-0007 / A09A` | `13` | The companion 6190/11-102 appears in the residential weather survey. The DIN-rail unit carries the ETS application. [Source](https://www.1home.io/blog/knx-weather-station-survey-results/) | [Product downloads](https://www.busch-jaeger.de/online-katalog/detail/2CKA006190A0044) |
+| Installed predecessor | JRA/S8.230.2.1 with manual operation | `2CDG110122R0011` | `M-0002 / A067` | `14` | The installed sample includes two siblings in this eight-channel JRA/S generation. This representative has an ABB product download section. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=7) | [Product downloads](https://new.abb.com/products/2CDG110122R0011/jra-s8-230-2-1) |
 
-[DALI mapping]: ../../modules/gira/dali-output/module.yaml
-[MDT plan]: 2026-12-11-mdt-family-coverage.md
-[profile library]: ../../library/profiles.yaml
-[LICENSE-DATA]: ../../LICENSE-DATA
-[1Home project study]: https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=3
-[1Home wall-control survey]: https://www.1home.io/blog/best-push-buttons-for-your-new-smart-home-survey-results/
-[Wall-control survey]: https://www.1home.io/blog/best-push-buttons-for-your-new-smart-home-survey-results/
-[Project study by category]: https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=4
-[Project study, occupancy]: https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=8
-[KnowNX residential selection guide]: https://www.knownx.de/knx-hersteller
-[KNX Germany member list]: https://www.knx.de/knx-deutschland/mitglieder.html
-[Munich home case study]: https://knx.org/de/node/101097
-[Munich case]: https://knx.org/de/node/101097
-[Swiss KNX directory]: https://www.knx.ch/wAssets/docs/bus-news/busnews-bibliothek/2025-03-KNX-busNEWS.pdf#page=34
-[Swiss directory]: https://www.knx.ch/wAssets/docs/bus-news/busnews-bibliothek/2025-03-KNX-busNEWS.pdf#page=34
-[Current KNX range]: https://partner.gira.de/systeme/knx-system/details.html
-[HA Gira thread]: https://community.home-assistant.io/t/home-assistant-with-gira-knx-system/767168
-[Assortment]: https://www4.gira.com/data3/212963_Gira-Sortimentsuebersicht-2025_CH.pdf#page=121
-[Product files]: https://partner.gira.de/service/download/index.html?id=3456
-[Gira ETS download hub]: https://partner.gira.de/service/download/index.html?id=1044
-[Gira imprint]: https://partner.gira.de/impressum.html
-[AppShop terms]: https://partner.gira.de/agb/nutzungsbedingungen-und-allgemeine-verkaufsbedingungen.html
-[JUNG KNX catalogue]: https://www.jung-group.com/de-DE/Katalog/KNX/Produkte/
-[Current manual sensors]: https://www.jung-group.com/de-DE/Katalog/KNX/Manuelle-Sensoren/Produkte-manuelle-Sensoren/
-[Discontinued products]: https://www.jung-group.com/de-DE/Katalog/Auslaufartikel/
-[KNX 2900 page]: https://www.jung-group.com/de-DE/downloads/product/KNX2900
-[JUNG imprint]: https://www.jung-group.com/de-DE/Weitere-Informationen/Impressum/
-[JUNG sales terms]: https://www.jung-group.com/de-DE/Weitere-Informationen/Verkaufs-und-Lieferbedingungen/
-[ABB i-bus range]: https://new.abb.com/low-voltage/products/building-automation/product-range/abb-i-bus-knx
-[Busch residential panel launch]: https://www.busch-jaeger.de/news-presse/newsdetail/busch-jaeger-senkt-die-huerden-fuer-knx-neue-panels-passen-in-standard-unterputzdosen
-[HA Powernet thread]: https://community.home-assistant.io/t/how-to-use-bje-6133-as-an-interface-to-knx-powerline/592987
-[ABB 2026 price list]: https://library.e.abb.com/public/8d83b44232504887b01bbe300ca913f0/9AKK108469A2389_de_L_ABB%20KNX%20-%20Product%20range%20overview.pdf
-[Busch SmartTouch 7]: https://www.busch-jaeger.de/online-katalog/detail/2CKA006136A0203
-[Busch archive example]: https://www.busch-jaeger.de/online-katalog/archiv/detail/2CKA006136A0184
-[Busch software]: https://www.busch-jaeger.de/software
-[ABB support]: https://abb-elsupport.nl/technische-vragen-antwoorden-en-offertes/knx/inbedrijfsstelling-en-updates/waar-kan-ik-de-meest-recente-ets-applicaties-vinden-voor-mijn-abb-i-bus-knx-componenten/
-[ABB site terms]: https://www.abb.com/global/en/company/provider-information
-[Busch imprint]: https://www.busch-jaeger.de/impressum
-[Hager actuators]: https://hager.com/de/katalog/gebaeudesystemtechnik-knx/aktoren
-[Berker sensors]: https://hager.com/de/katalog/gebaeudesystemtechnik-knx/sensoren/tastsensoren-berker
-[HA domovea thread]: https://community.home-assistant.io/t/home-assistant-hager-domovea-integration/927413
-[Hager product]: https://hager.com/de/katalog/produkt/txa608d-schalt-jal-aktor-8-4f-knx-easy-16a-c-l
-[Berker product]: https://hager.com/de/katalog/produkt/75662770-tastsensor-2f-m-rtr-displ-k-1
-[Hager archive]: https://hager.com/de/support/downloads/archiv-knx-einzel-und-gesamtdatenbanken
-[Complete ETS5 database]: https://hager.com/de/support/downloads/knx-gesamt-produktdatenbank
-[Database license]: https://hager.com/de/support/downloads/knx-gesamt-produktdatenbank
-[Per-product sources]: https://hager.com/de/support/downloads
-[Merten KNX range]: https://www.merten.de/produkte/knx/knx-produkte.html
-[Merten 2026 catalogue]: https://www.merten.de/fileadmin/import/files/katalog/ZXKATALOGMR2026_Mediathek.pdf
-[By part number on se.com]: https://www.se.com/de/de/download/document/MTN6215-0410S_ETS5/
-[Support note]: https://www.se.com/es/es/faqs/FA323122/
-[German site terms]: https://www.se.com/de/de/about-us/legal/term-of-use/
-[Current multifunction actuators]: https://www.zennio.com/products/knx/actuators/multifunction-actuators/
-[Current actuator list]: https://www.zennio.com/products/knx/actuators/multifunction-actuators/
-[HA home installation]: https://community.home-assistant.io/t/connect-knx-zennio-hub-to-home-assistant/710135
-[QUAD lifecycle]: https://www.zennio.com/product/quad/
-[Application-program repository]: https://www.zennio.com/application-program-repository/
-[Legal notice §2]: https://www.zennio.com/legal-details/
-[Theben KNX range]: https://www.theben.de/loesungen/knx-systeme/knx-produkte/
-[German KNX range]: https://www.theben.de/loesungen/knx-systeme/knx-produkte/
-[HA Theben RF thread]: https://community.home-assistant.io/t/theben-du-1-s-rf-knx-control-from-hass/868654
-[Theben 2026 catalogue]: https://www.theben.es/assets/PDF/SPANISCH/THEBEN-Produktkatalog-2026-ES-Download.pdf
-[Training case page]: https://www.theben.de/de/ausbildungskoffer-knx-9070277
-[Theben sales terms]: https://www.theben.de/assets/AGB-DE-10-2026.pdf
-[GAMMA 2026 catalogue]: https://sid.siemens.com/v/u/A6V11881305
-[N 53x manual]: https://sid.siemens.com/v/u/A6V15749685
-[Historical listing]: https://knx-td.sihub.siemens.com/en/pdb/contents_pdb_e_vd3.htm
-[2023 complete GAMMA databases]: https://knx-td.sihub.siemens.com/produktdb_de_2023.htm
-[GAMMA download footer]: https://knx-td.sihub.siemens.com/produktdb_de_2023.htm
-[Per-product search]: https://knx-td.sihub.siemens.com/search_find_en.htm?db=both
-[Siemens terms §4 and §6]: https://www.siemens.com/de-de/terms-of-use/
-[Feller KNX range]: https://www.feller.ch/de/connected-buildings/knx
-[RGB Secure]: https://www.feller.ch/de/news/feller-knx-taster-rgb-secure
-[Feller price list]: https://mam.feller.ch/Technische%20Dokumentationen/66.KNX-D.2602_Preisliste.pdf
-[Download Center]: https://online-katalog.feller.ch/de/download-center?menu=111
-[Feller KNX system documentation, p. 94]: https://mam.feller.ch/Technische%20Dokumentationen/62.KNX-D.2601.pdf#page=94
-[Feller imprint and website terms]: https://www.feller.ch/de/impressum
-[Weather survey]: https://www.1home.io/blog/knx-weather-station-survey-results/
-[Windancer residential use]: https://www.elsner-elektronik.de/de/windancer-2-0-gps-knx-sec-wetterstation
-[Elsner price list]: https://info.elsner-elektronik.de/hubfs/Preise/ElsnerPreise.pdf
-[Windancer commissioning manual, p. 10]: https://info.elsner-elektronik.de/hubfs/Produktdaten/71238-39_Windancer_2-0_KNX_sec_Handbuch.pdf#page=10
-[Service hub]: https://www.elsner-elektronik.de/de/downloads
-[Elsner sales terms]: https://www.elsner-elektronik.de/de/agb
-[Austrian presence thread]: https://www.energiesparhaus.at/forum/84654_2
-[Steinel KNX range]: https://www.steinel.de/de/systeme/knx/
-[IR Quattro MICRO]: https://www.steinel.de/en/group/sensors/presence-detectors/passive-infrared/ir-quattro-micro-6m-064129.html
-[True Presence]: https://www.steinel.de/en/group/sensors/smart-space-sensors/true-presence/true-presence-068516.html
-[KNX software portal]: https://www.steinel.de/index.php?cat=1&cl=LaudertDownloadPortal&doctype=0e5f3fdf1096f1121c444c1639f09a72&lang=0
-[Steinel imprint]: https://www.steinel.de/en/imprint/
-[PD11]: https://www.beg-luxomat.com/de/produkte/details/PD11-KNX-FLAT-DE-92893/
-[PD11 download notice]: https://www.beg-luxomat.com/de/produkte/details/PD11-KNX-FLAT-DE-92893/
-[2026 product catalogue]: https://www.beg-luxomat.com/files/downloads/de_DE/download-infomaterial/content/51826_Katalog_2026_DE.pdf
-[Media center]: https://www.beg-luxomat.com/de/media-center/downloads/
-[B.E.G. imprint]: https://www.beg-luxomat.com/de/impressum/
-[HA 731 setup]: https://community.home-assistant.io/t/knx-looking-for-basic-step-by-step-guide/63503
-[HA Weinzierl troubleshooting]: https://community.home-assistant.io/t/problems-with-weinzierl-knx-ip-interface-after-ha-upgrade-to-2023-07-1/591041
-[Weinzierl range]: https://weinzierl.de/de/produkte/
-[Device catalogue]: https://weinzierl.de/images/download/products/weinzierl-geraete.pdf
-[Download matrix]: https://weinzierl.de/de/download/
-[Weinzierl imprint]: https://weinzierl.de/de/impressum/
-[Enertex range]: https://www.enertex.de/d-produkte.html
-[Austrian component thread]: https://www.energiesparhaus.at/forum-knx-komponentenauswahl/81354
-[Current downloads]: https://www.enertex.de/d-downloads.html
-[Per-product ETS downloads]: https://www.enertex.de/d-downloads.html
-[Download notes]: https://www.enertex.de/d-downloads.html
-[Enertex archive]: https://www.enertex.de/d-downloads-archiv.html
-[Enertex legal contact page]: https://www.enertex.de/d-kontakt.html
-[Current products]: https://lingg-janke.de/produkte/
-[Specialist distributor]: https://www.futurasmus-knxgroup.com/producto.php?cod_producto=9850
-[2026 price list]: https://www.lingg-janke.de/wp-content/uploads/2026/02/Lingg-Janke-uebersichtspreisliste-de-2026.pdf
-[Lingg & Janke ETS downloads]: https://lingg-janke.de/support/ets-produktdatenbanken/
-[Quick imprint]: https://www.knx-quick.de/de/impressum.html
-[Main imprint]: https://lingg-janke.de/impressum/
-[Austrian distributor]: https://www.siblik.com/fileadmin/mam/medias/docus/59/BAS200-02_BAS201-xx_BAS202-xx_SENTIDO%20KNX_Beschreibung_EN_v2_0.pdf
-[Sentido registry]: https://knx.org/devices/sentido-knx-v31
-[Deseo range]: https://www.basalte.be/en/product/deseo
-[Auro manual]: https://basalte.world/media/downloads/Controls/Auro_KNX/Auro_KNX_software_manual_EN.pdf
-[Basalte sales terms §5]: https://www.basalte.be/assets/front/gdpr/basalte_general_terms_and_conditions_en.pdf
-[KNX registry]: https://knx.org/devices/multi-presence-detector
-[Austrian catalogue]: https://interratechnology.at/Fuer-Fachleute/Produktkataloge-Broschueren/
-[Current sensor range]: https://www.interratechnology.com/products/knx-system-devices/knx-multi-sensor-series
-[Product documentation]: https://www.interratechnology.com/downloads/product-documentation
-[Interra Austrian imprint]: https://interratechnology.at/Impressum/
-[OEM portfolio]: https://www.insta.de/products/white-label-oem
-[OEM catalogue]: https://www.insta.de/products/knx
-[Current OEM pages]: https://www.insta.de/products/knx-systemkomponenten
-[Insta archive]: https://www.insta.de/service/downloads
-[Insta downloads]: https://www.insta.de/service/downloads
-[Insta imprint]: https://www.insta.de/impressum
-[Basalte World]: https://basalte.world/de_DE/landing
-[F 50 compact room controller]: https://www.jung-group.com/en-ASIA/downloads/product/LS5194KRMTSD
-[Feller DALI product records]: https://mam.feller.ch/Technische%20Dokumentationen/62.KNX-D.2601.pdf#page=66
-[All-ETS database page]: https://www.interratechnology.com/downloads/ets-database
-[KNX-User-Forum presence discussion]: https://knx-user-forum.de/forum/%C3%B6ffentlicher-bereich/knx-eib-forum/931288-%C3%BCbersteuern-von-pr%C3%A4senzmelder
-[OpenKNX presence documentation]: https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530/Pr%2Bsenzmodul
+ABB and Busch-Jaeger use distinct manufacturer IDs. On the
+manufacturer product pages, use the product's **Downloads** section. Some sections
+render the individual ETS entry in the interactive catalogue. Verify which
+individual file is offered at acquisition before adding that row.
+
+### Theben
+
+ETS manufacturer `M-0048`.
+
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wall control | iON 104 KNX | `4969234` | `0232` | `11` | Four-key wall control for ordinary lighting, shading and scenes. [Source](https://www.theben.de/unternehmen/news/theben-ion-knx-taster-und-raumcontroller/) | [Product downloads](https://www.theben.de/de/ion-104-knx-4969234) |
+| Room controller | iON 108 KNX | `4969238` | `0238` | `22` | Display and room-temperature control for an individual room. [Source](https://www.theben.de/unternehmen/news/theben-ion-knx-taster-und-raumcontroller/) | [Product downloads](https://www.theben.de/de/ion-108-knx-4969238) |
+| Switch actuator | RM 8 T KNX, FIX2 | `4940200` | `4940` | `13` | Eight relay outputs fit a small home distribution cabinet. [Source](https://www.theben.de/loesungen/knx-systeme/knx-produkte/) | [Product downloads](https://www.theben.de/de/rm-8-t-knx-4940200) |
+| Blind actuator | JM 4 T 24V KNX, FIX2 | `4940260` | `4945` | `13` | Four outputs serve 24 V shutter or blind drives. The cabinet application is shared across listed hardware sizes. [Source](https://www.theben.de/de/jm-4-t-24v-knx-4940260) | [Product downloads](https://www.theben.de/de/jm-4-t-24v-knx-4940260) |
+| Dimmer | DM 4 T KNX, FIX2 | `4940275` | `4947` | `12` | Four-channel LED dimming for separately wired rooms. [Source](https://www.theben.de/loesungen/knx-systeme/knx-and-led/) | [Product downloads](https://www.theben.de/de/dm-4-t-knx-4940275) |
+| Heating actuator | HM 6 T KNX, FIX2 | `4940240` | `4944` | `14` | Six valve outputs address the rooms on a residential floor-heating manifold. [Source](https://www.theben.de/de/heizungs-und-klimaregelung-448-c/) | [Product downloads](https://www.theben.de/de/hm-6-t-knx-4940240) |
+| Presence detector | theMura P180 2.20 KNX UP WH | `2069658` | `2055` | `18` | Flush wall format for presence-based lighting where ceiling installation is impractical. [Source](https://www.theben.de/de/themura-p180-220-knx-up-wh-2069658) | [Product downloads](https://www.theben.de/de/themura-p180-220-knx-up-wh-2069658) |
+| Weather station | Meteodata 150 KNX | `1509207` | `0150` | `11` | Current all-in-one weather station for automated residential shading. The survey confirms adoption of the preceding 140 family. [Source](https://www.1home.io/blog/knx-weather-station-survey-results/) | [Product downloads](https://www.theben.de/de/meteodata-150-knx-1509207) |
+| Retrofit dimmer | DU 1 S RF KNX | `4941671` | `1670` | `20` | Single-channel flush RF dimming. An owner discusses controlling this unit from Home Assistant. [Source](https://community.home-assistant.io/t/theben-du-1-s-rf-knx-control-from-hass/868654) | [Product downloads](https://www.theben.de/de/du-1-s-rf-knx-4941671) |
+| Installed predecessor | Meteodata 140 basic KNX | `1409205` | `140B` | `13` | Owners describe installed 140 basic stations and compare them with the 140 S. [Source](https://www.loxforum.com/forum/eib-knx-schnittstelle/374344-empfehlung-wetterstation-knx) | [Product downloads](https://www.theben.de/de/meteodata-140-basic-knx-1409205) |
+
+Use the **KNX-Datenbank** item for the selected row. For products that
+share a programme, the individual archive can be named after the larger unit
+in the family.
+
+## Batch B
+
+### Elsner
+
+ETS manufacturer `M-00C9`.
+
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Weather station | Windancer KNX-GPS | `71236` | `10B5` | `10` | Windancer GPS appears in the home weather survey. The current 2.0 line advertises native semantics and can be evaluated separately. [Source](https://www.1home.io/blog/knx-weather-station-survey-results/) | [Product downloads](https://www.elsner-elektronik.de/de/windancer-knx-gps.html) |
+| Weather station | Suntracer KNX sl light | `70155` | `1031` | `11` | Smaller sibling of the Suntracer family discussed in residential weather comparisons. [Source](https://www.1home.io/blog/knx-weather-station-survey-results/) | [Product downloads](https://www.elsner-elektronik.de/de/suntracer-knx-sl-light.html) |
+| Wind sensor | Windancer basic W KNX sec, white | `71290` | `10CF` | `11` | Compact wind monitoring for shading and awning protection. [Source](https://www.elsner-elektronik.de/de/news-2026-08-20_windancer-basic-w) | [Product downloads](https://www.elsner-elektronik.de/de/windancer-basic-w-knx-sec.html) |
+| Room controller | KNX eTR 101, white | `70650` | `107C` | `20` | Local room setpoint control in Elsner's residential wall-control range. [Source](https://www.elsner-elektronik.de/de/knx-taster-der-etr-serie-machen-haustechnik-intuitiv-zugaenglich) | [Product downloads](https://www.elsner-elektronik.de/de/knx-etr-101.html) |
+| Wall control | Cala KNX T 101, white | `70980` | `10A4` | `20` | Temperature and wall controls fit standard switch frames in homes. [Source](https://www.elsner-elektronik.de/de/news-2024-11-14-serie-cala-intelligente-knx-taster-fuer-ihr-smartes-gebaeude) | [Product downloads](https://www.elsner-elektronik.de/de/cala-knx-t-101.html) |
+
+Windancer 2.0 advertises [native Smart Linking and semantic assignments](https://www.elsner-elektronik.de/de/windancer-2-0-gps-knx-sec-wetterstation).
+Check the manufacturer's own semantics before considering a fallback mapping
+for that generation.
+
+### Steinel
+
+ETS manufacturer `M-008E`.
+
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Presence detector | True Presence KNX, flush, white | `056339` | `7079` | `10` | True Presence is discussed in the Austrian residential comparison. [Source](https://www.energiesparhaus.at/forum/84654_2) | [Product downloads](https://www.steinel.de/en/group/sensors/smart-space-sensors/true-presence/true-presence-056339.html) |
+| Presence detector | IR Quattro MICRO 6 m KNX, white | `064129` | `7182` | `31` | Small visible lens suits residential ceilings and moisture-prone rooms. [Source](https://www.steinel.de/en/group/sensors/presence-detectors/passive-infrared/ir-quattro-micro-6m-064129.html) | [Product downloads](https://www.steinel.de/de/group/sensorik/praesenzmelder/passiv-infrarot/ir-quattro-micro-6m-064129.html) |
+| Outdoor motion | sensIQ S KNX V3.1, anthracite | `059583` | `7177` | `31` | Outdoor lighting control for house entrances and paths. [Source](https://www.steinel.de/de/group/sensorik/bewegungsmelder/aussenmelder/sensiq-s-059583.html) | [Product downloads](https://www.steinel.de/de/group/sensorik/bewegungsmelder/aussenmelder/sensiq-s-059583.html) |
+
+Use the product's **Downloads** or the
+[KNX software portal](https://www.steinel.de/index.php?cat=1&cl=LaudertDownloadPortal&doctype=0e5f3fdf1096f1121c444c1639f09a72&lang=0)
+with the exact article number. The index lists these models by EAN. Check both
+identifiers on the product page when matching the file.
+
+### B.E.G.
+
+ETS manufacturer `M-00C8`.
+
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Presence detector | PD11-KNXs-FLAT-DX-DE | `93523` | `2720` | `71` | PD11-DX appears in the installed occupancy rankings. This is its Secure family representative. [Source](https://knxtra.co.nz/wp-content/uploads/2024/07/most-popular-knx-devices-en-1.pdf#page=8) | [Product downloads](https://www.beg-luxomat.com/de/produkte/details/PD11-KNXs-FLAT-DX-DE-93523/) |
+| Presence detector | PD11-KNXs-FLAT-ST-DE | `93522` | `2721` | `71` | Low-profile Secure presence detector for a discreet ceiling position with simpler functions. [Source](https://knx-user-forum.de/forum/%C3%B6ffentlicher-bereich/knx-eib-forum/931288-%C3%BCbersteuern-von-pr%C3%A4senzmelder) | [Product downloads](https://www.beg-luxomat.com/de/produkte/details/PD11-KNXs-FLAT-ST-DE-93522/) |
+| Outdoor motion | RC-plus next N 230 KNX-DX, black | `93395` | `2720` | `60` | Outdoor motion and brightness control for entrances and paths. It shares the application number with a different sensor generation. [Source](https://www.beg-luxomat.com/de/produkte/details/RC-plus-next-N-230-KNX-DX-93395/) | [Product downloads](https://www.beg-luxomat.com/de/produkte/details/RC-plus-next-N-230-KNX-DX-93395/) |
+| Installed predecessor | PD11-KNX-FLAT-DE | `92893` | `2720` | `50` | Older flush ceiling model in the same PD11 line. Retain the version boundary when handling an owner's ETS file. [Source](https://knx-user-forum.de/forum/%C3%B6ffentlicher-bereich/knx-eib-forum/931288-%C3%BCbersteuern-von-pr%C3%A4senzmelder) | [Product downloads](https://www.beg-luxomat.com/de/produkte/details/PD11-KNX-FLAT-DE-92893/) |
+
+The four rows cover four application versions across two application
+numbers. Application `2720` is reused for different product generations.
+Keep the order number and version together when selecting a file.
+
+### Weinzierl
+
+ETS manufacturer `M-00C5`.
+
+| Family | Product | Order number | Application | Latest indexed version | Residential evidence | Official product download page |
+| --- | --- | --- | --- | --- | --- | --- |
+| IP interface | KNX IP Interface 731 | `5242` | `070E` | `11` | The 731 appears in separate Home Assistant installation and troubleshooting discussions. [Source](https://community.home-assistant.io/t/knx-looking-for-basic-step-by-step-guide/63503) | [Product downloads](https://weinzierl.de/de/produkte/knx-ip-interface-731/) |
+| IP interface | KNX IP Interface 732 secure | `5248` | `0716` | `10` | Listed in a residential smart-home integration guide as a secure tunnelling interface. [Source](https://selorahomes.com/devices/weinzierl/knx-ip-interface-732-secure/) | [Product downloads](https://weinzierl.de/de/produkte/knx-ip-interface-732-secure/) |
+| IP router | KNX IP Router 752 secure | `5249` | `0717` | `11` | Provides IP routing when a home has more than one KNX line. Home Assistant supports KNX routing. [Source](https://www.home-assistant.io/integrations/knx/) | [Product downloads](https://weinzierl.de/de/produkte/knx-ip-router-752-secure/) |
+| Binary input | KNX IO 410.1 secure | `5513` | `040E` | `10` | Four local inputs support retrofitting conventional contacts onto the home bus. [Source](https://weinzierl.de/de/knx-io-ueberblick/) | [Product downloads](https://weinzierl.de/de/produkte/knx-io-410-1-secure/) |
+
+For transport-only devices, record the application identity with an empty
+reference subset. The IO device is a candidate for binary-input semantics.
+
+## Keep on hold
+
+Hager / Berker, Siemens, Zennio, Schneider Electric / Merten, Feller, Insta and
+Basalte remain on hold. The [English and German permission drafts](vendor-permission-requests.md) ask about individual product files, local parsing
+and publication of the limited fields. They have not been sent.
+
+Other vendors and applications can enter through the same owned-device path
+as evidence and a usable source become available.

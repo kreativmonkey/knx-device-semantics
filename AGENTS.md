@@ -24,44 +24,53 @@ contributions, and builds the release bundle.
   Python uses two-space indentation, double quotes, a 100-character line limit, Ruff rules
   E/W/F/I/UP/B/SIM/RUF and strict Pyright. Type public functions.
 
-## Add a device
+## Add your own device
 
-1. Put the source in ignored `local/`. The tools accept a `.knxprod`, an unencrypted `.knxproj`,
-   or a bare application XML. Determine the full application ID from the source and choose a
-   variant that identifies the product across related versions.
-2. Enter the development shell and scaffold the entry. Run `uv run kds vocab update
-   local/catalog.knxprod` only when the source `knx_master.xml` has changed since the last
-   vocabulary export. The generated vocabulary includes the master's IDs, numbers and English
-   names or text.
+1. Scaffold from your own `.knxprod`. Keep it in ignored `local/`. Identify the
+   full application ID and choose a variant that identifies the product across versions.
 
    ```sh
    nix develop
    uv sync --locked
-   uv run kds scaffold local/catalog.knxprod --app M-FFFF_A-0001-10-ABCD --variant example
+   uv run kds scaffold local/your-device.knxprod \
+     --app M-FFFF_A-0001-10-ABCD --variant example
    ```
 
-   The command uses the fictional ID for illustration. Substitute the actual application ID and
-   variant. For a large application, add `--channel CH-BTN` or list several channel IDs. The
-   fingerprint still covers the full application and lists its parameters and domains.
-
-3. Check the identity and versions in `application.yaml`. Fill `semantics.yaml` and
-   `profiles.yaml` using [the fictional example](examples/M-FFFF/0001-example) and the
-   [source schemas](schema/). Fingerprint-only devices may keep empty semantics and profiles.
-4. Delete generated stub comments once you select the entries to keep. The comments identify the
-   KO by relative ID, number, short name and DPT. Read full `Text` and `FunctionText` from the
-   ignored `local/scaffold/<app-id>.txt` help file. Inspect the staged diff against the
-   redistribution rules below.
-5. Run the validation and build gates from the repository root.
+   Replace the fictional ID and variant. The tool also accepts unencrypted `.knxproj`
+   and bare application XML. Use `--channel` to limit local stubs. Scaffold stores the full
+   fingerprint under `local/devices/` and initializes the subset for a new version.
+2. Add the authored YAML under `devices/`. Reuse existing [family modules](modules/) with
+   verified ETS selectors and [library profiles](library/profiles.yaml) that match the role
+   set. Cite the source and evidence. Follow the [worked example](examples/M-FFFF/0001-example)
+   and [source schemas](schema/) for file structure.
+3. Fill the family checklist in `application.yaml`. Set `family` to the applicable ID in
+   `library/families.yaml`. Mark every feature for each covered version in `coverage` as
+   `covered`, `not_present`, or `{open: <reason>}`. Note a missing family definition in the PR.
+4. Validate the full local data, regenerate the published subset for each affected version,
+   then validate the repository. Run the [build and test recipes](justfile).
 
    ```sh
+   uv run kds validate --full devices/M-FFFF/0001-example
+   uv run kds fingerprint local/your-device.knxprod \
+     --app M-FFFF_A-0001-10-ABCD --variant example --subset
    uv run kds validate
-   uv run kds build
-   just lint
-   just test
    ```
 
-Run `just` to see the recipes. To check a subset, pass its paths to `kds validate` while keeping the
-repository root as the working directory. Run full validation before contributing.
+5. Open a PR using the [PR checklist](.github/pull_request_template.md). Commit only the
+   referenced subset fingerprint alongside the authored YAML. Keep the ETS product file and
+   manufacturer text, including generated comments, out of Git.
+
+These commands and checklist fields depend on the
+[derived-activation branch](https://github.com/kreativmonkey/knx-device-semantics/tree/kreativmonkey/kds-derived).
+The subset preserves the refs used by expanded semantics and profiles, their activation
+selectors, and the channel and module identities needed for expansion. R22 checks for
+missing or unused subset records. OpenKNX (`M-00FA`) has a separate full-fingerprint exception.
+
+Run `uv run kds vocab update` on your local source only when its `knx_master.xml`
+has changed since the last vocabulary export. Full `Text` and `FunctionText` remain
+in the ignored `local/scaffold/` directory.
+Use `kds validate <path>` from the repository root for a targeted check and run
+full validation before opening a PR.
 
 ## Vocabulary and source files
 
@@ -110,7 +119,8 @@ specified scope. Whole-application scope can provide any block in the applicatio
 
 ## Extend firmware coverage
 
-Write the new fingerprint, compare it with a covered version, then update the YAML.
+Generate both full local fingerprints before comparing versions. Update the YAML and generate
+the new version's published subset with `kds fingerprint --subset` once the mappings are ready.
 
 ```sh
 uv run kds fingerprint local/new-version.knxprod --app M-FFFF_A-0001-11-EEEE --variant example
@@ -136,10 +146,11 @@ uv run kds fingerprint local/alternate.knxprod --app M-FFFF_A-0001-10-BEEF \
 Copy the reported version/build mapping into `compatible_build_hashes` in `application.yaml`.
 Each build's evidence contains the SHA-256 of the reviewed canonical fingerprint and the shared
 activation digest. Run `kds fingerprint --check` for both builds. The canonical build compares
-gzip bytes. An alternate checks the recorded evidence and the expanded records. Reapprove all
+gzip bytes of the regenerated subset. An alternate checks the recorded evidence and expanded
+subset records. OpenKNX runs these checks over its full fingerprint. Reapprove all
 alternates after changing the canonical fingerprint. For a build that fails comparison, write its
 fingerprint in a separate catalog root for review. Review both builds before deliberately replacing
-the published canonical with `kds fingerprint --force`. Then re-run validation and build.
+the published canonical with `kds fingerprint --subset --force`. Then re-run validation and build.
 
 ## Reuse a module
 
@@ -283,6 +294,9 @@ leave the fingerprint's DPT empty.
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
 | R18 | Each datapoint of an extension block uses a role listed by that block. |
 | R19 | Documentation verification has an HTTP(S) source URL. |
+| R20 | Derived activation blocks reject authored guards implied by ETS visibility. |
+| R21 | Family reviews cover every checklist feature for each published firmware. |
+| R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names
@@ -293,7 +307,8 @@ from the catalog. Review the contribution for aliases and model names.
 Never commit manufacturer `.knxprod`, `.knxproj`, application XML, or `knx_master.xml`.
 Keep raw files in `local/`. Never commit manufacturer descriptions, help text, parameter
 value labels, images, or scaffold comments containing them. Write original English application
-names. Fingerprints retain only short KO names of at most 60 characters and use `null` for
-longer names. Treat a function text as a name only when the KO itself uses it as its name.
+names. A committed subset retains a KO name only when a selector uses it. Full fingerprints
+retain short KO names of at most 60 characters and use `null` for longer names. Treat a function
+text as a name only when the KO itself uses it as its name.
 Channel, module and parameter names stay local. Tests and worked examples use hand-written
 fictional manufacturer `M-FFFF` data.
