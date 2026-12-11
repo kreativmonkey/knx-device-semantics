@@ -45,3 +45,75 @@ profile_types:
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
         roles: [DR-1]
+  - id: sensor.room-temperature
+    title: Report room temperature
+    description: Make the indoor temperature measurement available to the bus.
+    requires:
+      - block: XFB-IndoorClimateSensor
+        roles: [DR-9]
+  - id: sensor.relative-humidity
+    title: Report relative humidity
+    description: Make the room humidity measurement available as a percentage.
+    requires:
+      - block: XFB-IndoorClimateSensor
+        roles: [XDR-RelativeHumidity]
+  - id: sensor.carbon-dioxide
+    title: Report carbon dioxide
+    description: Make the measured carbon dioxide concentration available in parts per million.
+    requires:
+      - block: XFB-AirQualitySensor
+        roles: [XDR-CarbonDioxide]
+  - id: climate.heating-continuous
+    title: Regulate heating with continuous demand
+    description: Configures a room controller to accept a temperature target and send percentage heating demand.
+    requires:
+      - block: XFB-ThermostatControl
+        roles: [DR-10]
+      - block: XFB-ThermostatControl
+        roles: [DR-11]
+  - id: climate.heating-switching
+    title: Regulate heating with binary demand
+    description: Configures a room controller to accept a temperature target and send one-bit heating demand.
+    requires:
+      - block: XFB-ThermostatControl
+        roles: [DR-10]
+      - block: XFB-ThermostatControl
+        roles: [DR-17]
+  - id: climate.air-conditioner
+    title: Control air conditioner power and temperature
+    description: Exposes power control, power feedback and the equipment temperature setpoint.
+    requires:
+      - block: XFB-HvacUnit
+        roles: [DR-1, DR-2, DR-10]
+  - id: climate.room-setpoint-extension
+    title: Adjust a remote room temperature setpoint
+    description: Configures a control to send a temperature target and receive setpoint feedback.
+    requires:
+      - block: XFB-RoomSetpointControl
+        roles: [DR-10]
+  - id: button.light-dimming
+    title: Switch and dim a light
+    description: Configures a key or rocker to send binary switching and relative dimming commands.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles: [DR-1, DR-3]
+  - id: button.blind-control
+    title: Move and stop a blind from a button
+    description: Configures a key or rocker to send blind movement and step or stop commands.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5, DR-6]
+  - id: climate.fan-stage
+    title: Control enumerated fan stages
+    description: Exposes the fan stage command and its feedback using numeric stage values.
+    requires:
+      - block: XFB-HvacUnit
+        roles: [XDR-FanStageCommand, XDR-ActiveFanStage]
+  - id: climate.cooling-continuous
+    title: Regulate cooling with continuous demand
+    description: Configures a room controller to accept a temperature target and send percentage cooling demand.
+    requires:
+      - block: XFB-ThermostatControl
+        roles: [DR-10]
+      - block: XFB-ThermostatControl
+        roles: [DR-11]

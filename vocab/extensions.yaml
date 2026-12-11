@@ -32,7 +32,7 @@ roles:
   - id: XDR-FanStageCommand
     name: Requested fan stage
     description: Selects an operating level for the fan.
-    dpt: [DPST-5-10]
+    dpt: [DPST-5-10, DPST-5-100]
     rationale: HVAC units expose a fan selector separately from the standard heating and cooling mode.
   - id: XDR-ActiveFanStage
     name: Active fan stage
@@ -50,6 +50,63 @@ roles:
     description: Reports the current combined colour channels of a light.
     dpt: [DPST-232-600, DPST-251-600]
     rationale: The standard dimming feedback specifies brightness only.
+  - id: XDR-CarbonDioxide
+    name: Measured carbon dioxide
+    description: Reports carbon dioxide concentration in parts per million.
+    dpt: [DPST-9-8]
+    rationale: The ambient temperature and HVAC roles carry no air quality measurements.
+  - id: XDR-VolatileOrganicCompounds
+    name: Measured volatile organic compounds
+    description: Reports the sensor's volatile organic compound reading in parts per million.
+    dpt: [DPST-9-8]
+    rationale: KNX defines an air quality datapoint type but no role identifying this measurement.
+  - id: XDR-IndoorAirQualityIndex
+    name: Indoor air quality index
+    description: Reports a numerical air quality index derived from a sensor reading.
+    dpt: [DPT-7]
+    rationale: The concentration role cannot describe an index reported on a separate scale.
+  - id: XDR-AbsoluteHumidity
+    name: Absolute humidity
+    description: Reports water vapour mass per volume of air.
+    dpt: [DPST-9-29]
+    rationale: A relative humidity role describes a percentage of saturation.
+  - id: XDR-HvacControlModeCommand
+    name: Requested HVAC control mode
+    description: Selects an equipment mode such as heating, cooling, drying or fan operation.
+    dpt: [DPST-20-105]
+    rationale: The standard thermostat mode selects a comfort schedule using DPT 20.102.
+    standard_candidate: DR-12
+  - id: XDR-HvacControlModeStatus
+    name: Active HVAC control mode
+    description: Reports which equipment mode is active.
+    dpt: [DPST-20-105]
+    rationale: The equipment mode uses a different enumeration from the standard thermostat mode.
+    standard_candidate: DR-12
+  - id: XDR-FanSpeedCommand
+    name: Requested fan speed scaling
+    description: Selects fan operation using a percentage scale.
+    dpt: [DPST-5-1]
+    rationale: A scaling telegram uses percentages and can be quantized to hardware-specific stages.
+  - id: XDR-ActiveFanSpeed
+    name: Active fan speed scaling
+    description: Reports the fan setting as a percentage.
+    dpt: [DPST-5-1]
+    rationale: Fan feedback can use a percentage scale distinct from the numerical fan stage.
+  - id: XDR-HeatingCoolingSelection
+    name: Heating or cooling selection
+    description: Selects or reports which side of a reversible heating and cooling system is in use.
+    dpt: [DPST-1-100]
+    rationale: The binary changeover is independent of the thermostat's comfort mode.
+  - id: XDR-SceneTrigger
+    name: Scene trigger
+    description: Sends a scene number or scene control command to scene participants.
+    dpt: [DPST-17-1, DPST-18-1]
+    rationale: The standard datapoint types define scene telegrams without a corresponding DatapointRole.
+  - id: XDR-PresetValue
+    name: Preset value command
+    description: Sends a configured value using the datapoint type selected for the input.
+    dpt: [DPST-5-1, DPST-5-5, DPST-5-10, DPST-7-600, DPST-9-1, DPST-9-4, DPST-232-600]
+    rationale: The recipient determines the function of a generic value telegram.
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -64,7 +121,7 @@ blocks:
   - id: XFB-IndoorClimateSensor
     name: Indoor climate sensor
     description: Reports room temperature or humidity readings.
-    roles: [DR-9, XDR-RelativeHumidity]
+    roles: [DR-9, XDR-RelativeHumidity, XDR-AbsoluteHumidity]
     rationale: The standard vocabulary has a room temperature role but no block for ambient measurements.
   - id: XFB-ElectricalMeter
     name: Electrical meter
@@ -74,7 +131,9 @@ blocks:
   - id: XFB-HvacUnit
     name: HVAC unit
     description: Controls air treatment through fan levels and a room temperature target.
-    roles: [XDR-FanStageCommand, XDR-ActiveFanStage, DR-10]
+    roles: [XDR-FanStageCommand, XDR-ActiveFanStage, DR-10, DR-1, DR-2, DR-9,
+      XDR-HvacControlModeCommand, XDR-HvacControlModeStatus, XDR-FanSpeedCommand,
+      XDR-ActiveFanSpeed, XDR-HeatingCoolingSelection]
     rationale: The standard vocabulary has thermostat roles but no function block for combined fan and temperature
       controls.
   - id: XFB-ColourActuator
@@ -83,4 +142,34 @@ blocks:
     roles: [XDR-LightColourCommand, XDR-LightColourStatus]
     rationale: Colour choice is independent of the brightness model in the basic dimming block.
     standard_candidate: FB-Dimming.20Actuator.20Basic
+  - id: XFB-ThermostatControl
+    name: Room thermostat control
+    description: Exposes room temperature, setpoint, operating mode or heating and cooling demand.
+    roles: [DR-9, DR-10, DR-11, DR-12, DR-13, DR-17]
+    rationale: The standard defines thermostat function types and roles without a thermostat function block.
+  - id: XFB-AirQualitySensor
+    name: Air quality sensor
+    description: Reports the measured composition of ambient air.
+    roles: [XDR-CarbonDioxide, XDR-VolatileOrganicCompounds, XDR-IndoorAirQualityIndex]
+    rationale: The standard temperature and lighting blocks have no air quality inputs or outputs.
+  - id: XFB-RoomSetpointControl
+    name: Room setpoint control
+    description: Sends a room temperature target or receives the current target for a control.
+    roles: [DR-10]
+    rationale: The standard room setpoint role has no functional block for a standalone control.
+  - id: XFB-StatusIndicator
+    name: Status indicator
+    description: Displays a binary status received from the bus.
+    roles: [DR-2]
+    rationale: A status indicator displays feedback about a device or process.
+  - id: XFB-SceneSender
+    name: Scene sender
+    description: Sends scene telegrams to scene participants.
+    roles: [XDR-SceneTrigger]
+    rationale: Scene activation can coordinate endpoints across several standard function blocks.
+  - id: XFB-PresetValueSender
+    name: Preset value sender
+    description: Sends a configured numeric or colour value.
+    roles: [XDR-PresetValue]
+    rationale: Preset values can be used across several standard functions.
 properties: []
