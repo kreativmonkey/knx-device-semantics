@@ -22,7 +22,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          asset="dist/knx-device-semantics.json"
+          asset="dist/knx-device-semantics.json.gz"
           assets_file="$RUNNER_TEMP/kds-assets"
           if gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' > "$assets_file"; then
             if ! grep -Fxq "${asset##*/}" "$assets_file"; then

@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 
@@ -5,6 +6,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from kds.build import build_bundle
+from kds.bundle import load
 from kds.cli import main
 from kds.scaffold import scaffold
 from kds.source import read_application
@@ -51,11 +53,15 @@ def test_bundle_matches_schema(
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
     file.write(f"compatible_build_hashes: {proof}")
   assert main(["build", "--data-version", "2026.12.10"]) == 0
-  document = json.loads((tmp_path / "dist/knx-device-semantics.json").read_text(encoding="utf-8"))
+  path = tmp_path / "dist/knx-device-semantics.json.gz"
+  packed = json.loads(gzip.decompress(path.read_bytes()))
+  document = load(path)
   schema = json.loads((_ROOT / "schema/bundle.schema.json").read_text(encoding="utf-8"))
   Draft202012Validator.check_schema(schema)
-  Draft202012Validator(schema).validate(document)  # pyright: ignore[reportUnknownMemberType]
-  assert document["bundle_version"] == "1.2.0"
+  Draft202012Validator(schema).validate(packed)  # pyright: ignore[reportUnknownMemberType]
+  assert packed["bundle_version"] == "2.0.0"
+  assert len(packed["block_templates"]) == 1
+  assert document == build_bundle(tmp_path, "2026.12.10")
   assert document["data_version"] == "2026.12.10"
   assert len(document["vocabulary"]["standard"]["datapoint_roles"]) == 3
   application = document["applications"][0]
@@ -116,8 +122,8 @@ def test_bundle_deterministic(tmp_path: Path, application_xml: Path) -> None:
   scaffold(read_application(application_xml), tmp_path, "example")
   args = ["build", "--root", str(tmp_path), "--data-version", "2026.12.10"]
   assert main(args) == 0
-  path = tmp_path / "dist/knx-device-semantics.json"
+  path = tmp_path / "dist/knx-device-semantics.json.gz"
   first = path.read_bytes()
   assert main(args) == 0
   assert path.read_bytes() == first
-  assert first.endswith(b"\n")
+  assert gzip.decompress(first).endswith(b"\n")

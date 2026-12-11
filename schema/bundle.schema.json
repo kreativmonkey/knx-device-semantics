@@ -115,11 +115,52 @@
       "title": "Block",
       "type": "object"
     },
+    "BlockTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/Block"
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivationTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "block"
+      ],
+      "title": "BlockTemplate",
+      "type": "object"
+    },
     "BuildHash": {
       "pattern": "^[0-9A-F]{4}$",
       "type": "string"
     },
-    "BundleApplication": {
+    "BundleVocabulary": {
+      "additionalProperties": false,
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/StandardVocabulary"
+        },
+        "extensions": {
+          "$ref": "#/$defs/ExtensionsFile"
+        }
+      },
+      "required": [
+        "standard",
+        "extensions"
+      ],
+      "title": "BundleVocabulary",
+      "type": "object"
+    },
+    "CompactApplication": {
       "additionalProperties": false,
       "properties": {
         "manufacturer": {
@@ -151,31 +192,6 @@
           "title": "Name",
           "type": "string"
         },
-        "blocks": {
-          "items": {
-            "$ref": "#/$defs/Block"
-          },
-          "title": "Blocks",
-          "type": "array"
-        },
-        "profiles": {
-          "items": {
-            "$ref": "#/$defs/Profile"
-          },
-          "title": "Profiles",
-          "type": "array"
-        },
-        "activation": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ActivationTable"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
         "family": {
           "anyOf": [
             {
@@ -202,6 +218,31 @@
           ],
           "default": null,
           "title": "Coverage"
+        },
+        "has_activation": {
+          "title": "Has Activation",
+          "type": "boolean"
+        },
+        "bindings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bindings",
+          "type": "array"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/kds__bundle___Instance"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "profiles": {
+          "items": {
+            "$ref": "#/$defs/kds__bundle___Instance"
+          },
+          "title": "Profiles",
+          "type": "array"
         }
       },
       "required": [
@@ -210,27 +251,12 @@
         "version",
         "hash",
         "name",
+        "has_activation",
+        "bindings",
         "blocks",
         "profiles"
       ],
-      "title": "BundleApplication",
-      "type": "object"
-    },
-    "BundleVocabulary": {
-      "additionalProperties": false,
-      "properties": {
-        "standard": {
-          "$ref": "#/$defs/StandardVocabulary"
-        },
-        "extensions": {
-          "$ref": "#/$defs/ExtensionsFile"
-        }
-      },
-      "required": [
-        "standard",
-        "extensions"
-      ],
-      "title": "BundleVocabulary",
+      "title": "CompactApplication",
       "type": "object"
     },
     "Condition": {
@@ -1040,7 +1066,7 @@
         "instance": {
           "anyOf": [
             {
-              "$ref": "#/$defs/_Instance"
+              "$ref": "#/$defs/kds__model___Instance"
             },
             {
               "type": "null"
@@ -1424,8 +1450,8 @@
       "title": "When",
       "type": "object"
     },
-    "_Instance": {
-      "minimum": 1,
+    "_Index": {
+      "minimum": 0,
       "type": "integer"
     },
     "_ModuleId": {
@@ -1535,15 +1561,30 @@
     "_Version": {
       "pattern": "^[0-9A-F]{2}$",
       "type": "string"
+    },
+    "kds__bundle___Instance": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/_Index"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/_Index"
+          },
+          "type": "array"
+        }
+      ],
+      "type": "array"
+    },
+    "kds__model___Instance": {
+      "minimum": 1,
+      "type": "integer"
     }
   },
   "additionalProperties": false,
   "properties": {
-    "bundle_version": {
-      "const": "1.2.0",
-      "title": "Bundle Version",
-      "type": "string"
-    },
     "data_version": {
       "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$",
       "title": "Data Version",
@@ -1558,22 +1599,43 @@
     "families": {
       "$ref": "#/$defs/FamiliesFile"
     },
+    "bundle_version": {
+      "const": "2.0.0",
+      "title": "Bundle Version",
+      "type": "string"
+    },
+    "block_templates": {
+      "items": {
+        "$ref": "#/$defs/BlockTemplate"
+      },
+      "title": "Block Templates",
+      "type": "array"
+    },
+    "profile_templates": {
+      "items": {
+        "$ref": "#/$defs/Profile"
+      },
+      "title": "Profile Templates",
+      "type": "array"
+    },
     "applications": {
       "items": {
-        "$ref": "#/$defs/BundleApplication"
+        "$ref": "#/$defs/CompactApplication"
       },
       "title": "Applications",
       "type": "array"
     }
   },
   "required": [
-    "bundle_version",
     "data_version",
     "vocabulary",
     "library",
     "families",
+    "bundle_version",
+    "block_templates",
+    "profile_templates",
     "applications"
   ],
-  "title": "Bundle",
+  "title": "CompactBundle",
   "type": "object"
 }

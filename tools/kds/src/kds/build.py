@@ -20,35 +20,41 @@ from kds.validate.rules_profiles import block_activation
 from kds.vocab import StandardVocabulary
 
 
-class _BundleModel(BaseModel):
+class BundleModel(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
 
-class BundleVocabulary(_BundleModel):
+class BundleVocabulary(BundleModel):
   standard: StandardVocabulary
   extensions: ExtensionsFile
 
 
-class BundleApplication(_BundleModel):
+class BundleIdentity(BundleModel):
   manufacturer: Annotated[str, StringConstraints(pattern=r"^M-[0-9A-F]{4}$")]
   application_number: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
   version: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{2}$")]
   hash: BuildHash
   compatible_build_hashes: list[BuildHash] = Field(default_factory=list[BuildHash])
   name: str
-  blocks: list[Block]
-  profiles: list[Profile]
-  activation: ActivationTable | None = None
   family: str | None = None
   coverage: dict[str, FeatureStatus] | None = None
 
 
-class Bundle(_BundleModel):
-  bundle_version: Literal["1.2.0"]
+class BundleApplication(BundleIdentity):
+  blocks: list[Block]
+  profiles: list[Profile]
+  activation: ActivationTable | None = None
+
+
+class BundleMetadata(BundleModel):
   data_version: Annotated[str, StringConstraints(pattern=r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$")]
   vocabulary: BundleVocabulary
   library: LibraryProfilesFile
   families: FamiliesFile
+
+
+class Bundle(BundleMetadata):
+  bundle_version: Literal["1.2.0"]
   applications: list[BundleApplication]
 
 
@@ -58,7 +64,7 @@ class BundleValidationError(ValueError):
     super().__init__("\n".join(str(finding) for finding in findings))
 
 
-def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
+def build_model(root: Path, data_version: str) -> Bundle:
   repo = load_repo(root)
   errors = [item for item in validate_repo(repo, root) if item.severity == "error"]
   if errors:
@@ -94,7 +100,7 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
         )
       )
   applications.sort(key=lambda item: (item.manufacturer, item.application_number, item.version))
-  bundle = Bundle(
+  return Bundle(
     bundle_version="1.2.0",
     data_version=data_version,
     vocabulary=BundleVocabulary(
@@ -105,4 +111,7 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
     families=repo.families,
     applications=applications,
   )
-  return bundle.model_dump(mode="json", by_alias=True)
+
+
+def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
+  return build_model(root, data_version).model_dump(mode="json", by_alias=True)
