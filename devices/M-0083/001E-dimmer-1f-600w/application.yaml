@@ -4,25 +4,68 @@ name: Single-output 600 W mains dimmer
 variant: dimmer-1f-600w
 versions:
   - "13"
+family: dimmer-actuator
+derived_activation: true
+coverage:
+  "13":
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: not_present
+    colour-temperature: not_present
+    colour-components: not_present
+    staircase: covered
+    lock: covered
+    priority: not_present
+    scenes: not_present
+    day-night: not_present
+    diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on
+        hardware.}
+    metering: not_present
 includes:
-  - module: mdt/dimmer-central-enabled-switch-value
+  - module: mdt/dimmer-actuator
+    alias: mdt/dimmer-central-enabled-switch-value
+    blocks: [absolute-7]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      channel: CH-0
-      absolute: O-61_R-10061
-      selector-1: P-1000_R-1000
-      switch: O-60_R-10060
-  - module: mdt/dimmer-output-legacy
+      absolute-7-channel: CH-0
+      absolute-7-object-1: O-61_R-10061
+      absolute-7-object-2: O-60_R-10060
+      preset-dimming-6-channel: CH-0
+      preset-dimming-6-write-1: P-1000_R-1000
+  - module: mdt/dimmer-actuator
+    alias: mdt/dimmer-output-legacy
+    blocks: [absolute-6, switch, staircase-3]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      channel: CH-0
-      absolute: O-3_R-10100
-      selector-1: P-1192_R-1192
-      relative: O-2_R-10099
-      switch: O-0_R-10097
-      selector-2: P-1200_R-1200
-      staircase: O-1_R-10098
-      switch-status: O-4_R-10101
-      brightness-status: O-5_R-10102
+      absolute-6-channel: CH-0
+      absolute-6-object-1: O-3_R-10100
+      absolute-6-object-2: O-2_R-10099
+      absolute-6-object-3: O-4_R-10101
+      absolute-6-object-4: O-5_R-10102
+      switch-channel: CH-0
+      switch-object-1: O-0_R-10097
+      staircase-3-channel: CH-0
+      staircase-3-object-1: O-1_R-10098
+      preset-dimming-5-channel: CH-0
+      preset-dimming-5-write-1: P-1192_R-1192
+  - module: mdt/dimmer-actuator
+    alias: mdt/staircase
+    blocks: [staircase]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      staircase-channel: CH-0
+      staircase-object-1: O-1_R-10098
+  - module: mdt/dimmer-actuator
+    alias: mdt/lock
+    blocks: [lock]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      lock-channel: CH-0
+      lock-object-1: [O-6_R-10103, O-7_R-10104]

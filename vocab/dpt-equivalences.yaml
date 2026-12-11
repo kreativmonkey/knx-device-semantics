@@ -44,16 +44,19 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/dimmer-analogue-output/semantics.yaml: [O-19_R-10019, O-34_R-10034, O-49_R-10049,
-            O-4_R-10004]
+      devices/M-0083/003C-dimmer-rgbw-1-10v/semantics.yaml#switch-status: [O-19_R-10019,
+            O-34_R-10034, O-49_R-10049, O-4_R-10004]
     rationale: The selected state ref carries the channel's binary on/off feedback.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Dimming_Actuator_1_10V_02.pdf#page=10
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/dimmer-output/semantics.yaml: [O-102_R-210, O-38_R-66, O-6_R-18, O-70_R-162]
-      modules/mdt/dimmer-paired/semantics.yaml: [O-6_R-114, O-70_R-258]
+      devices/M-0083/001B-dimmer-4f/semantics.yaml#switch-2: [O-102_R-210, O-38_R-66, O-6_R-18,
+            O-70_R-162]
+      devices/M-0083/001B-dimmer-4f/semantics.yaml#switch-3: [O-6_R-114, O-70_R-258]
+      devices/M-0083/001C-dimmer-2f/semantics.yaml#switch-2: [O-38_R-66, O-6_R-18]
+      devices/M-0083/001C-dimmer-2f/semantics.yaml#switch-3: [O-6_R-114]
     rationale: The selected state ref carries the channel's binary on/off feedback.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_AKD_02_Dimming_Actuator.pdf#page=16
@@ -173,43 +176,55 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/led-auxiliary-relay-din/semantics.yaml: [O-142_R-290, O-142_R-61]
-      modules/mdt/led-auxiliary-relay/semantics.yaml: [O-142_R-132, O-142_R-134, O-142_R-290,
-            O-142_R-61]
-      modules/mdt/led-constant-current-output/semantics.yaml: [native:O-2-4_R-1]
-      modules/mdt/led-constant-current-secondary-output/semantics.yaml: [native:O-2-4_R-1]
-      modules/mdt/led-dimmer-first-output-pair/semantics.yaml:
-        - O-20_R-1
-        - O-20_R-211
-        - O-20_R-358
-        - O-4_R-10004
-        - O-4_R-209
-        - O-4_R-353
-      modules/mdt/led-dimmer-second-output-pair/semantics.yaml: [O-36_R-12, O-36_R-330, O-52_R-334,
-            O-52_R-39]
-      modules/mdt/led-dimmer-with-white-mode/semantics.yaml: [O-20_R-1, O-20_R-211, O-4_R-10004,
-            O-4_R-209]
-      modules/mdt/led-individual-dimmer/semantics.yaml: [O-36_R-12]
-      modules/mdt/led-paired-output/semantics.yaml: [O-36_R-169, O-36_R-365, O-4_R-150, O-4_R-354]
-      modules/mdt/led-parallel-output/semantics.yaml: [O-4_R-150]
-      modules/mdt/led-rgb-brightness/semantics.yaml: [O-80_R-223]
-      modules/mdt/led-rgb-subchannel-with-rgb-mode/semantics.yaml:
-        - O-20_R-104
-        - O-20_R-283
-        - O-36_R-109
-        - O-36_R-213
-        - O-4_R-281
-        - O-4_R-73
-      modules/mdt/led-rgb-subchannel/semantics.yaml: [O-20_R-283, O-36_R-213, O-4_R-281]
-      modules/mdt/led-rgbw-brightness/semantics.yaml: [O-80_R-131, O-80_R-223]
-      modules/mdt/led-rgbw-white-subchannel/semantics.yaml: [O-52_R-335]
-      modules/mdt/led-tunable-white-constant-current/semantics.yaml: [O-40_R-383]
-      modules/mdt/led-tunable-white-primary-output/semantics.yaml: [O-80_R-383]
-      modules/mdt/led-tunable-white-rgb-controller/semantics.yaml: [O-80_R-383]
-      modules/mdt/led-tunable-white-secondary-output/semantics.yaml: [O-106_R-370]
-      modules/mdt/led-tunable-white-standalone/semantics.yaml: [O-80_R-383]
-      modules/mdt/led-tunable-white-subchannel/semantics.yaml: [O-20_R-12, O-4_R-8]
-      modules/mdt/led-white-dimmer/semantics.yaml: [O-20_R-1, O-20_R-211, O-4_R-10004, O-4_R-209]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#absolute-14: [O-80_R-223]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#absolute-15: [O-20_R-283, O-36_R-213, O-4_R-281]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#absolute-16: [O-52_R-335]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#absolute-2-2: [O-20_R-104, O-20_R-358,
+            O-36_R-109, O-36_R-330, O-36_R-365, O-4_R-353, O-4_R-354, O-4_R-73, O-52_R-334,
+            O-80_R-131]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#absolute-3-2: [O-20_R-211, O-4_R-209]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#switch-5: [O-142_R-61]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#switch-6: [O-106_R-370, O-80_R-383]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#switch-status-2: [O-20_R-1, O-36_R-12,
+            O-4_R-10004, O-52_R-39]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#switch-status-3: [O-36_R-169, O-4_R-150]
+      devices/M-0083/003D-led-rgbw-4f/semantics.yaml#switch-status-4: [O-142_R-290]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#absolute-14: [O-80_R-223]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#absolute-15: [O-20_R-283, O-36_R-213, O-4_R-281]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#absolute-2-2: [O-20_R-211, O-4_R-209]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#switch-5: [O-142_R-61]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#switch-7: [O-80_R-383]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#switch-status-2: [O-20_R-1, O-36_R-12,
+            O-4_R-10004]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#switch-status-3: [O-4_R-150]
+      devices/M-0083/003E-led-rgb-3f/semantics.yaml#switch-status-4: [O-142_R-290]
+      devices/M-0083/003F-led-white-2f/semantics.yaml#absolute-2-2: [O-20_R-211, O-4_R-209]
+      devices/M-0083/003F-led-white-2f/semantics.yaml#switch-5: [O-142_R-132]
+      devices/M-0083/003F-led-white-2f/semantics.yaml#switch-8: [O-80_R-383]
+      devices/M-0083/003F-led-white-2f/semantics.yaml#switch-status-2: [O-20_R-1, O-4_R-10004]
+      devices/M-0083/003F-led-white-2f/semantics.yaml#switch-status-3: [O-4_R-150]
+      devices/M-0083/003F-led-white-2f/semantics.yaml#switch-status-4: [O-142_R-134]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#absolute-14: [O-80_R-223]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#absolute-15: [O-20_R-283, O-36_R-213,
+            O-4_R-281]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#absolute-16: [O-52_R-335]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#absolute-2-2: [O-20_R-104, O-20_R-358,
+            O-36_R-109, O-36_R-330, O-36_R-365, O-4_R-353, O-4_R-354, O-4_R-73, O-52_R-334,
+            O-80_R-131]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#absolute-3-2: [O-20_R-211, O-4_R-209]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#switch-6: [O-106_R-370, O-80_R-383]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#switch-9: [O-142_R-61]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#switch-status-2: [O-20_R-1, O-36_R-12,
+            O-4_R-10004, O-52_R-39]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#switch-status-3: [O-36_R-169, O-4_R-150]
+      devices/M-0083/0040-led-rgbw-4f-din/semantics.yaml#switch-status-4: [O-142_R-290]
+      devices/M-0083/013F-led-constant-current-2f/semantics.yaml#switch-10: [O-40_R-383]
+      devices/M-0083/013F-led-constant-current-2f/semantics.yaml#switch-status-5: [O-20_R-12,
+            O-4_R-8]
+      devices/M-0083/013F-led-constant-current-2f/semantics.yaml#switch-status-6: [
+            MD-1_M-1_MI-1_O-2-4_R-1]
+      devices/M-0083/013F-led-constant-current-2f/semantics.yaml#switch-status-7: [
+            MD-1_M-2_MI-1_O-2-4_R-1]
     rationale: The selected state ref carries the channel's binary on/off feedback.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_LED_Controller_01.pdf#page=12
@@ -280,8 +295,6 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/switch-paired/semantics.yaml: [native:O-2-38_R-3, native:O-2-7_R-3]
-      modules/mdt/universal-staircase/semantics.yaml: [native:O-2-38_R-4, native:O-2-7_R-4]
       devices/M-0083/0004-switch-24f/semantics.yaml#relay:
         - O-8_R-18
         - MD-1_M-1_MI-1_O-2-8_R-3
@@ -529,6 +542,76 @@ equivalences:
         - MD-1_M-1_MI-1_O-2-7_R-3
         - MD-1_M-4_MI-1_O-2-7_R-3
         - MD-1_M-7_MI-1_O-2-7_R-3
+      devices/M-0083/00C0-switch-24f-blind-12f/semantics.yaml#staircase: [MD-5_M-104_MI-1_O-2-38_R-4,
+        MD-5_M-108_MI-1_O-2-38_R-4, MD-5_M-114_MI-1_O-2-38_R-4, MD-5_M-118_MI-1_O-2-38_R-4,
+            MD-5_M-14_MI-1_O-2-38_R-4, MD-5_M-18_MI-1_O-2-38_R-4, MD-5_M-24_MI-1_O-2-38_R-4,
+            MD-5_M-28_MI-1_O-2-38_R-4, MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-34_MI-1_O-2-38_R-4,
+            MD-5_M-38_MI-1_O-2-38_R-4, MD-5_M-44_MI-1_O-2-38_R-4, MD-5_M-48_MI-1_O-2-38_R-4,
+            MD-5_M-54_MI-1_O-2-38_R-4, MD-5_M-58_MI-1_O-2-38_R-4, MD-5_M-64_MI-1_O-2-38_R-4,
+            MD-5_M-68_MI-1_O-2-38_R-4, MD-5_M-6_MI-1_O-2-38_R-4, MD-5_M-74_MI-1_O-2-38_R-4,
+            MD-5_M-78_MI-1_O-2-38_R-4, MD-5_M-84_MI-1_O-2-38_R-4, MD-5_M-88_MI-1_O-2-38_R-4,
+            MD-5_M-94_MI-1_O-2-38_R-4, MD-5_M-98_MI-1_O-2-38_R-4]
+      devices/M-0083/00C0-switch-24f-blind-12f/semantics.yaml#switch: [MD-3_M-103_MI-1_O-2-38_R-3,
+            MD-3_M-107_MI-1_O-2-38_R-3, MD-3_M-113_MI-1_O-2-38_R-3, MD-3_M-117_MI-1_O-2-38_R-3,
+            MD-3_M-13_MI-1_O-2-38_R-3, MD-3_M-17_MI-1_O-2-38_R-3, MD-3_M-1_MI-1_O-2-38_R-3,
+            MD-3_M-23_MI-1_O-2-38_R-3, MD-3_M-27_MI-1_O-2-38_R-3, MD-3_M-33_MI-1_O-2-38_R-3,
+            MD-3_M-37_MI-1_O-2-38_R-3, MD-3_M-43_MI-1_O-2-38_R-3, MD-3_M-47_MI-1_O-2-38_R-3,
+            MD-3_M-53_MI-1_O-2-38_R-3, MD-3_M-57_MI-1_O-2-38_R-3, MD-3_M-5_MI-1_O-2-38_R-3,
+            MD-3_M-63_MI-1_O-2-38_R-3, MD-3_M-67_MI-1_O-2-38_R-3, MD-3_M-73_MI-1_O-2-38_R-3,
+            MD-3_M-77_MI-1_O-2-38_R-3, MD-3_M-83_MI-1_O-2-38_R-3, MD-3_M-87_MI-1_O-2-38_R-3,
+            MD-3_M-93_MI-1_O-2-38_R-3, MD-3_M-97_MI-1_O-2-38_R-3]
+      devices/M-0083/00C1-switch-16f-blind-8f/semantics.yaml#staircase: [MD-5_M-14_MI-1_O-2-38_R-4,
+            MD-5_M-18_MI-1_O-2-38_R-4, MD-5_M-24_MI-1_O-2-38_R-4, MD-5_M-28_MI-1_O-2-38_R-4,
+            MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-34_MI-1_O-2-38_R-4, MD-5_M-38_MI-1_O-2-38_R-4,
+            MD-5_M-44_MI-1_O-2-38_R-4, MD-5_M-48_MI-1_O-2-38_R-4, MD-5_M-54_MI-1_O-2-38_R-4,
+            MD-5_M-58_MI-1_O-2-38_R-4, MD-5_M-64_MI-1_O-2-38_R-4, MD-5_M-68_MI-1_O-2-38_R-4,
+            MD-5_M-6_MI-1_O-2-38_R-4, MD-5_M-74_MI-1_O-2-38_R-4, MD-5_M-78_MI-1_O-2-38_R-4]
+      devices/M-0083/00C1-switch-16f-blind-8f/semantics.yaml#switch-2: [MD-3_M-13_MI-1_O-2-38_R-3,
+            MD-3_M-17_MI-1_O-2-38_R-3, MD-3_M-1_MI-1_O-2-38_R-3, MD-3_M-23_MI-1_O-2-38_R-3,
+            MD-3_M-27_MI-1_O-2-38_R-3, MD-3_M-33_MI-1_O-2-38_R-3, MD-3_M-37_MI-1_O-2-38_R-3,
+            MD-3_M-43_MI-1_O-2-38_R-3, MD-3_M-47_MI-1_O-2-38_R-3, MD-3_M-53_MI-1_O-2-38_R-3,
+            MD-3_M-57_MI-1_O-2-38_R-3, MD-3_M-5_MI-1_O-2-38_R-3, MD-3_M-63_MI-1_O-2-38_R-3,
+            MD-3_M-67_MI-1_O-2-38_R-3, MD-3_M-73_MI-1_O-2-38_R-3, MD-3_M-77_MI-1_O-2-38_R-3]
+      devices/M-0083/00C2-switch-8f-blind-4f/semantics.yaml#staircase: [MD-5_M-14_MI-1_O-2-38_R-4,
+            MD-5_M-18_MI-1_O-2-38_R-4, MD-5_M-24_MI-1_O-2-38_R-4, MD-5_M-28_MI-1_O-2-38_R-4,
+            MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-34_MI-1_O-2-38_R-4, MD-5_M-38_MI-1_O-2-38_R-4,
+            MD-5_M-6_MI-1_O-2-38_R-4]
+      devices/M-0083/00C2-switch-8f-blind-4f/semantics.yaml#switch-2: [MD-3_M-13_MI-1_O-2-38_R-3,
+            MD-3_M-17_MI-1_O-2-38_R-3, MD-3_M-1_MI-1_O-2-38_R-3, MD-3_M-23_MI-1_O-2-38_R-3,
+            MD-3_M-27_MI-1_O-2-38_R-3, MD-3_M-33_MI-1_O-2-38_R-3, MD-3_M-37_MI-1_O-2-38_R-3,
+            MD-3_M-5_MI-1_O-2-38_R-3]
+      devices/M-0083/00C3-switch-6f-blind-3f/semantics.yaml#staircase: [MD-5_M-14_MI-1_O-2-38_R-4,
+            MD-5_M-18_MI-1_O-2-38_R-4, MD-5_M-24_MI-1_O-2-38_R-4, MD-5_M-28_MI-1_O-2-38_R-4,
+            MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-6_MI-1_O-2-38_R-4]
+      devices/M-0083/00C3-switch-6f-blind-3f/semantics.yaml#switch-2: [MD-3_M-13_MI-1_O-2-38_R-3,
+            MD-3_M-17_MI-1_O-2-38_R-3, MD-3_M-1_MI-1_O-2-38_R-3, MD-3_M-23_MI-1_O-2-38_R-3,
+            MD-3_M-27_MI-1_O-2-38_R-3, MD-3_M-5_MI-1_O-2-38_R-3]
+      devices/M-0083/00C4-switch-4f-blind-2f/semantics.yaml#staircase: [MD-5_M-14_MI-1_O-2-38_R-4,
+            MD-5_M-18_MI-1_O-2-38_R-4, MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-6_MI-1_O-2-38_R-4]
+      devices/M-0083/00C4-switch-4f-blind-2f/semantics.yaml#switch-2: [MD-3_M-13_MI-1_O-2-38_R-3,
+            MD-3_M-17_MI-1_O-2-38_R-3, MD-3_M-1_MI-1_O-2-38_R-3, MD-3_M-5_MI-1_O-2-38_R-3]
+      devices/M-0083/00C5-switch-2f-blind-1f/semantics.yaml#staircase: [MD-5_M-2_MI-1_O-2-38_R-4,
+            MD-5_M-6_MI-1_O-2-38_R-4]
+      devices/M-0083/00C5-switch-2f-blind-1f/semantics.yaml#switch-2: [MD-3_M-1_MI-1_O-2-38_R-3,
+            MD-3_M-5_MI-1_O-2-38_R-3]
+      devices/M-0083/00C6-switch-2f-blind-1f-input-2f/semantics.yaml#staircase: [
+            MD-5_M-2_MI-1_O-2-38_R-4, MD-5_M-6_MI-1_O-2-38_R-4]
+      devices/M-0083/00C6-switch-2f-blind-1f-input-2f/semantics.yaml#switch-2: [
+            MD-3_M-1_MI-1_O-2-38_R-3, MD-3_M-5_MI-1_O-2-38_R-3]
+      devices/M-0083/0213-room-6out-8in/semantics.yaml#staircase: [MD-5_M-14_MI-1_O-2-7_R-4,
+            MD-5_M-18_MI-1_O-2-7_R-4, MD-5_M-24_MI-1_O-2-7_R-4, MD-5_M-28_MI-1_O-2-7_R-4,
+            MD-5_M-2_MI-1_O-2-7_R-4, MD-5_M-6_MI-1_O-2-7_R-4]
+      devices/M-0083/0213-room-6out-8in/semantics.yaml#switch-2: [MD-3_M-13_MI-1_O-2-7_R-3,
+            MD-3_M-17_MI-1_O-2-7_R-3, MD-3_M-1_MI-1_O-2-7_R-3, MD-3_M-23_MI-1_O-2-7_R-3,
+            MD-3_M-27_MI-1_O-2-7_R-3, MD-3_M-5_MI-1_O-2-7_R-3]
+      devices/M-0083/0214-room-8out-10in/semantics.yaml#staircase: [MD-5_M-14_MI-1_O-2-7_R-4,
+            MD-5_M-18_MI-1_O-2-7_R-4, MD-5_M-24_MI-1_O-2-7_R-4, MD-5_M-28_MI-1_O-2-7_R-4,
+            MD-5_M-2_MI-1_O-2-7_R-4, MD-5_M-34_MI-1_O-2-7_R-4, MD-5_M-38_MI-1_O-2-7_R-4,
+            MD-5_M-6_MI-1_O-2-7_R-4]
+      devices/M-0083/0214-room-8out-10in/semantics.yaml#switch-2: [MD-3_M-13_MI-1_O-2-7_R-3,
+            MD-3_M-17_MI-1_O-2-7_R-3, MD-3_M-1_MI-1_O-2-7_R-3, MD-3_M-23_MI-1_O-2-7_R-3,
+            MD-3_M-27_MI-1_O-2-7_R-3, MD-3_M-33_MI-1_O-2-7_R-3, MD-3_M-37_MI-1_O-2-7_R-3,
+            MD-3_M-5_MI-1_O-2-7_R-3]
     rationale: The selected state ref carries the channel's binary on/off feedback.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Switch_Actuator_03.pdf#page=13

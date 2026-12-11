@@ -617,6 +617,76 @@ roles:
     description: Reports whether the clock uses summer or winter time with the configured polarity.
     dpt: [DPST-1-1]
     rationale: The standard roles have no daylight saving state.
+  - id: XDR-BinaryContactState
+    name: Binary contact state
+    description: Reports the state of a configured binary contact.
+    dpt: [DPST-1-11]
+    rationale: The input can report a contact state independently of the command sent to a load.
+    standard_candidate: DR-2
+  - id: XDR-LightHue
+    name: Light hue
+    description: Sets or reports the hue of a light as an angle or a normalised value.
+    dpt: [DPST-5-3, DPST-5-1]
+    rationale: Hue is a colour coordinate and can change independently of brightness.
+    standard_candidate: DR-14
+  - id: XDR-LightSaturation
+    name: Light saturation
+    description: Sets or reports the saturation of a light as a percentage.
+    dpt: [DPST-5-1]
+    rationale: Saturation is a colour coordinate and can change independently of brightness.
+    standard_candidate: DR-14
+  - id: XDR-PriorityOverride
+    name: Priority override input
+    description: Applies or releases a configured priority state.
+    dpt: [DPST-1-1, DPST-1-3, DPST-1-5]
+    rationale: A priority input selects the configured override state instead of commanding the
+      normal output directly.
+    standard_candidate: DR-1
+  - id: XDR-PriorityLevel
+    name: Priority level input
+    description: Requests a brightness level through the actuator's priority function.
+    dpt: [DPST-5-1]
+    rationale: The priority level takes precedence over the normal dimming command.
+    standard_candidate: DR-14
+  - id: XDR-SeasonMode
+    name: Summer and winter mode
+    description: Selects or reports the seasonal mode of a heating system.
+    dpt: [DPST-1-1]
+    rationale: Seasonal operation and room comfort modes are independent settings.
+    standard_candidate: DR-12
+  - id: XDR-ThermalDemand
+    name: Thermal demand indication
+    description: Reports whether one or more zones request heating or cooling.
+    dpt: [DPST-1-2]
+    rationale: The binary demand signal describes the system request rather than an individual
+      valve's position.
+    standard_candidate: DR-17
+  - id: XDR-ValveFeedback
+    name: Valve position feedback
+    description: Reports the open state or applied control value of a heating or cooling valve.
+    dpt: [DPST-1-1, DPST-1-11, DPST-5-1]
+    rationale: A valve can report the applied control value or open state independently of the
+      command input.
+    standard_candidate: DR-11
+  - id: XDR-ForcedSwitch
+    name: Forced switching command
+    description: Overrides the automatic switching state or releases the override.
+    dpt: [DPST-2-1]
+    rationale: The standard switch command has no separate control bit to release an override.
+    standard_candidate: DR-1
+  - id: XDR-CondensationAlarm
+    name: Condensation protection alarm
+    description: Signals that condensation protection should interrupt cooling.
+    dpt: [DPST-1-5]
+    rationale: A condensation alarm inhibits cooling independently of comfort mode or demand.
+    standard_candidate: DR-12
+  - id: XDR-EquipmentFault
+    name: Equipment or sensor fault
+    description: Reports a failure detected in an equipment unit or one of its sensors.
+    dpt: [DPT-1, DPST-1-1, DPST-1-5]
+    rationale: Standard on/off feedback reports operating state and cannot identify a fault.
+    standard_candidate: DR-2
+
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -955,4 +1025,63 @@ blocks:
       - XDR-DayNightState
       - XDR-DaylightSavingState
     rationale: The standard functional blocks do not cover time distribution or calculated solar events.
+  - id: XFB-BinaryContactInput
+    name: Binary contact input
+    description: Reports the contact state of a binary input.
+    roles: [XDR-BinaryContactState]
+    rationale: A contact state is available without tying the input to a switching command.
+    standard_candidate: FB-Light.20Switching.20Sensor.20Basic
+  - id: XFB-LightColourComponents
+    name: Light colour components
+    description: Sets or reports the separately available hue and saturation of a light.
+    roles: [XDR-LightHue, XDR-LightSaturation]
+    rationale: Some lights expose colour coordinates individually.
+    standard_candidate: FB-Dimming.20Actuator.20Basic
+  - id: XFB-PriorityOverride
+    name: Priority override
+    description: Applies a priority request to an output.
+    roles: [XDR-PriorityOverride, XDR-PriorityLevel]
+    rationale: An override takes precedence over the normal output control.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-ActuatorDiagnostics
+    name: Actuator diagnostics
+    description: Reports faults in actuators and connected loads.
+    roles: [XDR-EquipmentFault]
+    rationale: The standard output feedback roles describe the load state.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-ThermalMode
+    name: Thermal system mode
+    description: Selects or reports seasonal operation or heating and cooling changeover.
+    roles: [XDR-SeasonMode, XDR-HeatingCoolingSelection]
+    rationale: An installation can switch system-wide operating rules separately from zone HVAC
+      modes.
+  - id: XFB-ValveFeedback
+    name: Valve feedback
+    description: Reports the open state or opening of a valve.
+    roles: [XDR-ValveFeedback]
+    rationale: The physical output can report valve operation independently of its demand input.
+  - id: XFB-ThermalDemand
+    name: System thermal demand
+    description: Reports the combined heating or cooling demand of the connected zones.
+    roles: [XDR-ThermalDemand]
+    rationale: A combined demand can run a heat source or a circulation pump.
+  - id: XFB-DayNightSignal
+    name: Day and night signal
+    description: Publishes or receives the day and night state for a building function.
+    roles: [XDR-DayNightState]
+    rationale: The state is shared by functions beyond display and lighting.
+    standard_candidate: FB-Light.20Switching.20Sensor.20Basic
+  - id: XFB-ForcedSwitchControl
+    name: Forced switching control
+    description: Receives a priority override and returns control to automation on release.
+    roles: [XDR-ForcedSwitch]
+    rationale: Forced switching overrides the normal load command until the override is released.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-ClimateProtection
+    name: Climate protection
+    description: Reports temperature limits or uses alarm inputs to protect the heating or cooling
+      system.
+    roles: [XDR-ThresholdExceeded, XDR-ThresholdUnderrun, XDR-CondensationAlarm]
+    rationale: Protection signals are separate from regular thermostat setpoint and mode control.
+
 properties: []
