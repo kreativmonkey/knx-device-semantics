@@ -1,0 +1,87 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch a light (key {n})
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 0
+      - param: $switch-mode
+        value: 0
+    provides: [switch]
+    verification: inferred
+  - id: dim
+    implements: button.light-dimming
+    title: Switch and dim a light (key {n})
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 1
+    provides: [dim]
+    verification: inferred
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind (key {n})
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 2
+    provides: [blind]
+    verification: inferred
+  - id: raw
+    implements: input.push-button-raw
+    title: Forward press and release (key {n})
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 0
+      - param: $switch-mode
+        value: 5
+      - param: $pressed-value
+        value: 1
+      - param: $released-value
+        value: 0
+    provides: [raw]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene (key {n})
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 3
+      - param: $scene-save
+        value: 0
+    provides: [scene]
+    verification: inferred
+  - id: value
+    implements: button.value-send
+    title: Send a preset value (key {n})
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 2
+      - param: $function
+        value: 0
+      - param: $switch-mode
+        value: 256
+      - param: $mode-3
+        value: 0
+    provides: [value]
+    verification: inferred

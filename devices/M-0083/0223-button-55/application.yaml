@@ -1,0 +1,19 @@
+manufacturer: M-0083
+application_number: "0223"
+name: 2-key 55 mm push button
+variant: button-55
+versions: ["21"]
+includes:
+  - module: mdt/button-55-key
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1]
+      layout: P-8_R-16
+  - module: mdt/button-55-rocker
+    instances: "1..1"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      layout: P-8_R-16

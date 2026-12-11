@@ -9,13 +9,16 @@ from kds.fingerprint import load_fingerprint, write_fingerprint
 from kds.model import (
   ApplicationFile,
   Block,
+  Condition,
   LibraryProfilesFile,
   ModuleFile,
   ModuleInclude,
   Profile,
+  ProfileSetting,
   ProfilesFile,
   Scope,
   SemanticsFile,
+  When,
 )
 from kds.repo import AppEntry, ModuleEntry, Repo
 from kds.source import read_application
@@ -300,6 +303,85 @@ def test_module_aliases_allow_two_instances_with_the_same_ordinal(
   ]
   assert [p.scope.module for p in expanded.profiles] == ["example/first", "example/second"]
   assert {f.rule for f in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+
+
+def test_include_activation_expands_per_instance_and_preserves_scope(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    application_xml,
+    "name:BTN_{n}In1",
+    alias="example/installed-button",
+    instance_bindings={"mount": ["P-1_R-1", "P-2_R-2"]},
+    activation_conditions=[{"param": "$mount", "in": [1, 2]}],
+  )
+  module = repo.modules[MODULE_ID]
+  local = Condition(param="P-1_R-1", at_least=1)
+  module.semantics.blocks[0].when = When(all=[local])
+  profile = module.profiles.profiles[0]
+  profile.scope = Scope(module=MODULE_ID, instance=1)
+  profile.set = [ProfileSetting(param=local.param, value=1)]
+
+  expanded = expand_application(repo, entry, "10")
+
+  assert not expanded.findings
+  for index, parameter in enumerate(["P-1_R-1", "P-2_R-2"]):
+    activation = Condition.model_validate({"param": parameter, "in": [1, 2]})
+    assert expanded.blocks[index].when == When(all=[activation, local])
+    assert expanded.profiles[index].prerequisites == [activation]
+    assert expanded.profiles[index].scope == Scope(
+      module="example/installed-button", instance=index + 1
+    )
+    assert expanded.profiles[index].set == profile.set
+  assert {finding.rule for finding in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+
+
+def test_include_activation_guards_an_unconditional_native_block(
+  tmp_path: Path, module_xml: Path
+) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    module_xml,
+    "O-2",
+    addressing="module_def",
+    module_def="MD-1",
+    activation_conditions=[{"param": "P-4_R-4", "at_least": 1}],
+  )
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "CH-1"
+  module.profiles.profiles[0].scope = Scope(module=MODULE_ID, instance=1)
+
+  expanded = expand_application(repo, entry, "10")
+
+  assert not expanded.findings
+  activation = Condition(param="P-4_R-4", at_least=1)
+  assert all(block.when == When(all=[activation]) for block in expanded.blocks)
+  assert all(profile.prerequisites == [activation] for profile in expanded.profiles)
+  assert {finding.rule for finding in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+
+
+def test_include_activation_reports_unrepresentable_disjunction(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    application_xml,
+    "name:BTN_{n}In1",
+    instances="1..1",
+    activation_conditions=[{"param": "P-1_R-1", "in": [1]}],
+  )
+  repo.modules[MODULE_ID].semantics.blocks[0].when = When(
+    any=[
+      Condition(param="P-1_R-1", at_least=1),
+      Condition(param="P-2_R-2", at_least=1),
+    ]
+  )
+
+  (finding,) = expand_application(repo, entry, "10").findings
+
+  assert (finding.rule, finding.severity, finding.yaml_path) == ("R16", "error", "includes[0]")
+  assert "when.any" in finding.message
 
 
 def _make_collision[T: (Block, Profile)](local: list[T], direct: list[T], origin: str) -> str:

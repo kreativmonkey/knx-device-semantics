@@ -1,0 +1,335 @@
+# Use the object reference selected by the ETS conditions on each block.
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [0]
+        - param: $mode-4
+          in: [0]
+    datapoints:
+      - com_object: $switch
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [0]
+        - param: $mode-4
+          in: [1]
+    datapoints:
+      - com_object: $switch-2
+        role: DR-1
+      - com_object: $feedback
+        role: DR-2
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-5
+          in: [0]
+    datapoints:
+      - com_object: $switch-3
+        role: DR-1
+  - id: switch-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-6
+          in: [0]
+    datapoints:
+      - com_object: $switch-4
+        role: DR-1
+  - id: switch-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-5
+          in: [1]
+    datapoints:
+      - com_object: $switch-3
+        role: DR-1
+  - id: switch-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-6
+          in: [1]
+    datapoints:
+      - com_object: $switch-4
+        role: DR-1
+  - id: switch-7
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-5
+          in: [2]
+    datapoints:
+      - com_object: $switch-5
+        role: DR-1
+      - com_object: $feedback-2
+        role: DR-2
+  - id: switch-8
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-6
+          in: [2]
+    datapoints:
+      - com_object: $switch-6
+        role: DR-1
+      - com_object: $feedback-3
+        role: DR-2  # ETS uses its 1.011 feedback reference for the toggle state.
+  - id: dim
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [2]
+    datapoints:
+      - com_object: $switch-7
+        role: DR-1
+      - com_object: $feedback-4
+        role: DR-2
+      - com_object: $relative
+        role: DR-3
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [3]
+    datapoints:
+      - com_object: $move
+        role: DR-5
+      - com_object: $stop
+        role: DR-6
+  - id: raw
+    block: XFB-RawButtonInput
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [4]
+        - param: $pressed-value
+          in: [1]
+        - param: $released-value
+          in: [0]
+    datapoints:
+      - com_object: $state
+        role: XDR-RawButton  # ETS types this as 1.011 and provides explicit pressed and released value parameters.
+  - id: scene
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [5]
+        - param: $mode-7
+          in: [2]
+    datapoints:
+      - com_object: $scene
+        role: XDR-SceneTrigger
+  - id: scene-2
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-5
+          in: [3]
+        - param: $mode-8
+          in: [3]
+    datapoints:
+      - com_object: $scene-2
+        role: XDR-SceneTrigger
+  - id: scene-3
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-6
+          in: [3]
+        - param: $mode-9
+          in: [3]
+    datapoints:
+      - com_object: $scene-3
+        role: XDR-SceneTrigger
+  - id: value
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [5]
+        - param: $mode-7
+          in: [0]
+    datapoints:
+      - com_object: $value
+        role: XDR-PresetValue
+  - id: value-2
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [5]
+        - param: $mode-7
+          in: [1]
+    datapoints:
+      - com_object: $value-2
+        role: XDR-PresetValue
+  - id: value-3
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-5
+          in: [3]
+        - param: $mode-8
+          in: [0]
+    datapoints:
+      - com_object: $value-3
+        role: XDR-PresetValue
+  - id: value-4
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-6
+          in: [3]
+        - param: $mode-9
+          in: [0]
+    datapoints:
+      - com_object: $value-4
+        role: XDR-PresetValue
+  - id: value-5
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-5
+          in: [3]
+        - param: $mode-8
+          in: [1]
+    datapoints:
+      - com_object: $value-5
+        role: XDR-PresetValue
+  - id: value-6
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $mode
+          in: [1]
+        - param: $mode-2
+          in: [6]
+        - param: $mode-3
+          in: [1]
+        - param: $mode-6
+          in: [3]
+        - param: $mode-9
+          in: [1]
+    datapoints:
+      - com_object: $value-6
+        role: XDR-PresetValue

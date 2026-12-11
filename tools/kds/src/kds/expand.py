@@ -180,14 +180,31 @@ class _Resolver:
       raise ValueError(f"No channel matches {selector!r}")
     return selector
 
-  def when(self, when: When) -> When:
+  @cached_property
+  def activation_conditions(self) -> list[Condition]:
+    return [
+      condition.model_copy(
+        update={
+          "param": self.param(condition.param)
+          if condition.param.startswith("$")
+          else self.application_param(condition.param)
+        }
+      )
+      for condition in self.include.activation_conditions
+    ]
+
+  def when(self, when: When | None) -> When | None:
+    activation = self.activation_conditions
+    if when is None:
+      return When(all=activation) if activation else None
+    if activation and when.any is not None:
+      raise ValueError("Include activation_conditions cannot be combined with a block's when.any")
     key = "all" if when.all is not None else "any"
     conditions = when.all if when.all is not None else when.any
     return when.model_copy(
       update={
-        key: [
-          cond.model_copy(update={"param": self.param(cond.param)}) for cond in conditions or []
-        ]
+        key: activation
+        + [cond.model_copy(update={"param": self.param(cond.param)}) for cond in conditions or []]
       }
     )
 
@@ -196,7 +213,7 @@ class _Resolver:
       update={
         "id": self.prefix + render_instance(block.id, self.instance),
         "channel": self.channel(block.channel) if block.channel is not None else None,
-        "when": self.when(block.when) if block.when is not None else None,
+        "when": self.when(block.when),
         "datapoints": [self.ko(datapoint) for datapoint in block.datapoints],
         "parameters": [
           mapping.model_copy(update={"param": self.param(mapping.param)})
@@ -223,6 +240,7 @@ class _Resolver:
     )
     if (count := self.include.instance_count_param) is not None:
       prerequisites.append(Condition(param=self.application_param(count), at_least=self.instance))
+    prerequisites.extend(self.activation_conditions)
     return profile.model_copy(
       update={
         "id": self.prefix + render_instance(profile.id, self.instance),
@@ -252,6 +270,7 @@ def _module(
 ) -> tuple[list[ExpandedBlock], list[ExpandedProfile]]:
   # Resolve the instance even when a module contains no references.
   _ = resolver.module_instance
+  _ = resolver.activation_conditions
   return (
     [
       resolver.block(block, module.semantics.verification, module.semantics.source)

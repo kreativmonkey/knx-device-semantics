@@ -1,0 +1,29 @@
+# Use the object reference selected by the ETS conditions on each block.
+verification: inferred
+blocks:
+  - id: setpoint
+    block: XFB-RoomSetpointControl
+    function_types: [FT-8, FT-9]
+    when:
+      all:
+        - param: $layout
+          in: [1]
+        - param: P-2_R-2
+          in: [4]
+    datapoints:
+      - com_object: O-2-2_R-88
+        role: DR-10
+  - id: setpoint-2
+    block: XFB-RoomSetpointControl
+    function_types: [FT-8, FT-9]
+    when:
+      all:
+        - param: $layout
+          in: [1]
+        - param: P-2_R-2
+          in: [4]
+        - param: P-105_R-368
+          in: [3]
+    datapoints:
+      - com_object: O-2-0_R-94
+        role: DR-10

@@ -76,6 +76,10 @@ class ModuleInclude(_SourceModel):
   stride: int | None = None
   parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   instance_bindings: dict[str, str | list[str]] = Field(default_factory=dict[str, str | list[str]])
+  activation_conditions: list[Condition] = Field(
+    default_factory=list[Condition],
+    description="Application parameter conditions for every block and profile in this include.",
+  )
   profile_prerequisites: list[Condition] = Field(default_factory=list[Condition])
   instance_count_param: str | None = None
   verification: Verification | None = None

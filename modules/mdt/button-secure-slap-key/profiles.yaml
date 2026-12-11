@@ -1,0 +1,97 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch a light (whole surface)
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 1
+      - param: $mode-2
+        value: 0
+    provides: [switch]
+    verification: inferred
+  - id: dim
+    implements: button.light-dimming
+    title: Switch and dim a light (whole surface)
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 0
+      - param: $function
+        value: 1
+    provides: [dim]
+    verification: inferred
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind (whole surface)
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 0
+      - param: $function
+        value: 2
+    provides: [blind]
+    verification: inferred
+  - id: raw
+    implements: input.push-button-raw
+    title: Forward press and release (whole surface)
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 0
+      - param: $function
+        value: 0
+      - param: $switch-mode
+        value: 2
+      - param: $pressed-value
+        value: 1
+      - param: $released-value
+        value: 0
+      - param: $release-delay
+        value: 0
+    provides: [raw]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene (whole surface)
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 1
+      - param: $mode-2
+        value: 3
+      - param: $mode-28
+        value: 4
+    provides: [scene-3]
+    verification: inferred
+  - id: value
+    implements: button.value-send
+    title: Send a preset value (whole surface)
+    scope:
+      channel: $channel
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 1
+      - param: $mode-2
+        value: 3
+      - param: $mode-28
+        value: 2
+    provides: [value]
+    verification: inferred
