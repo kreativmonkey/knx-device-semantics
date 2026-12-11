@@ -10,7 +10,7 @@ from kds.repo import AppEntry, Finding
 from kds.vocab import Vocab
 
 
-def _dpt_numbers(dpts: set[str]) -> set[tuple[int, int | None]]:
+def dpt_numbers(dpts: set[str]) -> set[tuple[int, int | None]]:
   return {
     (int(match[1]), int(match[2]) if match[2] is not None else None)
     for dpt in dpts
@@ -19,11 +19,11 @@ def _dpt_numbers(dpts: set[str]) -> set[tuple[int, int | None]]:
 
 
 def main_dpts(dpts: set[str]) -> set[int]:
-  return {main for main, _ in _dpt_numbers(dpts)}
+  return {main for main, _ in dpt_numbers(dpts)}
 
 
 def _subtype_mismatch(actual: set[str], expected: set[str]) -> bool:
-  recorded, supported = _dpt_numbers(actual), _dpt_numbers(expected)
+  recorded, supported = dpt_numbers(actual), dpt_numbers(expected)
   common = {main for main, _ in recorded} & {main for main, _ in supported}
   for main in common:
     found = {subtype for number, subtype in recorded if number == main}
@@ -160,13 +160,29 @@ def block_fingerprint(
     yield _missing(file, f"{path}.channel", "channel", block.channel, version)
   for i, datapoint in enumerate(block.datapoints):
     key = f"{path}.datapoints[{i}].com_object"
+    function_types = None if datapoint.role.startswith("XDR-") else block.function_types or None
+    if (
+      function_types is not None
+      and vocab.role(datapoint.role) is not None
+      and any(vocab.function_type(ft) is not None for ft in function_types)
+      and not vocab.function_points_for_role(datapoint.role, function_types)
+    ):
+      yield Finding(
+        "R05",
+        "error",
+        file,
+        f"{path}.datapoints[{i}].role",
+        f"{datapoint.role} has no FunctionPoint in {', '.join(function_types)} "
+        f"in version {version}",
+      )
+      continue
     ko = fp.ko_by_id.get(datapoint.com_object)
     if ko is None:
       yield _missing(file, key, "communication object", datapoint.com_object, version)
     elif ko.dpt is None:
       yield Finding("R05", "warning", file, key, f"{ko.id} has no DPT in version {version}")
     elif vocab.role(datapoint.role) is not None:
-      actual, expected = set(ko.dpt.split()), vocab.dpts_for_role(datapoint.role)
+      actual, expected = set(ko.dpt.split()), vocab.dpts_for_role(datapoint.role, function_types)
       if not main_dpts(actual) & main_dpts(expected):
         yield Finding(
           "R05",

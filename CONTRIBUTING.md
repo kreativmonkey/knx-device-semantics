@@ -45,6 +45,8 @@ uv run kds build
    Describe the application versions covered and the evidence for the semantics.
 
 For a firmware update, fingerprint the new version and run `kds diff` against a covered
-version before editing the supported version list. Use `gzip -dc` to inspect a fingerprint.
+version. Review the reported changes and provisionally add the new version to `application.yaml`.
+Validate both versions with the shared YAML and retain the new version only if validation passes.
+Use `gzip -dc` to inspect a fingerprint.
 With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
 [Firmware instructions](AGENTS.md#extend-firmware-coverage)

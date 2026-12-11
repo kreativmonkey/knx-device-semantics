@@ -4,7 +4,7 @@ from pathlib import Path
 from kds.expand import expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX
 from kds.model import Block, LibraryProfileType, Profile
-from kds.repo import AppEntry, Finding, ModuleEntry, Repo, load_repo
+from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
 from kds.validate.rules_library import library_findings
 from kds.validate.rules_profiles import (
   profile_properties,
@@ -154,7 +154,13 @@ def validate(root: Path, paths: list[Path] | None = None) -> list[Finding]:
   findings = validate_repo(load_repo(root), root)
   if paths is not None:
     scope = [(root / path).resolve() for path in paths]
+    inputs = catalog_inputs(root)
     findings = [
       item for item in findings if any(item.file.resolve().is_relative_to(p) for p in scope)
     ]
+    for path in scope:
+      if not path.exists():
+        findings.append(Finding("R01", "error", path, "$", "Validation path does not exist"))
+      elif not any(file.is_relative_to(path) for file in inputs):
+        findings.append(Finding("R01", "error", path, "$", "Validation path has no catalog inputs"))
   return findings

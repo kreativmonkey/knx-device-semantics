@@ -1,10 +1,13 @@
 import gzip
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from kds.cli import main
+from kds.fingerprint import write_fingerprint
+from kds.source import read_application
 from kds.validate import Finding, validate
 
 
@@ -129,3 +132,60 @@ def test_hash_conflict_and_cli_output(
   assert any(
     line.startswith(f"{fp}:hash: R15 error: ") for line in capsys.readouterr().out.splitlines()
   )
+
+
+def test_dpt_must_match_function_points_of_declared_types(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(
+    tmp_path,
+    semantics="verification: inferred\nblocks: [{id: b, block: FB-Example, "
+    "function_types: [FT-1], datapoints: [{com_object: O-10_R-1, role: DR-3}]}]\n",
+    profiles="profiles: []\n",
+    library="profile_types: []\n",
+  )
+  standard = root / "vocab/standard.yaml"
+  standard.write_text(
+    standard.read_text().replace(
+      "functional_blocks:",
+      "- id: FT-2\n  number: 2\n  text: Fixture function\n  status: null\n"
+      "  function_points:\n  - {id: FT-2_FP-1, text: Scene, role: DR-3, dpt: DPST-1-1, "
+      "characteristics: null}\nfunctional_blocks:",
+    )
+  )
+  assert [(f.rule, f.severity, f.yaml_path) for f in validate(root)] == [
+    ("R05", "error", "blocks[0].datapoints[0].role")
+  ]
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_scoped_validation_rejects_paths_without_inputs(
+  tmp_path: Path, make_repo: Callable[..., Path], capsys: pytest.CaptureFixture[str], existing: bool
+) -> None:
+  root = make_repo(tmp_path)
+  path = root / "devices/M-FFFF/typo"
+  if existing:
+    path.mkdir()
+    (path / "notes.yaml").touch()
+  assert main(["validate", "--root", str(root), str(path.relative_to(root))]) == 1
+  assert f"{path}:$: R01 error:" in capsys.readouterr().out
+  assert main(["validate", "--root", str(root), "devices/M-FFFF/0001-example"]) == 0
+
+
+def test_firmware_workflow_lists_version_before_validating(
+  tmp_path: Path, make_repo: Callable[..., Path], application_xml: Path
+) -> None:
+  root = make_repo(tmp_path)
+  app = read_application(application_xml)
+  now = replace(app, app_id=replace(app.app_id, version="11"))
+  fingerprint = write_fingerprint(now, root, "example")
+  entry = fingerprint.parent.parent
+  assert [(f.rule, f.file) for f in validate(root, [entry])] == [("R03", fingerprint)]
+  application = entry / "application.yaml"
+  with application.open("a") as stream:
+    stream.write("- '11'\n")
+  assert not validate(root, [entry])
+  for document in ("AGENTS.md", "CONTRIBUTING.md"):
+    text = (Path(__file__).parents[4] / document).read_text().lower()
+    assert "provisionally add the new version" in text
+    assert "validate both versions" in text

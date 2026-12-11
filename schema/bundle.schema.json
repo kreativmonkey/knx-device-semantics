@@ -148,7 +148,7 @@
       "additionalProperties": false,
       "properties": {
         "standard": {
-          "$ref": "#/$defs/VocabData"
+          "$ref": "#/$defs/StandardVocabulary"
         },
         "extensions": {
           "$ref": "#/$defs/ExtensionsFile"
@@ -848,6 +848,247 @@
       "title": "Scope",
       "type": "object"
     },
+    "StandardDatapointType": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "subtypes": {
+          "items": {
+            "$ref": "#/$defs/StandardNamed"
+          },
+          "title": "Subtypes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "number",
+        "subtypes"
+      ],
+      "title": "StandardDatapointType",
+      "type": "object"
+    },
+    "StandardFunctionPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "dpt": {
+          "title": "Dpt",
+          "type": "string"
+        },
+        "characteristics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Characteristics"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "role",
+        "dpt",
+        "characteristics"
+      ],
+      "title": "StandardFunctionPoint",
+      "type": "object"
+    },
+    "StandardFunctionType": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        },
+        "function_points": {
+          "items": {
+            "$ref": "#/$defs/StandardFunctionPoint"
+          },
+          "title": "Function Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "text",
+        "status",
+        "function_points"
+      ],
+      "title": "StandardFunctionType",
+      "type": "object"
+    },
+    "StandardFunctionalBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "object_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Object Type"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/_StandardEntry"
+          },
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "object_type",
+        "properties"
+      ],
+      "title": "StandardFunctionalBlock",
+      "type": "object"
+    },
+    "StandardManufacturer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "StandardManufacturer",
+      "type": "object"
+    },
+    "StandardNamed": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "number"
+      ],
+      "title": "StandardNamed",
+      "type": "object"
+    },
+    "StandardVocabulary": {
+      "additionalProperties": false,
+      "properties": {
+        "datapoint_roles": {
+          "items": {
+            "$ref": "#/$defs/StandardNamed"
+          },
+          "title": "Datapoint Roles",
+          "type": "array"
+        },
+        "function_types": {
+          "items": {
+            "$ref": "#/$defs/StandardFunctionType"
+          },
+          "title": "Function Types",
+          "type": "array"
+        },
+        "functional_blocks": {
+          "items": {
+            "$ref": "#/$defs/StandardFunctionalBlock"
+          },
+          "title": "Functional Blocks",
+          "type": "array"
+        },
+        "datapoint_types": {
+          "items": {
+            "$ref": "#/$defs/StandardDatapointType"
+          },
+          "title": "Datapoint Types",
+          "type": "array"
+        },
+        "manufacturers": {
+          "items": {
+            "$ref": "#/$defs/StandardManufacturer"
+          },
+          "title": "Manufacturers",
+          "type": "array"
+        }
+      },
+      "title": "StandardVocabulary",
+      "type": "object"
+    },
     "Translation": {
       "additionalProperties": false,
       "properties": {
@@ -898,19 +1139,6 @@
         "inferred"
       ],
       "type": "string"
-    },
-    "VocabData": {
-      "additionalProperties": {
-        "items": {
-          "$ref": "#/$defs/VocabEntry"
-        },
-        "type": "array"
-      },
-      "type": "object"
-    },
-    "VocabEntry": {
-      "additionalProperties": true,
-      "type": "object"
     },
     "When": {
       "additionalProperties": false,
@@ -991,6 +1219,20 @@
       "maxLength": 60,
       "pattern": "\\S",
       "type": "string"
+    },
+    "_StandardEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "_StandardEntry",
+      "type": "object"
     },
     "_Text": {
       "pattern": "\\S",

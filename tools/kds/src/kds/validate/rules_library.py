@@ -5,7 +5,7 @@ from itertools import combinations
 from pathlib import Path
 
 from kds.repo import Finding, Repo
-from kds.validate.rules_refs import duplicate_ids, main_dpts
+from kds.validate.rules_refs import dpt_numbers, duplicate_ids
 from kds.vocab import VocabEntry
 
 _KEBAB = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -21,9 +21,12 @@ def _normalized(text: str) -> str:
   return "".join(char for char in text.casefold() if char.isalnum())
 
 
-def _branded(text: str, application_names: set[str]) -> bool:
-  return bool(re.search(r"M-[0-9A-F]{4}", text, re.IGNORECASE)) or any(
-    name in _normalized(text) for name in application_names
+def _branded(text: str, names: set[str], acronyms: set[str]) -> bool:
+  words = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ", text)
+  return (
+    bool(re.search(r"M-[0-9A-F]{4}", text, re.IGNORECASE))
+    or any(name in _normalized(text) for name in names)
+    or bool(acronyms.intersection(re.findall(r"[a-z0-9]+", words.casefold())))
   )
 
 
@@ -48,19 +51,20 @@ def _duplicates(repo: Repo, file: Path) -> Iterator[Finding]:
   roles = repo.vocab.extensions.get("roles", [])
   standards = repo.vocab.standard.get("datapoint_roles", [])
   for i, role in enumerate(roles):
-    dpts = main_dpts(repo.vocab.dpts_for_role(role["id"]))
+    dpts = dpt_numbers(repo.vocab.dpts_for_role(role["id"]))
     for other in [*standards, *roles[:i]]:
-      if (
-        dpts & main_dpts(repo.vocab.dpts_for_role(other["id"]))
-        and SequenceMatcher(None, _normalized(role["name"]), _normalized(other["name"])).ratio()
-        >= 0.8
-      ):
+      other_dpts = dpt_numbers(repo.vocab.dpts_for_role(other["id"]))
+      name, other_name = _normalized(role["name"]), _normalized(other["name"])
+      key = f"roles[{i}].name"
+      if other["id"].startswith("DR-") and name == other_name and dpts and dpts == other_dpts:
         yield Finding(
-          "R12",
-          "warning",
-          file,
-          f"roles[{i}].name",
-          f"Role {role['id']} resembles {other['id']} and shares a DPT",
+          "R12", "error", file, key, f"Role {role['id']} duplicates standard role {other['id']}"
+        )
+      elif {main for main, _ in dpts} & {main for main, _ in other_dpts} and SequenceMatcher(
+        None, name, other_name
+      ).ratio() >= 0.8:
+        yield Finding(
+          "R12", "warning", file, key, f"Role {role['id']} resembles {other['id']} and shares a DPT"
         )
 
   blocks = repo.vocab.extensions.get("blocks", [])
@@ -76,14 +80,22 @@ def _duplicates(repo: Repo, file: Path) -> Iterator[Finding]:
 
 
 def _extension_fields(
-  repo: Repo, section: str, entry: VocabEntry, names: set[str], file: Path, key: str
+  repo: Repo,
+  section: str,
+  entry: VocabEntry,
+  names: set[str],
+  acronyms: set[str],
+  file: Path,
+  key: str,
 ) -> Iterator[Finding]:
   id_pattern, prefix = _EXTENSION_IDS[section]
   identifier: str = entry["id"]
-  if not re.fullmatch(id_pattern, identifier) or _branded(identifier, names):
+  if not re.fullmatch(id_pattern, identifier) or _branded(identifier, names, acronyms):
     yield Finding("R11", "error", file, f"{key}.id", f"Invalid generic extension ID {identifier}")
-  if _branded(entry["name"], names):
-    yield Finding("R11", "error", file, f"{key}.name", "Extension name contains a product name")
+  if _branded(entry["name"], names, acronyms):
+    yield Finding(
+      "R11", "error", file, f"{key}.name", "Extension name contains a manufacturer or product name"
+    )
   if section == "blocks":
     for i, role in enumerate(entry["roles"]):
       if repo.vocab.role(role) is None:
@@ -106,11 +118,18 @@ def library_findings(repo: Repo, root: Path) -> Iterator[Finding]:
   extension_uses, profile_uses = _used_entries(repo, root)
   check_usage = not any(item.rule == "R01" for item in repo.findings)
   names = {_normalized(entry.application.name) for entry in repo.applications.values()} - {""}
+  brands: list[str] = [entry["name"] for entry in repo.vocab.standard.get("manufacturers", [])]
+  names.update(_normalized(brand) for brand in brands if _normalized(brand))
+  acronyms = {
+    first.casefold()
+    for brand in brands
+    if (first := brand.partition(" ")[0]).isupper() and len(first) >= 3
+  }
   for section, entries in repo.vocab.extensions.items():
     yield from duplicate_ids([entry["id"] for entry in entries], extensions_file, section)
     for i, entry in enumerate(entries):
       key = f"{section}[{i}]"
-      yield from _extension_fields(repo, section, entry, names, extensions_file, key)
+      yield from _extension_fields(repo, section, entry, names, acronyms, extensions_file, key)
       if check_usage and entry["id"] not in extension_uses:
         yield Finding("R10", "error", extensions_file, key, f"Unused extension {entry['id']}")
 
@@ -120,9 +139,9 @@ def library_findings(repo: Repo, root: Path) -> Iterator[Finding]:
     key = f"profile_types[{i}]"
     if check_usage and kind.id not in profile_uses:
       yield Finding("R10", "error", library_file, key, f"Unused profile type {kind.id}")
-    if not _PROFILE_ID.fullmatch(kind.id) or _branded(kind.id, names):
+    if not _PROFILE_ID.fullmatch(kind.id) or _branded(kind.id, names, acronyms):
       yield Finding("R11", "error", library_file, f"{key}.id", f"Invalid profile type ID {kind.id}")
-    if _branded(kind.title, names):
+    if _branded(kind.title, names, acronyms):
       yield Finding(
         "R11", "error", library_file, f"{key}.title", "Profile type title is product-specific"
       )

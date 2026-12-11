@@ -12,7 +12,8 @@ from kds.validate import validate
     ("R10", "XDR-Input", "Neutral input", "error"),
     ("R11", "XDR-input", "Neutral input", "error"),
     ("R11", "XDR-TestRelay", "Test relay contact", "error"),
-    ("R12", "XDR-Switch", "Switch", "warning"),
+    ("R12", "XDR-Switch", "Switch", "error"),
+    ("R12", "XDR-Switching", "Switching", "warning"),
   ],
 )
 def test_library_rules(
@@ -42,3 +43,37 @@ def test_example_does_not_count_as_library_usage(
   root = make_repo(tmp_path)
   (root / "devices").rename(root / "examples")
   assert [(f.rule, f.severity) for f in validate(root)] == [("R10", "error")]
+
+
+@pytest.mark.parametrize(
+  ("section", "old", "new", "field"),
+  [
+    ("datapoint_roles", "name: Switch", "wrong: Switch", "datapoint_roles[0].name"),
+    ("function_types", "role: DR-1", "role: 1", "function_types[0].function_points[0].role"),
+  ],
+)
+def test_malformed_standard_vocabulary_reports_field(
+  tmp_path: Path, make_repo: Callable[..., Path], section: str, old: str, new: str, field: str
+) -> None:
+  root = make_repo(tmp_path)
+  standard = root / "vocab/standard.yaml"
+  text = standard.read_text()
+  assert section in text
+  standard.write_text(text.replace(old, new, 1))
+  assert any(
+    f.file == standard and f.rule == "R01" and f.yaml_path == field for f in validate(root)
+  )
+
+
+def test_standard_duplicate_and_manufacturer_extension_id(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(
+    tmp_path,
+    extensions="roles: [{id: XDR-MdtToggle, name: Switch, dpt: ['1.001'], "
+    "description: Signals a contact., rationale: Example.}]\nblocks: []\nproperties: []\n",
+  )
+  standard = root / "vocab/standard.yaml"
+  with standard.open("a") as stream:
+    stream.write("manufacturers: [{id: M-FFFE, name: MDT technologies GmbH}]\n")
+  assert {(f.rule, f.severity) for f in validate(root)} >= {("R11", "error"), ("R12", "error")}

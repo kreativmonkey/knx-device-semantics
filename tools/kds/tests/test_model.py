@@ -183,3 +183,15 @@ def test_schema_export_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
   assert len(cast(list[object], defs["ProfileSetting"]["oneOf"])) == 2
   profiles_schema.write_text("{}\n", encoding="utf-8")
   assert main(["schema", "export", "--check"]) == 1
+
+
+def test_bundle_schema_types_standard_vocabulary(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  monkeypatch.chdir(tmp_path)
+  assert main(["schema", "export"]) == 0
+  schema = json.loads((tmp_path / "schema/bundle.schema.json").read_text())
+  defs = schema["$defs"]
+  assert defs["BundleVocabulary"]["properties"]["standard"]["$ref"] == "#/$defs/StandardVocabulary"
+  assert "name" in defs["StandardNamed"]["required"]
+  assert defs["StandardFunctionPoint"]["properties"]["role"]["type"] == "string"

@@ -7,7 +7,7 @@ from kds.expand import expand_application
 from kds.model import Block, ExtensionsFile, LibraryProfilesFile, Profile
 from kds.repo import Finding, load_repo
 from kds.validate import validate_repo
-from kds.vocab import VocabData
+from kds.vocab import StandardVocabulary
 
 
 class _BundleModel(BaseModel):
@@ -15,7 +15,7 @@ class _BundleModel(BaseModel):
 
 
 class BundleVocabulary(_BundleModel):
-  standard: VocabData
+  standard: StandardVocabulary
   extensions: ExtensionsFile
 
 
@@ -71,7 +71,8 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
     bundle_version="1.0.0",
     data_version=data_version,
     vocabulary=BundleVocabulary(
-      standard=repo.vocab.standard, extensions=ExtensionsFile.model_validate(repo.vocab.extensions)
+      standard=StandardVocabulary.model_validate(repo.vocab.standard),
+      extensions=ExtensionsFile.model_validate(repo.vocab.extensions),
     ),
     library=repo.library,
     applications=applications,

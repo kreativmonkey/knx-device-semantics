@@ -117,8 +117,9 @@ uv run kds diff devices/M-FFFF/0001-example 10 11
 ```
 
 Substitute the device's IDs and versions. Review added and removed IDs, DPT, flag and parameter
-domain changes, and YAML paths reported for removed references. Append the new version to
-`application.yaml` once the same semantics and profiles validate against both fingerprints.
+domain changes, and YAML paths reported for removed references. Provisionally add the new version
+to `application.yaml`, then validate both versions with the shared semantics and profiles.
+Keep the version listed only if validation passes.
 If the structure differs, narrow or split coverage by product variant and version. For a build
 hash conflict, review both builds before deliberately replacing the fingerprint with
 `kds fingerprint --force`. Add `--check` to a fingerprint command to compare the generated
@@ -198,14 +199,14 @@ use a DPT 1.001 ref for long-press up/down and release step/stop telegrams.
 | R02 | Every referenced channel, KO, parameter and module instance exists in the fingerprint for each covered version. |
 | R03 | Versions match the fingerprints and the application path matches its manufacturer, application number and variant. |
 | R04 | Every referenced block, role, FunctionType and property exists in the vocabulary. |
-| R05 | The KO DPT main number is compatible with the role. Missing DPTs and mismatching explicit subtypes warn. |
+| R05 | A standard role must occur in a declared FunctionType if any are declared. Its KO DPT must match the applicable role's main number. Missing DPTs and mismatching explicit subtypes warn. |
 | R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
-| R07 | Local IDs are unique per file, and `provides` and `when.param` reference existing items. |
+| R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
 | R08 | Profile settings satisfy the conditions of every provided block. |
 | R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
 | R10 | Each extension and profile type is used by a real device or module. |
 | R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |
-| R12 | Roles with overlapping DPTs and name similarity of at least 0.8, or blocks with identical role sets, warn. |
+| R12 | An extension with the same normalized name and equivalent DPTs as a standard role is an error. Similar roles with overlapping DPTs and blocks with identical role sets warn. |
 | R13 | Required English text fields are populated and translation keys use KNX language codes. |
 | R14 | Short names have at most 60 characters and text fields follow the source schemas. |
 | R15 | A version has no conflicting fingerprint hashes. |
@@ -213,6 +214,10 @@ use a DPT 1.001 ref for long-press up/down and release step/stop telegrams.
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
 | R18 | Each datapoint of an extension block uses a role listed by that block. |
 | R19 | Documentation verification has an HTTP(S) source URL. |
+
+When reviewing generic entries, check IDs and display names for brand and model names.
+R11 uses manufacturer names when supplied in the standard vocabulary and application names
+from the catalog. Review the contribution for aliases and model names.
 
 ## Keep manufacturer material local
 

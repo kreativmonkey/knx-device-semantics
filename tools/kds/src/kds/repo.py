@@ -15,7 +15,7 @@ from kds.model import (
   ProfilesFile,
   SemanticsFile,
 )
-from kds.vocab import Vocab, VocabData, VocabularyFileError, load_vocabulary_file
+from kds.vocab import StandardVocabulary, Vocab
 
 
 @dataclass(frozen=True)
@@ -135,15 +135,49 @@ def _entry_fingerprints(directory: Path, diagnostics: _Diagnostics) -> dict[str,
   return fingerprints
 
 
-def load_repo(root: Path) -> Repo:
-  diagnostics = _Diagnostics()
-  applications: dict[Path, AppEntry] = {}
-  app_paths = [
+def _application_paths(root: Path) -> list[Path]:
+  return sorted(
     path
     for section in ("devices", "examples")
     for path in (root / section).glob("*/*/application.yaml")
+  )
+
+
+def _module_paths(root: Path) -> list[Path]:
+  return sorted((root / "modules").glob("*/*/module.yaml"))
+
+
+def catalog_inputs(root: Path) -> set[Path]:
+  applications = _application_paths(root)
+  definitions = [*applications, *_module_paths(root)]
+  contributions = [
+    definition.with_name(name)
+    for definition in definitions
+    for name in ("semantics.yaml", "profiles.yaml")
   ]
-  for path in sorted(app_paths):
+  fingerprints = [
+    path
+    for app in applications
+    for path in (app.parent / "fingerprints").glob(f"*{FINGERPRINT_SUFFIX}")
+  ]
+  return {
+    path.resolve()
+    for path in (
+      *definitions,
+      *contributions,
+      *fingerprints,
+      root / "vocab/standard.yaml",
+      root / "vocab/extensions.yaml",
+      root / "library/profiles.yaml",
+    )
+    if path.is_file()
+  }
+
+
+def load_repo(root: Path) -> Repo:
+  diagnostics = _Diagnostics()
+  applications: dict[Path, AppEntry] = {}
+  for path in _application_paths(root):
     directory = path.parent
     application = _read_model(path, ApplicationFile, diagnostics)
     content = _entry_content(directory, diagnostics)
@@ -152,7 +186,7 @@ def load_repo(root: Path) -> Repo:
       applications[directory] = AppEntry(directory, application, *content, fingerprints)
 
   modules: dict[str, ModuleEntry] = {}
-  for path in sorted((root / "modules").glob("*/*/module.yaml")):
+  for path in _module_paths(root):
     module = _read_model(path, ModuleFile, diagnostics)
     content = _entry_content(path.parent, diagnostics)
     if module is not None and content is not None:
@@ -162,19 +196,19 @@ def load_repo(root: Path) -> Repo:
       else:
         modules[module.id] = ModuleEntry(path.parent, module, *content)
 
-  standard: VocabData = {}
-  try:
-    standard = load_vocabulary_file(root / "vocab/standard.yaml")
-  except VocabularyFileError as error:
-    diagnostics.findings.append(Finding("R01", "error", error.path, "$", str(error)))
-
+  standard = _read_model(
+    root / "vocab/standard.yaml", StandardVocabulary, diagnostics, default=StandardVocabulary()
+  )
   extensions = _read_model(
     root / "vocab/extensions.yaml",
     ExtensionsFile,
     diagnostics,
     default=ExtensionsFile(roles=[], blocks=[], properties=[]),
   )
-  vocab = Vocab(standard, extensions.model_dump(exclude_unset=True) if extensions else {})
+  vocab = Vocab(
+    standard.model_dump(exclude_unset=True) if standard else {},
+    extensions.model_dump(exclude_unset=True) if extensions else {},
+  )
   empty_library = LibraryProfilesFile(profile_types=[])
   library = _read_model(
     root / "library/profiles.yaml", LibraryProfilesFile, diagnostics, default=empty_library

@@ -5,14 +5,65 @@ from typing import Any, cast
 from zipfile import ZipFile
 
 from lxml import etree
+from pydantic import BaseModel, ConfigDict, Field
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
+from kds.model import ExtensionsFile
 from kds.source import Element
 
 type VocabEntry = dict[str, Any]
 type VocabData = dict[str, list[VocabEntry]]
 type _Labels = dict[tuple[str, str], str]
+
+
+class _StandardEntry(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True)
+
+  id: str
+
+
+class StandardManufacturer(_StandardEntry):
+  name: str
+
+
+class StandardNamed(StandardManufacturer):
+  number: int
+
+
+class StandardDatapointType(StandardNamed):
+  subtypes: list[StandardNamed]
+
+
+class StandardFunctionPoint(_StandardEntry):
+  text: str
+  role: str
+  dpt: str
+  characteristics: str | None
+
+
+class StandardFunctionType(_StandardEntry):
+  number: int
+  text: str
+  status: str | None
+  function_points: list[StandardFunctionPoint]
+
+
+class StandardFunctionalBlock(StandardManufacturer):
+  object_type: int | None
+  properties: list[_StandardEntry]
+
+
+class StandardVocabulary(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True)
+
+  datapoint_roles: list[StandardNamed] = Field(default_factory=list[StandardNamed])
+  function_types: list[StandardFunctionType] = Field(default_factory=list[StandardFunctionType])
+  functional_blocks: list[StandardFunctionalBlock] = Field(
+    default_factory=list[StandardFunctionalBlock]
+  )
+  datapoint_types: list[StandardDatapointType] = Field(default_factory=list[StandardDatapointType])
+  manufacturers: list[StandardManufacturer] = Field(default_factory=list[StandardManufacturer])
 
 
 def _english_labels(root: Element) -> _Labels:
@@ -152,13 +203,23 @@ class Vocab:
   def function_type(self, id: str) -> VocabEntry | None:
     return self._functions.get(id)
 
-  def dpts_for_role(self, role_id: str) -> set[str]:
+  def function_points_for_role(
+    self, role_id: str, function_types: list[str] | None = None
+  ) -> list[VocabEntry]:
+    functions = self._functions
+    return [
+      point
+      for key, function in functions.items()
+      if function_types is None or key in function_types
+      for point in function.get("function_points", [])
+      if point["role"] == role_id
+    ]
+
+  def dpts_for_role(self, role_id: str, function_types: list[str] | None = None) -> set[str]:
     extension: str | list[str] = self._roles.get(role_id, {}).get("dpt", [])
     dpts = set(extension.split() if isinstance(extension, str) else extension)
-    for function in self._functions.values():
-      for point in function.get("function_points", []):
-        if point.get("role") == role_id and point.get("dpt"):
-          dpts.update(point["dpt"].split())
+    for point in self.function_points_for_role(role_id, function_types):
+      dpts.update(point["dpt"].split())
     return dpts
 
 
@@ -176,15 +237,8 @@ def load_vocabulary_file(path: Path) -> VocabData:
     data: object = yaml.load(path)  # pyright: ignore[reportUnknownMemberType]
   except (OSError, YAMLError) as error:
     raise VocabularyFileError(path, str(error)) from error
-  if not isinstance(data, dict):
-    raise VocabularyFileError(path, "Expected a mapping of vocabulary entries")
-  for section, entries in cast(dict[object, object], data).items():
-    if not isinstance(section, str) or not isinstance(entries, list):
-      raise VocabularyFileError(path, "Expected named vocabulary lists")
-    for entry in cast(list[object], entries):
-      if not isinstance(entry, dict) or not isinstance(cast(VocabEntry, entry).get("id"), str):
-        raise VocabularyFileError(path, f"Expected vocabulary entries with an ID in {section}")
-  return cast(VocabData, data)
+  model = ExtensionsFile if path.name == "extensions.yaml" else StandardVocabulary
+  return cast(VocabData, model.model_validate(data).model_dump(exclude_unset=True))
 
 
 def load_vocab(root: Path) -> Vocab:
