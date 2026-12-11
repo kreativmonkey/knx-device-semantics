@@ -103,4 +103,25 @@ blocks:
     description: Sends a configured numeric or colour value.
     roles: [XDR-PresetValue]
     rationale: Preset values can be used across several standard functions.
+  - id: XFB-ThermostatControl
+    name: Room thermostat control
+    description: Exposes room temperature, setpoint, operating mode or heating and cooling demand.
+    roles: [DR-9, DR-10, DR-11, DR-12, DR-13, DR-17]
+    rationale: The standard defines thermostat function types and roles without a thermostat function block.
+  - id: XFB-ColourControlSensor
+    name: Light colour control sensor
+    description: Sends light colour commands or receives their feedback for a user interface.
+    roles: [XDR-LightColourCommand, XDR-LightColourStatus]
+    rationale: Dimming sensors define light intensity. A colour control surface also selects colour.
+    standard_candidate: FB-Dimming.20Sensor.20Basic
+  - id: XFB-StatusIndicator
+    name: Status indicator
+    description: Displays a binary status received from the bus.
+    roles: [DR-2]
+    rationale: A status indicator displays feedback about a device or process.
+  - id: XFB-WeatherStatusDisplay
+    name: Weather status display
+    description: Receives illuminance and displays rain or wind alerts.
+    roles: [XDR-Illuminance, DR-7, DR-8]
+    rationale: The standard roles identify weather alerts, and a display uses them for observation.
 properties: []
