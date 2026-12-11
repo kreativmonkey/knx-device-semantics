@@ -46,7 +46,9 @@ uv run kds build
 
 For a firmware update, fingerprint the new version and run `kds diff` against a covered
 version. Review the reported changes and provisionally add the new version to `application.yaml`.
-Check the shared mappings against ETS activation for both versions, then validate the combined entry. Use a separate product or layout variant if the shared mappings cannot apply. A fingerprint-only entry can retain that version's identity while its semantics are pending.
+Check the shared mappings against ETS activation for both builds, then validate both versions
+in the combined entry. Use a separate product or layout variant if the shared mappings cannot
+apply. A fingerprint-only entry can retain that version's identity while its semantics are pending.
 Use `gzip -dc` to inspect a fingerprint.
 With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
 Before declaring an alternate build, use `kds fingerprint --compare <canonical-source>`
