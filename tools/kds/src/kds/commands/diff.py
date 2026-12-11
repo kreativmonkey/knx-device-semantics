@@ -160,7 +160,8 @@ def _affected_modules(
         yield app_file, f"{base}.module_def", identity
         if (binding := _binding_path(include, include.module_def, instance)) is not None:
           yield app_file, f"{base}.{binding}", identity
-    for path, selector in parameters.items():
+    for path, template in parameters.items():
+      selector = render_instance(template, instance)
       binding = _binding_path(include, selector, instance)
       if selector.startswith("$") and binding is None:
         continue

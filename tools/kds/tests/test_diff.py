@@ -107,7 +107,8 @@ def test_diff_reports_removed_reusable_module_selectors(
       'includes:\n  - {module: example/button, instances: "1..1", '
       "addressing: module_def, module_def: $slot, instance_count_param: P-4_R-4, "
       "instance_bindings: {slot: [MD-1], layout: [P-4_R-4]}, "
-      "activation_conditions: [{param: $layout, in: [1]}]}\n"
+      "parameter_bindings: {gate-1: P-4_R-4}, "
+      "activation_conditions: [{param: $layout, in: [1]}, {param: '$gate-{n}', in: [1]}]}\n"
     )
   module = tmp_path / "modules/example/button"
   module.mkdir(parents=True)
@@ -142,6 +143,7 @@ def test_diff_reports_removed_reusable_module_selectors(
   assert f"{application}:includes[0].instance_count_param: P-4_R-4" in output
 
   assert f"{application}:includes[0].activation_conditions[0].param: P-4_R-4" in output
+  assert f"{application}:includes[0].activation_conditions[1].param: P-4_R-4" in output
   assert f"{application}:includes[0].instance_bindings.layout[0]: P-4_R-4" in output
   assert f"{application}:includes[0].instance_bindings.slot[0]: MD-1_M-1_MI-1" in output
   assert f"{semantics}:blocks[0].when" not in output
