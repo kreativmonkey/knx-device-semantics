@@ -1,0 +1,21 @@
+manufacturer: M-0083
+application_number: "00B3"
+name: Four-channel binary input
+variant: binary-input-4f
+versions:
+  - "32"
+includes:
+  - module: mdt/binary-input-contact-module
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      switch-mode: [P-5_R-8, P-5_R-8, P-2_R-9, P-2_R-9]
+      slot: [MD-2_M-2_MI-1, MD-2_M-3_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1]
+  - module: mdt/binary-input-paired-module
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-mode: [P-5_R-8, P-2_R-9]
+      slot: [MD-1_M-1_MI-1, MD-1_M-4_MI-1]

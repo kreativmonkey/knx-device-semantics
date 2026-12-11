@@ -1,0 +1,231 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [0]}
+    datapoints:
+      - com_object: $switch-output
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [1]}
+    datapoints:
+      - com_object: $switch-2-output
+        role: DR-1
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [2]}
+    datapoints:
+      - com_object: $switch-3-output
+        role: DR-1
+  - id: switch-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [3]}
+    datapoints:
+      - com_object: $switch-4-output
+        role: DR-1
+  - id: contact-state
+    block: XFB-RawButtonInput
+    channel: $switch-channel
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [5]}
+    datapoints:
+      - com_object: $contact-state-output
+        role: XDR-RawButton
+  - id: contact-state-2
+    block: XFB-RawButtonInput
+    channel: $switch-channel
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [8]}
+    datapoints:
+      - com_object: $contact-state-2-output
+        role: XDR-RawButton
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-7]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [2]}
+    datapoints:
+      - com_object: $blind-move
+        role: DR-5
+      -
+      # ETS declares a one-bit switch DPT for the slat step/stop telegram.
+        com_object: $blind-step-stop
+        role: DR-6
+  - id: dim
+    block: FB-Dimming.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [1]}
+    datapoints:
+      - com_object: $dim-switch
+        role: DR-1
+      - com_object: $dim-dim
+        role: DR-3
+  - id: contact-state-3
+    block: XFB-RawButtonInput
+    channel: $switch-channel
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [9]}
+    datapoints:
+      - com_object: $contact-state-3-output
+        role: XDR-RawButton
+  - id: switch-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-5-setting, in: [0]}
+    datapoints:
+      - com_object: $switch-5-output
+        role: DR-1
+  - id: switch-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-5-setting, in: [1]}
+    datapoints:
+      - com_object: $switch-6-output
+        role: DR-1
+  - id: switch-7
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-5-setting, in: [2]}
+    datapoints:
+      - com_object: $switch-7-output
+        role: DR-1
+  - id: switch-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [1]}
+    datapoints:
+      - com_object: $switch-feedback-output
+        role: DR-2
+  - id: switch-feedback-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [0]}
+        - {param: $switch-subfunction, in: [3]}
+    datapoints:
+      - com_object: $switch-feedback-2-output
+        role: DR-2
+  - id: switch-feedback-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-5-setting, in: [2]}
+    datapoints:
+      - com_object: $switch-feedback-3-output
+        role: DR-2
+  - id: switch-8
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-8-setting, in: [0]}
+    datapoints:
+      - com_object: $switch-8-output
+        role: DR-1
+  - id: switch-9
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-8-setting, in: [1]}
+    datapoints:
+      - com_object: $switch-9-output
+        role: DR-1
+  - id: switch-10
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-8-setting, in: [2]}
+    datapoints:
+      - com_object: $switch-10-output
+        role: DR-1
+  - id: switch-feedback-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: $switch-channel
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $switch-mode, in: [2]}
+        - {param: $switch-mode-2, in: [256]}
+        - {param: $switch-8-setting, in: [2]}
+    datapoints:
+      - com_object: $switch-feedback-4-output
+        role: DR-2
