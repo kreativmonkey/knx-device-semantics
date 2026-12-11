@@ -1,0 +1,77 @@
+# ETS uses DPT 1.011 for on/off feedback. Select the relative and absolute refs for the active
+# operating mode.
+verification: inferred
+blocks:
+  - id: dimming
+    block: FB-Dimming.20Actuator.20Basic
+    function_types: [FT-6]
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $output-layout
+          in: [0]
+        - param: $channel-assignment
+          in: [0, 1]
+        - param: $channel-enabled
+          in: [1]
+        - param: P-3_R-3
+          in: [0]
+    datapoints:
+      - com_object: O-2-1_R-3
+        role: DR-1
+      - com_object: O-2-3_R-4
+        role: DR-3
+      - com_object: O-2-4_R-5
+        role: DR-14
+      - com_object: O-2-5_R-1
+        role: DR-2
+      - com_object: O-2-6_R-2
+        role: DR-4
+  - id: staircase-dimming
+    block: FB-Dimming.20Actuator.20Basic
+    function_types: [FT-6]
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $output-layout
+          in: [0]
+        - param: $channel-assignment
+          in: [0, 1]
+        - param: $channel-enabled
+          in: [1]
+        - param: P-3_R-3
+          in: [1]
+    datapoints:
+      - com_object: O-2-2_R-6
+        role: DR-1
+      - com_object: O-2-3_R-7
+        role: DR-3
+      - com_object: O-2-4_R-8
+        role: DR-14
+      - com_object: O-2-5_R-1
+        role: DR-2
+      - com_object: O-2-6_R-2
+        role: DR-4
+  - id: feedback
+    block: FB-Dimming.20Actuator.20Basic
+    function_types: [FT-6]
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $output-layout
+          in: [0]
+        - param: $channel-assignment
+          in: [0, 1]
+        - param: $channel-enabled
+          in: [1]
+    datapoints:
+      - com_object: O-2-5_R-1
+        role: DR-2
+      - com_object: O-2-6_R-2
+        role: DR-4

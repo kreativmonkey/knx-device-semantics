@@ -23,7 +23,7 @@ roles:
   - id: XDR-ImportedEnergy
     name: Imported active energy
     description: Reports the cumulative active energy drawn from the supply.
-    dpt: [DPST-13-13]
+    dpt: [DPST-13-13, DPST-13-10]
     rationale: The standard vocabulary has no role for a cumulative electrical energy register.
   - id: XDR-ActivePower
     name: Measured active power
@@ -147,6 +147,36 @@ roles:
     description: Selects or reports which side of a reversible heating and cooling system is in use.
     dpt: [DPST-1-100]
     rationale: The binary changeover is independent of the thermostat's comfort mode.
+  - id: XDR-WindowTilted
+    name: Window tilt state
+    description: Reports whether a window is tilted open.
+    dpt: [DPST-1-1]
+    rationale: A separate tilt signal distinguishes a tilted window from other open positions.
+  - id: XDR-WindowOpenTimeout
+    name: Window open timeout
+    description: Signals that a window has remained open beyond the configured interval.
+    dpt: [DPST-1-5]
+    rationale: A timed alarm describes elapsed open time instead of the current open state.
+  - id: XDR-ElectricalCurrent
+    name: Measured electrical current
+    description: Reports the current drawn by a monitored load.
+    dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
+    rationale: The standard vocabulary has no role for a current measurement.
+  - id: XDR-ElectricalVoltage
+    name: Measured electrical voltage
+    description: Reports the voltage at a monitored load.
+    dpt: [DPST-14-27]
+    rationale: The standard vocabulary has no role for a voltage measurement.
+  - id: XDR-PulseCount
+    name: Pulse count
+    description: Reports the number of detected input pulses.
+    dpt: [DPST-13-1]
+    rationale: A general pulse count has no physical unit until the input is assigned to a meter.
+  - id: XDR-PulseCountReset
+    name: Pulse count reset
+    description: Resets the pulse counter.
+    dpt: [DPST-1-10]
+    rationale: The counter reset is a separate command from the measured count.
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -166,7 +196,7 @@ blocks:
   - id: XFB-ElectricalMeter
     name: Electrical meter
     description: Reports energy registers and power measurements.
-    roles: [XDR-ImportedEnergy, XDR-ActivePower]
+    roles: [XDR-ImportedEnergy, XDR-ActivePower, XDR-ElectricalCurrent, XDR-ElectricalVoltage]
     rationale: The standard vocabulary has no electrical meter block.
   - id: XFB-HvacUnit
     name: HVAC unit
@@ -256,4 +286,14 @@ blocks:
     description: Receives illuminance and displays rain or wind alerts.
     roles: [XDR-Illuminance, DR-7, DR-8]
     rationale: The standard roles identify weather alerts, and a display uses them for observation.
+  - id: XFB-WindowContactSensor
+    name: Window contact sensor
+    description: Publishes window position and optional tilt and prolonged opening signals.
+    roles: [DR-13, XDR-WindowTilted, XDR-WindowOpenTimeout]
+    rationale: The standard window state role has no functional block for an independent sensor.
+  - id: XFB-PulseCounter
+    name: Pulse counter
+    description: Counts binary input pulses and accepts an optional reset.
+    roles: [XDR-PulseCount, XDR-PulseCountReset]
+    rationale: The standard vocabulary has no block for a general binary event count.
 properties: []

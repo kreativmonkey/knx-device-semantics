@@ -1,0 +1,18 @@
+verification: inferred
+blocks:
+  - id: window-state
+    block: XFB-WindowContactSensor
+    channel: $channel
+    datapoints:
+      - com_object: $state
+        role: DR-13
+  - id: window-open-timeout
+    block: XFB-WindowContactSensor
+    channel: $channel
+    when:
+      all:
+        - param: $window-open-timeout-condition-1
+          in: [1]
+    datapoints:
+      - com_object: $timeout
+        role: XDR-WindowOpenTimeout

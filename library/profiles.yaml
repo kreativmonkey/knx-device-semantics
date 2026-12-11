@@ -235,3 +235,15 @@ profile_types:
         roles: [DR-10]
       - block: XFB-ThermostatControl
         roles: [DR-11]
+  - id: sensor.window-contact
+    title: Report a window contact
+    description: Publishes the open or closed state of a window for use by a controller.
+    requires:
+      - block: XFB-WindowContactSensor
+        roles: [DR-13]
+  - id: input.pulse-counter
+    title: Count input pulses
+    description: Reports the count of pulses on a binary input and exposes the reset command.
+    requires:
+      - block: XFB-PulseCounter
+        roles: [XDR-PulseCount, XDR-PulseCountReset]

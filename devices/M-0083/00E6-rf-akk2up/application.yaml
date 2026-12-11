@@ -1,0 +1,23 @@
+manufacturer: M-0083
+application_number: "00E6"
+name: Two-channel RF flush-mounted relay
+variant: rf-akk2up
+versions:
+  - "10"
+includes:
+  - module: mdt/rf-relay
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      switch-command: [O-0_R-10000, O-8_R-10016]
+      switch-feedback: [O-5_R-10005, O-13_R-10021]
+      channel: CH-0
+      output-function: [P-1019_R-1019, P-1044_R-1044]
+      staircase-command: [O-1_R-10009, O-9_R-10025]
+      staircase-feedback: [O-5_R-10013, O-13_R-10029]
+  - module: mdt/rf-relay-central-ungated
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      central-switch-command: O-16_R-10128
+      channel: CH-0

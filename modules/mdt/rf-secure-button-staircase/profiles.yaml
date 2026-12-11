@@ -1,0 +1,39 @@
+# The prerequisites preserve the hardware selection. The same value in set lets
+# the validator prove the corresponding ETS guard for the provided blocks.
+profiles:
+  - id: staircase-hardware-0
+    title: Configure staircase timing on relay {n} (two-rocker model)
+    implements: actuator.switch
+    scope:
+      module: mdt/rf-secure-button-staircase
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $output-layout
+        value: 1
+      - param: $output-function
+        value: 2
+    provides: [staircase]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+  - id: staircase-hardware-1
+    title: Configure staircase timing on relay {n} (one-rocker model)
+    implements: actuator.switch
+    scope:
+      module: mdt/rf-secure-button-staircase
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $output-layout
+        value: 1
+      - param: $output-function
+        value: 2
+    provides: [staircase]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]

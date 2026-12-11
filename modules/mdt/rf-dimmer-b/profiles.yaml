@@ -1,0 +1,99 @@
+# The prerequisites preserve the hardware selection. The same value in set lets
+# the validator prove the corresponding ETS guard for the provided blocks.
+profiles:
+  - id: dimming-hardware-0-assignment-0
+    title: Configure brightness on dimmer output B (60 W dimmer, normal output assignment)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-b
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $output-layout
+        value: 0
+      - param: $channel-assignment
+        value: 0
+      - param: $channel-enabled
+        value: 1
+      - param: P-3_R-3
+        value: 0
+    provides: [dimming]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+      - param: $channel-assignment
+        in: [0]
+  - id: dimming-hardware-0-assignment-1
+    title: Configure brightness on dimmer output B (60 W dimmer, swapped output assignment)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-b
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $output-layout
+        value: 0
+      - param: $channel-assignment
+        value: 1
+      - param: $channel-enabled
+        value: 1
+      - param: P-3_R-3
+        value: 0
+    provides: [dimming]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+      - param: $channel-assignment
+        in: [1]
+  - id: dimming-hardware-1-assignment-0
+    title: Configure brightness on dimmer output B (30 W dimmer, normal output assignment)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-b
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $output-layout
+        value: 0
+      - param: $channel-assignment
+        value: 0
+      - param: $channel-enabled
+        value: 1
+      - param: P-3_R-3
+        value: 0
+    provides: [dimming]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+      - param: $channel-assignment
+        in: [0]
+  - id: dimming-hardware-1-assignment-1
+    title: Configure brightness on dimmer output B (30 W dimmer, swapped output assignment)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-b
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $output-layout
+        value: 0
+      - param: $channel-assignment
+        value: 1
+      - param: $channel-enabled
+        value: 1
+      - param: P-3_R-3
+        value: 0
+    provides: [dimming]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+      - param: $channel-assignment
+        in: [1]

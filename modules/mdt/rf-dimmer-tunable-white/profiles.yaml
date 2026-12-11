@@ -1,0 +1,39 @@
+# The prerequisites preserve the hardware selection. The same value in set lets
+# the validator prove the corresponding ETS guard for the provided blocks.
+profiles:
+  - id: dimming-hardware-0
+    title: Configure tunable-white brightness (60 W dimmer)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-tunable-white
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $output-layout
+        value: 3
+      - param: $combined-control-mode
+        value: 0
+    provides: [brightness-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+  - id: dimming-hardware-1
+    title: Configure tunable-white brightness (30 W dimmer)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-tunable-white
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $output-layout
+        value: 3
+      - param: $combined-control-mode
+        value: 0
+    provides: [brightness-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]

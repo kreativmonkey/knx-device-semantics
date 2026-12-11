@@ -1,0 +1,64 @@
+manufacturer: M-0083
+application_number: "00D9"
+name: Two-channel RF mains input interface
+variant: rf-be2230
+versions:
+  - "10"
+includes:
+  - module: mdt/rf-binary-input-rocker
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch-command: O-0_R-13
+      input-layout: P-1007_R-1007
+      rocker-function: P-1014_R-1014
+      dim-switch: O-0_R-10004
+      dim-relative: O-1_R-10003
+      blind-move: O-0_R-10000
+      blind-stop: O-1_R-10001
+  - module: mdt/rf-binary-input-key
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      switch-command: [O-0_R-11000, O-5_R-11028]
+      input-layout: P-1007_R-1007
+      key-function: [UP-5500_R-5500, UP-5559_R-5559]
+      switch-function: [UP-5501_R-5501, UP-5560_R-5560]
+      switch-mode-1-command: [O-0_R-11001, O-5_R-11029]
+      switch-mode-2-command: [O-0_R-11002, O-5_R-11030]
+      switch-mode-3-command: [O-0_R-11003, O-5_R-11031]
+      raw-state: [O-0_R-11004, O-5_R-11032]
+      switch-mode-1-feedback: [O-1_R-11011, O-6_R-11039]
+      switch-mode-3-feedback: [O-1_R-11012, O-6_R-11040]
+      switch-mode-15-command: [O-0_R-33, O-5_R-35]
+      switch-mode-15-feedback: [O-1_R-32, O-6_R-34]
+      count: [O-3_R-11016, O-8_R-11044]
+      count-reset: [O-0_R-11017, O-5_R-11045]
+      dim-switch: [O-0_R-11009, O-5_R-11037]
+      dim-relative: [O-1_R-11008, O-6_R-11036]
+      dim-switch-feedback: [O-2_R-11010, O-7_R-11038]
+      blind-move: [O-0_R-11006, O-5_R-11034]
+      blind-stop: [O-1_R-11007, O-6_R-11035]
+      scene-trigger: [O-2_R-11015, O-7_R-11043]
+      preset-switch-1-output: [O-0_R-11025, O-5_R-11053]
+      preset-switch-1-condition-4: [P-7_R-7, P-14_R-14]
+      preset-switch-2-output: [O-0_R-11026, O-5_R-11054]
+      preset-switch-2-condition-4: [P-8_R-8, P-15_R-15]
+      preset-switch-3-output: [O-0_R-11027, O-5_R-11055]
+      preset-switch-3-condition-4: [P-9_R-9, P-16_R-16]
+      short-press-switch-0-command: [O-0_R-10020, O-5_R-10026]
+      short-press-function: [P-5504_R-5504, P-5563_R-5563]
+      short-press-switch-1-command: [O-0_R-10021, O-5_R-10027]
+      short-press-switch-2-command: [O-0_R-10022, O-5_R-10028]
+      short-press-scene-trigger: [O-0_R-15, O-5_R-19]
+      short-press-scene-condition-4: [P-25_R-75, P-29_R-79]
+      short-press-preset-output: [O-0_R-14, O-5_R-18]
+      short-toggle-feedback: [O-1_R-11013, O-6_R-11041]
+      long-press-switch-0-command: [O-2_R-10023, O-7_R-10029]
+      long-press-function: [P-5505_R-5505, P-5564_R-5564]
+      long-press-switch-1-command: [O-2_R-10024, O-7_R-10030]
+      long-press-switch-2-command: [O-2_R-10025, O-7_R-10031]
+      long-press-scene-trigger: [O-2_R-17, O-7_R-22]
+      long-press-scene-condition-4: [P-26_R-76, P-30_R-80]
+      long-press-preset-output: [O-2_R-16, O-7_R-21]
+      long-toggle-feedback: [O-3_R-11024, O-8_R-11052]

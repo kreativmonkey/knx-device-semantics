@@ -1,0 +1,43 @@
+# The prerequisites preserve hardware and key layout. Values are also present
+# in set so the validator can prove the ETS guards.
+profiles:
+  - id: blind-hardware-0-assignment-2
+    title: Move and stop a blind from a key (two-rocker model, independent keys)
+    implements: button.blind-control
+    scope:
+      module: mdt/rf-secure-secondary-key-blind
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $input-layout
+        value: 2
+      - param: $key-function
+        value: 2
+    provides: [blind]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+      - param: $input-layout
+        in: [2]
+  - id: blind-hardware-1-assignment-2
+    title: Move and stop a blind from a key (one-rocker model, independent keys)
+    implements: button.blind-control
+    scope:
+      module: mdt/rf-secure-secondary-key-blind
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $input-layout
+        value: 2
+      - param: $key-function
+        value: 2
+    provides: [blind]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+      - param: $input-layout
+        in: [2]

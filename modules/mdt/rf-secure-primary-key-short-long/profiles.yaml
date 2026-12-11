@@ -1,0 +1,91 @@
+# The prerequisites preserve hardware and key layout. Values are also present
+# in set so the validator can prove the ETS guards.
+profiles:
+  - id: switch-1-hardware-0-assignment-2
+    title: Send a switch command on a short press (two-rocker model, independent keys)
+    implements: input.light-switch
+    scope:
+      module: mdt/rf-secure-primary-key-short-long
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $input-layout
+        value: 2
+      - param: $key-function
+        value: 7
+      - param: SM-3_P-5_R-5
+        value: 0
+    provides: [switch-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+      - param: $input-layout
+        in: [2]
+  - id: switch-1-hardware-0-assignment-3
+    title: Send a switch command on a short press (two-rocker model, single key)
+    implements: input.light-switch
+    scope:
+      module: mdt/rf-secure-primary-key-short-long
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $input-layout
+        value: 3
+      - param: $key-function
+        value: 7
+      - param: SM-3_P-5_R-5
+        value: 0
+    provides: [switch-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+      - param: $input-layout
+        in: [3]
+  - id: switch-1-hardware-1-assignment-2
+    title: Send a switch command on a short press (one-rocker model, independent keys)
+    implements: input.light-switch
+    scope:
+      module: mdt/rf-secure-primary-key-short-long
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $input-layout
+        value: 2
+      - param: $key-function
+        value: 7
+      - param: SM-3_P-5_R-5
+        value: 0
+    provides: [switch-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+      - param: $input-layout
+        in: [2]
+  - id: switch-1-hardware-1-assignment-3
+    title: Send a switch command on a short press (one-rocker model, single key)
+    implements: input.light-switch
+    scope:
+      module: mdt/rf-secure-primary-key-short-long
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $input-layout
+        value: 3
+      - param: $key-function
+        value: 7
+      - param: SM-3_P-5_R-5
+        value: 0
+    provides: [switch-1]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+      - param: $input-layout
+        in: [3]

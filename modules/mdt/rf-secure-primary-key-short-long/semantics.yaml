@@ -1,0 +1,377 @@
+verification: inferred
+blocks:
+  - id: switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [0]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-1
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [1]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-2
+        role: DR-1
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [2]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-3
+        role: DR-1
+  - id: feedback-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [2]
+    datapoints:
+      - com_object: SM-3_O-2-1_R-4
+        role: DR-2
+  - id: preset-6
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [2]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-6
+        role: XDR-PresetValue
+  - id: preset-7
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [3]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-7
+        role: XDR-PresetValue
+  - id: scene-8
+    block: XFB-SceneSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [4]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-8
+        role: XDR-SceneTrigger
+  - id: preset-9
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [6]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-9
+        role: XDR-PresetValue
+  - id: preset-10
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [7]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-10
+        role: XDR-PresetValue
+  - id: preset-11
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [8]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-11
+        role: XDR-PresetValue
+  - id: preset-12
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-5_R-5
+          in: [3]
+        - param: SM-3_P-16_R-11
+          in: [9]
+        - param: SM-3_P-17_R-27
+          in: [1]
+    datapoints:
+      - com_object: SM-3_O-2-0_R-12
+        role: XDR-PresetValue
+  - id: switch-14
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [0, 1]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-14
+        role: DR-1
+  - id: switch-15
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [2]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-15
+        role: DR-1
+  - id: feedback-16
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [2]
+    datapoints:
+      - com_object: SM-3_O-2-3_R-16
+        role: DR-2
+  - id: preset-18
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [2]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-18
+        role: XDR-PresetValue
+  - id: preset-19
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [3]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-19
+        role: XDR-PresetValue
+  - id: scene-20
+    block: XFB-SceneSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [4]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-20
+        role: XDR-SceneTrigger
+  - id: preset-21
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [6]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-21
+        role: XDR-PresetValue
+  - id: preset-22
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [7]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-22
+        role: XDR-PresetValue
+  - id: preset-23
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [8]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-23
+        role: XDR-PresetValue
+  - id: preset-24
+    block: XFB-PresetValueSender
+    channel: SM-3_CH-2
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $input-layout
+          in: [2, 3]
+        - param: $key-function
+          in: [7]
+        - param: SM-3_P-20_R-34
+          in: [3]
+        - param: SM-3_P-31_R-40
+          in: [9]
+        - param: SM-3_P-32_R-66
+          in: [1]
+    datapoints:
+      - com_object: SM-3_O-2-2_R-24
+        role: XDR-PresetValue

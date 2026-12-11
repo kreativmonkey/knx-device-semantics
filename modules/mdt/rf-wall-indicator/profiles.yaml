@@ -1,0 +1,12 @@
+profiles:
+  - id: status
+    title: Display binary feedback on LED {n}
+    implements: display.binary-indicator
+    scope:
+      module: mdt/rf-wall-indicator
+      instance: 1
+    set:
+      - param: $status-condition-1
+        value: 1
+    provides: [status]
+    verification: inferred
