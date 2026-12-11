@@ -1,0 +1,18 @@
+manufacturer: M-0083
+application_number: "014F"
+name: Water leakage detector
+variant: leakage-sensor
+versions:
+  - "10"
+includes:
+  - module: mdt/weather-leak
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      output: O-0_R-1
+  - module: mdt/weather-leak-reset
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setting: P-7_R-5
+      output: O-2_R-3

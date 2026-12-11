@@ -1,0 +1,10 @@
+verification: inferred
+blocks:
+  - id: leak-reset
+    block: XFB-WaterLeakSensor
+    when:
+      all:
+        - {param: $setting, in: [1]}
+    datapoints:
+      - com_object: $output
+        role: XDR-WaterLeakReset

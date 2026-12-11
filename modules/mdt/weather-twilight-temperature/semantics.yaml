@@ -1,0 +1,39 @@
+verification: inferred
+blocks:
+  - id: illuminance-daylight
+    block: XFB-WeatherSensor
+    when:
+      all:
+        - {param: $illuminance-daylight-setting, in: [1]}
+    datapoints:
+      - com_object: $illuminance-daylight-output
+        role: XDR-Illuminance
+        name: Daylight illuminance
+  - id: illuminance-twilight
+    block: XFB-WeatherSensor
+    when:
+      all:
+        - {param: $illuminance-twilight-setting, in: [1]}
+    datapoints:
+      - com_object: $illuminance-twilight-output
+        role: XDR-Illuminance
+        name: Twilight illuminance
+  - id: twilight-blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - {param: $illuminance-twilight-setting, in: [1]}
+        - {param: $twilight-blind-day-night, in: [1]}
+        - {param: $twilight-blind-setting-2, in: [1]}
+    datapoints:
+      - com_object: $twilight-blind-output
+        role: DR-5
+  - id: temperature
+    block: XFB-WeatherSensor
+    when:
+      all:
+        - {param: $temperature-setting, in: [1]}
+    datapoints:
+      - com_object: $temperature-output
+        role: XDR-OutdoorTemperature
