@@ -149,3 +149,23 @@ def test_reader_projects_repeat_ids_without_guessing_numbers(module_xml: Path) -
   assert kos["MD-1_M-3_MI-2_O-2_R-1"].number is None
   assert kos["MD-1_M-4_MI-1_O-2_R-1"].number is None
   assert kos["MD-1_M-6_MI-3_O-2_R-1"].channel == "MD-1_M-6_MI-3_CH-1"
+
+
+def test_nested_object_inherits_its_enclosing_channel(tmp_path: Path) -> None:
+  fixture = Path(__file__).parent / "fixtures/nested-modules.xml"
+  parent = "M-FFFF_A-0001-10-ABCD_MD-1"
+  ref = f'<ComObjectRefRef RefId="{parent}_SM-1_O-2_R-1"/>'
+  marker = f'<ComObjectRefRef RefId="{parent}_O-1_R-1"/>'
+  source = tmp_path / "nested.xml"
+  source.write_text(fixture.read_text().replace(ref, "").replace(marker, marker + ref))
+  app = read_application(source)
+  from kds.fingerprint import load_fingerprint, write_fingerprint
+
+  fingerprint = load_fingerprint(write_fingerprint(app, tmp_path, "example"))
+  channel = "MD-1_M-1_MI-1_CH-1"
+  assert channel in fingerprint.channel_ids
+  projected = [point for point in app.com_objects if point.id.startswith("MD-1_M-1_MI-1_SM-")]
+  assert projected
+  assert all(
+    point.channel == fingerprint.ko_by_id[point.id].channel == channel for point in projected
+  )

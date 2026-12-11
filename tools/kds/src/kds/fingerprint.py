@@ -112,9 +112,11 @@ def _ko(ko: ComObjectInfo) -> Row:
   }
 
 
-def _instance_prefix(identifier: str) -> str:
-  before, marker, after = identifier.rpartition("_MI-")
-  return before + marker + after.partition("_")[0] if marker else identifier
+def _instance_prefix(identifier: str, instances: set[str]) -> str | None:
+  for match in re.finditer(r"_MI-[^_]+", identifier):
+    if (prefix := identifier[: match.end()]) in instances:
+      return prefix
+  return None
 
 
 def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
@@ -134,10 +136,15 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     }
 
   def plain(identifier: str) -> bool:
-    return _instance_prefix(identifier) not in instance_ids and not any(
+    return _instance_prefix(identifier, instance_ids) is None and not any(
       identifier.startswith(f"{definition}_") for definition in unused
     )
 
+  by_id = {item.id: item for item in app.com_objects}
+  by_definition: dict[str, list[str]] = defaultdict(list)
+  for item in app.module_instances:
+    by_definition[item.definition].append(item.id)
+  inherited: dict[str, dict[str, str]] = defaultdict(dict[str, str])
   modules: list[Row] = []
   for definition in sorted(unused | app.module_templates.keys()):
     prefix = f"{definition}_"
@@ -173,6 +180,10 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
         else:
           row["channel"] = None
           row["external_channel"] = obj.channel
+          for instance_id in by_definition[definition]:
+            concrete = by_id[f"{instance_id}_{row['id']}"].channel
+            if concrete is not None and concrete != obj.channel:
+              inherited[instance_id][row["id"]] = concrete
       if template is not None and obj.base_number is not None:
         row["base"] = local(obj.base_number.removeprefix(f"{app.app_id.full}_"), prefix=prefix)
       ko_rows.append(row)
@@ -219,6 +230,7 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
         "args": item.arguments,
         "channel": item.channel,
       }
+      | ({"external_channels": inherited[item.id]} if item.id in inherited else {})
       for item in sorted(app.module_instances, key=lambda item: item.id)
     ],
     "enum_values": [list(values) for values in enum_values],
@@ -363,7 +375,11 @@ def _expand_fingerprint(data: Row) -> Fingerprint:
           if section == "com_objects":
             channel = row["channel"]
             external = row.pop("external_channel", member["channel"])
-            row["channel"] = f"{prefix}_{channel}" if channel is not None else external
+            row["channel"] = (
+              f"{prefix}_{channel}"
+              if channel is not None
+              else member.get("external_channels", {}).get(record["id"], external)
+            )
             if (base := row.pop("base", None)) is not None:
               number = member["args"][base]
               row["number"] = None if number is None else row["number"] + number

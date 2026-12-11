@@ -334,21 +334,6 @@ def _repeat_limit(repeat: Attributes | None, parameters: dict[str, ParameterInfo
   return int(maximum)
 
 
-def _project_object(
-  obj: ComObjectInfo, number: int | None, parent: str | None, prefix: str, definition: str
-) -> ComObjectInfo:
-  channel = obj.channel
-  if channel is not None and channel.startswith(definition):
-    channel = _qualified(channel, prefix, definition)
-  return replace(
-    obj,
-    id=_qualified(obj.id, prefix, definition),
-    object_id=_qualified(obj.object_id, prefix, definition),
-    number=number,
-    channel=channel or parent,
-  )
-
-
 def _qualified(identifier: str, prefix: str, definition: str) -> str:
   return f"{prefix}_{module_element_id(identifier.removeprefix(definition))}"
 
@@ -401,7 +386,7 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
   def project(
     instance: _ModuleInstance,
     enclosing: str | None = None,
-    enclosing_definition: str = "",
+    enclosing_prefixes: dict[str, str] | None = None,
     enclosing_channel: str | None = None,
     enclosing_arguments: dict[str, int | None] | None = None,
     repeat_path: tuple[int, ...] = (),
@@ -414,6 +399,7 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
     if module not in module_names:
       warnings.append(f"Module {instance_id} omitted: missing ModuleDef {module}")
       return
+    ancestors = enclosing_prefixes or {}
     limit = _repeat_limit(instance.repeat, parameter_refs)
     if limit is None:
       warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
@@ -431,8 +417,8 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
     # ETS submodule element IDs retain their SM segments after the instance prefix.
     definition = module.partition("_")[0] + "_"
     parent = relative_id(instance.channel, app_id) if instance.channel is not None else None
-    if enclosing is not None and parent is not None and parent.startswith(enclosing_definition):
-      parent = _qualified(parent, enclosing, enclosing_definition)
+    if parent is not None and (owner := owner_of(parent)) in ancestors:
+      parent = _qualified(parent, ancestors[owner], owner.partition("_")[0] + "_")
     parent = parent or enclosing_channel
     instance_objects: list[tuple[ComObjectInfo, int | None]] = []
     for obj in object_groups[module]:
@@ -467,9 +453,20 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
         replace(channel, id=_qualified(channel.id, prefix, definition))
         for channel in template.channels
       )
-      objects.extend(
-        _project_object(obj, number, parent, prefix, definition) for obj, number in instance_objects
-      )
+      prefixes = ancestors | {module: prefix}
+      for obj, number in instance_objects:
+        channel = obj.channel
+        if channel is not None and (owner := owner_of(channel)) in prefixes:
+          channel = _qualified(channel, prefixes[owner], owner.partition("_")[0] + "_")
+        objects.append(
+          replace(
+            obj,
+            id=_qualified(obj.id, prefix, definition),
+            object_id=_qualified(obj.object_id, prefix, definition),
+            number=number,
+            channel=channel or parent,
+          )
+        )
       parameters.extend(
         replace(
           param,
@@ -479,7 +476,7 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
         for param in template.parameters
       )
       for child in placements[instance.definition]:
-        project(child, prefix, definition, parent, arguments, (*path, 1))
+        project(child, prefix, prefixes, parent, arguments, (*path, 1))
 
   for instance in placements[None]:
     project(instance)
