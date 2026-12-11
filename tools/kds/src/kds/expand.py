@@ -8,7 +8,7 @@ from pydantic import HttpUrl
 
 from kds.appdata import module_element_id
 from kds.fingerprint import ComObjectFingerprint, Fingerprint, ParameterFingerprint
-from kds.model import Block, Datapoint, ModuleInclude, Profile, Verification, When
+from kds.model import Block, Condition, Datapoint, ModuleInclude, Profile, Verification, When
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo
 
 type ExpandedBlock = Block
@@ -122,6 +122,11 @@ class _Resolver:
 
   def param(self, value: str) -> str:
     selector = render_instance(value, self.instance)
+    if selector.startswith("$"):
+      binding = selector.removeprefix("$")
+      if binding not in self.include.parameter_bindings:
+        raise ValueError(f"No parameter binding for {selector!r}")
+      return self.application_param(self.include.parameter_bindings[binding])
     ref: str | None = None
     if self.include.addressing == "offset":
       number, ref = self._shift(selector, "P", self.include.param_offset)
@@ -137,6 +142,12 @@ class _Resolver:
         return selector
       matches = [p for p in self.fingerprint.parameters if p.parameter == selector]
     return self._pick(matches, selector, ref).id
+
+  def application_param(self, value: str) -> str:
+    selector = render_instance(value, self.instance)
+    if selector not in self.fingerprint.param_by_id:
+      raise ValueError(f"No application parameter matches {selector!r}")
+    return selector
 
   def channel(self, value: str) -> str:
     selector = render_instance(value, self.instance)
@@ -179,10 +190,21 @@ class _Resolver:
       scope = scope.model_copy(update={"channel": self.channel(scope.channel)})
     elif scope.module == self.include.module:
       scope = scope.model_copy(update={"module": self.include.scope_id, "instance": self.instance})
+    prerequisites = [
+      condition.model_copy(update={"param": self.param(condition.param)})
+      for condition in profile.prerequisites
+    ]
+    prerequisites.extend(
+      condition.model_copy(update={"param": self.application_param(condition.param)})
+      for condition in self.include.profile_prerequisites
+    )
+    if (count := self.include.instance_count_param) is not None:
+      prerequisites.append(Condition(param=self.application_param(count), at_least=self.instance))
     return profile.model_copy(
       update={
         "id": self.prefix + render_instance(profile.id, self.instance),
         "scope": scope,
+        "prerequisites": prerequisites,
         "source": profile.source or source,
         "set": [
           setting.model_copy(update={"param": self.param(setting.param)})

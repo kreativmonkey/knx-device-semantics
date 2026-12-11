@@ -1,5 +1,111 @@
 {
   "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "array"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "not_in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "integer"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "at_least"
+          ]
+        }
+      ],
+      "properties": {
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "not_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not In"
+        },
+        "at_least": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Least"
+        }
+      },
+      "required": [
+        "param"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
     "LanguageCode": {
       "pattern": "^[a-z]{2}-[A-Z]{2}$",
       "type": "string"
@@ -30,6 +136,13 @@
         },
         "scope": {
           "$ref": "#/$defs/Scope"
+        },
+        "prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Prerequisites",
+          "type": "array"
         },
         "set": {
           "items": {

@@ -1,10 +1,15 @@
 verification: documentation
 source: https://partner.gira.de/data3/21113390.pdf
 blocks:
-  - id: dimming
+  # Groups and central control share the same addressing family.
+  - id: group-dimming
     block: FB-Dimming.20Actuator.20Basic
     channel: CH-1
     function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [0]
     datapoints:
       - com_object: O-5-0_R-1
         role: DR-1
@@ -12,12 +17,14 @@ blocks:
         role: DR-3
       - com_object: O-5-4_R-3
         role: DR-14
-  - id: switch-status
+  - id: group-switch-status
     block: FB-Dimming.20Actuator.20Basic
     channel: CH-1
     function_types: [FT-6]
     when:
       all:
+        - param: P-11_R-13
+          in: [0]
         - param: P-107_R-198
           in: [1]
         - param: P-119_R-215
@@ -25,12 +32,14 @@ blocks:
     datapoints:
       - com_object: O-5-1_R-4
         role: DR-2
-  - id: brightness-status
+  - id: group-brightness-status
     block: FB-Dimming.20Actuator.20Basic
     channel: CH-1
     function_types: [FT-6]
     when:
       all:
+        - param: P-11_R-13
+          in: [0]
         - param: P-107_R-198
           in: [1]
         - param: P-126_R-227
@@ -38,11 +47,95 @@ blocks:
     datapoints:
       - com_object: O-5-5_R-6
         role: DR-4
+  - id: device-dimming
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          not_in: [5]
+    datapoints:
+      - com_object: O-5-0_R-1
+        role: DR-1
+      - com_object: O-5-3_R-2
+        role: DR-3
+      - com_object: O-5-4_R-3
+        role: DR-14
+  - id: device-switch-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          not_in: [5]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-119_R-215
+          in: [1]
+    datapoints:
+      - com_object: O-5-1_R-4
+        role: DR-2
+  - id: device-brightness-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          not_in: [5]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-126_R-227
+          in: [1]
+    datapoints:
+      - com_object: O-5-5_R-6
+        role: DR-4
+  # An individual DT7 output switches and can report its switching state.
+  - id: dt7-switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [5]
+    datapoints:
+      - com_object: O-5-0_R-1
+        role: DR-1
+  - id: dt7-switch-status
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [5]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-119_R-215
+          in: [1]
+    datapoints:
+      - com_object: O-5-1_R-4
+        role: DR-2
   - id: group-rgb-command
     block: XFB-ColourActuator
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-11_R-13
           in: [0]
         - param: P-277_R-429
@@ -57,6 +150,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-107_R-198
           in: [1]
         - param: P-11_R-13
@@ -75,6 +170,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-11_R-13
           in: [1]
         - param: P-274_R-426
@@ -89,6 +186,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-107_R-198
           in: [1]
         - param: P-11_R-13
@@ -107,6 +206,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-11_R-13
           in: [0]
         - param: P-277_R-429
@@ -121,6 +222,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-107_R-198
           in: [1]
         - param: P-11_R-13
@@ -139,6 +242,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-11_R-13
           in: [1]
         - param: P-274_R-426
@@ -153,6 +258,8 @@ blocks:
     channel: CH-1
     when:
       all:
+        - param: $dt8-enable
+          in: [1]
         - param: P-107_R-198
           in: [1]
         - param: P-11_R-13

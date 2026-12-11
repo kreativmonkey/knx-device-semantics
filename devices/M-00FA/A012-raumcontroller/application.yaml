@@ -6,6 +6,9 @@ versions:
   - "55"
 includes:
   - module: openknx/virtual-button
-    # Expose the required instances in ETS before applying their channel profiles.
     instances: "1..10"
     addressing: name_template
+    instance_count_param: UP-5000014_R-500001401
+    profile_prerequisites:
+      - param: UP-0099850_R-009985001
+        in: [1]

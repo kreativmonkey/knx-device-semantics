@@ -159,7 +159,9 @@ share a number. With `addressing: module_def`, use `module_def: MD-1` for fixed 
 contains multiple instances of one slot. Module-relative selectors resolve within the selected
 instance. Use an include `alias` when the same reusable module appears in independently
 numbered families. The alias forms the expanded block ID prefix and becomes the module ID in
-expanded profile scopes.
+expanded profile scopes. Bind a module selector such as `$dt8-enable` to an application-relative
+parameter ref through the include's `parameter_bindings` mapping. Use this for conditions
+shared by multiple module instances on the same line.
 
 The fingerprint contains concrete instance IDs for fixed slots and possible instance IDs for
 bounded repeats. Allocator-dependent KO numbers are null. Consumers must match possible IDs
@@ -170,6 +172,13 @@ Expansion qualifies module block IDs as `<module-id>#<instance>/<local-id>`. A d
 profile can set `scope: {module: openknx/virtual-button, instance: 3}` and provide an
 expanded block such as `openknx/virtual-button#3/input`. Verify every instance across all
 covered versions.
+
+Use `instance_count_param` on an include when a global count controls instance visibility.
+Expansion adds a profile prerequisite using `at_least: <instance>`. Use
+`profile_prerequisites` for other include-wide preconditions, such as a module enable flag.
+Consumers must check all exported `prerequisites` against current values before applying
+`set`. When a profile needs a larger count, let the user enable the instance and preserve
+any already higher count.
 
 ## Verification levels
 

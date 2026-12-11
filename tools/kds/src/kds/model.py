@@ -48,6 +48,23 @@ class Translation(_SourceModel):
   description: str | None = None
 
 
+class Condition(_SourceModel):
+  model_config = ConfigDict(
+    json_schema_extra=_one_of({"in": "array"}, {"not_in": "array"}, {"at_least": "integer"})
+  )
+
+  param: str
+  in_: list[int] | None = Field(default=None, alias="in")
+  not_in: list[int] | None = None
+  at_least: int | None = None
+
+  @model_validator(mode="after")
+  def check_operator(self) -> Self:
+    if sum(value is not None for value in (self.in_, self.not_in, self.at_least)) != 1:
+      raise ValueError("Specify exactly one of in, not_in, and at_least")
+    return self
+
+
 class ModuleInclude(_SourceModel):
   module: _ModuleId
   alias: _ModuleId | None = None
@@ -57,6 +74,9 @@ class ModuleInclude(_SourceModel):
   ko_offset: int | None = None
   param_offset: int | None = None
   stride: int | None = None
+  parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
+  profile_prerequisites: list[Condition] = Field(default_factory=list[Condition])
+  instance_count_param: str | None = None
 
   @property
   def scope_id(self) -> str:
@@ -78,20 +98,6 @@ class ApplicationFile(_SourceModel):
   variant: _Variant
   versions: list[_Version] = Field(min_length=1)
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
-
-
-class Condition(_SourceModel):
-  model_config = ConfigDict(json_schema_extra=_one_of({"in": "array"}, {"not_in": "array"}))
-
-  param: str
-  in_: list[int] | None = Field(default=None, alias="in")
-  not_in: list[int] | None = None
-
-  @model_validator(mode="after")
-  def check_operator(self) -> Self:
-    if (self.in_ is None) == (self.not_in is None):
-      raise ValueError("Specify exactly one of in and not_in")
-    return self
 
 
 class When(_SourceModel):
@@ -182,6 +188,7 @@ class Profile(_SourceModel):
     default_factory=dict[LanguageCode, Translation]
   )
   scope: Scope
+  prerequisites: list[Condition] = Field(default_factory=list[Condition])
   set: list[ProfileSetting]
   provides: list[str]
   verification: Verification

@@ -124,8 +124,8 @@ blocks:
 verification: device                    # default for the file: device | documentation | inferred
 ```
 - One channel may carry several blocks (a virtual button is both a light-switching sensor and a sunblind sensor).
-- `when` supports `all`/`any` of `{param, in}` / `{param, not_in}` only. Nothing more expressive in v1.
-- OpenKNX virtual buttons share one flattened channel (`CH-BTN`). Modules can select KOs through a name template such as `BTN_{n}In1` and parameters through relative ID templates. Numeric offsets are available for systematic layouts. `module_def` addressing selects an ETS instance prefix such as `MD-1_M-4_MI-{n}`. Each include declares a range and addressing method. An optional `alias` distinguishes independently numbered families that reuse one module. The build expands every selector to a concrete relative ID.
+- `when` supports `all` or `any` over conditions with `in`, `not_in`, or `at_least`.
+- OpenKNX virtual buttons share one flattened channel (`CH-BTN`). Modules can select KOs through a name template such as `BTN_{n}In1` and parameters through relative ID templates. Numeric offsets are available for systematic layouts. `module_def` addressing selects an ETS instance prefix such as `MD-1_M-4_MI-{n}`. Each include declares a range and addressing method. An optional `alias` distinguishes independently numbered families that reuse one module. An include can bind a module parameter selector such as `$dt8-enable` to an application-relative ref through `parameter_bindings`. The build expands every selector to a concrete relative ID.
 - *(Builder-check call)* FunctionTypes. A block may additionally name the FunctionType(s) it serves (`function_types: [FT-7]`), because ETS links channels to functions via FunctionTypes/FunctionPoints and FunctionalBlocks in the master carry parameters only. Role + FunctionType identifies the FunctionPoint; FunctionPoints are the source of the role→DPT compatibility check (extensions declare their DPT themselves).
 - Every block and datapoint may override `verification`.
 
@@ -150,6 +150,11 @@ The validator checks that the `set` values activate every provided block and tha
 belong to the declared scope. Use `scope: {module: openknx/virtual-button, instance: 3}` for a
 specific module instance and `scope: {application: true}` for application-wide settings.
 Application scope includes outputs that have no declared channel or module.
+
+Consumers check each profile's `prerequisites` against the current application parameter values
+before applying `set`. An include can add `profile_prerequisites` and name an
+`instance_count_param` that must be at least the requested instance number. The bundle records
+these prerequisites as concrete parameter refs and values. A profile leaves a higher count intact.
 
 Generic profile types in `library/profiles.yaml` define what a consumer can offer independently of the device: `id` (dotted, e.g. `button.short-switch-long-blind`, `actuator.switch`, `blind.with-slats`), English `title` (+ optional `translations`), and the blocks/roles a device profile implementing it must provide (e.g. a light-switching sensor block with DR-1 and a sunblind sensor block with DR-5 and DR-6). The validator checks every device profile against its type. This lets a simple UI list "what can this button do" the same way for every manufacturer.
 

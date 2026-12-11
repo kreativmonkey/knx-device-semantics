@@ -1,5 +1,111 @@
 {
   "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "array"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "not_in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "integer"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "at_least"
+          ]
+        }
+      ],
+      "properties": {
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "not_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not In"
+        },
+        "at_least": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Least"
+        }
+      },
+      "required": [
+        "param"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
     "ModuleInclude": {
       "additionalProperties": false,
       "properties": {
@@ -76,6 +182,32 @@
           ],
           "default": null,
           "title": "Stride"
+        },
+        "parameter_bindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Parameter Bindings",
+          "type": "object"
+        },
+        "profile_prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Profile Prerequisites",
+          "type": "array"
+        },
+        "instance_count_param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Count Param"
         }
       },
       "required": [

@@ -1,5 +1,8 @@
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from kds.build import build_bundle
 
@@ -9,12 +12,16 @@ _BLIND = "FB-Sunblind.20Actuator.20Basic"
 _MOVEMENT_ROLES = {"DR-5", "DR-6"}
 
 
-def test_reference_chain() -> None:
+@pytest.fixture(scope="module")
+def apps() -> dict[tuple[str, str, str], dict[str, Any]]:
   bundle = build_bundle(_ROOT, "2026.12.10")
-  apps = {
+  return {
     (app["manufacturer"], app["application_number"], app["version"]): app
     for app in bundle["applications"]
   }
+
+
+def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> None:
   intesis = apps["M-0077", "000C", "15"]
   inputs = [p for p in intesis["profiles"] if p["implements"] == "input.push-button-raw"]
   assert len(inputs) == 4
@@ -57,6 +64,36 @@ def test_reference_chain() -> None:
     "DR-6": "O-620_R-500110501",
   }
 
+  # Both firmware variants default to three instances. The RaumController also enables
+  # the whole module separately. Existing counts greater than four must remain valid.
+  for version, input_ko, has_enable in (
+    ("55", "O-647_R-500401102", True),
+    ("42", "O-1257_R-500401102", False),
+  ):
+    app = apps["M-00FA", "A012", version]
+    hidden = next(p for p in app["profiles"] if p["scope"].get("instance") == 4)
+    count, enable = "UP-5000014_R-500001401", "UP-0099850_R-009985001"
+    defaults = {count: 3, enable: 1}
+    expected = {count}
+    if has_enable:
+      expected.add(enable)
+    assert {condition["param"] for condition in hidden["prerequisites"]} == expected
+    assert not all(_matches(c, defaults) for c in hidden["prerequisites"])
+    if has_enable:
+      assert not all(_matches(c, {count: 4, enable: 0}) for c in hidden["prerequisites"])
+    for current in (4, 10):
+      assert all(_matches(c, {count: current, enable: 1}) for c in hidden["prerequisites"])
+    local = {setting["param"]: setting["value"] for setting in hidden["set"]}
+    assert expected.isdisjoint(local)
+    blocks = [b for b in _active(app, local) if b["id"] in hidden["provides"]]
+    assert {b["id"] for b in blocks} == set(hidden["provides"])
+    assert {
+      point["com_object"]
+      for b in blocks
+      for point in b["datapoints"]
+      if point["role"] == "XDR-RawButton"
+    } == {input_ko}
+
   switches = [("0011", "12", 6), ("00C0", "41", 24), ("0211", "31", 6), ("0317", "30", 12)]
   blinds = [("0029", "38", 4), ("0128", "43", 8)]
   for number, version, channels in switches:
@@ -71,17 +108,111 @@ def test_reference_chain() -> None:
   assert all(profile["scope"]["application"] is True for profile in blind4["profiles"])
 
   dali = apps["M-0008", "C030", "21"]
-  switches = [
-    block for block in dali["blocks"] if "/" in block["id"] and block["id"].endswith("/dimming")
-  ]
-  assert len(switches) == 194
-  assert len({block["channel"] for block in switches}) == 194
-  assert {point["role"] for point in switches[0]["datapoints"]} == {"DR-1", "DR-3", "DR-14"}
+  dimming = [block for block in dali["blocks"] if block["id"].endswith("-dimming")]
+  assert len({block["channel"] for block in dimming}) == 194
+  assert {point["role"] for point in dimming[0]["datapoints"]} == {"DR-1", "DR-3", "DR-14"}
   assert any(
     block["id"] == "gira/dali-2-devices#64/device-rgbw-command"
     and block["datapoints"][0]["com_object"] == "MD-2_M-3_MI-64_O-5-12_R-64"
     for block in dali["blocks"]
   )
+
+
+def _matches(condition: dict[str, Any], values: dict[str, int]) -> bool:
+  if (value := values.get(condition["param"])) is None:
+    return False
+  if condition.get("in") is not None:
+    return value in condition["in"]
+  if condition.get("at_least") is not None:
+    return value >= condition["at_least"]
+  return value not in condition["not_in"]
+
+
+def _active(app: dict[str, Any], values: dict[str, int]) -> Iterator[dict[str, Any]]:
+  for block in app["blocks"]:
+    when = block.get("when")
+    if when is None or (
+      all(_matches(c, values) for c in when["all"])
+      if when.get("all") is not None
+      else any(_matches(c, values) for c in when["any"])
+    ):
+      yield block
+
+
+@pytest.mark.parametrize(
+  ("instance", "individual", "kind", "dimmable"),
+  [
+    ("MD-1_M-6_MI-1", 1, 5, False),
+    ("MD-1_M-6_MI-1", 1, 4, True),
+    ("MD-1_M-4_MI-1", 0, 5, True),
+  ],
+)
+def test_gira_dali_switch_only_and_dimming_modes(
+  apps: dict[tuple[str, str, str], dict[str, Any]],
+  instance: str,
+  individual: int,
+  kind: int,
+  dimmable: bool,
+) -> None:
+  dali = apps["M-0008", "C030", "21"]
+  values = {
+    f"{instance}_{param}": value
+    for param, value in {
+      "P-11_R-13": individual,
+      "P-274_R-426": kind,
+      "P-107_R-198": 1,
+      "P-119_R-215": 1,
+      "P-126_R-227": 1,
+    }.items()
+  }
+  blocks = [block for block in _active(dali, values) if block["channel"] == f"{instance}_CH-1"]
+  roles = {point["role"] for block in blocks for point in block["datapoints"]}
+  assert roles == ({"DR-1", "DR-2", "DR-3", "DR-4", "DR-14"} if dimmable else {"DR-1", "DR-2"})
+  assert {block["block"] for block in blocks} == {
+    "FB-Dimming.20Actuator.20Basic" if dimmable else _SWITCH
+  }
+
+
+@pytest.mark.parametrize(
+  ("instance", "gate", "other_gate", "individual"),
+  [
+    ("MD-1_M-4_MI-1", "P-25_R-114", "P-965_R-1937", 0),
+    ("MD-1_M-6_MI-1", "P-25_R-114", "P-965_R-1937", 1),
+    ("MD-2_M-7_MI-1", "P-965_R-1937", "P-25_R-114", 0),
+    ("MD-2_M-3_MI-1", "P-965_R-1937", "P-25_R-114", 1),
+  ],
+)
+@pytest.mark.parametrize("rgbw", [False, True])
+def test_gira_dali_colour_requires_its_line_dt8_enable(
+  apps: dict[tuple[str, str, str], dict[str, Any]],
+  instance: str,
+  gate: str,
+  other_gate: str,
+  individual: int,
+  rgbw: bool,
+) -> None:
+  dali = apps["M-0008", "C030", "21"]
+  values = {
+    f"{instance}_{param}": value
+    for param, value in {
+      "P-11_R-13": individual,
+      "P-274_R-426": 8 if rgbw else 7,
+      "P-277_R-429": 3 if rgbw else 2,
+      "P-107_R-198": 1,
+      "P-244_R-389": 1,
+      "UP-278_R-431": 1,
+      "UP-232_R-376": 3,
+    }.items()
+  }
+  for enabled in (0, 1):
+    active = [
+      block
+      for block in _active(dali, values | {gate: enabled, other_gate: 1 - enabled})
+      if block["channel"] == f"{instance}_CH-1" and block["block"] == "XFB-ColourActuator"
+    ]
+    assert {point["role"] for block in active for point in block["datapoints"]} == (
+      {"XDR-LightColourCommand", "XDR-LightColourStatus"} if enabled else set()
+    )
 
 
 def _assert_channels(

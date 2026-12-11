@@ -114,6 +114,8 @@ def _condition(condition: Condition, settings: dict[str, int]) -> bool:
   value = settings[condition.param]
   if condition.in_ is not None:
     return value in condition.in_
+  if condition.at_least is not None:
+    return value >= condition.at_least
   return value not in (condition.not_in or [])
 
 
@@ -159,6 +161,21 @@ def profile_settings(
       yield Finding("R06", "error", file, key, f"Conflicting settings for {param}")
     else:
       values[param] = value
+
+  for i, condition in enumerate(profile.prerequisites):
+    key = f"{path}.prerequisites[{i}]"
+    if condition.param not in fp.param_by_id:
+      yield Finding(
+        "R02",
+        "error",
+        file,
+        f"{key}.param",
+        f"Unknown prerequisite parameter {condition.param} in version {fp.version}",
+      )
+    elif condition.param in values and not _condition(condition, values):
+      yield Finding(
+        "R08", "error", file, key, f"Profile setting contradicts prerequisite {condition.param}"
+      )
 
   for block in provided:
     if block.when is not None and not _satisfied(block.when, values):

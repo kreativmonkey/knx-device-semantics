@@ -95,6 +95,9 @@
       "oneOf": [
         {
           "properties": {
+            "at_least": {
+              "type": "null"
+            },
             "in": {
               "type": "array"
             },
@@ -108,6 +111,9 @@
         },
         {
           "properties": {
+            "at_least": {
+              "type": "null"
+            },
             "in": {
               "type": "null"
             },
@@ -117,6 +123,22 @@
           },
           "required": [
             "not_in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "integer"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "at_least"
           ]
         }
       ],
@@ -154,6 +176,18 @@
           ],
           "default": null,
           "title": "Not In"
+        },
+        "at_least": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Least"
         }
       },
       "required": [
