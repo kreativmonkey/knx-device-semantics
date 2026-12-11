@@ -1,0 +1,13 @@
+profiles:
+  - id: light-level-2
+    implements: input.light-level
+    title: Send an absolute lighting level {n}
+    scope:
+      channel: $light-level-channel
+    set:
+      - param: $light-level-day-night
+        value: 0
+      - param: $light-level-2-setting
+        value: 1
+    provides: [light-level-2]
+    verification: inferred

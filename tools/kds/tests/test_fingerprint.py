@@ -174,6 +174,28 @@ def test_fingerprint_check_is_read_only(tmp_path: Path, application_xml: Path) -
   assert path.read_bytes() == changed
 
 
+def test_fingerprint_check_accepts_only_declared_equivalent_builds(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  root = ["--root", str(tmp_path), "--variant", "example"]
+  assert main(["scaffold", str(application_xml), *root]) == 0
+  app = read_application(application_xml)
+  path = fingerprint_path(tmp_path, app.app_id, "example")
+  original = path.read_bytes()
+  alternative = tmp_path / "other.xml"
+  xml = application_xml.read_text().replace("ABCD", "EEEE")
+  alternative.write_text(xml, encoding="utf-8")
+  args = ["fingerprint", str(alternative), *root]
+  assert main([*args, "--check"]) == 1
+  with (path.parent.parent / "application.yaml").open("a", encoding="utf-8") as file:
+    file.write('compatible_build_hashes: {"10": ["EEEE"]}\n')
+  assert main([*args, "--check"]) == 0
+  assert main(args) == 1
+  alternative.write_text(xml.replace('Number="10"', 'Number="13"'), encoding="utf-8")
+  assert main([*args, "--check"]) == 1
+  assert path.read_bytes() == original
+
+
 def test_fingerprint_warns_about_unprojected_modules(
   tmp_path: Path, module_xml: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

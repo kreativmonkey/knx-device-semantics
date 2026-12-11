@@ -1,0 +1,77 @@
+profiles:
+  - id: blind-hardware-8
+    implements: input.blind
+    title: Move and stop a blind from the input {n} for hardware option 8
+    scope:
+      channel: CH-1
+    set:
+      - param: $blind-hardware
+        value: 8
+      - param: $blind-setting
+        value: 1
+      - param: P-2_R-2
+        value: 3
+      - param: P-36_R-450
+        value: 0
+      - param: P-37_R-451
+        value: 4
+    provides: [blind]
+    verification: inferred
+    prerequisites:
+      - param: $blind-hardware
+        in: [8]
+  - id: blind-3-hardware-8
+    implements: input.blind
+    title: Move and stop a blind from the input {n} for hardware option 8
+    scope:
+      channel: CH-1
+    set:
+      - param: $blind-hardware
+        value: 8
+      - param: $blind-setting
+        value: 1
+      - param: P-2_R-2
+        value: 3
+      - param: P-36_R-450
+        value: 0
+      - param: P-37_R-451
+        value: 0
+    provides: [blind-3]
+    verification: inferred
+    prerequisites:
+      - param: $blind-hardware
+        in: [8]
+  - id: dim-hardware-8
+    implements: input.light-dim
+    title: Switch and dim a light from the input {n} for hardware option 8
+    scope:
+      channel: CH-1
+    set:
+      - param: $blind-hardware
+        value: 8
+      - param: $blind-setting
+        value: 1
+      - param: P-2_R-2
+        value: 4
+    provides: [dim]
+    verification: inferred
+    prerequisites:
+      - param: $blind-hardware
+        in: [8]
+  - id: switch-4-hardware-8
+    implements: input.light-switch
+    title: Switch a light from the input {n} for hardware option 8
+    scope:
+      channel: CH-1
+    set:
+      - param: $blind-hardware
+        value: 8
+      - param: $blind-setting
+        value: 1
+      - param: P-2_R-2
+        value: 0
+    provides: [switch-4]
+    verification: inferred
+    prerequisites:
+      - param: $blind-hardware
+        in: [8]

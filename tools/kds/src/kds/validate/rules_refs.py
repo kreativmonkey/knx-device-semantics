@@ -105,6 +105,16 @@ def version_findings(entry: AppEntry) -> Iterator[Finding]:
   for i, version in enumerate(versions):
     if version not in entry.fingerprints:
       yield Finding("R03", "error", file, f"versions[{i}]", f"Missing fingerprint for {version}")
+  for version, compatible in app.compatible_build_hashes.items():
+    path = f"compatible_build_hashes.{version}"
+    if version not in versions:
+      yield Finding("R03", "error", file, path, f"Version {version} is not listed")
+    fingerprint = entry.fingerprints.get(version)
+    seen: set[str] = {fingerprint.hash} if fingerprint is not None else set()
+    for i, build_hash in enumerate(compatible):
+      if build_hash in seen:
+        yield Finding("R15", "error", file, f"{path}[{i}]", f"Duplicate build hash {build_hash}")
+      seen.add(build_hash)
   hashes: dict[str, str] = {}
   for key, fp in entry.fingerprints.items():
     fp_file = entry.dir / "fingerprints" / f"{key}{FINGERPRINT_SUFFIX}"

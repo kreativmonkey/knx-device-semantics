@@ -13,6 +13,7 @@ from pydantic.json_schema import JsonSchemaValue
 
 type Verification = Literal["device", "documentation", "inferred"]
 type LanguageCode = Annotated[str, StringConstraints(pattern=r"^[a-z]{2}-[A-Z]{2}$")]
+type BuildHash = Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
 
 type _Text = Annotated[str, StringConstraints(pattern=r"\S")]
 type _Name = Annotated[str, StringConstraints(max_length=60, pattern=r"\S")]
@@ -115,6 +116,9 @@ class ApplicationFile(_SourceModel):
   name: _Name
   variant: _Variant
   versions: list[_Version] = Field(min_length=1)
+  compatible_build_hashes: dict[_Version, list[BuildHash]] = Field(
+    default_factory=dict[_Version, list[BuildHash]]
+  )
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
 
 

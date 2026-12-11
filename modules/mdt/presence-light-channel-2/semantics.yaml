@@ -1,0 +1,69 @@
+verification: inferred
+blocks:
+  - id: light
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-setting, in: [1]}
+        - {param: $light-mode, in: [0]}
+        - {param: $light-day-night, in: [0]}
+    datapoints:
+      - com_object: $light-output
+        role: DR-1
+  - id: light-level
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $light-setting, in: [1]}
+        - {param: $light-mode, in: [1]}
+    datapoints:
+      - com_object: $light-level-output
+        role: DR-14
+  - id: light-day
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-setting, in: [1]}
+        - {param: $light-mode, in: [0]}
+        - {param: $light-day-night, in: [1, 3]}
+        - {param: $light-day-separate-output, in: [1]}
+    datapoints:
+      - com_object: $light-day-output
+        role: DR-1
+  - id: light-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-setting, in: [1]}
+        - {param: $light-mode, in: [0]}
+        - {param: $light-day-night, in: [1, 3]}
+        - {param: $light-day-separate-output, in: [0]}
+    datapoints:
+      - com_object: $light-2-output
+        role: DR-1
+  - id: light-night
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-setting, in: [1]}
+        - {param: $light-mode, in: [0]}
+        - {param: $light-day-night, in: [1, 3]}
+        - {param: $light-day-separate-output, in: [1]}
+    datapoints:
+      - com_object: $light-night-output
+        role: DR-1
+  - id: light-additional
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-setting, in: [1]}
+        - {param: $light-additional-setting-2, in: [1]}
+    datapoints:
+      - com_object: $light-additional-output
+        role: DR-1

@@ -1,0 +1,67 @@
+verification: inferred
+blocks:
+  - id: light-day
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-day-setting, in: [1]}
+        - {param: $light-day-mode, in: [0]}
+        - {param: $light-day-day-night, in: [1, 3]}
+        - {param: $light-day-day-night-2, in: [1]}
+    datapoints:
+      - com_object: $light-day-output
+        role: DR-1
+  - id: light
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-day-setting, in: [1]}
+        - {param: $light-day-mode, in: [0]}
+        - {param: $light-day-day-night, in: [1, 3]}
+        - {param: $light-day-day-night-2, in: [0]}
+    datapoints:
+      - com_object: $light-output
+        role: DR-1
+  - id: light-level
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - {param: $light-day-setting, in: [1]}
+        - {param: $light-day-mode, in: [1]}
+    datapoints:
+      - com_object: $light-level-output
+        role: DR-14
+  - id: light-night
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-day-setting, in: [1]}
+        - {param: $light-day-mode, in: [0]}
+        - {param: $light-day-day-night, in: [1, 3]}
+        - {param: $light-day-day-night-2, in: [1]}
+    datapoints:
+      - com_object: $light-night-output
+        role: DR-1
+  - id: light-additional
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-day-setting, in: [1]}
+        - {param: $light-additional-setting-2, in: [1]}
+    datapoints:
+      - com_object: $light-additional-output
+        role: DR-1
+  - id: light-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $light-day-setting, in: [1]}
+    datapoints:
+      - com_object: $light-feedback-output
+        role: DR-2

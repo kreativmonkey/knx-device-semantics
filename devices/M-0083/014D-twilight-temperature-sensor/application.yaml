@@ -1,0 +1,20 @@
+manufacturer: M-0083
+application_number: "014D"
+name: Outdoor light and temperature sensor
+variant: twilight-temperature-sensor
+versions:
+  - "11"
+includes:
+  - module: mdt/weather-twilight-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      illuminance-daylight-setting: P-9_R-4
+      illuminance-daylight-output: O-1_R-3
+      illuminance-twilight-setting: P-6_R-5
+      illuminance-twilight-output: O-5_R-14
+      twilight-blind-day-night: P-29_R-8
+      twilight-blind-setting-2: P-237_R-59
+      twilight-blind-output: O-7_R-16
+      temperature-setting: P-8_R-6
+      temperature-output: O-9_R-21

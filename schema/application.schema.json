@@ -1,5 +1,9 @@
 {
   "$defs": {
+    "BuildHash": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
     "Condition": {
       "additionalProperties": false,
       "oneOf": [
@@ -328,6 +332,19 @@
       "minItems": 1,
       "title": "Versions",
       "type": "array"
+    },
+    "compatible_build_hashes": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/BuildHash"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Compatible Build Hashes",
+      "type": "object"
     },
     "includes": {
       "items": {

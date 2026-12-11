@@ -1,0 +1,11 @@
+profiles:
+  - id: temperature
+    implements: sensor.room-temperature
+    title: Report room temperature {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $setting
+        value: 1
+    provides: [temperature]
+    verification: inferred

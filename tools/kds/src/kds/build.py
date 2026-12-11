@@ -1,10 +1,10 @@
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from kds.expand import expand_application
-from kds.model import Block, ExtensionsFile, LibraryProfilesFile, Profile
+from kds.model import Block, BuildHash, ExtensionsFile, LibraryProfilesFile, Profile
 from kds.repo import Finding, load_repo
 from kds.validate import validate_repo
 from kds.vocab import StandardVocabulary
@@ -23,14 +23,15 @@ class BundleApplication(_BundleModel):
   manufacturer: Annotated[str, StringConstraints(pattern=r"^M-[0-9A-F]{4}$")]
   application_number: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
   version: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{2}$")]
-  hash: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
+  hash: BuildHash
+  compatible_build_hashes: list[BuildHash] = Field(default_factory=list[BuildHash])
   name: str
   blocks: list[Block]
   profiles: list[Profile]
 
 
 class Bundle(_BundleModel):
-  bundle_version: Literal["1.0.0"]
+  bundle_version: Literal["1.1.0"]
   data_version: Annotated[str, StringConstraints(pattern=r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$")]
   vocabulary: BundleVocabulary
   library: LibraryProfilesFile
@@ -61,6 +62,9 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
           application_number=entry.application.application_number,
           version=version,
           hash=entry.fingerprints[version].hash,
+          compatible_build_hashes=sorted(
+            entry.application.compatible_build_hashes.get(version, [])
+          ),
           name=entry.application.name,
           blocks=expanded.blocks,
           profiles=expanded.profiles,
@@ -68,7 +72,7 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
       )
   applications.sort(key=lambda item: (item.manufacturer, item.application_number, item.version))
   bundle = Bundle(
-    bundle_version="1.0.0",
+    bundle_version="1.1.0",
     data_version=data_version,
     vocabulary=BundleVocabulary(
       standard=StandardVocabulary.model_validate(repo.vocab.standard),
