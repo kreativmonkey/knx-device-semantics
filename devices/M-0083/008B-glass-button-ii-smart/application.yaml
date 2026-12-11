@@ -8,43 +8,37 @@ versions:
 family: glass-control
 derived_activation: true
 coverage:
-  '25':
+  "25":
     switch-key: covered
     dim-key: covered
     blind-key: covered
     scene-key: covered
     value-key: covered
-    status-led: {open: Review the indicator inputs and how the key layout associates them with keys.}
-    display-text: {open: Check for writable text inputs and distinguish status text from alarm text.}
-    display-alarm: {open: 'Review the message inputs, priority and the supported text or binary encoding.'}
-    room-temperature: {open: Check the hardware sensor option and its measured temperature output.}
-    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
-        control.}
-    proximity: {open: Check for an integrated sensor that can wake the display when someone
-        approaches.}
-    display-presence: {open: Check for an external presence input that controls the display state.}
-    day-night: {open: Review the day and night signal and its configurable polarity.}
-    brightness: {open: Distinguish brightness commands for the display or indicators from sensor
-        outputs.}
+    status-led: covered
+    display-text: covered
+    display-alarm: covered
+    room-temperature: not_present
+    thermostat: not_present
+    proximity: not_present
+    display-presence: covered
+    day-night: covered
+    brightness: covered
     lock: covered
-  '28':
+  "28":
     switch-key: covered
     dim-key: covered
     blind-key: covered
     scene-key: covered
     value-key: covered
-    status-led: {open: Review the indicator inputs and how the key layout associates them with keys.}
-    display-text: {open: Check for writable text inputs and distinguish status text from alarm text.}
-    display-alarm: {open: 'Review the message inputs, priority and the supported text or binary encoding.'}
-    room-temperature: {open: Check the hardware sensor option and its measured temperature output.}
-    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
-        control.}
-    proximity: {open: Check for an integrated sensor that can wake the display when someone
-        approaches.}
-    display-presence: {open: Check for an external presence input that controls the display state.}
-    day-night: {open: Review the day and night signal and its configurable polarity.}
-    brightness: {open: Distinguish brightness commands for the display or indicators from sensor
-        outputs.}
+    status-led: covered
+    display-text: covered
+    display-alarm: covered
+    room-temperature: not_present
+    thermostat: not_present
+    proximity: not_present
+    display-presence: covered
+    day-night: covered
+    brightness: covered
     lock: covered
 includes:
   - module: mdt/glass-control
@@ -273,3 +267,89 @@ includes:
             O-21_R-2102, O-26_R-2104, O-21_R-2123, O-31_R-2106, O-36_R-2108, O-31_R-2125,
             O-41_R-2110, O-46_R-2112, O-41_R-2127, O-51_R-2114, O-56_R-2116, O-51_R-2129]
     versions: ['28']
+  - module: mdt/glass-control
+    alias: mdt/review-function-lock
+    blocks: [function-lock]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-64_R-12002
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator
+    blocks: [status-indicator]
+    instances: "1..28"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-78_R-2, O-78_R-98, O-79_R-3, O-79_R-101, O-80_R-93, O-80_R-94, O-77_R-40,
+            O-77_R-41, O-81_R-203, O-81_R-204, O-82_R-217, O-82_R-218, O-83_R-228, O-83_R-308,
+            O-84_R-311, O-84_R-312, O-85_R-315, O-85_R-316, O-86_R-319, O-86_R-320, O-87_R-323,
+            O-87_R-324, O-88_R-327, O-88_R-328, O-89_R-331, O-89_R-337, O-90_R-341, O-90_R-342]
+    versions: ["25"]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..28"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-92_R-10, O-94_R-13, O-93_R-42, O-92_R-4, O-93_R-92, O-94_R-95, O-91_R-58,
+            O-91_R-67, O-95_R-209, O-95_R-212, O-96_R-225, O-96_R-226, O-97_R-309, O-97_R-310,
+            O-98_R-313, O-98_R-314, O-99_R-317, O-99_R-318, O-100_R-321, O-100_R-322, O-101_R-325,
+            O-101_R-326, O-102_R-329, O-102_R-330, O-103_R-339, O-103_R-340, O-104_R-343,
+            O-104_R-344]
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel
+    blocks: [display-panel]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-106_R-7, O-106_R-2075]
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel-2
+    blocks: [display-panel-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-128_R-31, O-128_R-119]
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel-3
+    blocks: [display-panel-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-107_R-5
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel-4
+    blocks: [display-panel-4]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-115_R-91, O-116_R-268, O-117_R-269, O-118_R-270]
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel-5
+    blocks: [display-panel-5]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-119_R-224, O-120_R-230, O-121_R-114]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator
+    blocks: [status-indicator]
+    instances: "1..42"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-78_R-2, O-78_R-98, O-79_R-3, O-79_R-101, O-80_R-93, O-80_R-94, O-77_R-40,
+            O-77_R-41, O-81_R-203, O-81_R-204, O-82_R-217, O-82_R-218, O-83_R-228, O-83_R-308,
+            O-84_R-311, O-84_R-312, O-85_R-315, O-85_R-316, O-86_R-319, O-86_R-320, O-87_R-323,
+            O-87_R-324, O-88_R-327, O-88_R-328, O-89_R-331, O-90_R-341, O-77_R-157, O-78_R-171,
+            O-79_R-239, O-80_R-242, O-81_R-474, O-82_R-482, O-83_R-494, O-84_R-497, O-85_R-577,
+            O-86_R-585, O-87_R-592, O-88_R-597, O-89_R-489, O-89_R-600, O-90_R-719, O-90_R-729]
+    versions: ["28"]

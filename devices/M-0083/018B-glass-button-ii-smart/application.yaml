@@ -8,7 +8,7 @@ versions:
 family: glass-control
 derived_activation: true
 coverage:
-  '30':
+  "30":
     switch-key: covered
     dim-key: covered
     blind-key: covered
@@ -17,15 +17,14 @@ coverage:
     status-led: covered
     display-text: covered
     display-alarm: covered
-    room-temperature: {open: Check the hardware sensor option and its measured temperature output.}
-    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
-        control.}
+    room-temperature: not_present
+    thermostat: not_present
     proximity: not_present
     display-presence: covered
     day-night: covered
     brightness: covered
     lock: covered
-  '31':
+  "31":
     switch-key: covered
     dim-key: covered
     blind-key: covered
@@ -34,9 +33,8 @@ coverage:
     status-led: covered
     display-text: covered
     display-alarm: covered
-    room-temperature: {open: Check the hardware sensor option and its measured temperature output.}
-    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
-        control.}
+    room-temperature: not_present
+    thermostat: not_present
     proximity: not_present
     display-presence: covered
     day-night: covered
@@ -467,3 +465,27 @@ includes:
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
     versions: ['31']
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..28"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-118_R-267, O-120_R-277, O-119_R-272, O-118_R-268, O-119_R-273, O-120_R-278,
+            O-117_R-262, O-117_R-263, O-121_R-282, O-121_R-283, O-122_R-287, O-122_R-288,
+            O-123_R-292, O-123_R-293, O-124_R-297, O-124_R-298, O-125_R-302, O-125_R-303,
+            O-126_R-307, O-126_R-308, O-127_R-312, O-127_R-313, O-128_R-317, O-128_R-318,
+            O-129_R-322, O-129_R-323, O-130_R-327, O-130_R-328]
+    versions: ["30"]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..14"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-118_R-267, O-120_R-277, O-119_R-272, O-117_R-262, O-121_R-282, O-122_R-287,
+            O-123_R-292, O-124_R-297, O-125_R-302, O-126_R-307, O-127_R-312, O-128_R-317,
+            O-129_R-322, O-130_R-327]
+    versions: ["31"]
