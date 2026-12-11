@@ -63,3 +63,11 @@ profile_types:
     requires:
       - block: XFB-HeatingZone
         roles: [DR-11]
+  - id: actuator.heating-thermostat
+    title: Use an integrated room temperature controller
+    description: Configures a heating zone with an external room temperature and a comfort setpoint.
+    requires:
+      - block: XFB-HeatingZone
+        roles: [DR-9]
+      - block: XFB-HeatingZone
+        roles: [DR-10]
