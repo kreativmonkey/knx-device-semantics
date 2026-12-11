@@ -1,1 +1,55 @@
-profiles: []
+profiles:
+  - id: button-legacy-rocker-1-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 0}
+    provides: [mdt/switch-key#29/switch-key]
+    verification: inferred
+  - id: button-legacy-rocker-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 1}
+    provides: [mdt/dim-key-2#1/dim-key-2]
+    verification: inferred
+  - id: button-legacy-rocker-1-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 2}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+  - id: button-legacy-rocker-2-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 1}
+      - {param: P-1028_R-1028, value: 0}
+    provides: [mdt/switch-key#30/switch-key]
+    verification: inferred
+  - id: button-legacy-rocker-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 1}
+      - {param: P-1028_R-1028, value: 1}
+    provides: [mdt/dim-key-2#2/dim-key-2]
+    verification: inferred
+  - id: button-legacy-rocker-2-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 1}
+      - {param: P-1028_R-1028, value: 2}
+    provides: [mdt/blind-key#2/blind-key]
+    verification: inferred

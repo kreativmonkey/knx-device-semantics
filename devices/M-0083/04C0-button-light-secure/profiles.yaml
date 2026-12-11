@@ -1,1 +1,3276 @@
-profiles: []
+profiles:
+  - id: button-secure-key-1-switch
+    implements: input.light-switch
+    title: Switch a light (key 1)
+    scope: {channel: MD-1_M-15_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-15_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-15_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#1/switch-key]
+    verification: inferred
+  - id: button-secure-key-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 1)
+    scope: {channel: MD-1_M-15_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-15_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#1/dim-key]
+    verification: inferred
+  - id: button-secure-key-1-blind
+    implements: input.blind
+    title: Move and stop a blind (key 1)
+    scope: {channel: MD-1_M-15_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-15_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-15_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#1/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-1-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 1)
+    scope: {channel: MD-1_M-15_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-15_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-15_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-15_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-15_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-15_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#1/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-1-scene
+    implements: scene.trigger
+    title: Send a scene (key 1)
+    scope: {channel: MD-1_M-15_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-15_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-15_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#1/scene-sender]
+    verification: inferred
+  - id: button-secure-key-1-value
+    implements: button.value-send
+    title: Send a preset value (key 1)
+    scope: {channel: MD-1_M-15_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-15_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-15_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-15_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#1/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-2-switch
+    implements: input.light-switch
+    title: Switch a light (key 2)
+    scope: {channel: MD-1_M-19_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-19_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-19_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#2/switch-key]
+    verification: inferred
+  - id: button-secure-key-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 2)
+    scope: {channel: MD-1_M-19_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-19_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#2/dim-key]
+    verification: inferred
+  - id: button-secure-key-2-blind
+    implements: input.blind
+    title: Move and stop a blind (key 2)
+    scope: {channel: MD-1_M-19_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-19_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-19_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#2/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-2-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 2)
+    scope: {channel: MD-1_M-19_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-19_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-19_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-19_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-19_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-19_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#2/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-2-scene
+    implements: scene.trigger
+    title: Send a scene (key 2)
+    scope: {channel: MD-1_M-19_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-19_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-19_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#2/scene-sender]
+    verification: inferred
+  - id: button-secure-key-2-value
+    implements: button.value-send
+    title: Send a preset value (key 2)
+    scope: {channel: MD-1_M-19_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-19_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-19_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-19_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#2/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-3-switch
+    implements: input.light-switch
+    title: Switch a light (key 3)
+    scope: {channel: MD-1_M-17_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-17_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-17_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#3/switch-key]
+    verification: inferred
+  - id: button-secure-key-3-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 3)
+    scope: {channel: MD-1_M-17_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-17_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#3/dim-key]
+    verification: inferred
+  - id: button-secure-key-3-blind
+    implements: input.blind
+    title: Move and stop a blind (key 3)
+    scope: {channel: MD-1_M-17_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-17_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-17_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#3/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-3-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 3)
+    scope: {channel: MD-1_M-17_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-17_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-17_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-17_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-17_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-17_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#3/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-3-scene
+    implements: scene.trigger
+    title: Send a scene (key 3)
+    scope: {channel: MD-1_M-17_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-17_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-17_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#3/scene-sender]
+    verification: inferred
+  - id: button-secure-key-3-value
+    implements: button.value-send
+    title: Send a preset value (key 3)
+    scope: {channel: MD-1_M-17_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-17_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-17_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-17_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#3/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-4-switch
+    implements: input.light-switch
+    title: Switch a light (key 4)
+    scope: {channel: MD-1_M-18_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-18_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-18_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#4/switch-key]
+    verification: inferred
+  - id: button-secure-key-4-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 4)
+    scope: {channel: MD-1_M-18_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-18_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#4/dim-key]
+    verification: inferred
+  - id: button-secure-key-4-blind
+    implements: input.blind
+    title: Move and stop a blind (key 4)
+    scope: {channel: MD-1_M-18_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-18_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-18_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#4/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-4-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 4)
+    scope: {channel: MD-1_M-18_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-18_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-18_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-18_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-18_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-18_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#4/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-4-scene
+    implements: scene.trigger
+    title: Send a scene (key 4)
+    scope: {channel: MD-1_M-18_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-18_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-18_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#4/scene-sender]
+    verification: inferred
+  - id: button-secure-key-4-value
+    implements: button.value-send
+    title: Send a preset value (key 4)
+    scope: {channel: MD-1_M-18_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-18_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-18_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-18_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#4/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-5-switch
+    implements: input.light-switch
+    title: Switch a light (key 5)
+    scope: {channel: MD-1_M-20_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-20_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-20_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#5/switch-key]
+    verification: inferred
+  - id: button-secure-key-5-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 5)
+    scope: {channel: MD-1_M-20_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-20_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#5/dim-key]
+    verification: inferred
+  - id: button-secure-key-5-blind
+    implements: input.blind
+    title: Move and stop a blind (key 5)
+    scope: {channel: MD-1_M-20_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-20_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-20_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#5/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-5-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 5)
+    scope: {channel: MD-1_M-20_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-20_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-20_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-20_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-20_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-20_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#5/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-5-scene
+    implements: scene.trigger
+    title: Send a scene (key 5)
+    scope: {channel: MD-1_M-20_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-20_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-20_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#5/scene-sender]
+    verification: inferred
+  - id: button-secure-key-5-value
+    implements: button.value-send
+    title: Send a preset value (key 5)
+    scope: {channel: MD-1_M-20_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-20_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-20_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-20_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#5/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-6-switch
+    implements: input.light-switch
+    title: Switch a light (key 6)
+    scope: {channel: MD-1_M-21_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-21_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-21_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#6/switch-key]
+    verification: inferred
+  - id: button-secure-key-6-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 6)
+    scope: {channel: MD-1_M-21_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-21_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#6/dim-key]
+    verification: inferred
+  - id: button-secure-key-6-blind
+    implements: input.blind
+    title: Move and stop a blind (key 6)
+    scope: {channel: MD-1_M-21_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-21_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-21_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#6/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-6-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 6)
+    scope: {channel: MD-1_M-21_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-21_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-21_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-21_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-21_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-21_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#6/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-6-scene
+    implements: scene.trigger
+    title: Send a scene (key 6)
+    scope: {channel: MD-1_M-21_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-21_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-21_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#6/scene-sender]
+    verification: inferred
+  - id: button-secure-key-6-value
+    implements: button.value-send
+    title: Send a preset value (key 6)
+    scope: {channel: MD-1_M-21_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-21_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-21_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-21_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#6/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-7-switch
+    implements: input.light-switch
+    title: Switch a light (key 7)
+    scope: {channel: MD-1_M-23_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-23_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-23_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#7/switch-key]
+    verification: inferred
+  - id: button-secure-key-7-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 7)
+    scope: {channel: MD-1_M-23_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-23_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#7/dim-key]
+    verification: inferred
+  - id: button-secure-key-7-blind
+    implements: input.blind
+    title: Move and stop a blind (key 7)
+    scope: {channel: MD-1_M-23_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-23_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-23_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#7/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-7-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 7)
+    scope: {channel: MD-1_M-23_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-23_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-23_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-23_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-23_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-23_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#7/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-7-scene
+    implements: scene.trigger
+    title: Send a scene (key 7)
+    scope: {channel: MD-1_M-23_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-23_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-23_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#7/scene-sender]
+    verification: inferred
+  - id: button-secure-key-7-value
+    implements: button.value-send
+    title: Send a preset value (key 7)
+    scope: {channel: MD-1_M-23_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-23_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-23_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-23_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#7/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-8-switch
+    implements: input.light-switch
+    title: Switch a light (key 8)
+    scope: {channel: MD-1_M-24_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-24_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-24_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#8/switch-key]
+    verification: inferred
+  - id: button-secure-key-8-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 8)
+    scope: {channel: MD-1_M-24_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-24_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#8/dim-key]
+    verification: inferred
+  - id: button-secure-key-8-blind
+    implements: input.blind
+    title: Move and stop a blind (key 8)
+    scope: {channel: MD-1_M-24_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-24_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-24_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#8/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-8-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 8)
+    scope: {channel: MD-1_M-24_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-24_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-24_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-24_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-24_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-24_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#8/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-8-scene
+    implements: scene.trigger
+    title: Send a scene (key 8)
+    scope: {channel: MD-1_M-24_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-24_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-24_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#8/scene-sender]
+    verification: inferred
+  - id: button-secure-key-8-value
+    implements: button.value-send
+    title: Send a preset value (key 8)
+    scope: {channel: MD-1_M-24_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [2]}
+    set:
+      - {param: MD-1_M-24_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-24_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-24_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#8/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-9-switch
+    implements: input.light-switch
+    title: Switch a light (key 9)
+    scope: {channel: MD-1_M-28_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-28_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-28_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#9/switch-key]
+    verification: inferred
+  - id: button-secure-key-9-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 9)
+    scope: {channel: MD-1_M-28_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-28_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#9/dim-key]
+    verification: inferred
+  - id: button-secure-key-9-blind
+    implements: input.blind
+    title: Move and stop a blind (key 9)
+    scope: {channel: MD-1_M-28_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-28_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-28_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#9/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-9-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 9)
+    scope: {channel: MD-1_M-28_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-28_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-28_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-28_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-28_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-28_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#9/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-9-scene
+    implements: scene.trigger
+    title: Send a scene (key 9)
+    scope: {channel: MD-1_M-28_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-28_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-28_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#9/scene-sender]
+    verification: inferred
+  - id: button-secure-key-9-value
+    implements: button.value-send
+    title: Send a preset value (key 9)
+    scope: {channel: MD-1_M-28_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-28_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-28_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-28_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#9/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-14-switch
+    implements: input.light-switch
+    title: Switch a light (key 14)
+    scope: {channel: MD-1_M-61_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-61_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-61_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#10/switch-key]
+    verification: inferred
+  - id: button-secure-key-14-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 14)
+    scope: {channel: MD-1_M-61_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-61_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#10/dim-key]
+    verification: inferred
+  - id: button-secure-key-14-blind
+    implements: input.blind
+    title: Move and stop a blind (key 14)
+    scope: {channel: MD-1_M-61_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-61_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-61_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#10/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-14-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 14)
+    scope: {channel: MD-1_M-61_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-61_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-61_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-61_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-61_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-61_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#10/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-14-scene
+    implements: scene.trigger
+    title: Send a scene (key 14)
+    scope: {channel: MD-1_M-61_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-61_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-61_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#10/scene-sender]
+    verification: inferred
+  - id: button-secure-key-14-value
+    implements: button.value-send
+    title: Send a preset value (key 14)
+    scope: {channel: MD-1_M-61_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-61_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-61_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-61_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#10/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-15-switch
+    implements: input.light-switch
+    title: Switch a light (key 15)
+    scope: {channel: MD-1_M-70_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-70_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-70_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#11/switch-key]
+    verification: inferred
+  - id: button-secure-key-15-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 15)
+    scope: {channel: MD-1_M-70_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-70_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#11/dim-key]
+    verification: inferred
+  - id: button-secure-key-15-blind
+    implements: input.blind
+    title: Move and stop a blind (key 15)
+    scope: {channel: MD-1_M-70_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-70_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-70_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#11/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-15-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 15)
+    scope: {channel: MD-1_M-70_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-70_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-70_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-70_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-70_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-70_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#11/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-15-scene
+    implements: scene.trigger
+    title: Send a scene (key 15)
+    scope: {channel: MD-1_M-70_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-70_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-70_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#11/scene-sender]
+    verification: inferred
+  - id: button-secure-key-15-value
+    implements: button.value-send
+    title: Send a preset value (key 15)
+    scope: {channel: MD-1_M-70_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-70_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-70_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-70_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#11/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-20-switch
+    implements: input.light-switch
+    title: Switch a light (key 20)
+    scope: {channel: MD-1_M-73_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-73_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-73_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#12/switch-key]
+    verification: inferred
+  - id: button-secure-key-20-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 20)
+    scope: {channel: MD-1_M-73_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-73_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#12/dim-key]
+    verification: inferred
+  - id: button-secure-key-20-blind
+    implements: input.blind
+    title: Move and stop a blind (key 20)
+    scope: {channel: MD-1_M-73_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-73_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-73_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#12/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-20-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 20)
+    scope: {channel: MD-1_M-73_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-73_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-73_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-73_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-73_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-73_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#12/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-20-scene
+    implements: scene.trigger
+    title: Send a scene (key 20)
+    scope: {channel: MD-1_M-73_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-73_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-73_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#12/scene-sender]
+    verification: inferred
+  - id: button-secure-key-20-value
+    implements: button.value-send
+    title: Send a preset value (key 20)
+    scope: {channel: MD-1_M-73_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-73_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-73_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-73_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#12/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-21-switch
+    implements: input.light-switch
+    title: Switch a light (key 21)
+    scope: {channel: MD-1_M-82_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-82_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-82_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#13/switch-key]
+    verification: inferred
+  - id: button-secure-key-21-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 21)
+    scope: {channel: MD-1_M-82_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-82_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#13/dim-key]
+    verification: inferred
+  - id: button-secure-key-21-blind
+    implements: input.blind
+    title: Move and stop a blind (key 21)
+    scope: {channel: MD-1_M-82_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-82_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-82_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#13/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-21-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 21)
+    scope: {channel: MD-1_M-82_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-82_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-82_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-82_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-82_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-82_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#13/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-21-scene
+    implements: scene.trigger
+    title: Send a scene (key 21)
+    scope: {channel: MD-1_M-82_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-82_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-82_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#13/scene-sender]
+    verification: inferred
+  - id: button-secure-key-21-value
+    implements: button.value-send
+    title: Send a preset value (key 21)
+    scope: {channel: MD-1_M-82_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-82_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-82_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-82_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#13/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-26-switch
+    implements: input.light-switch
+    title: Switch a light (key 26)
+    scope: {channel: MD-1_M-85_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-85_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-85_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#14/switch-key]
+    verification: inferred
+  - id: button-secure-key-26-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 26)
+    scope: {channel: MD-1_M-85_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-85_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#14/dim-key]
+    verification: inferred
+  - id: button-secure-key-26-blind
+    implements: input.blind
+    title: Move and stop a blind (key 26)
+    scope: {channel: MD-1_M-85_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-85_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-85_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#14/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-26-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 26)
+    scope: {channel: MD-1_M-85_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-85_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-85_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-85_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-85_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-85_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#14/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-26-scene
+    implements: scene.trigger
+    title: Send a scene (key 26)
+    scope: {channel: MD-1_M-85_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-85_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-85_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#14/scene-sender]
+    verification: inferred
+  - id: button-secure-key-26-value
+    implements: button.value-send
+    title: Send a preset value (key 26)
+    scope: {channel: MD-1_M-85_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-85_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-85_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-85_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#14/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-27-switch
+    implements: input.light-switch
+    title: Switch a light (key 27)
+    scope: {channel: MD-1_M-91_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-91_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-91_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#15/switch-key]
+    verification: inferred
+  - id: button-secure-key-27-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 27)
+    scope: {channel: MD-1_M-91_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-91_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#15/dim-key]
+    verification: inferred
+  - id: button-secure-key-27-blind
+    implements: input.blind
+    title: Move and stop a blind (key 27)
+    scope: {channel: MD-1_M-91_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-91_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-91_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#15/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-27-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 27)
+    scope: {channel: MD-1_M-91_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-91_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-91_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-91_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-91_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-91_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#15/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-27-scene
+    implements: scene.trigger
+    title: Send a scene (key 27)
+    scope: {channel: MD-1_M-91_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-91_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-91_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#15/scene-sender]
+    verification: inferred
+  - id: button-secure-key-27-value
+    implements: button.value-send
+    title: Send a preset value (key 27)
+    scope: {channel: MD-1_M-91_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-91_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-91_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-91_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#15/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-32-switch
+    implements: input.light-switch
+    title: Switch a light (key 32)
+    scope: {channel: MD-1_M-100_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-100_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-100_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#16/switch-key]
+    verification: inferred
+  - id: button-secure-key-32-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 32)
+    scope: {channel: MD-1_M-100_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-100_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#16/dim-key]
+    verification: inferred
+  - id: button-secure-key-32-blind
+    implements: input.blind
+    title: Move and stop a blind (key 32)
+    scope: {channel: MD-1_M-100_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-100_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-100_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#16/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-32-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 32)
+    scope: {channel: MD-1_M-100_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-100_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-100_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-100_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-100_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-100_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#16/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-32-scene
+    implements: scene.trigger
+    title: Send a scene (key 32)
+    scope: {channel: MD-1_M-100_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-100_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-100_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#16/scene-sender]
+    verification: inferred
+  - id: button-secure-key-32-value
+    implements: button.value-send
+    title: Send a preset value (key 32)
+    scope: {channel: MD-1_M-100_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-100_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-100_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-100_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#16/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-33-switch
+    implements: input.light-switch
+    title: Switch a light (key 33)
+    scope: {channel: MD-1_M-101_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-101_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-101_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#17/switch-key]
+    verification: inferred
+  - id: button-secure-key-33-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 33)
+    scope: {channel: MD-1_M-101_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-101_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#17/dim-key]
+    verification: inferred
+  - id: button-secure-key-33-blind
+    implements: input.blind
+    title: Move and stop a blind (key 33)
+    scope: {channel: MD-1_M-101_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-101_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-101_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#17/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-33-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 33)
+    scope: {channel: MD-1_M-101_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-101_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-101_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-101_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-101_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-101_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#17/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-33-scene
+    implements: scene.trigger
+    title: Send a scene (key 33)
+    scope: {channel: MD-1_M-101_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-101_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-101_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#17/scene-sender]
+    verification: inferred
+  - id: button-secure-key-33-value
+    implements: button.value-send
+    title: Send a preset value (key 33)
+    scope: {channel: MD-1_M-101_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-101_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-101_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-101_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#17/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-38-switch
+    implements: input.light-switch
+    title: Switch a light (key 38)
+    scope: {channel: MD-1_M-102_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-102_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-102_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#18/switch-key]
+    verification: inferred
+  - id: button-secure-key-38-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 38)
+    scope: {channel: MD-1_M-102_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-102_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#18/dim-key]
+    verification: inferred
+  - id: button-secure-key-38-blind
+    implements: input.blind
+    title: Move and stop a blind (key 38)
+    scope: {channel: MD-1_M-102_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-102_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-102_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#18/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-38-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 38)
+    scope: {channel: MD-1_M-102_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-102_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-102_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-102_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-102_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-102_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#18/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-38-scene
+    implements: scene.trigger
+    title: Send a scene (key 38)
+    scope: {channel: MD-1_M-102_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-102_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-102_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#18/scene-sender]
+    verification: inferred
+  - id: button-secure-key-38-value
+    implements: button.value-send
+    title: Send a preset value (key 38)
+    scope: {channel: MD-1_M-102_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-102_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-102_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-102_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#18/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-39-switch
+    implements: input.light-switch
+    title: Switch a light (key 39)
+    scope: {channel: MD-1_M-106_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-106_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-106_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#19/switch-key]
+    verification: inferred
+  - id: button-secure-key-39-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 39)
+    scope: {channel: MD-1_M-106_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-106_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#19/dim-key]
+    verification: inferred
+  - id: button-secure-key-39-blind
+    implements: input.blind
+    title: Move and stop a blind (key 39)
+    scope: {channel: MD-1_M-106_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-106_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-106_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#19/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-39-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 39)
+    scope: {channel: MD-1_M-106_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-106_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-106_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-106_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-106_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-106_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#19/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-39-scene
+    implements: scene.trigger
+    title: Send a scene (key 39)
+    scope: {channel: MD-1_M-106_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-106_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-106_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#19/scene-sender]
+    verification: inferred
+  - id: button-secure-key-39-value
+    implements: button.value-send
+    title: Send a preset value (key 39)
+    scope: {channel: MD-1_M-106_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-106_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-106_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-106_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#19/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-44-switch
+    implements: input.light-switch
+    title: Switch a light (key 44)
+    scope: {channel: MD-1_M-126_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-126_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-126_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#20/switch-key]
+    verification: inferred
+  - id: button-secure-key-44-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 44)
+    scope: {channel: MD-1_M-126_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-126_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#20/dim-key]
+    verification: inferred
+  - id: button-secure-key-44-blind
+    implements: input.blind
+    title: Move and stop a blind (key 44)
+    scope: {channel: MD-1_M-126_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-126_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-126_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#20/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-44-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 44)
+    scope: {channel: MD-1_M-126_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-126_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-126_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-126_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-126_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-126_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#20/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-44-scene
+    implements: scene.trigger
+    title: Send a scene (key 44)
+    scope: {channel: MD-1_M-126_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-126_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-126_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#20/scene-sender]
+    verification: inferred
+  - id: button-secure-key-44-value
+    implements: button.value-send
+    title: Send a preset value (key 44)
+    scope: {channel: MD-1_M-126_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-126_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-126_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-126_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#20/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-45-switch
+    implements: input.light-switch
+    title: Switch a light (key 45)
+    scope: {channel: MD-1_M-127_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-127_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-127_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#21/switch-key]
+    verification: inferred
+  - id: button-secure-key-45-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 45)
+    scope: {channel: MD-1_M-127_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-127_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#21/dim-key]
+    verification: inferred
+  - id: button-secure-key-45-blind
+    implements: input.blind
+    title: Move and stop a blind (key 45)
+    scope: {channel: MD-1_M-127_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-127_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-127_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#21/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-45-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 45)
+    scope: {channel: MD-1_M-127_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-127_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-127_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-127_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-127_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-127_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#21/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-45-scene
+    implements: scene.trigger
+    title: Send a scene (key 45)
+    scope: {channel: MD-1_M-127_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-127_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-127_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#21/scene-sender]
+    verification: inferred
+  - id: button-secure-key-45-value
+    implements: button.value-send
+    title: Send a preset value (key 45)
+    scope: {channel: MD-1_M-127_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [3]}
+    set:
+      - {param: MD-1_M-127_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-127_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-127_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#21/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-46-switch
+    implements: input.light-switch
+    title: Switch a light (key 46)
+    scope: {channel: MD-1_M-119_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-119_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-119_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#22/switch-key]
+    verification: inferred
+  - id: button-secure-key-46-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 46)
+    scope: {channel: MD-1_M-119_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-119_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#22/dim-key]
+    verification: inferred
+  - id: button-secure-key-46-blind
+    implements: input.blind
+    title: Move and stop a blind (key 46)
+    scope: {channel: MD-1_M-119_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-119_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-119_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#22/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-46-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 46)
+    scope: {channel: MD-1_M-119_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-119_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-119_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-119_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-119_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-119_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#22/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-46-scene
+    implements: scene.trigger
+    title: Send a scene (key 46)
+    scope: {channel: MD-1_M-119_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-119_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-119_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#22/scene-sender]
+    verification: inferred
+  - id: button-secure-key-46-value
+    implements: button.value-send
+    title: Send a preset value (key 46)
+    scope: {channel: MD-1_M-119_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-119_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-119_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-119_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#22/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-47-switch
+    implements: input.light-switch
+    title: Switch a light (key 47)
+    scope: {channel: MD-1_M-120_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-120_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-120_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#23/switch-key]
+    verification: inferred
+  - id: button-secure-key-47-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 47)
+    scope: {channel: MD-1_M-120_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-120_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#23/dim-key]
+    verification: inferred
+  - id: button-secure-key-47-blind
+    implements: input.blind
+    title: Move and stop a blind (key 47)
+    scope: {channel: MD-1_M-120_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-120_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-120_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#23/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-47-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 47)
+    scope: {channel: MD-1_M-120_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-120_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-120_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-120_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-120_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-120_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#23/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-47-scene
+    implements: scene.trigger
+    title: Send a scene (key 47)
+    scope: {channel: MD-1_M-120_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-120_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-120_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#23/scene-sender]
+    verification: inferred
+  - id: button-secure-key-47-value
+    implements: button.value-send
+    title: Send a preset value (key 47)
+    scope: {channel: MD-1_M-120_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [2]}
+    set:
+      - {param: MD-1_M-120_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-120_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-120_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#23/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-48-switch
+    implements: input.light-switch
+    title: Switch a light (key 48)
+    scope: {channel: MD-1_M-130_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-130_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-130_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#24/switch-key]
+    verification: inferred
+  - id: button-secure-key-48-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 48)
+    scope: {channel: MD-1_M-130_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-130_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#24/dim-key]
+    verification: inferred
+  - id: button-secure-key-48-blind
+    implements: input.blind
+    title: Move and stop a blind (key 48)
+    scope: {channel: MD-1_M-130_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-130_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-130_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#24/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-48-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 48)
+    scope: {channel: MD-1_M-130_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-130_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-130_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-130_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-130_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-130_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#24/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-48-scene
+    implements: scene.trigger
+    title: Send a scene (key 48)
+    scope: {channel: MD-1_M-130_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-130_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-130_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#24/scene-sender]
+    verification: inferred
+  - id: button-secure-key-48-value
+    implements: button.value-send
+    title: Send a preset value (key 48)
+    scope: {channel: MD-1_M-130_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [3]}
+    set:
+      - {param: MD-1_M-130_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-130_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-130_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#24/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-53-switch
+    implements: input.light-switch
+    title: Switch a light (key 53)
+    scope: {channel: MD-1_M-122_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-122_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-122_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#25/switch-key]
+    verification: inferred
+  - id: button-secure-key-53-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 53)
+    scope: {channel: MD-1_M-122_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-122_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#25/dim-key]
+    verification: inferred
+  - id: button-secure-key-53-blind
+    implements: input.blind
+    title: Move and stop a blind (key 53)
+    scope: {channel: MD-1_M-122_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-122_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-122_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#25/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-53-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 53)
+    scope: {channel: MD-1_M-122_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-122_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-122_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-122_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-122_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-122_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#25/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-53-scene
+    implements: scene.trigger
+    title: Send a scene (key 53)
+    scope: {channel: MD-1_M-122_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-122_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-122_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#25/scene-sender]
+    verification: inferred
+  - id: button-secure-key-53-value
+    implements: button.value-send
+    title: Send a preset value (key 53)
+    scope: {channel: MD-1_M-122_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [3]}
+    set:
+      - {param: MD-1_M-122_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-122_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-122_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#25/preset-value-sender]
+    verification: inferred
+  - id: button-secure-key-54-switch
+    implements: input.light-switch
+    title: Switch a light (key 54)
+    scope: {channel: MD-1_M-132_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-132_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-132_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-slots-8#26/switch-key]
+    verification: inferred
+  - id: button-secure-key-54-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 54)
+    scope: {channel: MD-1_M-132_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-132_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-slots-8#26/dim-key]
+    verification: inferred
+  - id: button-secure-key-54-blind
+    implements: input.blind
+    title: Move and stop a blind (key 54)
+    scope: {channel: MD-1_M-132_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-132_MI-1_P-2_R-2, value: 2}
+      - {param: MD-1_M-132_MI-1_P-89_R-379, value: 0}
+    provides: [mdt/blind-key-mode-7-slots-8#26/blind-key-mode-7]
+    verification: inferred
+  - id: button-secure-key-54-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 54)
+    scope: {channel: MD-1_M-132_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-132_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-132_MI-1_P-4_R-4, value: 2}
+      - {param: MD-1_M-132_MI-1_UP-15_R-28, value: 1}
+      - {param: MD-1_M-132_MI-1_UP-8_R-29, value: 0}
+      - {param: MD-1_M-132_MI-1_P-16_R-30, value: 0}
+    provides: [mdt/raw-button-input-mode-4-slots-8#26/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-key-54-scene
+    implements: scene.trigger
+    title: Send a scene (key 54)
+    scope: {channel: MD-1_M-132_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-132_MI-1_P-2_R-2, value: 3}
+      - {param: MD-1_M-132_MI-1_P-88_R-374, value: 0}
+    provides: [mdt/scene-sender-slots-8#26/scene-sender]
+    verification: inferred
+  - id: button-secure-key-54-value
+    implements: button.value-send
+    title: Send a preset value (key 54)
+    scope: {channel: MD-1_M-132_MI-1_CH-1}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [3]}
+    set:
+      - {param: MD-1_M-132_MI-1_P-2_R-2, value: 4}
+      - {param: MD-1_M-132_MI-1_P-19_R-38, value: 0}
+      - {param: MD-1_M-132_MI-1_P-20_R-40, value: 2}
+    provides: [mdt/preset-value-sender-slots-8#26/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-1-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 1)
+    scope: {channel: MD-2_M-16_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-16_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#1/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 1)
+    scope: {channel: MD-2_M-16_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-16_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#1/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-1-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 1)
+    scope: {channel: MD-2_M-16_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-16_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-16_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#1/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-1-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 1)
+    scope: {channel: MD-2_M-16_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-16_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-16_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-16_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#1/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-1-value
+    implements: button.value-send
+    title: Send a preset value (rocker 1)
+    scope: {channel: MD-2_M-16_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-16_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-16_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-16_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#1/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-2-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 2)
+    scope: {channel: MD-3_M-4_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-4_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#2/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 2)
+    scope: {channel: MD-3_M-4_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-4_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#2/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-2-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 2)
+    scope: {channel: MD-3_M-4_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-4_MI-1_P-2_R-2, value: 2}
+      - {param: MD-3_M-4_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#2/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-2-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 2)
+    scope: {channel: MD-3_M-4_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-4_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-4_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-4_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#2/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-2-value
+    implements: button.value-send
+    title: Send a preset value (rocker 2)
+    scope: {channel: MD-3_M-4_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-4_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-4_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-4_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#2/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-3-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 3)
+    scope: {channel: MD-2_M-22_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-22_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#3/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-3-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 3)
+    scope: {channel: MD-2_M-22_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-22_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#3/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-3-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 3)
+    scope: {channel: MD-2_M-22_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-22_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-22_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#3/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-3-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 3)
+    scope: {channel: MD-2_M-22_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-22_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-22_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-22_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#3/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-3-value
+    implements: button.value-send
+    title: Send a preset value (rocker 3)
+    scope: {channel: MD-2_M-22_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [7, 8]}
+      - {param: P-282_R-2, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-22_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-22_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-22_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#3/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-4-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 4)
+    scope: {channel: MD-2_M-34_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-34_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#4/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-4-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 4)
+    scope: {channel: MD-2_M-34_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-34_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#4/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-4-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 4)
+    scope: {channel: MD-2_M-34_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-34_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-34_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#4/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-4-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 4)
+    scope: {channel: MD-2_M-34_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-34_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-34_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-34_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#4/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-4-value
+    implements: button.value-send
+    title: Send a preset value (rocker 4)
+    scope: {channel: MD-2_M-34_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-34_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-34_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-34_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#4/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-5-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 5)
+    scope: {channel: MD-2_M-115_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-115_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#5/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-5-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 5)
+    scope: {channel: MD-2_M-115_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-115_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#5/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-5-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 5)
+    scope: {channel: MD-2_M-115_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-115_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-115_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#5/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-5-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 5)
+    scope: {channel: MD-2_M-115_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-115_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-115_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-115_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#5/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-5-value
+    implements: button.value-send
+    title: Send a preset value (rocker 5)
+    scope: {channel: MD-2_M-115_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [0]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-115_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-115_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-115_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#5/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-6-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 6)
+    scope: {channel: MD-3_M-6_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-6_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#6/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-6-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 6)
+    scope: {channel: MD-3_M-6_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-6_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#6/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-6-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 6)
+    scope: {channel: MD-3_M-6_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-6_MI-1_P-2_R-2, value: 2}
+      - {param: MD-3_M-6_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#6/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-6-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 6)
+    scope: {channel: MD-3_M-6_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-6_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-6_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-6_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#6/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-6-value
+    implements: button.value-send
+    title: Send a preset value (rocker 6)
+    scope: {channel: MD-3_M-6_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-6_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-6_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-6_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#6/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-7-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 7)
+    scope: {channel: MD-3_M-7_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-7_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#7/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-7-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 7)
+    scope: {channel: MD-3_M-7_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-7_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#7/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-7-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 7)
+    scope: {channel: MD-3_M-7_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-7_MI-1_P-2_R-2, value: 2}
+      - {param: MD-3_M-7_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#7/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-7-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 7)
+    scope: {channel: MD-3_M-7_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-7_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-7_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-7_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#7/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-7-value
+    implements: button.value-send
+    title: Send a preset value (rocker 7)
+    scope: {channel: MD-3_M-7_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [1]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-7_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-7_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-7_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#7/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-8-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 8)
+    scope: {channel: MD-2_M-40_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-40_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#8/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-8-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 8)
+    scope: {channel: MD-2_M-40_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-40_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#8/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-8-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 8)
+    scope: {channel: MD-2_M-40_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-40_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-40_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#8/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-8-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 8)
+    scope: {channel: MD-2_M-40_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-40_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-40_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-40_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#8/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-8-value
+    implements: button.value-send
+    title: Send a preset value (rocker 8)
+    scope: {channel: MD-2_M-40_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-40_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-40_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-40_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#8/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-9-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 9)
+    scope: {channel: MD-2_M-49_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-49_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#9/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-9-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 9)
+    scope: {channel: MD-2_M-49_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-49_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#9/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-9-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 9)
+    scope: {channel: MD-2_M-49_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-49_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-49_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#9/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-9-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 9)
+    scope: {channel: MD-2_M-49_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-49_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-49_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-49_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#9/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-9-value
+    implements: button.value-send
+    title: Send a preset value (rocker 9)
+    scope: {channel: MD-2_M-49_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [2]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-49_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-49_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-49_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#9/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-10-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 10)
+    scope: {channel: MD-3_M-8_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-8_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#10/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-10-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 10)
+    scope: {channel: MD-3_M-8_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-8_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#10/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-10-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 10)
+    scope: {channel: MD-3_M-8_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-8_MI-1_P-2_R-2, value: 2}
+      - {param: MD-3_M-8_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#10/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-10-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 10)
+    scope: {channel: MD-3_M-8_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-8_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-8_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-8_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#10/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-10-value
+    implements: button.value-send
+    title: Send a preset value (rocker 10)
+    scope: {channel: MD-3_M-8_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-3_M-8_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-8_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-8_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#10/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-11-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 11)
+    scope: {channel: MD-2_M-55_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-55_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#11/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-11-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 11)
+    scope: {channel: MD-2_M-55_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-55_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#11/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-11-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 11)
+    scope: {channel: MD-2_M-55_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-55_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-55_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#11/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-11-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 11)
+    scope: {channel: MD-2_M-55_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-55_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-55_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-55_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#11/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-11-value
+    implements: button.value-send
+    title: Send a preset value (rocker 11)
+    scope: {channel: MD-2_M-55_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [3]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-55_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-55_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-55_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#11/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-12-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 12)
+    scope: {channel: MD-2_M-58_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-58_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#12/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-12-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 12)
+    scope: {channel: MD-2_M-58_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-58_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#12/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-12-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 12)
+    scope: {channel: MD-2_M-58_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-58_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-58_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#12/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-12-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 12)
+    scope: {channel: MD-2_M-58_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-58_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-58_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-58_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#12/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-12-value
+    implements: button.value-send
+    title: Send a preset value (rocker 12)
+    scope: {channel: MD-2_M-58_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-58_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-58_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-58_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#12/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-13-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 13)
+    scope: {channel: MD-3_M-9_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-9_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#13/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-13-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 13)
+    scope: {channel: MD-3_M-9_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-9_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#13/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-13-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 13)
+    scope: {channel: MD-3_M-9_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-9_MI-1_P-2_R-2, value: 2}
+      - {param: MD-3_M-9_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#13/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-13-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 13)
+    scope: {channel: MD-3_M-9_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-9_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-9_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-9_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#13/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-13-value
+    implements: button.value-send
+    title: Send a preset value (rocker 13)
+    scope: {channel: MD-3_M-9_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [9, 10]}
+      - {param: P-283_R-8, in: [4]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-3_M-9_MI-1_P-2_R-2, value: 3}
+      - {param: MD-3_M-9_MI-1_P-22_R-45, value: 1}
+      - {param: MD-3_M-9_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#13/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-14-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 14)
+    scope: {channel: MD-2_M-94_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-94_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#14/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-14-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 14)
+    scope: {channel: MD-2_M-94_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-94_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#14/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-14-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 14)
+    scope: {channel: MD-2_M-94_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-94_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-94_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#14/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-14-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 14)
+    scope: {channel: MD-2_M-94_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-94_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-94_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-94_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#14/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-14-value
+    implements: button.value-send
+    title: Send a preset value (rocker 14)
+    scope: {channel: MD-2_M-94_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-94_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-94_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-94_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#14/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-15-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 15)
+    scope: {channel: MD-2_M-67_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-67_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#15/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-15-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 15)
+    scope: {channel: MD-2_M-67_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-67_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#15/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-15-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 15)
+    scope: {channel: MD-2_M-67_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-67_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-67_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#15/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-15-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 15)
+    scope: {channel: MD-2_M-67_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-67_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-67_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-67_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#15/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-15-value
+    implements: button.value-send
+    title: Send a preset value (rocker 15)
+    scope: {channel: MD-2_M-67_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [11, 12]}
+      - {param: P-15_R-38, in: [1]}
+    set:
+      - {param: MD-2_M-67_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-67_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-67_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#15/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-16-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 16)
+    scope: {channel: MD-2_M-118_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-118_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#16/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-16-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 16)
+    scope: {channel: MD-2_M-118_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-118_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#16/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-16-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 16)
+    scope: {channel: MD-2_M-118_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-118_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-118_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#16/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-16-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 16)
+    scope: {channel: MD-2_M-118_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-118_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-118_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-118_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#16/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-16-value
+    implements: button.value-send
+    title: Send a preset value (rocker 16)
+    scope: {channel: MD-2_M-118_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [13]}
+      - {param: P-13_R-35, in: [1]}
+    set:
+      - {param: MD-2_M-118_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-118_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-118_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#16/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-17-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 17)
+    scope: {channel: MD-2_M-121_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-121_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#17/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-17-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 17)
+    scope: {channel: MD-2_M-121_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-121_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#17/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-17-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 17)
+    scope: {channel: MD-2_M-121_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-121_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-121_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#17/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-17-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 17)
+    scope: {channel: MD-2_M-121_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-121_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-121_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-121_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#17/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-17-value
+    implements: button.value-send
+    title: Send a preset value (rocker 17)
+    scope: {channel: MD-2_M-121_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-13_R-42, in: [1]}
+    set:
+      - {param: MD-2_M-121_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-121_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-121_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#17/preset-value-sender]
+    verification: inferred
+  - id: button-secure-rocker-18-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 18)
+    scope: {channel: MD-2_M-1_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-1_MI-1_P-2_R-2, value: 0}
+    provides: [mdt/switch-key-slots-24#18/switch-key]
+    verification: inferred
+  - id: button-secure-rocker-18-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 18)
+    scope: {channel: MD-2_M-1_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-1_MI-1_P-2_R-2, value: 1}
+    provides: [mdt/dim-key-2-slots-1#18/dim-key-2]
+    verification: inferred
+  - id: button-secure-rocker-18-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 18)
+    scope: {channel: MD-2_M-1_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-1_MI-1_P-2_R-2, value: 2}
+      - {param: MD-2_M-1_MI-1_P-111_R-401, value: 1}
+    provides: [mdt/blind-key-slots-2#18/blind-key]
+    verification: inferred
+  - id: button-secure-rocker-18-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 18)
+    scope: {channel: MD-2_M-1_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-1_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-1_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-1_MI-1_P-23_R-50, value: 4}
+    provides: [mdt/scene-sender-slots-23#18/scene-sender]
+    verification: inferred
+  - id: button-secure-rocker-18-value
+    implements: button.value-send
+    title: Send a preset value (rocker 18)
+    scope: {channel: MD-2_M-1_MI-1_CH-5}
+    prerequisites:
+      - {param: P-6_R-1, in: [14]}
+      - {param: P-15_R-43, in: [1]}
+    set:
+      - {param: MD-2_M-1_MI-1_P-2_R-2, value: 3}
+      - {param: MD-2_M-1_MI-1_P-22_R-45, value: 1}
+      - {param: MD-2_M-1_MI-1_P-23_R-50, value: 2}
+    provides: [mdt/preset-value-sender-slots-86#18/preset-value-sender]
+    verification: inferred
+  - id: button-secure-slap-key-1-switch
+    implements: input.light-switch
+    title: Switch a light (whole surface)
+    scope: {channel: CH-4}
+    set:
+      - {param: P-11_R-52, value: 1}
+      - {param: P-12_R-160, value: 1}
+      - {param: P-421_R-612, value: 0}
+    provides: [mdt/switch-key#9/switch-key]
+    verification: inferred
+  - id: button-secure-slap-key-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (whole surface)
+    scope: {channel: CH-4}
+    set:
+      - {param: P-11_R-52, value: 1}
+      - {param: P-12_R-160, value: 0}
+      - {param: P-29_R-161, value: 1}
+    provides: [mdt/dim-key#1/dim-key]
+    verification: inferred
+  - id: button-secure-slap-key-1-blind
+    implements: input.blind
+    title: Move and stop a blind (whole surface)
+    scope: {channel: CH-4}
+    set:
+      - {param: P-11_R-52, value: 1}
+      - {param: P-12_R-160, value: 0}
+      - {param: P-29_R-161, value: 2}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+  - id: button-secure-slap-key-1-raw
+    implements: input.push-button-raw
+    title: Forward press and release (whole surface)
+    scope: {channel: CH-4}
+    set:
+      - {param: P-11_R-52, value: 1}
+      - {param: P-12_R-160, value: 0}
+      - {param: P-29_R-161, value: 0}
+      - {param: P-31_R-163, value: 2}
+      - {param: UP-431_R-187, value: 1}
+      - {param: UP-427_R-188, value: 0}
+      - {param: P-38_R-189, value: 0}
+    provides: [mdt/raw-button-input-mode-4#1/raw-button-input-mode-4]
+    verification: inferred
+  - id: button-secure-slap-key-1-scene
+    implements: scene.trigger
+    title: Send a scene (whole surface)
+    scope: {channel: CH-4}
+    set:
+      - {param: P-11_R-52, value: 1}
+      - {param: P-12_R-160, value: 1}
+      - {param: P-421_R-612, value: 3}
+      - {param: P-422_R-619, value: 4}
+    provides: [mdt/scene-sender#11/scene-sender]
+    verification: inferred
+  - id: button-secure-slap-key-1-value
+    implements: button.value-send
+    title: Send a preset value (whole surface)
+    scope: {channel: CH-4}
+    set:
+      - {param: P-11_R-52, value: 1}
+      - {param: P-12_R-160, value: 1}
+      - {param: P-421_R-612, value: 3}
+      - {param: P-422_R-619, value: 2}
+    provides: [mdt/preset-value-sender#9/preset-value-sender]
+    verification: inferred
