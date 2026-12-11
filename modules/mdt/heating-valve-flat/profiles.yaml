@@ -1,0 +1,23 @@
+profiles:
+  - id: switching-demand
+    implements: actuator.heating-switching
+    title: Use binary demand for zone {n}
+    scope:
+      module: mdt/heating-valve-flat
+      instance: 1
+    set:
+      - param: $demand-mode
+        value: 1
+    provides: [switching-demand]
+    verification: inferred
+  - id: continuous-demand
+    implements: actuator.heating-continuous
+    title: Use percentage demand for zone {n}
+    scope:
+      module: mdt/heating-valve-flat
+      instance: 1
+    set:
+      - param: $demand-mode
+        value: 2
+    provides: [continuous-demand]
+    verification: inferred

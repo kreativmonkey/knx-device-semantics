@@ -1,0 +1,55 @@
+manufacturer: M-0083
+application_number: "013B"
+name: Four-zone heating and cooling actuator
+variant: heating-4f-v3
+versions:
+  - "34"
+includes:
+  - module: mdt/heating-valve
+    instances: "1..4"
+    addressing: module_def
+    module_def: "MD-2_M-{n}_MI-1"
+    instance_bindings:
+      channel: CH-1
+      switching-demand: O-2-1_R-49
+      zone-enable: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80]
+      demand-mode: "MD-2_M-{n}_MI-1_P-3_R-3"
+      continuous-demand: O-2-1_R-53
+  - module: mdt/heating-controller
+    instances: "1..4"
+    addressing: module_def
+    module_def: "MD-2_M-{n}_MI-1"
+    instance_bindings:
+      channel: CH-1
+      temperature: O-2-1_R-1
+      zone-enable: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80]
+      demand-mode: "MD-2_M-{n}_MI-1_P-3_R-3"
+      comfort-setpoint: O-2-3_R-9
+      thermal-mode: "MD-2_M-{n}_MI-1_P-5_R-5"
+      heating-setpoint-mode: "MD-2_M-{n}_MI-1_P-19_R-31"
+      heating-setpoint-format: "MD-2_M-{n}_MI-1_UP-31_R-44"
+      cooling-setpoint-mode: "MD-2_M-{n}_MI-1_P-52_R-72"
+      cooling-setpoint-format: "MD-2_M-{n}_MI-1_UP-31_R-85"
+      comfort-setpoint-2: O-2-3_R-14
+      comfort-setpoint-3: O-2-3_R-29
+      mode-command: O-2-17_R-5
+      mode-status: O-2-22_R-21
+      selector-8: "MD-2_M-{n}_MI-1_P-49_R-69"
+      mode-status-2: O-2-22_R-36
+      selector-9: "MD-2_M-{n}_MI-1_P-49_R-110"
+      mode-status-3: O-2-23_R-23
+      selector-10: "MD-2_M-{n}_MI-1_P-50_R-70"
+      mode-status-4: O-2-23_R-38
+      selector-11: "MD-2_M-{n}_MI-1_P-50_R-111"
+      window-contact: O-2-29_R-47
+      selector-12: "MD-2_M-{n}_MI-1_P-77_R-133"
+      selector-13: "MD-2_M-{n}_MI-1_P-78_R-134"
+      setpoint-command: O-2-2_R-3
+      setpoint-command-2: O-2-4_R-10
+      setpoint-command-3: O-2-5_R-11
+      setpoint-command-4: O-2-6_R-12
+      setpoint-command-5: O-2-6_R-28
+      setpoint-status: O-2-8_R-18
+      selector-14: "MD-2_M-{n}_MI-1_P-42_R-59"
+      setpoint-status-2: O-2-8_R-33
+      selector-15: "MD-2_M-{n}_MI-1_P-42_R-100"
