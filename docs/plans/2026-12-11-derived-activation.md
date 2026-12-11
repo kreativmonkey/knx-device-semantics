@@ -98,6 +98,11 @@ The fingerprint CLI reproduced all 379 public MDT source occurrences and all 23
 catalogued occurrences in the owner archive. Two owner archive applications are
 outside the catalog.
 
+`nix develop -c just lint test validate build` passed with 173 tests, including
+`test_reference_chain`. Validation reported 272 DPT warnings and 16 vocabulary
+similarity warnings. The gate produced a byte-identical bundle to the one used
+for the semantic comparison.
+
 ## Remaining MDT migration
 
 The other 15 families retain their authored activation during the transition.
