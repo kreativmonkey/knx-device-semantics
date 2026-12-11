@@ -1,0 +1,15 @@
+profiles:
+  - id: light
+    implements: input.light-switch
+    title: Switch a light from the detector output {n}
+    scope:
+      channel: $light-channel
+    set:
+      - param: $light-setting
+        value: 1
+      - param: $light-mode
+        value: 0
+      - param: $light-day-night
+        value: 0
+    provides: [light]
+    verification: inferred

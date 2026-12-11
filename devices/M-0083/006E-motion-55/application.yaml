@@ -4,3 +4,67 @@ name: Wall-mounted motion sensor
 variant: motion-55
 versions:
   - "44"
+includes:
+  - module: mdt/presence-occupancy
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      day-night: P-15_R-4
+      setting: P-140_R-672
+      mode: P-1014_R-692
+      day-occupied: UP-174_R-693
+      day-vacant: UP-177_R-744
+      operating-mode: P-158_R-677
+      send-filter: UP-681_R-719
+      output: O-60_R-154
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf
+  - module: mdt/presence-occupancy-night
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      day-night: P-15_R-4
+      setting: P-140_R-672
+      mode: P-1014_R-692
+      day-occupied: UP-174_R-694
+      day-vacant: UP-177_R-695
+      operating-mode: P-158_R-677
+      send-filter: UP-681_R-719
+      night-occupied: UP-181_R-696
+      night-vacant: UP-183_R-697
+      output: O-60_R-154
+  - module: mdt/presence-illuminance-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      output: O-97_R-260
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf
+  - module: mdt/presence-light-channel-6
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      light-day-setting: [P-138_R-256, P-139_R-464]
+      light-day-mode: [P-1010_R-376, P-690_R-584]
+      light-day-day-night: P-15_R-4
+      light-day-day-night-2: [P-50_R-381, P-386_R-589]
+      light-day-output: [O-0_R-73, O-15_R-74]
+      light-output: [O-0_R-90, O-15_R-122]
+      light-level-output: [O-0_R-92, O-15_R-124]
+      light-night-output: [O-1_R-91, O-16_R-123]
+      light-additional-setting-2: [P-153_R-410, P-385_R-618]
+      light-additional-output: [O-2_R-95, O-17_R-127]
+      light-feedback-output: [O-6_R-81, O-21_R-113]
+  - module: mdt/presence-light-channel-7
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      light-setting: [P-138_R-256, P-139_R-464]
+      light-mode: [P-1010_R-376, P-690_R-584]
+      light-day-night: P-15_R-4
+      light-output: [O-0_R-90, O-15_R-122]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf

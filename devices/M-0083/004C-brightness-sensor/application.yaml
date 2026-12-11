@@ -1,0 +1,46 @@
+manufacturer: M-0083
+application_number: "004C"
+name: Indoor light sensor and controller
+variant: brightness-sensor
+versions:
+  - "11"
+includes:
+  - module: mdt/presence-light-threshold
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      output: O-1_R-10014
+  - module: mdt/presence-illuminance
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      output: O-2_R-10015
+  - module: mdt/presence-constant-light
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      light-level-channel: CH-0
+      light-level-day-night: P-15_R-15
+      light-level-setting: P-112_R-112
+      light-level-output: O-12_R-149
+      light-level-2-setting: P-112_R-2169
+      light-level-2-output: O-12_R-160
+      light-level-3-setting: P-112_R-5141
+      light-level-3-output: O-12_R-10027
+      light-level-4-setting-2: P-100_R-100
+      light-level-4-output: O-13_R-7
+      light-level-5-output: O-13_R-45
+      light-level-6-setting-2: P-100_R-137
+      light-level-6-output: O-13_R-150
+      light-level-7-output: O-13_R-152
+      light-level-8-setting-2: P-100_R-2175
+      light-level-8-output: O-13_R-161
+      light-level-9-output: O-13_R-163
+      light-level-10-output: O-14_R-8
+      light-level-11-output: O-14_R-46
+      light-level-12-output: O-14_R-151
+      light-level-13-output: O-14_R-153
+      light-level-14-output: O-14_R-162
+      light-level-15-output: O-14_R-164

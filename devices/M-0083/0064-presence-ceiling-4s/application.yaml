@@ -1,0 +1,83 @@
+manufacturer: M-0083
+application_number: "0064"
+name: Ceiling presence sensor with four detection elements
+variant: presence-ceiling-4s
+versions:
+  - "34"
+includes:
+  - module: mdt/presence-occupancy
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      day-night: P-15_R-15
+      setting: P-140_R-198
+      mode: P-1014_R-472
+      day-occupied: UP-174_R-229
+      day-vacant: UP-177_R-232
+      operating-mode: P-158_R-82
+      send-filter: P-168_R-241
+      output: O-40_R-42
+  - module: mdt/presence-occupancy-night
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      day-night: P-15_R-15
+      setting: P-140_R-198
+      mode: P-1014_R-472
+      day-occupied: UP-174_R-229
+      day-vacant: UP-177_R-232
+      operating-mode: P-158_R-82
+      send-filter: P-168_R-241
+      night-occupied: UP-181_R-237
+      night-vacant: UP-183_R-239
+      output: O-40_R-42
+  - module: mdt/presence-illuminance-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      output: O-67_R-10015
+  - module: mdt/presence-light-channel
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      light-day-setting: P-138_R-106
+      light-day-mode: P-1010_R-1010
+      light-day-day-night: P-15_R-15
+      light-day-separate-output: P-50_R-380
+      light-day-output: O-0_R-129
+      light-output: O-0_R-131
+      light-level-output: O-0_R-10000
+      light-2-output: O-0_R-10001
+      light-night-output: O-1_R-10017
+      light-additional-setting-2: P-153_R-7
+      light-additional-output: O-2_R-10003
+  - module: mdt/presence-light-channel-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      light-setting: P-139_R-62
+      light-mode: P-1010_R-599
+      light-day-night: P-15_R-15
+      light-output: O-10_R-70
+      light-level-output: O-10_R-71
+      light-day-separate-output: P-386_R-620
+      light-day-output: O-10_R-130
+      light-2-output: O-10_R-132
+      light-night-output: O-11_R-75
+      light-additional-setting-2: P-385_R-619
+      light-additional-output: O-12_R-73
+  - module: mdt/presence-light-channel-3
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      light-setting: [P-49_R-36, P-495_R-44]
+      light-mode: [P-1010_R-865, P-1010_R-1016]
+      light-day-night: P-15_R-15
+      light-output: [O-20_R-81, O-30_R-135]
+      light-2-separate-output: [P-459_R-870, P-532_R-1021]
+      light-2-output: [O-20_R-82, O-30_R-136]
+      light-day-output: [O-20_R-86, O-30_R-137]
+      light-level-output: [O-20_R-88, O-30_R-139]
+      light-night-output: [O-21_R-87, O-31_R-138]
+      light-additional-setting-2: [P-467_R-887, P-540_R-1038]
+      light-additional-output: [O-22_R-90, O-32_R-141]

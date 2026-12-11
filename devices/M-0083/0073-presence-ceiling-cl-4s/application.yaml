@@ -1,0 +1,88 @@
+manufacturer: M-0083
+application_number: "0073"
+name: Ceiling presence sensor with four PIRs and light control
+variant: presence-ceiling-cl-4s
+versions:
+  - "44"
+includes:
+  - module: mdt/presence-occupancy-9
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-7
+      day-night: P-15_R-4
+      setting: P-140_R-1472
+      mode: P-1014_R-1489
+      day-occupied: UP-174_R-1491
+      day-vacant: UP-177_R-1492
+      operating-mode: P-158_R-1475
+      send-filter: UP-681_R-1517
+      output: O-60_R-202
+  - module: mdt/presence-occupancy-night-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-7
+      day-night: P-15_R-4
+      setting: P-140_R-1472
+      mode: P-1014_R-1489
+      day-occupied: UP-174_R-1543
+      day-vacant: UP-177_R-1493
+      operating-mode: P-158_R-1475
+      send-filter: UP-681_R-1517
+      night-occupied: UP-181_R-1494
+      night-vacant: UP-183_R-1495
+      output: O-60_R-202
+  - module: mdt/presence-illuminance-2
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      output: O-97_R-38
+  - module: mdt/presence-temperature
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      setting: P-500_R-1920
+      output: O-140_R-42
+  - module: mdt/presence-light-channel-9
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      light-channel: [CH-1, CH-2, CH-3]
+      light-setting: [P-138_R-256, P-139_R-560, P-49_R-864]
+      light-mode: [P-1010_R-477, P-690_R-781, P-691_R-1085]
+      light-day-night: P-15_R-4
+      light-output: [O-0_R-58, O-15_R-90, O-30_R-122]
+      light-2-day-night-2: [P-50_R-482, P-386_R-786, P-459_R-1090]
+      light-day-output: [O-0_R-59, O-15_R-92, O-30_R-124]
+      light-level-output: [O-0_R-61, O-15_R-93, O-30_R-125]
+      light-night-output: [O-1_R-60, O-16_R-91, O-31_R-123]
+      light-additional-setting-2: [P-153_R-511, P-385_R-815, P-467_R-1119]
+      light-additional-output: [O-2_R-64, O-17_R-96, O-32_R-128]
+      light-feedback-output: [O-6_R-49, O-21_R-81, O-36_R-113]
+  - module: mdt/presence-light-channel-10
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      light-day-channel: CH-4
+      light-day-setting: P-790_R-1168
+      light-day-mode: P-846_R-1389
+      light-day-day-night: P-15_R-4
+      light-day-day-night-2: P-847_R-1394
+      light-day-output: O-45_R-155
+      light-output: O-45_R-156
+      light-level-output: O-45_R-157
+      light-night-output: O-46_R-154
+      light-additional-setting-2: P-856_R-1423
+      light-additional-output: O-47_R-176
+      light-feedback-output: O-51_R-145
+  - module: mdt/presence-constant-light-3
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      light-level-channel: CH-5
+      light-level-setting: P-719_R-1936
+      light-level-output: O-136_R-227
+      light-level-2-setting-2: P-725_R-1941
+      light-level-2-output: O-137_R-228
+      light-level-3-output: O-138_R-229

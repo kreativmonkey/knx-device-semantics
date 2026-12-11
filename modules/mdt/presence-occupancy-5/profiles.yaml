@@ -1,0 +1,13 @@
+profiles:
+  - id: occupancy
+    implements: sensor.occupancy
+    title: Report occupancy {n}
+    scope:
+      channel: $channel
+    set:
+      - param: $day-night
+        value: 0
+      - param: $mode
+        value: 1
+    provides: [occupancy]
+    verification: inferred

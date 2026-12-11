@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: occupancy
+    block: XFB-PresenceSensor
+    channel: $channel
+    when:
+      all:
+        - {param: $day-night, in: [1]}
+        - {param: $mode, in: [1]}
+    datapoints:
+      - com_object: $output
+        role: XDR-Occupancy
