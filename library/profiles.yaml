@@ -45,3 +45,87 @@ profile_types:
     requires:
       - block: FB-Light.20Switching.20Sensor.20Basic
         roles: [DR-1]
+  - id: input.light-dim
+    title: Switch and dim a light
+    description: Configure an input to send switching and relative dimming commands.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles: [DR-1, DR-3]
+  - id: input.light-level
+    title: Send an absolute lighting level
+    description: Configure a sensor to send an absolute dimming command.
+    requires:
+      - block: FB-Dimming.20Sensor.20Basic
+        roles: [DR-14]
+  - id: input.blind
+    title: Move and stop a blind from an input
+    description: Configure an input to send movement and step or stop commands.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5, DR-6]
+  - id: sensor.illuminance
+    title: Report indoor illuminance
+    description: Make the indoor light measurement available in lux.
+    requires:
+      - block: FB-Indoor.20Brightness.20Sensor
+        roles: [XDR-Illuminance]
+  - id: sensor.room-temperature
+    title: Report room temperature
+    description: Make the indoor temperature measurement available to the bus.
+    requires:
+      - block: XFB-IndoorClimateSensor
+        roles: [DR-9]
+  - id: sensor.relative-humidity
+    title: Report relative humidity
+    description: Make the room humidity measurement available as a percentage.
+    requires:
+      - block: XFB-IndoorClimateSensor
+        roles: [XDR-RelativeHumidity]
+  - id: sensor.carbon-dioxide
+    title: Report carbon dioxide
+    description: Make the measured carbon dioxide concentration available in parts per million.
+    requires:
+      - block: XFB-AirQualitySensor
+        roles: [XDR-CarbonDioxide]
+  - id: sensor.outdoor-illuminance
+    title: Report outdoor illuminance
+    description: Make an outdoor daylight or twilight measurement available in lux.
+    requires:
+      - block: XFB-WeatherSensor
+        roles: [XDR-Illuminance]
+  - id: sensor.outdoor-temperature
+    title: Report outdoor temperature
+    description: Make the outdoor temperature measurement available to the bus.
+    requires:
+      - block: XFB-WeatherSensor
+        roles: [XDR-OutdoorTemperature]
+  - id: sensor.wind-speed
+    title: Report wind speed
+    description: Make the measured wind speed available in metres per second.
+    requires:
+      - block: XFB-WeatherSensor
+        roles: [XDR-WindSpeed]
+  - id: sensor.wind-alarm
+    title: Report a high-wind alarm
+    description: Make a binary wind threshold alarm available for sun protection.
+    requires:
+      - block: XFB-WeatherSensor
+        roles: [DR-7]
+  - id: sensor.rain
+    title: Report rain
+    description: Make a binary rain indication available for sun protection.
+    requires:
+      - block: XFB-WeatherSensor
+        roles: [DR-8]
+  - id: sensor.water-leak
+    title: Report a water leak
+    description: Make the binary alarm from a water leakage detector available.
+    requires:
+      - block: XFB-WaterLeakSensor
+        roles: [XDR-WaterLeak]
+  - id: meter.pulse-electricity
+    title: Measure electricity from pulses
+    description: Configure a pulse input to report accumulated electrical energy and active power.
+    requires:
+      - block: XFB-PulseElectricityMeter
+        roles: [XDR-AccumulatedElectricalEnergy, XDR-ActivePower]

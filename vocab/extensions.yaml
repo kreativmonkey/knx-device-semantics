@@ -26,8 +26,8 @@ roles:
     rationale: The standard vocabulary has no role for a cumulative electrical energy register.
   - id: XDR-ActivePower
     name: Measured active power
-    description: Reports instantaneous active power in watts.
-    dpt: [DPST-14-56]
+    description: Reports instantaneous active power in watts or kilowatts.
+    dpt: [DPST-14-56, DPST-9-24]
     rationale: The standard vocabulary has no role for an electrical power measurement.
   - id: XDR-FanStageCommand
     name: Requested fan stage
@@ -50,6 +50,39 @@ roles:
     description: Reports the current combined colour channels of a light.
     dpt: [DPST-232-600, DPST-251-600]
     rationale: The standard dimming feedback specifies brightness only.
+  - id: XDR-CarbonDioxide
+    name: Measured carbon dioxide
+    description: Reports carbon dioxide concentration in parts per million.
+    dpt: [DPST-9-8]
+    rationale: The ambient temperature and HVAC roles carry no air quality measurements.
+  - id: XDR-WindSpeed
+    name: Measured wind speed
+    description: Reports the measured wind speed in metres per second.
+    dpt: [DPST-9-5]
+    rationale: WindAlarm provides a binary alert. Wind speed is a measured quantity.
+    standard_candidate: DR-7
+  - id: XDR-OutdoorTemperature
+    name: Measured outdoor temperature
+    description: Reports the outdoor air temperature.
+    dpt: [DPST-9-1]
+    rationale: TempRoom describes a room measurement used by a thermostat.
+    standard_candidate: DR-9
+  - id: XDR-WaterLeak
+    name: Water leak alarm
+    description: Reports water leakage at the detector.
+    dpt: [DPST-1-5]
+    rationale: RainAlarm describes precipitation used by sun protection.
+    standard_candidate: DR-8
+  - id: XDR-WaterLeakReset
+    name: Leakage detector reset command
+    description: Clears a latched leakage alarm when the detector accepts a reset telegram.
+    dpt: [DPST-1-15]
+    rationale: The standard alarm roles describe indications. A reset is a separate command.
+  - id: XDR-AccumulatedElectricalEnergy
+    name: Accumulated electrical energy
+    description: Reports accumulated active energy in watt-hours or kilowatt-hours.
+    dpt: [DPST-13-10, DPST-13-13]
+    rationale: A pulse count records energy without identifying the direction of metering.
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -83,4 +116,30 @@ blocks:
     roles: [XDR-LightColourCommand, XDR-LightColourStatus]
     rationale: Colour choice is independent of the brightness model in the basic dimming block.
     standard_candidate: FB-Dimming.20Actuator.20Basic
+  - id: XFB-AirQualitySensor
+    name: Air quality sensor
+    description: Reports the measured composition of ambient air.
+    roles: [XDR-CarbonDioxide]
+    rationale: The standard temperature and lighting blocks have no air quality inputs or outputs.
+  - id: XFB-WeatherSensor
+    name: Weather sensor
+    description: Reports outdoor measurements and weather alerts.
+    roles: [XDR-Illuminance, XDR-WindSpeed, XDR-OutdoorTemperature, DR-7, DR-8]
+    rationale: The sun protection function provides wind and rain alerts. Outdoor measurements also have independent uses.
+    standard_candidate: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+  - id: XFB-WaterLeakSensor
+    name: Water leakage sensor
+    description: Reports water leakage and supports resetting a latched detector alarm.
+    roles: [XDR-WaterLeak, XDR-WaterLeakReset]
+    rationale: The standard vocabulary has no block for local leakage detection.
+  - id: XFB-RoomTemperatureController
+    name: Room temperature controller
+    description: Controls room temperature through a switching or modulated valve command.
+    roles: [DR-10, DR-11, DR-12, DR-13, DR-17]
+    rationale: Heating function points supply the roles. The standard vocabulary has no corresponding controller block.
+  - id: XFB-PulseElectricityMeter
+    name: Pulse electricity meter
+    description: Derives total energy and current power from electrical meter pulses.
+    roles: [XDR-AccumulatedElectricalEnergy, XDR-ActivePower]
+    rationale: The pulse input measures energy without identifying whether electricity is imported or exported.
 properties: []
