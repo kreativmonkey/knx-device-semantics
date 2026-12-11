@@ -1,12 +1,16 @@
 from collections.abc import Iterator
 from pathlib import Path
 
+from kds.activation import combine, negate
 from kds.expand import expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX
 from kds.model import Block, LibraryProfileType, Profile
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
 from kds.validate.rules_library import library_findings
 from kds.validate.rules_profiles import (
+  activation_proven,
+  authored_activation,
+  block_activation,
   profile_properties,
   profile_settings,
   profile_type,
@@ -70,6 +74,7 @@ def _device_findings(
   repo: Repo, entry: AppEntry, types: dict[str, LibraryProfileType]
 ) -> Iterator[Finding]:
   yield from version_findings(entry)
+  yield from _family_findings(repo, entry)
   for key, fingerprint in entry.fingerprints.items():
     yield from fingerprint_names(
       fingerprint, entry.dir / "fingerprints" / f"{key}{FINGERPRINT_SUFFIX}"
@@ -78,6 +83,15 @@ def _device_findings(
     fp = entry.fingerprints.get(version)
     if fp is None:
       continue
+    derived = entry.application.derived_activation
+    if derived and fp.activation is None:
+      yield Finding(
+        "R20",
+        "error",
+        entry.dir / "application.yaml",
+        "derived_activation",
+        f"Version {version} requires an activation table in its fingerprint",
+      )
     yield from include_fingerprint(entry, fp)
     expanded = expand_application(repo, entry, version)
     yield from expanded.findings
@@ -91,13 +105,57 @@ def _device_findings(
     blocks = {block.id: block for block in expanded.blocks}
     for block, (file, path) in zip(expanded.blocks, expanded.block_origins, strict=True):
       yield from block_fingerprint(block, fp, repo.vocab, file, path)
+      if (
+        derived
+        and block.when is not None
+        and (visible := block_activation(block, fp)) is not None
+        and activation_proven(
+          combine("any", (negate(visible), authored_activation(block.when))), fp
+        )
+      ):
+        yield Finding(
+          "R20",
+          "error",
+          file,
+          f"{path}.when",
+          f"{block.id} repeats ETS visibility in version {version}",
+        )
     for profile, (file, path) in zip(expanded.profiles, expanded.profile_origins, strict=True):
       yield from profile_scope(profile, entry, fp, file, path)
       yield from provided_scope(profile, blocks, file, path)
       provided, findings = provided_blocks(profile, blocks, file, path)
       yield from findings
       yield from profile_type(profile, provided, types, file, path)
-      yield from profile_settings(profile, provided, expanded.blocks, fp, file, path)
+      yield from profile_settings(
+        profile, provided, expanded.blocks, fp, file, path, derived=derived
+      )
+
+
+def _family_findings(repo: Repo, entry: AppEntry) -> Iterator[Finding]:
+  app = entry.application
+  file = entry.dir / "application.yaml"
+  versions = set(app.versions)
+  for index, include in enumerate(app.includes):
+    for version in sorted(set(include.versions or []) - versions):
+      yield Finding(
+        "R03", "error", file, f"includes[{index}].versions", f"Unknown version {version}"
+      )
+  if app.family is None and not app.coverage:
+    return
+  family = repo.families.families.get(app.family or "")
+  if family is None:
+    yield Finding("R21", "error", file, "family", f"Unknown family {app.family!r}")
+    return
+  for version in sorted(app.coverage.keys() - versions):
+    yield Finding("R21", "error", file, f"coverage.{version}", f"Unknown version {version}")
+  for version in sorted(versions):
+    review = app.coverage.get(version, {})
+    for feature in sorted(family.features.keys() - review.keys()):
+      yield Finding(
+        "R21", "error", file, f"coverage.{version}.{feature}", "Feature needs a coverage status"
+      )
+    for feature in sorted(review.keys() - family.features.keys()):
+      yield Finding("R21", "error", file, f"coverage.{version}.{feature}", "Unknown family feature")
 
 
 def _module_profiles(

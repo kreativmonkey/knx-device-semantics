@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from math import ceil, floor
 from pathlib import Path
 
+from kds.activation import Activation, combine, negate
 from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
@@ -181,6 +182,96 @@ def _satisfied(
   return any(guaranteed(condition) for condition in when.any or [])
 
 
+def _predicate(condition: Condition) -> Activation:
+  if condition.at_least is not None:
+    return "at_least", condition.param, condition.at_least
+  if condition.in_ is not None:
+    return "in", condition.param, tuple(condition.in_)
+  return "not_in", condition.param, tuple(condition.not_in or [])
+
+
+def authored_activation(when: When) -> Activation:
+  return (
+    combine("all", map(_predicate, when.all))
+    if when.all is not None
+    else combine("any", map(_predicate, when.any or []))
+  )
+
+
+def block_activation(block: Block, fp: Fingerprint) -> Activation | None:
+  if fp.activation is None:
+    return None
+  return combine("all", (fp.activation.for_ref(point.com_object) for point in block.datapoints))
+
+
+type _Constraints = tuple[list[ParameterFingerprint], list[Condition], int | None]
+
+
+def activation_proven(
+  condition: Activation,
+  fp: Fingerprint,
+  *,
+  values: dict[str, int] | None = None,
+  prerequisites: dict[str, list[Condition]] | None = None,
+) -> bool:
+  settings = values or {}
+  required = prerequisites or {}
+
+  def possible(remaining: tuple[Activation, ...], constraints: dict[str, _Constraints]) -> bool:
+    while remaining:
+      current, remaining = remaining[0], remaining[1:]
+      match current:
+        case True:
+          continue
+        case False:
+          return False
+        case ("all", terms):
+          remaining = terms + remaining
+          continue
+        case ("any", terms):
+          return any(possible((term, *remaining), constraints) for term in terms)
+        case (_, ref, _):
+          pass
+      record = fp.param_by_id.get(ref)
+      if record is None or record.kind not in {"number", "enum"}:
+        continue
+      native = record.parameter
+      if native in settings:
+        value = settings[native]
+        match current:
+          case ("in", _, choices):
+            valid = value in choices
+          case ("not_in", _, choices):
+            valid = value not in choices
+          case ("at_least", _, lower):
+            valid = value >= lower
+          case ("below", _, upper):
+            valid = value < upper
+        if not valid:
+          return False
+        continue
+      clauses = required.get(native, [])
+      domains, clauses, ceiling = constraints.get(
+        native, ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
+      )
+      domains = [*domains, record]
+      match current:
+        case ("below", _, bound):
+          ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
+        case ("at_least", _, bound):
+          clauses = [*clauses, Condition(param=ref, at_least=bound)]
+        case ("in", _, choices):
+          clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
+        case ("not_in", _, choices):
+          clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
+      if not _possible(domains, clauses, ceiling):
+        return False
+      constraints = constraints | {native: (domains, clauses, ceiling)}
+    return True
+
+  return not possible((negate(condition),), {})
+
+
 def profile_settings(
   profile: Profile,
   provided: list[Block],
@@ -188,6 +279,8 @@ def profile_settings(
   fp: Fingerprint,
   file: Path,
   path: str,
+  *,
+  derived: bool = False,
 ) -> Iterator[Finding]:
   values: dict[str, int] = {}
   scoped = (
@@ -253,7 +346,19 @@ def profile_settings(
       return
 
   for block in provided:
-    if block.when is not None and not _satisfied(block.when, values, prerequisite_groups, fp):
+    visible = block_activation(block, fp) if derived else None
+    active = visible is None or activation_proven(
+      visible, fp, values=values, prerequisites=prerequisite_groups
+    )
+    if block.when is not None:
+      active &= (
+        activation_proven(
+          authored_activation(block.when), fp, values=values, prerequisites=prerequisite_groups
+        )
+        if derived
+        else _satisfied(block.when, values, prerequisite_groups, fp)
+      )
+    if not active:
       yield Finding(
         "R08",
         "error",

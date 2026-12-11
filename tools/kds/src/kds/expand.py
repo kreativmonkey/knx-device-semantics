@@ -321,6 +321,8 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
   seen: set[tuple[str, int]] = set()
   for index, include in enumerate(entry.application.includes):
     path = f"includes[{index}]"
+    if include.versions is not None and version not in include.versions:
+      continue
     module = repo.modules.get(include.module)
     if module is None:
       result.findings.append(

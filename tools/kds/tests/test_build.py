@@ -53,7 +53,7 @@ def test_bundle_matches_schema(
   schema = json.loads((_ROOT / "schema/bundle.schema.json").read_text(encoding="utf-8"))
   Draft202012Validator.check_schema(schema)
   Draft202012Validator(schema).validate(document)  # pyright: ignore[reportUnknownMemberType]
-  assert document["bundle_version"] == "1.1.0"
+  assert document["bundle_version"] == "1.2.0"
   assert document["data_version"] == "2026.12.10"
   assert len(document["vocabulary"]["standard"]["datapoint_roles"]) == 3
   application = document["applications"][0]
@@ -75,6 +75,8 @@ def test_bundle_matches_schema(
   assert second["datapoints"][0]["com_object"] == "O-12_R-1"
   assert first["when"]["all"][0]["in"] == [1]
   assert first["parameters"][0]["map"] == {"1": 20}
+  activation = application["activation"]
+  assert activation["expressions"][activation["refs"][first["id"]]] is True
 
 
 @pytest.mark.parametrize(

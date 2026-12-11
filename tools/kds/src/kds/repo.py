@@ -11,6 +11,7 @@ from kds.model import (
   ApplicationFile,
   DptEquivalencesFile,
   ExtensionsFile,
+  FamiliesFile,
   LibraryProfilesFile,
   ModuleFile,
   ProfilesFile,
@@ -63,6 +64,7 @@ class Repo:
   library: LibraryProfilesFile
   findings: list[Finding] = field(default_factory=list[Finding])
   schema_failures: list[SchemaFailure] = field(default_factory=list[SchemaFailure])
+  families: FamiliesFile = field(default_factory=FamiliesFile)
 
 
 @dataclass
@@ -171,6 +173,7 @@ def catalog_inputs(root: Path) -> set[Path]:
       root / "vocab/extensions.yaml",
       root / "vocab/dpt-equivalences.yaml",
       root / "library/profiles.yaml",
+      root / "library/families.yaml",
     )
     if path.is_file()
   }
@@ -222,6 +225,9 @@ def load_repo(root: Path) -> Repo:
   library = _read_model(
     root / "library/profiles.yaml", LibraryProfilesFile, diagnostics, default=empty_library
   )
+  families = _read_model(
+    root / "library/families.yaml", FamiliesFile, diagnostics, default=FamiliesFile()
+  )
   return Repo(
     applications,
     modules,
@@ -229,4 +235,5 @@ def load_repo(root: Path) -> Repo:
     library or empty_library,
     diagnostics.findings,
     diagnostics.schema_failures,
+    families or FamiliesFile(),
   )

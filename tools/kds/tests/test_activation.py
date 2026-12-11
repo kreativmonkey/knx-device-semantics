@@ -1,7 +1,10 @@
 from pathlib import Path
 
+from kds.activation import Activation
 from kds.fingerprint import load_fingerprint, write_fingerprint
+from kds.model import Condition
 from kds.source import read_application
+from kds.validate.rules_profiles import activation_proven
 
 
 def test_nested_default_and_alternate_paths(tmp_path: Path, application_xml: Path) -> None:
@@ -78,3 +81,14 @@ def test_repeat_and_nested_instance_visibility(tmp_path: Path) -> None:
     "P-1_R-1",
     2,
   )
+
+
+def test_profile_proves_alternatives_together(tmp_path: Path, application_xml: Path) -> None:
+  app = read_application(application_xml)
+  fp = load_fingerprint(write_fingerprint(app, tmp_path, "example"))
+  branches: Activation = ("any", (("in", "P-1_R-1", (1,)), ("in", "P-1_R-1", (3,))))
+  prerequisites = {"P-1": [Condition(param="P-1_R-1", not_in=[0])]}
+  assert not activation_proven(branches, fp)
+  assert activation_proven(branches, fp, prerequisites=prerequisites)
+  assert activation_proven(branches, fp, values={"P-1": 3})
+  assert not activation_proven(branches, fp, values={"P-1": 0})

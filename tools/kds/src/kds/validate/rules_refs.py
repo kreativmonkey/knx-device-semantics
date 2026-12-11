@@ -285,6 +285,8 @@ def include_fingerprint(entry: AppEntry, fp: Fingerprint) -> Iterator[Finding]:
   ids = {module.id for module in fp.module_defs}
   file = entry.dir / "application.yaml"
   for i, include in enumerate(entry.application.includes):
+    if include.versions is not None and fp.version not in include.versions:
+      continue
     if include.addressing != "module_def" or include.module_def is None:
       continue
     for instance in module_instances(include):
@@ -303,7 +305,9 @@ def profile_scope(
   if scope.channel is not None and scope.channel not in fp.channel_ids:
     yield _missing(file, f"{path}.scope.channel", "channel", scope.channel, fp.version)
   if scope.module is not None and not any(
-    include.scope_id == scope.module and scope.instance in module_instances(include)
+    include.scope_id == scope.module
+    and scope.instance in module_instances(include)
+    and (include.versions is None or fp.version in include.versions)
     for include in entry.application.includes
   ):
     yield _missing(

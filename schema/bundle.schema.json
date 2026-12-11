@@ -1,5 +1,30 @@
 {
   "$defs": {
+    "ActivationTable": {
+      "additionalProperties": false,
+      "properties": {
+        "expressions": {
+          "items": {
+            "$ref": "#/$defs/_Node"
+          },
+          "title": "Expressions",
+          "type": "array"
+        },
+        "refs": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Refs",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expressions",
+        "refs"
+      ],
+      "title": "ActivationTable",
+      "type": "object"
+    },
     "Block": {
       "additionalProperties": false,
       "properties": {
@@ -139,6 +164,44 @@
           },
           "title": "Profiles",
           "type": "array"
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivationTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Family"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/FeatureStatus"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage"
         }
       },
       "required": [
@@ -522,6 +585,56 @@
       "title": "ExtensionsFile",
       "type": "object"
     },
+    "FamiliesFile": {
+      "additionalProperties": false,
+      "properties": {
+        "families": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Family"
+          },
+          "title": "Families",
+          "type": "object"
+        }
+      },
+      "title": "FamiliesFile",
+      "type": "object"
+    },
+    "Family": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Name"
+          },
+          "minProperties": 1,
+          "title": "Features",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "features"
+      ],
+      "title": "Family",
+      "type": "object"
+    },
+    "FeatureStatus": {
+      "anyOf": [
+        {
+          "enum": [
+            "covered",
+            "not_present"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/OpenFeature"
+        }
+      ]
+    },
     "LanguageCode": {
       "pattern": "^[a-z]{2}-[A-Z]{2}$",
       "type": "string"
@@ -581,6 +694,21 @@
         "profile_types"
       ],
       "title": "LibraryProfilesFile",
+      "type": "object"
+    },
+    "OpenFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "minLength": 1,
+          "title": "Open",
+          "type": "string"
+        }
+      },
+      "required": [
+        "open"
+      ],
+      "title": "OpenFeature",
       "type": "object"
     },
     "ParamMapping": {
@@ -1270,6 +1398,83 @@
       "pattern": "\\S",
       "type": "string"
     },
+    "_Node": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_Predicate"
+        },
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "enum": [
+                "all",
+                "any"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "_Predicate": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "enum": [
+                "in",
+                "not_in"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "enum": [
+                "at_least",
+                "below"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        }
+      ]
+    },
     "_StandardEntry": {
       "additionalProperties": false,
       "properties": {
@@ -1292,7 +1497,7 @@
   "additionalProperties": false,
   "properties": {
     "bundle_version": {
-      "const": "1.1.0",
+      "const": "1.2.0",
       "title": "Bundle Version",
       "type": "string"
     },
@@ -1307,6 +1512,9 @@
     "library": {
       "$ref": "#/$defs/LibraryProfilesFile"
     },
+    "families": {
+      "$ref": "#/$defs/FamiliesFile"
+    },
     "applications": {
       "items": {
         "$ref": "#/$defs/BundleApplication"
@@ -1320,6 +1528,7 @@
     "data_version",
     "vocabulary",
     "library",
+    "families",
     "applications"
   ],
   "title": "Bundle",

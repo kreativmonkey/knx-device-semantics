@@ -86,6 +86,7 @@ class ModuleInclude(_SourceModel):
   instance_count_param: str | None = None
   verification: Verification | None = None
   source: HttpUrl | None = None
+  versions: list[_Version] | None = Field(default=None, min_length=1)
 
   @property
   def scope_id(self) -> str:
@@ -119,6 +120,22 @@ class BuildCompatibility(_SourceModel):
   activation_sha256: _Sha256
 
 
+class OpenFeature(_SourceModel):
+  open: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+type FeatureStatus = Literal["covered", "not_present"] | OpenFeature
+
+
+class Family(_SourceModel):
+  name: _Name
+  features: dict[str, _Name] = Field(min_length=1)
+
+
+class FamiliesFile(_SourceModel):
+  families: dict[str, Family] = Field(default_factory=dict[str, Family])
+
+
 class ApplicationFile(_SourceModel):
   manufacturer: _Manufacturer
   application_number: _ApplicationNumber
@@ -129,6 +146,11 @@ class ApplicationFile(_SourceModel):
     default_factory=dict[_Version, dict[BuildHash, BuildCompatibility]]
   )
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
+  derived_activation: bool = False
+  family: str | None = None
+  coverage: dict[_Version, dict[str, FeatureStatus]] = Field(
+    default_factory=dict[_Version, dict[str, FeatureStatus]]
+  )
 
 
 class When(_SourceModel):

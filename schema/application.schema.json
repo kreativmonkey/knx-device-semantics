@@ -127,6 +127,20 @@
       "title": "Condition",
       "type": "object"
     },
+    "FeatureStatus": {
+      "anyOf": [
+        {
+          "enum": [
+            "covered",
+            "not_present"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/OpenFeature"
+        }
+      ]
+    },
     "ModuleInclude": {
       "additionalProperties": false,
       "properties": {
@@ -280,6 +294,22 @@
           ],
           "default": null,
           "title": "Source"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
         }
       },
       "required": [
@@ -288,6 +318,21 @@
         "addressing"
       ],
       "title": "ModuleInclude",
+      "type": "object"
+    },
+    "OpenFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "minLength": 1,
+          "title": "Open",
+          "type": "string"
+        }
+      },
+      "required": [
+        "open"
+      ],
+      "title": "OpenFeature",
       "type": "object"
     },
     "Verification": {
@@ -376,6 +421,36 @@
       },
       "title": "Includes",
       "type": "array"
+    },
+    "derived_activation": {
+      "default": false,
+      "title": "Derived Activation",
+      "type": "boolean"
+    },
+    "family": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Family"
+    },
+    "coverage": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/FeatureStatus"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Coverage",
+      "type": "object"
     }
   },
   "required": [

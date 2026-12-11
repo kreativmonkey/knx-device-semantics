@@ -1,14 +1,16 @@
 from collections.abc import Iterable
+from functools import cached_property
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-type Activation = (
+type _Predicate = (
   bool
   | tuple[Literal["in", "not_in"], str, tuple[int, ...]]
   | tuple[Literal["at_least", "below"], str, int]
-  | tuple[Literal["all", "any"], tuple[Activation, ...]]
 )
+type Activation = _Predicate | tuple[Literal["all", "any"], tuple[Activation, ...]]
+type _Node = _Predicate | tuple[Literal["all", "any"], tuple[int, ...]]
 
 
 def combine(operator: Literal["all", "any"], conditions: Iterable[Activation]) -> Activation:
@@ -50,26 +52,57 @@ def negate(condition: Activation) -> Activation:
 class ActivationTable(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
-  expressions: list[Activation]
+  expressions: list[_Node]
   refs: dict[str, int]
 
   @model_validator(mode="after")
   def check_indexes(self) -> Self:
+    for index, node in enumerate(self.expressions):
+      if (
+        isinstance(node, tuple)
+        and len(node) == 2
+        and any(not 0 <= child < index for child in node[1])
+      ):
+        raise ValueError("Invalid activation operand index")
     if any(not 0 <= index < len(self.expressions) for index in self.refs.values()):
       raise ValueError("Invalid activation expression index")
     return self
 
   def for_ref(self, ref: str) -> Activation:
     index = self.refs.get(ref)
-    return False if index is None else self.expressions[index]
+    return False if index is None else self._decoded[index]
+
+  @cached_property
+  def _decoded(self) -> list[Activation]:
+    result: list[Activation] = []
+    for node in self.expressions:
+      if isinstance(node, tuple) and len(node) == 2:
+        result.append((node[0], tuple(result[index] for index in node[1])))
+      else:
+        result.append(node)
+    return result
 
   @classmethod
   def from_refs(cls, refs: dict[str, Activation]) -> Self:
-    conditions = sorted(set(refs.values()) - {False}, key=repr)
-    indexes = {condition: index for index, condition in enumerate(conditions)}
+    expressions: list[_Node] = []
+    indexes: dict[Activation, int] = {}
+
+    def intern(condition: Activation) -> int:
+      if condition in indexes:
+        return indexes[condition]
+      node: _Node = (
+        (condition[0], tuple(intern(term) for term in condition[1]))
+        if isinstance(condition, tuple) and len(condition) == 2
+        else condition
+      )
+      index = len(expressions)
+      indexes[condition] = index
+      expressions.append(node)
+      return index
+
     return cls(
-      expressions=conditions,
+      expressions=expressions,
       refs={
-        ref: indexes[condition] for ref, condition in sorted(refs.items()) if condition is not False
+        ref: intern(condition) for ref, condition in sorted(refs.items()) if condition is not False
       },
     )

@@ -3,10 +3,20 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from kds.activation import ActivationTable
 from kds.expand import expand_application
-from kds.model import Block, BuildHash, ExtensionsFile, LibraryProfilesFile, Profile
+from kds.model import (
+  Block,
+  BuildHash,
+  ExtensionsFile,
+  FamiliesFile,
+  FeatureStatus,
+  LibraryProfilesFile,
+  Profile,
+)
 from kds.repo import Finding, load_repo
 from kds.validate import validate_repo
+from kds.validate.rules_profiles import block_activation
 from kds.vocab import StandardVocabulary
 
 
@@ -28,13 +38,17 @@ class BundleApplication(_BundleModel):
   name: str
   blocks: list[Block]
   profiles: list[Profile]
+  activation: ActivationTable | None = None
+  family: str | None = None
+  coverage: dict[str, FeatureStatus] | None = None
 
 
 class Bundle(_BundleModel):
-  bundle_version: Literal["1.1.0"]
+  bundle_version: Literal["1.2.0"]
   data_version: Annotated[str, StringConstraints(pattern=r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$")]
   vocabulary: BundleVocabulary
   library: LibraryProfilesFile
+  families: FamiliesFile
   applications: list[BundleApplication]
 
 
@@ -56,29 +70,39 @@ def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
       continue
     for version in entry.application.versions:
       expanded = expand_application(repo, entry, version)
+      fp = entry.fingerprints[version]
+      conditions = {
+        block.id: condition
+        for block in expanded.blocks
+        if (condition := block_activation(block, fp)) is not None
+      }
       applications.append(
         BundleApplication(
           manufacturer=entry.application.manufacturer,
           application_number=entry.application.application_number,
           version=version,
-          hash=entry.fingerprints[version].hash,
+          hash=fp.hash,
           compatible_build_hashes=sorted(
             entry.application.compatible_build_hashes.get(version, {})
           ),
           name=entry.application.name,
           blocks=expanded.blocks,
           profiles=expanded.profiles,
+          activation=ActivationTable.from_refs(conditions) if fp.activation is not None else None,
+          family=entry.application.family,
+          coverage=entry.application.coverage.get(version),
         )
       )
   applications.sort(key=lambda item: (item.manufacturer, item.application_number, item.version))
   bundle = Bundle(
-    bundle_version="1.1.0",
+    bundle_version="1.2.0",
     data_version=data_version,
     vocabulary=BundleVocabulary(
       standard=StandardVocabulary.model_validate(repo.vocab.standard),
       extensions=ExtensionsFile.model_validate(repo.vocab.extensions),
     ),
     library=repo.library,
+    families=repo.families,
     applications=applications,
   )
   return bundle.model_dump(mode="json", by_alias=True)
