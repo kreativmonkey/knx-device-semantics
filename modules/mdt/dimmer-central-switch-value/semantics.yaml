@@ -1,0 +1,14 @@
+# Normal and timed dimming can use separate ETS refs for the same object number.
+# On/Off feedback follows the ref's ETS function even where ETS declares
+# DPT 1.011 or gives only the 1-bit size.
+verification: inferred
+blocks:
+  - id: absolute
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    datapoints:
+      - com_object: $absolute
+        role: DR-14
+      - com_object: $switch
+        role: DR-1

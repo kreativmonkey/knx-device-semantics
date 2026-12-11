@@ -1,0 +1,93 @@
+# Normal and timed dimming can use separate ETS refs for the same object number.
+# On/Off feedback follows the ref's ETS function even where ETS declares
+# DPT 1.011 or gives only the 1-bit size.
+verification: inferred
+blocks:
+  - id: absolute
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [0]
+    datapoints:
+      - com_object: $absolute
+        role: DR-14
+      - com_object: $relative
+        role: DR-3
+  - id: absolute-branch-2
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [2]
+    datapoints:
+      - com_object: $absolute
+        role: DR-14
+      - com_object: $relative
+        role: DR-3
+  - id: absolute-2
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-2
+          in: [1]
+        - param: $selector-3
+          in: [1, 3, 255]
+    datapoints:
+      - com_object: $absolute-2
+        role: DR-14
+      - com_object: $relative-2
+        role: DR-3
+  - id: switch
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+    datapoints:
+      - com_object: $switch
+        role: DR-1
+      - com_object: $switch-status
+        role: DR-2
+  - id: staircase
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-4
+          in: [1]
+    datapoints:
+      - com_object: $staircase
+        role: DR-1
+  - id: brightness-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: $channel
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $selector-1
+          in: [3]
+        - param: $selector-5
+          in: [2, 3]
+    datapoints:
+      - com_object: $brightness-status
+        role: DR-4
