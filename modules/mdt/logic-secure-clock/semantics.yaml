@@ -1,0 +1,86 @@
+verification: inferred
+blocks:
+  - id: receive-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-6_R-8, in: [1]}
+        - {param: P-68_R-10, in: [2]}
+    datapoints:
+      - {com_object: O-6_R-25, role: XDR-ClockTime}
+  - id: receive-date
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-6_R-8, in: [1]}
+        - {param: P-68_R-10, in: [2]}
+    datapoints:
+      - {com_object: O-7_R-10, role: XDR-ClockDate}
+  - id: receive-datetime
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-6_R-8, in: [1]}
+        - {param: P-68_R-10, in: [1]}
+    datapoints:
+      - {com_object: O-8_R-11, role: XDR-ClockDateTime}
+  - id: dawn
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-44_R-928, in: [1, 2]}
+    datapoints:
+      - {com_object: O-26_R-3, role: XDR-SolarEventPulse}
+  - id: sunrise
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-40_R-930, in: [1, 2]}
+    datapoints:
+      - {com_object: O-27_R-4, role: XDR-SolarEventPulse}
+  - id: sunset
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-42_R-932, in: [1, 2]}
+    datapoints:
+      - {com_object: O-28_R-18, role: XDR-SolarEventPulse}
+  - id: dusk
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-76_R-934, in: [1, 2]}
+    datapoints:
+      - {com_object: O-29_R-19, role: XDR-SolarEventPulse}
+  - id: day-night-normal
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-78_R-290, in: [1]}
+    datapoints:
+      - {com_object: O-30_R-27, role: XDR-DayNightState}
+  - id: day-night-inverted
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-78_R-290, in: [2]}
+    datapoints:
+      - {com_object: O-30_R-26, role: XDR-DayNightState}
+  - id: summer-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-8_R-11, in: [1, 2]}
+        - {param: P-54_R-12, in: [1, 2]}
+    datapoints:
+      - {com_object: O-12_R-17, role: XDR-DaylightSavingState}

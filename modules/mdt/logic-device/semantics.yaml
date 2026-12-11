@@ -1,0 +1,10 @@
+verification: inferred
+blocks:
+  - id: heartbeat
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-1_R-1, in: [1, 2, 5, 10, 20, 30, 60, 120, 180, 360, 720, 1440]}
+    datapoints:
+      - {com_object: O-254_R-3, role: XDR-DeviceHeartbeat}

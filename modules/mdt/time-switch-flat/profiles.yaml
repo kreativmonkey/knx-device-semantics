@@ -1,0 +1,38 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch on a schedule for channel {n}
+    scope: {module: mdt/time-switch-flat, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: $mode, value: 0}
+      - {param: $value-kind, value: 0}
+    provides: [switch]
+    verification: inferred
+  - id: dimming
+    implements: input.light-dim
+    title: Switch and dim on a schedule for channel {n}
+    scope: {module: mdt/time-switch-flat, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: $mode, value: 1}
+    provides: [dimming]
+    verification: inferred
+  - id: shutter
+    implements: input.blind
+    title: Move and stop a shutter on a schedule for channel {n}
+    scope: {module: mdt/time-switch-flat, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: $mode, value: 2}
+    provides: [shutter]
+    verification: inferred
+  - id: scene
+    implements: schedule.scene
+    title: Send a scene on a schedule for channel {n}
+    scope: {module: mdt/time-switch-flat, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: $mode, value: 3}
+    provides: [scene]
+    verification: inferred

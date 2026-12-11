@@ -1,0 +1,84 @@
+verification: inferred
+blocks:
+  - id: receive-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [1]}
+    datapoints:
+      - {com_object: O-148_R-19, role: XDR-ClockTime}
+  - id: receive-date
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [1]}
+    datapoints:
+      - {com_object: O-149_R-20, role: XDR-ClockDate}
+  - id: receive-datetime
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [1]}
+    datapoints:
+      - {com_object: O-150_R-21, role: XDR-ClockDateTime}
+  - id: send-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [2]}
+    datapoints:
+      - {com_object: O-148_R-16, role: XDR-ClockTime}
+  - id: send-date
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [2]}
+    datapoints:
+      - {com_object: O-149_R-17, role: XDR-ClockDate}
+  - id: send-datetime
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [2]}
+    datapoints:
+      - {com_object: O-150_R-18, role: XDR-ClockDateTime}
+  - id: fallback-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [3]}
+    datapoints:
+      - {com_object: O-148_R-39, role: XDR-ClockTime}
+  - id: fallback-date
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [3]}
+    datapoints:
+      - {com_object: O-149_R-40, role: XDR-ClockDate}
+  - id: fallback-datetime
+    block: XFB-BusClock
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-3_R-32, in: [3]}
+    datapoints:
+      - {com_object: O-150_R-42, role: XDR-ClockDateTime}
+  - id: sunrise-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    datapoints:
+      - {com_object: O-153_R-12, role: XDR-SolarEventTime}
+  - id: sunset-time
+    block: XFB-BusClock
+    function_types: [FT-0]
+    datapoints:
+      - {com_object: O-154_R-13, role: XDR-SolarEventTime}

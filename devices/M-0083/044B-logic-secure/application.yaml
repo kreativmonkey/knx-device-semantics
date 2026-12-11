@@ -1,0 +1,106 @@
+manufacturer: M-0083
+application_number: "044B"
+name: Secure logic and device supervision controller
+variant: logic-secure
+versions:
+  - "10"
+includes:
+  - module: mdt/logic-secure-device
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/logic-secure-clock
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/logic-secure-device-monitor
+    instances: "1..10"
+    addressing: module_def
+    module_def: MD-2_M-2_MI-{n}
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+    instance_count_param: P-124_R-943
+    alias: mdt/logic-monitor-group-1
+  - module: mdt/logic-secure-device-monitor
+    instances: "1..10"
+    addressing: module_def
+    module_def: MD-2_M-3_MI-{n}
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+    instance_count_param: P-125_R-971
+    alias: mdt/logic-monitor-group-2
+  - module: mdt/logic-secure-device-monitor
+    instances: "1..10"
+    addressing: module_def
+    module_def: MD-2_M-4_MI-{n}
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+    instance_count_param: P-126_R-972
+    alias: mdt/logic-monitor-group-3
+  - module: mdt/logic-secure-device-monitor
+    instances: "1..10"
+    addressing: module_def
+    module_def: MD-2_M-5_MI-{n}
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+    instance_count_param: P-127_R-973
+    alias: mdt/logic-monitor-group-4
+  - module: mdt/logic-secure-device-monitor
+    instances: "1..10"
+    addressing: module_def
+    module_def: MD-2_M-6_MI-{n}
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+    instance_count_param: P-128_R-974
+    alias: mdt/logic-monitor-group-5
+  - module: mdt/logic-secure-device-monitor
+    instances: "1..10"
+    addressing: module_def
+    module_def: MD-2_M-7_MI-{n}
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+    instance_count_param: P-129_R-975
+    alias: mdt/logic-monitor-group-6
+  - module: mdt/device-monitor-group
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      operation:
+        - O-536_R-37
+        - O-537_R-38
+        - O-538_R-39
+        - O-539_R-40
+        - O-540_R-41
+        - O-547_R-42
+      alarm:
+        - O-536_R-31
+        - O-537_R-32
+        - O-538_R-33
+        - O-539_R-34
+        - O-540_R-35
+        - O-547_R-36
+    parameter_bindings:
+      enabled: P-104_R-416
+      polarity: P-105_R-448
+  - module: mdt/device-monitor-group-switch
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      switch:
+        - O-541_R-43
+        - O-542_R-44
+        - O-543_R-45
+        - O-544_R-46
+        - O-545_R-47
+    parameter_bindings:
+      enabled: P-104_R-416
+      switch-enabled: P-121_R-938
+  - module: mdt/logic-timing
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_count_param: P-46_R-1008
