@@ -81,18 +81,21 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     assert not all(_matches(c, defaults) for c in hidden["prerequisites"])
     if has_enable:
       assert not all(_matches(c, {count: 4, enable: 0}) for c in hidden["prerequisites"])
-    for current in (4, 10):
-      assert all(_matches(c, {count: current, enable: 1}) for c in hidden["prerequisites"])
     local = {setting["param"]: setting["value"] for setting in hidden["set"]}
     assert expected.isdisjoint(local)
-    blocks = [b for b in _active(app, local) if b["id"] in hidden["provides"]]
-    assert {b["id"] for b in blocks} == set(hidden["provides"])
-    assert {
-      point["com_object"]
-      for b in blocks
-      for point in b["datapoints"]
-      if point["role"] == "XDR-RawButton"
-    } == {input_ko}
+    provided = set(hidden["provides"])
+    assert provided.isdisjoint(b["id"] for b in _active(app, defaults | local))
+    for current in (4, 10):
+      state = {count: current, enable: 1}
+      assert all(_matches(c, state) for c in hidden["prerequisites"])
+      blocks = [b for b in _active(app, state | local) if b["id"] in provided]
+      assert {b["id"] for b in blocks} == provided
+      assert {
+        point["com_object"]
+        for b in blocks
+        for point in b["datapoints"]
+        if point["role"] == "XDR-RawButton"
+      } == {input_ko}
 
   switches = [("0011", "12", 6), ("00C0", "41", 24), ("0211", "31", 6), ("0317", "30", 12)]
   blinds = [("0029", "38", 4), ("0128", "43", 8)]
