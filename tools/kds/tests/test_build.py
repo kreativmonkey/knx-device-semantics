@@ -1,0 +1,86 @@
+import json
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from kds.build import build_bundle
+from kds.cli import main
+from kds.scaffold import scaffold
+from kds.source import read_application
+
+_ROOT = Path(__file__).parents[3]
+_MASTER = Path(__file__).parent / "fixtures/knx_master_min.xml"
+
+
+def test_bundle_matches_schema(
+  tmp_path: Path, application_xml: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  monkeypatch.chdir(tmp_path)
+  app_dir = scaffold(read_application(application_xml), tmp_path, "example")
+  assert main(["vocab", "update", str(_MASTER)]) == 0
+  with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
+    file.write(
+      'includes: [{module: example/button, instances: "1..2", addressing: name_template}]\n'
+    )
+  module = tmp_path / "modules/example/button"
+  module.mkdir(parents=True)
+  (module / "module.yaml").write_text(
+    "id: example/button\nname: Template button\n", encoding="utf-8"
+  )
+  (module / "semantics.yaml").write_text(
+    "verification: documentation\nsource: https://example.com/manual\nblocks:\n"
+    "  - id: button-{n}\n    block: FB-Example\n    channel: CH-BTN\n"
+    '    datapoints: [{com_object: "name:BTN_{n}In1", role: DR-1}]\n'
+    "    when: {all: [{param: P-1_R-1, in: [1]}]}\n"
+    "    parameters: [{property: PID-999-1, param: P-1_R-1, map: {1: 20}}]\n",
+    encoding="utf-8",
+  )
+  assert main(["build", "--data-version", "2026.12.10"]) == 0
+  document = json.loads((tmp_path / "dist/knx-device-semantics.json").read_text(encoding="utf-8"))
+  schema = json.loads((_ROOT / "schema/bundle.schema.json").read_text(encoding="utf-8"))
+  Draft202012Validator.check_schema(schema)
+  Draft202012Validator(schema).validate(document)  # pyright: ignore[reportUnknownMemberType]
+  assert document["bundle_version"] == "1.0.0"
+  assert document["data_version"] == "2026.12.10"
+  assert len(document["vocabulary"]["standard"]["datapoint_roles"]) == 3
+  application = document["applications"][0]
+  assert (
+    application["manufacturer"],
+    application["application_number"],
+    application["version"],
+  ) == (
+    "M-FFFF",
+    "0001",
+    "10",
+  )
+  first, second = application["blocks"]
+  assert first["id"] == "example/button#1/button-1"
+  assert first["source"] == "https://example.com/manual"
+  assert first["datapoints"][0]["com_object"] == "O-11_R-1"
+  assert second["datapoints"][0]["com_object"] == "O-12_R-1"
+  assert first["when"]["all"][0]["in"] == [1]
+  assert first["parameters"][0]["map"] == {"1": 20}
+
+
+def test_build_refuses_invalid_repo(
+  tmp_path: Path, application_xml: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  monkeypatch.chdir(tmp_path)
+  directory = scaffold(read_application(application_xml), tmp_path, "example")
+  (directory / "fingerprints/10.json.gz").unlink()
+  with pytest.raises(ValueError, match="R03"):
+    build_bundle(tmp_path, "2026.12.10")
+  assert main(["build"]) == 1
+  assert not (tmp_path / "dist").exists()
+
+
+def test_bundle_deterministic(tmp_path: Path, application_xml: Path) -> None:
+  scaffold(read_application(application_xml), tmp_path, "example")
+  args = ["build", "--root", str(tmp_path), "--data-version", "2026.12.10"]
+  assert main(args) == 0
+  path = tmp_path / "dist/knx-device-semantics.json"
+  first = path.read_bytes()
+  assert main(args) == 0
+  assert path.read_bytes() == first
+  assert first.endswith(b"\n")

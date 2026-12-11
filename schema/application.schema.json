@@ -1,0 +1,290 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "array"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "not_in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "integer"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "at_least"
+          ]
+        }
+      ],
+      "properties": {
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "not_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not In"
+        },
+        "at_least": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Least"
+        }
+      },
+      "required": [
+        "param"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "ModuleInclude": {
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "$ref": "#/$defs/_ModuleId"
+        },
+        "alias": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_ModuleId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "instances": {
+          "$ref": "#/$defs/_InstanceRange"
+        },
+        "addressing": {
+          "enum": [
+            "name_template",
+            "offset",
+            "module_def"
+          ],
+          "title": "Addressing",
+          "type": "string"
+        },
+        "module_def": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module Def"
+        },
+        "ko_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ko Offset"
+        },
+        "param_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Param Offset"
+        },
+        "stride": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stride"
+        },
+        "parameter_bindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Parameter Bindings",
+          "type": "object"
+        },
+        "profile_prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Profile Prerequisites",
+          "type": "array"
+        },
+        "instance_count_param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Count Param"
+        }
+      },
+      "required": [
+        "module",
+        "instances",
+        "addressing"
+      ],
+      "title": "ModuleInclude",
+      "type": "object"
+    },
+    "_ApplicationNumber": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "_InstanceRange": {
+      "pattern": "^[1-9][0-9]*\\.\\.[1-9][0-9]*$",
+      "type": "string"
+    },
+    "_Manufacturer": {
+      "pattern": "^M-[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "_ModuleId": {
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "type": "string"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Variant": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "type": "string"
+    },
+    "_Version": {
+      "pattern": "^[0-9A-F]{2}$",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "manufacturer": {
+      "$ref": "#/$defs/_Manufacturer"
+    },
+    "application_number": {
+      "$ref": "#/$defs/_ApplicationNumber"
+    },
+    "name": {
+      "$ref": "#/$defs/_Name"
+    },
+    "variant": {
+      "$ref": "#/$defs/_Variant"
+    },
+    "versions": {
+      "items": {
+        "$ref": "#/$defs/_Version"
+      },
+      "minItems": 1,
+      "title": "Versions",
+      "type": "array"
+    },
+    "includes": {
+      "items": {
+        "$ref": "#/$defs/ModuleInclude"
+      },
+      "title": "Includes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manufacturer",
+    "application_number",
+    "name",
+    "variant",
+    "versions"
+  ],
+  "title": "ApplicationFile",
+  "type": "object"
+}

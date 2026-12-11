@@ -1,0 +1,47 @@
+verification: documentation
+source: https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf
+blocks:
+  - id: light-1-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-138_R-256
+          in: [1]
+        - param: P-1010_R-376
+          in: [0]
+        - param: P-15_R-4
+          in: [0]
+    datapoints:
+      - com_object: O-0_R-90
+        role: DR-1
+  - id: light-2-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-139_R-464
+          in: [1]
+        - param: P-690_R-584
+          in: [0]
+        - param: P-15_R-4
+          in: [0]
+    datapoints:
+      - com_object: O-15_R-122
+        role: DR-1
+  - id: hvac-occupancy
+    block: XFB-PresenceSensor
+    when:
+      all:
+        - param: P-140_R-672
+          in: [1]
+        - param: P-1014_R-692
+          in: [0]
+    datapoints:
+      - com_object: O-60_R-154
+        role: XDR-Occupancy
+  - id: ambient-light
+    block: FB-Indoor.20Brightness.20Sensor
+    datapoints:
+      - com_object: O-97_R-260
+        role: XDR-Illuminance

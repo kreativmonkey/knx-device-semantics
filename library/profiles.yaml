@@ -1,0 +1,47 @@
+profile_types:
+  - id: input.push-button-raw
+    title: Forward raw button state
+    description: Exposes the current contact state so a separate device can interpret presses.
+    requires:
+      - block: XFB-RawButtonInput
+        roles: [XDR-RawButton]
+  - id: actuator.switch
+    title: Switch an output
+    description: Controls a switched output and reports its state.
+    requires:
+      - block: FB-Light.20Switching.20Actuator.20Basic
+        roles: [DR-1, DR-2]
+  - id: actuator.blind
+    title: Move and stop a blind
+    description: Controls blind movement and supports stopping or stepping the blind.
+    requires:
+      - block: FB-Sunblind.20Actuator.20Basic
+        roles: [DR-5, DR-6]
+  - id: button.short-switch-long-blind
+    title: Switch on a short press and move a blind on a hold
+    description: Interprets a raw button state as a light command or a blind command based on press duration.
+    requires:
+      - block: XFB-RawButtonInput
+        roles: [XDR-RawButton]
+      - block: FB-Light.20Switching.20Sensor.20Basic
+        roles: [DR-1]
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5, DR-6]
+  - id: sensor.occupancy
+    title: Report occupancy
+    description: Publishes the current occupancy state.
+    requires:
+      - block: XFB-PresenceSensor
+        roles: [XDR-Occupancy]
+  - id: meter.electricity-import
+    title: Report imported electricity
+    description: Publishes an imported energy register and instantaneous active power.
+    requires:
+      - block: XFB-ElectricalMeter
+        roles: [XDR-ImportedEnergy, XDR-ActivePower]
+  - id: input.light-switch
+    title: Light switch input
+    description: Configure a sensor input to send a standard binary lighting command.
+    requires:
+      - block: FB-Light.20Switching.20Sensor.20Basic
+        roles: [DR-1]

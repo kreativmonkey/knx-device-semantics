@@ -13,8 +13,8 @@
 ## Global Constraints
 
 - English everywhere: files, IDs, names, docs, commit messages, validator output. Other languages only as optional `translations` keyed by KNX language code (`de-DE`).
-- Tooling licence MIT (`LICENSE`), data licence CC0-1.0 (`LICENSE-DATA`, covers `vocab/`, `library/`, `devices/`, `modules/`). No dependency on any `xknxeditor` package (they are GPL-2.0-only).
-- Never commit manufacturer files (`.knxprod`, `.knxproj`, application XML, `knx_master.xml`) or any manufacturer text other than a short `name` (≤ 60 chars). `.gitignore` excludes `*.knxprod`, `*.knxproj`, `local/`.
+- Tooling licence MIT (`LICENSE`), data licence CC0-1.0 (`LICENSE-DATA`, covers `vocab/`, `library/`, `devices/`, `modules/`, excluding `devices/*/*/fingerprints/`). No dependency on any `xknxeditor` package (they are GPL-2.0-only).
+- Never commit manufacturer files (`.knxprod`, `.knxproj`, application XML, `knx_master.xml`) or any manufacturer text other than a short KO `name` (≤ 60 chars). `.gitignore` excludes `*.knxprod`, `*.knxproj`, `local/`.
 - IDs in YAML and fingerprints are **relative**: the application ID prefix plus `_` is stripped (`M-00FA_A-A012-55-E5F5_O-611_R-1` → `O-611_R-1`).
 - Application number and version are strings of upper-case hex as they appear in the ID (`"A012"`, `"55"`), never YAML integers. (Plan decision replacing `0xA012` in the spec's example.)
 - Extension IDs: roles `XDR-<PascalCase>`, blocks `XFB-<PascalCase>`, properties `XPID-<kebab-case>`; library profile types dotted lower-case (`button.short-switch-long-blind`).
@@ -73,8 +73,8 @@
 
 **Interfaces:**
 - Consumes: `ApplicationData`, `read_application`.
-- Produces: `make_fingerprint(app: ApplicationData) -> dict[str, Any]` with keys `format` (=1), `application_id`, `manufacturer`, `application_number`, `version`, `hash`, `channels[{id,name}]`, `module_defs[{id,name}]`, `com_objects[{id,object,number,name,dpt,size,flags,channel}]`, `parameters[{id,parameter,name,kind,values,minimum,maximum}]` — lists sorted by `id`, no `text` fields; `fingerprint_path(root: Path, app: AppId, variant: str) -> Path` = `devices/<manufacturer>/<number>-<variant>/fingerprints/<version>.json`; `write_fingerprint(app, root, variant) -> Path`; `load_fingerprint(path) -> Fingerprint` (typed wrapper with `ko_by_id`, `param_by_id`, `channel_ids`, `ko_names`).
-- CLI: `kds fingerprint <source> [--app <full id>|--all] --variant <name> [--root .]`; `--all` requires an existing `application.yaml` mapping to find the variant, otherwise errors.
+- Produces: `make_fingerprint(app: ApplicationData) -> dict[str, Any]` with the format-2 storage model in design §7.1. `fingerprint_path(root: Path, app: AppId, variant: str) -> Path` points to `devices/<manufacturer>/<number>-<variant>/fingerprints/<version>.json.gz`. `write_fingerprint(app, root, variant) -> Path` writes deterministic gzip. `load_fingerprint(path) -> Fingerprint` returns the expanded view.
+- CLI: `kds fingerprint <source> [--app <full id>|--all] --variant <name> [--root .] [--check]`; `--all` requires an existing `application.yaml` mapping to find the variant, otherwise errors.
 
 - [ ] Tests: `test_fingerprint_has_no_texts`, `test_fingerprint_sorted_and_stable` (two runs byte-identical, JSON indent 2, trailing newline), `test_fingerprint_refuses_other_hash` (Review Focus 3: existing file with hash `ABCD`, new with `EEEE` → raises `FingerprintConflict` mentioning both; `--force` overwrites).
 - [ ] Run → FAIL; implement; run → PASS; commit `feat: write ID-only fingerprints`.
@@ -99,7 +99,7 @@
   - `ApplicationFile(manufacturer, application_number, name, variant, versions: list[str], includes: list[ModuleInclude] = [])`; `ModuleInclude(module: str, instances: str  # "1..8", addressing: Literal["name_template","offset","module_def"], module_def: str | None, ko_offset: int | None, param_offset: int | None)`.
   - `Condition(param: str, in_: list[int] | None (alias "in"), not_in: list[int] | None)`; `When(all: list[Condition] | None, any: list[Condition] | None)`.
   - `Datapoint(com_object: str, role: str, name: str | None (≤60), verification: Verification | None)`; `ParamMapping(property: str, param: str, map: dict[int, int] | None)`; `Block(id, block, function_types: list[str] = [], channel: str | None, when: When | None, datapoints, parameters = [], verification | None)`; `SemanticsFile(verification: Verification, blocks: list[Block])`; `Verification = Literal["device","documentation","inferred"]`.
-  - `ProfileSetting(property: str | None, param: str | None, value: int)` (exactly one of property/param); `Profile(id, implements: str, title: str, translations = {}, scope: Scope, set: list[ProfileSetting], provides: list[str], verification)`; `Scope(channel: str | None, module: str | None, instance: int | None)`; `ProfilesFile(profiles: list[Profile])`.
+  - `ProfileSetting(property: str | None, param: str | None, value: int)` (exactly one of property/param); `Profile(id, implements: str, title: str, translations = {}, scope: Scope, set: list[ProfileSetting], provides: list[str], verification)`; `Scope(channel: str | None, module: str | None, instance: int | None, application: Literal[True] | None)`; `ProfilesFile(profiles: list[Profile])`.
   - `ExtensionRole(id, name, description, dpt: list[str], rationale, standard_candidate: str | None, translations = {})`; `ExtensionBlock(id, name, description, roles: list[str], rationale, standard_candidate, translations)`; `ExtensionProperty(id, name, description, rationale, standard_candidate, translations)`; `ExtensionsFile(roles, blocks, properties)`.
   - `LibraryProfileType(id, title, description, translations, requires: list[RequiredBlock])`; `RequiredBlock(block: str, roles: list[str])`; `LibraryProfilesFile(profile_types)`.
   - `ModuleFile(id: str  # "openknx/virtual-button", name, ko_template_vars: list[str] = ["n"])`; module `semantics.yaml`/`profiles.yaml` reuse `SemanticsFile`/`ProfilesFile`, IDs may contain `{n}`.
@@ -115,7 +115,7 @@
 **Interfaces:**
 - Consumes: `Repo`, `Fingerprint`.
 - Produces: `expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApplication` with `blocks: list[ExpandedBlock]` (all IDs concrete, block `id` prefixed `<module-id>#<n>/` for module blocks) and `profiles: list[ExpandedProfile]`, plus `findings: list[Finding]`.
-- Name-template addressing: in module files `com_object` may be `name:BTN_{n}In1`; resolution finds the KO whose fingerprint `name` equals the rendered template; if several refs of the same object match, take the one listed in the module file's optional `ref` suffix, else the first by `id` and emit warning R16w. Offset addressing: `O-{n}` arithmetic = `number + ko_offset + (n-1)*stride` with `stride` declared in `ModuleInclude` (add field `stride: int | None`).
+- Name-template addressing: in module files `com_object` may be `name:BTN_{n}In1`; resolution finds the KO whose fingerprint `name` equals the rendered template; if several refs of the same object match, take the one listed in the module file's optional `ref` suffix, else the first by `id` and emit an R16 warning. Offset addressing: `O-{n}` arithmetic = `number + ko_offset + (n-1)*stride` with `stride` declared in `ModuleInclude` (add field `stride: int | None`).
 
 - [ ] Tests: `test_name_template_expands_all_instances` (fixture BTN_1/BTN_2), `test_template_missing_instance_is_error` (Review Focus 4: instances `1..3`, only 2 exist → R16 naming instance 3), `test_offset_addressing`. Run → FAIL; implement; PASS; commit `feat: expand module instances`.
 
@@ -130,21 +130,24 @@
 | Rule | Check |
 |---|---|
 | R01 | file parses and matches its schema |
-| R02 | every channel / KO / parameter / ModuleDef ID exists in the fingerprint of every covered version |
-| R03 | every listed version has a fingerprint; no fingerprint without listed version |
+| R02 | every referenced channel, KO, parameter or module instance exists in each covered fingerprint |
+| R03 | listed versions match the fingerprints and the application path matches its manufacturer, application number and variant |
 | R04 | every block / role / FunctionType / property ID exists in the vocabulary |
-| R05 | KO DPT main number ∈ main numbers of `dpts_for_role` (warning when KO has no DPT) |
+| R05 | KO DPT main number ∈ main numbers of `dpts_for_role`. Missing DPTs and mismatching explicit subtypes warn. |
 | R06 | `map` keys and profile `set` values allowed by the parameter (enum values or min..max) |
 | R07 | local ids unique per file; `provides` and `when.param` reference existing items |
 | R08 | with a profile's `set` applied, every provided block's `when` is satisfied |
 | R09 | `implements` names a library profile type; provided blocks cover its `requires` (block + roles) |
-| R10 | every extension and library entry is used by at least one device or module |
+| R10 | each extension and profile type is used by a real device or module |
 | R11 | extension IDs follow the prefix rules; IDs/names contain no manufacturer ID or application `name` |
 | R12 | near-duplicates: roles with overlapping DPT and `difflib` name ratio ≥ 0.8; blocks with identical role sets (warning) |
 | R13 | English `title`/`name`/`description` present; translation keys are language codes |
 | R14 | `name` ≤ 60 chars; no other free-text fields (schema `extra="forbid"` + check) |
 | R15 | fingerprint hash conflict for a version |
-| R16 | module template/offset resolves for every declared instance |
+| R16 | each declared module instance resolves. Reference ambiguity with a deterministic fallback warns. |
+| R17 | every provided block belongs to the profile's channel, module instance, or application |
+| R18 | extension blocks use only their declared roles |
+| R19 | documentation verification has an HTTP(S) source URL |
 
 - [ ] Tests: for each rule one passing and one failing case built in `tmp_path` from the Task 2 fixture fingerprint (helper `make_repo(tmp_path, **files)` in `tests/validate/conftest.py`). Run → FAIL; implement; PASS; commit `feat: validator with numbered rules`.
 
@@ -154,7 +157,7 @@
 
 **Interfaces:**
 - Consumes: `read_application`, `write_fingerprint`, ruamel round-trip.
-- Produces: `scaffold(app: ApplicationData, root: Path, variant: str, channels: list[str] | None = None) -> Path` — writes fingerprint, creates/extends `application.yaml` (adds the version), creates `semantics.yaml` with one commented-out block stub per channel listing its KOs as `# - com_object: O-10_R-1  # <number> <name> | <text> | <dpt>` and `profiles.yaml` (`profiles: []`). Comments may hold texts (local help); the validator ignores comments, but the contribution rules (Task 11) tell contributors to delete unused comment lines before committing; `--channel` limits output (needed for 8 000-KO OpenKNX apps).
+- Produces: `scaffold(app: ApplicationData, root: Path, variant: str, channels: list[str] | None = None) -> Path` — writes the fingerprint, creates or extends `application.yaml`, and creates `semantics.yaml` with a commented block stub per channel and `profiles.yaml` with `profiles: []`. A KO comment holds its relative ID, number, short name and DPT. Full texts go to ignored `local/scaffold/<app-id>.txt`. `--channel` limits YAML stubs.
 - CLI: `kds scaffold <source> --app <full id> --variant <name> [--channel CH-BTN ...]`.
 
 - [ ] Tests: `test_scaffold_creates_files`, `test_scaffold_keeps_filled_entries` (Review Focus 5), `test_scaffold_falls_back_to_default_language` (Review Focus 2), `test_scaffold_channel_filter`. Run → FAIL; implement; PASS; commit `feat: scaffold device entries`.
@@ -177,15 +180,15 @@
 
 ### Task 11: Contribution docs and worked example
 
-**Files:** Complete `AGENTS.md`; create `CONTRIBUTING.md`, `README.md`, `examples/M-FFFF/0001-example/` (application, semantics, profiles, fingerprint built from the Task 2 fixture), `vocab/extensions.yaml` + `library/profiles.yaml` entries the example needs (the example counts as a user for R10); Test `tools/kds/tests/test_examples.py`
+**Files:** Complete `AGENTS.md`; create `CONTRIBUTING.md`, `README.md`, `examples/M-FFFF/0001-example/` (application, semantics, profiles and a fictional fingerprint). Use real catalog extensions and profile types in the example. Test `tools/kds/tests/test_examples.py`.
 
-- [ ] `AGENTS.md` sections: purpose (one paragraph), golden rules (Global Constraints restated as rules), the decision order for vocabulary (standard → existing library → new extension with rationale), the R01–R16 table, the exact command sequence for adding a device (`kds vocab update` if needed → `kds scaffold` → fill → delete comment lines → `kds validate` → `kds build`), how to add a firmware version (`kds fingerprint` + `kds diff`), module/instance addressing with the OpenKNX virtual-button as the example, verification levels and when to use each, what never to commit.
+- [ ] `AGENTS.md` sections: purpose (one paragraph), golden rules (Global Constraints restated as rules), the decision order for vocabulary (standard → existing library → new extension with rationale), the R01–R19 table, the exact command sequence for adding a device (`kds vocab update` when `knx_master.xml` changes → `kds scaffold` → fill → delete comment lines → `kds validate` → `kds build`), how to add a firmware version (`kds fingerprint` + `kds diff`), module/instance addressing with the OpenKNX virtual-button as the example, verification levels and when to use each, what never to commit.
 - [ ] `CONTRIBUTING.md`: the same workflow for humans with a short walkthrough of the example; `README.md`: what it is, consumer usage of the bundle, licences.
 - [ ] Test `test_examples_validate_clean`: `validate(examples root)` → no errors. `validate` must treat `examples/` like `devices/`. Commit `docs: contribution rules and worked example`.
 
 ### Task 12: Vocabulary and fingerprints for the owner's devices
 
-**Files:** `vocab/standard.yaml`; for every application in spec §9: `devices/<M>/<number>-<variant>/application.yaml` + `fingerprints/<version>.json` (scaffold with `--channel` filters to avoid giant stubs for OpenKNX; semantics/profiles may stay empty for now).
+**Files:** `vocab/standard.yaml`; for every application in spec §9: `devices/<M>/<number>-<variant>/application.yaml` + `fingerprints/<version>.json.gz` (scaffold with `--channel` filters to avoid giant stubs for OpenKNX; semantics/profiles may stay empty for now).
 
 - [ ] Run `uv run kds vocab update <owner knxprod>`; `uv run kds scaffold <owner knxprod> --app <id> --variant <variant>` per application. Variants: `raumcontroller`, `sensor-wire-pm-logic-button-bi`, `logic`, `meter` (v03 and v10 in one dir if their structure allows, else `meter-beta`), Intesis `paacknx1i`, MDT: `switch-6f-power`, `switch-24f-blind-12f`, `switch-6f-power-v2` (A0211), `switch-12f-current`, `blind-4f`, `blind-8f-travel`, `presence-mr16`, `motion-ts55`, `motion-55`, `glass-button-ii-smart`, `ip-interface-router`, `ip-interface-secure`; M-0085 `smart-touch-3g`, `button-lcd-55`; M-0008 `dali-gateway-colour-2f`; M-009E `motion-2ch`; M-015B `comfoconnect`.
 - [ ] `just validate` clean (empty semantics are valid); commit `data: fingerprints for initial devices`.

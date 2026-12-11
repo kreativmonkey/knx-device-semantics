@@ -1,0 +1,1746 @@
+datapoint_roles:
+  - id: DR-1
+    number: 1
+    name: SwitchOnOff
+  - id: DR-2
+    number: 2
+    name: InfoOnOff
+  - id: DR-3
+    number: 3
+    name: DimmingControl
+  - id: DR-4
+    number: 4
+    name: InfoDimmingValue
+  - id: DR-5
+    number: 5
+    name: MoveUpDown
+  - id: DR-6
+    number: 6
+    name: StopStepUpDown
+  - id: DR-7
+    number: 7
+    name: WindAlarm
+  - id: DR-8
+    number: 8
+    name: RainAlarm
+  - id: DR-9
+    number: 9
+    name: TempRoom
+  - id: DR-10
+    number: 10
+    name: TempRoomSetpoint
+  - id: DR-11
+    number: 11
+    name: ValvePosition
+  - id: DR-12
+    number: 12
+    name: HVACMode
+  - id: DR-13
+    number: 13
+    name: WindowStatus
+  - id: DR-14
+    number: 14
+    name: DimmingValue
+  - id: DR-15
+    number: 15
+    name: CurrentAbsolutePositionBlindsPercentage
+  - id: DR-16
+    number: 16
+    name: CurrentAbsolutePositionSlatPercentage
+  - id: DR-17
+    number: 17
+    name: ValveSwitch
+function_types:
+  - id: FT-0
+    number: 0
+    text: custom
+    status:
+    function_points: []
+  - id: FT-1
+    number: 1
+    text: switchable light
+    status:
+    function_points:
+      - id: FP-1_DR-1
+        text: switching
+        role: DR-1
+        dpt: DPST-1-1
+        characteristics: central
+      - id: FP-1_DR-2
+        text: status
+        role: DR-2
+        dpt: DPST-1-1
+        characteristics:
+  - id: FT-2
+    number: 2
+    text: dimmable light
+    status: deprecated
+    function_points:
+      - id: FP-2_DR-1
+        text: switching
+        role: DR-1
+        dpt: DPST-1-1
+        characteristics: central
+      - id: FP-2_DR-3
+        text: dimming
+        role: DR-3
+        dpt: DPST-3-7
+        characteristics: central
+      - id: FP-2_DR-4
+        text: value
+        role: DR-4
+        dpt: DPST-5-1
+        characteristics: central
+      - id: FP-2_DR-2
+        text: status
+        role: DR-2
+        dpt: DPST-1-1
+        characteristics:
+  - id: FT-3
+    number: 3
+    text: sun protection
+    status: deprecated
+    function_points:
+      - id: FP-3_DR-5
+        text: movement
+        role: DR-5
+        dpt: DPST-1-8
+        characteristics: central
+      - id: FP-3_DR-6
+        text: step/stop
+        role: DR-6
+        dpt: DPST-1-7
+        characteristics: central
+      - id: FP-3_DR-7
+        text: wind alert
+        role: DR-7
+        dpt: DPST-1-5
+        characteristics: shared
+      - id: FP-3_DR-8
+        text: rain alert
+        role: DR-8
+        dpt: DPST-1-5
+        characteristics: shared
+  - id: FT-4
+    number: 4
+    text: heating radiator
+    status: deprecated
+    function_points:
+      - id: FP-4_DR-9
+        text: current temperature
+        role: DR-9
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-4_DR-10
+        text: setpoint temperature
+        role: DR-10
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-4_DR-11
+        text: variable
+        role: DR-11
+        dpt: DPST-5-1
+        characteristics:
+      - id: FP-4_DR-12
+        text: operation mode
+        role: DR-12
+        dpt: DPST-20-102
+        characteristics: central
+      - id: FP-4_DR-13
+        text: window contact
+        role: DR-13
+        dpt: DPST-1-19
+        characteristics:
+  - id: FT-5
+    number: 5
+    text: heating floor
+    status: deprecated
+    function_points:
+      - id: FP-5_DR-9
+        text: current temperature
+        role: DR-9
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-5_DR-10
+        text: setpoint temperature
+        role: DR-10
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-5_DR-11
+        text: variable
+        role: DR-11
+        dpt: DPST-5-1
+        characteristics:
+      - id: FP-5_DR-12
+        text: operation mode
+        role: DR-12
+        dpt: DPST-20-102
+        characteristics: central
+      - id: FP-5_DR-13
+        text: window contact
+        role: DR-13
+        dpt: DPST-1-19
+        characteristics:
+  - id: FT-6
+    number: 6
+    text: dimmable light
+    status:
+    function_points:
+      - id: FP-6_DR-1
+        text: switching
+        role: DR-1
+        dpt: DPST-1-1
+        characteristics: central
+      - id: FP-6_DR-3
+        text: dimming
+        role: DR-3
+        dpt: DPST-3-7
+        characteristics: central
+      - id: FP-6_DR-14
+        text: value
+        role: DR-14
+        dpt: DPST-5-1
+        characteristics: central
+      - id: FP-6_DR-2
+        text: status
+        role: DR-2
+        dpt: DPST-1-1
+        characteristics:
+      - id: FP-6_DR-4
+        text: dimming value
+        role: DR-4
+        dpt: DPST-5-1
+        characteristics:
+  - id: FT-7
+    number: 7
+    text: sun protection
+    status:
+    function_points:
+      - id: FP-7_DR-5
+        text: movement
+        role: DR-5
+        dpt: DPST-1-8
+        characteristics: central
+      - id: FP-7_DR-6
+        text: step/stop
+        role: DR-6
+        dpt: DPST-1-7
+        characteristics: central
+      - id: FP-7_DR-7
+        text: wind alert
+        role: DR-7
+        dpt: DPST-1-5
+        characteristics: shared
+      - id: FP-7_DR-8
+        text: rain alert
+        role: DR-8
+        dpt: DPST-1-5
+        characteristics: shared
+      - id: FP-7_DR-15
+        text: blinds position
+        role: DR-15
+        dpt: DPST-5-1
+        characteristics:
+      - id: FP-7_DR-16
+        text: slat position
+        role: DR-16
+        dpt: DPST-5-1
+        characteristics:
+  - id: FT-8
+    number: 8
+    text: heating (switching variable)
+    status:
+    function_points:
+      - id: FP-8_DR-9
+        text: current temperature
+        role: DR-9
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-8_DR-10
+        text: setpoint temperature
+        role: DR-10
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-8_DR-17
+        text: switching variable
+        role: DR-17
+        dpt: DPST-1-1
+        characteristics:
+      - id: FP-8_DR-12
+        text: operation mode
+        role: DR-12
+        dpt: DPST-20-102
+        characteristics: central
+      - id: FP-8_DR-13
+        text: window contact
+        role: DR-13
+        dpt: DPST-1-19
+        characteristics:
+  - id: FT-9
+    number: 9
+    text: heating (continuous variable)
+    status:
+    function_points:
+      - id: FP-9_DR-9
+        text: current temperature
+        role: DR-9
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-9_DR-10
+        text: setpoint temperature
+        role: DR-10
+        dpt: DPST-9-1
+        characteristics:
+      - id: FP-9_DR-11
+        text: continuous variable
+        role: DR-11
+        dpt: DPST-5-1
+        characteristics:
+      - id: FP-9_DR-12
+        text: operation mode
+        role: DR-12
+        dpt: DPST-20-102
+        characteristics: central
+      - id: FP-9_DR-13
+        text: window contact
+        role: DR-13
+        dpt: DPST-1-19
+        characteristics:
+  - id: FT-10
+    number: 10
+    text: switchable socket
+    status:
+    function_points:
+      - id: FP-10_DR-1
+        text: switching
+        role: DR-1
+        dpt: DPST-1-1
+        characteristics: central
+      - id: FP-10_DR-2
+        text: status
+        role: DR-2
+        dpt: DPST-1-1
+        characteristics:
+functional_blocks:
+  - id: FB-Indoor.20Brightness.20Sensor
+    name: Indoor Brightness Sensor
+    object_type: 409
+    properties:
+      - id: PID-409-110
+      - id: PID-409-111
+  - id: FB-Indoor.20Luminance.20Sensor
+    name: Indoor Luminance Sensor
+    object_type: 410
+    properties:
+      - id: PID-410-110
+      - id: PID-410-111
+  - id: FB-Light.20Switching.20Actuator.20Basic
+    name: Light Switching Actuator Basic
+    object_type: 417
+    properties:
+      - id: PID-417-101
+      - id: PID-417-102
+      - id: PID-417-103
+      - id: PID-417-104
+      - id: PID-417-105
+      - id: PID-417-106
+      - id: PID-417-107
+      - id: PID-417-108
+      - id: PID-417-109
+      - id: PID-417-110
+      - id: PID-417-111
+      - id: PID-417-112
+      - id: PID-417-113
+      - id: PID-417-114
+      - id: PID-417-115
+      - id: PID-417-116
+      - id: PID-417-117
+      - id: PID-417-118
+      - id: PID-417-119
+      - id: PID-417-120
+  - id: FB-Dimming.20Actuator.20Basic
+    name: Dimming Actuator Basic
+    object_type: 418
+    properties:
+      - id: PID-418-101
+      - id: PID-418-102
+      - id: PID-418-103
+      - id: PID-418-104
+      - id: PID-418-105
+      - id: PID-418-106
+      - id: PID-418-107
+      - id: PID-418-108
+      - id: PID-418-109
+      - id: PID-418-110
+      - id: PID-418-111
+      - id: PID-418-112
+      - id: PID-418-113
+      - id: PID-418-114
+      - id: PID-418-115
+      - id: PID-418-116
+      - id: PID-418-117
+      - id: PID-418-118
+      - id: PID-418-119
+      - id: PID-418-120
+      - id: PID-418-121
+      - id: PID-418-122
+      - id: PID-418-123
+      - id: PID-418-124
+      - id: PID-418-125
+      - id: PID-418-126
+      - id: PID-418-127
+      - id: PID-418-128
+      - id: PID-418-129
+      - id: PID-418-130
+      - id: PID-418-131
+      - id: PID-418-133
+      - id: PID-418-132
+      - id: PID-418-134
+  - id: FB-Dimming.20Sensor.20Basic
+    name: Dimming Sensor Basic
+    object_type: 420
+    properties:
+      - id: PID-420-51
+      - id: PID-420-52
+      - id: PID-420-53
+  - id: FB-Light.20Switching.20Sensor.20Basic
+    name: Light Switching Sensor Basic
+    object_type: 421
+    properties:
+      - id: PID-421-51
+      - id: PID-421-52
+  - id: FB-Sunblind.20Actuator.20Basic
+    name: Sunblind Actuator Basic
+    object_type: 800
+    properties:
+      - id: PID-800-51
+      - id: PID-800-52
+      - id: PID-800-53
+      - id: PID-800-54
+      - id: PID-800-55
+      - id: PID-800-57
+      - id: PID-800-58
+      - id: PID-800-60
+      - id: PID-800-61
+      - id: PID-800-62
+      - id: PID-800-63
+      - id: PID-800-64
+      - id: PID-800-65
+      - id: PID-800-66
+      - id: PID-800-67
+      - id: PID-800-68
+      - id: PID-800-69
+  - id: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    name: Shutters and Blinds Sunblind Sensor Basic
+    object_type: 801
+    properties:
+      - id: PID-801-51
+      - id: PID-801-52
+      - id: PID-801-53
+datapoint_types:
+  - id: DPT-1
+    number: 1
+    name: 1.xxx
+    subtypes:
+      - id: DPST-1-1
+        number: 1
+        name: DPT_Switch
+      - id: DPST-1-2
+        number: 2
+        name: DPT_Bool
+      - id: DPST-1-3
+        number: 3
+        name: DPT_Enable
+      - id: DPST-1-4
+        number: 4
+        name: DPT_Ramp
+      - id: DPST-1-5
+        number: 5
+        name: DPT_Alarm
+      - id: DPST-1-6
+        number: 6
+        name: DPT_BinaryValue
+      - id: DPST-1-7
+        number: 7
+        name: DPT_Step
+      - id: DPST-1-8
+        number: 8
+        name: DPT_UpDown
+      - id: DPST-1-9
+        number: 9
+        name: DPT_OpenClose
+      - id: DPST-1-10
+        number: 10
+        name: DPT_Start
+      - id: DPST-1-11
+        number: 11
+        name: DPT_State
+      - id: DPST-1-12
+        number: 12
+        name: DPT_Invert
+      - id: DPST-1-13
+        number: 13
+        name: DPT_DimSendStyle
+      - id: DPST-1-14
+        number: 14
+        name: DPT_InputSource
+      - id: DPST-1-15
+        number: 15
+        name: DPT_Reset
+      - id: DPST-1-16
+        number: 16
+        name: DPT_Ack
+      - id: DPST-1-17
+        number: 17
+        name: DPT_Trigger
+      - id: DPST-1-18
+        number: 18
+        name: DPT_Occupancy
+      - id: DPST-1-19
+        number: 19
+        name: DPT_Window_Door
+      - id: DPST-1-21
+        number: 21
+        name: DPT_LogicalFunction
+      - id: DPST-1-22
+        number: 22
+        name: DPT_Scene_AB
+      - id: DPST-1-23
+        number: 23
+        name: DPT_ShutterBlinds_Mode
+      - id: DPST-1-24
+        number: 24
+        name: DPT_DayNight
+      - id: DPST-1-100
+        number: 100
+        name: DPT_Heat_Cool
+  - id: DPT-2
+    number: 2
+    name: 2.xxx
+    subtypes:
+      - id: DPST-2-1
+        number: 1
+        name: DPT_Switch_Control
+      - id: DPST-2-2
+        number: 2
+        name: DPT_Bool_Control
+      - id: DPST-2-3
+        number: 3
+        name: DPT_Enable_Control
+      - id: DPST-2-4
+        number: 4
+        name: DPT_Ramp_Control
+      - id: DPST-2-5
+        number: 5
+        name: DPT_Alarm_Control
+      - id: DPST-2-6
+        number: 6
+        name: DPT_BinaryValue_Control
+      - id: DPST-2-7
+        number: 7
+        name: DPT_Step_Control
+      - id: DPST-2-8
+        number: 8
+        name: DPT_Direction1_Control
+      - id: DPST-2-9
+        number: 9
+        name: DPT_Direction2_Control
+      - id: DPST-2-10
+        number: 10
+        name: DPT_Start_Control
+      - id: DPST-2-11
+        number: 11
+        name: DPT_State_Control
+      - id: DPST-2-12
+        number: 12
+        name: DPT_Invert_Control
+  - id: DPT-3
+    number: 3
+    name: 3.xxx
+    subtypes:
+      - id: DPST-3-7
+        number: 7
+        name: DPT_Control_Dimming
+      - id: DPST-3-8
+        number: 8
+        name: DPT_Control_Blinds
+  - id: DPT-4
+    number: 4
+    name: 4.xxx
+    subtypes:
+      - id: DPST-4-1
+        number: 1
+        name: DPT_Char_ASCII
+      - id: DPST-4-2
+        number: 2
+        name: DPT_Char_8859_1
+  - id: DPT-5
+    number: 5
+    name: 5.xxx
+    subtypes:
+      - id: DPST-5-1
+        number: 1
+        name: DPT_Scaling
+      - id: DPST-5-3
+        number: 3
+        name: DPT_Angle
+      - id: DPST-5-4
+        number: 4
+        name: DPT_Percent_U8
+      - id: DPST-5-5
+        number: 5
+        name: DPT_DecimalFactor
+      - id: DPST-5-6
+        number: 6
+        name: DPT_Tariff
+      - id: DPST-5-10
+        number: 10
+        name: DPT_Value_1_Ucount
+      - id: DPST-5-100
+        number: 100
+        name: DPT_FanStage
+  - id: DPT-6
+    number: 6
+    name: 6.xxx
+    subtypes:
+      - id: DPST-6-1
+        number: 1
+        name: DPT_Percent_V8
+      - id: DPST-6-10
+        number: 10
+        name: DPT_Value_1_Count
+      - id: DPST-6-20
+        number: 20
+        name: DPT_Status_Mode3
+  - id: DPT-7
+    number: 7
+    name: 7.xxx
+    subtypes:
+      - id: DPST-7-1
+        number: 1
+        name: DPT_Value_2_Ucount
+      - id: DPST-7-2
+        number: 2
+        name: DPT_TimePeriodMsec
+      - id: DPST-7-3
+        number: 3
+        name: DPT_TimePeriod10Msec
+      - id: DPST-7-4
+        number: 4
+        name: DPT_TimePeriod100Msec
+      - id: DPST-7-5
+        number: 5
+        name: DPT_TimePeriodSec
+      - id: DPST-7-6
+        number: 6
+        name: DPT_TimePeriodMin
+      - id: DPST-7-7
+        number: 7
+        name: DPT_TimePeriodHrs
+      - id: DPST-7-10
+        number: 10
+        name: DPT_PropDataType
+      - id: DPST-7-11
+        number: 11
+        name: DPT_Length_mm
+      - id: DPST-7-12
+        number: 12
+        name: DPT_UElCurrentmA
+      - id: DPST-7-13
+        number: 13
+        name: DPT_Brightness
+      - id: DPST-7-600
+        number: 600
+        name: DPT_Absolute_Colour_Temperature
+  - id: DPT-8
+    number: 8
+    name: 8.xxx
+    subtypes:
+      - id: DPST-8-1
+        number: 1
+        name: DPT_Value_2_Count
+      - id: DPST-8-2
+        number: 2
+        name: DPT_DeltaTimeMsec
+      - id: DPST-8-3
+        number: 3
+        name: DPT_DeltaTime10Msec
+      - id: DPST-8-4
+        number: 4
+        name: DPT_DeltaTime100Msec
+      - id: DPST-8-5
+        number: 5
+        name: DPT_DeltaTimeSec
+      - id: DPST-8-6
+        number: 6
+        name: DPT_DeltaTimeMin
+      - id: DPST-8-7
+        number: 7
+        name: DPT_DeltaTimeHrs
+      - id: DPST-8-10
+        number: 10
+        name: DPT_Percent_V16
+      - id: DPST-8-11
+        number: 11
+        name: DPT_Rotation_Angle
+      - id: DPST-8-12
+        number: 12
+        name: DPT_Length_m
+  - id: DPT-9
+    number: 9
+    name: 9.xxx
+    subtypes:
+      - id: DPST-9-1
+        number: 1
+        name: DPT_Value_Temp
+      - id: DPST-9-2
+        number: 2
+        name: DPT_Value_Tempd
+      - id: DPST-9-3
+        number: 3
+        name: DPT_Value_Tempa
+      - id: DPST-9-4
+        number: 4
+        name: DPT_Value_Lux
+      - id: DPST-9-5
+        number: 5
+        name: DPT_Value_Wsp
+      - id: DPST-9-6
+        number: 6
+        name: DPT_Value_Pres
+      - id: DPST-9-7
+        number: 7
+        name: DPT_Value_Humidity
+      - id: DPST-9-8
+        number: 8
+        name: DPT_Value_AirQuality
+      - id: DPST-9-9
+        number: 9
+        name: DPT_Value_AirFlow
+      - id: DPST-9-10
+        number: 10
+        name: DPT_Value_Time1
+      - id: DPST-9-11
+        number: 11
+        name: DPT_Value_Time2
+      - id: DPST-9-20
+        number: 20
+        name: DPT_Value_Volt
+      - id: DPST-9-21
+        number: 21
+        name: DPT_Value_Curr
+      - id: DPST-9-22
+        number: 22
+        name: DPT_PowerDensity
+      - id: DPST-9-23
+        number: 23
+        name: DPT_KelvinPerPercent
+      - id: DPST-9-24
+        number: 24
+        name: DPT_Power
+      - id: DPST-9-25
+        number: 25
+        name: DPT_Value_Volume_Flow
+      - id: DPST-9-26
+        number: 26
+        name: DPT_Rain_Amount
+      - id: DPST-9-27
+        number: 27
+        name: DPT_Value_Temp_F
+      - id: DPST-9-28
+        number: 28
+        name: DPT_Value_Wsp_kmh
+      - id: DPST-9-29
+        number: 29
+        name: DPT_Value_Absolute_Humidity
+      - id: DPST-9-30
+        number: 30
+        name: DPT_Concentration_µgm3
+      - id: DPST-9-31
+        number: 31
+        name: DPT_Coefficient
+  - id: DPT-10
+    number: 10
+    name: 10.xxx
+    subtypes:
+      - id: DPST-10-1
+        number: 1
+        name: DPT_TimeOfDay
+  - id: DPT-11
+    number: 11
+    name: 11.xxx
+    subtypes:
+      - id: DPST-11-1
+        number: 1
+        name: DPT_Date
+  - id: DPT-12
+    number: 12
+    name: 12.xxx
+    subtypes:
+      - id: DPST-12-1
+        number: 1
+        name: DPT_Value_4_Ucount
+      - id: DPST-12-100
+        number: 100
+        name: DPT_LongTimePeriod_Sec
+      - id: DPST-12-101
+        number: 101
+        name: DPT_LongTimePeriod_Min
+      - id: DPST-12-102
+        number: 102
+        name: DPT_LongTimePeriod_Hrs
+      - id: DPST-12-1200
+        number: 1200
+        name: DPT_VolumeLiquid_Litre
+      - id: DPST-12-1201
+        number: 1201
+        name: DPT_Volume_m³
+  - id: DPT-13
+    number: 13
+    name: 13.xxx
+    subtypes:
+      - id: DPST-13-1
+        number: 1
+        name: DPT_Value_4_Count
+      - id: DPST-13-2
+        number: 2
+        name: DPT_FlowRate_m3/h
+      - id: DPST-13-10
+        number: 10
+        name: DPT_ActiveEnergy
+      - id: DPST-13-11
+        number: 11
+        name: DPT_ApparentEnergy
+      - id: DPST-13-12
+        number: 12
+        name: DPT_ReactiveEnergy
+      - id: DPST-13-13
+        number: 13
+        name: DPT_ActiveEnergy_kWh
+      - id: DPST-13-14
+        number: 14
+        name: DPT_ApparentEnergy_kVAh
+      - id: DPST-13-15
+        number: 15
+        name: DPT_ReactiveEnergy_kVARh
+      - id: DPST-13-16
+        number: 16
+        name: DPT_ActiveEnergy_MWh
+      - id: DPST-13-100
+        number: 100
+        name: DPT_LongDeltaTimeSec
+      - id: DPST-13-1200
+        number: 1200
+        name: 'DPT_DeltaVolumeLiquid_Litre '
+      - id: DPST-13-1201
+        number: 1201
+        name: DPT_DeltaVolume_m³
+  - id: DPT-14
+    number: 14
+    name: 14.xxx
+    subtypes:
+      - id: DPST-14-0
+        number: 0
+        name: DPT_Value_Acceleration
+      - id: DPST-14-1
+        number: 1
+        name: DPT_Value_Acceleration_Angular
+      - id: DPST-14-2
+        number: 2
+        name: DPT_Value_Activation_Energy
+      - id: DPST-14-3
+        number: 3
+        name: DPT_Value_Activity
+      - id: DPST-14-4
+        number: 4
+        name: DPT_Value_Mol
+      - id: DPST-14-5
+        number: 5
+        name: DPT_Value_Amplitude
+      - id: DPST-14-6
+        number: 6
+        name: DPT_Value_AngleRad
+      - id: DPST-14-7
+        number: 7
+        name: DPT_Value_AngleDeg
+      - id: DPST-14-8
+        number: 8
+        name: DPT_Value_Angular_Momentum
+      - id: DPST-14-9
+        number: 9
+        name: DPT_Value_Angular_Velocity
+      - id: DPST-14-10
+        number: 10
+        name: DPT_Value_Area
+      - id: DPST-14-11
+        number: 11
+        name: DPT_Value_Capacitance
+      - id: DPST-14-12
+        number: 12
+        name: DPT_Value_Charge_DensitySurface
+      - id: DPST-14-13
+        number: 13
+        name: DPT_Value_Charge_DensityVolume
+      - id: DPST-14-14
+        number: 14
+        name: DPT_Value_Compressibility
+      - id: DPST-14-15
+        number: 15
+        name: DPT_Value_Conductance
+      - id: DPST-14-16
+        number: 16
+        name: DPT_Value_Electrical_Conductivity
+      - id: DPST-14-17
+        number: 17
+        name: DPT_Value_Density
+      - id: DPST-14-18
+        number: 18
+        name: DPT_Value_Electric_Charge
+      - id: DPST-14-19
+        number: 19
+        name: DPT_Value_Electric_Current
+      - id: DPST-14-20
+        number: 20
+        name: DPT_Value_Electric_CurrentDensity
+      - id: DPST-14-21
+        number: 21
+        name: DPT_Value_Electric_DipoleMoment
+      - id: DPST-14-22
+        number: 22
+        name: DPT_Value_Electric_Displacement
+      - id: DPST-14-23
+        number: 23
+        name: DPT_Value_Electric_FieldStrength
+      - id: DPST-14-24
+        number: 24
+        name: DPT_Value_Electric_Flux
+      - id: DPST-14-25
+        number: 25
+        name: DPT_Value_Electric_FluxDensity
+      - id: DPST-14-26
+        number: 26
+        name: DPT_Value_Electric_Polarization
+      - id: DPST-14-27
+        number: 27
+        name: DPT_Value_Electric_Potential
+      - id: DPST-14-28
+        number: 28
+        name: DPT_Value_Electric_PotentialDifference
+      - id: DPST-14-29
+        number: 29
+        name: DPT_Value_ElectromagneticMoment
+      - id: DPST-14-30
+        number: 30
+        name: DPT_Value_Electromotive_Force
+      - id: DPST-14-31
+        number: 31
+        name: DPT_Value_Energy
+      - id: DPST-14-32
+        number: 32
+        name: DPT_Value_Force
+      - id: DPST-14-33
+        number: 33
+        name: DPT_Value_Frequency
+      - id: DPST-14-34
+        number: 34
+        name: DPT_Value_Angular_Frequency
+      - id: DPST-14-35
+        number: 35
+        name: DPT_Value_Heat_Capacity
+      - id: DPST-14-36
+        number: 36
+        name: DPT_Value_Heat_FlowRate
+      - id: DPST-14-37
+        number: 37
+        name: DPT_Value_Heat_Quantity
+      - id: DPST-14-38
+        number: 38
+        name: DPT_Value_Impedance
+      - id: DPST-14-39
+        number: 39
+        name: DPT_Value_Length
+      - id: DPST-14-40
+        number: 40
+        name: DPT_Value_Light_Quantity
+      - id: DPST-14-41
+        number: 41
+        name: DPT_Value_Luminance
+      - id: DPST-14-42
+        number: 42
+        name: DPT_Value_Luminous_Flux
+      - id: DPST-14-43
+        number: 43
+        name: DPT_Value_Luminous_Intensity
+      - id: DPST-14-44
+        number: 44
+        name: DPT_Value_Magnetic_FieldStrength
+      - id: DPST-14-45
+        number: 45
+        name: DPT_Value_Magnetic_Flux
+      - id: DPST-14-46
+        number: 46
+        name: DPT_Value_Magnetic_FluxDensity
+      - id: DPST-14-47
+        number: 47
+        name: DPT_Value_Magnetic_Moment
+      - id: DPST-14-48
+        number: 48
+        name: DPT_Value_Magnetic_Polarization
+      - id: DPST-14-49
+        number: 49
+        name: DPT_Value_Magnetization
+      - id: DPST-14-50
+        number: 50
+        name: DPT_Value_MagnetomotiveForce
+      - id: DPST-14-51
+        number: 51
+        name: DPT_Value_Mass
+      - id: DPST-14-52
+        number: 52
+        name: DPT_Value_MassFlux
+      - id: DPST-14-53
+        number: 53
+        name: DPT_Value_Momentum
+      - id: DPST-14-54
+        number: 54
+        name: DPT_Value_Phase_AngleRad
+      - id: DPST-14-55
+        number: 55
+        name: DPT_Value_Phase_AngleDeg
+      - id: DPST-14-56
+        number: 56
+        name: DPT_Value_Power
+      - id: DPST-14-57
+        number: 57
+        name: DPT_Value_Power_Factor
+      - id: DPST-14-58
+        number: 58
+        name: DPT_Value_Pressure
+      - id: DPST-14-59
+        number: 59
+        name: DPT_Value_Reactance
+      - id: DPST-14-60
+        number: 60
+        name: DPT_Value_Resistance
+      - id: DPST-14-61
+        number: 61
+        name: DPT_Value_Resistivity
+      - id: DPST-14-62
+        number: 62
+        name: DPT_Value_SelfInductance
+      - id: DPST-14-63
+        number: 63
+        name: DPT_Value_SolidAngle
+      - id: DPST-14-64
+        number: 64
+        name: DPT_Value_Sound_Intensity
+      - id: DPST-14-65
+        number: 65
+        name: DPT_Value_Speed
+      - id: DPST-14-66
+        number: 66
+        name: DPT_Value_Stress
+      - id: DPST-14-67
+        number: 67
+        name: DPT_Value_Surface_Tension
+      - id: DPST-14-68
+        number: 68
+        name: DPT_Value_Common_Temperature
+      - id: DPST-14-69
+        number: 69
+        name: DPT_Value_Absolute_Temperature
+      - id: DPST-14-70
+        number: 70
+        name: DPT_Value_TemperatureDifference
+      - id: DPST-14-71
+        number: 71
+        name: DPT_Value_Thermal_Capacity
+      - id: DPST-14-72
+        number: 72
+        name: DPT_Value_Thermal_Conductivity
+      - id: DPST-14-73
+        number: 73
+        name: DPT_Value_ThermoelectricPower
+      - id: DPST-14-74
+        number: 74
+        name: DPT_Value_Time
+      - id: DPST-14-75
+        number: 75
+        name: DPT_Value_Torque
+      - id: DPST-14-76
+        number: 76
+        name: DPT_Value_Volume
+      - id: DPST-14-77
+        number: 77
+        name: DPT_Value_Volume_Flux
+      - id: DPST-14-78
+        number: 78
+        name: DPT_Value_Weight
+      - id: DPST-14-79
+        number: 79
+        name: DPT_Value_Work
+      - id: DPST-14-80
+        number: 80
+        name: DPT_Value_ApparentPower
+      - id: DPST-14-81
+        number: 81
+        name: DPT_Value_ReactivePower
+      - id: DPST-14-1200
+        number: 1200
+        name: DPT_Volume_Flux_Meter
+      - id: DPST-14-1201
+        number: 1201
+        name: DPT_Volume_Flux_ls
+  - id: DPT-15
+    number: 15
+    name: 15.xxx
+    subtypes:
+      - id: DPST-15-0
+        number: 0
+        name: DPT_Access_Data
+  - id: DPT-16
+    number: 16
+    name: 16.xxx
+    subtypes:
+      - id: DPST-16-0
+        number: 0
+        name: DPT_String_ASCII
+      - id: DPST-16-1
+        number: 1
+        name: DPT_String_8859_1
+  - id: DPT-17
+    number: 17
+    name: 17.xxx
+    subtypes:
+      - id: DPST-17-1
+        number: 1
+        name: DPT_SceneNumber
+  - id: DPT-18
+    number: 18
+    name: 18.xxx
+    subtypes:
+      - id: DPST-18-1
+        number: 1
+        name: DPT_SceneControl
+  - id: DPT-19
+    number: 19
+    name: 19.xxx
+    subtypes:
+      - id: DPST-19-1
+        number: 1
+        name: DPT_DateTime
+  - id: DPT-20
+    number: 20
+    name: 20.xxx
+    subtypes:
+      - id: DPST-20-1
+        number: 1
+        name: DPT_SCLOMode
+      - id: DPST-20-2
+        number: 2
+        name: DPT_BuildingMode
+      - id: DPST-20-3
+        number: 3
+        name: DPT_OccMode
+      - id: DPST-20-4
+        number: 4
+        name: DPT_Priority
+      - id: DPST-20-5
+        number: 5
+        name: DPT_LightApplicationMode
+      - id: DPST-20-6
+        number: 6
+        name: DPT_ApplicationArea
+      - id: DPST-20-7
+        number: 7
+        name: DPT_AlarmClassType
+      - id: DPST-20-8
+        number: 8
+        name: DPT_PSUMode
+      - id: DPST-20-11
+        number: 11
+        name: DPT_ErrorClass_System
+      - id: DPST-20-12
+        number: 12
+        name: DPT_ErrorClass_HVAC
+      - id: DPST-20-13
+        number: 13
+        name: DPT_Time_Delay
+      - id: DPST-20-14
+        number: 14
+        name: DPT_Beaufort_Wind_Force_Scale
+      - id: DPST-20-17
+        number: 17
+        name: DPT_SensorSelect
+      - id: DPST-20-20
+        number: 20
+        name: DPT_ActuatorConnectType
+      - id: DPST-20-21
+        number: 21
+        name: DPT_Cloud_Cover
+      - id: DPST-20-22
+        number: 22
+        name: DPT_PowerReturnMode
+      - id: DPST-20-100
+        number: 100
+        name: DPT_FuelType
+      - id: DPST-20-101
+        number: 101
+        name: DPT_BurnerType
+      - id: DPST-20-102
+        number: 102
+        name: DPT_HVACMode
+      - id: DPST-20-103
+        number: 103
+        name: DPT_DHWMode
+      - id: DPST-20-104
+        number: 104
+        name: DPT_LoadPriority
+      - id: DPST-20-105
+        number: 105
+        name: DPT_HVACContrMode
+      - id: DPST-20-106
+        number: 106
+        name: DPT_HVACEmergMode
+      - id: DPST-20-107
+        number: 107
+        name: DPT_ChangeoverMode
+      - id: DPST-20-108
+        number: 108
+        name: DPT_ValveMode
+      - id: DPST-20-109
+        number: 109
+        name: DPT_DamperMode
+      - id: DPST-20-110
+        number: 110
+        name: DPT_HeaterMode
+      - id: DPST-20-111
+        number: 111
+        name: DPT_FanMode
+      - id: DPST-20-112
+        number: 112
+        name: DPT_MasterSlaveMode
+      - id: DPST-20-113
+        number: 113
+        name: DPT_StatusRoomSetp
+      - id: DPST-20-114
+        number: 114
+        name: DPT_Metering_DeviceType
+      - id: DPST-20-115
+        number: 115
+        name: DPT_HumDehumMode
+      - id: DPST-20-116
+        number: 116
+        name: DPT_EnableHCStage
+      - id: DPST-20-120
+        number: 120
+        name: DPT_ADAType
+      - id: DPST-20-121
+        number: 121
+        name: DPT_BackupMode
+      - id: DPST-20-122
+        number: 122
+        name: DPT_StartSynchronization
+      - id: DPST-20-600
+        number: 600
+        name: DPT_Behaviour_Lock_Unlock
+      - id: DPST-20-601
+        number: 601
+        name: DPT_Behaviour_Bus_Power_Up_Down
+      - id: DPST-20-602
+        number: 602
+        name: DPT_DALI_Fade_Time
+      - id: DPST-20-603
+        number: 603
+        name: DPT_BlinkingMode
+      - id: DPST-20-604
+        number: 604
+        name: DPT_LightControlMode
+      - id: DPST-20-605
+        number: 605
+        name: DPT_SwitchPBModel
+      - id: DPST-20-606
+        number: 606
+        name: DPT_PBAction
+      - id: DPST-20-607
+        number: 607
+        name: DPT_DimmPBModel
+      - id: DPST-20-608
+        number: 608
+        name: DPT_SwitchOnMode
+      - id: DPST-20-609
+        number: 609
+        name: DPT_LoadTypeSet
+      - id: DPST-20-610
+        number: 610
+        name: DPT_LoadTypeDetected
+      - id: DPST-20-611
+        number: 611
+        name: DPT_Converter_Test_Control
+      - id: DPST-20-612
+        number: 612
+        name: DPT_Converter_Control
+      - id: DPST-20-613
+        number: 613
+        name: DPT_Converter_Data_Request
+      - id: DPST-20-801
+        number: 801
+        name: DPT_SABExcept-Behaviour
+      - id: DPST-20-802
+        number: 802
+        name: DPT_SABBehaviour_Lock_Unlock
+      - id: DPST-20-803
+        number: 803
+        name: DPT_SSSBMode
+      - id: DPST-20-804
+        number: 804
+        name: DPT_BlindsControlMode
+      - id: DPST-20-1000
+        number: 1000
+        name: DPT_CommMode
+      - id: DPST-20-1001
+        number: 1001
+        name: DPT_AddInfoTypes
+      - id: DPST-20-1002
+        number: 1002
+        name: DPT_RF_ModeSelect
+      - id: DPST-20-1003
+        number: 1003
+        name: DPT_RF_FilterSelect
+      - id: DPST-20-1219
+        number: 1219
+        name: DPT_EVSEMode_1
+      - id: DPST-20-1220
+        number: 1220
+        name: DPT_EVSEMode_2
+      - id: DPST-20-1221
+        number: 1221
+        name: DPT_EVSEMode_3
+  - id: DPT-21
+    number: 21
+    name: 21.xxx
+    subtypes:
+      - id: DPST-21-1
+        number: 1
+        name: DPT_StatusGen
+      - id: DPST-21-2
+        number: 2
+        name: DPT_Device_Control
+      - id: DPST-21-100
+        number: 100
+        name: DPT_ForceSign
+      - id: DPST-21-101
+        number: 101
+        name: DPT_ForceSignCool
+      - id: DPST-21-102
+        number: 102
+        name: DPT_StatusRHC
+      - id: DPST-21-103
+        number: 103
+        name: DPT_StatusSDHWC
+      - id: DPST-21-104
+        number: 104
+        name: DPT_FuelTypeSet
+      - id: DPST-21-105
+        number: 105
+        name: DPT_StatusRCC
+      - id: DPST-21-106
+        number: 106
+        name: DPT_StatusAHU
+      - id: DPST-21-107
+        number: 107
+        name: DPT_CombinedStatus_RTSM
+      - id: DPST-21-601
+        number: 601
+        name: DPT_LightActuatorErrorInfo
+      - id: DPST-21-1000
+        number: 1000
+        name: DPT_RF_ModeInfo
+      - id: DPST-21-1001
+        number: 1001
+        name: DPT_RF_FilterInfo
+      - id: DPST-21-1010
+        number: 1010
+        name: DPT_Channel_Activation_8
+  - id: DPT-22
+    number: 22
+    name: 22.xxx
+    subtypes:
+      - id: DPST-22-100
+        number: 100
+        name: DPT_StatusDHWC
+      - id: DPST-22-101
+        number: 101
+        name: DPT_StatusRHCC
+      - id: DPST-22-102
+        number: 102
+        name: DPT_CombinedStatus_HVA
+      - id: DPST-22-103
+        number: 103
+        name: DPT_CombinedStatus_RTC
+      - id: DPST-22-1000
+        number: 1000
+        name: DPT_Media
+      - id: DPST-22-1010
+        number: 1010
+        name: DPT_Channel_Activation_16
+  - id: DPT-23
+    number: 23
+    name: 23.xxx
+    subtypes:
+      - id: DPST-23-1
+        number: 1
+        name: DPT_OnOffAction
+      - id: DPST-23-2
+        number: 2
+        name: DPT_Alarm_Reaction
+      - id: DPST-23-3
+        number: 3
+        name: DPT_UpDown_Action
+      - id: DPST-23-102
+        number: 102
+        name: DPT_HVAC_PB_Action
+  - id: DPT-24
+    number: 24
+    name: 24.xxx
+    subtypes:
+      - id: DPST-24-1
+        number: 1
+        name: DPT_VarString_8859_1
+  - id: DPT-25
+    number: 25
+    name: 25.xxx
+    subtypes:
+      - id: DPST-25-1000
+        number: 1000
+        name: DPT_DoubleNibble
+  - id: DPT-26
+    number: 26
+    name: 26.xxx
+    subtypes:
+      - id: DPST-26-1
+        number: 1
+        name: DPT_SceneInfo
+  - id: DPT-27
+    number: 27
+    name: 27.xxx
+    subtypes:
+      - id: DPST-27-1
+        number: 1
+        name: DPT_CombinedInfoOnOff
+  - id: DPT-28
+    number: 28
+    name: 28.xxx
+    subtypes:
+      - id: DPST-28-1
+        number: 1
+        name: DPT_UTF-8
+  - id: DPT-29
+    number: 29
+    name: 29.xxx
+    subtypes:
+      - id: DPST-29-10
+        number: 10
+        name: DPT_ActiveEnergy_V64
+      - id: DPST-29-11
+        number: 11
+        name: DPT_ApparentEnergy_V64
+      - id: DPST-29-12
+        number: 12
+        name: DPT_ReactiveEnergy_V64
+  - id: DPT-30
+    number: 30
+    name: 30.xxx
+    subtypes:
+      - id: DPST-30-1010
+        number: 1010
+        name: DPT_Channel_Activation_24
+  - id: DPT-206
+    number: 206
+    name: 206.xxx
+    subtypes:
+      - id: DPST-206-100
+        number: 100
+        name: DPT_HVACModeNext
+      - id: DPST-206-102
+        number: 102
+        name: DPT_DHWModeNext
+      - id: DPST-206-104
+        number: 104
+        name: DPT_OccModeNext
+      - id: DPST-206-105
+        number: 105
+        name: DPT_BuildingModeNext
+  - id: DPT-207
+    number: 207
+    name: 207.xxx
+    subtypes:
+      - id: DPST-207-600
+        number: 600
+        name: DPT_StatusLightingActuator
+  - id: DPT-217
+    number: 217
+    name: 217.xxx
+    subtypes:
+      - id: DPST-217-1
+        number: 1
+        name: DPT_Version
+  - id: DPT-219
+    number: 219
+    name: 219.xxx
+    subtypes:
+      - id: DPST-219-1
+        number: 1
+        name: DPT_AlarmInfo
+  - id: DPT-222
+    number: 222
+    name: 222.xxx
+    subtypes:
+      - id: DPST-222-100
+        number: 100
+        name: DPT_TempRoomSetpSetF16[3]
+      - id: DPST-222-101
+        number: 101
+        name: DPT_TempRoomSetpSetShiftF16[3]
+  - id: DPT-225
+    number: 225
+    name: 225.xxx
+    subtypes:
+      - id: DPST-225-1
+        number: 1
+        name: Scaling Speed
+      - id: DPST-225-2
+        number: 2
+        name: Scaling step time
+  - id: DPT-229
+    number: 229
+    name: 229.xxx
+    subtypes:
+      - id: DPST-229-1
+        number: 1
+        name: DPT_MeteringValue
+  - id: DPT-230
+    number: 230
+    name: 230.xxx
+    subtypes:
+      - id: DPST-230-1000
+        number: 1000
+        name: DPT_MBus_Address
+  - id: DPT-232
+    number: 232
+    name: 232.xxx
+    subtypes:
+      - id: DPST-232-600
+        number: 600
+        name: DPT_Colour_RGB
+      - id: DPST-232-601
+        number: 601
+        name: DPT_Colour_HSV
+  - id: DPT-234
+    number: 234
+    name: 234.xxx
+    subtypes:
+      - id: DPST-234-1
+        number: 1
+        name: DPT_LanguageCodeAlpha2_ASCII
+  - id: DPT-235
+    number: 235
+    name: 235.xxx
+    subtypes:
+      - id: DPST-235-1
+        number: 1
+        name: DPT_Tariff_ActiveEnergy
+  - id: DPT-236
+    number: 236
+    name: 236.xxx
+    subtypes:
+      - id: DPST-236-1
+        number: 1
+        name: DPT_Prioritised_Mode_Control
+  - id: DPT-237
+    number: 237
+    name: 237.xxx
+    subtypes:
+      - id: DPST-237-600
+        number: 600
+        name: DPT_DALI_Control_Gear_Diagnostic
+  - id: DPT-238
+    number: 238
+    name: 238.xxx
+    subtypes:
+      - id: DPST-238-600
+        number: 600
+        name: DPT_DALI_Diagnostics
+  - id: DPT-240
+    number: 240
+    name: 240.xxx
+    subtypes:
+      - id: DPST-240-800
+        number: 800
+        name: DPT_CombinedPosition
+  - id: DPT-241
+    number: 241
+    name: 241.xxx
+    subtypes:
+      - id: DPST-241-800
+        number: 800
+        name: DPT_StatusSAB
+  - id: DPT-242
+    number: 242
+    name: 242.xxx
+    subtypes:
+      - id: DPST-242-600
+        number: 600
+        name: DPT_Colour_xyY
+  - id: DPT-244
+    number: 244
+    name: 244.xxx
+    subtypes:
+      - id: DPST-244-600
+        number: 600
+        name: DPT_Converter_Status
+  - id: DPT-245
+    number: 245
+    name: 245.xxx
+    subtypes:
+      - id: DPST-245-600
+        number: 600
+        name: DPT_Converter_Test_Result
+  - id: DPT-246
+    number: 246
+    name: 246.xxx
+    subtypes:
+      - id: DPST-246-600
+        number: 600
+        name: DPT_Battery_Info
+  - id: DPT-247
+    number: 247
+    name: 247.xxx
+    subtypes:
+      - id: DPST-247-600
+        number: 600
+        name: DPT_Converter_Test_Info
+  - id: DPT-248
+    number: 248
+    name: 248.xxx
+    subtypes:
+      - id: DPST-248-600
+        number: 600
+        name: DPT_Converter_Info_Fix
+  - id: DPT-249
+    number: 249
+    name: 249.xxx
+    subtypes:
+      - id: DPST-249-600
+        number: 600
+        name: DPT_Brightness_Colour_Temperature_Transition
+  - id: DPT-250
+    number: 250
+    name: 250.xxx
+    subtypes:
+      - id: DPST-250-600
+        number: 600
+        name: DPT_Brightness_Colour_Temperature_Control
+  - id: DPT-251
+    number: 251
+    name: 251.xxx
+    subtypes:
+      - id: DPST-251-600
+        number: 600
+        name: DPT_Colour_RGBW
+      - id: DPST-251-601
+        number: 601
+        name: DPT_Colour_HSVW
+  - id: DPT-252
+    number: 252
+    name: 252.xxx
+    subtypes:
+      - id: DPST-252-600
+        number: 600
+        name: DPT_Relative_Control_RGBW
+      - id: DPST-252-601
+        number: 601
+        name: DPT_Relative_Control_HSVW
+  - id: DPT-253
+    number: 253
+    name: 253.xxx
+    subtypes:
+      - id: DPST-253-600
+        number: 600
+        name: DPT_Relative_Control_xyY
+  - id: DPT-254
+    number: 254
+    name: 254.xxx
+    subtypes:
+      - id: DPST-254-600
+        number: 600
+        name: DPT_Relative_Control_RGB
+      - id: DPST-254-601
+        number: 601
+        name: DPT_Relative_Control_HSV
+  - id: DPT-255
+    number: 255
+    name: 255.xxx
+    subtypes:
+      - id: DPST-255-1
+        number: 1
+        name: DPT_GeographicalLocation
+  - id: DPT-272
+    number: 272
+    name: 272.xxx
+    subtypes:
+      - id: DPST-272-600
+        number: 600
+        name: DPT_Converter_Info
+  - id: DPT-273
+    number: 273
+    name: 273.xxx
+    subtypes:
+      - id: DPST-273-1
+        number: 1
+        name: DPT_Forecast_Temperature
+      - id: DPST-273-2
+        number: 2
+        name: DPT_Forecast_WindSpeed
+      - id: DPST-273-3
+        number: 3
+        name: DPT_Forecast_RelativeHumidity
+      - id: DPST-273-4
+        number: 4
+        name: DPT_Forecast_AbsoluteHumidity
+      - id: DPST-273-5
+        number: 5
+        name: DPT_Forecast_CO2
+      - id: DPST-273-6
+        number: 6
+        name: DPT_Forecast_AirPollutants
+      - id: DPST-273-7
+        number: 7
+        name: DPT_Forecast_SunIntensity
+  - id: DPT-275
+    number: 275
+    name: 275.xxx
+    subtypes:
+      - id: DPST-275-100
+        number: 100
+        name: DPT_TempRoomSetpSetF16[4]
+      - id: DPST-275-101
+        number: 101
+        name: DPT_TempRoomSetpSetShiftF16[4]
+  - id: DPT-285
+    number: 285
+    name: 285.xxx
+    subtypes:
+      - id: DPST-285-1
+        number: 1
+        name: DPT_ipv6
+  - id: DPT-288
+    number: 288
+    name: 288.xxx
+    subtypes:
+      - id: DPST-288-600
+        number: 600
+        name: DPT_Brightness_Colour_RGBW_Transition
+      - id: DPST-288-601
+        number: 601
+        name: DPT_Brightness_Colour_HSVW_Transition

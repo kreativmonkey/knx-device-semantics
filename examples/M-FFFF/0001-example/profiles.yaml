@@ -1,0 +1,14 @@
+profiles:
+  - id: raw-contact
+    implements: input.push-button-raw
+    title: Forward raw button state
+    translations:
+      de-DE:
+        title: Rohen Tasterzustand weitergeben
+    scope:
+      channel: CH-1
+    set:
+      - param: P-1_R-1
+        value: 1
+    provides: [contact-output]
+    verification: inferred

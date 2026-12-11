@@ -1,0 +1,43 @@
+verification: documentation
+source: https://zehnderamerica.com/wp-content/uploads/2024/08/ComfoConnect-KNX-C-Manual-1.pdf
+blocks:
+  - id: ventilation-stage
+    block: XFB-HvacUnit
+    datapoints:
+      - com_object: O-2_R-2
+        role: XDR-FanStageCommand
+        name: Requested stage in manual operation
+      - com_object: O-1_R-1
+        role: XDR-ActiveFanStage
+        name: Active stage, including away mode
+  - id: external-temperature-target
+    block: XFB-HvacUnit
+    when:
+      all:
+        - param: P-1_R-0
+          in: [0]
+    datapoints:
+      - com_object: O-37_R-26
+        role: DR-10
+        name: Requested target in external setpoint mode
+      - com_object: O-36_R-25
+        role: DR-10
+        name: External target feedback
+  - id: room-temperature
+    block: XFB-IndoorClimateSensor
+    when:
+      all:
+        - param: P-1_R-0
+          in: [0]
+    datapoints:
+      - com_object: O-73_R-49
+        role: DR-9
+  - id: room-humidity
+    block: XFB-IndoorClimateSensor
+    when:
+      all:
+        - param: P-4_R-3
+          in: [2]
+    datapoints:
+      - com_object: O-103_R-79
+        role: XDR-RelativeHumidity

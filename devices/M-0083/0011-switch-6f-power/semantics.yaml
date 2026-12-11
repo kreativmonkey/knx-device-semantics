@@ -1,0 +1,81 @@
+verification: documentation
+source: https://www.mdt.de/download/MDT_TM_AZI_01_Switch_Actuator_active_power_measurement.pdf
+blocks:
+  - id: switch-a
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-1019_R-1019
+          in: [1]
+    datapoints:
+      - com_object: O-0_R-10000
+        role: DR-1
+      - com_object: O-4_R-10005
+        role: DR-2  # ETS uses DPT 1.011 for binary output feedback.
+  - id: switch-b
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-2
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-213_R-297
+          in: [1]
+    datapoints:
+      - com_object: O-36_R-85
+        role: DR-1
+      - com_object: O-40_R-119
+        role: DR-2  # ETS uses DPT 1.011 for binary output feedback.
+  - id: switch-c
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-3
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-303_R-411
+          in: [1]
+    datapoints:
+      - com_object: O-72_R-176
+        role: DR-1
+      - com_object: O-76_R-179
+        role: DR-2  # ETS uses DPT 1.011 for binary output feedback.
+  - id: switch-d
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-4
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-536_R-775
+          in: [1]
+    datapoints:
+      - com_object: O-108_R-5
+        role: DR-1
+      - com_object: O-112_R-56
+        role: DR-2  # ETS uses DPT 1.011 for binary output feedback.
+  - id: switch-e
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-5
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-695_R-1007
+          in: [1]
+    datapoints:
+      - com_object: O-144_R-116
+        role: DR-1
+      - com_object: O-148_R-246
+        role: DR-2  # ETS uses DPT 1.011 for binary output feedback.
+  - id: switch-f
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-6
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-854_R-1242
+          in: [1]
+    datapoints:
+      - com_object: O-180_R-311
+        role: DR-1
+      - com_object: O-184_R-314
+        role: DR-2  # ETS uses DPT 1.011 for binary output feedback.

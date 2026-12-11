@@ -1,0 +1,14 @@
+manufacturer: M-00FA
+application_number: "A012"
+name: Room automation controller
+variant: raumcontroller
+versions:
+  - "55"
+includes:
+  - module: openknx/virtual-button
+    instances: "1..10"
+    addressing: name_template
+    instance_count_param: UP-5000014_R-500001401
+    profile_prerequisites:
+      - param: UP-0099850_R-009985001
+        in: [1]

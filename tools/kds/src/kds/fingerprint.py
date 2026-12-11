@@ -1,0 +1,370 @@
+import gzip
+import json
+import os
+import re
+import zlib
+from collections import defaultdict
+from functools import cached_property
+from io import BytesIO, TextIOWrapper
+from itertools import pairwise
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import IO, Any, Literal, cast
+
+from pydantic import BaseModel, ConfigDict, PrivateAttr
+
+from kds.appdata import AppId, ApplicationData, ComObjectInfo, ParameterInfo, module_element_id
+from kds.series import Row, compact_series, expand_series
+
+_VARIANT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
+FINGERPRINT_SUFFIX = ".json.gz"
+
+
+class FingerprintConflict(ValueError):
+  """The target version already has a fingerprint for a different build."""
+
+
+class _Record(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+
+  id: str
+
+
+class ComObjectFingerprint(_Record):
+  object: str
+  number: int | None
+  name: str | None
+  dpt: str | None
+  flags: str
+  channel: str | None
+
+
+class ParameterFingerprint(_Record):
+  parameter: str
+  kind: Literal["enum", "number", "text", "other"]
+  values: list[int] | None
+  minimum: float | None
+  maximum: float | None
+
+
+class Fingerprint(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True)
+
+  format: Literal[2]
+  application_id: str
+  manufacturer: str
+  application_number: str
+  version: str
+  hash: str
+  channels: list[_Record]
+  module_defs: list[_Record]
+  com_objects: list[ComObjectFingerprint]
+  parameters: list[ParameterFingerprint]
+  _templates: dict[str, dict[str, tuple[str, ...]]] = PrivateAttr(default_factory=dict)
+
+  @property
+  def templates(self) -> dict[str, dict[str, tuple[str, ...]]]:
+    return self._templates
+
+  @cached_property
+  def ko_by_id(self) -> dict[str, ComObjectFingerprint]:
+    return {ko.id: ko for ko in self.com_objects}
+
+  @cached_property
+  def param_by_id(self) -> dict[str, ParameterFingerprint]:
+    return {param.id: param for param in self.parameters}
+
+  @cached_property
+  def channel_ids(self) -> set[str]:
+    return {channel.id for channel in self.channels}
+
+  @cached_property
+  def ko_names(self) -> dict[str, list[str]]:
+    names: dict[str, list[str]] = defaultdict(list)
+    for ko in self.com_objects:
+      if ko.name is not None:
+        names[ko.name].append(ko.id)
+    return {name: sorted(ids) for name, ids in names.items()}
+
+
+def _short_name(name: str) -> str | None:
+  return name if len(name) <= 60 else None
+
+
+def _ko(ko: ComObjectInfo) -> Row:
+  return {
+    "id": ko.id,
+    "object": ko.object_id,
+    "number": ko.number,
+    "name": _short_name(ko.name),
+    "dpt": ko.dpt,
+    "flags": ko.flags,
+    "channel": ko.channel,
+  }
+
+
+def _instance_prefix(identifier: str) -> str:
+  before, marker, after = identifier.partition("_MI-")
+  return before + marker + after.partition("_")[0]
+
+
+def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
+  instance_ids = {item.id for item in app.module_instances}
+  unused = {item.id for item in app.module_defs if item.id not in instance_ids}
+  enum_values = sorted({item.values for item in app.parameters if item.values is not None})
+  enum_keys = {values: i for i, values in enumerate(enum_values)}
+
+  def parameter(item: ParameterInfo) -> Row:
+    return {
+      "id": item.id,
+      "parameter": item.parameter_id,
+      "kind": item.kind,
+      "values": enum_keys[item.values] if item.values is not None else None,
+      "minimum": item.minimum,
+      "maximum": item.maximum,
+    }
+
+  def plain(identifier: str) -> bool:
+    return _instance_prefix(identifier) not in instance_ids and not any(
+      identifier.startswith(f"{definition}_") for definition in unused
+    )
+
+  modules: list[Row] = []
+  for definition in sorted(unused | app.module_templates.keys()):
+    prefix = f"{definition}_"
+    template = app.module_templates.get(definition)
+    channels, objects, parameters = (
+      (template.channels, template.com_objects, template.parameters)
+      if template is not None
+      else (app.channels, app.com_objects, app.parameters)
+    )
+    ko_rows: list[Row] = []
+
+    def local(value: str, prefix: str = prefix, normalize: bool = template is not None) -> str:
+      relative = value.removeprefix(prefix)
+      return module_element_id(relative) if normalize else relative
+
+    for obj in objects:
+      if not obj.id.startswith(prefix):
+        continue
+      row = _ko(obj)
+      row.update(id=local(obj.id), object=local(obj.object_id))
+      if obj.channel is not None:
+        if obj.channel.startswith(prefix):
+          row["channel"] = local(obj.channel)
+        else:
+          row["channel"] = None
+          row["external_channel"] = obj.channel
+      if template is not None and obj.base_number is not None:
+        row["base"] = local(obj.base_number.removeprefix(f"{app.app_id.full}_"))
+      ko_rows.append(row)
+    modules.append(
+      {
+        "id": definition,
+        "channels": sorted(local(item.id) for item in channels if item.id.startswith(prefix)),
+        "com_objects": sorted(ko_rows, key=lambda row: row["id"]),
+        "parameters": sorted(
+          (
+            parameter(item) | {"id": local(item.id), "parameter": local(item.parameter_id)}
+            for item in parameters
+            if item.id.startswith(prefix)
+          ),
+          key=lambda row: row["id"],
+        ),
+      }
+    )
+  objects, object_series = compact_series(
+    [
+      (item.name if len(item.name) <= 60 else "", _ko(item))
+      for item in app.com_objects
+      if plain(item.id)
+    ]
+  )
+  parameters, parameter_series = compact_series(
+    [(item.name, parameter(item)) for item in app.parameters if plain(item.id)]
+  )
+  return {
+    "format": 2,
+    "application_id": app.app_id.full,
+    "manufacturer": app.app_id.manufacturer,
+    "application_number": app.app_id.number,
+    "version": app.app_id.version,
+    "hash": app.app_id.hash,
+    "channels": [
+      {"id": item.id} for item in sorted(app.channels, key=lambda item: item.id) if plain(item.id)
+    ],
+    "module_defs": modules,
+    "module_instances": [
+      {
+        "id": item.id,
+        "definition": item.definition,
+        "args": item.arguments,
+        "channel": item.channel,
+      }
+      for item in sorted(app.module_instances, key=lambda item: item.id)
+    ],
+    "enum_values": [list(values) for values in enum_values],
+    "com_objects": objects,
+    "com_object_series": object_series,
+    "parameters": parameters,
+    "parameter_series": parameter_series,
+  }
+
+
+def fingerprint_path(root: Path, app: AppId, variant: str) -> Path:
+  if not _VARIANT.fullmatch(variant):
+    raise ValueError(f"Invalid application variant: {variant!r}")
+  return (
+    root
+    / "devices"
+    / app.manufacturer
+    / f"{app.number}-{variant}"
+    / "fingerprints"
+    / f"{app.version}{FINGERPRINT_SUFFIX}"
+  )
+
+
+def _write_compact(stream: IO[str], data: dict[str, Any]) -> None:
+  encoder = json.JSONEncoder(
+    separators=(",", ":"), sort_keys=True, ensure_ascii=False, allow_nan=False
+  )
+  stream.write("{\n")
+  for index, (key, value) in enumerate(data.items(), 1):
+    comma = "," if index < len(data) else ""
+    prefix = f"  {encoder.encode(key)}: "
+    if isinstance(value, list) and value:
+      records = cast(list[object], value)
+      stream.write(f"{prefix}[\n")
+      for record_index, record in enumerate(records, 1):
+        record_comma = "," if record_index < len(records) else ""
+        stream.write(f"    {encoder.encode(record)}{record_comma}\n")
+      stream.write(f"  ]{comma}\n")
+    else:
+      stream.write(f"{prefix}{encoder.encode(value)}{comma}\n")
+  stream.write("}\n")
+
+
+def write_fingerprint(
+  app: ApplicationData, root: Path, variant: str, *, force: bool = False
+) -> Path:
+  path = fingerprint_path(root, app.app_id, variant)
+  path.parent.mkdir(parents=True, exist_ok=True)
+  temp: Path | None = None
+  try:
+    with NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as stream:
+      temp = Path(stream.name)
+      _write_gzip(stream, make_fingerprint(app))
+    if force:
+      temp.replace(path)
+    else:
+      try:
+        # Publish new files without replacing a concurrently created fingerprint.
+        os.link(temp, path)
+      except FileExistsError:
+        previous = load_fingerprint(path)
+        if previous.hash != app.app_id.hash:
+          raise FingerprintConflict(
+            f"R15: {path} already has hash {previous.hash}; new hash is {app.app_id.hash}"
+          ) from None
+        temp.replace(path)
+  finally:
+    if temp is not None:
+      temp.unlink(missing_ok=True)
+  return path
+
+
+def _write_gzip(stream: IO[bytes], data: dict[str, Any]) -> None:
+  with (
+    gzip.GzipFile(filename="", mode="wb", fileobj=stream, compresslevel=6, mtime=0) as compressed,
+    TextIOWrapper(compressed, encoding="utf-8", newline="\n") as text,
+  ):
+    _write_compact(text, data)
+
+
+def check_fingerprint(app: ApplicationData, root: Path, variant: str) -> Path:
+  path = fingerprint_path(root, app.app_id, variant)
+  buffer = BytesIO()
+  _write_gzip(buffer, make_fingerprint(app))
+  if path.read_bytes() != buffer.getvalue():
+    raise ValueError(f"{path} differs from the generated fingerprint")
+  return path
+
+
+def _expand_fingerprint(data: Row) -> Fingerprint:
+  metadata = data.copy()
+  modules = metadata.pop("module_defs")
+  instances = metadata.pop("module_instances")
+  enums = metadata.pop("enum_values")
+  groups: dict[str, dict[str, tuple[str, ...]]] = {
+    name: {} for name in ("channels", "com_objects", "parameters")
+  }
+  for field, series_key in (
+    ("com_objects", "com_object_series"),
+    ("parameters", "parameter_series"),
+  ):
+    rows = list(metadata[field])
+    for template in metadata.pop(series_key):
+      members = list(expand_series(template))
+      rows.extend(members)
+      groups[field][f"{template['record']['id']} series"] = tuple(row["id"] for row in members)
+    metadata[field] = rows
+  metadata["channels"] = list(metadata["channels"])
+
+  by_definition: dict[str, list[Row]] = defaultdict(list)
+  for instance in instances:
+    by_definition[instance["definition"]].append(instance)
+  resolved_defs: list[Row] = []
+  for module in modules:
+    definition = module["id"]
+    members = by_definition.pop(definition, [{"id": definition, "channel": None, "args": {}}])
+    resolved_defs.extend({"id": member["id"]} for member in members)
+    for channel in module["channels"]:
+      ids = tuple(f"{member['id']}_{channel}" for member in members)
+      metadata["channels"].extend({"id": identifier} for identifier in ids)
+      groups["channels"][f"{definition}/{channel}"] = ids
+    for section, parent in (("com_objects", "object"), ("parameters", "parameter")):
+      for record in module[section]:
+        identifiers: list[str] = []
+        for member in members:
+          prefix = member["id"]
+          row = record | {"id": f"{prefix}_{record['id']}", parent: f"{prefix}_{record[parent]}"}
+          if section == "com_objects":
+            channel = row["channel"]
+            external = row.pop("external_channel", member["channel"])
+            row["channel"] = f"{prefix}_{channel}" if channel is not None else external
+            if (base := row.pop("base", None)) is not None:
+              number = member["args"][base]
+              row["number"] = None if number is None else row["number"] + number
+          identifiers.append(row["id"])
+          metadata[section].append(row)
+        groups[section][f"{definition}/{record['id']}"] = tuple(identifiers)
+  if by_definition:
+    raise ValueError(f"Unknown module definitions: {', '.join(sorted(by_definition))}")
+  metadata["module_defs"] = resolved_defs
+  for row in metadata["parameters"]:
+    key = row["values"]
+    if key is not None:
+      if type(key) is not int or not 0 <= key < len(enums):
+        raise ValueError(f"Invalid enum value list index {key!r}")
+      row["values"] = enums[key]
+  for section in ("channels", "module_defs", "com_objects", "parameters"):
+    rows = cast(list[Row], metadata[section])
+    rows.sort(key=lambda row: row["id"])
+    for previous, current in pairwise(rows):
+      if previous["id"] == current["id"]:
+        raise ValueError(f"{section}: Duplicate ID {current['id']}")
+  fingerprint = Fingerprint.model_validate(metadata)
+  fingerprint._templates = groups  # pyright: ignore[reportPrivateUsage]
+  return fingerprint
+
+
+def load_fingerprint(path: Path) -> Fingerprint:
+  if not path.name.endswith(FINGERPRINT_SUFFIX):
+    raise ValueError(f"Expected a compressed fingerprint: {path}")
+  try:
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    if not isinstance(data, dict):
+      raise TypeError("expected an object")
+    return _expand_fingerprint(cast(Row, data))
+  except (EOFError, zlib.error, KeyError, TypeError, IndexError, json.JSONDecodeError) as error:
+    raise OSError(f"Invalid fingerprint {path}: {error}") from error

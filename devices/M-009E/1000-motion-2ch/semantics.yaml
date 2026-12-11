@@ -1,0 +1,35 @@
+verification: documentation
+source: https://www.digitalhomesystems.com.au/documentation/BES_SR570000_Manual.pdf
+blocks:
+  - id: motion-1
+    block: XFB-PresenceSensor
+    channel: CH-1
+    when:
+      all:
+        - param: P-14_R-1
+          in: [1]
+        - param: P-17_R-2
+          in: [1]
+        - param: P-1_R-4103
+          in: [1]
+        - param: P-2_R-4104
+          in: [0]
+    datapoints:
+      - com_object: O-0_R-1
+        role: XDR-Occupancy
+  - id: motion-2
+    block: XFB-PresenceSensor
+    channel: CH-2
+    when:
+      all:
+        - param: P-19_R-4
+          in: [1]
+        - param: P-18_R-3
+          in: [1]
+        - param: P-28_R-13
+          in: [1]
+        - param: P-27_R-12
+          in: [0]
+    datapoints:
+      - com_object: O-6_R-8
+        role: XDR-Occupancy

@@ -1,0 +1,166 @@
+from collections.abc import Iterator
+from pathlib import Path
+
+from kds.expand import expand_application
+from kds.fingerprint import FINGERPRINT_SUFFIX
+from kds.model import Block, LibraryProfileType, Profile
+from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
+from kds.validate.rules_library import library_findings
+from kds.validate.rules_profiles import (
+  profile_properties,
+  profile_settings,
+  profile_type,
+  provided_blocks,
+  provided_scope,
+)
+from kds.validate.rules_refs import (
+  block_fingerprint,
+  block_vocabulary,
+  duplicate_ids,
+  include_fingerprint,
+  module_ref_on_device,
+  profile_scope,
+  version_findings,
+)
+from kds.validate.rules_text import documentation_sources, fingerprint_names, schema_text_findings
+
+__all__ = ["Finding", "validate"]
+
+
+def _source_findings(entry: AppEntry | ModuleEntry, repo: Repo) -> Iterator[Finding]:
+  semantics, profiles = entry.dir / "semantics.yaml", entry.dir / "profiles.yaml"
+  yield from documentation_sources(entry)
+  yield from duplicate_ids([b.id for b in entry.semantics.blocks], semantics, "blocks")
+  yield from duplicate_ids([p.id for p in entry.profiles.profiles], profiles, "profiles")
+  for file, section, items in (
+    (semantics, "blocks", entry.semantics.blocks),
+    (profiles, "profiles", entry.profiles.profiles),
+  ):
+    for i, item in enumerate(items):
+      if "#" in item.id:
+        yield Finding("R07", "error", file, f"{section}[{i}].id", "'#' is reserved for expansion")
+  for i, block in enumerate(entry.semantics.blocks):
+    yield from block_vocabulary(block, repo.vocab, semantics, f"blocks[{i}]")
+    if isinstance(entry, AppEntry):
+      yield from module_ref_on_device(block, semantics, f"blocks[{i}]")
+  for i, profile in enumerate(entry.profiles.profiles):
+    yield from profile_properties(profile, repo.vocab, profiles, f"profiles[{i}]")
+
+
+def _expanded_duplicates(
+  items: list[Block] | list[Profile], origins: list[tuple[Path, str]], version: str
+) -> Iterator[Finding]:
+  seen: dict[str, tuple[Path, str]] = {}
+  for item, (file, path) in zip(items, origins, strict=True):
+    if (previous := seen.get(item.id)) is not None:
+      yield Finding(
+        "R07",
+        "error",
+        file,
+        f"{path}.id",
+        f"Duplicate expanded ID {item.id} in version {version}; "
+        f"first defined at {previous[0]}:{previous[1]}.id",
+      )
+    else:
+      seen[item.id] = (file, path)
+
+
+def _device_findings(
+  repo: Repo, entry: AppEntry, types: dict[str, LibraryProfileType]
+) -> Iterator[Finding]:
+  yield from version_findings(entry)
+  for key, fingerprint in entry.fingerprints.items():
+    yield from fingerprint_names(
+      fingerprint, entry.dir / "fingerprints" / f"{key}{FINGERPRINT_SUFFIX}"
+    )
+  for version in dict.fromkeys(entry.application.versions):
+    fp = entry.fingerprints.get(version)
+    if fp is None:
+      continue
+    yield from include_fingerprint(entry, fp)
+    expanded = expand_application(repo, entry, version)
+    yield from expanded.findings
+    duplicates = [
+      *_expanded_duplicates(expanded.blocks, expanded.block_origins, version),
+      *_expanded_duplicates(expanded.profiles, expanded.profile_origins, version),
+    ]
+    if duplicates:
+      yield from duplicates
+      continue
+    blocks = {block.id: block for block in expanded.blocks}
+    for block, (file, path) in zip(expanded.blocks, expanded.block_origins, strict=True):
+      yield from block_fingerprint(block, fp, repo.vocab, file, path)
+    for profile, (file, path) in zip(expanded.profiles, expanded.profile_origins, strict=True):
+      yield from profile_scope(profile, entry, fp, file, path)
+      yield from provided_scope(profile, blocks, file, path)
+      provided, findings = provided_blocks(profile, blocks, file, path)
+      yield from findings
+      yield from profile_type(profile, provided, types, file, path)
+      yield from profile_settings(profile, provided, expanded.blocks, fp, file, path)
+
+
+def _module_profiles(
+  module: ModuleEntry, types: dict[str, LibraryProfileType]
+) -> Iterator[Finding]:
+  file = module.dir / "profiles.yaml"
+  blocks = {block.id: block for block in module.semantics.blocks}
+  for i, profile in enumerate(module.profiles.profiles):
+    path = f"profiles[{i}]"
+    provided, findings = provided_blocks(profile, blocks, file, path)
+    yield from findings
+    yield from profile_type(profile, provided, types, file, path)
+
+
+def _release_keys(repo: Repo) -> Iterator[Finding]:
+  seen: dict[tuple[str, str, str], tuple[str, Path]] = {}
+  for entry in repo.applications.values():
+    for version, fp in entry.fingerprints.items():
+      identity = (entry.application.manufacturer, entry.application.application_number, version)
+      path = entry.dir / "fingerprints" / f"{version}{FINGERPRINT_SUFFIX}"
+      old, previous = seen.setdefault(identity, (fp.hash, path))
+      if previous != path:
+        if old != fp.hash:
+          yield Finding(
+            "R15",
+            "error",
+            path,
+            "hash",
+            f"Version {version} has conflicting hashes {old} and {fp.hash} in {previous}",
+          )
+        else:
+          yield Finding(
+            "R03", "error", path, "version", f"Version {version} is already covered by {previous}"
+          )
+
+
+def validate_repo(repo: Repo, root: Path) -> list[Finding]:
+  types = {kind.id: kind for kind in repo.library.profile_types}
+  findings = [*repo.findings, *schema_text_findings(repo.schema_failures)]
+  for entry in repo.applications.values():
+    findings.extend(_source_findings(entry, repo))
+    findings.extend(_device_findings(repo, entry, types))
+  for module in repo.modules.values():
+    findings.extend(_source_findings(module, repo))
+    findings.extend(_module_profiles(module, types))
+  findings.extend(_release_keys(repo))
+  findings.extend(library_findings(repo, root))
+  return sorted(set(findings), key=lambda f: (f.file, f.yaml_path, f.rule, f.severity, f.message))
+
+
+def validate(root: Path, paths: list[Path] | None = None) -> list[Finding]:
+  if root.name == "examples" and any(root.glob("*/*/application.yaml")):
+    paths = [(root / path).resolve() for path in paths or [Path(".")]]
+    root = root.parent
+  findings = validate_repo(load_repo(root), root)
+  if paths is not None:
+    scope = [(root / path).resolve() for path in paths]
+    inputs = catalog_inputs(root)
+    findings = [
+      item for item in findings if any(item.file.resolve().is_relative_to(p) for p in scope)
+    ]
+    for path in scope:
+      if not path.exists():
+        findings.append(Finding("R01", "error", path, "$", "Validation path does not exist"))
+      elif not any(file.is_relative_to(path) for file in inputs):
+        findings.append(Finding("R01", "error", path, "$", "Validation path has no catalog inputs"))
+  return findings

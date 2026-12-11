@@ -1,0 +1,297 @@
+import re
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from functools import cached_property
+from pathlib import Path
+
+from pydantic import HttpUrl
+
+from kds.appdata import module_element_id
+from kds.fingerprint import ComObjectFingerprint, Fingerprint, ParameterFingerprint
+from kds.model import Block, Condition, Datapoint, ModuleInclude, Profile, Verification, When
+from kds.repo import AppEntry, Finding, ModuleEntry, Repo
+
+type ExpandedBlock = Block
+type ExpandedProfile = Profile
+
+
+@dataclass
+class ExpandedApplication:
+  blocks: list[ExpandedBlock]
+  profiles: list[ExpandedProfile]
+  findings: list[Finding]
+  block_origins: list[tuple[Path, str]]
+  profile_origins: list[tuple[Path, str]]
+
+
+def module_instances(include: ModuleInclude) -> range:
+  first, last = map(int, include.instances.split(".."))
+  return range(first, last + 1)
+
+
+def render_instance(template: str, instance: int) -> str:
+  concrete = template.replace("{n}", str(instance)).replace("{n:02d}", f"{instance:02d}")
+  if "{" in concrete or "}" in concrete:
+    raise ValueError(f"Unknown template variable in {template!r}")
+  return concrete
+
+
+def module_instance_id(selector: str, instance: int) -> str:
+  concrete = module_element_id(render_instance(selector, instance))
+  if "_M-" not in concrete:
+    concrete += f"_M-{instance}"
+  if "_MI-" not in concrete:
+    concrete += "_MI-1"
+  return concrete
+
+
+@dataclass
+class _Resolver:
+  fingerprint: Fingerprint
+  include: ModuleInclude
+  instance: int
+  warnings: list[str] = field(default_factory=list[str])
+
+  @cached_property
+  def module_instance(self) -> str | None:
+    if self.include.addressing != "module_def":
+      return None
+    if self.include.module_def is None:
+      raise ValueError("module_def addressing requires a ModuleDef ID")
+    identity = module_instance_id(self.include.module_def, self.instance)
+    if not any(item.id == identity for item in self.fingerprint.module_defs):
+      raise ValueError(f"Missing module instance {identity}")
+    return identity
+
+  @cached_property
+  def prefix(self) -> str:
+    return f"{self.include.scope_id}#{self.instance}/"
+
+  def _shift(self, selector: str, prefix: str, offset: int | None) -> tuple[int, str]:
+    match = re.fullmatch(rf"{prefix}-(\d+)(?:_(R-.+))?", selector)
+    if match is None:
+      raise ValueError(f"Expected a relative {prefix}-number in {selector!r}")
+    number = int(match[1]) + (offset or 0) + (self.instance - 1) * (self.include.stride or 0)
+    return number, match[2] or ""
+
+  def _pick[T: (ComObjectFingerprint, ParameterFingerprint)](
+    self, matches: list[T], selector: str, ref: str | None
+  ) -> T:
+    if ref:
+      matches = [item for item in matches if item.id.endswith(f"_{ref.lstrip('_')}")]
+    if not matches:
+      detail = f" with ref {ref}" if ref else ""
+      raise ValueError(f"No match for {selector!r}{detail}")
+    identifiers = {
+      item.object if isinstance(item, ComObjectFingerprint) else item.parameter for item in matches
+    }
+    if len(identifiers) != 1:
+      raise ValueError(f"Multiple objects match {selector!r}")
+    first = min(matches, key=lambda item: item.id)
+    if len(matches) > 1:
+      self.warnings.append(f"Multiple refs match {selector!r}; using {first.id}")
+    return first
+
+  def _ko_candidates(self, selector: str) -> Iterator[ComObjectFingerprint]:
+    if selector.startswith("name:"):
+      ids = self.fingerprint.ko_names.get(selector.removeprefix("name:"), [])
+      if self.module_instance is not None:
+        ids = [item for item in ids if item.startswith(f"{self.module_instance}_")]
+      yield from (self.fingerprint.ko_by_id[item] for item in ids)
+      return
+    if self.module_instance is not None:
+      selector = f"{self.module_instance}_{module_element_id(selector)}"
+    if selector in self.fingerprint.ko_by_id:
+      yield self.fingerprint.ko_by_id[selector]
+    else:
+      yield from (ko for ko in self.fingerprint.com_objects if ko.object == selector)
+
+  def ko(self, datapoint: Datapoint) -> Datapoint:
+    selector = render_instance(datapoint.com_object, self.instance)
+    ref = render_instance(datapoint.ref, self.instance) if datapoint.ref is not None else None
+    if ref is not None and self.module_instance is not None:
+      ref = module_element_id(ref)
+    if self.include.addressing == "offset":
+      number, suffix = self._shift(selector, "O", self.include.ko_offset)
+      matches = [ko for ko in self.fingerprint.com_objects if ko.number == number]
+      ref = ref or suffix
+    else:
+      matches = list(self._ko_candidates(selector))
+    ko = self._pick(matches, selector, ref)
+    return datapoint.model_copy(update={"com_object": ko.id, "ref": None})
+
+  def param(self, value: str) -> str:
+    selector = render_instance(value, self.instance)
+    if selector.startswith("$"):
+      binding = selector.removeprefix("$")
+      if binding not in self.include.parameter_bindings:
+        raise ValueError(f"No parameter binding for {selector!r}")
+      return self.application_param(self.include.parameter_bindings[binding])
+    ref: str | None = None
+    if self.include.addressing == "offset":
+      number, ref = self._shift(selector, "P", self.include.param_offset)
+      matches = [
+        param
+        for param in self.fingerprint.parameters
+        if param.parameter.rsplit("_", 1)[-1] == f"P-{number}"
+      ]
+    else:
+      if self.module_instance is not None:
+        selector = f"{self.module_instance}_{module_element_id(selector)}"
+      if selector in self.fingerprint.param_by_id:
+        return selector
+      matches = [p for p in self.fingerprint.parameters if p.parameter == selector]
+    return self._pick(matches, selector, ref).id
+
+  def application_param(self, value: str) -> str:
+    selector = render_instance(value, self.instance)
+    if selector not in self.fingerprint.param_by_id:
+      raise ValueError(f"No application parameter matches {selector!r}")
+    return selector
+
+  def channel(self, value: str) -> str:
+    selector = render_instance(value, self.instance)
+    if self.module_instance is not None:
+      selector = f"{self.module_instance}_{module_element_id(selector)}"
+    if selector not in self.fingerprint.channel_ids:
+      raise ValueError(f"No channel matches {selector!r}")
+    return selector
+
+  def when(self, when: When) -> When:
+    key = "all" if when.all is not None else "any"
+    conditions = when.all if when.all is not None else when.any
+    return when.model_copy(
+      update={
+        key: [
+          cond.model_copy(update={"param": self.param(cond.param)}) for cond in conditions or []
+        ]
+      }
+    )
+
+  def block(self, block: Block, default: Verification, source: HttpUrl | None) -> ExpandedBlock:
+    return block.model_copy(
+      update={
+        "id": self.prefix + render_instance(block.id, self.instance),
+        "channel": self.channel(block.channel) if block.channel is not None else None,
+        "when": self.when(block.when) if block.when is not None else None,
+        "datapoints": [self.ko(datapoint) for datapoint in block.datapoints],
+        "parameters": [
+          mapping.model_copy(update={"param": self.param(mapping.param)})
+          for mapping in block.parameters
+        ],
+        "verification": block.verification or default,
+        "source": block.source or source,
+      }
+    )
+
+  def profile(self, profile: Profile, source: HttpUrl | None) -> ExpandedProfile:
+    scope = profile.scope
+    if scope.channel is not None:
+      scope = scope.model_copy(update={"channel": self.channel(scope.channel)})
+    elif scope.module == self.include.module:
+      scope = scope.model_copy(update={"module": self.include.scope_id, "instance": self.instance})
+    prerequisites = [
+      condition.model_copy(update={"param": self.param(condition.param)})
+      for condition in profile.prerequisites
+    ]
+    prerequisites.extend(
+      condition.model_copy(update={"param": self.application_param(condition.param)})
+      for condition in self.include.profile_prerequisites
+    )
+    if (count := self.include.instance_count_param) is not None:
+      prerequisites.append(Condition(param=self.application_param(count), at_least=self.instance))
+    return profile.model_copy(
+      update={
+        "id": self.prefix + render_instance(profile.id, self.instance),
+        "scope": scope,
+        "prerequisites": prerequisites,
+        "source": profile.source or source,
+        "set": [
+          setting.model_copy(update={"param": self.param(setting.param)})
+          if setting.param is not None
+          else setting
+          for setting in profile.set
+        ],
+        "provides": [
+          render_instance(block_id if "#" in block_id else self.prefix + block_id, self.instance)
+          for block_id in profile.provides
+        ],
+      }
+    )
+
+
+def _module(
+  module: ModuleEntry, resolver: _Resolver
+) -> tuple[list[ExpandedBlock], list[ExpandedProfile]]:
+  # Resolve the instance even when a module contains no references.
+  _ = resolver.module_instance
+  return (
+    [
+      resolver.block(block, module.semantics.verification, module.semantics.source)
+      for block in module.semantics.blocks
+    ],
+    [resolver.profile(profile, module.profiles.source) for profile in module.profiles.profiles],
+  )
+
+
+def _origins(directory: Path, file: str, section: str, count: int) -> list[tuple[Path, str]]:
+  return [(directory / file, f"{section}[{i}]") for i in range(count)]
+
+
+def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApplication:
+  default = entry.semantics.verification
+  result = ExpandedApplication(
+    [
+      block.model_copy(
+        update={
+          "verification": block.verification or default,
+          "source": block.source or entry.semantics.source,
+        }
+      )
+      for block in entry.semantics.blocks
+    ],
+    [
+      profile.model_copy(update={"source": profile.source or entry.profiles.source})
+      for profile in entry.profiles.profiles
+    ],
+    [],
+    _origins(entry.dir, "semantics.yaml", "blocks", len(entry.semantics.blocks)),
+    _origins(entry.dir, "profiles.yaml", "profiles", len(entry.profiles.profiles)),
+  )
+  fingerprint = entry.fingerprints.get(version)
+  if fingerprint is None:
+    return result
+  file = entry.dir / "application.yaml"
+  seen: set[tuple[str, int]] = set()
+  for index, include in enumerate(entry.application.includes):
+    path = f"includes[{index}]"
+    module = repo.modules.get(include.module)
+    if module is None:
+      result.findings.append(
+        Finding("R16", "error", file, path, f"Unknown module {include.module}")
+      )
+      continue
+    for instance in module_instances(include):
+      identity = (include.scope_id, instance)
+      context = f"Module {include.scope_id}, instance {instance}, version {version}"
+      if identity in seen:
+        result.findings.append(Finding("R16", "error", file, path, f"{context}: duplicate include"))
+        continue
+      seen.add(identity)
+      resolver = _Resolver(fingerprint, include, instance)
+      try:
+        blocks, profiles = _module(module, resolver)
+      except ValueError as error:
+        result.findings.append(Finding("R16", "error", file, path, f"{context}: {error}"))
+      else:
+        result.blocks.extend(blocks)
+        result.profiles.extend(profiles)
+        result.block_origins.extend(_origins(module.dir, "semantics.yaml", "blocks", len(blocks)))
+        result.profile_origins.extend(
+          _origins(module.dir, "profiles.yaml", "profiles", len(profiles))
+        )
+      result.findings.extend(
+        Finding("R16", "warning", file, path, f"{context}: {message}")
+        for message in resolver.warnings
+      )
+  return result

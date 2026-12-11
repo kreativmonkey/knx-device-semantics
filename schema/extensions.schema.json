@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "ExtensionBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/_Text"
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "rationale",
+        "roles"
+      ],
+      "title": "ExtensionBlock",
+      "type": "object"
+    },
+    "ExtensionProperty": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/_Text"
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "rationale"
+      ],
+      "title": "ExtensionProperty",
+      "type": "object"
+    },
+    "ExtensionRole": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/_Text"
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "dpt": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dpt",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "rationale",
+        "dpt"
+      ],
+      "title": "ExtensionRole",
+      "type": "object"
+    },
+    "LanguageCode": {
+      "pattern": "^[a-z]{2}-[A-Z]{2}$",
+      "type": "string"
+    },
+    "Translation": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "title": "Translation",
+      "type": "object"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Text": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "roles": {
+      "items": {
+        "$ref": "#/$defs/ExtensionRole"
+      },
+      "title": "Roles",
+      "type": "array"
+    },
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/ExtensionBlock"
+      },
+      "title": "Blocks",
+      "type": "array"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExtensionProperty"
+      },
+      "title": "Properties"
+    }
+  },
+  "required": [
+    "roles",
+    "blocks",
+    "properties"
+  ],
+  "title": "ExtensionsFile",
+  "type": "object"
+}

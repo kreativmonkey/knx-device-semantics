@@ -1,0 +1,56 @@
+source: https://www.mdt.de/download/MDT_TM_SCN_03_Presence_Detector_3_4_fold_MR16.pdf
+profiles:
+  - id: light-1-switch
+    implements: input.light-switch
+    title: Send binary lighting commands from light output 1
+    scope:
+      channel: CH-1
+    set:
+      - param: P-138_R-256
+        value: 1
+      - param: P-1010_R-456
+        value: 0
+      - param: P-15_R-3
+        value: 0
+    provides: [light-1-switch]
+    verification: documentation
+  - id: light-2-switch
+    implements: input.light-switch
+    title: Send binary lighting commands from light output 2
+    scope:
+      channel: CH-2
+    set:
+      - param: P-139_R-528
+        value: 1
+      - param: P-690_R-728
+        value: 0
+      - param: P-15_R-3
+        value: 0
+    provides: [light-2-switch]
+    verification: documentation
+  - id: light-3-switch
+    implements: input.light-switch
+    title: Send binary lighting commands from light output 3
+    scope:
+      channel: CH-3
+    set:
+      - param: P-49_R-784
+        value: 1
+      - param: P-691_R-984
+        value: 0
+      - param: P-15_R-3
+        value: 0
+    provides: [light-3-switch]
+    verification: documentation
+  - id: hvac-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy from the HVAC output
+    scope:
+      channel: CH-4
+    set:
+      - param: P-140_R-1072
+        value: 1
+      - param: P-1014_R-1089
+        value: 0
+    provides: [hvac-occupancy]
+    verification: documentation

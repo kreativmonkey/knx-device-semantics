@@ -1,0 +1,44 @@
+verification: documentation
+source: https://github.com/OpenKNX/OFM-SensorModule
+blocks:
+  - id: occupancy
+    source: https://github.com/OpenKNX/OFM-PresenceModule
+    block: XFB-PresenceSensor
+    channel: CH-PM
+    when:
+      all:
+        - param: UP-3000003_R-300000301
+          in: [1]
+    datapoints:
+      - com_object: O-21_R-300000501
+        role: XDR-Occupancy
+  - id: room-temperature
+    block: XFB-IndoorClimateSensor
+    channel: CH-SENS
+    when:
+      all:
+        - param: UP-4000200_R-400020001
+          not_in: [0]
+    datapoints:
+      - com_object: O-60_R-400006001
+        role: DR-9
+  - id: room-humidity
+    block: XFB-IndoorClimateSensor
+    channel: CH-SENS
+    when:
+      all:
+        - param: UP-4000201_R-400020101
+          not_in: [0]
+    datapoints:
+      - com_object: O-61_R-400006101
+        role: XDR-RelativeHumidity
+  - id: sensor-illuminance
+    block: FB-Indoor.20Brightness.20Sensor
+    channel: CH-SENS
+    when:
+      all:
+        - param: UP-4000205_R-400020501
+          not_in: [0]
+    datapoints:
+      - com_object: O-87_R-400008701
+        role: XDR-Illuminance

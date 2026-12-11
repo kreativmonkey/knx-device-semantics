@@ -1,0 +1,275 @@
+verification: documentation
+source: https://partner.gira.de/data3/21113390.pdf
+blocks:
+  # Groups and central control share the same addressing family.
+  - id: group-dimming
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [0]
+    datapoints:
+      - com_object: O-5-0_R-1
+        role: DR-1
+      - com_object: O-5-3_R-2
+        role: DR-3
+      - com_object: O-5-4_R-3
+        role: DR-14
+  - id: group-switch-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [0]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-119_R-215
+          in: [1]
+    datapoints:
+      - com_object: O-5-1_R-4
+        role: DR-2
+  - id: group-brightness-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [0]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-126_R-227
+          in: [1]
+    datapoints:
+      - com_object: O-5-5_R-6
+        role: DR-4
+  - id: device-dimming
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          not_in: [5]
+    datapoints:
+      - com_object: O-5-0_R-1
+        role: DR-1
+      - com_object: O-5-3_R-2
+        role: DR-3
+      - com_object: O-5-4_R-3
+        role: DR-14
+  - id: device-switch-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          not_in: [5]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-119_R-215
+          in: [1]
+    datapoints:
+      - com_object: O-5-1_R-4
+        role: DR-2
+  - id: device-brightness-status
+    block: FB-Dimming.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          not_in: [5]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-126_R-227
+          in: [1]
+    datapoints:
+      - com_object: O-5-5_R-6
+        role: DR-4
+  # An individual DT7 output switches and can report its switching state.
+  - id: dt7-switch
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [5]
+    datapoints:
+      - com_object: O-5-0_R-1
+        role: DR-1
+  - id: dt7-switch-status
+    block: FB-Light.20Switching.20Actuator.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [5]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-119_R-215
+          in: [1]
+    datapoints:
+      - com_object: O-5-1_R-4
+        role: DR-2
+  - id: group-rgb-command
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-11_R-13
+          in: [0]
+        - param: P-277_R-429
+          in: [2]
+        - param: UP-278_R-431
+          in: [1]
+    datapoints:
+      - com_object: O-5-12_R-62
+        role: XDR-LightColourCommand
+  - id: group-rgb-feedback
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-11_R-13
+          in: [0]
+        - param: P-277_R-429
+          in: [2]
+        - param: P-244_R-389
+          in: [1]
+        - param: UP-278_R-431
+          in: [1]
+    datapoints:
+      - com_object: O-5-13_R-63
+        role: XDR-LightColourStatus
+  - id: device-rgb-command
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [7]
+        - param: UP-278_R-431
+          in: [1]
+    datapoints:
+      - com_object: O-5-12_R-62
+        role: XDR-LightColourCommand
+  - id: device-rgb-feedback
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [7]
+        - param: P-244_R-389
+          in: [1]
+        - param: UP-278_R-431
+          in: [1]
+    datapoints:
+      - com_object: O-5-13_R-63
+        role: XDR-LightColourStatus
+  - id: group-rgbw-command
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-11_R-13
+          in: [0]
+        - param: P-277_R-429
+          in: [3]
+        - param: UP-232_R-376
+          in: [3]
+    datapoints:
+      - com_object: O-5-12_R-64
+        role: XDR-LightColourCommand
+  - id: group-rgbw-feedback
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-11_R-13
+          in: [0]
+        - param: P-277_R-429
+          in: [3]
+        - param: P-244_R-389
+          in: [1]
+        - param: UP-232_R-376
+          in: [3]
+    datapoints:
+      - com_object: O-5-13_R-65
+        role: XDR-LightColourStatus
+  - id: device-rgbw-command
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [8]
+        - param: UP-232_R-376
+          in: [3]
+    datapoints:
+      - com_object: O-5-12_R-64
+        role: XDR-LightColourCommand
+  - id: device-rgbw-feedback
+    block: XFB-ColourActuator
+    channel: CH-1
+    when:
+      all:
+        - param: $dt8-enable
+          in: [1]
+        - param: P-107_R-198
+          in: [1]
+        - param: P-11_R-13
+          in: [1]
+        - param: P-274_R-426
+          in: [8]
+        - param: P-244_R-389
+          in: [1]
+        - param: UP-232_R-376
+          in: [3]
+    datapoints:
+      - com_object: O-5-13_R-65
+        role: XDR-LightColourStatus

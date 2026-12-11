@@ -1,0 +1,12 @@
+source: https://github.com/OpenKNX/OFM-PresenceModule
+profiles:
+  - id: occupancy
+    implements: sensor.occupancy
+    title: Publish occupancy from compatible hardware
+    scope:
+      channel: CH-PM
+    set:
+      - param: UP-3000003_R-300000301
+        value: 1
+    provides: [occupancy]
+    verification: documentation
