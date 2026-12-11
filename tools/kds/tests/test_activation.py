@@ -137,6 +137,8 @@ def test_validator_rejects_repeated_visibility(tmp_path: Path, application_xml: 
     "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
   )
   semantics.write_text(block + "    when: {all: [{param: P-1_R-1, in: [1]}]}\n")
-  assert any(f.rule == "R20" and f.yaml_path == "blocks[0].when" for f in validate(tmp_path))
+  assert any(
+    f.rule == "R20" and f.yaml_path == "blocks[0].when" for f in validate(tmp_path, full=True)
+  )
   semantics.write_text(block + "    when: {all: [{param: P-2_R-2, in: [1]}]}\n")
-  assert not any(f.rule == "R20" for f in validate(tmp_path))
+  assert not any(f.rule == "R20" for f in validate(tmp_path, full=True))

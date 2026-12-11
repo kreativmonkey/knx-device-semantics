@@ -22,6 +22,13 @@ class ExpandedApplication:
   findings: list[Finding]
   block_origins: list[tuple[Path, str]]
   profile_origins: list[tuple[Path, str]]
+  named_objects: set[str] = field(default_factory=set[str])
+  module_instances: set[str] = field(default_factory=set[str])
+  include_parameters: set[str] = field(default_factory=set[str])
+
+
+class MissingReference(ValueError):
+  """A selector does not resolve against the fingerprint."""
 
 
 def module_instances(include: ModuleInclude) -> range:
@@ -74,6 +81,7 @@ class _Resolver:
   include: ModuleInclude
   instance: int
   warnings: list[str] = field(default_factory=list[str])
+  named_objects: set[str] = field(default_factory=set[str])
 
   @cached_property
   def module_instance(self) -> str | None:
@@ -81,7 +89,7 @@ class _Resolver:
       return None
     identity = module_instance_id(self.include, self.instance)
     if not any(item.id == identity for item in self.fingerprint.module_defs):
-      raise ValueError(f"Missing module instance {identity}")
+      raise MissingReference(f"Missing module instance {identity}")
     return identity
 
   @cached_property
@@ -102,7 +110,7 @@ class _Resolver:
       matches = [item for item in matches if item.id.endswith(f"_{ref.lstrip('_')}")]
     if not matches:
       detail = f" with ref {ref}" if ref else ""
-      raise ValueError(f"No match for {selector!r}{detail}")
+      raise MissingReference(f"No match for {selector!r}{detail}")
     identifiers = {
       item.object if isinstance(item, ComObjectFingerprint) else item.parameter for item in matches
     }
@@ -139,6 +147,8 @@ class _Resolver:
     else:
       matches = list(self._ko_candidates(selector))
     ko = self._pick(matches, selector, ref)
+    if selector.startswith("name:"):
+      self.named_objects.add(ko.id)
     return datapoint.model_copy(update={"com_object": ko.id, "ref": None})
 
   def param(self, value: str) -> str:
@@ -169,7 +179,7 @@ class _Resolver:
   def application_param(self, value: str) -> str:
     selector = render_instance(value, self.instance)
     if selector not in self.fingerprint.param_by_id:
-      raise ValueError(f"No application parameter matches {selector!r}")
+      raise MissingReference(f"No application parameter matches {selector!r}")
     return selector
 
   def channel(self, value: str) -> str:
@@ -177,7 +187,7 @@ class _Resolver:
     if self.module_instance is not None:
       selector = f"{self.module_instance}_{module_element_id(selector)}"
     if selector not in self.fingerprint.channel_ids:
-      raise ValueError(f"No channel matches {selector!r}")
+      raise MissingReference(f"No channel matches {selector!r}")
     return selector
 
   @cached_property
@@ -306,6 +316,12 @@ def _origins(directory: Path, file: str, section: str, count: int) -> list[tuple
 
 
 def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApplication:
+  return expand_entry(entry, version, repo.modules)
+
+
+def expand_entry(
+  entry: AppEntry, version: str, modules: dict[str, ModuleEntry]
+) -> ExpandedApplication:
   default = entry.semantics.verification
   profiles = entry.profiles.profiles
   profile_origins = _origins(entry.dir, "profiles.yaml", "profiles", len(profiles))
@@ -341,7 +357,7 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
     path = f"includes[{index}]"
     if include.versions is not None and version not in include.versions:
       continue
-    module = repo.modules.get(include.module)
+    module = modules.get(include.module)
     if module is None:
       result.findings.append(
         Finding("R16", "error", file, path, f"Unknown module {include.module}")
@@ -358,8 +374,17 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
       try:
         blocks, profiles = _module(module, resolver, version)
       except ValueError as error:
-        result.findings.append(Finding("R16", "error", file, path, f"{context}: {error}"))
+        rule = (
+          "R22" if fingerprint.scope == "subset" and isinstance(error, MissingReference) else "R16"
+        )
+        result.findings.append(Finding(rule, "error", file, path, f"{context}: {error}"))
       else:
+        if resolver.module_instance is not None:
+          result.module_instances.add(resolver.module_instance)
+        result.include_parameters.update(
+          condition.param for condition in resolver.activation_conditions
+        )
+        result.named_objects.update(resolver.named_objects)
         result.blocks.extend(blocks)
         result.profiles.extend(profiles)
         selected = include.blocks

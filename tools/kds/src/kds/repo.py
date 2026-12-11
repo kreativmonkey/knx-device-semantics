@@ -6,7 +6,12 @@ from pydantic import BaseModel, ValidationError
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
-from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
+from kds.fingerprint import (
+  FINGERPRINT_SUFFIX,
+  Fingerprint,
+  load_fingerprint,
+  local_fingerprint_directory,
+)
 from kds.model import (
   ApplicationFile,
   DptEquivalencesFile,
@@ -46,6 +51,7 @@ class AppEntry:
   semantics: SemanticsFile
   profiles: ProfilesFile
   fingerprints: dict[str, Fingerprint]
+  local_versions: frozenset[str] = frozenset()
 
 
 @dataclass
@@ -150,6 +156,41 @@ def _module_paths(root: Path) -> list[Path]:
   return sorted((root / "modules").glob("*/*/module.yaml"))
 
 
+def _read_module(path: Path, diagnostics: _Diagnostics) -> ModuleEntry | None:
+  metadata = _read_model(path, ModuleFile, diagnostics)
+  content = _entry_content(path.parent, diagnostics)
+  if metadata is None or content is None:
+    return None
+  return ModuleEntry(path.parent, metadata, *content)
+
+
+def load_contribution(
+  root: Path, directory: Path, fingerprint: Fingerprint
+) -> tuple[AppEntry, dict[str, ModuleEntry]]:
+  """Load just the contribution needed to select records for one fingerprint."""
+  diagnostics = _Diagnostics()
+  metadata = _read_model(directory / "application.yaml", ApplicationFile, diagnostics)
+  content = _entry_content(directory, diagnostics)
+  modules: dict[str, ModuleEntry] = {}
+  if metadata is not None:
+    for identifier in dict.fromkeys(include.module for include in metadata.includes):
+      path = root / "modules" / identifier / "module.yaml"
+      if (module := _read_module(path, diagnostics)) is not None and module.module.id == identifier:
+        modules[identifier] = module
+  if metadata is None or content is None or diagnostics.findings:
+    raise ValueError("\n".join(map(str, diagnostics.findings)))
+  if (
+    (metadata.manufacturer, metadata.application_number)
+    != (fingerprint.manufacturer, fingerprint.application_number)
+    or directory.name != f"{metadata.application_number}-{metadata.variant}"
+    or fingerprint.version not in metadata.versions
+  ):
+    raise ValueError(
+      f"{directory / 'application.yaml'} does not cover {fingerprint.application_id}"
+    )
+  return AppEntry(directory, metadata, *content, {fingerprint.version: fingerprint}), modules
+
+
 def catalog_inputs(root: Path) -> set[Path]:
   applications = _application_paths(root)
   definitions = [*applications, *_module_paths(root)]
@@ -179,7 +220,7 @@ def catalog_inputs(root: Path) -> set[Path]:
   }
 
 
-def load_repo(root: Path) -> Repo:
+def load_repo(root: Path, *, full: bool = False) -> Repo:
   diagnostics = _Diagnostics()
   applications: dict[Path, AppEntry] = {}
   for path in _application_paths(root):
@@ -188,18 +229,45 @@ def load_repo(root: Path) -> Repo:
     content = _entry_content(directory, diagnostics)
     fingerprints = _entry_fingerprints(directory, diagnostics)
     if application is not None and content is not None:
-      applications[directory] = AppEntry(directory, application, *content, fingerprints)
+      local_versions: set[str] = set()
+      if full:
+        local_dir = local_fingerprint_directory(directory)
+        local = _entry_fingerprints(local_dir, diagnostics)
+        for version in application.versions:
+          if version in local:
+            fingerprint = local[version]
+            canonical = fingerprints.get(version)
+            compatible = application.compatible_build_hashes.get(version, {})
+            if fingerprint.scope != "full" or (
+              canonical is not None
+              and fingerprint.hash != canonical.hash
+              and fingerprint.hash not in compatible
+            ):
+              diagnostics.findings.append(
+                Finding(
+                  "R22", "error", path, f"versions.{version}", "Invalid local full fingerprint"
+                )
+              )
+              continue
+            fingerprints[version] = fingerprint
+            local_versions.add(version)
+          elif version in fingerprints and fingerprints[version].scope == "subset":
+            diagnostics.findings.append(
+              Finding("R22", "error", path, f"versions.{version}", "Missing local full fingerprint")
+            )
+      applications[directory] = AppEntry(
+        directory, application, *content, fingerprints, frozenset(local_versions)
+      )
 
   modules: dict[str, ModuleEntry] = {}
   for path in _module_paths(root):
-    module = _read_model(path, ModuleFile, diagnostics)
-    content = _entry_content(path.parent, diagnostics)
-    if module is not None and content is not None:
-      if module.id in modules:
-        message = f"Duplicate module {module.id}; already defined in {modules[module.id].dir}"
+    if (module := _read_module(path, diagnostics)) is not None:
+      identifier = module.module.id
+      if identifier in modules:
+        message = f"Duplicate module {identifier}; already defined in {modules[identifier].dir}"
         diagnostics.findings.append(Finding("R01", "error", path, "id", message))
       else:
-        modules[module.id] = ModuleEntry(path.parent, module, *content)
+        modules[identifier] = module
 
   standard = _read_model(
     root / "vocab/standard.yaml", StandardVocabulary, diagnostics, default=StandardVocabulary()

@@ -54,7 +54,7 @@ def test_duplicate_expanded_fingerprint_ids_are_r01(
 ) -> None:
   args = ["scaffold", str(application_xml), "--variant", "example", "--root", str(tmp_path)]
   assert main(args) == 0
-  path = tmp_path / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  path = write_fingerprint(read_application(application_xml), tmp_path, "example")
   raw = json.loads(gzip.decompress(path.read_bytes()))
   duplicate = dict(raw["com_objects"][0], dpt="DPST-5-1")
   if overlap == "explicit":
@@ -142,7 +142,9 @@ def test_fingerprint_refuses_other_hash(tmp_path: Path, application_xml: Path) -
   assert (
     main(["fingerprint", str(xml), "--variant", "example", "--root", str(tmp_path), "--force"]) == 0
   )
-  assert load_fingerprint(path).hash == "EEEE"
+  local = fingerprint_path(tmp_path / "local", app.app_id, "example")
+  assert load_fingerprint(local).hash == "EEEE"
+  assert path.read_bytes() == first
 
 
 def test_fingerprint_all_requires_a_repository_mapping(tmp_path: Path, knxprod: Path) -> None:
@@ -156,7 +158,9 @@ def test_fingerprint_all_requires_a_repository_mapping(tmp_path: Path, knxprod: 
     encoding="utf-8",
   )
   assert main(args) == 0
-  assert (directory / "fingerprints/10.json.gz").is_file()
+  local = tmp_path / "local" / directory.relative_to(tmp_path)
+  assert (local / "fingerprints/10.json.gz").is_file()
+  assert not (directory / "fingerprints/10.json.gz").exists()
 
 
 def test_fingerprint_check_is_read_only(tmp_path: Path, application_xml: Path) -> None:
@@ -165,7 +169,7 @@ def test_fingerprint_check_is_read_only(tmp_path: Path, application_xml: Path) -
   path = fingerprint_path(tmp_path, app.app_id, "example")
   assert main([*args, "--check"]) == 1
   assert not path.parent.exists()
-  assert main(args) == 0
+  assert main(["scaffold", *args[1:]]) == 0
   assert main([*args, "--check"]) == 0
   original = gzip.decompress(path.read_bytes())
   changed = gzip.compress(original, mtime=42)
@@ -181,6 +185,12 @@ def test_fingerprint_check_accepts_only_declared_equivalent_builds(
   assert main(["scaffold", str(application_xml), *root]) == 0
   app = read_application(application_xml)
   path = fingerprint_path(tmp_path, app.app_id, "example")
+  (path.parent.parent / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: output\n    block: FB-Example\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  assert main(["fingerprint", str(application_xml), *root, "--subset"]) == 0
   original = path.read_bytes()
   alternative = tmp_path / "other.xml"
   xml = (
@@ -244,6 +254,7 @@ def test_declared_hash_does_not_certify_changed_activation(
   assert main([*args, "--compare", str(canonical)]) == 1
 
   alternative.write_text(xml)
+  metadata.write_text(document)
   capsys.readouterr()
   assert main([*args, "--compare", str(canonical)]) == 0
   metadata.write_text(document + f"compatible_build_hashes: {capsys.readouterr().out}")

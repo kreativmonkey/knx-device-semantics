@@ -24,15 +24,8 @@ def test_bundle_matches_schema(
   assert main(["vocab", "update", str(_MASTER)]) == 0
   alternate = tmp_path / "alternate.xml"
   alternate.write_text(application_xml.read_text().replace("ABCD", "EEEE"))
-  capsys.readouterr()
-  assert (
-    main(["fingerprint", str(alternate), "--variant", "example", "--compare", str(application_xml)])
-    == 0
-  )
-  proof = capsys.readouterr().out
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
     file.write(
-      f"compatible_build_hashes: {proof}"
       'includes: [{module: example/button, instances: "1..2", addressing: name_template}]\n'
     )
   module = tmp_path / "modules/example/button"
@@ -48,6 +41,15 @@ def test_bundle_matches_schema(
     "    parameters: [{property: PID-999-1, param: P-1_R-1, map: {1: 20}}]\n",
     encoding="utf-8",
   )
+  assert main(["fingerprint", str(application_xml), "--variant", "example", "--subset"]) == 0
+  capsys.readouterr()
+  assert (
+    main(["fingerprint", str(alternate), "--variant", "example", "--compare", str(application_xml)])
+    == 0
+  )
+  proof = capsys.readouterr().out
+  with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
+    file.write(f"compatible_build_hashes: {proof}")
   assert main(["build", "--data-version", "2026.12.10"]) == 0
   document = json.loads((tmp_path / "dist/knx-device-semantics.json").read_text(encoding="utf-8"))
   schema = json.loads((_ROOT / "schema/bundle.schema.json").read_text(encoding="utf-8"))

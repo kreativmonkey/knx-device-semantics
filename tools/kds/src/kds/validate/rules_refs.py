@@ -141,7 +141,11 @@ def version_findings(entry: AppEntry) -> Iterator[Finding]:
         yield Finding(
           "R15", "error", file, f"{path}.{build_hash}", f"Duplicate build hash {build_hash}"
         )
-      if fingerprint is not None and evidence.fingerprint_sha256 != fingerprint.sha256:
+      if (
+        fingerprint is not None
+        and version not in entry.local_versions
+        and evidence.fingerprint_sha256 != fingerprint.sha256
+      ):
         yield Finding(
           "R15",
           "error",

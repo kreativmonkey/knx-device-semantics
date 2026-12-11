@@ -1,11 +1,14 @@
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 import pytest
 
 from kds.fingerprint import write_fingerprint
 from kds.source import read_application
-from kds.validate import validate
+from kds.validate import validate as validate_catalog
+
+validate = partial(validate_catalog, full=True)
 
 
 @pytest.mark.parametrize(

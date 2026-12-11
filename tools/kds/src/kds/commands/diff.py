@@ -18,7 +18,12 @@ from kds.expand import (
   module_instances,
   render_instance,
 )
-from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
+from kds.fingerprint import (
+  FINGERPRINT_SUFFIX,
+  Fingerprint,
+  load_fingerprint,
+  local_fingerprint_directory,
+)
 from kds.model import ModuleInclude
 from kds.repo import load_repo
 
@@ -94,6 +99,7 @@ def _affected_modules(
   entry = repo.applications.get(absolute)
   if entry is None:
     return
+  entry.fingerprints[old.version] = old
   expanded = expand_application(repo, entry, old.version)
   sources = {
     (module.dir / filename, f"{section}[{i}]"): source
@@ -107,6 +113,7 @@ def _affected_modules(
   includes = {
     f"{include.scope_id}#{instance}": (index, include, instance)
     for index, include in enumerate(entry.application.includes)
+    if include.versions is None or old.version in include.versions
     for instance in module_instances(include)
   }
   app_file = directory / "application.yaml"
@@ -175,13 +182,24 @@ def _affected_modules(
           yield app_file, f"{base}.{binding}", param
 
 
+def _full_version(directory: Path, version: str) -> Fingerprint:
+  name = f"{version}{FINGERPRINT_SUFFIX}"
+  local = local_fingerprint_directory(directory) / "fingerprints" / name
+  path = local if local.is_file() else directory / "fingerprints" / name
+  fingerprint = load_fingerprint(path)
+  if fingerprint.scope != "full":
+    raise ValueError(
+      f"{directory}: generate the full fingerprint for {version} with kds fingerprint"
+    )
+  return fingerprint
+
+
 def _run(args: Namespace) -> int:
   directory = cast(Path, args.app_dir)
-  fingerprints = directory / "fingerprints"
   affected: list[tuple[Path, str, str]] = []
   try:
-    old = load_fingerprint(fingerprints / f"{args.old}{FINGERPRINT_SUFFIX}")
-    new = load_fingerprint(fingerprints / f"{args.new}{FINGERPRINT_SUFFIX}")
+    old = _full_version(directory, cast(str, args.old))
+    new = _full_version(directory, cast(str, args.new))
     changes = diff_fingerprints(old, new)
     removed = {key: set(items) for key, items in changes.removed.items()}
     if any(removed.values()):

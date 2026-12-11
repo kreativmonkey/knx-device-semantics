@@ -25,9 +25,11 @@ def test_example_fingerprint_matches_fixture(tmp_path: Path, application_xml: Pa
     write_fingerprint(read_application(application_xml), tmp_path, "example")
   )
   assert fixture.application_id == example.application_id
-  assert fixture.channel_ids == example.channel_ids
-  assert all(example.ko_by_id[row.id] == row for row in fixture.com_objects)
-  assert all(example.param_by_id[row.id] == row for row in fixture.parameters)
+  assert example.scope == "subset"
+  assert example.channel_ids <= fixture.channel_ids
+  assert "O-10_R-2" not in example.ko_by_id
+  assert example.ko_by_id["O-10_R-1"].dpt == fixture.ko_by_id["O-10_R-1"].dpt
+  assert example.param_by_id["P-1_R-1"] == fixture.param_by_id["P-1_R-1"]
 
 
 def test_example_includes_a_module_and_selects_the_active_ref() -> None:
@@ -37,4 +39,4 @@ def test_example_includes_a_module_and_selects_the_active_ref() -> None:
   assert not expanded.findings
   block = next(b for b in expanded.blocks if b.id == "openknx/virtual-button#1/input")
   assert block.datapoints[0].com_object == "O-11_R-500101102"
-  assert entry.fingerprints["10"].ko_names["BTN_1In1"] == ["O-11_R-1", "O-11_R-500101102"]
+  assert entry.fingerprints["10"].ko_names["BTN_1In1"] == ["O-11_R-500101102"]

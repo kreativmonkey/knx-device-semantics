@@ -105,6 +105,7 @@ class Fingerprint(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
   format: Literal[2]
+  scope: Literal["full", "subset"] = "full"
   application_id: str
   manufacturer: str
   application_number: str
@@ -322,6 +323,13 @@ def fingerprint_path(root: Path, app: AppId, variant: str) -> Path:
   )
 
 
+def local_fingerprint_directory(directory: Path) -> Path:
+  if directory.parent.parent.name not in {"devices", "examples"}:
+    return directory
+  root = directory.parents[2]
+  return root / "local" / directory.relative_to(root)
+
+
 def _write_compact(stream: IO[str], data: dict[str, Any]) -> None:
   encoder = json.JSONEncoder(
     separators=(",", ":"), sort_keys=True, ensure_ascii=False, allow_nan=False
@@ -343,7 +351,7 @@ def _write_compact(stream: IO[str], data: dict[str, Any]) -> None:
 
 
 def write_fingerprint(
-  app: ApplicationData, root: Path, variant: str, *, force: bool = False
+  app: ApplicationData, root: Path, variant: str, *, force: bool = False, data: Row | None = None
 ) -> Path:
   path = fingerprint_path(root, app.app_id, variant)
   path.parent.mkdir(parents=True, exist_ok=True)
@@ -351,7 +359,7 @@ def write_fingerprint(
   try:
     with NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as stream:
       temp = Path(stream.name)
-      _write_gzip(stream, make_fingerprint(app))
+      _write_gzip(stream, make_fingerprint(app) if data is None else data)
     if force:
       temp.replace(path)
     else:
@@ -379,20 +387,20 @@ def _write_gzip(stream: IO[bytes], data: dict[str, Any]) -> None:
     _write_compact(text, data)
 
 
-def _matching_build_records(alternate: ApplicationData, canonical: Fingerprint) -> bool:
+def _matching_build_records(alternate: Fingerprint, canonical: Fingerprint) -> bool:
   canonical_id = parse_app_id(canonical.application_id)
-  if canonical.hash == alternate.app_id.hash or canonical_id != replace(
-    alternate.app_id, hash=canonical.hash, suffix=canonical_id.suffix
+  alternate_id = parse_app_id(alternate.application_id)
+  if canonical.hash == alternate.hash or canonical_id != replace(
+    alternate_id, hash=canonical.hash, suffix=canonical_id.suffix
   ):
     return False
   ignore = {"application_id", "hash"}
-  fingerprint = _expand_fingerprint(make_fingerprint(alternate))
-  return canonical.model_dump(exclude=ignore) == fingerprint.model_dump(exclude=ignore)
+  return canonical.model_dump(exclude=ignore) == alternate.model_dump(exclude=ignore)
 
 
-def _fingerprint_bytes(app: ApplicationData) -> bytes:
+def _fingerprint_bytes(data: Row) -> bytes:
   buffer = BytesIO()
-  _write_gzip(buffer, make_fingerprint(app))
+  _write_gzip(buffer, data)
   return buffer.getvalue()
 
 
@@ -403,10 +411,12 @@ def check_fingerprint(
   *,
   compatible_builds: Mapping[str, BuildCompatibility] | None = None,
   activation_sha256: str | None = None,
+  data: Row | None = None,
 ) -> Path:
   path = fingerprint_path(root, app.app_id, variant)
   stored = path.read_bytes()
-  if stored == _fingerprint_bytes(app):
+  generated = make_fingerprint(app) if data is None else data
+  if stored == _fingerprint_bytes(generated):
     return path
   proof = compatible_builds.get(app.app_id.hash) if compatible_builds else None
   if proof is not None:
@@ -414,7 +424,7 @@ def check_fingerprint(
       raise ValueError(f"{path} has changed since the compatibility review")
     if proof.activation_sha256 != activation_sha256:
       raise ValueError(f"{path} alternate build has different activation facts")
-    if _matching_build_records(app, _read_fingerprint(path, stored)):
+    if _matching_build_records(_expand_fingerprint(generated), _read_fingerprint(path, stored)):
       return path
   raise ValueError(f"{path} differs from the generated fingerprint")
 
@@ -426,19 +436,25 @@ def compare_builds(
   alternate_activation: str | None,
   root: Path,
   variant: str,
+  *,
+  data: Row | None = None,
 ) -> BuildCompatibility:
   path = fingerprint_path(root, canonical.app_id, variant)
   stored = path.read_bytes()
-  if stored != _fingerprint_bytes(canonical):
+  original = make_fingerprint(canonical)
+  if stored != _fingerprint_bytes(original if data is None else data):
     raise ValueError(f"{path} differs from the canonical ETS source")
-  fingerprint = _read_fingerprint(path, stored)
   if canonical_activation is None or canonical_activation != alternate_activation:
     raise ValueError("The normalized activation facts differ between builds")
-  if not _matching_build_records(alternate, fingerprint):
+  if not _matching_build_records(application_fingerprint(alternate), _expand_fingerprint(original)):
     raise ValueError("The expanded fingerprint records differ between builds")
   return BuildCompatibility(
     fingerprint_sha256=sha256(stored).hexdigest(), activation_sha256=canonical_activation
   )
+
+
+def application_fingerprint(app: ApplicationData) -> Fingerprint:
+  return _expand_fingerprint(make_fingerprint(app))
 
 
 def _expand_fingerprint(data: Row) -> Fingerprint:
