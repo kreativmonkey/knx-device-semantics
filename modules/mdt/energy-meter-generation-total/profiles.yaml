@@ -1,0 +1,15 @@
+profiles:
+  - id: electricity
+    implements: meter.electricity-generation
+    title: Report generated electricity across all phases
+    scope:
+      channel: CH-2
+    set:
+      - param: $power-enabled
+        value: 1
+      - param: $power-format
+        value: 0
+      - param: $main-register-enabled
+        value: 1
+    provides: [power-and-energy-watts]
+    verification: inferred

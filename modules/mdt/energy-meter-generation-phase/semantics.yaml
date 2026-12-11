@@ -1,0 +1,274 @@
+# The ETS format selectors choose distinct refs for watts or kilowatts,
+# Wh or kWh, and the three current encodings.
+verification: inferred
+blocks:
+  - id: power-and-energy-watts
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-1_R-1, in: [1]}
+        - {param: P-2_R-2, in: [0]}
+        - {param: P-37_R-37, in: [1]}
+    datapoints:
+      - com_object: O-2-0_R-1
+        role: XDR-ActivePower
+      - com_object: O-2-17_R-21
+        role: XDR-GeneratedEnergy
+  - id: power-only-watts
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-1_R-1, in: [1]}
+        - {param: P-2_R-2, in: [0]}
+        - {param: P-37_R-37, in: [0]}
+    datapoints:
+      - com_object: O-2-0_R-1
+        role: XDR-ActivePower
+  - id: power-and-energy-kilowatts
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-1_R-1, in: [1]}
+        - {param: P-2_R-2, in: [1]}
+        - {param: P-37_R-37, in: [1]}
+    datapoints:
+      - com_object: O-2-0_R-2
+        role: XDR-ActivePower
+      - com_object: O-2-17_R-21
+        role: XDR-GeneratedEnergy
+  - id: power-only-kilowatts
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-1_R-1, in: [1]}
+        - {param: P-2_R-2, in: [1]}
+        - {param: P-37_R-37, in: [0]}
+    datapoints:
+      - com_object: O-2-0_R-2
+        role: XDR-ActivePower
+  - id: energy-only
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-1_R-1, in: [0]}
+    datapoints:
+      - com_object: O-2-17_R-21
+        role: XDR-GeneratedEnergy
+  - id: current-milliamps-integer
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-19_R-19, in: [1]}
+        - {param: P-20_R-20, in: [0]}
+    datapoints:
+      - com_object: O-2-1_R-5
+        role: XDR-ElectricalCurrent
+        name: Phase current
+  - id: current-milliamps-float
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-19_R-19, in: [1]}
+        - {param: P-20_R-20, in: [1]}
+    datapoints:
+      - com_object: O-2-1_R-6
+        role: XDR-ElectricalCurrent
+        name: Phase current
+  - id: current-amps
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-19_R-19, in: [1]}
+        - {param: P-20_R-20, in: [2]}
+    datapoints:
+      - com_object: O-2-1_R-7
+        role: XDR-ElectricalCurrent
+        name: Phase current
+  - id: power-low
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-1_R-1, in: [1]}
+        - {param: P-12_R-12, in: [1]}
+    datapoints:
+      - com_object: O-2-6_R-4
+        role: XDR-ThresholdUnderrun
+        name: Power
+  - id: power-high
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-1_R-1, in: [1]}
+        - {param: P-5_R-5, in: [1]}
+    datapoints:
+      - com_object: O-2-7_R-3
+        role: XDR-ThresholdExceeded
+        name: Power
+  - id: current-low
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-19_R-19, in: [1]}
+        - {param: P-30_R-30, in: [1]}
+    datapoints:
+      - com_object: O-2-8_R-9
+        role: XDR-ThresholdUnderrun
+        name: Current
+  - id: current-high
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-19_R-19, in: [1]}
+        - {param: P-23_R-23, in: [1]}
+    datapoints:
+      - com_object: O-2-9_R-8
+        role: XDR-ThresholdExceeded
+        name: Current
+  - id: intermediate-total-watt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+        - {param: P-38_R-38, in: [0]}
+    datapoints:
+      - com_object: O-2-12_R-15
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, total
+  - id: intermediate-total-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+        - {param: P-38_R-38, in: [1]}
+    datapoints:
+      - com_object: O-2-12_R-18
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, total
+  - id: intermediate-day-watt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+        - {param: P-38_R-38, in: [0]}
+    datapoints:
+      - com_object: O-2-14_R-16
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, day
+  - id: intermediate-day-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+        - {param: P-38_R-38, in: [1]}
+    datapoints:
+      - com_object: O-2-14_R-19
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, day
+  - id: intermediate-night-watt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+        - {param: P-38_R-38, in: [0]}
+    datapoints:
+      - com_object: O-2-15_R-17
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, night
+  - id: intermediate-night-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+        - {param: P-38_R-38, in: [1]}
+    datapoints:
+      - com_object: O-2-15_R-20
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, night
+  - id: intermediate-reset
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-83_R-121, in: [1]}
+    datapoints:
+      - com_object: O-2-16_R-10
+        role: XDR-MeterRegisterReset
+        name: Intermediate register
+  - id: main-day-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+    datapoints:
+      - com_object: O-2-19_R-22
+        role: XDR-GeneratedEnergy
+        name: Main register, day
+  - id: main-night-kilowatt-hours
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+    datapoints:
+      - com_object: O-2-20_R-23
+        role: XDR-GeneratedEnergy
+        name: Main register, night
+  - id: main-reset
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+    datapoints:
+      - com_object: O-2-21_R-24
+        role: XDR-MeterRegisterReset
+        name: Main register
+  - id: meter-event-a
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-55_R-55, at_least: 1}
+    datapoints:
+      - com_object: O-2-22_R-29
+        role: XDR-MeterEvent
+        name: Meter event A
+  - id: meter-event-b
+    block: XFB-ElectricalMeter
+    channel: CH-4
+    when:
+      all:
+        - {param: P-37_R-37, in: [1]}
+        - {param: P-69_R-88, at_least: 1}
+    datapoints:
+      - com_object: O-2-23_R-30
+        role: XDR-MeterEvent
+        name: Meter event B

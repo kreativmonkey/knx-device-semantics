@@ -1,0 +1,15 @@
+profiles:
+  - id: electricity
+    implements: meter.electricity-import
+    title: Report imported electricity on phase {n}
+    scope:
+      channel: CH-3
+    set:
+      - param: P-1_R-1
+        value: 1
+      - param: P-2_R-2
+        value: 0
+      - param: P-65_R-65
+        value: 1
+    provides: [power-and-energy-watts]
+    verification: inferred
