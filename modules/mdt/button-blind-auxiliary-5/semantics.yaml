@@ -1,0 +1,13 @@
+# Use the object reference selected by the ETS conditions on each block.
+verification: inferred
+blocks:
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $mode
+          in: [0, 1]
+    datapoints:
+      - com_object: $dr-8
+        role: DR-8

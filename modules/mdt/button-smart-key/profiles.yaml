@@ -1,0 +1,93 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch a light (key {n})
+    scope:
+      module: mdt/button-smart-key
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: P-2_R-2
+        value: 0
+      - param: P-4_R-4
+        value: 0
+    provides: [switch]
+    verification: inferred
+  - id: dim
+    implements: button.light-dimming
+    title: Switch and dim a light (key {n})
+    scope:
+      module: mdt/button-smart-key
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: P-2_R-2
+        value: 1
+    provides: [dim]
+    verification: inferred
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind (key {n})
+    scope:
+      module: mdt/button-smart-key
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: P-2_R-2
+        value: 2
+    provides: [blind]
+    verification: inferred
+  - id: raw
+    implements: input.push-button-raw
+    title: Forward press and release (key {n})
+    scope:
+      module: mdt/button-smart-key
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: P-2_R-2
+        value: 0
+      - param: P-4_R-4
+        value: 2
+      - param: UP-15_R-28
+        value: 1
+      - param: UP-8_R-29
+        value: 0
+    provides: [raw]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene (key {n})
+    scope:
+      module: mdt/button-smart-key
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: P-2_R-2
+        value: 3
+      - param: P-95_R-401
+        value: 0
+    provides: [scene]
+    verification: inferred
+  - id: value
+    implements: button.value-send
+    title: Send a preset value (key {n})
+    scope:
+      module: mdt/button-smart-key
+      instance: 1
+    set:
+      - param: $layout
+        value: 2
+      - param: P-2_R-2
+        value: 4
+      - param: P-19_R-38
+        value: 0
+      - param: P-20_R-40
+        value: 2
+    provides: [value]
+    verification: inferred

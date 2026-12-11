@@ -1,0 +1,76 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch a light (rocker {n})
+    scope:
+      module: mdt/button-lite-rocker
+      instance: 1
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 0
+    provides: [switch]
+    verification: inferred
+  - id: dim
+    implements: button.light-dimming
+    title: Switch and dim a light (rocker {n})
+    scope:
+      module: mdt/button-lite-rocker
+      instance: 1
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 1
+    provides: [dim]
+    verification: inferred
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind (rocker {n})
+    scope:
+      module: mdt/button-lite-rocker
+      instance: 1
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 2
+      - param: $mode-40
+        value: 1
+    provides: [blind]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene (rocker {n})
+    scope:
+      module: mdt/button-lite-rocker
+      instance: 1
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 3
+      - param: $mode-6
+        value: 1
+      - param: $mode-7
+        value: 4
+    provides: [scene]
+    verification: inferred
+  - id: value
+    implements: button.value-send
+    title: Send a preset value (rocker {n})
+    scope:
+      module: mdt/button-lite-rocker
+      instance: 1
+    set:
+      - param: $layout
+        value: 1
+      - param: $mode
+        value: 3
+      - param: $mode-6
+        value: 1
+      - param: $mode-7
+        value: 2
+    provides: [value]
+    verification: inferred

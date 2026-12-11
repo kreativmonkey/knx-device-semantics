@@ -1,0 +1,49 @@
+manufacturer: M-0083
+application_number: "0099"
+name: Four-key push button with display
+variant: button-smart
+versions: ["12"]
+includes:
+  - module: mdt/button-auxiliary
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-513, P-583_R-540, P-588_R-567, P-593_R-594]
+      mode-2: [P-580_R-517, P-585_R-544, P-590_R-571, P-595_R-598]
+      channel: CH-3
+      scene: [O-42_R-97, O-45_R-105, O-48_R-113, O-51_R-121]
+      mode-3: [P-580_R-529, P-585_R-556, P-590_R-583, P-595_R-610]
+      scene-2: [O-42_R-101, O-45_R-109, O-48_R-117, O-51_R-125]
+  - module: mdt/button-auxiliary-2
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-513, P-583_R-540, P-588_R-567, P-593_R-594]
+      mode-2: [P-580_R-517, P-585_R-544, P-590_R-571, P-595_R-598]
+      channel: CH-3
+      value: [O-42_R-98, O-45_R-106, O-48_R-114, O-51_R-122]
+      mode-3: [P-580_R-529, P-585_R-556, P-590_R-583, P-595_R-610]
+      value-2: [O-42_R-102, O-45_R-110, O-48_R-118, O-51_R-126]
+  - module: mdt/button-auxiliary-3
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode: [P-578_R-513, P-583_R-540, P-588_R-567, P-593_R-594]
+      mode-2: [P-580_R-517, P-585_R-544, P-590_R-571, P-595_R-598]
+      channel: CH-3
+      switch: [O-42_R-96, O-45_R-104, O-48_R-112, O-51_R-120]
+      mode-3: [P-580_R-529, P-585_R-556, P-590_R-583, P-595_R-610]
+      switch-2: [O-42_R-100, O-45_R-108, O-48_R-116, O-51_R-124]
+  - module: mdt/button-smart-key
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1]
+      layout: [P-8_R-291, P-8_R-291, P-2_R-292, P-2_R-292]
+  - module: mdt/button-smart-rocker
+    instances: "1..2"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      layout: [P-8_R-291, P-2_R-292]
