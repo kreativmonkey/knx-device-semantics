@@ -5,16 +5,81 @@ variant: temperature-humidity-sensor
 versions:
   - "13"
   - "14"
+derived_activation: true
+family: room-climate
+coverage:
+  "13":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: covered
+    air-quality: not_present
+    setpoint: not_present
+    thermostat-mode: not_present
+    heating: not_present
+    cooling: not_present
+    changeover: not_present
+    window: not_present
+    fan: not_present
+    equipment: not_present
+    lock: not_present
+    protection: not_present
+    faults: covered
+    day-night: not_present
+  "14":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: covered
+    air-quality: not_present
+    setpoint: not_present
+    thermostat-mode: not_present
+    heating: not_present
+    cooling: not_present
+    changeover: not_present
+    window: not_present
+    fan: not_present
+    equipment: not_present
+    lock: not_present
+    protection: not_present
+    faults: covered
+    day-night: not_present
 includes:
-  - module: mdt/climate-temperature-weighted
+  - module: mdt/room-climate
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      temperature: O-53_R-133
-      external-room-temperature: O-54_R-134
-  - module: mdt/climate-indoor-humidity
+      channel: CH-1
+      object: O-53_R-133
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-2
+    blocks: [room-temperature-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      relative-humidity: O-61_R-141
-      absolute-humidity: O-69_R-144
+      channel: CH-1
+      object: O-54_R-134
+  - module: mdt/room-climate
+    alias: mdt/relative-humidity
+    blocks: [relative-humidity]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-61_R-141
+  - module: mdt/room-climate
+    alias: mdt/absolute-humidity
+    blocks: [absolute-humidity]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-69_R-144
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault
+    blocks: [equipment-fault]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: [O-60_R-135, O-68_R-143]

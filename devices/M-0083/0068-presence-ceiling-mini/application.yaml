@@ -4,107 +4,82 @@ name: Compact ceiling presence sensor
 variant: presence-ceiling-mini
 versions:
   - "24"
+derived_activation: true
+family: presence-detector
+coverage:
+  "24":
+    occupancy: covered
+    brightness: covered
+    constant-light: not_present
+    hvac-presence: not_present
+    test-lock: covered
+    light-switching: covered
+    day-night: covered
+    external-motion: not_present
+    forced-operation: covered
+    room-temperature: not_present
+    integrated-keys: not_present
+    occupancy-alarm: not_present
+    scenes: {open: Confirm whether the untyped scene output sends a scene number or scene control.}
 includes:
-  - module: mdt/presence-occupancy-2
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-3
+    blocks: [occupancy-3]
+    instances: "1..7"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-15_R-3, O-15_R-17, O-15_R-18, O-15_R-116, O-15_R-126, O-15_R-134, O-15_R-146]
+  - module: mdt/presence-detector
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "1..11"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-16_R-10014, O-0_R-32, O-0_R-64, O-0_R-90, O-0_R-107, O-0_R-133, O-0_R-10001,
+            O-1_R-35, O-1_R-65, O-1_R-91, O-1_R-10017]
+  - module: mdt/presence-detector
+    alias: mdt/illuminance
+    blocks: [illuminance]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-17_R-1914
-      output: O-15_R-3
-  - module: mdt/presence-occupancy-3
-    instances: "1..1"
+      object: O-17_R-10015
+  - module: mdt/presence-detector
+    alias: mdt/light-level
+    blocks: [light-level]
+    instances: "1..6"
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-17_R-1914
-      output: O-15_R-17
-  - module: mdt/presence-occupancy-4
-    instances: "1..1"
+      object: [O-0_R-33, O-0_R-66, O-0_R-92, O-0_R-109, O-0_R-135, O-0_R-10000]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..27"
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-17_R-1914
-      output: O-15_R-18
-  - module: mdt/presence-occupancy-5
-    instances: "1..1"
+      object: [O-4_R-19, O-4_R-29, O-4_R-30, O-4_R-61, O-4_R-62, O-4_R-87, O-4_R-88, O-4_R-104,
+            O-4_R-105, O-4_R-130, O-4_R-131, O-4_R-10006, O-5_R-31, O-5_R-63, O-5_R-89, O-5_R-106,
+            O-5_R-132, O-5_R-10018, O-11_R-39, O-11_R-40, O-11_R-97, O-11_R-98, O-11_R-140,
+            O-11_R-141, O-12_R-41, O-12_R-99, O-12_R-142]
+  - module: mdt/presence-detector
+    alias: mdt/forced-switch-2
+    blocks: [forced-switch-2]
+    instances: "1..9"
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-1919_R-1919
-      output: O-15_R-116
-  - module: mdt/presence-occupancy-6
-    instances: "1..1"
+      object: [O-4_R-28, O-4_R-60, O-4_R-86, O-4_R-103, O-4_R-129, O-4_R-10005, O-11_R-38, O-11_R-96,
+        O-11_R-139]
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-17_R-17
-      output: O-15_R-126
-  - module: mdt/presence-occupancy-7
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-17_R-17
-      output: O-15_R-134
-  - module: mdt/presence-occupancy-8
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      channel: CH-0
-      day-night: P-15_R-15
-      mode: UP-17_R-17
-      output: O-15_R-146
-  - module: mdt/presence-light-threshold
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      channel: CH-0
-      output: O-16_R-10014
-  - module: mdt/presence-illuminance
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      channel: CH-0
-      output: O-17_R-10015
-  - module: mdt/presence-mini-light-channel
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      light-channel: CH-0
-      light-day-night: P-15_R-15
-      light-setting: P-18_R-18
-      light-mode: P-432_R-432
-      light-output: O-0_R-32
-      light-level-output: O-0_R-33
-      light-2-setting: P-18_R-1832
-      light-2-mode: P-892_R-892
-      light-2-output: O-0_R-64
-      light-level-2-output: O-0_R-66
-      light-3-mode: P-1738_R-1738
-      light-3-output: O-0_R-90
-      light-level-3-output: O-0_R-92
-      light-4-setting: P-18_R-2754
-      light-4-mode: P-1979_R-1979
-      light-4-output: O-0_R-107
-      light-level-4-output: O-0_R-109
-      light-5-mode: P-2660_R-2660
-      light-5-output: O-0_R-133
-      light-level-5-output: O-0_R-135
-      light-level-6-mode: P-1010_R-1010
-      light-level-6-output: O-0_R-10000
-      light-6-output: O-0_R-10001
-      light-night-setting-2: P-7_R-450
-      light-night-output: O-1_R-35
-      light-night-2-setting-2: P-7_R-897
-      light-night-2-output: O-1_R-65
-      light-night-3-setting-2: P-7_R-1743
-      light-night-3-output: O-1_R-91
-      light-night-4-setting-2: P-7_R-380
-      light-night-4-output: O-1_R-10017
+      object: [O-14_R-2, O-14_R-49]

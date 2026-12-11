@@ -1408,8 +1408,7 @@ equivalences:
   - role: DR-7
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/weather-facade-station/semantics.yaml#wind-alarm: [O-53_R-13]
-      modules/mdt/weather-facade-station/semantics.yaml#wind-alarm-secondary: [O-61_R-99]
+      devices/M-0083/004D-weather-station/semantics.yaml#wind-alarm: [O-53_R-13, O-61_R-99]
     rationale: The guarded wind-threshold refs signal an alarm above the limit and clear it below
       the limit.
     source:
@@ -1426,15 +1425,14 @@ equivalences:
   - role: XDR-RawButton
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/presence-integrated-key-2/semantics.yaml: [O-136_R-230]
-      modules/mdt/presence-integrated-key/semantics.yaml: [O-131_R-203]
+      devices/M-0083/006D-motion-ts55/semantics.yaml#raw-button: [O-136_R-230, O-131_R-203]
     rationale: The ETS key-state refs send pressed and released values in the configured state mode.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_KP_SCN_02_Motion_Detector_V44a.knxprod
   - role: XDR-RawButton
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/presence-integrated-key-3/semantics.yaml: [O-132_R-71, O-137_R-55]
+      devices/M-0083/047A-motion-wall-secure/semantics.yaml#raw-button-2: [O-132_R-71, O-137_R-55]
     rationale: The ETS key-state refs send pressed and released values in the configured state mode.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/BWM-xxxxx-03S_MDT_KP_V11.knxprod

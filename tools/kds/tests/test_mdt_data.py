@@ -47,8 +47,18 @@ def test_legacy_temperature_humidity_version_reuses_current_variant(mdt_repo: Re
   assert variant.application.versions == ["13", "14"]
   older = expand_application(mdt_repo, variant, "13")
   current = expand_application(mdt_repo, variant, "14")
-  assert not older.findings
-  assert len(older.blocks) == len(current.blocks) == 4
+  for expanded in (older, current):
+    assert not expanded.findings
+    assert {
+      point.com_object: point.role for block in expanded.blocks for point in block.datapoints
+    } == {
+      "O-53_R-133": "DR-9",
+      "O-54_R-134": "DR-9",
+      "O-60_R-135": "XDR-EquipmentFault",
+      "O-61_R-141": "XDR-RelativeHumidity",
+      "O-68_R-143": "XDR-EquipmentFault",
+      "O-69_R-144": "XDR-AbsoluteHumidity",
+    }
   assert len(older.profiles) == len(current.profiles) == 2
   coupler = mdt_repo.applications[devices / "0035-line-coupler"]
   assert coupler.application.versions == ["30", "31"]

@@ -1,1 +1,25 @@
-profiles: []
+profiles:
+  - id: weather-twilight-temperature-1-illuminance-daylight
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance 1
+    scope: {module: mdt/daylight-illuminance, instance: 1}
+    set:
+      - {param: P-9_R-4, value: 1}
+    provides: [mdt/daylight-illuminance#1/daylight-illuminance]
+    verification: inferred
+  - id: weather-twilight-temperature-1-illuminance-twilight
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance 1
+    scope: {module: mdt/twilight-illuminance-2, instance: 1}
+    set:
+      - {param: P-6_R-5, value: 1}
+    provides: [mdt/twilight-illuminance-2#1/twilight-illuminance-2]
+    verification: inferred
+  - id: weather-twilight-temperature-1-temperature
+    implements: sensor.outdoor-temperature
+    title: Report outdoor temperature 1
+    scope: {module: mdt/outdoor-temperature-2, instance: 1}
+    set:
+      - {param: P-8_R-6, value: 1}
+    provides: [mdt/outdoor-temperature-2#1/outdoor-temperature-2]
+    verification: inferred

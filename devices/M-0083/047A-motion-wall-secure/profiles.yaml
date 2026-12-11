@@ -1,1 +1,146 @@
-profiles: []
+profiles:
+  - id: presence-occupancy-10-1-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy 1
+    scope: {channel: CH-4}
+    prerequisites:
+      - {param: P-4_R-13, in: [0]}
+    set:
+      - {param: P-4_R-13, value: 0}
+      - {param: P-237_R-509, value: 1}
+      - {param: P-252_R-529, value: 0}
+      - {param: P-579_R-1032, value: 1}
+      - {param: UP-253_R-530, value: 1}
+      - {param: UP-254_R-531, value: 0}
+      - {param: P-240_R-514, value: 0}
+      - {param: UP-272_R-557, value: 3}
+    provides: [mdt/occupancy-7#1/occupancy-7]
+    verification: inferred
+  - id: presence-illuminance-3-1-illuminance
+    implements: sensor.illuminance
+    title: Report illuminance 1
+    scope: {module: mdt/illuminance-2, instance: 1}
+    set:
+      - {param: P-579_R-1032, value: 1}
+    provides: [mdt/illuminance-2#1/illuminance-2]
+    verification: inferred
+  - id: presence-temperature-3-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature 1
+    scope: {channel: CH-10}
+    set:
+      - {param: P-391_R-741, value: 1}
+    provides: [mdt/room-temperature-2#1/room-temperature-2]
+    verification: inferred
+  - id: presence-light-channel-9-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {channel: CH-2}
+    set:
+      - {param: P-67_R-157, value: 1}
+      - {param: P-117_R-285, value: 0}
+      - {param: P-4_R-13, value: 0}
+    provides: [mdt/switch-3#1/switch-3]
+    verification: inferred
+  - id: presence-light-channel-9-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {channel: CH-2}
+    set:
+      - {param: P-67_R-157, value: 1}
+      - {param: P-117_R-285, value: 1}
+    provides: [mdt/light-level#1/light-level]
+    verification: inferred
+  - id: presence-light-channel-13-1-light-2
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {channel: CH-3}
+    set:
+      - {param: P-153_R-333, value: 1}
+      - {param: P-201_R-461, value: 0}
+      - {param: P-4_R-13, value: 0}
+    provides: [mdt/switch-3#2/switch-3]
+    verification: inferred
+  - id: presence-light-channel-13-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {channel: CH-3}
+    set:
+      - {param: P-153_R-333, value: 1}
+      - {param: P-201_R-461, value: 1}
+    provides: [mdt/light-level#2/light-level]
+    verification: inferred
+  - id: presence-integrated-key-3-1-switch
+    implements: input.light-switch
+    title: Switch a light from the input 1
+    scope: {channel: CH-7}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-545_R-918, value: 0}
+      - {param: P-546_R-920, value: 0}
+    provides: [mdt/switch#7/switch]
+    verification: inferred
+  - id: presence-integrated-key-3-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 1
+    scope: {channel: CH-7}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-545_R-918, value: 2}
+    provides: [mdt/switch-9#1/switch-9]
+    verification: inferred
+  - id: presence-integrated-key-3-1-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 1
+    scope: {channel: CH-7}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-545_R-918, value: 3}
+    provides: [mdt/blind-travel-2#1/blind-travel-2]
+    verification: inferred
+  - id: presence-integrated-key-3-1-key-state
+    implements: input.push-button-raw
+    title: Forward integrated key state 1
+    scope: {channel: CH-7}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-545_R-918, value: 4}
+    provides: [mdt/raw-button-2#1/raw-button-2]
+    verification: inferred
+  - id: presence-integrated-key-3-2-switch
+    implements: input.light-switch
+    title: Switch a light from the input 2
+    scope: {channel: CH-9}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-561_R-966, value: 0}
+      - {param: P-562_R-968, value: 0}
+    provides: [mdt/switch#11/switch]
+    verification: inferred
+  - id: presence-integrated-key-3-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 2
+    scope: {channel: CH-9}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-561_R-966, value: 2}
+    provides: [mdt/switch-9#2/switch-9]
+    verification: inferred
+  - id: presence-integrated-key-3-2-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 2
+    scope: {channel: CH-9}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-561_R-966, value: 3}
+    provides: [mdt/blind-travel-2#2/blind-travel-2]
+    verification: inferred
+  - id: presence-integrated-key-3-2-key-state
+    implements: input.push-button-raw
+    title: Forward integrated key state 2
+    scope: {channel: CH-9}
+    set:
+      - {param: P-356_R-706, value: 2}
+      - {param: P-561_R-966, value: 4}
+    provides: [mdt/raw-button-2#2/raw-button-2]
+    verification: inferred

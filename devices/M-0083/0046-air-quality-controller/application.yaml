@@ -4,56 +4,171 @@ name: Room temperature and air quality controller
 variant: air-quality-controller
 versions:
   - "10"
+derived_activation: true
+family: room-climate
+coverage:
+  "10":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: not_present
+    air-quality: covered
+    setpoint: covered
+    thermostat-mode: covered
+    heating: covered
+    cooling: covered
+    changeover: {open: Verify heat/cool polarity and automatic changeover behavior on this firmware.}
+    window: not_present
+    fan: not_present
+    equipment: not_present
+    lock: covered
+    protection: covered
+    faults: covered
+    day-night: covered
 includes:
-  - module: mdt/climate-temperature-source-3-2
-    instances: "1..1"
+  - module: mdt/room-climate
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
+    instances: "1..3"
     addressing: name_template
-  - module: mdt/climate-temperature-input-10-2
+    instance_bindings:
+      channel: CH-0
+      object: [O-0_R-1, O-0_R-82, O-0_R-100]
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-2
+    blocks: [room-temperature-2]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-5_R-6, O-5_R-7, O-5_R-8, O-5_R-9, O-5_R-10, O-5_R-16, O-5_R-17, O-5_R-18, O-5_R-19,
+            O-5_R-20]
+  - module: mdt/room-climate
+    alias: mdt/valve-position
+    blocks: [valve-position]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-10_R-40, O-10_R-43, O-8_R-30]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch
+    blocks: [valve-switch]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-10_R-44, O-10_R-45, O-10_R-41, O-10_R-42, O-8_R-31, O-8_R-32]
+  - module: mdt/room-climate
+    alias: mdt/valve-position-2
+    blocks: [valve-position-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-8_R-27, O-8_R-33]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch-2
+    blocks: [valve-switch-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-8_R-34, O-8_R-35, O-8_R-28, O-8_R-29]
+  - module: mdt/room-climate
+    alias: mdt/comfort-setpoint
+    blocks: [comfort-setpoint]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-6_R-21, O-6_R-22, O-6_R-23]
+      object-2: [O-26_R-93, O-26_R-94, O-26_R-95]
+  - module: mdt/room-climate
+    alias: mdt/threshold-underrun
+    blocks: [threshold-underrun]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      room-temperature-input-1-gate-1: P-22_R-22
-      room-temperature-input-1-gate-2: P-645_R-645
-      room-temperature-input-1: O-5_R-6
-      room-temperature-input-2: O-5_R-7
-      room-temperature-input-3: O-5_R-8
-      room-temperature-input-4: O-5_R-9
-      room-temperature-input-5: O-5_R-10
-      room-temperature-input-6: O-5_R-16
-      room-temperature-input-7: O-5_R-17
-      room-temperature-input-8: O-5_R-18
-      room-temperature-input-9: O-5_R-19
-      room-temperature-input-10: O-5_R-20
-  - module: mdt/climate-legacy-zone
+      channel: CH-0
+      object: O-3_R-4
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Airquality_Sensor.pdf#page=12
+  - module: mdt/room-climate
+    alias: mdt/threshold-exceeded
+    blocks: [threshold-exceeded]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      zone-enabled: P-22_R-22
-      controller-mode: P-136_R-558
-      cooling-output-type: P-589_R-589
-      cooling-continuous: O-10_R-40
-      combined-output-layout: P-634_R-634
-      cooling-in-combined-mode-output-type: P-589_R-590
-      cooling-in-combined-mode-continuous: O-10_R-43
-      cooling-in-combined-mode-pwm: O-10_R-44
-      cooling-in-combined-mode-two-point: O-10_R-45
-      cooling-pwm: O-10_R-41
-      cooling-two-point: O-10_R-42
-      heating-output-type: P-559_R-559
-      heating-continuous: O-8_R-27
-      heating-cooling-shared-output-type: P-559_R-560
-      heating-cooling-shared-continuous: O-8_R-30
-      heating-cooling-shared-pwm: O-8_R-31
-      heating-cooling-shared-two-point: O-8_R-32
-      heating-in-combined-mode-output-type: P-559_R-561
-      heating-in-combined-mode-continuous: O-8_R-33
-      heating-in-combined-mode-pwm: O-8_R-34
-      heating-in-combined-mode-two-point: O-8_R-35
-      heating-pwm: O-8_R-28
-      heating-two-point: O-8_R-29
-      heating-target: O-6_R-21
-      heating-current-target: O-26_R-93
-      cooling-target: O-6_R-22
-      cooling-current-target: O-26_R-94
-      heating-cooling-target: O-6_R-23
-      heating-cooling-current-target: O-26_R-95
+      channel: CH-0
+      object: O-4_R-5
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Airquality_Sensor.pdf#page=12
+  - module: mdt/room-climate
+    alias: mdt/comfort-mode-input
+    blocks: [comfort-mode-input]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-11_R-46, O-11_R-47, O-11_R-48]
+  - module: mdt/room-climate
+    alias: mdt/night-mode-input
+    blocks: [night-mode-input]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-12_R-49, O-12_R-50, O-12_R-51]
+  - module: mdt/room-climate
+    alias: mdt/frost-heat-protection-mode-input
+    blocks: [frost-heat-protection-mode-input]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-13_R-52, O-13_R-53, O-13_R-74]
+  - module: mdt/room-climate
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-14_R-54, O-14_R-55, O-15_R-56, O-15_R-57, O-40_R-107, O-40_R-346, O-40_R-347,
+            O-40_R-348, O-40_R-349, O-40_R-350, O-40_R-351, O-40_R-356]
+  - module: mdt/room-climate
+    alias: mdt/carbon-dioxide
+    blocks: [carbon-dioxide]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-34_R-117, O-34_R-161, O-34_R-209, O-34_R-251, O-34_R-293]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Airquality_Sensor.pdf#page=55
+  - module: mdt/room-climate
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-49_R-110, O-49_R-345, O-49_R-352, O-49_R-358]
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault
+    blocks: [equipment-fault]
+    instances: "1..55"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-54_R-112, O-54_R-162, O-54_R-213, O-54_R-252, O-54_R-294, O-55_R-113, O-55_R-146,
+            O-55_R-147, O-55_R-148, O-55_R-149, O-55_R-150, O-55_R-151, O-55_R-152, O-55_R-153,
+            O-55_R-154, O-55_R-166, O-55_R-170, O-55_R-174, O-55_R-178, O-55_R-182, O-55_R-186,
+            O-55_R-190, O-55_R-194, O-55_R-198, O-55_R-200, O-55_R-214, O-55_R-218, O-55_R-222,
+            O-55_R-226, O-55_R-230, O-55_R-234, O-55_R-238, O-55_R-242, O-55_R-246, O-55_R-248,
+            O-55_R-256, O-55_R-260, O-55_R-264, O-55_R-268, O-55_R-272, O-55_R-276, O-55_R-280,
+            O-55_R-284, O-55_R-288, O-55_R-290, O-55_R-298, O-55_R-302, O-55_R-306, O-55_R-310,
+            O-55_R-314, O-55_R-318, O-55_R-322, O-55_R-326, O-55_R-330, O-55_R-332]

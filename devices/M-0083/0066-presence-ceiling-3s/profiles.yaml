@@ -1,1 +1,81 @@
-profiles: []
+profiles:
+  - id: presence-occupancy-1-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy 1
+    scope: {module: mdt/occupancy, instance: 1}
+    prerequisites:
+      - {param: P-15_R-15, in: [0]}
+    set:
+      - {param: P-15_R-15, value: 0}
+      - {param: P-140_R-198, value: 1}
+      - {param: P-1014_R-472, value: 0}
+      - {param: UP-174_R-229, value: 1}
+      - {param: UP-177_R-232, value: 0}
+      - {param: P-158_R-82, value: 0}
+      - {param: P-168_R-241, value: 3}
+    provides: [mdt/occupancy#1/occupancy]
+    verification: inferred
+  - id: presence-illuminance-2-1-illuminance
+    implements: sensor.illuminance
+    title: Report illuminance 1
+    scope: {module: mdt/illuminance-2, instance: 1}
+    set: []
+    provides: [mdt/illuminance-2#1/illuminance-2]
+    verification: inferred
+  - id: presence-light-channel-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {module: mdt/light-level-2, instance: 1}
+    set:
+      - {param: P-138_R-106, value: 1}
+      - {param: P-1010_R-1010, value: 1}
+    provides: [mdt/light-level-2#1/light-level-2]
+    verification: inferred
+  - id: presence-light-channel-1-light-2
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {module: mdt/switch-2, instance: 3}
+    set:
+      - {param: P-138_R-106, value: 1}
+      - {param: P-1010_R-1010, value: 0}
+      - {param: P-15_R-15, value: 0}
+    provides: [mdt/switch-2#3/switch-2]
+    verification: inferred
+  - id: presence-light-channel-2-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {module: mdt/switch-2, instance: 6}
+    set:
+      - {param: P-139_R-62, value: 1}
+      - {param: P-1010_R-599, value: 0}
+      - {param: P-15_R-15, value: 0}
+    provides: [mdt/switch-2#6/switch-2]
+    verification: inferred
+  - id: presence-light-channel-2-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {module: mdt/light-level-2, instance: 2}
+    set:
+      - {param: P-139_R-62, value: 1}
+      - {param: P-1010_R-599, value: 1}
+    provides: [mdt/light-level-2#2/light-level-2]
+    verification: inferred
+  - id: presence-light-channel-3-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {module: mdt/switch-2, instance: 11}
+    set:
+      - {param: P-49_R-36, value: 1}
+      - {param: P-1010_R-865, value: 0}
+      - {param: P-15_R-15, value: 0}
+    provides: [mdt/switch-2#11/switch-2]
+    verification: inferred
+  - id: presence-light-channel-3-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {module: mdt/light-level-2, instance: 3}
+    set:
+      - {param: P-49_R-36, value: 1}
+      - {param: P-1010_R-865, value: 1}
+    provides: [mdt/light-level-2#3/light-level-2]
+    verification: inferred

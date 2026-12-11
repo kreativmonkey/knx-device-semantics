@@ -1,1 +1,63 @@
-profiles: []
+profiles:
+  - id: weather-facade-station-1-illuminance-east-2
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-5_R-5, value: 1}
+      - {param: P-11_R-11, value: 2}
+    provides: [mdt/east-illuminance#2/east-illuminance]
+    verification: inferred
+  - id: weather-facade-station-1-illuminance-south-2
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-52_R-52, value: 1}
+      - {param: P-149_R-149, value: 2}
+    provides: [mdt/south-illuminance#2/south-illuminance]
+    verification: inferred
+  - id: weather-facade-station-1-illuminance-west-2
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-54_R-54, value: 1}
+      - {param: P-234_R-234, value: 2}
+    provides: [mdt/west-illuminance#2/west-illuminance]
+    verification: inferred
+  - id: weather-facade-station-1-illuminance-twilight
+    implements: sensor.outdoor-illuminance
+    title: Report outdoor illuminance 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-22_R-22, value: 1}
+    provides: [mdt/twilight-illuminance#1/twilight-illuminance]
+    verification: inferred
+  - id: weather-facade-station-1-wind-alarm
+    implements: sensor.wind-alarm
+    title: Report a high-wind alarm 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-24_R-24, value: 1}
+      - {param: P-105_R-105, value: 1}
+      - {param: P-109_R-109, value: 1}
+      - {param: P-108_R-108, value: 2}
+    provides: [mdt/wind-alarm#1/wind-alarm]
+    verification: inferred
+  - id: weather-facade-station-1-wind-speed
+    implements: sensor.wind-speed
+    title: Report wind speed 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-24_R-24, value: 1}
+    provides: [mdt/wind-speed#1/wind-speed]
+    verification: inferred
+  - id: weather-facade-station-1-temperature
+    implements: sensor.outdoor-temperature
+    title: Report outdoor temperature 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-32_R-32, value: 1}
+    provides: [mdt/outdoor-temperature#1/outdoor-temperature]
+    verification: inferred

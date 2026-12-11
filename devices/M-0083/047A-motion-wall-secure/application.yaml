@@ -4,101 +4,185 @@ name: Secure wall-mounted motion sensor
 variant: motion-wall-secure
 versions:
   - "11"
+derived_activation: true
+family: presence-detector
+coverage:
+  "11":
+    occupancy: covered
+    brightness: covered
+    constant-light: not_present
+    hvac-presence: covered
+    test-lock: covered
+    light-switching: covered
+    day-night: covered
+    external-motion: covered
+    forced-operation: covered
+    room-temperature: covered
+    integrated-keys: covered
+    occupancy-alarm: covered
+    scenes: covered
 includes:
-  - module: mdt/presence-occupancy-10
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-7
+    blocks: [occupancy-7]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
       channel: CH-4
-      day-night: P-4_R-13
-      setting: P-237_R-509
-      mode: P-252_R-529
-      setting-2: P-579_R-1032
-      day-occupied: UP-253_R-530
-      day-vacant: UP-254_R-531
-      operating-mode: P-240_R-514
-      send-filter: UP-272_R-557
-      output: O-61_R-121
-  - module: mdt/presence-occupancy-night-4
+      object: O-61_R-121
+      mode-1: P-4_R-13
+      mode-2: P-579_R-1032
+      mode-3: UP-253_R-530
+      mode-4: UP-254_R-531
+      mode-5: P-240_R-514
+      mode-6: UP-272_R-557
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-8
+    blocks: [occupancy-8]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
       channel: CH-4
-      day-night: P-4_R-13
-      setting: P-237_R-509
-      mode: P-252_R-529
-      setting-2: P-579_R-1032
-      day-occupied: UP-253_R-532
-      day-vacant: UP-254_R-533
-      operating-mode: P-240_R-514
-      send-filter: UP-272_R-557
-      night-occupied: UP-255_R-534
-      night-vacant: UP-256_R-535
-      output: O-61_R-121
-  - module: mdt/presence-illuminance-3
+      object: O-61_R-121
+      mode-1: P-4_R-13
+      mode-2: P-579_R-1032
+      mode-3: UP-253_R-532
+      mode-4: UP-254_R-533
+      mode-5: P-240_R-514
+      mode-6: UP-272_R-557
+      mode-7: UP-255_R-534
+      mode-8: UP-256_R-535
+  - module: mdt/presence-detector
+    alias: mdt/illuminance-2
+    blocks: [illuminance-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      setting: P-579_R-1032
-      output: O-98_R-138
-  - module: mdt/presence-temperature-3
+      object: O-98_R-138
+  - module: mdt/presence-detector
+    alias: mdt/room-temperature-2
+    blocks: [room-temperature-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
       channel: CH-10
-      setting: P-391_R-741
-      output: O-131_R-139
-  - module: mdt/presence-light-channel-9
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      light-channel: CH-2
-      light-setting: P-67_R-157
-      light-mode: P-117_R-285
-      light-day-night: P-4_R-13
-      light-output: O-1_R-83
-      light-2-day-night-2: P-122_R-290
-      light-day-output: O-1_R-84
-      light-level-output: O-1_R-86
-      light-night-output: O-2_R-85
-      light-additional-setting-2: P-142_R-319
-      light-additional-output: O-3_R-89
-      light-feedback-output: O-7_R-76
-  - module: mdt/presence-light-channel-13
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      light-channel: CH-3
-      light-setting: P-153_R-333
-      light-mode: P-201_R-461
-      light-day-night: P-4_R-13
-      light-day-night-2: P-206_R-466
-      light-output: O-16_R-102
-      light-day-output: O-16_R-104
-      light-level-output: O-16_R-105
-      light-night-output: O-17_R-103
-      light-additional-setting-2: P-226_R-495
-      light-additional-output: O-18_R-108
-      light-feedback-output: O-22_R-95
-  - module: mdt/presence-integrated-key-3
+      object: O-131_R-139
+  - module: mdt/presence-detector
+    alias: mdt/switch-3
+    blocks: [switch-3]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      switch-channel: [CH-7, CH-9]
-      switch-mode: P-356_R-706
-      switch-mode-2: [P-545_R-918, P-561_R-966]
-      switch-subfunction: [P-546_R-920, P-562_R-968]
-      switch-output: [O-132_R-60, O-137_R-33]
-      switch-2-output: [O-132_R-61, O-137_R-34]
-      switch-3-setting: [P-550_R-933, P-566_R-981]
-      switch-3-output: [O-132_R-65, O-137_R-39]
-      dim-switch: [O-132_R-69, O-137_R-49]
-      dim-dim: [O-133_R-27, O-138_R-50]
-      blind-move: [O-132_R-70, O-137_R-52]
-      blind-step-stop: [O-133_R-30, O-138_R-53]
-      key-state-output: [O-132_R-71, O-137_R-55]
-      switch-feedback-output: [O-133_R-12, O-138_R-35]
-      switch-feedback-2-output: [O-133_R-17, O-138_R-40]
-      switch-4-setting: [P-552_R-938, P-568_R-986]
-      switch-4-output: [O-134_R-21, O-139_R-44]
-      switch-feedback-3-output: [O-134_R-28, O-139_R-51]
+      channel: [CH-2, CH-3]
+      object: [O-1_R-83, O-16_R-102]
+      mode-1: P-4_R-13
+  - module: mdt/presence-detector
+    alias: mdt/switch-4
+    blocks: [switch-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-3]
+      object: [O-1_R-83, O-16_R-102]
+      mode-1: P-4_R-13
+      mode-2: [P-122_R-290, P-206_R-466]
+  - module: mdt/presence-detector
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "1..14"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-7, CH-7, CH-7, CH-7, CH-9, CH-9, CH-9, CH-9]
+      object: [O-1_R-84, O-2_R-85, O-3_R-89, O-16_R-104, O-17_R-103, O-18_R-108, O-132_R-60,
+            O-132_R-61, O-132_R-65, O-134_R-21, O-137_R-33, O-137_R-34, O-137_R-39, O-139_R-44]
+  - module: mdt/presence-detector
+    alias: mdt/light-level
+    blocks: [light-level]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-3]
+      object: [O-1_R-86, O-16_R-105]
+  - module: mdt/presence-detector
+    alias: mdt/switch-status
+    blocks: [switch-status]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-3, CH-7, CH-7, CH-7, CH-9, CH-9, CH-9]
+      object: [O-7_R-76, O-22_R-95, O-133_R-12, O-133_R-17, O-134_R-28, O-138_R-35, O-138_R-40,
+            O-139_R-51]
+  - module: mdt/presence-detector
+    alias: mdt/switch-9
+    blocks: [switch-9]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-7, CH-9]
+      object-1: [O-132_R-69, O-137_R-49]
+      object-2: [O-133_R-27, O-138_R-50]
+  - module: mdt/presence-detector
+    alias: mdt/blind-travel-2
+    blocks: [blind-travel-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-7, CH-9]
+      object-1: [O-132_R-70, O-137_R-52]
+      object-2: [O-133_R-30, O-138_R-53]
+  - module: mdt/presence-detector
+    alias: mdt/raw-button-2
+    blocks: [raw-button-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-7, CH-9]
+      object: [O-132_R-71, O-137_R-55]
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-91_R-3, O-91_R-4]
+  - module: mdt/presence-detector
+    alias: mdt/external-motion-2
+    blocks: [external-motion-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-3, CH-4]
+      object: [O-6_R-75, O-21_R-94, O-66_R-113]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-4, CH-4, CH-4, CH-5]
+      object: [O-8_R-77, O-9_R-81, O-10_R-82, O-23_R-96, O-24_R-100, O-25_R-101, O-68_R-115,
+            O-69_R-119, O-70_R-120, O-84_R-127]
+  - module: mdt/presence-detector
+    alias: mdt/forced-switch-2
+    blocks: [forced-switch-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-3, CH-4]
+      object: [O-9_R-80, O-24_R-99, O-69_R-118]
+  - module: mdt/presence-detector
+    alias: mdt/scene-trigger-2
+    blocks: [scene-trigger-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-3]
+      object: [O-1_R-88, O-16_R-107]
+  - module: mdt/presence-detector
+    alias: mdt/detection-alarm-2
+    blocks: [detection-alarm-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-5
+      object: [O-76_R-129, O-76_R-130, O-77_R-131]

@@ -4,3 +4,105 @@ name: Secure wall-mounted motion sensor, legacy layout
 variant: motion-wall-secure-legacy-layout
 versions:
   - "10"
+derived_activation: true
+family: presence-detector
+coverage:
+  "10":
+    occupancy: covered
+    brightness: covered
+    constant-light: not_present
+    hvac-presence: covered
+    test-lock: covered
+    light-switching: covered
+    day-night: covered
+    external-motion: covered
+    forced-operation: covered
+    room-temperature: not_present
+    integrated-keys: not_present
+    occupancy-alarm: covered
+    scenes: covered
+includes:
+  - module: mdt/presence-detector
+    alias: mdt/occupancy
+    blocks: [occupancy]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-61_R-121
+      mode-1: P-4_R-13
+      mode-2: UP-253_R-530
+      mode-3: UP-254_R-531
+      mode-4: P-240_R-514
+      mode-5: UP-272_R-557
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-2
+    blocks: [occupancy-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-61_R-121
+      mode-1: P-4_R-13
+      mode-2: UP-253_R-532
+      mode-3: UP-254_R-533
+      mode-4: P-240_R-514
+      mode-5: UP-272_R-557
+      mode-6: UP-255_R-534
+      mode-7: UP-256_R-535
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-91_R-3, O-91_R-4]
+  - module: mdt/presence-detector
+    alias: mdt/external-motion
+    blocks: [external-motion]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-6_R-75, O-21_R-94, O-66_R-113]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      object: [O-8_R-77, O-9_R-81, O-10_R-82, O-23_R-96, O-24_R-100, O-25_R-101, O-68_R-115,
+            O-69_R-119, O-70_R-120, O-84_R-127]
+  - module: mdt/presence-detector
+    alias: mdt/forced-switch
+    blocks: [forced-switch]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-9_R-80, O-24_R-99, O-69_R-118]
+  - module: mdt/presence-detector
+    alias: mdt/switch-2
+    blocks: [switch-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      object: [O-1_R-83, O-1_R-84, O-2_R-85, O-3_R-89, O-16_R-102, O-17_R-103, O-16_R-104,
+            O-18_R-108]
+  - module: mdt/presence-detector
+    alias: mdt/scene-trigger
+    blocks: [scene-trigger]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-1_R-88, O-16_R-107]
+  - module: mdt/presence-detector
+    alias: mdt/detection-alarm
+    blocks: [detection-alarm]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-76_R-129, O-76_R-130, O-77_R-131]
+  - module: mdt/presence-detector
+    alias: mdt/illuminance-2
+    blocks: [illuminance-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-98_R-138
