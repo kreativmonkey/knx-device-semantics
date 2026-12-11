@@ -1,0 +1,699 @@
+verification: inferred
+blocks:
+  - id: ratio-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [0]}
+    # The ref follows the configured direction, range and telegram type.
+    datapoints:
+      - {com_object: $ratio-0, role: XDR-AnalogMeasurementRatio}
+  - id: ratio-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [0]}
+    datapoints:
+      - {com_object: $ratio-1, role: XDR-AnalogMeasurementRatio}
+  - id: ratio-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [0]}
+    datapoints:
+      - {com_object: $ratio-2, role: XDR-AnalogMeasurementRatio}
+  - id: ratio-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [0]}
+    datapoints:
+      - {com_object: $ratio-3, role: XDR-AnalogMeasurementRatio}
+  - id: temperature-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [2]}
+    datapoints:
+      - {com_object: $temperature-0, role: XDR-MeasuredTemperature}
+  - id: temperature-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [2]}
+    datapoints:
+      - {com_object: $temperature-1, role: XDR-MeasuredTemperature}
+  - id: temperature-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [2]}
+    datapoints:
+      - {com_object: $temperature-2, role: XDR-MeasuredTemperature}
+  - id: temperature-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [2]}
+    datapoints:
+      - {com_object: $temperature-3, role: XDR-MeasuredTemperature}
+  - id: voltage-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [1]}
+    datapoints:
+      - {com_object: $voltage-0, role: XDR-MeasuredSignalVoltage}
+  - id: voltage-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [1]}
+    datapoints:
+      - {com_object: $voltage-1, role: XDR-MeasuredSignalVoltage}
+  - id: illuminance-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [3]}
+    datapoints:
+      - {com_object: $illuminance-0, role: XDR-Illuminance}
+  - id: illuminance-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [3]}
+    datapoints:
+      - {com_object: $illuminance-1, role: XDR-Illuminance}
+  - id: illuminance-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [3]}
+    datapoints:
+      - {com_object: $illuminance-2, role: XDR-Illuminance}
+  - id: illuminance-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [3]}
+    datapoints:
+      - {com_object: $illuminance-3, role: XDR-Illuminance}
+  - id: wind-speed-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [4]}
+    datapoints:
+      - {com_object: $wind-speed-0, role: XDR-WindSpeed}
+  - id: wind-speed-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [4]}
+    datapoints:
+      - {com_object: $wind-speed-1, role: XDR-WindSpeed}
+  - id: wind-speed-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [4]}
+    datapoints:
+      - {com_object: $wind-speed-2, role: XDR-WindSpeed}
+  - id: wind-speed-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [4]}
+    datapoints:
+      - {com_object: $wind-speed-3, role: XDR-WindSpeed}
+  - id: pressure-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [5]}
+    datapoints:
+      - {com_object: $pressure-0, role: XDR-MeasuredPressure}
+  - id: pressure-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [5]}
+    datapoints:
+      - {com_object: $pressure-1, role: XDR-MeasuredPressure}
+  - id: pressure-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [5]}
+    datapoints:
+      - {com_object: $pressure-2, role: XDR-MeasuredPressure}
+  - id: pressure-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [5]}
+    datapoints:
+      - {com_object: $pressure-3, role: XDR-MeasuredPressure}
+  - id: humidity-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [6]}
+    datapoints:
+      - {com_object: $humidity-0, role: XDR-RelativeHumidity}
+  - id: humidity-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [6]}
+    datapoints:
+      - {com_object: $humidity-1, role: XDR-RelativeHumidity}
+  - id: humidity-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [6]}
+    datapoints:
+      - {com_object: $humidity-2, role: XDR-RelativeHumidity}
+  - id: humidity-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [6]}
+    datapoints:
+      - {com_object: $humidity-3, role: XDR-RelativeHumidity}
+  - id: carbon-dioxide-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [7]}
+    datapoints:
+      - {com_object: $carbon-dioxide-0, role: XDR-CarbonDioxide}
+  - id: carbon-dioxide-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [7]}
+    datapoints:
+      - {com_object: $carbon-dioxide-1, role: XDR-CarbonDioxide}
+  - id: carbon-dioxide-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [7]}
+    datapoints:
+      - {com_object: $carbon-dioxide-2, role: XDR-CarbonDioxide}
+  - id: carbon-dioxide-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [7]}
+    datapoints:
+      - {com_object: $carbon-dioxide-3, role: XDR-CarbonDioxide}
+  - id: flow-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [8]}
+    datapoints:
+      - {com_object: $flow-0, role: XDR-VolumeFlow}
+  - id: flow-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [8]}
+    datapoints:
+      - {com_object: $flow-1, role: XDR-VolumeFlow}
+  - id: flow-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [8]}
+    datapoints:
+      - {com_object: $flow-2, role: XDR-VolumeFlow}
+  - id: flow-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [8]}
+    datapoints:
+      - {com_object: $flow-3, role: XDR-VolumeFlow}
+  - id: rain-volume-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [0]}
+        - {param: $reading-voltage-zero, in: [9]}
+    datapoints:
+      - {com_object: $rain-volume-0, role: XDR-RainVolume}
+  - id: rain-volume-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $reading-voltage-offset, in: [9]}
+    datapoints:
+      - {com_object: $rain-volume-1, role: XDR-RainVolume}
+  - id: rain-volume-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [9]}
+    datapoints:
+      - {com_object: $rain-volume-2, role: XDR-RainVolume}
+  - id: rain-volume-3
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [9]}
+    datapoints:
+      - {com_object: $rain-volume-3, role: XDR-RainVolume}
+  - id: current-0
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [2]}
+        - {param: $reading-current-zero, in: [1]}
+    datapoints:
+      - {com_object: $current-0, role: XDR-MeasuredSignalCurrent}
+  - id: current-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $reading-current-offset, in: [1]}
+    datapoints:
+      - {com_object: $current-1, role: XDR-MeasuredSignalCurrent}
+  - id: output-ratio-1
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [1]}
+    datapoints:
+      - {com_object: $output-ratio-1, role: XDR-AnalogOutputRatioCommand}
+  - id: output-ratio-0
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [0]}
+    datapoints:
+      - {com_object: $output-ratio-0, role: XDR-AnalogOutputRatioCommand}
+  - id: output-voltage-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [1]}
+    datapoints:
+      - {com_object: $output-voltage-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-voltage-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [1]}
+    datapoints:
+      - {com_object: $output-voltage-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-temperature-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [2]}
+    datapoints:
+      - {com_object: $output-temperature-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-temperature-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [2]}
+    datapoints:
+      - {com_object: $output-temperature-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-illuminance-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [3]}
+    datapoints:
+      - {com_object: $output-illuminance-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-illuminance-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [3]}
+    datapoints:
+      - {com_object: $output-illuminance-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-wind-speed-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [4]}
+    datapoints:
+      - {com_object: $output-wind-speed-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-wind-speed-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [4]}
+    datapoints:
+      - {com_object: $output-wind-speed-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-pressure-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [5]}
+    datapoints:
+      - {com_object: $output-pressure-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-pressure-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [5]}
+    datapoints:
+      - {com_object: $output-pressure-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-humidity-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [6]}
+    datapoints:
+      - {com_object: $output-humidity-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-humidity-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [6]}
+    datapoints:
+      - {com_object: $output-humidity-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-flow-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [8]}
+    datapoints:
+      - {com_object: $output-flow-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-flow-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [8]}
+    datapoints:
+      - {com_object: $output-flow-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-carbon-dioxide-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [7]}
+    datapoints:
+      - {com_object: $output-carbon-dioxide-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-carbon-dioxide-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [7]}
+    datapoints:
+      - {com_object: $output-carbon-dioxide-3, role: XDR-AnalogScaledOutputCommand}
+  - id: output-rain-volume-2
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [2]}
+        - {param: $output-type, in: [9]}
+    datapoints:
+      - {com_object: $output-rain-volume-2, role: XDR-AnalogScaledOutputCommand}
+  - id: output-rain-volume-3
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $output-mode, in: [3]}
+        - {param: $output-type, in: [9]}
+    datapoints:
+      - {com_object: $output-rain-volume-3, role: XDR-AnalogScaledOutputCommand}
+  - id: wire-break-1
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [1]}
+        - {param: $wire-break, in: [1]}
+    datapoints:
+      - {com_object: $wire-break-1, role: XDR-AnalogWireBreakAlarm}
+  - id: wire-break-2
+    block: XFB-AnalogInput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $input-range, in: [3]}
+        - {param: $wire-break, in: [1]}
+    datapoints:
+      - {com_object: $wire-break-2, role: XDR-AnalogWireBreakAlarm}
+  - id: output-feedback-voltage
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $feedback-type, in: [0]}
+    datapoints:
+      - {com_object: $output-feedback-voltage, role: XDR-AnalogOutputVoltageStatus}
+  - id: output-feedback-ratio
+    block: XFB-AnalogOutput
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [2]}
+        - {param: $feedback-type, in: [1]}
+    datapoints:
+      - {com_object: $output-feedback-ratio, role: XDR-AnalogOutputRatioStatus}
+  - id: threshold-1-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $threshold-enabled, in: [1]}
+        - {param: $threshold-first-type, in: [0]}
+    datapoints:
+      - {com_object: $threshold-1-switch, role: DR-1}
+  - id: threshold-1-percent
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $threshold-enabled, in: [1]}
+        - {param: $threshold-first-type, in: [1]}
+    datapoints:
+      - {com_object: $threshold-1-percent, role: XDR-PresetValue}
+  - id: threshold-1-scene
+    block: XFB-SceneSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $threshold-enabled, in: [1]}
+        - {param: $threshold-first-type, in: [2]}
+    datapoints:
+      - {com_object: $threshold-1-scene, role: XDR-SceneTrigger}
+  - id: threshold-2-switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $threshold-enabled, in: [1]}
+        - {param: $threshold-second-type, in: [0]}
+    datapoints:
+      - {com_object: $threshold-2-switch, role: DR-1}
+  - id: threshold-2-percent
+    block: XFB-PresetValueSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $threshold-enabled, in: [1]}
+        - {param: $threshold-second-type, in: [1]}
+    datapoints:
+      - {com_object: $threshold-2-percent, role: XDR-PresetValue}
+  - id: threshold-2-scene
+    block: XFB-SceneSender
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $direction, in: [1]}
+        - {param: $threshold-enabled, in: [1]}
+        - {param: $threshold-second-type, in: [2]}
+    datapoints:
+      - {com_object: $threshold-2-scene, role: XDR-SceneTrigger}
