@@ -1,0 +1,225 @@
+# KNX Device Semantics contributor rules
+
+This repository describes what KNX application channels, communication objects and parameters mean.
+It also supplies ready-made channel configurations called profiles. Consumers can use this data when
+a manufacturer supplies no semantics. The standalone `kds` CLI reads local ETS data, validates
+contributions, and builds the release bundle.
+
+## Golden rules
+
+- Write IDs, names, descriptions, documentation and commit messages in English. Add optional
+  translations under language codes such as `de-DE`. Keep the English fields populated.
+- Use relative application element IDs such as `O-10_R-1`, `P-1_R-1`, `CH-1` and `MD-1`.
+  Strip the full application ID and its following underscore from each element ID.
+- Write the application number and version as quoted uppercase hexadecimal strings of four and two
+  digits respectively, for example `"A012"` and `"55"`. The fingerprint records the full
+  application ID and build hash.
+- Place device entries in `devices/<manufacturer>/<number>-<variant>/`. Use a short product
+  variant slug and put it in `application.yaml`. Keep one fingerprint per covered version under
+  `fingerprints/<version>.json.gz`. A number can have several product variants with disjoint versions.
+- Keep tooling standalone and MIT-licensed. Production code has no xknxeditor dependency. Data
+  under `vocab/`, `library/`, `devices/`, `modules/` and the fictional worked example is CC0-1.0,
+  except for the matching fingerprints under `devices/*/*/fingerprints/`.
+- Run Python commands through `uv run` inside `nix develop` and recurring commands through `just`.
+  Python uses two-space indentation, double quotes, a 100-character line limit, Ruff rules
+  E/W/F/I/UP/B/SIM/RUF and strict Pyright. Type public functions.
+
+## Add a device
+
+1. Put the source in ignored `local/`. The tools accept a `.knxprod`, an unencrypted `.knxproj`,
+   or a bare application XML. Determine the full application ID from the source and choose a
+   variant that identifies the product across related versions.
+2. Enter the development shell and scaffold the entry. Run `uv run kds vocab update
+   local/catalog.knxprod` only when the source `knx_master.xml` has changed since the last
+   vocabulary export. The generated vocabulary includes the master's IDs, numbers and English
+   names or text.
+
+   ```sh
+   nix develop
+   uv sync --locked
+   uv run kds scaffold local/catalog.knxprod --app M-FFFF_A-0001-10-ABCD --variant example
+   ```
+
+   The command uses the fictional ID for illustration. Substitute the actual application ID and
+   variant. For a large application, add `--channel CH-BTN` or list several channel IDs. The
+   fingerprint still covers the full application and lists its parameters and domains.
+
+3. Check the identity and versions in `application.yaml`. Fill `semantics.yaml` and
+   `profiles.yaml` using [the fictional example](examples/M-FFFF/0001-example) and the
+   [source schemas](schema/). Fingerprint-only devices may keep empty semantics and profiles.
+4. Delete generated stub comments once you select the entries to keep. The comments identify the
+   KO by relative ID, number, short name and DPT. Read full `Text` and `FunctionText` from the
+   ignored `local/scaffold/<app-id>.txt` help file. Inspect the staged diff against the
+   redistribution rules below.
+5. Run the validation and build gates from the repository root.
+
+   ```sh
+   uv run kds validate
+   uv run kds build
+   just lint
+   just test
+   ```
+
+Run `just` to see the recipes. To check a subset, pass its paths to `kds validate` while keeping the
+repository root as the working directory. Run full validation before contributing.
+
+## Vocabulary and source files
+
+Use the vocabulary in this order.
+
+1. Look up the closest standard FunctionalBlock, DatapointRole, FunctionType and property ID in
+   `vocab/standard.yaml`. A block may list `function_types` when it serves ETS functions.
+   FunctionPoints supply the standard role and DPT relationships.
+2. Reuse an extension from `vocab/extensions.yaml` or a generic profile type from
+   `library/profiles.yaml` when it represents the same behavior.
+3. Add a reusable entry only when the existing vocabulary lacks the behavior and a real device
+   or module uses the new entry. Use those same entries in examples. Extension roles use
+   `XDR-PascalCase`, blocks use
+   `XFB-PascalCase`, and properties use `XPID-kebab-case`. Include an English name,
+   description and rationale. Roles declare their DPTs and blocks declare their roles. Set
+   `standard_candidate` when a standard ID describes a closely related behavior. Profile types
+   use dotted lowercase IDs such as `input.push-button-raw`, with English titles, descriptions
+   and `requires` entries listing block IDs and roles. Keep all library names generic.
+
+In `semantics.yaml`, give each block a unique local `id`, a vocabulary `block` ID, and
+`datapoints` pairing a relative `com_object` ID with a role. Add `channel` when present in the
+application. A channel can serve several blocks. A block can map a device parameter to a
+vocabulary property through `parameters`. Use integers for `map` keys and values. The map goes
+from native parameter values to property values. Omit it for an identity mapping.
+
+Several ComObjectRefs can share one object number. Use the ref ETS exposes for the parameter
+settings assumed by the block or profile, and add a YAML comment explaining that choice. For
+Intesis input 1, `O-120_R-14` is the binary switching ref. ETS uses `O-120_R-16` for dimming
+and `O-120_R-76` for blind control.
+
+A block's optional `when` uses one of `all` and `any`, containing clauses with a relative
+`param` and either `in` or `not_in` followed by an integer list. The validator uses explicit
+profile settings to establish each clause's parameter value.
+
+In `profiles.yaml`, give each profile a unique local `id`, an English `title`, the generic
+`implements` ID, and a `scope` for a channel, module instance, or whole application.
+Use `scope: {application: true}` for application-wide presets and outputs without channel
+or module IDs. Each `set` entry supplies one
+property or relative parameter ID and an integer value. Prefer the property when the semantics
+defines a mapping. The validator resolves property settings back to native values, so mappings
+used by profiles need an unambiguous reverse lookup. Set `provides` to the local block IDs that
+the configured channel implements. The settings must activate every provided block and the
+blocks must meet the profile type's role requirements. Every provided block must belong to the
+specified scope. Whole-application scope can provide any block in the application.
+
+## Extend firmware coverage
+
+Write the new fingerprint, compare it with a covered version, then update the YAML.
+
+```sh
+uv run kds fingerprint local/new-version.knxprod --app M-FFFF_A-0001-11-EEEE --variant example
+uv run kds diff devices/M-FFFF/0001-example 10 11
+```
+
+Substitute the device's IDs and versions. Review added and removed IDs, DPT, flag and parameter
+domain changes, and YAML paths reported for removed references. Append the new version to
+`application.yaml` once the same semantics and profiles validate against both fingerprints.
+If the structure differs, narrow or split coverage by product variant and version. For a build
+hash conflict, review both builds before deliberately replacing the fingerprint with
+`kds fingerprint --force`. Add `--check` to a fingerprint command to compare the generated
+gzip bytes without writing files. Then re-run full validation and the build.
+
+## Reuse a module
+
+Put reusable definitions in `modules/<org>/<module>/`. Its `module.yaml` gives the
+`org/module` ID and English name. The semantics and profile files use the same schemas as
+device files. Declare a module include and a quoted inclusive instance range in the device's
+`application.yaml`. For example, an OpenKNX virtual-button application with eight flattened
+buttons can use this include.
+
+```yaml
+includes:
+  - module: openknx/virtual-button
+    instances: "1..8"
+    addressing: name_template
+```
+
+In that module's semantics, `com_object: "name:BTN_{n}In1"` resolves to the fingerprint name
+for each instance, such as `BTN_3In1`. Use relative ID templates for parameters. An optional
+datapoint `ref: R-2` selects a specific reference when an object has several. Without a selector,
+R16 reports the first chosen reference in ID order as a warning. The [worked example](examples/M-FFFF/0001-example)
+includes the [virtual-button module](modules/openknx/virtual-button/semantics.yaml), whose input
+selector picks the 1-bit input ref exposed by the profile's raw input mode. Use concrete relative
+IDs for application-wide channels such as `CH-BTN`.
+
+Use `{n:02d}` in a relative ID or ref selector when the application pads the instance number
+to two decimal digits. Select the ref for the same parameter configuration as the profile.
+
+Use `addressing: offset` when numbers are systematic. A selector such as `O-1_R-1` uses the
+object number plus `ko_offset` plus `(instance - 1) * stride`. A parameter selector such as
+`P-1` uses `param_offset` and the same stride. Supply a reference suffix when several refs
+share a number. With `addressing: module_def`, use `module_def: MD-1` for fixed module slots
+`MD-1_M-{n}_MI-1`, or supply an explicit selector such as `MD-1_M-3_MI-{n}` when the fingerprint
+contains multiple instances of one slot. Module-relative selectors resolve within the selected
+instance. Use an include `alias` when the same reusable module appears in independently
+numbered families. The alias forms the expanded block ID prefix and becomes the module ID in
+expanded profile scopes.
+
+The fingerprint contains concrete instance IDs for fixed slots and possible instance IDs for
+bounded repeats. Allocator-dependent KO numbers are null. Consumers must match possible IDs
+against the active objects of the local project. The fingerprint command warns on unsupported
+instance layouts.
+
+Expansion qualifies module block IDs as `<module-id>#<instance>/<local-id>`. A device
+profile can set `scope: {module: openknx/virtual-button, instance: 3}` and provide an
+expanded block such as `openknx/virtual-button#3/input`. Verify every instance across all
+covered versions.
+
+## Verification levels
+
+| Level | Use |
+|---|---|
+| `device` | Confirmed by exercising the device with the specified application and settings. |
+| `documentation` | Confirmed by authoritative device or application documentation. |
+| `inferred` | Inferred from IDs, names, parameter structure or related applications. |
+
+Set the default in `semantics.yaml`. A block or datapoint can override it where the evidence
+differs. Set verification explicitly on each profile. For `documentation`, add a public HTTP(S)
+`source` URL to the file, block or profile. A file-level source applies to its entries unless
+they cite a more specific source.
+
+## Validator rules
+
+Findings identify a file, YAML path and numbered rule. For example, a duplicate ID appears as
+`devices/M-FFFF/0001-example/semantics.yaml:blocks[1].id: R07 error: Duplicate ID switch`.
+Warnings allow validation and builds to complete. Resolve errors before contributing.
+An R05 subtype warning is acceptable when the manufacturer's data and documentation confirm the
+datapoint's behaviour. Add a YAML comment explaining the mapping. OpenKNX virtual-button outputs
+use a DPT 1.001 ref for long-press up/down and release step/stop telegrams.
+
+| Rule | Check |
+|---|---|
+| R01 | Files parse and match their schemas. |
+| R02 | Every referenced channel, KO, parameter and module instance exists in the fingerprint for each covered version. |
+| R03 | Versions match the fingerprints and the application path matches its manufacturer, application number and variant. |
+| R04 | Every referenced block, role, FunctionType and property exists in the vocabulary. |
+| R05 | The KO DPT main number is compatible with the role. Missing DPTs and mismatching explicit subtypes warn. |
+| R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
+| R07 | Local IDs are unique per file, and `provides` and `when.param` reference existing items. |
+| R08 | Profile settings satisfy the conditions of every provided block. |
+| R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
+| R10 | Each extension and profile type is used by a real device or module. |
+| R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |
+| R12 | Roles with overlapping DPTs and name similarity of at least 0.8, or blocks with identical role sets, warn. |
+| R13 | Required English text fields are populated and translation keys use KNX language codes. |
+| R14 | Short names have at most 60 characters and text fields follow the source schemas. |
+| R15 | A version has no conflicting fingerprint hashes. |
+| R16 | Each declared module instance resolves. Reference ambiguity that uses a deterministic fallback warns. |
+| R17 | Every provided block belongs to the profile's channel, module instance, or application. |
+| R18 | Each datapoint of an extension block uses a role listed by that block. |
+| R19 | Documentation verification has an HTTP(S) source URL. |
+
+## Keep manufacturer material local
+
+Never commit manufacturer `.knxprod`, `.knxproj`, application XML, or `knx_master.xml`.
+Keep raw files in `local/`. Never commit manufacturer descriptions, help text, parameter
+value labels, images, or scaffold comments containing them. Write original English application
+names. Fingerprints retain only short KO names of at most 60 characters and use `null` for
+longer names. Treat a function text as a name only when the KO itself uses it as its name.
+Channel, module and parameter names stay local. Tests and worked examples use hand-written
+fictional manufacturer `M-FFFF` data.

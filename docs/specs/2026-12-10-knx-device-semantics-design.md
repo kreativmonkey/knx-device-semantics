@@ -52,7 +52,7 @@ The owner picked A, with the split into a standard-oriented semantics file and a
 AGENTS.md              # the single source of rules for contributors and agents (CLAUDE.md just points here)
 CONTRIBUTING.md        # human walkthrough: scaffold → fill → validate → PR
 README.md              # what it is, how consumers use the release bundle
-LICENSE-DATA           # CC0-1.0 for everything under vocab/, devices/, modules/
+LICENSE-DATA           # CC0-1.0 for authored data, excluding device fingerprints
 LICENSE                # MIT for the tooling
 flake.nix, justfile, pyproject.toml, uv.lock
 schema/                # JSON Schemas for every source file type and for the bundle
@@ -67,7 +67,7 @@ devices/<manufacturer-id>/<app-number>-<variant>/   # e.g. devices/M-00FA/A012-r
   application.yaml     # identity, names, covered version range(s), module includes
   semantics.yaml
   profiles.yaml
-  fingerprints/<version>.json   # GENERATED, IDs only (see §7)
+  fingerprints/<version>.json.gz  # GENERATED matching data (see §7)
 tools/kds/             # the Python CLI (src layout), tests in tools/kds/tests
 examples/              # one fully worked device (mirrors a real entry) used in docs and tests
 docs/specs/            # this design
@@ -93,13 +93,15 @@ The owner chose full coverage of the first devices, with our own extensions wher
 
 ```yaml
 manufacturer: M-00FA
-application_number: 0xA012
-name: RaumController            # informational
+application_number: "A012"
+name: Room automation controller
+variant: raumcontroller
 versions:                       # application versions this entry covers; each needs a fingerprint
-  - 0x55
+  - "55"
 includes:                       # optional, shared module semantics
   - module: openknx/virtual-button
-    module_def: MD-1            # ModuleDef ID in this application (relative)
+    instances: "1..10"
+    addressing: name_template
 ```
 
 ### 6.3 `semantics.yaml` (standard-oriented)
@@ -123,7 +125,7 @@ verification: device                    # default for the file: device | documen
 ```
 - One channel may carry several blocks (a virtual button is both a light-switching sensor and a sunblind sensor).
 - `when` supports `all`/`any` of `{param, in}` / `{param, not_in}` only. Nothing more expressive in v1.
-- *(Builder-check call)* Modules and instances. OpenKNX does not use ModuleDefs for its repeated parts: the virtual buttons are flattened into one channel (`CH-BTN`), KOs named `BTN_1In1`, `BTN_2In1`… starting at a different KO number per application. A module therefore addresses KOs and parameters by a **name template** with an instance placeholder (`BTN_{n}In1`), with a numeric-offset fallback (`ko_offset`, `param_offset`) where names are not systematic; ModuleDef IDs are supported where a manufacturer does use them. `application.yaml` `includes` declares the instance range (`instances: 1..8`) and the addressing method; profile `scope` may name a module instance (`{module: openknx/virtual-button, instance: 3}`). The build expands everything to concrete relative IDs; the fingerprint stores KO names so templates can be checked in CI.
+- OpenKNX virtual buttons share one flattened channel (`CH-BTN`). Modules can select KOs through a name template such as `BTN_{n}In1` and parameters through relative ID templates. Numeric offsets are available for systematic layouts. `module_def` addressing selects an ETS instance prefix such as `MD-1_M-4_MI-{n}`. Each include declares a range and addressing method. An optional `alias` distinguishes independently numbered families that reuse one module. The build expands every selector to a concrete relative ID.
 - *(Builder-check call)* FunctionTypes. A block may additionally name the FunctionType(s) it serves (`function_types: [FT-7]`), because ETS links channels to functions via FunctionTypes/FunctionPoints and FunctionalBlocks in the master carry parameters only. Role + FunctionType identifies the FunctionPoint; FunctionPoints are the source of the role→DPT compatibility check (extensions declare their DPT themselves).
 - Every block and datapoint may override `verification`.
 
@@ -135,7 +137,7 @@ profiles:
     title: "Short press light, long press blind"
     translations:                           # optional, like KNX's language-dependent strings
       de-DE: {title: "Kurz Licht, lang Rollladen"}
-    scope: {channel: CH-3}                  # or module instance
+    scope: {channel: CH-3}                  # alternatively module instance or application
     set:                                    # what to configure; prefer standard properties
       - property: XPID-button-mode          # via the parameter mapping in semantics.yaml
         value: 3
@@ -144,7 +146,10 @@ profiles:
     provides: [btn3-light, btn3-blind]      # block ids from semantics.yaml that are active afterwards
     verification: device
 ```
-The validator checks that, with the `set` values applied, every block in `provides` has its `when` satisfied.
+The validator checks that the `set` values activate every provided block and that the blocks
+belong to the declared scope. Use `scope: {module: openknx/virtual-button, instance: 3}` for a
+specific module instance and `scope: {application: true}` for application-wide settings.
+Application scope includes outputs that have no declared channel or module.
 
 Generic profile types in `library/profiles.yaml` define what a consumer can offer independently of the device: `id` (dotted, e.g. `button.short-switch-long-blind`, `actuator.switch`, `blind.with-slats`), English `title` (+ optional `translations`), and the blocks/roles a device profile implementing it must provide (e.g. a light-switching sensor block with DR-1 and a sunblind sensor block with DR-5 and DR-6). The validator checks every device profile against its type. This lets a simple UI list "what can this button do" the same way for every manufacturer.
 
@@ -155,14 +160,30 @@ Generic profile types in `library/profiles.yaml` define what a consumer can offe
 
 Standalone parser (lxml + zipfile), **not** depending on xknxeditor packages (GPL-2.0-only), so the tooling can stay MIT and neutral.
 
-- `kds fingerprint <source>` → writes `devices/<m>/<app>/fingerprints/<version>.json`: relative IDs of channels, ModuleDefs (+ instances), ComObjectRefs (with number, DPT, flags), ParameterRefs (with parameter type and allowed enum values / range). No texts.
-- `kds scaffold <source>` → creates or extends `application.yaml`, a `semantics.yaml` skeleton listing every channel/KO/parameter, and an empty `profiles.yaml`. Never overwrites filled entries. *(Builder-check call)* Committed files may carry only the **short name** of a KO/parameter/channel (`name:` field, the label a user sees in the KO list, ≤ 60 chars) so reviewers can read a diff; descriptions, help texts, parameter value texts, images and any other manufacturer text are never written into the repo. The validator enforces the length limit and the absence of other text fields. The scaffold takes these names from the product's `en-US` translation when the product has one, otherwise from its default language.
+- `kds fingerprint <source>` writes `devices/<m>/<app>/fingerprints/<version>.json.gz`. Format 2 keeps identifiers, known KO numbers, DPTs, flags, parameter domains and short KO names of up to 60 characters. Channel, module and parameter labels are omitted. Gzip uses mtime zero, compression level 6 and an empty header filename. `--check` compares the generated bytes without writing.
+- `kds scaffold <source>` creates or extends application metadata, a commented semantics skeleton and an empty profiles file. Filled entries are preserved. KO comments carry the relative ID, number, short name and DPT. Full help text in English or the application's default language goes to ignored `local/scaffold/<app-id>.txt`. Application display names are authored English text.
 - `kds validate [paths]` → schema check; every referenced ID exists in the fingerprint of every covered version; roles/blocks/properties exist in `vocab`; DPT of a KO is compatible with its role; mapped values are within the parameter's allowed values; profile `set` satisfies `provides`; no duplicate local ids. Error messages name file, YAML path, and the rule (rules are numbered and documented in AGENTS.md).
 - `kds diff <app> <old> <new>` → IDs added/removed between two fingerprinted versions, to extend coverage to a new firmware.
 - `kds build` → release bundle.
 - `kds vocab update <knx_master.xml>`.
 
 Sources accepted everywhere: `.knxprod`, unencrypted `.knxproj`, bare application XML.
+
+### 7.1 Fingerprint storage
+
+Each `module_defs` entry contains a definition's channels, KOs and parameters once, with
+IDs relative to the definition. Each `module_instances` row records its ETS instance ID, the
+definition, numeric arguments and an optional parent channel. A module KO's `base` references
+the numeric argument added to its declared number. An allocator-dependent argument and its
+resolved KO number are null. A bounded repeat records possible instance IDs, which consumers
+match against the local project's active KOs.
+
+`com_object_series` and `parameter_series` store regular flat sequences using the first
+instance index, count, first record and per-field strides. A string stride contains one
+delta for each decimal token. Optional zero-based `skip` offsets cover gaps and irregular
+instances held as explicit rows. Parameter `values` indexes the
+shared `enum_values` table. The reader always returns expanded, relative records.
+The CLI summarizes complete template changes in version diffs and reports concrete exceptions.
 
 ## 8. Quality, CI, agent context
 
