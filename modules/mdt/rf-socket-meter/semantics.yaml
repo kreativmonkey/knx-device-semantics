@@ -1,0 +1,140 @@
+verification: inferred
+blocks:
+  - id: total-energy-and-watts
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $energy-enabled
+          in: [1]
+        - param: $power-enabled
+          in: [1]
+        - param: $power-format
+          in: [0]
+    datapoints:
+      - com_object: $total-energy
+        role: XDR-ImportedEnergy
+      - com_object: $power-watts
+        role: XDR-ActivePower
+  - id: power-only-watts
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $energy-enabled
+          in: [0]
+        - param: $power-enabled
+          in: [1]
+        - param: $power-format
+          in: [0]
+    datapoints:
+      - com_object: $power-watts
+        role: XDR-ActivePower
+  - id: total-energy-and-kilowatts
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $energy-enabled
+          in: [1]
+        - param: $power-enabled
+          in: [1]
+        - param: $power-format
+          in: [1]
+    datapoints:
+      - com_object: $total-energy
+        role: XDR-ImportedEnergy
+      - com_object: $power-kilowatts
+        role: XDR-ActivePower
+  - id: power-only-kilowatts
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $energy-enabled
+          in: [0]
+        - param: $power-enabled
+          in: [1]
+        - param: $power-format
+          in: [1]
+    datapoints:
+      - com_object: $power-kilowatts
+        role: XDR-ActivePower
+  - id: total-energy-only
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $power-enabled
+          in: [0]
+        - param: $energy-enabled
+          in: [1]
+    datapoints:
+      - com_object: $total-energy
+        role: XDR-ImportedEnergy
+  - id: intermediate-energy-wh
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $energy-enabled
+          in: [1]
+        - param: $intermediate-energy-wh-condition-2
+          in: [0]
+    datapoints:
+      - com_object: $energy-wh
+        role: XDR-ImportedEnergy
+  - id: intermediate-energy-kwh
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $energy-enabled
+          in: [1]
+        - param: $intermediate-energy-wh-condition-2
+          in: [1]
+    datapoints:
+      - com_object: $energy-kwh
+        role: XDR-ImportedEnergy
+  - id: current-unsigned
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $current-unsigned-condition-1
+          in: [1]
+        - param: $current-unsigned-condition-2
+          in: [0]
+    datapoints:
+      - com_object: $current-unsigned
+        role: XDR-ElectricalCurrent
+  - id: current-float16
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $current-unsigned-condition-1
+          in: [1]
+        - param: $current-unsigned-condition-2
+          in: [1]
+    datapoints:
+      - com_object: $current-float16
+        role: XDR-ElectricalCurrent
+  - id: current-float32
+    block: XFB-ElectricalMeter
+    channel: $channel
+    when:
+      all:
+        - param: $current-unsigned-condition-1
+          in: [1]
+        - param: $current-unsigned-condition-2
+          in: [2]
+    datapoints:
+      - com_object: $current-float32
+        role: XDR-ElectricalCurrent
+  - id: voltage
+    block: XFB-ElectricalMeter
+    channel: $channel
+    datapoints:
+      - com_object: $voltage
+        role: XDR-ElectricalVoltage

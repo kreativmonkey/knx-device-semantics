@@ -1,0 +1,23 @@
+profiles:
+  - id: switch
+    title: Switch output {n}
+    implements: actuator.switch
+    scope:
+      module: mdt/rf-relay
+      instance: 1
+    set:
+      - param: $output-function
+        value: 1
+    provides: [switch]
+    verification: inferred
+  - id: staircase
+    title: Configure timed switching on output {n}
+    implements: actuator.switch
+    scope:
+      module: mdt/rf-relay
+      instance: 1
+    set:
+      - param: $output-function
+        value: 2
+    provides: [staircase]
+    verification: inferred

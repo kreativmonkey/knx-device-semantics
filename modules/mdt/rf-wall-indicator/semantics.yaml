@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: status
+    block: XFB-StatusIndicator
+    channel: $channel
+    when:
+      all:
+        - param: $status-condition-1
+          in: [1]
+    datapoints:
+      - com_object: $status-input
+        role: DR-2

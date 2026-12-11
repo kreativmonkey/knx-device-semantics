@@ -1,0 +1,12 @@
+profiles:
+  - id: temperature
+    title: Report room temperature
+    implements: sensor.room-temperature
+    scope:
+      module: mdt/rf-temperature-enabled
+      instance: 1
+    set:
+      - param: $temperature-enabled
+        value: 1
+    provides: [temperature]
+    verification: inferred

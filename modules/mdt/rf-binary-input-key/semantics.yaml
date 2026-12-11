@@ -1,0 +1,410 @@
+# Select the active input reference for each switch mode. ETS declares the shutter step/stop object
+# as DPT 1.001.
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [0]
+    datapoints:
+      - com_object: $switch-command
+        role: DR-1
+  - id: switch-mode-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [1]
+    datapoints:
+      - com_object: $switch-mode-1-command
+        role: DR-1
+  - id: switch-mode-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [2]
+    datapoints:
+      - com_object: $switch-mode-2-command
+        role: DR-1
+  - id: switch-mode-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [3]
+    datapoints:
+      - com_object: $switch-mode-3-command
+        role: DR-1
+  - id: raw-state
+    block: XFB-RawButtonInput
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [5]
+    datapoints:
+      - com_object: $raw-state
+        role: XDR-RawButton
+  - id: switch-mode-1-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [1]
+    datapoints:
+      - com_object: $switch-mode-1-feedback
+        role: DR-2
+  - id: switch-mode-3-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [3]
+    datapoints:
+      - com_object: $switch-mode-3-feedback
+        role: DR-2
+  - id: switch-mode-15
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [15]
+    datapoints:
+      - com_object: $switch-mode-15-command
+        role: DR-1
+  - id: switch-mode-15-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [15]
+    datapoints:
+      - com_object: $switch-mode-15-feedback
+        role: DR-2
+  - id: pulse-count
+    block: XFB-PulseCounter
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [4]
+    datapoints:
+      - com_object: $count
+        role: XDR-PulseCount
+      - com_object: $count-reset
+        role: XDR-PulseCountReset
+  - id: dimming
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [1]
+    datapoints:
+      - com_object: $dim-switch
+        role: DR-1
+      - com_object: $dim-relative
+        role: DR-3
+  - id: dimming-switch-feedback
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [1]
+    datapoints:
+      - com_object: $dim-switch-feedback
+        role: DR-2
+  - id: blind
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [2]
+    datapoints:
+      - com_object: $blind-move
+        role: DR-5
+      - com_object: $blind-stop
+        role: DR-6
+  - id: scene
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [3]
+    datapoints:
+      - com_object: $scene-trigger
+        role: XDR-SceneTrigger
+  - id: preset-switch-1
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [256]
+        - param: $preset-switch-1-condition-4
+          in: [0]
+    datapoints:
+      - com_object: $preset-switch-1-output
+        role: XDR-PresetValue
+  - id: preset-switch-2
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [258]
+        - param: $preset-switch-2-condition-4
+          in: [0]
+    datapoints:
+      - com_object: $preset-switch-2-output
+        role: XDR-PresetValue
+  - id: preset-switch-3
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [0]
+        - param: $switch-function
+          in: [260]
+        - param: $preset-switch-3-condition-4
+          in: [0]
+    datapoints:
+      - com_object: $preset-switch-3-output
+        role: XDR-PresetValue
+  - id: short-press-switch-0
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $short-press-function
+          in: [0]
+    datapoints:
+      - com_object: $short-press-switch-0-command
+        role: DR-1
+  - id: short-press-switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $short-press-function
+          in: [1]
+    datapoints:
+      - com_object: $short-press-switch-1-command
+        role: DR-1
+  - id: short-press-switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $short-press-function
+          in: [2]
+    datapoints:
+      - com_object: $short-press-switch-2-command
+        role: DR-1
+  - id: short-press-scene
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $short-press-function
+          in: [3]
+        - param: $short-press-scene-condition-4
+          in: [1]
+    datapoints:
+      - com_object: $short-press-scene-trigger
+        role: XDR-SceneTrigger
+  - id: short-press-preset
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $short-press-function
+          in: [3]
+        - param: $short-press-scene-condition-4
+          in: [0]
+    datapoints:
+      - com_object: $short-press-preset-output
+        role: XDR-PresetValue
+  - id: short-press-toggle-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $short-press-function
+          in: [2]
+    datapoints:
+      - com_object: $short-toggle-feedback
+        role: DR-2
+  - id: long-press-switch-0
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $long-press-function
+          in: [0]
+    datapoints:
+      - com_object: $long-press-switch-0-command
+        role: DR-1
+  - id: long-press-switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $long-press-function
+          in: [1]
+    datapoints:
+      - com_object: $long-press-switch-1-command
+        role: DR-1
+  - id: long-press-switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $long-press-function
+          in: [2]
+    datapoints:
+      - com_object: $long-press-switch-2-command
+        role: DR-1
+  - id: long-press-scene
+    block: XFB-SceneSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $long-press-function
+          in: [3]
+        - param: $long-press-scene-condition-4
+          in: [1]
+    datapoints:
+      - com_object: $long-press-scene-trigger
+        role: XDR-SceneTrigger
+  - id: long-press-preset
+    block: XFB-PresetValueSender
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $long-press-function
+          in: [3]
+        - param: $long-press-scene-condition-4
+          in: [0]
+    datapoints:
+      - com_object: $long-press-preset-output
+        role: XDR-PresetValue
+  - id: long-press-toggle-feedback
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $input-layout
+          in: [2]
+        - param: $key-function
+          in: [256]
+        - param: $long-press-function
+          in: [2]
+    datapoints:
+      - com_object: $long-toggle-feedback
+        role: DR-2
