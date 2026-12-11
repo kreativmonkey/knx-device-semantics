@@ -115,6 +115,8 @@ def _possible(
   conditions: list[Condition],
   upper_bound: int | None = None,
 ) -> bool:
+  if any(record.kind not in {"enum", "number"} for record in domains):
+    return False
   candidates: set[int] | None = None
   excluded: set[int] = set()
   lower = max(
@@ -171,7 +173,7 @@ def _satisfied(
     domains = [record, *(fp.param_by_id[clause.param] for clause in clauses)]
     if condition.at_least is not None:
       return not _possible(domains, clauses, upper_bound=condition.at_least - 1)
-    opposite = Condition(param=condition.param, not_in=condition.in_, **{"in": condition.not_in})
+    opposite = condition.model_copy(update={"in_": condition.not_in, "not_in": condition.in_})
     return not _possible(domains, [*clauses, opposite])
 
   if when.all is not None:

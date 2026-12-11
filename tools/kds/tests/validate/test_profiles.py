@@ -5,7 +5,6 @@ import pytest
 
 from kds.fingerprint import write_fingerprint
 from kds.source import read_application
-
 from kds.validate import validate
 
 
