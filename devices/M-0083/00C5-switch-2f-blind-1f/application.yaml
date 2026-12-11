@@ -7,7 +7,7 @@ versions:
 family: universal-room-actuator
 derived_activation: true
 coverage:
-  "41":
+  '41':
     switching: covered
     status: covered
     central: covered
@@ -27,7 +27,7 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/switch-paired
     blocks: [switch-2]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       switch-2-channel: [MD-3_M-1_MI-1_CH-2, MD-3_M-5_MI-1_CH-2]
@@ -39,7 +39,7 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/universal-staircase
     blocks: [staircase, manual-switch]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       staircase-channel: [MD-5_M-2_MI-1_CH-3, MD-5_M-6_MI-1_CH-3]
@@ -53,7 +53,7 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/universal-pwm-valve
     blocks: [continuous-demand]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       continuous-demand-channel: [MD-7_M-4_MI-1_CH-5, MD-7_M-8_MI-1_CH-5]
@@ -64,7 +64,7 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/universal-blind
     blocks: [movement, position-command, position-status, wind-alarm, rain-alarm]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       movement-channel: MD-1_M-10_MI-1_CH-2
@@ -86,7 +86,7 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/universal-shutter
     blocks: [movement-2, position-command-2, position-status-2, wind-alarm, rain-alarm]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       movement-2-channel: MD-2_M-9_MI-1_CH-4
@@ -102,7 +102,7 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/universal-central
     blocks: [central-movement, central-switch]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       central-movement-object-1: O-1_R-1
@@ -112,454 +112,91 @@ includes:
   - module: mdt/universal-room-actuator
     alias: mdt/lock
     blocks: [lock]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       lock-object-1: O-16_R-36
   - module: mdt/universal-room-actuator
     alias: mdt/diagnostic-text
     blocks: [diagnostic-text]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       diagnostic-text-object-1: O-17_R-41
   - module: mdt/universal-room-actuator
     alias: mdt/diagnostic-text-2
     blocks: [diagnostic-text-2]
-    instances: "1..1"
+    instances: "1..2"
     addressing: name_template
     instance_bindings:
-      diagnostic-text-2-channel: MD-1_M-10_MI-1_CH-2
-      diagnostic-text-2-object-1: MD-1_M-10_MI-1_O-2-60_R-16
+      diagnostic-text-2-channel: [MD-1_M-10_MI-1_CH-2, MD-2_M-9_MI-1_CH-4]
+      diagnostic-text-2-object-1: [MD-1_M-10_MI-1_O-2-60_R-16, MD-2_M-9_MI-1_O-2-60_R-17]
   - module: mdt/universal-room-actuator
     alias: mdt/lock-2
     blocks: [lock-2]
-    instances: "1..1"
+    instances: "1..25"
     addressing: name_template
     instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-53_R-17
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-3
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-48_R-22
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-4
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-48_R-23
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-5
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-49_R-24
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-6
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-49_R-25
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-7
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-47_R-26
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-8
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-47_R-27
+      lock-2-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2,
+            MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2,
+            MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4,
+            MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4,
+            MD-2_M-9_MI-1_CH-4, MD-2_M-9_MI-1_CH-4, MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3,
+            MD-6_M-3_MI-1_CH-4, MD-7_M-4_MI-1_CH-5, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3,
+            MD-6_M-7_MI-1_CH-4, MD-7_M-8_MI-1_CH-5]
+      lock-2-object-1: [MD-1_M-10_MI-1_O-2-53_R-17, MD-1_M-10_MI-1_O-2-48_R-22,
+            MD-1_M-10_MI-1_O-2-48_R-23, MD-1_M-10_MI-1_O-2-49_R-24, MD-1_M-10_MI-1_O-2-49_R-25,
+            MD-1_M-10_MI-1_O-2-47_R-26, MD-1_M-10_MI-1_O-2-47_R-27, MD-1_M-10_MI-1_O-2-57_R-36,
+            MD-1_M-10_MI-1_O-2-57_R-38, MD-2_M-9_MI-1_O-2-53_R-18, MD-2_M-9_MI-1_O-2-48_R-23,
+            MD-2_M-9_MI-1_O-2-48_R-24, MD-2_M-9_MI-1_O-2-49_R-25, MD-2_M-9_MI-1_O-2-49_R-26,
+            MD-2_M-9_MI-1_O-2-47_R-27, MD-2_M-9_MI-1_O-2-47_R-28, MD-2_M-9_MI-1_O-2-57_R-37,
+            MD-3_M-1_MI-1_O-2-35_R-2, MD-5_M-2_MI-1_O-2-35_R-3, MD-6_M-3_MI-1_O-2-35_R-2,
+            MD-7_M-4_MI-1_O-2-35_R-1, MD-3_M-5_MI-1_O-2-35_R-2, MD-5_M-6_MI-1_O-2-35_R-3,
+            MD-6_M-7_MI-1_O-2-35_R-2, MD-7_M-8_MI-1_O-2-35_R-1]
   - module: mdt/universal-room-actuator
     alias: mdt/scenes
     blocks: [scenes]
-    instances: "1..1"
+    instances: "1..12"
     addressing: name_template
     instance_bindings:
-      scenes-channel: MD-1_M-10_MI-1_CH-2
-      scenes-object-1: MD-1_M-10_MI-1_O-2-34_R-28
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-2
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-1_M-10_MI-1_CH-2
-      scenes-object-1: MD-1_M-10_MI-1_O-2-34_R-29
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-9
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-57_R-36
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-10
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-1_M-10_MI-1_CH-2
-      lock-2-object-1: MD-1_M-10_MI-1_O-2-57_R-38
-  - module: mdt/universal-room-actuator
-    alias: mdt/diagnostic-text-3
-    blocks: [diagnostic-text-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      diagnostic-text-2-channel: MD-2_M-9_MI-1_CH-4
-      diagnostic-text-2-object-1: MD-2_M-9_MI-1_O-2-60_R-17
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-11
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-53_R-18
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-12
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-48_R-23
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-13
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-48_R-24
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-14
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-49_R-25
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-15
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-49_R-26
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-16
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-47_R-27
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-17
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-47_R-28
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-3
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-2_M-9_MI-1_CH-4
-      scenes-object-1: MD-2_M-9_MI-1_O-2-34_R-29
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-4
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-2_M-9_MI-1_CH-4
-      scenes-object-1: MD-2_M-9_MI-1_O-2-34_R-30
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-18
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-2_M-9_MI-1_CH-4
-      lock-2-object-1: MD-2_M-9_MI-1_O-2-57_R-37
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-19
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-3_M-1_MI-1_CH-2
-      lock-2-object-1: MD-3_M-1_MI-1_O-2-35_R-2
+      scenes-channel: [MD-1_M-10_MI-1_CH-2, MD-1_M-10_MI-1_CH-2, MD-2_M-9_MI-1_CH-4,
+            MD-2_M-9_MI-1_CH-4, MD-3_M-1_MI-1_CH-2, MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3,
+            MD-5_M-2_MI-1_CH-3, MD-3_M-5_MI-1_CH-2, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3,
+            MD-5_M-6_MI-1_CH-3]
+      scenes-object-1: [MD-1_M-10_MI-1_O-2-34_R-28, MD-1_M-10_MI-1_O-2-34_R-29,
+            MD-2_M-9_MI-1_O-2-34_R-29, MD-2_M-9_MI-1_O-2-34_R-30, MD-3_M-1_MI-1_O-2-37_R-11,
+            MD-3_M-1_MI-1_O-2-37_R-12, MD-5_M-2_MI-1_O-2-37_R-12, MD-5_M-2_MI-1_O-2-37_R-13,
+            MD-3_M-5_MI-1_O-2-37_R-11, MD-3_M-5_MI-1_O-2-37_R-12, MD-5_M-6_MI-1_O-2-37_R-12,
+            MD-5_M-6_MI-1_O-2-37_R-13]
   - module: mdt/universal-room-actuator
     alias: mdt/forced-switch
     blocks: [forced-switch]
-    instances: "1..1"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
-      forced-switch-channel: MD-3_M-1_MI-1_CH-2
-      forced-switch-object-1: MD-3_M-1_MI-1_O-2-36_R-5
+      forced-switch-channel: [MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3, MD-3_M-5_MI-1_CH-2,
+            MD-5_M-6_MI-1_CH-3]
+      forced-switch-object-1: [MD-3_M-1_MI-1_O-2-36_R-5, MD-5_M-2_MI-1_O-2-36_R-9,
+            MD-3_M-5_MI-1_O-2-36_R-5, MD-5_M-6_MI-1_O-2-36_R-9]
   - module: mdt/universal-room-actuator
     alias: mdt/priority-input
     blocks: [priority-input]
-    instances: "1..1"
+    instances: "1..8"
     addressing: name_template
     instance_bindings:
-      priority-input-channel: MD-3_M-1_MI-1_CH-2
-      priority-input-object-1: MD-3_M-1_MI-1_O-2-36_R-6
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-2
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-3_M-1_MI-1_CH-2
-      priority-input-object-1: MD-3_M-1_MI-1_O-2-36_R-7
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-5
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-3_M-1_MI-1_CH-2
-      scenes-object-1: MD-3_M-1_MI-1_O-2-37_R-11
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-6
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-3_M-1_MI-1_CH-2
-      scenes-object-1: MD-3_M-1_MI-1_O-2-37_R-12
+      priority-input-channel: [MD-3_M-1_MI-1_CH-2, MD-3_M-1_MI-1_CH-2, MD-5_M-2_MI-1_CH-3,
+            MD-5_M-2_MI-1_CH-3, MD-3_M-5_MI-1_CH-2, MD-3_M-5_MI-1_CH-2, MD-5_M-6_MI-1_CH-3,
+            MD-5_M-6_MI-1_CH-3]
+      priority-input-object-1: [MD-3_M-1_MI-1_O-2-36_R-6, MD-3_M-1_MI-1_O-2-36_R-7,
+            MD-5_M-2_MI-1_O-2-36_R-10, MD-5_M-2_MI-1_O-2-36_R-11, MD-3_M-5_MI-1_O-2-36_R-6,
+            MD-3_M-5_MI-1_O-2-36_R-7, MD-5_M-6_MI-1_O-2-36_R-10, MD-5_M-6_MI-1_O-2-36_R-11]
   - module: mdt/universal-room-actuator
     alias: mdt/staircase
     blocks: [staircase-2]
-    instances: "1..1"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
-      staircase-2-channel: MD-5_M-2_MI-1_CH-3
-      staircase-2-object-1: MD-5_M-2_MI-1_O-2-32_R-1
-  - module: mdt/universal-room-actuator
-    alias: mdt/staircase-2
-    blocks: [staircase-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      staircase-2-channel: MD-5_M-2_MI-1_CH-3
-      staircase-2-object-1: MD-5_M-2_MI-1_O-2-33_R-2
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-20
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-5_M-2_MI-1_CH-3
-      lock-2-object-1: MD-5_M-2_MI-1_O-2-35_R-3
-  - module: mdt/universal-room-actuator
-    alias: mdt/forced-switch-2
-    blocks: [forced-switch]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      forced-switch-channel: MD-5_M-2_MI-1_CH-3
-      forced-switch-object-1: MD-5_M-2_MI-1_O-2-36_R-9
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-3
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-5_M-2_MI-1_CH-3
-      priority-input-object-1: MD-5_M-2_MI-1_O-2-36_R-10
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-4
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-5_M-2_MI-1_CH-3
-      priority-input-object-1: MD-5_M-2_MI-1_O-2-36_R-11
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-7
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-5_M-2_MI-1_CH-3
-      scenes-object-1: MD-5_M-2_MI-1_O-2-37_R-12
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-8
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-5_M-2_MI-1_CH-3
-      scenes-object-1: MD-5_M-2_MI-1_O-2-37_R-13
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-21
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-6_M-3_MI-1_CH-4
-      lock-2-object-1: MD-6_M-3_MI-1_O-2-35_R-2
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-22
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-7_M-4_MI-1_CH-5
-      lock-2-object-1: MD-7_M-4_MI-1_O-2-35_R-1
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-23
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-3_M-5_MI-1_CH-2
-      lock-2-object-1: MD-3_M-5_MI-1_O-2-35_R-2
-  - module: mdt/universal-room-actuator
-    alias: mdt/forced-switch-3
-    blocks: [forced-switch]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      forced-switch-channel: MD-3_M-5_MI-1_CH-2
-      forced-switch-object-1: MD-3_M-5_MI-1_O-2-36_R-5
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-5
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-3_M-5_MI-1_CH-2
-      priority-input-object-1: MD-3_M-5_MI-1_O-2-36_R-6
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-6
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-3_M-5_MI-1_CH-2
-      priority-input-object-1: MD-3_M-5_MI-1_O-2-36_R-7
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-9
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-3_M-5_MI-1_CH-2
-      scenes-object-1: MD-3_M-5_MI-1_O-2-37_R-11
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-10
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-3_M-5_MI-1_CH-2
-      scenes-object-1: MD-3_M-5_MI-1_O-2-37_R-12
-  - module: mdt/universal-room-actuator
-    alias: mdt/staircase-3
-    blocks: [staircase-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      staircase-2-channel: MD-5_M-6_MI-1_CH-3
-      staircase-2-object-1: MD-5_M-6_MI-1_O-2-32_R-1
-  - module: mdt/universal-room-actuator
-    alias: mdt/staircase-4
-    blocks: [staircase-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      staircase-2-channel: MD-5_M-6_MI-1_CH-3
-      staircase-2-object-1: MD-5_M-6_MI-1_O-2-33_R-2
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-24
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-5_M-6_MI-1_CH-3
-      lock-2-object-1: MD-5_M-6_MI-1_O-2-35_R-3
-  - module: mdt/universal-room-actuator
-    alias: mdt/forced-switch-4
-    blocks: [forced-switch]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      forced-switch-channel: MD-5_M-6_MI-1_CH-3
-      forced-switch-object-1: MD-5_M-6_MI-1_O-2-36_R-9
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-7
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-5_M-6_MI-1_CH-3
-      priority-input-object-1: MD-5_M-6_MI-1_O-2-36_R-10
-  - module: mdt/universal-room-actuator
-    alias: mdt/priority-input-8
-    blocks: [priority-input]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-input-channel: MD-5_M-6_MI-1_CH-3
-      priority-input-object-1: MD-5_M-6_MI-1_O-2-36_R-11
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-11
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-5_M-6_MI-1_CH-3
-      scenes-object-1: MD-5_M-6_MI-1_O-2-37_R-12
-  - module: mdt/universal-room-actuator
-    alias: mdt/scenes-12
-    blocks: [scenes]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-channel: MD-5_M-6_MI-1_CH-3
-      scenes-object-1: MD-5_M-6_MI-1_O-2-37_R-13
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-25
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-6_M-7_MI-1_CH-4
-      lock-2-object-1: MD-6_M-7_MI-1_O-2-35_R-2
-  - module: mdt/universal-room-actuator
-    alias: mdt/lock-26
-    blocks: [lock-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-2-channel: MD-7_M-8_MI-1_CH-5
-      lock-2-object-1: MD-7_M-8_MI-1_O-2-35_R-1
+      staircase-2-channel: [MD-5_M-2_MI-1_CH-3, MD-5_M-2_MI-1_CH-3, MD-5_M-6_MI-1_CH-3,
+            MD-5_M-6_MI-1_CH-3]
+      staircase-2-object-1: [MD-5_M-2_MI-1_O-2-32_R-1, MD-5_M-2_MI-1_O-2-33_R-2,
+            MD-5_M-6_MI-1_O-2-32_R-1, MD-5_M-6_MI-1_O-2-33_R-2]

@@ -7,7 +7,7 @@ versions:
 family: dimmer-actuator
 derived_activation: true
 coverage:
-  "31":
+  '31':
     switching: covered
     relative: covered
     brightness: covered
@@ -27,7 +27,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-central-dimming
     blocks: [absolute-19]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-19-object-1: O-70_R-10061
@@ -37,7 +37,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-tunable-white-constant-current
     blocks: [absolute-21, absolute-branch-2-3, absolute-2-4, switch-10, switch, brightness-status]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-21-channel: CH-2
@@ -64,7 +64,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-tunable-white-subchannel
     blocks: [absolute-22, switch-status-5]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       absolute-22-channel: CH-2
@@ -80,7 +80,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-constant-current-output
     blocks: [absolute-23, absolute-2-5, switch-status-6]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-23-channel: MD-1_M-1_MI-1_CH-1
@@ -101,7 +101,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-constant-current-secondary-output
     blocks: [absolute-24, absolute-2-5, switch-status-7]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-24-channel: MD-1_M-2_MI-1_CH-1
@@ -124,7 +124,7 @@ includes:
     alias: mdt/led-constant-current-colour-temperature
     blocks: [colour-temperature-command-4, colour-temperature-command-branch-2-2,
           colour-temperature-status]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       colour-temperature-command-4-channel: CH-2
@@ -138,21 +138,21 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/scenes
     blocks: [scenes]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       scenes-object-1: O-71_R-21
   - module: mdt/dimmer-actuator
     alias: mdt/day-night
     blocks: [day-night]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       day-night-object-1: [O-84_R-67, O-84_R-130]
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock]
-    instances: "1..4"
+    instances: 1..4
     addressing: name_template
     instance_bindings:
       lock-channel: CH-2
@@ -160,7 +160,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/forced-switch
     blocks: [forced-switch-2]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       forced-switch-2-channel: CH-2
@@ -168,7 +168,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/priority-brightness
     blocks: [priority-brightness-2]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       priority-brightness-2-channel: CH-2
@@ -176,7 +176,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/scenes-2
     blocks: [scenes-2]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       scenes-2-channel: CH-2
@@ -184,191 +184,56 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase]
-    instances: "1..1"
+    instances: "1..3"
     addressing: name_template
     instance_bindings:
-      staircase-channel: CH-2
-      staircase-object-1: O-33_R-197
+      staircase-channel: [CH-2, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1]
+      staircase-object-1: [O-33_R-197, MD-1_M-1_MI-1_O-2-1_R-6, MD-1_M-2_MI-1_O-2-1_R-6]
   - module: mdt/dimmer-actuator
     alias: mdt/diagnostic-text
     blocks: [diagnostic-text]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       diagnostic-text-object-1: O-76_R-2
   - module: mdt/dimmer-actuator
-    alias: mdt/staircase-2
-    blocks: [staircase]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      staircase-channel: MD-1_M-1_MI-1_CH-1
-      staircase-object-1: MD-1_M-1_MI-1_O-2-1_R-6
-  - module: mdt/dimmer-actuator
     alias: mdt/lock-2
     blocks: [lock]
-    instances: "1..1"
+    instances: "1..8"
     addressing: name_template
     instance_bindings:
-      lock-channel: MD-1_M-1_MI-1_CH-1
-      lock-object-1: MD-1_M-1_MI-1_O-2-6_R-10
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-3
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-1_MI-1_CH-1
-      lock-object-1: MD-1_M-1_MI-1_O-2-6_R-11
+      lock-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1,
+            MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1, MD-1_M-2_MI-1_CH-1]
+      lock-object-1: [MD-1_M-1_MI-1_O-2-6_R-10, MD-1_M-1_MI-1_O-2-6_R-11, MD-1_M-1_MI-1_O-2-7_R-14,
+            MD-1_M-1_MI-1_O-2-7_R-15, MD-1_M-2_MI-1_O-2-6_R-10, MD-1_M-2_MI-1_O-2-6_R-11,
+            MD-1_M-2_MI-1_O-2-7_R-14, MD-1_M-2_MI-1_O-2-7_R-15]
   - module: mdt/dimmer-actuator
     alias: mdt/forced-switch-2
     blocks: [forced-switch-2]
-    instances: "1..1"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
-      forced-switch-2-channel: MD-1_M-1_MI-1_CH-1
-      forced-switch-2-object-1: MD-1_M-1_MI-1_O-2-6_R-12
+      forced-switch-2-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
+            MD-1_M-2_MI-1_CH-1]
+      forced-switch-2-object-1: [MD-1_M-1_MI-1_O-2-6_R-12, MD-1_M-1_MI-1_O-2-7_R-16,
+            MD-1_M-2_MI-1_O-2-6_R-12, MD-1_M-2_MI-1_O-2-7_R-16]
   - module: mdt/dimmer-actuator
     alias: mdt/priority-brightness-2
     blocks: [priority-brightness-2]
-    instances: "1..1"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
-      priority-brightness-2-channel: MD-1_M-1_MI-1_CH-1
-      priority-brightness-2-object-1: MD-1_M-1_MI-1_O-2-6_R-13
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-4
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-1_MI-1_CH-1
-      lock-object-1: MD-1_M-1_MI-1_O-2-7_R-14
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-5
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-1_MI-1_CH-1
-      lock-object-1: MD-1_M-1_MI-1_O-2-7_R-15
-  - module: mdt/dimmer-actuator
-    alias: mdt/forced-switch-3
-    blocks: [forced-switch-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      forced-switch-2-channel: MD-1_M-1_MI-1_CH-1
-      forced-switch-2-object-1: MD-1_M-1_MI-1_O-2-7_R-16
-  - module: mdt/dimmer-actuator
-    alias: mdt/priority-brightness-3
-    blocks: [priority-brightness-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-brightness-2-channel: MD-1_M-1_MI-1_CH-1
-      priority-brightness-2-object-1: MD-1_M-1_MI-1_O-2-7_R-17
+      priority-brightness-2-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
+            MD-1_M-2_MI-1_CH-1]
+      priority-brightness-2-object-1: [MD-1_M-1_MI-1_O-2-6_R-13, MD-1_M-1_MI-1_O-2-7_R-17,
+            MD-1_M-2_MI-1_O-2-6_R-13, MD-1_M-2_MI-1_O-2-7_R-17]
   - module: mdt/dimmer-actuator
     alias: mdt/scenes-3
     blocks: [scenes-2]
-    instances: "1..1"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
-      scenes-2-channel: MD-1_M-1_MI-1_CH-1
-      scenes-2-object-1: MD-1_M-1_MI-1_O-2-9_R-18
-  - module: mdt/dimmer-actuator
-    alias: mdt/scenes-4
-    blocks: [scenes-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-2-channel: MD-1_M-1_MI-1_CH-1
-      scenes-2-object-1: MD-1_M-1_MI-1_O-2-9_R-19
-  - module: mdt/dimmer-actuator
-    alias: mdt/staircase-3
-    blocks: [staircase]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      staircase-channel: MD-1_M-2_MI-1_CH-1
-      staircase-object-1: MD-1_M-2_MI-1_O-2-1_R-6
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-6
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-2_MI-1_CH-1
-      lock-object-1: MD-1_M-2_MI-1_O-2-6_R-10
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-7
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-2_MI-1_CH-1
-      lock-object-1: MD-1_M-2_MI-1_O-2-6_R-11
-  - module: mdt/dimmer-actuator
-    alias: mdt/forced-switch-4
-    blocks: [forced-switch-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      forced-switch-2-channel: MD-1_M-2_MI-1_CH-1
-      forced-switch-2-object-1: MD-1_M-2_MI-1_O-2-6_R-12
-  - module: mdt/dimmer-actuator
-    alias: mdt/priority-brightness-4
-    blocks: [priority-brightness-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-brightness-2-channel: MD-1_M-2_MI-1_CH-1
-      priority-brightness-2-object-1: MD-1_M-2_MI-1_O-2-6_R-13
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-8
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-2_MI-1_CH-1
-      lock-object-1: MD-1_M-2_MI-1_O-2-7_R-14
-  - module: mdt/dimmer-actuator
-    alias: mdt/lock-9
-    blocks: [lock]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      lock-channel: MD-1_M-2_MI-1_CH-1
-      lock-object-1: MD-1_M-2_MI-1_O-2-7_R-15
-  - module: mdt/dimmer-actuator
-    alias: mdt/forced-switch-5
-    blocks: [forced-switch-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      forced-switch-2-channel: MD-1_M-2_MI-1_CH-1
-      forced-switch-2-object-1: MD-1_M-2_MI-1_O-2-7_R-16
-  - module: mdt/dimmer-actuator
-    alias: mdt/priority-brightness-5
-    blocks: [priority-brightness-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      priority-brightness-2-channel: MD-1_M-2_MI-1_CH-1
-      priority-brightness-2-object-1: MD-1_M-2_MI-1_O-2-7_R-17
-  - module: mdt/dimmer-actuator
-    alias: mdt/scenes-5
-    blocks: [scenes-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-2-channel: MD-1_M-2_MI-1_CH-1
-      scenes-2-object-1: MD-1_M-2_MI-1_O-2-9_R-18
-  - module: mdt/dimmer-actuator
-    alias: mdt/scenes-6
-    blocks: [scenes-2]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      scenes-2-channel: MD-1_M-2_MI-1_CH-1
-      scenes-2-object-1: MD-1_M-2_MI-1_O-2-9_R-19
+      scenes-2-channel: [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
+            MD-1_M-2_MI-1_CH-1]
+      scenes-2-object-1: [MD-1_M-1_MI-1_O-2-9_R-18, MD-1_M-1_MI-1_O-2-9_R-19,
+            MD-1_M-2_MI-1_O-2-9_R-18, MD-1_M-2_MI-1_O-2-9_R-19]

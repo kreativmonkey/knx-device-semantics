@@ -9,7 +9,7 @@ versions:
 family: dimmer-actuator
 derived_activation: true
 coverage:
-  "25":
+  '25':
     switching: covered
     relative: covered
     brightness: covered
@@ -25,7 +25,7 @@ coverage:
     day-night: covered
     diagnostics: covered
     metering: not_present
-  "26":
+  '26':
     switching: covered
     relative: covered
     brightness: covered
@@ -41,7 +41,7 @@ coverage:
     day-night: covered
     diagnostics: covered
     metering: not_present
-  "28":
+  '28':
     switching: covered
     relative: covered
     brightness: covered
@@ -61,7 +61,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-white-dimmer
     blocks: [absolute-11, absolute-2-2, absolute-2, switch-status-2, brightness-status-2]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       absolute-11-object-1: [O-3_R-10003, O-19_R-6]
@@ -82,7 +82,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-parallel-output
     blocks: [absolute-12, absolute-2, switch-status-3]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-12-object-1: O-3_R-149
@@ -98,7 +98,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-central-dimming
     blocks: [absolute-19]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-19-object-1: O-137_R-10061
@@ -108,7 +108,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-auxiliary-relay
     blocks: [switch-5, switch-status-4]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       switch-5-object-1: O-141_R-131
@@ -119,7 +119,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-tunable-white-standalone
     blocks: [absolute-20, absolute-3-branch-2, absolute-4-2, switch-8, switch-4, brightness-status-2]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-20-object-1: O-76_R-375
@@ -139,7 +139,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/led-white-colour-temperature
     blocks: [colour-temperature-command, colour-temperature-command-branch-2, colour-temperature-2]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       colour-temperature-command-object-1: O-75_R-373
@@ -150,14 +150,14 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase-2]
-    instances: "1..4"
+    instances: 1..4
     addressing: name_template
     instance_bindings:
       staircase-2-object-1: [O-1_R-10001, O-17_R-33, O-1_R-154, O-65_R-197]
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock-2]
-    instances: "1..16"
+    instances: 1..16
     addressing: name_template
     instance_bindings:
       lock-2-object-1: [O-6_R-10006, O-7_R-93, O-22_R-43, O-23_R-49, O-6_R-156, O-7_R-159,
@@ -166,36 +166,29 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/load-current-alarm
     blocks: [fault-status]
-    instances: "1..1"
+    instances: "1..2"
     addressing: name_template
     instance_bindings:
-      fault-status-object-1: O-139_R-10062
+      fault-status-object-1: [O-139_R-10062, O-140_R-59]
   - module: mdt/dimmer-actuator
     alias: mdt/scenes
     blocks: [scenes]
-    instances: "1..9"
+    instances: 1..9
     addressing: name_template
     instance_bindings:
       scenes-object-1: [O-138_R-21, O-9_R-58, O-9_R-60, O-25_R-75, O-25_R-82, O-9_R-162, O-9_R-163,
             O-89_R-241, O-89_R-242]
   - module: mdt/dimmer-actuator
-    alias: mdt/overtemperature-alarm
-    blocks: [fault-status]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      fault-status-object-1: O-140_R-59
-  - module: mdt/dimmer-actuator
     alias: mdt/day-night
     blocks: [day-night]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       day-night-object-1: [O-148_R-67, O-148_R-130]
   - module: mdt/dimmer-actuator
     alias: mdt/forced-switch
     blocks: [forced-switch]
-    instances: "1..8"
+    instances: 1..8
     addressing: name_template
     instance_bindings:
       forced-switch-object-1: [O-6_R-91, O-7_R-94, O-22_R-44, O-23_R-50, O-6_R-157, O-7_R-160,
@@ -203,7 +196,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/priority-brightness
     blocks: [priority-brightness]
-    instances: "1..8"
+    instances: 1..8
     addressing: name_template
     instance_bindings:
       priority-brightness-object-1: [O-6_R-92, O-7_R-95, O-22_R-45, O-23_R-74, O-6_R-158, O-7_R-161,

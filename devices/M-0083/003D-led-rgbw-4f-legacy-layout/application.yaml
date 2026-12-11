@@ -7,7 +7,7 @@ versions:
 family: dimmer-actuator
 derived_activation: true
 coverage:
-  "25":
+  '25':
     switching: covered
     relative: covered
     brightness: covered
@@ -27,7 +27,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/switch
     blocks: [switch-4]
-    instances: "1..27"
+    instances: 1..27
     addressing: name_template
     instance_bindings:
       switch-4-object-1: [O-0_R-10000, O-135_R-10060, O-141_R-19, O-0_R-72, O-16_R-17, O-32_R-14,
@@ -37,7 +37,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase-2]
-    instances: "1..11"
+    instances: 1..11
     addressing: name_template
     instance_bindings:
       staircase-2-object-1: [O-1_R-10001, O-17_R-33, O-33_R-15, O-49_R-51, O-65_R-116, O-1_R-154,
@@ -45,7 +45,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/relative
     blocks: [relative-3]
-    instances: "1..53"
+    instances: 1..53
     addressing: name_template
     instance_bindings:
       relative-3-object-1: [O-2_R-10002, O-136_R-20, O-2_R-47, O-18_R-4, O-34_R-10, O-50_R-27,
@@ -59,7 +59,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/brightness
     blocks: [brightness-2]
-    instances: "1..48"
+    instances: 1..48
     addressing: name_template
     instance_bindings:
       brightness-2-object-1: [O-3_R-10003, O-137_R-10061, O-3_R-48, O-19_R-6, O-35_R-11, O-51_R-38,
@@ -72,7 +72,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/brightness-status
     blocks: [brightness-status-2]
-    instances: "1..35"
+    instances: 1..35
     addressing: name_template
     instance_bindings:
       brightness-status-2-object-1: [O-5_R-10005, O-5_R-3, O-21_R-5, O-37_R-13, O-53_R-42,
@@ -84,7 +84,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock-2]
-    instances: "1..44"
+    instances: 1..44
     addressing: name_template
     instance_bindings:
       lock-2-object-1: [O-6_R-10006, O-7_R-93, O-22_R-43, O-23_R-49, O-38_R-22, O-39_R-25, O-54_R-53,
@@ -97,14 +97,14 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/load-current-alarm
     blocks: [fault-status]
-    instances: "1..1"
+    instances: "1..2"
     addressing: name_template
     instance_bindings:
-      fault-status-object-1: O-139_R-10062
+      fault-status-object-1: [O-139_R-10062, O-140_R-59]
   - module: mdt/dimmer-actuator
     alias: mdt/scenes
     blocks: [scenes]
-    instances: "1..23"
+    instances: 1..23
     addressing: name_template
     instance_bindings:
       scenes-object-1: [O-138_R-21, O-9_R-58, O-9_R-60, O-25_R-75, O-25_R-82, O-41_R-29, O-41_R-30,
@@ -112,23 +112,16 @@ includes:
             O-41_R-182, O-89_R-241, O-89_R-242, O-89_R-311, O-89_R-312, O-89_R-403, O-89_R-404,
             O-110_R-421, O-110_R-439]
   - module: mdt/dimmer-actuator
-    alias: mdt/overtemperature-alarm
-    blocks: [fault-status]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      fault-status-object-1: O-140_R-59
-  - module: mdt/dimmer-actuator
     alias: mdt/day-night
     blocks: [day-night]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       day-night-object-1: [O-148_R-67, O-148_R-80]
   - module: mdt/dimmer-actuator
     alias: mdt/forced-switch
     blocks: [forced-switch]
-    instances: "1..22"
+    instances: 1..22
     addressing: name_template
     instance_bindings:
       forced-switch-object-1: [O-6_R-91, O-7_R-94, O-22_R-44, O-23_R-50, O-38_R-23, O-39_R-26,
@@ -138,7 +131,7 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/priority-brightness
     blocks: [priority-brightness]
-    instances: "1..23"
+    instances: 1..23
     addressing: name_template
     instance_bindings:
       priority-brightness-object-1: [O-6_R-92, O-7_R-95, O-22_R-45, O-23_R-74, O-38_R-24, O-39_R-28,
@@ -148,28 +141,28 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/colour
     blocks: [rgb-command]
-    instances: "1..6"
+    instances: 1..6
     addressing: name_template
     instance_bindings:
       rgb-command-object-1: [O-66_R-117, O-67_R-118, O-66_R-141, O-67_R-199, O-66_R-321, O-66_R-470]
   - module: mdt/dimmer-actuator
     alias: mdt/hue-command
     blocks: [hue-command]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       hue-command-object-1: [O-68_R-119, O-68_R-200]
   - module: mdt/dimmer-actuator
     alias: mdt/saturation-command
     blocks: [saturation-command]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       saturation-command-object-1: [O-69_R-120, O-69_R-201]
   - module: mdt/dimmer-actuator
     alias: mdt/colour-temperature
     blocks: [colour-temperature]
-    instances: "1..7"
+    instances: 1..7
     addressing: name_template
     instance_bindings:
       colour-temperature-object-1: [O-75_R-126, O-75_R-295, O-75_R-373, O-75_R-374, O-75_R-265,
@@ -177,28 +170,28 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/colour-2
     blocks: [rgb-status]
-    instances: "1..6"
+    instances: 1..6
     addressing: name_template
     instance_bindings:
       rgb-status-object-1: [O-81_R-132, O-82_R-133, O-81_R-140, O-82_R-224, O-81_R-322, O-81_R-471]
   - module: mdt/dimmer-actuator
     alias: mdt/hue-status
     blocks: [hue-command]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       hue-command-object-1: [O-83_R-134, O-83_R-220]
   - module: mdt/dimmer-actuator
     alias: mdt/saturation-status
     blocks: [saturation-command]
-    instances: "1..2"
+    instances: 1..2
     addressing: name_template
     instance_bindings:
       saturation-command-object-1: [O-84_R-135, O-84_R-221]
   - module: mdt/dimmer-actuator
     alias: mdt/colour-temperature-2
     blocks: [colour-temperature-2]
-    instances: "1..5"
+    instances: 1..5
     addressing: name_template
     instance_bindings:
       colour-temperature-2-object-1: [O-87_R-226, O-87_R-246, O-87_R-288, O-87_R-388, O-108_R-408]

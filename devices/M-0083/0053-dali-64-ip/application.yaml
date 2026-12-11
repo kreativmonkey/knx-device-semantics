@@ -7,7 +7,7 @@ versions:
 family: dali-gateway
 derived_activation: true
 coverage:
-  "10":
+  '10':
     broadcast: covered
     group: covered
     individual: covered
@@ -26,7 +26,7 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/dali-broadcast-root-channel
     blocks: [absolute]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       absolute-channel: CH-0
@@ -37,7 +37,7 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/dali-broadcast-ip-colour
     blocks: [rgb-command, rgbw-command, colour-temperature-command-2]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       rgb-command-channel: CH-0
@@ -49,7 +49,7 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/dali-line-1-device
     blocks: [absolute-7, switch-status-2-2, relay-switch, relay-switch-status-2]
-    instances: "1..64"
+    instances: 1..64
     addressing: name_template
     instance_bindings:
       absolute-7-channel: [CH-17, CH-18, CH-19, CH-20, CH-21, CH-22, CH-23, CH-24, CH-25, CH-26,
@@ -313,10 +313,10 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/dali-line-1-group
     blocks: [absolute-2, switch-status-2]
-    instances: "1..16"
+    instances: 1..16
     addressing: name_template
     instance_bindings:
-      absolute-2-channel: "CH-{n}"
+      absolute-2-channel: CH-{n}
       absolute-2-object-1: [O-34_R-66, O-62_R-118, O-90_R-175, O-118_R-234, O-146_R-291, O-174_R-348,
         O-202_R-405, O-230_R-462, O-258_R-519, O-286_R-576, O-314_R-633, O-342_R-690, O-370_R-747,
             O-398_R-804, O-426_R-861, O-454_R-918]
@@ -332,14 +332,14 @@ includes:
       absolute-2-object-5: [O-38_R-64, O-66_R-117, O-94_R-174, O-122_R-233, O-150_R-290, O-178_R-347,
         O-206_R-404, O-234_R-461, O-262_R-518, O-290_R-575, O-318_R-632, O-346_R-689, O-374_R-746,
             O-402_R-803, O-430_R-860, O-458_R-917]
-      switch-status-2-channel: "CH-{n}"
+      switch-status-2-channel: CH-{n}
       switch-status-2-object-1: [O-37_R-1693, O-65_R-111, O-93_R-168, O-121_R-227, O-149_R-284,
             O-177_R-341, O-205_R-398, O-233_R-455, O-261_R-512, O-289_R-569, O-317_R-626,
             O-345_R-683, O-373_R-740, O-401_R-797, O-429_R-854, O-457_R-911]
       switch-status-2-object-2: [O-38_R-1692, O-66_R-112, O-94_R-169, O-122_R-228, O-150_R-285,
             O-178_R-342, O-206_R-399, O-234_R-456, O-262_R-513, O-290_R-570, O-318_R-627,
             O-346_R-684, O-374_R-741, O-402_R-798, O-430_R-855, O-458_R-912]
-      preset-dimming-2-channel: "CH-{n}"
+      preset-dimming-2-channel: CH-{n}
       preset-dimming-2-write-1: [P-50_R-62, P-12_R-21, P-131_R-138, P-181_R-191, P-234_R-247,
             P-282_R-298, P-330_R-349, P-378_R-400, P-426_R-451, P-474_R-502, P-522_R-553,
             P-570_R-604, P-618_R-655, P-666_R-706, P-714_R-757, P-762_R-808]
@@ -347,24 +347,24 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/dali-line-1-group-features
     blocks: [rgb-command-2, rgbw-command-2, colour-temperature-command]
-    instances: "1..16"
+    instances: 1..16
     addressing: name_template
     instance_bindings:
-      rgb-command-2-channel: "CH-{n}"
+      rgb-command-2-channel: CH-{n}
       rgb-command-2-object-1: [O-42_R-11, O-70_R-160, O-98_R-219, O-126_R-276, O-154_R-333,
             O-182_R-390, O-210_R-447, O-238_R-504, O-266_R-561, O-294_R-618, O-322_R-675,
             O-350_R-732, O-378_R-789, O-406_R-846, O-434_R-903, O-462_R-960]
       rgb-command-2-object-2: [O-51_R-55, O-79_R-159, O-107_R-218, O-135_R-275, O-163_R-332,
             O-191_R-389, O-219_R-446, O-247_R-503, O-275_R-560, O-303_R-617, O-331_R-674,
             O-359_R-731, O-387_R-788, O-415_R-845, O-443_R-902, O-471_R-959]
-      rgbw-command-2-channel: "CH-{n}"
+      rgbw-command-2-channel: CH-{n}
       rgbw-command-2-object-1: [O-42_R-12, O-70_R-139, O-98_R-196, O-126_R-255, O-154_R-312,
             O-182_R-369, O-210_R-426, O-238_R-483, O-266_R-540, O-294_R-597, O-322_R-654,
             O-350_R-711, O-378_R-768, O-406_R-825, O-434_R-882, O-462_R-939]
       rgbw-command-2-object-2: [O-51_R-60, O-79_R-140, O-107_R-197, O-135_R-256, O-163_R-313,
             O-191_R-370, O-219_R-427, O-247_R-484, O-275_R-541, O-303_R-598, O-331_R-655,
             O-359_R-712, O-387_R-769, O-415_R-826, O-443_R-883, O-471_R-940]
-      colour-temperature-command-channel: "CH-{n}"
+      colour-temperature-command-channel: CH-{n}
       colour-temperature-command-object-1: [O-42_R-10, O-70_R-129, O-98_R-186, O-126_R-245,
             O-154_R-302, O-182_R-359, O-210_R-416, O-238_R-473, O-266_R-530, O-294_R-587,
             O-322_R-644, O-350_R-701, O-378_R-758, O-406_R-815, O-434_R-872, O-462_R-929]
@@ -374,7 +374,7 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/lock
     blocks: [lock]
-    instances: "1..113"
+    instances: 1..113
     addressing: name_template
     instance_bindings:
       lock-channel: [CH-1, CH-1, CH-1, CH-17, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-4, CH-4, CH-4,
@@ -408,7 +408,7 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/fault-status
     blocks: [fault-status]
-    instances: "1..99"
+    instances: 1..99
     addressing: name_template
     instance_bindings:
       fault-status-channel: [CH-1, CH-1, CH-0, CH-0, CH-17, CH-0, CH-2, CH-2, CH-3, CH-3, CH-4, CH-4,
@@ -440,31 +440,15 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/lamp-failure
     blocks: [fault-status]
-    instances: "1..1"
+    instances: "1..3"
     addressing: name_template
     instance_bindings:
       fault-status-channel: CH-0
-      fault-status-object-1: O-17_R-35
-  - module: mdt/dali-gateway
-    alias: mdt/control-gear-failure
-    blocks: [fault-status]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      fault-status-channel: CH-0
-      fault-status-object-1: O-19_R-36
-  - module: mdt/dali-gateway
-    alias: mdt/bus-fault
-    blocks: [fault-status]
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      fault-status-channel: CH-0
-      fault-status-object-1: O-14_R-49
+      fault-status-object-1: [O-17_R-35, O-19_R-36, O-14_R-49]
   - module: mdt/dali-gateway
     alias: mdt/hue-command
     blocks: [hue-command]
-    instances: "1..17"
+    instances: 1..17
     addressing: name_template
     instance_bindings:
       hue-command-channel: [CH-1, CH-0, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9, CH-10, CH-11,
@@ -475,7 +459,7 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/saturation-command
     blocks: [saturation-command]
-    instances: "1..17"
+    instances: 1..17
     addressing: name_template
     instance_bindings:
       saturation-command-channel: [CH-1, CH-0, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9, CH-10,
@@ -486,27 +470,27 @@ includes:
   - module: mdt/dali-gateway
     alias: mdt/hue-status
     blocks: [hue-command]
-    instances: "1..16"
+    instances: 1..16
     addressing: name_template
     instance_bindings:
-      hue-command-channel: "CH-{n}"
+      hue-command-channel: CH-{n}
       hue-command-object-1: [O-52_R-90, O-80_R-157, O-108_R-216, O-136_R-273, O-164_R-330,
             O-192_R-387, O-220_R-444, O-248_R-501, O-276_R-558, O-304_R-615, O-332_R-672,
             O-360_R-729, O-388_R-786, O-416_R-843, O-444_R-900, O-472_R-957]
   - module: mdt/dali-gateway
     alias: mdt/saturation-status
     blocks: [saturation-command]
-    instances: "1..16"
+    instances: 1..16
     addressing: name_template
     instance_bindings:
-      saturation-command-channel: "CH-{n}"
+      saturation-command-channel: CH-{n}
       saturation-command-object-1: [O-53_R-91, O-81_R-158, O-109_R-217, O-137_R-274, O-165_R-331,
             O-193_R-388, O-221_R-445, O-249_R-502, O-277_R-559, O-305_R-616, O-333_R-673,
             O-361_R-730, O-389_R-787, O-417_R-844, O-445_R-901, O-473_R-958]
   - module: mdt/dali-gateway
     alias: mdt/scenes
     blocks: [scenes]
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       scenes-channel: CH-82
