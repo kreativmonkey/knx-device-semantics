@@ -4,24 +4,67 @@ name: Two-output 600 W mains dimmer
 variant: dimmer-2f-600w
 versions:
   - "13"
+family: dimmer-actuator
+derived_activation: true
+coverage:
+  "13":
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: not_present
+    colour-temperature: not_present
+    colour-components: not_present
+    staircase: covered
+    lock: covered
+    priority: not_present
+    scenes: not_present
+    day-night: not_present
+    diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on
+        hardware.}
+    metering: not_present
 includes:
-  - module: mdt/dimmer-central-switch-value
+  - module: mdt/dimmer-actuator
+    alias: mdt/dimmer-central-switch-value
+    blocks: [absolute-5]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      channel: CH-0
-      absolute: O-61_R-10061
-      switch: O-60_R-10060
-  - module: mdt/dimmer-output-legacy
+      absolute-5-channel: CH-0
+      absolute-5-object-1: O-61_R-10061
+      absolute-5-object-2: O-60_R-10060
+      preset-dimming-4-channel: CH-0
+  - module: mdt/dimmer-actuator
+    alias: mdt/dimmer-output-legacy
+    blocks: [absolute-6, switch, staircase-3]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      channel: CH-0
-      absolute: [O-3_R-10070, O-18_R-10085]
-      selector-1: [P-1130_R-1130, P-1161_R-1161]
-      relative: [O-2_R-10069, O-17_R-10084]
-      switch: [O-0_R-10067, O-15_R-10082]
-      selector-2: [P-1138_R-1138, P-1169_R-1169]
-      staircase: [O-1_R-10068, O-16_R-10083]
-      switch-status: [O-4_R-10071, O-19_R-10086]
-      brightness-status: [O-5_R-10072, O-20_R-10087]
+      absolute-6-channel: CH-0
+      absolute-6-object-1: [O-3_R-10070, O-18_R-10085]
+      absolute-6-object-2: [O-2_R-10069, O-17_R-10084]
+      absolute-6-object-3: [O-4_R-10071, O-19_R-10086]
+      absolute-6-object-4: [O-5_R-10072, O-20_R-10087]
+      switch-channel: CH-0
+      switch-object-1: [O-0_R-10067, O-15_R-10082]
+      staircase-3-channel: CH-0
+      staircase-3-object-1: [O-1_R-10068, O-16_R-10083]
+      preset-dimming-5-channel: CH-0
+      preset-dimming-5-write-1: [P-1130_R-1130, P-1161_R-1161]
+  - module: mdt/dimmer-actuator
+    alias: mdt/staircase
+    blocks: [staircase]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      staircase-channel: CH-0
+      staircase-object-1: [O-1_R-10068, O-16_R-10083]
+  - module: mdt/dimmer-actuator
+    alias: mdt/lock
+    blocks: [lock]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      lock-channel: CH-0
+      lock-object-1: [O-6_R-10073, O-7_R-10074, O-21_R-10088, O-22_R-10089]
