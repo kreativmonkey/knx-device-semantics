@@ -4,15 +4,35 @@ name: Water leakage detector
 variant: leakage-sensor
 versions:
   - "10"
+derived_activation: true
+family: weather-sensor
+coverage:
+  "10":
+    wind: not_present
+    rain: not_present
+    temperature: not_present
+    brightness: not_present
+    twilight: not_present
+    alarms: not_present
+    water-leak: covered
+    leak-reset: covered
+    day-night: not_present
+    shading: not_present
+    lock: not_present
+    scenes: not_present
+    surface-heating: not_present
 includes:
-  - module: mdt/weather-leak
+  - module: mdt/weather-sensor
+    alias: mdt/water-leak
+    blocks: [water-leak]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      output: O-0_R-1
-  - module: mdt/weather-leak-reset
+      object: O-0_R-1
+  - module: mdt/weather-sensor
+    alias: mdt/water-leak-reset
+    blocks: [water-leak-reset]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      setting: P-7_R-5
-      output: O-2_R-3
+      object: O-2_R-3
