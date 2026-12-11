@@ -11,8 +11,15 @@ from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
 from kds.diff import describe_changes, diff_fingerprints
-from kds.expand import expand_application, module_instance_id, module_instances, render_instance
+from kds.expand import (
+  expand_application,
+  instance_selector,
+  module_instance_id,
+  module_instances,
+  render_instance,
+)
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
+from kds.model import ModuleInclude
 from kds.repo import load_repo
 
 if TYPE_CHECKING:
@@ -49,6 +56,31 @@ def _affected(
       yield from _affected(value, removed, f"{path}[{i}]", branch)
 
 
+def _binding_path(include: ModuleInclude, selector: str, instance: int) -> str | None:
+  selector = render_instance(selector, instance)
+  if not selector.startswith("$"):
+    return None
+  key = selector[1:]
+  if key in include.instance_bindings:
+    index = instance - module_instances(include).start
+    suffix = f"[{index}]" if isinstance(include.instance_bindings[key], list) else ""
+    return f"instance_bindings.{key}{suffix}"
+  if key in include.parameter_bindings:
+    return f"parameter_bindings.{key}"
+  return None
+
+
+def _selector(document: object, path: str) -> object:
+  for field in re.findall(r"[^.\[\]]+", path):
+    if isinstance(document, dict):
+      document = cast(dict[str, object], document).get(field)
+    elif isinstance(document, list):
+      document = cast(list[object], document)[int(field)]
+    else:
+      return None
+  return document
+
+
 def _affected_modules(
   directory: Path, old: Fingerprint, new: Fingerprint, removed: dict[str, set[str]]
 ) -> Iterator[tuple[Path, str, str]]:
@@ -63,26 +95,49 @@ def _affected_modules(
   if entry is None:
     return
   expanded = expand_application(repo, entry, old.version)
-  source_prerequisites = {
-    (module.dir / "profiles.yaml", f"profiles[{i}]"): len(profile.prerequisites)
+  sources = {
+    (module.dir / filename, f"{section}[{i}]"): source
     for module in repo.modules.values()
-    for i, profile in enumerate(module.profiles.profiles)
+    for filename, section, records in (
+      ("semantics.yaml", "blocks", module.semantics.blocks),
+      ("profiles.yaml", "profiles", module.profiles.profiles),
+    )
+    for i, source in enumerate(records)
   }
+  includes = {
+    f"{include.scope_id}#{instance}": (index, include, instance)
+    for index, include in enumerate(entry.application.includes)
+    for instance in module_instances(include)
+  }
+  app_file = directory / "application.yaml"
   for records, origins in (
     (expanded.blocks, expanded.block_origins),
     (expanded.profiles, expanded.profile_origins),
   ):
     for record, (file, base) in zip(records, origins, strict=True):
-      if file.parent != absolute:
-        document = record.model_dump(by_alias=True, exclude_none=True)
-        if (count := source_prerequisites.get((file, base))) is not None:
-          document["prerequisites"] = document["prerequisites"][:count]
-        yield from ((file, path, value) for path, value in _affected(document, removed, base))
+      if file.parent == absolute:
+        continue
+      source = sources[file, base].model_dump(by_alias=True, exclude_none=True)
+      document = record.model_dump(by_alias=True, exclude_none=True)
+      if "prerequisites" in document:
+        document["prerequisites"] = document["prerequisites"][: len(source["prerequisites"])]
+      if "when" not in source:
+        document.pop("when", None)
+      elif "all" in source["when"]:
+        document["when"]["all"] = document["when"]["all"][-len(source["when"]["all"]) :]
+      scope, _, ordinal = record.id.partition("#")
+      index, include, instance = includes[f"{scope}#{ordinal.partition('/')[0]}"]
+      for path, value in _affected(document, removed):
+        selector = _selector(source, path)
+        binding = _binding_path(include, selector, instance) if isinstance(selector, str) else None
+        if binding is not None:
+          yield app_file, f"includes[{index}].{binding}", value
+        else:
+          yield file, f"{base}.{path}", value
   removed_instances = {module.id for module in old.module_defs} - {
     module.id for module in new.module_defs
   }
-  file = directory / "application.yaml"
-  for index, include in enumerate(entry.application.includes):
+  for index, include, instance in includes.values():
     base = f"includes[{index}]"
     parameters = {
       f"profile_prerequisites[{i}].param": condition.param
@@ -91,17 +146,32 @@ def _affected_modules(
     parameters.update(
       {f"parameter_bindings.{key}": value for key, value in include.parameter_bindings.items()}
     )
+    parameters.update(
+      {
+        f"activation_conditions[{i}].param": condition.param
+        for i, condition in enumerate(include.activation_conditions)
+      }
+    )
     if include.instance_count_param is not None:
       parameters["instance_count_param"] = include.instance_count_param
-    for instance in module_instances(include):
-      if include.addressing == "module_def" and include.module_def is not None:
-        identifier = module_instance_id(include, instance)
-        if identifier in removed_instances:
-          yield file, f"{base}.module_def", identifier
-      for path, selector in parameters.items():
-        param = render_instance(selector, instance)
-        if param in removed["parameters"]:
-          yield file, f"{base}.{path}", param
+    if include.addressing == "module_def" and include.module_def is not None:
+      identity = module_instance_id(include, instance)
+      if identity in removed_instances:
+        yield app_file, f"{base}.module_def", identity
+        if (binding := _binding_path(include, include.module_def, instance)) is not None:
+          yield app_file, f"{base}.{binding}", identity
+    for path, selector in parameters.items():
+      binding = _binding_path(include, selector, instance)
+      if selector.startswith("$") and binding is None:
+        continue
+      if selector.startswith("$") and selector[1:] in include.parameter_bindings:
+        param = render_instance(include.parameter_bindings[selector[1:]], instance)
+      else:
+        param = instance_selector(selector, include, instance)
+      if param in removed["parameters"]:
+        yield app_file, f"{base}.{path}", param
+        if binding is not None:
+          yield app_file, f"{base}.{binding}", param
 
 
 def _run(args: Namespace) -> int:
