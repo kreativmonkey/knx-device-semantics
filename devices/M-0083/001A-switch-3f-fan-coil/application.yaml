@@ -1,0 +1,24 @@
+manufacturer: M-0083
+application_number: "001A"
+name: 3-output relay with fan coil mode
+variant: switch-3f-fan-coil
+versions:
+  - "20"
+includes:
+  - module: mdt/switch-fan-coil
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      command:
+        - O-0_R-11
+        - O-11_R-111
+        - O-22_R-45
+      feedback:
+        - O-5_R-104
+        - O-16_R-39
+        - O-27_R-46
+      shared-mode: P-7_R-7
+      mode:
+        - P-167_R-161
+        - P-57_R-32
+        - P-236_R-392

@@ -4,3 +4,89 @@ name: Relay and blind actuator with 24 relay outputs
 variant: switch-24f-blind-12f
 versions:
   - "41"
+includes:
+  - module: mdt/switch-paired
+    instances: "1..24"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-31_R-1
+      feedback: O-2-38_R-3
+      channel: CH-2
+      slot:
+        - MD-3_M-1_MI-1
+        - MD-3_M-5_MI-1
+        - MD-3_M-13_MI-1
+        - MD-3_M-17_MI-1
+        - MD-3_M-23_MI-1
+        - MD-3_M-27_MI-1
+        - MD-3_M-33_MI-1
+        - MD-3_M-37_MI-1
+        - MD-3_M-43_MI-1
+        - MD-3_M-47_MI-1
+        - MD-3_M-53_MI-1
+        - MD-3_M-57_MI-1
+        - MD-3_M-63_MI-1
+        - MD-3_M-67_MI-1
+        - MD-3_M-73_MI-1
+        - MD-3_M-77_MI-1
+        - MD-3_M-83_MI-1
+        - MD-3_M-87_MI-1
+        - MD-3_M-93_MI-1
+        - MD-3_M-97_MI-1
+        - MD-3_M-103_MI-1
+        - MD-3_M-107_MI-1
+        - MD-3_M-113_MI-1
+        - MD-3_M-117_MI-1
+      shared-mode:
+        - P-4_R-1024
+        - P-4_R-1024
+        - P-20_R-1036
+        - P-20_R-1036
+        - P-32_R-1048
+        - P-32_R-1048
+        - P-44_R-1060
+        - P-44_R-1060
+        - P-56_R-1072
+        - P-56_R-1072
+        - P-68_R-1084
+        - P-68_R-1084
+        - P-80_R-1096
+        - P-80_R-1096
+        - P-92_R-1108
+        - P-92_R-1108
+        - P-104_R-1120
+        - P-104_R-1120
+        - P-116_R-1132
+        - P-116_R-1132
+        - P-128_R-1144
+        - P-128_R-1144
+        - P-140_R-1156
+        - P-140_R-1156
+      mode:
+        - P-237_R-1177
+        - P-238_R-1184
+        - P-239_R-1185
+        - P-240_R-1192
+        - P-241_R-1199
+        - P-242_R-1206
+        - P-243_R-1213
+        - P-244_R-1220
+        - P-245_R-1227
+        - P-246_R-1234
+        - P-247_R-1241
+        - P-248_R-1248
+        - P-249_R-1265
+        - P-250_R-1266
+        - P-251_R-1267
+        - P-252_R-1268
+        - P-253_R-1269
+        - P-254_R-1270
+        - P-255_R-1271
+        - P-256_R-1272
+        - P-257_R-1273
+        - P-258_R-1274
+        - P-259_R-1275
+        - P-260_R-1276
+    verification: documentation
+    source: https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_THB_AKU_03_Universalaktor.pdf

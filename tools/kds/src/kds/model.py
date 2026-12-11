@@ -75,8 +75,11 @@ class ModuleInclude(_SourceModel):
   param_offset: int | None = None
   stride: int | None = None
   parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
+  instance_bindings: dict[str, str | list[str]] = Field(default_factory=dict[str, str | list[str]])
   profile_prerequisites: list[Condition] = Field(default_factory=list[Condition])
   instance_count_param: str | None = None
+  verification: Verification | None = None
+  source: HttpUrl | None = None
 
   @property
   def scope_id(self) -> str:
@@ -89,6 +92,17 @@ class ModuleInclude(_SourceModel):
     if int(first) > int(last):
       raise ValueError("The instance range must be in ascending order")
     return instances
+
+  @model_validator(mode="after")
+  def check_bindings(self) -> Self:
+    first, last = map(int, self.instances.split(".."))
+    count = last - first + 1
+    for key, values in self.instance_bindings.items():
+      if isinstance(values, list) and len(values) != count:
+        raise ValueError(f"Instance binding {key!r} requires {count} values")
+    if self.verification == "documentation" and self.source is None:
+      raise ValueError("Documentation requires a source URL")
+    return self
 
 
 class ApplicationFile(_SourceModel):

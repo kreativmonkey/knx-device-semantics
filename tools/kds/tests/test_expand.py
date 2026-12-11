@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import cast
 
 import pytest
+from pydantic import ValidationError
 
 from kds.expand import expand_application
 from kds.fingerprint import load_fingerprint, write_fingerprint
@@ -10,6 +11,7 @@ from kds.model import (
   Block,
   LibraryProfilesFile,
   ModuleFile,
+  ModuleInclude,
   Profile,
   ProfilesFile,
   Scope,
@@ -195,6 +197,47 @@ def test_module_def_resolves_distinct_concrete_instances(tmp_path: Path, module_
     "MD-1_M-1_MI-1_O-2_R-1",
     "MD-1_M-2_MI-1_O-2_R-1",
   ]
+
+
+def test_module_include_binds_nonconsecutive_slots(tmp_path: Path, module_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    module_xml,
+    "$button",
+    instances="2..3",
+    addressing="module_def",
+    module_def="$slot",
+    instance_bindings={"slot": ["MD-1_M-2_MI-1", "MD-1_M-1_MI-1"], "button": "O-2"},
+    verification="documentation",
+    source="https://example.com/manual",
+  )
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "CH-1"
+  profile = module.profiles.profiles[0]
+  profile.scope.channel = "CH-1"
+  profile.title = "Output {n:letter}"
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == [
+    "MD-1_M-2_MI-1_O-2_R-1",
+    "MD-1_M-1_MI-1_O-2_R-1",
+  ]
+  assert [p.title for p in expanded.profiles] == ["Output B", "Output C"]
+  assert all(b.verification == "documentation" for b in expanded.blocks)
+  assert all(str(p.source) == "https://example.com/manual" for p in expanded.profiles)
+  assert {f.rule for f in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+
+
+def test_instance_binding_requires_a_value_per_instance() -> None:
+  with pytest.raises(ValidationError, match="requires 2 values"):
+    ModuleInclude.model_validate(
+      {
+        "module": MODULE_ID,
+        "instances": "2..3",
+        "addressing": "name_template",
+        "instance_bindings": {"button": ["O-2"]},
+      }
+    )
 
 
 def test_module_aliases_allow_two_instances_with_the_same_ordinal(

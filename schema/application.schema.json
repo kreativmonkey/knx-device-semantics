@@ -190,6 +190,23 @@
           "title": "Parameter Bindings",
           "type": "object"
         },
+        "instance_bindings": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Instance Bindings",
+          "type": "object"
+        },
         "profile_prerequisites": {
           "items": {
             "$ref": "#/$defs/Condition"
@@ -208,6 +225,32 @@
           ],
           "default": null,
           "title": "Instance Count Param"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
         }
       },
       "required": [
@@ -217,6 +260,14 @@
       ],
       "title": "ModuleInclude",
       "type": "object"
+    },
+    "Verification": {
+      "enum": [
+        "device",
+        "documentation",
+        "inferred"
+      ],
+      "type": "string"
     },
     "_ApplicationNumber": {
       "pattern": "^[0-9A-F]{4}$",

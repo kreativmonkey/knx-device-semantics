@@ -95,7 +95,7 @@ def _affected_modules(
       parameters["instance_count_param"] = include.instance_count_param
     for instance in module_instances(include):
       if include.addressing == "module_def" and include.module_def is not None:
-        identifier = module_instance_id(include.module_def, instance)
+        identifier = module_instance_id(include, instance)
         if identifier in removed_instances:
           yield file, f"{base}.module_def", identifier
       for path, selector in parameters.items():

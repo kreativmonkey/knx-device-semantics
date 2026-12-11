@@ -1,0 +1,18 @@
+verification: inferred
+blocks:
+  - id: blind
+    block: FB-Sunblind.20Actuator.20Basic
+    function_types:
+      - FT-7
+    when:
+      all:
+        - param: $mode
+          in:
+            - 0
+    datapoints:
+      - com_object: $command
+        role: DR-5
+      # Use the blind-mode step/stop ref with DPT 1.007.
+      - com_object: $feedback
+        role: DR-6
+    channel: $channel

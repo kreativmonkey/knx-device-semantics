@@ -238,7 +238,7 @@ def include_fingerprint(entry: AppEntry, fp: Fingerprint) -> Iterator[Finding]:
       continue
     for instance in module_instances(include):
       try:
-        identity = module_instance_id(include.module_def, instance)
+        identity = module_instance_id(include, instance)
       except ValueError:
         continue  # Expansion reports the invalid template.
       if identity not in ids:

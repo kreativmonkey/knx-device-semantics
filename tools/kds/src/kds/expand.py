@@ -36,8 +36,31 @@ def render_instance(template: str, instance: int) -> str:
   return concrete
 
 
-def module_instance_id(selector: str, instance: int) -> str:
-  concrete = module_element_id(render_instance(selector, instance))
+def _output_label(instance: int) -> str:
+  label = ""
+  while instance > 0:
+    instance, letter = divmod(instance - 1, 26)
+    label = chr(ord("A") + letter) + label
+  return label
+
+
+def instance_selector(template: str, include: ModuleInclude, instance: int) -> str:
+  concrete = render_instance(template, instance)
+  if not concrete.startswith("$"):
+    return concrete
+  key = concrete[1:]
+  values = include.instance_bindings.get(key)
+  if values is None:
+    raise ValueError(f"No instance binding for {concrete!r}")
+  if isinstance(values, str):
+    return render_instance(values, instance)
+  return values[instance - module_instances(include).start]
+
+
+def module_instance_id(include: ModuleInclude, instance: int) -> str:
+  if include.module_def is None:
+    raise ValueError("module_def addressing requires a ModuleDef ID")
+  concrete = module_element_id(instance_selector(include.module_def, include, instance))
   if "_M-" not in concrete:
     concrete += f"_M-{instance}"
   if "_MI-" not in concrete:
@@ -56,9 +79,7 @@ class _Resolver:
   def module_instance(self) -> str | None:
     if self.include.addressing != "module_def":
       return None
-    if self.include.module_def is None:
-      raise ValueError("module_def addressing requires a ModuleDef ID")
-    identity = module_instance_id(self.include.module_def, self.instance)
+    identity = module_instance_id(self.include, self.instance)
     if not any(item.id == identity for item in self.fingerprint.module_defs):
       raise ValueError(f"Missing module instance {identity}")
     return identity
@@ -107,7 +128,7 @@ class _Resolver:
       yield from (ko for ko in self.fingerprint.com_objects if ko.object == selector)
 
   def ko(self, datapoint: Datapoint) -> Datapoint:
-    selector = render_instance(datapoint.com_object, self.instance)
+    selector = instance_selector(datapoint.com_object, self.include, self.instance)
     ref = render_instance(datapoint.ref, self.instance) if datapoint.ref is not None else None
     if ref is not None and self.module_instance is not None:
       ref = module_element_id(ref)
@@ -124,6 +145,8 @@ class _Resolver:
     selector = render_instance(value, self.instance)
     if selector.startswith("$"):
       binding = selector.removeprefix("$")
+      if binding in self.include.instance_bindings:
+        return self.application_param(instance_selector(selector, self.include, self.instance))
       if binding not in self.include.parameter_bindings:
         raise ValueError(f"No parameter binding for {selector!r}")
       return self.application_param(self.include.parameter_bindings[binding])
@@ -150,7 +173,7 @@ class _Resolver:
     return selector
 
   def channel(self, value: str) -> str:
-    selector = render_instance(value, self.instance)
+    selector = instance_selector(value, self.include, self.instance)
     if self.module_instance is not None:
       selector = f"{self.module_instance}_{module_element_id(selector)}"
     if selector not in self.fingerprint.channel_ids:
@@ -179,8 +202,8 @@ class _Resolver:
           mapping.model_copy(update={"param": self.param(mapping.param)})
           for mapping in block.parameters
         ],
-        "verification": block.verification or default,
-        "source": block.source or source,
+        "verification": block.verification or self.include.verification or default,
+        "source": block.source or self.include.source or source,
       }
     )
 
@@ -203,9 +226,13 @@ class _Resolver:
     return profile.model_copy(
       update={
         "id": self.prefix + render_instance(profile.id, self.instance),
+        "title": profile.title.replace("{n:letter}", _output_label(self.instance)).replace(
+          "{n}", str(self.instance)
+        ),
         "scope": scope,
         "prerequisites": prerequisites,
-        "source": profile.source or source,
+        "verification": self.include.verification or profile.verification,
+        "source": profile.source or self.include.source or source,
         "set": [
           setting.model_copy(update={"param": self.param(setting.param)})
           if setting.param is not None

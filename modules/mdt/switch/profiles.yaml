@@ -1,0 +1,12 @@
+profiles:
+  - id: switch
+    implements: actuator.switch
+    title: Switch output {n:letter}
+    scope:
+      channel: $channel
+    set:
+      - param: $mode
+        value: 1
+    provides:
+      - switch
+    verification: inferred

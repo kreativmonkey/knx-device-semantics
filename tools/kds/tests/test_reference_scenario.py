@@ -118,6 +118,20 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
   )
 
 
+@pytest.mark.parametrize("number", ["0400", "0402"])
+def test_secure_relay_profiles_preserve_the_device_selection(
+  apps: dict[tuple[str, str, str], dict[str, Any]], number: str
+) -> None:
+  profiles = {profile["title"]: profile for profile in apps["M-0083", number, "10"]["profiles"]}
+  assert len(profiles) == 24
+  for title, minimum in (("Switch output A", 1), ("Switch output B", 2), ("Switch output X", 9)):
+    profile = profiles[title]
+    (prerequisite,) = profile["prerequisites"]
+    assert prerequisite["param"] == "P-90_R-70"
+    assert prerequisite["at_least"] == minimum
+    assert {item["param"] for item in profile["set"]}.isdisjoint({"P-90_R-70"})
+
+
 def _matches(condition: dict[str, Any], values: dict[str, int]) -> bool:
   if (value := values.get(condition["param"])) is None:
     return False

@@ -4,3 +4,40 @@ name: Eight-output blind actuator with travel detection
 variant: blind-8f-travel
 versions:
   - "43"
+includes:
+  - module: mdt/blind
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      command: O-23_R-29
+      feedback: O-24_R-30
+      channel: CH-3
+      mode: P-1_R-944
+    verification: documentation
+    source: https://www.mdt.de/download/MDT_TM_JAL_02_Shutter_Actuator_Travel_Time_Measurement.pdf#page=17
+  - module: mdt/blind
+    instances: "2..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      command: O-2-23_R-1
+      feedback: O-2-24_R-2
+      channel: CH-1
+      slot:
+        - MD-1_M-3_MI-1
+        - MD-1_M-5_MI-1
+        - MD-1_M-1_MI-1
+        - MD-1_M-7_MI-1
+        - MD-1_M-9_MI-1
+        - MD-1_M-11_MI-1
+        - MD-1_M-13_MI-1
+      mode:
+        - P-122_R-945
+        - P-123_R-946
+        - P-124_R-947
+        - P-125_R-948
+        - P-126_R-949
+        - P-127_R-950
+        - P-128_R-951
+    verification: documentation
+    source: https://www.mdt.de/download/MDT_TM_JAL_02_Shutter_Actuator_Travel_Time_Measurement.pdf#page=17
