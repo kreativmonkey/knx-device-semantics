@@ -1,24 +1,81 @@
 manufacturer: M-0083
-application_number: "00E7"
+application_number: '00E7'
 name: Single-channel RF flush-mounted relay
 variant: rf-akk1up
 versions:
-  - "10"
+  - '10'
+family: rf-devices
+derived_activation: true
+coverage:
+  "10":
+    keys: not_present
+    switching: covered
+    dimming: not_present
+    shading: not_present
+    position: not_present
+    heating: not_present
+    window: not_present
+    measurement: not_present
+    indicator: not_present
+    day-night: not_present
+    lock: covered
+    priority: covered
+    scenes: covered
+    staircase: covered
+    battery: not_present
+    contact-alarm: not_present
 includes:
-  - module: mdt/rf-relay
+  - module: mdt/rf-devices
+    alias: mdt/rf-relay
+    blocks: [rf-relay-relay, rf-relay-relay-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      switch-command: O-0_R-10000
-      switch-feedback: O-5_R-10005
-      channel: CH-0
-      output-function: P-1019_R-1019
-      staircase-command: O-1_R-10009
-      staircase-feedback: O-5_R-10013
-  - module: mdt/rf-relay-central
+      rf-relay-relay-2-channel: CH-0
+      rf-relay-relay-2-object-1: O-1_R-10009
+      rf-relay-relay-2-object-2: O-5_R-10013
+      rf-relay-relay-channel: CH-0
+      rf-relay-relay-object-1: O-0_R-10000
+      rf-relay-relay-object-2: O-5_R-10005
+      rf-relay-staircase-set-1: P-1019_R-1019
+      rf-relay-switch-set-1: P-1019_R-1019
+  - module: mdt/rf-devices
+    alias: mdt/rf-relay-central
+    blocks: [relay-3]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      central-switch-command: O-8_R-10128
-      channel: CH-0
-      central-visibility: P-1000_R-1000
+      relay-3-channel: CH-0
+      relay-3-object-1: O-8_R-10128
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-staircase-channel
+    blocks: [staircase-timer]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      staircase-timer-channel: CH-0
+      staircase-timer-object-1: O-1_R-10009
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-function-lock-channel
+    blocks: [function-lock]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      function-lock-channel: CH-0
+      function-lock-object-1: [O-2_R-10002, O-2_R-10010]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-forced-switching-input-channel
+    blocks: [forced-switching]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      forced-switching-channel: CH-0
+      forced-switching-object-1: O-3_R-10003
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-recall-scene-channel
+    blocks: [actuator-scene]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      actuator-scene-channel: CH-0
+      actuator-scene-object-1: O-4_R-10004

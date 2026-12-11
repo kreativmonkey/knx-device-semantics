@@ -1,44 +1,122 @@
 manufacturer: M-0083
-application_number: "00E9"
+application_number: '00E9'
 name: RF switched socket with energy metering
 variant: rf-azk1st
 versions:
-  - "10"
+  - '10'
+family: rf-devices
+derived_activation: true
+coverage:
+  "10":
+    keys: not_present
+    switching: covered
+    dimming: not_present
+    shading: not_present
+    position: not_present
+    heating: not_present
+    window: not_present
+    measurement: covered
+    indicator: not_present
+    day-night: not_present
+    lock: covered
+    priority: covered
+    scenes: covered
+    staircase: covered
+    battery: not_present
+    contact-alarm: not_present
 includes:
-  - module: mdt/rf-socket
+  - module: mdt/rf-devices
+    alias: mdt/rf-socket
+    blocks: [rf-socket-relay, rf-socket-relay-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      switch-command: O-0_R-10000
-      switch-feedback: O-5_R-10005
-      channel: CH-0
-      output-function: P-1019_R-1019
-      staircase-command: O-1_R-10009
-      staircase-feedback: O-5_R-10013
-  - module: mdt/rf-socket-central
+      rf-socket-relay-2-channel: CH-0
+      rf-socket-relay-2-object-1: O-1_R-10009
+      rf-socket-relay-2-object-2: O-5_R-10013
+      rf-socket-relay-channel: CH-0
+      rf-socket-relay-object-1: O-0_R-10000
+      rf-socket-relay-object-2: O-5_R-10005
+      rf-socket-staircase-set-1: P-1019_R-1019
+      rf-socket-switch-set-1: P-1019_R-1019
+  - module: mdt/rf-devices
+    alias: mdt/rf-socket-central
+    blocks: [relay-4]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      central-switch-command: O-21_R-5
-      channel: CH-0
-      central-visibility: P-1000_R-1000
-  - module: mdt/rf-socket-meter
+      relay-4-channel: CH-0
+      relay-4-object-1: O-21_R-5
+  - module: mdt/rf-devices
+    alias: mdt/rf-socket-meter
+    blocks: [electrical-meter, electrical-meter-2, electrical-meter-3, electrical-meter-4,
+          electrical-meter-5, electrical-meter-6, electrical-meter-7, electrical-meter-8,
+          electrical-meter-9, rf-socket-meter-electrical-meter, rf-socket-meter-electrical-meter-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      total-energy: O-12_R-16
-      power-watts: O-8_R-6
-      channel: CH-0
-      energy-enabled: P-58_R-64
-      power-enabled: P-22_R-22
-      power-format: P-23_R-23
-      power-kilowatts: O-8_R-7
-      energy-wh: O-11_R-2
-      intermediate-energy-wh-condition-2: P-59_R-65
-      energy-kwh: O-11_R-17
-      current-unsigned: O-9_R-9
-      current-unsigned-condition-1: P-39_R-40
-      current-unsigned-condition-2: P-38_R-39
-      current-float16: O-9_R-10
-      current-float32: O-9_R-11
-      voltage: O-10_R-1
+      electrical-meter-2-channel: CH-0
+      electrical-meter-2-mode-1: P-58_R-64
+      electrical-meter-2-object-1: O-8_R-7
+      electrical-meter-3-channel: CH-0
+      electrical-meter-3-mode-1: P-22_R-22
+      electrical-meter-3-object-1: O-12_R-16
+      electrical-meter-4-channel: CH-0
+      electrical-meter-4-object-1: O-11_R-2
+      electrical-meter-5-channel: CH-0
+      electrical-meter-5-object-1: O-11_R-17
+      electrical-meter-6-channel: CH-0
+      electrical-meter-6-object-1: O-9_R-9
+      electrical-meter-7-channel: CH-0
+      electrical-meter-7-object-1: O-9_R-10
+      electrical-meter-8-channel: CH-0
+      electrical-meter-8-object-1: O-9_R-11
+      electrical-meter-9-channel: CH-0
+      electrical-meter-9-object-1: O-10_R-1
+      electrical-meter-channel: CH-0
+      electrical-meter-mode-1: P-58_R-64
+      electrical-meter-object-1: O-8_R-6
+      rf-socket-meter-electrical-meter-2-channel: CH-0
+      rf-socket-meter-electrical-meter-2-object-1: O-12_R-16
+      rf-socket-meter-electrical-meter-2-object-2: O-8_R-7
+      rf-socket-meter-electrical-meter-channel: CH-0
+      rf-socket-meter-electrical-meter-object-1: O-12_R-16
+      rf-socket-meter-electrical-meter-object-2: O-8_R-6
+      rf-socket-meter-total-energy-and-kilowatts-set-1: P-58_R-64
+      rf-socket-meter-total-energy-and-kilowatts-set-2: P-22_R-22
+      rf-socket-meter-total-energy-and-kilowatts-set-3: P-23_R-23
+      rf-socket-meter-total-energy-and-watts-set-1: P-58_R-64
+      rf-socket-meter-total-energy-and-watts-set-2: P-22_R-22
+      rf-socket-meter-total-energy-and-watts-set-3: P-23_R-23
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-staircase-channel
+    blocks: [staircase-timer]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      staircase-timer-channel: CH-0
+      staircase-timer-object-1: O-1_R-10009
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-function-lock-channel
+    blocks: [function-lock]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      function-lock-channel: CH-0
+      function-lock-object-1: [O-2_R-10002, O-2_R-10010]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-forced-switching-input-channel
+    blocks: [forced-switching]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      forced-switching-channel: CH-0
+      forced-switching-object-1: O-3_R-10003
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-recall-scene-channel
+    blocks: [actuator-scene]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      actuator-scene-channel: CH-0
+      actuator-scene-object-1: O-4_R-10004

@@ -1,21 +1,62 @@
 manufacturer: M-0083
-application_number: "00F4"
+application_number: 00F4
 name: Secure RF window handle
 variant: rf-fg
 versions:
-  - "10"
+  - '10'
+family: rf-devices
+derived_activation: true
+coverage:
+  "10":
+    keys: not_present
+    switching: not_present
+    dimming: not_present
+    shading: not_present
+    position: not_present
+    heating: not_present
+    window: covered
+    measurement: not_present
+    indicator: not_present
+    day-night: not_present
+    lock: not_present
+    priority: not_present
+    scenes: not_present
+    staircase: not_present
+    battery: covered
+    contact-alarm: {open: The separate alarm output has no cause in its ETS label. Exercise the
+        handle to identify the event that triggers it.}
 includes:
-  - module: mdt/rf-window-contact
+  - module: mdt/rf-devices
+    alias: mdt/rf-window-contact
+    blocks: [rf-window-contact-window-contact-sensor, window-contact-sensor]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      state: O-2_R-2
-      channel: CH-1
-      timeout: O-6_R-10
-      window-open-timeout-condition-1: P-34_R-51
-  - module: mdt/rf-window-tilt
+      rf-window-contact-window-contact-sensor-channel: CH-1
+      rf-window-contact-window-contact-sensor-object-1: O-2_R-2
+      window-contact-sensor-channel: CH-1
+      window-contact-sensor-object-1: O-6_R-10
+  - module: mdt/rf-devices
+    alias: mdt/rf-window-tilt
+    blocks: [window-contact-sensor-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      tilt: O-3_R-3
-      channel: CH-1
+      window-contact-sensor-2-channel: CH-1
+      window-contact-sensor-2-object-1: O-3_R-3
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-battery-level-channel
+    blocks: [battery-status]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      battery-status-channel: CH-3
+      battery-status-object-1: O-7_R-8
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-battery-warning-channel
+    blocks: [battery-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      battery-status-2-channel: CH-3
+      battery-status-2-object-1: O-8_R-9

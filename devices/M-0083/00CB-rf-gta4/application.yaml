@@ -1,140 +1,329 @@
 manufacturer: M-0083
-application_number: "00CB"
+application_number: 00CB
 name: Four-key RF glass panel with relay outputs
 variant: rf-gta4
 versions:
-  - "10"
-  - "11"
+  - '10'
+  - '11'
+family: rf-devices
+derived_activation: true
+coverage:
+  "10":
+    keys: covered
+    switching: covered
+    dimming: not_present
+    shading: covered
+    position: covered
+    heating: not_present
+    window: not_present
+    measurement: not_present
+    indicator: covered
+    day-night: not_present
+    lock: covered
+    priority: covered
+    scenes: covered
+    staircase: covered
+    battery: not_present
+    contact-alarm: not_present
+  "11":
+    keys: covered
+    switching: covered
+    dimming: not_present
+    shading: covered
+    position: covered
+    heating: not_present
+    window: not_present
+    measurement: not_present
+    indicator: covered
+    day-night: not_present
+    lock: covered
+    priority: covered
+    scenes: covered
+    staircase: covered
+    battery: not_present
+    contact-alarm: not_present
 includes:
-  - module: mdt/rf-button-rocker
+  - module: mdt/rf-devices
+    alias: mdt/rf-button-rocker
+    blocks: [blind, rf-button-rocker-dim-key, switch]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      switch-command: [O-0_R-38, O-10_R-39]
-      channel: CH-0
-      input-layout: [P-1007_R-1007, P-1021_R-1021]
-      rocker-function: [P-1014_R-1014, P-1028_R-1028]
-      dim-switch: [O-0_R-10004, O-10_R-10009]
-      dim-relative: [O-1_R-10003, O-11_R-10008]
-      blind-move: [O-0_R-10000, O-10_R-10005]
-      blind-stop: [O-1_R-10001, O-11_R-10006]
-  - module: mdt/rf-button-key
+      blind-channel: CH-0
+      blind-object-1: [O-0_R-10000, O-10_R-10005]
+      blind-object-2: [O-1_R-10001, O-11_R-10006]
+      rf-button-rocker-blind-set-1: [P-1007_R-1007, P-1021_R-1021]
+      rf-button-rocker-blind-set-2: [P-1014_R-1014, P-1028_R-1028]
+      rf-button-rocker-dim-key-channel: CH-0
+      rf-button-rocker-dim-key-object-1: [O-0_R-10004, O-10_R-10009]
+      rf-button-rocker-dim-key-object-2: [O-1_R-10003, O-11_R-10008]
+      rf-button-rocker-dimming-set-1: [P-1007_R-1007, P-1021_R-1021]
+      rf-button-rocker-dimming-set-2: [P-1014_R-1014, P-1028_R-1028]
+      rf-button-rocker-switch-set-1: [P-1007_R-1007, P-1021_R-1021]
+      rf-button-rocker-switch-set-2: [P-1014_R-1014, P-1028_R-1028]
+      switch-channel: CH-0
+      switch-object-1: [O-0_R-38, O-10_R-39]
+  - module: mdt/rf-devices
+    alias: mdt/rf-button-key
+    blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          preset-value-sender-4, rf-button-key-blind-key, rf-button-key-dim-key,
+          rf-button-key-preset-value-sender, rf-button-key-raw-button-input,
+          rf-button-key-scene-sender, rf-button-key-switch-key, scene-sender, scene-sender-2,
+          switch-key, switch-key-10, switch-key-11, switch-key-12, switch-key-13, switch-key-2,
+          switch-key-3, switch-key-4, switch-key-5, switch-key-6, switch-key-7, switch-key-8,
+          switch-key-9]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      switch-command: [O-0_R-11000, O-5_R-11028, O-10_R-11056, O-15_R-11084]
-      channel: CH-0
-      input-layout: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
-      key-function: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677]
-      switch-function: [UP-5501_R-5501, UP-5560_R-5560, UP-5619_R-5619, UP-5678_R-5678]
-      switch-mode-1-command: [O-0_R-11001, O-5_R-11029, O-10_R-11057, O-15_R-11085]
-      switch-mode-2-command: [O-0_R-11002, O-5_R-11030, O-10_R-11058, O-15_R-11086]
-      switch-mode-3-command: [O-0_R-11003, O-5_R-11031, O-10_R-11059, O-15_R-11087]
-      raw-state: [O-0_R-11004, O-5_R-11032, O-10_R-11060, O-15_R-11088]
-      switch-mode-1-feedback: [O-1_R-11011, O-6_R-11039, O-11_R-11067, O-16_R-11095]
-      switch-mode-3-feedback: [O-1_R-11012, O-6_R-11040, O-11_R-11068, O-16_R-11096]
-      dim-switch: [O-0_R-11009, O-5_R-11037, O-10_R-11065, O-15_R-11093]
-      dim-relative: [O-1_R-11008, O-6_R-11036, O-11_R-11064, O-16_R-11092]
-      dim-switch-feedback: [O-2_R-11010, O-7_R-11038, O-12_R-11066, O-17_R-11094]
-      blind-move: [O-0_R-11006, O-5_R-11034, O-10_R-11062, O-15_R-11090]
-      blind-stop: [O-1_R-11007, O-6_R-11035, O-11_R-11063, O-16_R-11091]
-      scene-trigger: [O-2_R-11015, O-7_R-11043, O-12_R-11071, O-17_R-11099]
-      preset-switch-1-output: [O-0_R-11025, O-5_R-11053, O-10_R-11081, O-15_R-11109]
-      preset-switch-1-condition-4: [P-46_R-96, P-48_R-115, P-50_R-134, P-52_R-153]
-      preset-switch-2-output: [O-0_R-11026, O-5_R-11054, O-10_R-11082, O-15_R-11110]
-      preset-switch-2-condition-4: [P-46_R-98, P-48_R-116, P-50_R-135, P-52_R-154]
-      preset-switch-3-output: [O-0_R-11027, O-5_R-11055, O-10_R-11083, O-15_R-11111]
-      preset-switch-3-condition-4: [P-46_R-99, P-48_R-117, P-50_R-136, P-52_R-155]
-      short-press-switch-0-command: [O-0_R-10020, O-5_R-10026, O-10_R-10032, O-15_R-10038]
-      short-press-function: [P-5504_R-5504, P-5563_R-5563, P-5622_R-5622, P-5681_R-5681]
-      short-press-switch-1-command: [O-0_R-10021, O-5_R-10027, O-10_R-10033, O-15_R-10039]
-      short-press-switch-2-command: [O-0_R-10022, O-5_R-10028, O-10_R-10034, O-15_R-10040]
-      short-press-scene-trigger: [O-0_R-43, O-5_R-47, O-10_R-51, O-15_R-55]
-      short-press-scene-condition-4: [P-84_R-327, P-89_R-335, P-93_R-342, P-97_R-348]
-      short-press-preset-output: [O-0_R-12, O-5_R-46, O-10_R-50, O-15_R-54]
-      short-toggle-feedback: [O-1_R-11013, O-6_R-11041, O-11_R-11069, O-16_R-11097]
-      long-press-switch-0-command: [O-2_R-10023, O-7_R-10029, O-12_R-10035, O-17_R-10041]
-      long-press-function: [P-5505_R-5505, P-5564_R-5564, P-5623_R-5623, P-5682_R-5682]
-      long-press-switch-1-command: [O-2_R-10024, O-7_R-10030, O-12_R-10036, O-17_R-10042]
-      long-press-switch-2-command: [O-2_R-10025, O-7_R-10031, O-12_R-10037, O-17_R-10043]
-      long-press-scene-trigger: [O-2_R-45, O-7_R-49, O-12_R-53, O-17_R-57]
-      long-press-scene-condition-4: [P-85_R-330, P-90_R-337, P-94_R-343, P-98_R-349]
-      long-press-preset-output: [O-2_R-44, O-7_R-48, O-12_R-52, O-17_R-56]
-      long-toggle-feedback: [O-3_R-11024, O-8_R-11052, O-13_R-11080, O-18_R-11108]
-  - module: mdt/rf-glass-indicator
+      dim-key-channel: CH-0
+      dim-key-object-1: [O-2_R-11010, O-7_R-11038, O-12_R-11066, O-17_R-11094]
+      preset-value-sender-2-channel: CH-0
+      preset-value-sender-2-object-1: [O-0_R-11027, O-5_R-11055, O-10_R-11083, O-15_R-11111]
+      preset-value-sender-3-channel: CH-0
+      preset-value-sender-3-object-1: [O-0_R-12, O-5_R-46, O-10_R-50, O-15_R-54]
+      preset-value-sender-4-channel: CH-0
+      preset-value-sender-4-object-1: [O-2_R-44, O-7_R-48, O-12_R-52, O-17_R-56]
+      preset-value-sender-channel: CH-0
+      preset-value-sender-object-1: [O-0_R-11026, O-5_R-11054, O-10_R-11082, O-15_R-11110]
+      rf-button-key-blind-key-channel: CH-0
+      rf-button-key-blind-key-object-1: [O-0_R-11006, O-5_R-11034, O-10_R-11062, O-15_R-11090]
+      rf-button-key-blind-key-object-2: [O-1_R-11007, O-6_R-11035, O-11_R-11063, O-16_R-11091]
+      rf-button-key-blind-set-1: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      rf-button-key-blind-set-2: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677]
+      rf-button-key-dim-key-channel: CH-0
+      rf-button-key-dim-key-object-1: [O-0_R-11009, O-5_R-11037, O-10_R-11065, O-15_R-11093]
+      rf-button-key-dim-key-object-2: [O-1_R-11008, O-6_R-11036, O-11_R-11064, O-16_R-11092]
+      rf-button-key-dimming-set-1: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      rf-button-key-dimming-set-2: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677]
+      rf-button-key-preset-switch-1-set-1: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021,
+            P-1021_R-1021]
+      rf-button-key-preset-switch-1-set-2: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618,
+            UP-5677_R-5677]
+      rf-button-key-preset-switch-1-set-3: [UP-5501_R-5501, UP-5560_R-5560, UP-5619_R-5619,
+            UP-5678_R-5678]
+      rf-button-key-preset-switch-1-set-4: [P-46_R-96, P-48_R-115, P-50_R-134, P-52_R-153]
+      rf-button-key-preset-value-sender-channel: CH-0
+      rf-button-key-preset-value-sender-object-1: [O-0_R-11025, O-5_R-11053, O-10_R-11081,
+            O-15_R-11109]
+      rf-button-key-raw-button-input-channel: CH-0
+      rf-button-key-raw-button-input-object-1: [O-0_R-11004, O-5_R-11032, O-10_R-11060, O-15_R-11088]
+      rf-button-key-raw-state-set-1: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      rf-button-key-raw-state-set-2: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677]
+      rf-button-key-raw-state-set-3: [UP-5501_R-5501, UP-5560_R-5560, UP-5619_R-5619, UP-5678_R-5678]
+      rf-button-key-scene-sender-channel: CH-0
+      rf-button-key-scene-sender-object-1: [O-2_R-11015, O-7_R-11043, O-12_R-11071, O-17_R-11099]
+      rf-button-key-scene-set-1: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      rf-button-key-scene-set-2: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677]
+      rf-button-key-switch-key-channel: CH-0
+      rf-button-key-switch-key-object-1: [O-0_R-11000, O-5_R-11028, O-10_R-11056, O-15_R-11084]
+      rf-button-key-switch-set-1: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      rf-button-key-switch-set-2: [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677]
+      rf-button-key-switch-set-3: [UP-5501_R-5501, UP-5560_R-5560, UP-5619_R-5619, UP-5678_R-5678]
+      scene-sender-2-channel: CH-0
+      scene-sender-2-object-1: [O-2_R-45, O-7_R-49, O-12_R-53, O-17_R-57]
+      scene-sender-channel: CH-0
+      scene-sender-object-1: [O-0_R-43, O-5_R-47, O-10_R-51, O-15_R-55]
+      switch-key-10-channel: CH-0
+      switch-key-10-object-1: [O-2_R-10023, O-7_R-10029, O-12_R-10035, O-17_R-10041]
+      switch-key-11-channel: CH-0
+      switch-key-11-object-1: [O-2_R-10024, O-7_R-10030, O-12_R-10036, O-17_R-10042]
+      switch-key-12-channel: CH-0
+      switch-key-12-object-1: [O-2_R-10025, O-7_R-10031, O-12_R-10037, O-17_R-10043]
+      switch-key-13-channel: CH-0
+      switch-key-13-object-1: [O-3_R-11024, O-8_R-11052, O-13_R-11080, O-18_R-11108]
+      switch-key-2-channel: CH-0
+      switch-key-2-object-1: [O-0_R-11002, O-5_R-11030, O-10_R-11058, O-15_R-11086]
+      switch-key-3-channel: CH-0
+      switch-key-3-object-1: [O-0_R-11003, O-5_R-11031, O-10_R-11059, O-15_R-11087]
+      switch-key-4-channel: CH-0
+      switch-key-4-object-1: [O-1_R-11011, O-6_R-11039, O-11_R-11067, O-16_R-11095]
+      switch-key-5-channel: CH-0
+      switch-key-5-object-1: [O-1_R-11012, O-6_R-11040, O-11_R-11068, O-16_R-11096]
+      switch-key-6-channel: CH-0
+      switch-key-6-object-1: [O-0_R-10020, O-5_R-10026, O-10_R-10032, O-15_R-10038]
+      switch-key-7-channel: CH-0
+      switch-key-7-object-1: [O-0_R-10021, O-5_R-10027, O-10_R-10033, O-15_R-10039]
+      switch-key-8-channel: CH-0
+      switch-key-8-object-1: [O-0_R-10022, O-5_R-10028, O-10_R-10034, O-15_R-10040]
+      switch-key-9-channel: CH-0
+      switch-key-9-object-1: [O-1_R-11013, O-6_R-11041, O-11_R-11069, O-16_R-11097]
+      switch-key-channel: CH-0
+      switch-key-object-1: [O-0_R-11001, O-5_R-11029, O-10_R-11057, O-15_R-11085]
+  - module: mdt/rf-devices
+    alias: mdt/rf-glass-indicator
+    blocks: [rf-glass-indicator-status-indicator, status-indicator, status-indicator-2,
+          status-indicator-3, status-indicator-4, status-indicator-5]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      layout-0-mode-1-input: [O-37_R-1, O-38_R-80, O-39_R-102, O-40_R-110]
-      channel: CH-2
-      led-layout: P-111_R-263
-      layout-0-mode-1-condition-2: [P-129_R-305, P-132_R-280, P-19_R-449, P-4_R-482]
-      layout-0-mode-1-condition-3: [UP-3_R-29, UP-1_R-311, UP-73_R-430, UP-74_R-464]
-      layout-0-mode-9-input: [O-37_R-71, O-38_R-81, O-39_R-103, O-40_R-111]
-      layout-1-mode-1-input: [O-37_R-40, O-38_R-2, O-39_R-3, O-40_R-93]
-      layout-1-mode-1-condition-2: [P-129_R-172, P-132_R-275, P-19_R-432, P-4_R-18]
-      layout-1-mode-1-condition-3: [UP-3_R-175, UP-1_R-26, UP-73_R-19, UP-74_R-32]
-      layout-1-mode-9-input: [O-37_R-41, O-38_R-98, O-39_R-101, O-40_R-94]
-      layout-2-mode-1-input: [O-37_R-72, O-38_R-84, O-39_R-88, O-40_R-106]
-      layout-2-mode-1-condition-2: [P-129_R-245, P-132_R-366, P-19_R-423, P-4_R-462]
-      layout-2-mode-1-condition-3: [UP-3_R-294, UP-1_R-315, UP-73_R-368, UP-74_R-438]
-      layout-2-mode-9-input: [O-37_R-73, O-38_R-85, O-39_R-97, O-40_R-107]
-  - module: mdt/rf-glass-orientation
+      rf-glass-indicator-layout-0-mode-1-prerequisites-1: P-111_R-263
+      rf-glass-indicator-layout-0-mode-1-set-1: P-111_R-263
+      rf-glass-indicator-layout-0-mode-1-set-2: [P-129_R-305, P-132_R-280, P-19_R-449, P-4_R-482]
+      rf-glass-indicator-layout-0-mode-1-set-3: [UP-3_R-29, UP-1_R-311, UP-73_R-430, UP-74_R-464]
+      rf-glass-indicator-status-indicator-channel: CH-2
+      rf-glass-indicator-status-indicator-object-1: [O-37_R-1, O-38_R-80, O-39_R-102, O-40_R-110]
+      status-indicator-2-channel: CH-2
+      status-indicator-2-object-1: [O-37_R-40, O-38_R-2, O-39_R-3, O-40_R-93]
+      status-indicator-3-channel: CH-2
+      status-indicator-3-object-1: [O-37_R-41, O-38_R-98, O-39_R-101, O-40_R-94]
+      status-indicator-4-channel: CH-2
+      status-indicator-4-object-1: [O-37_R-72, O-38_R-84, O-39_R-88, O-40_R-106]
+      status-indicator-5-channel: CH-2
+      status-indicator-5-object-1: [O-37_R-73, O-38_R-85, O-39_R-97, O-40_R-107]
+      status-indicator-channel: CH-2
+      status-indicator-object-1: [O-37_R-71, O-38_R-81, O-39_R-103, O-40_R-111]
+  - module: mdt/rf-devices
+    alias: mdt/rf-glass-orientation
+    blocks: [status-indicator, status-indicator-2, status-indicator-3, status-indicator-4,
+          status-indicator-5, status-indicator-6]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      layout-0-mode-2-input: O-45_R-5
-      channel: CH-2
-      led-layout: P-111_R-263
-      layout-0-mode-2-condition-2: P-27_R-27
-      layout-0-mode-3-input: O-45_R-91
-      layout-1-mode-2-input: O-45_R-62
-      layout-1-mode-2-condition-2: P-27_R-483
-      layout-1-mode-3-input: O-45_R-63
-      layout-2-mode-2-input: O-45_R-64
-      layout-2-mode-2-condition-2: P-27_R-266
-      layout-2-mode-3-input: O-45_R-114
-  - module: mdt/rf-button-relay
+      status-indicator-2-channel: CH-2
+      status-indicator-2-object-1: O-45_R-91
+      status-indicator-3-channel: CH-2
+      status-indicator-3-object-1: O-45_R-62
+      status-indicator-4-channel: CH-2
+      status-indicator-4-object-1: O-45_R-63
+      status-indicator-5-channel: CH-2
+      status-indicator-5-object-1: O-45_R-64
+      status-indicator-6-channel: CH-2
+      status-indicator-6-object-1: O-45_R-114
+      status-indicator-channel: CH-2
+      status-indicator-object-1: O-45_R-5
+  - module: mdt/rf-devices
+    alias: mdt/rf-button-relay
+    blocks: [rf-button-relay-relay, rf-button-relay-relay-2]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      switch-command: [O-57_R-369, O-67_R-379]
-      switch-feedback: [O-61_R-371, O-71_R-384]
-      channel: CH-13
-      output-layout: P-406_R-1347
-      output-function: [P-410_R-1353, P-409_R-1355]
-      staircase-command: [O-58_R-31, O-68_R-378]
-      staircase-feedback: [O-61_R-376, O-71_R-387]
-  - module: mdt/rf-button-shading
+      rf-button-relay-relay-2-channel: CH-13
+      rf-button-relay-relay-2-object-1: [O-58_R-31, O-68_R-378]
+      rf-button-relay-relay-2-object-2: [O-61_R-376, O-71_R-387]
+      rf-button-relay-relay-channel: CH-13
+      rf-button-relay-relay-object-1: [O-57_R-369, O-67_R-379]
+      rf-button-relay-relay-object-2: [O-61_R-371, O-71_R-384]
+      rf-button-relay-staircase-set-1: P-406_R-1347
+      rf-button-relay-staircase-set-2: [P-410_R-1353, P-409_R-1355]
+      rf-button-relay-switch-set-1: P-406_R-1347
+      rf-button-relay-switch-set-2: [P-410_R-1353, P-409_R-1355]
+  - module: mdt/rf-devices
+    alias: mdt/rf-button-shading
+    blocks: [blind-output, blind-output-2, blind-output-3, blind-output-4, blind-output-5,
+          blind-output-6, rf-button-shading-blind-output, rf-button-shading-blind-output-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      blind-move: O-57_R-29
-      blind-stop: O-58_R-28
-      channel: CH-13
-      output-layout: P-406_R-1347
-      shading-function: P-408_R-1351
-      shutter-move: O-57_R-30
-      shutter-stop: O-59_R-32
-      blind-position-1: O-64_R-340
-      blind-position-2: O-65_R-342
-      blind-position-feedback-enabled: P-432_R-1393
-      shutter-position-1: O-64_R-341
-      shutter-position-feedback-enabled: P-432_R-1394
-      blind-wind-1: O-73_R-357
-      blind-wind-condition-3: P-445_R-1418
-      blind-wind-condition-4: P-483_R-1573
-      shutter-wind-1: O-73_R-358
-      shutter-wind-condition-3: P-445_R-1421
-      shutter-wind-condition-4: P-483_R-1574
-      blind-rain-1: O-74_R-359
-      blind-rain-condition-4: P-489_R-1594
-      shutter-rain-1: O-74_R-360
-      shutter-rain-condition-4: P-489_R-1595
-  - module: mdt/rf-button-central-two-relays
+      blind-output-2-channel: CH-13
+      blind-output-2-object-1: O-64_R-341
+      blind-output-3-channel: CH-13
+      blind-output-3-object-1: O-73_R-357
+      blind-output-4-channel: CH-13
+      blind-output-4-object-1: O-73_R-358
+      blind-output-5-channel: CH-13
+      blind-output-5-object-1: O-74_R-359
+      blind-output-6-channel: CH-13
+      blind-output-6-object-1: O-74_R-360
+      blind-output-channel: CH-13
+      blind-output-object-1: O-64_R-340
+      blind-output-object-2: O-65_R-342
+      rf-button-shading-blind-output-2-channel: CH-13
+      rf-button-shading-blind-output-2-object-1: O-57_R-30
+      rf-button-shading-blind-output-2-object-2: O-59_R-32
+      rf-button-shading-blind-output-channel: CH-13
+      rf-button-shading-blind-output-object-1: O-57_R-29
+      rf-button-shading-blind-output-object-2: O-58_R-28
+      rf-button-shading-blind-set-1: P-406_R-1347
+      rf-button-shading-blind-set-2: P-408_R-1351
+      rf-button-shading-shutter-set-1: P-406_R-1347
+      rf-button-shading-shutter-set-2: P-408_R-1351
+  - module: mdt/rf-devices
+    alias: mdt/rf-button-central-two-relays
+    blocks: [relay-3]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      central-switch-command: O-56_R-375
-      channel: CH-13
-      first-output-layout: P-406_R-1347
+      relay-3-channel: CH-13
+      relay-3-object-1: O-56_R-375
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-function-lock-channel
+    blocks: [function-lock]
+    instances: "1..36"
+    addressing: name_template
+    instance_bindings:
+      function-lock-channel: [CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0,
+        CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-0, CH-2, CH-2, CH-2, CH-0, CH-13,
+            CH-13, CH-13, CH-13, CH-13, CH-13, CH-13, CH-13, CH-13, CH-13]
+      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022,
+            O-4_R-11023, O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051,
+            O-14_R-10007, O-14_R-11074, O-14_R-11075, O-14_R-11077, O-14_R-11078, O-14_R-11079,
+            O-19_R-11102, O-19_R-11103, O-19_R-11105, O-19_R-11106, O-19_R-11107, O-46_R-6,
+            O-46_R-90, O-46_R-96, O-24_R-337, O-76_R-363, O-76_R-364, O-71_R-365, O-71_R-366,
+            O-72_R-367, O-72_R-368, O-59_R-370, O-59_R-377, O-69_R-380, O-69_R-388]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-indicator-priority-2-channel
+    blocks: [status-indicator-7]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      status-indicator-7-channel: CH-2
+      status-indicator-7-object-1: [O-42_R-10, O-42_R-4, O-42_R-82, O-42_R-83, O-42_R-86, O-42_R-87]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-indicator-priority-4-channel
+    blocks: [status-indicator-8]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      status-indicator-8-channel: CH-2
+      status-indicator-8-object-1: [O-44_R-13, O-44_R-95, O-44_R-108, O-44_R-109, O-44_R-112,
+            O-44_R-113]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-forced-switching-output-channel
+    blocks: [forced-switching]
+    instances: "1..13"
+    addressing: name_template
+    instance_bindings:
+      forced-switching-channel: CH-0
+      forced-switching-object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19,
+            O-10_R-20, O-10_R-21, O-10_R-22, O-15_R-23, O-15_R-24, O-15_R-25, O-20_R-336]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-indicator-priority-3-channel
+    blocks: [status-indicator-9]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      status-indicator-9-channel: CH-2
+      status-indicator-9-object-1: [O-43_R-42, O-43_R-92, O-43_R-99, O-43_R-100, O-43_R-104,
+            O-43_R-105]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-indicator-priority-1-channel
+    blocks: [status-indicator-10]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      status-indicator-10-channel: CH-2
+      status-indicator-10-object-1: [O-41_R-9, O-41_R-11, O-41_R-58, O-41_R-67, O-41_R-78, O-41_R-79]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-staircase-channel
+    blocks: [staircase-timer]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      staircase-timer-channel: CH-13
+      staircase-timer-object-1: [O-58_R-31, O-68_R-378]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-blind-position-channel
+    blocks: [blind-position]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      blind-position-channel: CH-13
+      blind-position-object-1: [O-62_R-36, O-62_R-37, O-63_R-339]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-recall-scene-channel
+    blocks: [actuator-scene]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      actuator-scene-channel: CH-13
+      actuator-scene-object-1: [O-60_R-355, O-60_R-356, O-60_R-374, O-70_R-381]

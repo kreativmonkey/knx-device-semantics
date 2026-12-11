@@ -1,34 +1,102 @@
 manufacturer: M-0083
-application_number: "00F3"
+application_number: 00F3
 name: Secure RF heating valve drive
 variant: rf-hva1
 versions:
-  - "11"
+  - '11'
+family: rf-devices
+derived_activation: true
+coverage:
+  "11":
+    keys: not_present
+    switching: not_present
+    dimming: not_present
+    shading: not_present
+    position: not_present
+    heating: covered
+    window: not_present
+    measurement: covered
+    indicator: not_present
+    day-night: not_present
+    lock: not_present
+    priority: not_present
+    scenes: not_present
+    staircase: not_present
+    battery: covered
+    contact-alarm: not_present
 includes:
-  - module: mdt/rf-heating-valve
+  - module: mdt/rf-devices
+    alias: mdt/rf-heating-valve
+    blocks: [heating-zone, heating-zone-2, heating-zone-3, rf-heating-valve-heating-zone,
+          rf-heating-valve-heating-zone-2, rf-heating-valve-heating-zone-3]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      setpoint-command: O-3_R-5
-      setpoint-status: O-2_R-4
-      channel: CH-3
-      hardware-type: P-55_R-48
-      controller-mode: P-15_R-15
-      external-setpoint-command: O-2_R-11
-      external-setpoint-status: O-3_R-12
-      channel-2: CH-2
-      valve-command: O-4_R-7
-      valve-feedback: O-5_R-6
-      valve-feedback-condition-3: P-30_R-34
-      external-temperature: O-7_R-9
-      external-temperature-condition-3: P-19_R-19
-      window-contact: O-10_R-15
-      window-contact-condition-3: P-48_R-1
-  - module: mdt/rf-temperature-heating-valve
+      heating-zone-2-channel: CH-3
+      heating-zone-2-object-1: O-5_R-6
+      heating-zone-3-channel: CH-3
+      heating-zone-3-object-1: O-10_R-15
+      heating-zone-channel: CH-2
+      heating-zone-object-1: O-2_R-11
+      heating-zone-object-2: O-3_R-12
+      rf-heating-valve-external-valve-control-hardware-1-prerequisites-1: P-55_R-48
+      rf-heating-valve-external-valve-control-hardware-1-set-1: P-55_R-48
+      rf-heating-valve-external-valve-control-hardware-1-set-2: P-15_R-15
+      rf-heating-valve-external-valve-control-hardware-2-prerequisites-1: P-55_R-48
+      rf-heating-valve-external-valve-control-hardware-2-set-1: P-55_R-48
+      rf-heating-valve-external-valve-control-hardware-2-set-2: P-15_R-15
+      rf-heating-valve-external-valve-control-hardware-3-prerequisites-1: P-55_R-48
+      rf-heating-valve-external-valve-control-hardware-3-set-1: P-55_R-48
+      rf-heating-valve-external-valve-control-hardware-3-set-2: P-15_R-15
+      rf-heating-valve-heating-zone-2-channel: CH-2
+      rf-heating-valve-heating-zone-2-object-1: O-4_R-7
+      rf-heating-valve-heating-zone-3-channel: CH-3
+      rf-heating-valve-heating-zone-3-object-1: O-7_R-9
+      rf-heating-valve-heating-zone-channel: CH-3
+      rf-heating-valve-heating-zone-object-1: O-3_R-5
+      rf-heating-valve-heating-zone-object-2: O-2_R-4
+      rf-heating-valve-internal-room-control-hardware-1-prerequisites-1: P-55_R-48
+      rf-heating-valve-internal-room-control-hardware-1-set-1: P-55_R-48
+      rf-heating-valve-internal-room-control-hardware-1-set-2: P-15_R-15
+      rf-heating-valve-internal-room-control-hardware-1-set-3: P-19_R-19
+      rf-heating-valve-internal-room-control-hardware-2-prerequisites-1: P-55_R-48
+      rf-heating-valve-internal-room-control-hardware-2-set-1: P-55_R-48
+      rf-heating-valve-internal-room-control-hardware-2-set-2: P-15_R-15
+      rf-heating-valve-internal-room-control-hardware-2-set-3: P-19_R-19
+      rf-heating-valve-internal-room-control-hardware-3-prerequisites-1: P-55_R-48
+      rf-heating-valve-internal-room-control-hardware-3-set-1: P-55_R-48
+      rf-heating-valve-internal-room-control-hardware-3-set-2: P-15_R-15
+      rf-heating-valve-internal-room-control-hardware-3-set-3: P-19_R-19
+  - module: mdt/rf-devices
+    alias: mdt/rf-temperature-heating-valve
+    blocks: [rf-temperature-heating-valve-indoor-climate-sensor]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      temperature: O-6_R-8
-      channel: CH-4
-      hardware-type: P-55_R-48
-      temperature-enabled: P-13_R-13
+      rf-temperature-heating-valve-indoor-climate-sensor-channel: CH-4
+      rf-temperature-heating-valve-indoor-climate-sensor-object-1: O-6_R-8
+      rf-temperature-heating-valve-temperature-hardware-1-prerequisites-1: P-55_R-48
+      rf-temperature-heating-valve-temperature-hardware-1-set-1: P-55_R-48
+      rf-temperature-heating-valve-temperature-hardware-1-set-2: P-13_R-13
+      rf-temperature-heating-valve-temperature-hardware-2-prerequisites-1: P-55_R-48
+      rf-temperature-heating-valve-temperature-hardware-2-set-1: P-55_R-48
+      rf-temperature-heating-valve-temperature-hardware-2-set-2: P-13_R-13
+      rf-temperature-heating-valve-temperature-hardware-3-prerequisites-1: P-55_R-48
+      rf-temperature-heating-valve-temperature-hardware-3-set-1: P-55_R-48
+      rf-temperature-heating-valve-temperature-hardware-3-set-2: P-13_R-13
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-battery-level-channel
+    blocks: [battery-status]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      battery-status-channel: CH-1
+      battery-status-object-1: O-11_R-2
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-battery-warning-channel
+    blocks: [battery-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      battery-status-2-channel: CH-1
+      battery-status-2-object-1: O-12_R-3
