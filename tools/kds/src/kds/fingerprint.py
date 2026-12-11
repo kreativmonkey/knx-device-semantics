@@ -104,8 +104,8 @@ def _ko(ko: ComObjectInfo) -> Row:
 
 
 def _instance_prefix(identifier: str) -> str:
-  before, marker, after = identifier.partition("_MI-")
-  return before + marker + after.partition("_")[0]
+  before, marker, after = identifier.rpartition("_MI-")
+  return before + marker + after.partition("_")[0] if marker else identifier
 
 
 def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
@@ -133,6 +133,11 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
   for definition in sorted(unused | app.module_templates.keys()):
     prefix = f"{definition}_"
     template = app.module_templates.get(definition)
+    nested = tuple(f"{child}_" for child in unused if child.startswith(prefix))
+
+    def belongs(identifier: str, prefix: str = prefix, nested: tuple[str, ...] = nested) -> bool:
+      return identifier.startswith(prefix) and not identifier.startswith(nested)
+
     channels, objects, parameters = (
       (template.channels, template.com_objects, template.parameters)
       if template is not None
@@ -140,12 +145,16 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     )
     ko_rows: list[Row] = []
 
-    def local(value: str, prefix: str = prefix, normalize: bool = template is not None) -> str:
+    element_prefix = f"{definition.partition('_')[0]}_" if template is not None else prefix
+
+    def local(
+      value: str, prefix: str = element_prefix, normalize: bool = template is not None
+    ) -> str:
       relative = value.removeprefix(prefix)
       return module_element_id(relative) if normalize else relative
 
     for obj in objects:
-      if not obj.id.startswith(prefix):
+      if not belongs(obj.id):
         continue
       row = _ko(obj)
       row.update(id=local(obj.id), object=local(obj.object_id))
@@ -156,18 +165,18 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
           row["channel"] = None
           row["external_channel"] = obj.channel
       if template is not None and obj.base_number is not None:
-        row["base"] = local(obj.base_number.removeprefix(f"{app.app_id.full}_"))
+        row["base"] = local(obj.base_number.removeprefix(f"{app.app_id.full}_"), prefix=prefix)
       ko_rows.append(row)
     modules.append(
       {
         "id": definition,
-        "channels": sorted(local(item.id) for item in channels if item.id.startswith(prefix)),
+        "channels": sorted(local(item.id) for item in channels if belongs(item.id)),
         "com_objects": sorted(ko_rows, key=lambda row: row["id"]),
         "parameters": sorted(
           (
             parameter(item) | {"id": local(item.id), "parameter": local(item.parameter_id)}
             for item in parameters
-            if item.id.startswith(prefix)
+            if belongs(item.id)
           ),
           key=lambda row: row["id"],
         ),

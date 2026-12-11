@@ -182,6 +182,9 @@ definition, numeric arguments and an optional parent channel. A module KO's `bas
 the numeric argument added to its declared number. An allocator-dependent argument and its
 resolved KO number are null. A bounded repeat records possible instance IDs, which consumers
 match against the local project's active KOs.
+Nested instances carry their enclosing instance ID and the ETS submodule counters. Their
+element IDs retain the submodule segments. A submodule's numeric argument includes any
+inherited `BaseValue` offset and remains null if that offset depends on an allocator.
 
 `com_object_series` and `parameter_series` store regular flat sequences using the first
 instance index, count, first record and per-field strides. A string stride contains one

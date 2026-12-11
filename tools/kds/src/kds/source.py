@@ -1,4 +1,5 @@
 import sys
+from collections import defaultdict
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
@@ -159,31 +160,42 @@ class _ModuleInstance:
   arguments: dict[str, int | None]
   skipped: str | None
   repeat: Attributes | None = None
+  owner: str | None = None
+  bases: dict[str, str] = field(default_factory=dict[str, str])
 
 
 def _module_instance(element: Element, instance_id: str) -> _ModuleInstance:
   definition = element.get("RefId")
   channel = _ancestor(element, "Channel")
   parent = channel.get("Id") if channel is not None else None
+  owner = _ancestor(element, "ModuleDef")
+  owner_id = owner.get("Id") if owner is not None else None
   if definition is None:
-    return _ModuleInstance(instance_id, None, parent, {}, "missing ModuleDef reference")
-  if _ancestor(element, "ModuleDef") is not None:
-    return _ModuleInstance(instance_id, definition, parent, {}, "nested module")
+    return _ModuleInstance(
+      instance_id, None, parent, {}, "missing ModuleDef reference", owner=owner_id
+    )
   repeat = _ancestor(element, "Repeat")
   if repeat is not None and _ancestor(repeat, "Repeat") is not None:
-    return _ModuleInstance(instance_id, definition, parent, {}, "nested Repeat")
+    return _ModuleInstance(instance_id, definition, parent, {}, "nested Repeat", owner=owner_id)
   arguments: dict[str, int | None] = {}
+  bases: dict[str, str] = {}
   for argument in element.findall("{*}NumericArg"):
     ref_id, value = argument.get("RefId"), argument.get("Value")
-    if ref_id is not None and argument.get("AllocatorRefId") is not None:
+    if ref_id is None:
+      continue
+    if argument.get("AllocatorRefId") is not None:
       arguments[ref_id] = None  # The allocated number depends on active sibling modules.
-    elif ref_id is not None and value is not None:
+    elif value is not None or argument.get("BaseValue") is not None:
       try:
-        arguments[ref_id] = _number(value)
+        arguments[ref_id] = _number(value) if value is not None else 0
       except ValueError:
-        return _ModuleInstance(instance_id, definition, parent, {}, "nonliteral numeric argument")
+        return _ModuleInstance(
+          instance_id, definition, parent, {}, "nonliteral numeric argument", owner=owner_id
+        )
+      if (base := argument.get("BaseValue")) is not None:
+        bases[ref_id] = base
   bounds = cast(Attributes, dict(repeat.attrib)) if repeat is not None else None
-  return _ModuleInstance(instance_id, definition, parent, arguments, None, bounds)
+  return _ModuleInstance(instance_id, definition, parent, arguments, None, bounds, owner_id, bases)
 
 
 @dataclass
@@ -350,82 +362,127 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
     for item in records.instances
     if item.definition is not None
   }
-
-  def in_template(identifier: str) -> bool:
-    return identifier.partition("_")[0] in instantiated or any(
-      identifier.startswith(f"{definition}_") for definition in nested_templates
-    )
-
-  nested_templates = [definition for definition in instantiated if "_" in definition]
-  channels = [item for item in app.channels if not in_template(item.id)]
-  objects = [item for item in app.com_objects if not in_template(item.id)]
-  parameters = [item for item in app.parameters if not in_template(item.id)]
-  modules = [
-    item for item in app.module_defs if item.id not in instantiated and not in_template(item.id)
-  ]
   module_names = {item.id: item.name for item in app.module_defs}
+
+  def owner_of(identifier: str) -> str:
+    while "_" in identifier:
+      identifier = identifier.rsplit("_", 1)[0]
+      if identifier in module_names:
+        return identifier
+    return ""
+
+  channel_groups: dict[str, list[ChannelInfo]] = defaultdict(list)
+  object_groups: dict[str, list[ComObjectInfo]] = defaultdict(list)
+  parameter_groups: dict[str, list[ParameterInfo]] = defaultdict(list)
+  for channel in app.channels:
+    channel_groups[owner_of(channel.id)].append(channel)
+  for obj in app.com_objects:
+    object_groups[owner_of(obj.id)].append(obj)
+  for param in app.parameters:
+    parameter_groups[owner_of(param.id)].append(param)
+  channels = [
+    item for owner, items in channel_groups.items() if owner not in instantiated for item in items
+  ]
+  objects = [
+    item for owner, items in object_groups.items() if owner not in instantiated for item in items
+  ]
+  parameters = [
+    item for owner, items in parameter_groups.items() if owner not in instantiated for item in items
+  ]
+  modules = [item for item in app.module_defs if item.id not in instantiated]
   parameter_refs = {f"{app_id.full}_{item.id}": item for item in app.parameters}
   warnings: list[str] = []
   instances: list[ModuleInstanceInfo] = []
   templates: dict[str, ModuleTemplate] = {}
+  placements: dict[str | None, list[_ModuleInstance]] = defaultdict(list)
   for instance in records.instances:
+    placements[instance.owner].append(instance)
+
+  def project(
+    instance: _ModuleInstance,
+    enclosing: str | None = None,
+    enclosing_definition: str = "",
+    enclosing_channel: str | None = None,
+    enclosing_arguments: dict[str, int | None] | None = None,
+    repeat_path: tuple[int, ...] = (),
+  ) -> None:
     instance_id = module_element_id(relative_id(instance.id, app_id))
     if instance.skipped is not None or instance.definition is None:
       warnings.append(f"Module {instance_id} omitted: {instance.skipped}")
-      continue
+      return
     module = relative_id(instance.definition, app_id)
     if module not in module_names:
       warnings.append(f"Module {instance_id} omitted: missing ModuleDef {module}")
-      continue
+      return
     limit = _repeat_limit(instance.repeat, parameter_refs)
     if limit is None:
       warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
-      continue
+      return
     if limit == 0:
-      continue
-    definition = module + "_"
+      return
+    arguments = instance.arguments.copy()
+    for key, base in instance.bases.items():
+      if enclosing_arguments is None or base not in enclosing_arguments:
+        warnings.append(f"Module {instance_id} omitted: unresolved BaseValue for {key}")
+        return
+      offset, value = enclosing_arguments[base], arguments[key]
+      arguments[key] = offset + value if offset is not None and value is not None else None
+
+    # ETS submodule element IDs retain their SM segments after the instance prefix.
+    definition = module.partition("_")[0] + "_"
     parent = relative_id(instance.channel, app_id) if instance.channel is not None else None
+    if enclosing is not None and parent is not None and parent.startswith(enclosing_definition):
+      parent = _qualified(parent, enclosing, enclosing_definition)
+    parent = parent or enclosing_channel
     instance_objects: list[tuple[ComObjectInfo, int | None]] = []
-    for obj in app.com_objects:
-      if not obj.id.startswith(definition):
-        continue
+    for obj in object_groups[module]:
       argument = obj.base_number
-      if argument is not None and argument not in instance.arguments:
+      if argument is not None and argument not in arguments:
         warnings.append(f"Module {instance_id} omitted: unresolved BaseNumber for {obj.id}")
-        break
-      offset = instance.arguments[argument] if argument is not None else 0
+        return
+      offset = arguments[argument] if argument is not None else 0
       number = obj.number + offset if obj.number is not None and offset is not None else None
       instance_objects.append((obj, number))
-    else:
-      template_channels = tuple(item for item in app.channels if item.id.startswith(definition))
-      template_parameters = tuple(item for item in app.parameters if item.id.startswith(definition))
-      templates[module] = ModuleTemplate(
-        template_channels, tuple(obj for obj, _ in instance_objects), template_parameters
-      )
-      arguments = {
-        module_element_id(relative_id(key, app_id).removeprefix(definition)): value
-        for key, value in instance.arguments.items()
-      }
-      for ordinal in range(1, limit + 1):
+    template = templates.setdefault(
+      module,
+      ModuleTemplate(
+        tuple(channel_groups[module]), tuple(object_groups[module]), tuple(parameter_groups[module])
+      ),
+    )
+    local_arguments = {
+      module_element_id(relative_id(key, app_id).removeprefix(module + "_")): value
+      for key, value in arguments.items()
+    }
+    for ordinal in range(1, limit + 1):
+      path = (*repeat_path, *((ordinal,) if instance.repeat is not None else ()))
+      if enclosing is None:
         prefix = f"{instance_id}_MI-{ordinal}"
-        instances.append(ModuleInstanceInfo(prefix, module, arguments, parent))
-        modules.append(ModuleDefInfo(prefix, module_names[module]))
-        channels.extend(
-          replace(channel, id=_qualified(channel.id, prefix, definition))
-          for channel in template_channels
+      else:
+        suffix = instance_id.rsplit("_SM-", 1)[-1]
+        counters = "-".join(map(str, path or (1,)))
+        prefix = f"{enclosing}_SM-{suffix}_MI-{counters}"
+      instances.append(ModuleInstanceInfo(prefix, module, local_arguments, parent))
+      modules.append(ModuleDefInfo(prefix, module_names[module]))
+      channels.extend(
+        replace(channel, id=_qualified(channel.id, prefix, definition))
+        for channel in template.channels
+      )
+      objects.extend(
+        _project_object(obj, number, parent, prefix, definition) for obj, number in instance_objects
+      )
+      parameters.extend(
+        replace(
+          param,
+          id=_qualified(param.id, prefix, definition),
+          parameter_id=_qualified(param.parameter_id, prefix, definition),
         )
-        objects.extend(
-          _project_object(obj, number, parent, prefix, definition)
-          for obj, number in instance_objects
-        )
-        parameters.extend(
-          replace(
-            param,
-            id=_qualified(param.id, prefix, definition),
-            parameter_id=_qualified(param.parameter_id, prefix, definition),
-          )
-          for param in template_parameters
-        )
+        for param in template.parameters
+      )
+      for child in placements[instance.definition]:
+        project(child, prefix, definition, parent, arguments, (*path, 1))
+
+  for instance in placements[None]:
+    project(instance)
   return replace(
     app,
     channels=tuple(channels),
