@@ -1,4 +1,4 @@
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from functools import cached_property
 from typing import Literal, Self
 
@@ -47,6 +47,18 @@ def negate(condition: Activation) -> Activation:
       return "below", ref, value
     case ("below", ref, value):
       return "at_least", ref, value
+
+
+def bind_activation(condition: Activation, qualify: Callable[[str], str]) -> Activation:
+  match condition:
+    case bool():
+      return condition
+    case ("all" | "any" as op, terms):
+      return combine(op, (bind_activation(term, qualify) for term in terms))
+    case ("in" | "not_in" as op, ref, values):
+      return op, qualify(ref), values
+    case ("at_least" | "below" as op, ref, value):
+      return op, qualify(ref), value
 
 
 class ActivationTable(BaseModel):

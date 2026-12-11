@@ -38,6 +38,11 @@ def module_element_id(identifier: str) -> str:
   return re.sub(r"(^|_)([A-Z]+-)0+(?=[0-9A-F]+(?:_|$))", r"\1\2", identifier)
 
 
+def qualified_module_ref(identifier: str, prefix: str, definition: str) -> str:
+  head = definition.partition("_")[0] + "_"
+  return f"{prefix}_{module_element_id(identifier.removeprefix(head))}"
+
+
 @dataclass(frozen=True)
 class ChannelInfo:
   id: str
@@ -95,6 +100,12 @@ class ModuleTemplate:
 
 
 @dataclass(frozen=True)
+class ActivationPlacement:
+  definition: str
+  bindings: dict[str, str]
+
+
+@dataclass(frozen=True)
 class ApplicationData:
   app_id: AppId
   name: str
@@ -108,3 +119,9 @@ class ApplicationData:
   module_templates: dict[str, ModuleTemplate] = field(default_factory=dict[str, ModuleTemplate])
   activation: dict[str, Activation] | None = None
   activation_sha256: str | None = None
+  activation_definitions: dict[str, dict[str, Activation]] = field(
+    default_factory=dict[str, dict[str, Activation]]
+  )
+  activation_placements: dict[str, ActivationPlacement] = field(
+    default_factory=dict[str, ActivationPlacement]
+  )

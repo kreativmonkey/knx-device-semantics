@@ -175,6 +175,22 @@
           ],
           "default": null,
           "title": "Source"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
         }
       },
       "required": [
@@ -430,6 +446,10 @@
     },
     "_Text": {
       "pattern": "\\S",
+      "type": "string"
+    },
+    "_Version": {
+      "pattern": "^[0-9A-F]{2}$",
       "type": "string"
     }
   },

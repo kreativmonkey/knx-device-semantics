@@ -3,7 +3,9 @@ from pathlib import Path
 from kds.activation import Activation
 from kds.fingerprint import load_fingerprint, write_fingerprint
 from kds.model import Condition
+from kds.scaffold import scaffold
 from kds.source import read_application
+from kds.validate import validate
 from kds.validate.rules_profiles import activation_proven
 
 
@@ -92,3 +94,22 @@ def test_profile_proves_alternatives_together(tmp_path: Path, application_xml: P
   assert activation_proven(branches, fp, prerequisites=prerequisites)
   assert activation_proven(branches, fp, values={"P-1": 3})
   assert not activation_proven(branches, fp, values={"P-1": 0})
+
+
+def test_family_review_requires_all_features(tmp_path: Path, application_xml: Path) -> None:
+  device = scaffold(read_application(application_xml), tmp_path, "example")
+  library = tmp_path / "library"
+  library.mkdir()
+  (library / "families.yaml").write_text(
+    "families:\n  relay:\n    name: Relay\n    features:\n      switch: Switch commands\n"
+  )
+  app = device / "application.yaml"
+  original = app.read_text()
+  app.write_text(original + 'family: relay\ncoverage: {"10": {}}\n')
+  assert any(f.rule == "R21" and f.yaml_path == "coverage.10.switch" for f in validate(tmp_path))
+  app.write_text(original + 'family: relay\ncoverage: {"10": {switch: {open: " "}}}\n')
+  assert any(
+    f.rule == "R01" and f.yaml_path.startswith("coverage.10.switch") for f in validate(tmp_path)
+  )
+  app.write_text(original + 'family: relay\ncoverage: {"10": {switch: covered}}\n')
+  assert not [f for f in validate(tmp_path) if f.severity == "error"]

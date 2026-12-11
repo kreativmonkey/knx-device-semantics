@@ -104,7 +104,9 @@ def _device_findings(
       continue
     blocks = {block.id: block for block in expanded.blocks}
     for block, (file, path) in zip(expanded.blocks, expanded.block_origins, strict=True):
-      yield from block_fingerprint(block, fp, repo.vocab, file, path)
+      yield from block_fingerprint(
+        block, fp, repo.vocab, file, path, application_semantics=entry.dir / "semantics.yaml"
+      )
       if (
         derived
         and block.when is not None
@@ -139,6 +141,15 @@ def _family_findings(repo: Repo, entry: AppEntry) -> Iterator[Finding]:
     for version in sorted(set(include.versions or []) - versions):
       yield Finding(
         "R03", "error", file, f"includes[{index}].versions", f"Unknown version {version}"
+      )
+  for index, profile in enumerate(entry.profiles.profiles):
+    for version in sorted(set(profile.versions or []) - versions):
+      yield Finding(
+        "R03",
+        "error",
+        entry.dir / "profiles.yaml",
+        f"profiles[{index}].versions",
+        f"Unknown version {version}",
       )
   if app.family is None and not app.coverage:
     return

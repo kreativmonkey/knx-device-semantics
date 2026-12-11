@@ -276,17 +276,28 @@ class _Resolver:
 
 
 def _module(
-  module: ModuleEntry, resolver: _Resolver
+  module: ModuleEntry, resolver: _Resolver, version: str
 ) -> tuple[list[ExpandedBlock], list[ExpandedProfile]]:
   # Resolve the instance even when a module contains no references.
   _ = resolver.module_instance
   _ = resolver.activation_conditions
+  selected = resolver.include.blocks
+  if selected is not None:
+    unknown = set(selected) - {block.id for block in module.semantics.blocks}
+    if unknown:
+      raise ValueError(f"Unknown module blocks: {', '.join(sorted(unknown))}")
   return (
     [
       resolver.block(block, module.semantics.verification, module.semantics.source)
       for block in module.semantics.blocks
+      if selected is None or block.id in selected
     ],
-    [resolver.profile(profile, module.profiles.source) for profile in module.profiles.profiles],
+    [
+      resolver.profile(profile, module.profiles.source)
+      for profile in module.profiles.profiles
+      if (profile.versions is None or version in profile.versions)
+      and (selected is None or all(block in selected for block in profile.provides))
+    ],
   )
 
 
@@ -296,6 +307,8 @@ def _origins(directory: Path, file: str, section: str, count: int) -> list[tuple
 
 def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApplication:
   default = entry.semantics.verification
+  profiles = entry.profiles.profiles
+  profile_origins = _origins(entry.dir, "profiles.yaml", "profiles", len(profiles))
   result = ExpandedApplication(
     [
       block.model_copy(
@@ -308,11 +321,16 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
     ],
     [
       profile.model_copy(update={"source": profile.source or entry.profiles.source})
-      for profile in entry.profiles.profiles
+      for profile in profiles
+      if profile.versions is None or version in profile.versions
     ],
     [],
     _origins(entry.dir, "semantics.yaml", "blocks", len(entry.semantics.blocks)),
-    _origins(entry.dir, "profiles.yaml", "profiles", len(entry.profiles.profiles)),
+    [
+      origin
+      for profile, origin in zip(profiles, profile_origins, strict=True)
+      if profile.versions is None or version in profile.versions
+    ],
   )
   fingerprint = entry.fingerprints.get(version)
   if fingerprint is None:
@@ -338,15 +356,23 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
       seen.add(identity)
       resolver = _Resolver(fingerprint, include, instance)
       try:
-        blocks, profiles = _module(module, resolver)
+        blocks, profiles = _module(module, resolver, version)
       except ValueError as error:
         result.findings.append(Finding("R16", "error", file, path, f"{context}: {error}"))
       else:
         result.blocks.extend(blocks)
         result.profiles.extend(profiles)
-        result.block_origins.extend(_origins(module.dir, "semantics.yaml", "blocks", len(blocks)))
+        selected = include.blocks
+        result.block_origins.extend(
+          (module.dir / "semantics.yaml", f"blocks[{i}]")
+          for i, block in enumerate(module.semantics.blocks)
+          if selected is None or block.id in selected
+        )
         result.profile_origins.extend(
-          _origins(module.dir, "profiles.yaml", "profiles", len(profiles))
+          (module.dir / "profiles.yaml", f"profiles[{i}]")
+          for i, profile in enumerate(module.profiles.profiles)
+          if (profile.versions is None or version in profile.versions)
+          and (selected is None or all(block in selected for block in profile.provides))
         )
       result.findings.extend(
         Finding("R16", "warning", file, path, f"{context}: {message}")

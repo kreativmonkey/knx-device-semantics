@@ -87,6 +87,7 @@ class ModuleInclude(_SourceModel):
   verification: Verification | None = None
   source: HttpUrl | None = None
   versions: list[_Version] | None = Field(default=None, min_length=1)
+  blocks: list[str] | None = Field(default=None, min_length=1)
 
   @property
   def scope_id(self) -> str:
@@ -246,6 +247,7 @@ class Profile(_SourceModel):
   provides: list[str]
   verification: Verification
   source: HttpUrl | None = None
+  versions: list[_Version] | None = Field(default=None, min_length=1, exclude=True)
 
 
 class ProfilesFile(_SourceModel):
@@ -331,6 +333,8 @@ class LibraryProfileType(_SourceModel):
     default_factory=dict[LanguageCode, Translation]
   )
   requires: list[RequiredBlock]
+  rationale: _Text | None = None
+  standard_candidate: str | None = None
 
 
 class LibraryProfilesFile(_SourceModel):

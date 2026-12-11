@@ -197,10 +197,19 @@ def _missing(file: Path, path: str, kind: str, identifier: str, version: str) ->
 
 
 def block_fingerprint(
-  block: Block, fp: Fingerprint, vocab: Vocab, file: Path, path: str
+  block: Block,
+  fp: Fingerprint,
+  vocab: Vocab,
+  file: Path,
+  path: str,
+  *,
+  application_semantics: Path | None = None,
 ) -> Iterator[Finding]:
   version = fp.version
   source = "/".join(file.parts[-4:])
+  application_source = (
+    "/".join(application_semantics.parts[-4:]) if application_semantics else source
+  )
   if block.channel is not None and block.channel not in fp.channel_ids:
     yield _missing(file, f"{path}.channel", "channel", block.channel, version)
   for i, datapoint in enumerate(block.datapoints):
@@ -241,7 +250,12 @@ def block_fingerprint(
       elif _subtype_mismatch(
         actual,
         expected,
-        vocab.equivalent_dpts(source, block.id, datapoint.role, ko.id),
+        vocab.equivalent_dpts(source, block.id, datapoint.role, ko.id)
+        | (
+          vocab.equivalent_dpts(application_source, block.id, datapoint.role, ko.id)
+          if application_source != source
+          else set()
+        ),
       ):
         yield Finding(
           "R05",

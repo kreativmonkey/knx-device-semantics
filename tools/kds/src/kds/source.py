@@ -4,7 +4,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Callable, Generator, Iterator
+from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from functools import partial
@@ -15,8 +15,9 @@ from zipfile import ZipFile
 
 from lxml import etree
 
-from kds.activation import Activation, combine, negate
+from kds.activation import Activation, bind_activation, combine, negate
 from kds.appdata import (
+  ActivationPlacement,
   AppId,
   ApplicationData,
   ChannelInfo,
@@ -27,6 +28,7 @@ from kds.appdata import (
   ParameterInfo,
   module_element_id,
   parse_app_id,
+  qualified_module_ref,
   relative_id,
 )
 
@@ -341,10 +343,6 @@ def _repeat_limit(repeat: Attributes | None, parameters: dict[str, ParameterInfo
   return int(maximum)
 
 
-def _qualified(identifier: str, prefix: str, definition: str) -> str:
-  return f"{prefix}_{module_element_id(identifier.removeprefix(definition))}"
-
-
 def _with_module_instances(
   app: ApplicationData, records: _Records, layouts: dict[str, list[_DynamicNode]]
 ) -> ApplicationData:
@@ -397,6 +395,19 @@ def _with_module_instances(
   warnings: list[str] = []
   instances: list[ModuleInstanceInfo] = []
   templates: dict[str, ModuleTemplate] = {}
+  activation_definitions: dict[str, dict[str, Activation]] = {}
+  activation_placements: dict[str, ActivationPlacement] = {}
+  external_refs: dict[str, dict[str, Activation]] = {}
+  for module in instantiated:
+    local_refs, _ = layout_guards.get(module, ({}, {}))
+    activation_definitions[module] = {
+      qualified_module_ref(ref, "", module)[1:]: condition
+      for ref, condition in local_refs.items()
+      if owner_of(ref) == module
+    }
+    external_refs[module] = {
+      ref: condition for ref, condition in local_refs.items() if owner_of(ref) != module
+    }
   placements: dict[str | None, list[_ModuleInstance]] = defaultdict(list)
   for instance in records.instances:
     placements[instance.owner].append(instance)
@@ -426,10 +437,10 @@ def _with_module_instances(
     def qualify(ref: str, prefixes: dict[str, str]) -> str:
       ref_owner = owner_of(ref)
       if ref_owner in prefixes:
-        return _qualified(ref, prefixes[ref_owner], ref_owner.partition("_")[0] + "_")
+        return qualified_module_ref(ref, prefixes[ref_owner], ref_owner)
       return ref
 
-    placement = _bind_activation(placement, lambda ref: qualify(ref, ancestors))
+    placement = bind_activation(placement, lambda ref: qualify(ref, ancestors))
     limit = _repeat_limit(instance.repeat, parameter_refs)
     if limit is None:
       warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
@@ -445,10 +456,9 @@ def _with_module_instances(
       arguments[key] = offset + value if offset is not None and value is not None else None
 
     # ETS submodule element IDs retain their SM segments after the instance prefix.
-    definition = module.partition("_")[0] + "_"
     parent = relative_id(instance.channel, app_id) if instance.channel is not None else None
     if parent is not None and (owner := owner_of(parent)) in ancestors:
-      parent = _qualified(parent, ancestors[owner], owner.partition("_")[0] + "_")
+      parent = qualified_module_ref(parent, ancestors[owner], owner)
     parent = parent or enclosing_channel
     instance_objects: list[tuple[ComObjectInfo, int | None]] = []
     for obj in object_groups[module]:
@@ -480,7 +490,7 @@ def _with_module_instances(
       instances.append(ModuleInstanceInfo(prefix, module, local_arguments, parent))
       modules.append(ModuleDefInfo(prefix, module_names[module]))
       channels.extend(
-        replace(channel, id=_qualified(channel.id, prefix, definition))
+        replace(channel, id=qualified_module_ref(channel.id, prefix, module))
         for channel in template.channels
       )
       prefixes = ancestors | {module: prefix}
@@ -488,19 +498,20 @@ def _with_module_instances(
       if instance.repeat is not None and (count_ref := instance.repeat.get("ParameterRefId")):
         repeat_guard = ("at_least", qualify(relative_id(count_ref, app_id), ancestors), ordinal)
       guard = combine("all", (inherited_guard, placement, repeat_guard))
-      local_refs, _ = layout_guards.get(module, ({}, {}))
-      for identifier, condition in local_refs.items():
-        local_guard = _bind_activation(condition, partial(qualify, prefixes=prefixes))
+      active_paths[prefix].append(guard)
+      activation_placements[prefix] = ActivationPlacement(module, ancestors)
+      for identifier, condition in external_refs[module].items():
+        local_guard = bind_activation(condition, partial(qualify, prefixes=prefixes))
         active_paths[qualify(identifier, prefixes)].append(combine("all", (guard, local_guard)))
       for obj, number in instance_objects:
         channel = obj.channel
         if channel is not None and (owner := owner_of(channel)) in prefixes:
-          channel = _qualified(channel, prefixes[owner], owner.partition("_")[0] + "_")
+          channel = qualified_module_ref(channel, prefixes[owner], owner)
         objects.append(
           replace(
             obj,
-            id=_qualified(obj.id, prefix, definition),
-            object_id=_qualified(obj.object_id, prefix, definition),
+            id=qualified_module_ref(obj.id, prefix, module),
+            object_id=qualified_module_ref(obj.object_id, prefix, module),
             number=number,
             channel=channel or parent,
           )
@@ -508,8 +519,8 @@ def _with_module_instances(
       parameters.extend(
         replace(
           param,
-          id=_qualified(param.id, prefix, definition),
-          parameter_id=_qualified(param.parameter_id, prefix, definition),
+          id=qualified_module_ref(param.id, prefix, module),
+          parameter_id=qualified_module_ref(param.parameter_id, prefix, module),
         )
         for param in template.parameters
       )
@@ -528,6 +539,8 @@ def _with_module_instances(
     module_instances=tuple(instances),
     module_templates=templates,
     activation=activation(),
+    activation_definitions=activation_definitions,
+    activation_placements=activation_placements,
   )
 
 
@@ -624,6 +637,11 @@ def _activation_facts(
     children = [record for child in node for record in dynamic(child)]
     if tag in _DYNAMIC_LAYOUT:
       return children
+    if tag == "parameterblock":
+      ref = node.get("ParamRefId")
+      if ref is not None:
+        children.insert(0, ("parameterrefref", {"RefId": relative_id(ref, app.app_id)}, []))
+      return children
     attrs = {
       key: relative_id(value, app.app_id)
       for key, value in cast(Attributes, dict(node.attrib)).items()
@@ -717,13 +735,7 @@ def _layout_guards(
         if identifier := attrs.get("Id"):
           modules[identifier].append(guard)
       else:
-        identifier = (
-          attrs.get("RefId")
-          if tag in {"comobjectrefref", "parameterrefref"}
-          else attrs.get("ParamRefId")
-          if tag == "parameterblock"
-          else None
-        )
+        identifier = attrs.get("RefId") if tag in {"comobjectrefref", "parameterrefref"} else None
         if identifier is not None:
           refs[identifier].append(combine("all", (guard, repeat)))
         walk(children, guard, repeat)
@@ -733,15 +745,3 @@ def _layout_guards(
     {ref: combine("any", paths) for ref, paths in refs.items()},
     {module: combine("any", paths) for module, paths in modules.items()},
   )
-
-
-def _bind_activation(condition: Activation, qualify: Callable[[str], str]) -> Activation:
-  match condition:
-    case bool():
-      return condition
-    case ("all" | "any" as op, terms):
-      return combine(op, (_bind_activation(term, qualify) for term in terms))
-    case ("in" | "not_in" as op, ref, values):
-      return op, qualify(ref), values
-    case ("at_least" | "below" as op, ref, value):
-      return op, qualify(ref), value

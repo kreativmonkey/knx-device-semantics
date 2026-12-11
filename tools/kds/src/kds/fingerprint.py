@@ -12,18 +12,20 @@ from io import BytesIO, TextIOWrapper
 from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import IO, Any, Literal, cast
+from typing import IO, Any, Literal, Self, cast
 
-from pydantic import BaseModel, ConfigDict, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-from kds.activation import ActivationTable
+from kds.activation import Activation, ActivationTable, bind_activation, combine
 from kds.appdata import (
+  ActivationPlacement,
   AppId,
   ApplicationData,
   ComObjectInfo,
   ParameterInfo,
   module_element_id,
   parse_app_id,
+  qualified_module_ref,
 )
 from kds.model import BuildCompatibility
 from kds.series import Row, compact_series, expand_series
@@ -59,6 +61,46 @@ class ParameterFingerprint(_Record):
   maximum: float | None
 
 
+class FingerprintActivation(ActivationTable):
+  definitions: dict[str, ActivationTable] = Field(default_factory=dict)
+  placements: dict[str, ActivationPlacement] = Field(default_factory=dict)
+
+  @model_validator(mode="after")
+  def check_placements(self) -> Self:
+    if any(item.definition not in self.definitions for item in self.placements.values()):
+      raise ValueError("Unknown module activation definition")
+    return self
+
+  def for_ref(self, ref: str) -> Activation:
+    flat = super().for_ref(ref)
+    if flat is True or "_MI-" not in ref:
+      return flat
+    prefix = ref
+    while "_" in prefix:
+      prefix = prefix.rsplit("_", 1)[0]
+      placement = self.placements.get(prefix)
+      if placement is None:
+        continue
+      definition = placement.definition
+      identifier = ref[len(prefix) + 1 :]
+      local = self.definitions[definition].for_ref(identifier)
+      if local is False:
+        return flat
+      bindings = placement.bindings | {definition: prefix}
+
+      def qualify(selector: str, bindings: dict[str, str] = bindings) -> str:
+        stem = selector
+        while "_" in stem:
+          stem = stem.rsplit("_", 1)[0]
+          if stem in bindings:
+            return qualified_module_ref(selector, bindings[stem], stem)
+        return selector
+
+      visibility = combine("all", (super().for_ref(prefix), bind_activation(local, qualify)))
+      return combine("any", (flat, visibility))
+    return flat
+
+
 class Fingerprint(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
@@ -72,7 +114,7 @@ class Fingerprint(BaseModel):
   module_defs: list[_Record]
   com_objects: list[ComObjectFingerprint]
   parameters: list[ParameterFingerprint]
-  activation: ActivationTable | None = None
+  activation: FingerprintActivation | None = None
   _sha256: str | None = PrivateAttr(default=None)
   _templates: dict[str, dict[str, tuple[str, ...]]] = PrivateAttr(default_factory=dict)
 
@@ -248,7 +290,19 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     "parameters": parameters,
     "parameter_series": parameter_series,
     **(
-      {"activation": ActivationTable.from_refs(app.activation).model_dump(mode="json")}
+      {
+        "activation": FingerprintActivation.from_refs(app.activation)
+        .model_copy(
+          update={
+            "definitions": {
+              name: ActivationTable.from_refs(refs)
+              for name, refs in sorted(app.activation_definitions.items())
+            },
+            "placements": app.activation_placements,
+          }
+        )
+        .model_dump(mode="json")
+      }
       if app.activation is not None
       else {}
     ),
@@ -390,7 +444,7 @@ def compare_builds(
 def _expand_fingerprint(data: Row) -> Fingerprint:
   metadata = data.copy()
   if (activation := metadata.get("activation")) is not None:
-    metadata["activation"] = ActivationTable.model_validate_json(json.dumps(activation))
+    metadata["activation"] = FingerprintActivation.model_validate_json(json.dumps(activation))
   modules = metadata.pop("module_defs")
   instances = metadata.pop("module_instances")
   enums = metadata.pop("enum_values")
