@@ -1,0 +1,16 @@
+verification: inferred
+blocks:
+  - id: ventilation
+    block: XFB-HvacUnit
+    channel: $ventilation-channel-1
+    when:
+      all:
+        - param: $ventilation-gate-1
+          in: [2, 3]
+        - param: $ventilation-gate-2
+          in: [1, 2, 3, 4, 5]
+    datapoints:
+      - com_object: $ventilation-object-1  # ETS uses the discrete fan-stage subtype for this ventilation level.
+        role: XDR-ActiveFanStage
+      - com_object: $ventilation-object-2  # ETS uses the discrete fan-stage subtype for this ventilation level.
+        role: XDR-FanStageCommand

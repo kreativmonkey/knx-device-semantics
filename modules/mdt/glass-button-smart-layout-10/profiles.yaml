@@ -1,0 +1,95 @@
+profiles:
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind from a button
+    scope:
+      module: mdt/glass-button-smart-layout-10
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-2_R-2
+        value: 2
+      - param: P-127_R-459
+        value: 1
+    provides: [blind-4]
+    verification: inferred
+  - id: colour
+    implements: button.colour
+    title: Send a light colour command
+    scope:
+      module: mdt/glass-button-smart-layout-10
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-2_R-2
+        value: 3
+      - param: P-20_R-42
+        value: 1
+      - param: P-21_R-47
+        value: 9
+      - param: P-38_R-82
+        value: 1
+    provides: [colour]
+    verification: inferred
+  - id: dimmer
+    implements: button.light-dimming
+    title: Switch and dim a light
+    scope:
+      module: mdt/glass-button-smart-layout-10
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-2_R-2
+        value: 1
+    provides: [dimmer-1]
+    verification: inferred
+  - id: preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope:
+      module: mdt/glass-button-smart-layout-10
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-2_R-2
+        value: 3
+      - param: P-20_R-42
+        value: 1
+      - param: P-21_R-47
+        value: 2
+    provides: [preset-1]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/glass-button-smart-layout-10
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-2_R-2
+        value: 3
+      - param: P-20_R-42
+        value: 1
+      - param: P-21_R-47
+        value: 4
+    provides: [scene]
+    verification: inferred
+  - id: switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope:
+      module: mdt/glass-button-smart-layout-10
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-2_R-2
+        value: 0
+    provides: [switch-1]
+    verification: inferred

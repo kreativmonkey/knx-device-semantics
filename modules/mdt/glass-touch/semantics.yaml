@@ -1,0 +1,54 @@
+verification: inferred
+blocks:
+  - id: ambient-colour-1
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $ambient-colour-gate-1
+          in: [3]
+        - param: $ambient-colour-gate-2
+          in: [1]
+        - param: $ambient-colour-gate-3
+          in: [3]
+    datapoints:
+      - com_object: $ambient-colour-object-1
+        role: XDR-LightColourCommand
+  - id: ambient-colour-2
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $ambient-colour-gate-1
+          in: [3]
+        - param: $ambient-colour-gate-2
+          in: [1]
+        - param: $ambient-colour-gate-3
+          in: [2]
+    datapoints:
+      - com_object: $ambient-colour-object-2
+        role: XDR-LightColourCommand
+  - id: ambient-colour-3
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $ambient-colour-gate-1
+          in: [3]
+        - param: $ambient-colour-gate-2
+          in: [1]
+        - param: $ambient-colour-gate-4
+          in: [3]
+    datapoints:
+      - com_object: $ambient-colour-object-3
+        role: XDR-LightColourStatus
+  - id: ambient-colour-4
+    block: XFB-ColourActuator
+    when:
+      all:
+        - param: $ambient-colour-gate-1
+          in: [3]
+        - param: $ambient-colour-gate-2
+          in: [1]
+        - param: $ambient-colour-gate-4
+          in: [2]
+    datapoints:
+      - com_object: $ambient-colour-object-4
+        role: XDR-LightColourStatus
