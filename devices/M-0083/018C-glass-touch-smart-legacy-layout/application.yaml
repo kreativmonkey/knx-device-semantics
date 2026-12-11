@@ -1,6 +1,95 @@
 manufacturer: M-0083
-application_number: "018C"
+application_number: 018C
 name: Glass touchscreen with temperature, legacy layout
 variant: glass-touch-smart-legacy-layout
 versions:
-  - "23"
+  - '23'
+family: glass-control
+derived_activation: true
+coverage:
+  '23':
+    switch-key: {open: Review the switch mode references for the supported key layouts.}
+    dim-key: {open: Review the short and long press references for dimming and on/off.}
+    blind-key: {open: Review the movement and step or stop references for the blind key.}
+    scene-key: {open: Review the scene reference and its encoding in the key layout.}
+    value-key: {open: Review the value types and distinct key mode references.}
+    status-led: {open: Review the indicator inputs and how the key layout associates them with keys.}
+    display-text: {open: Check for writable text inputs and distinguish status text from alarm text.}
+    display-alarm: {open: 'Review the message inputs, priority and the supported text or binary encoding.'}
+    room-temperature: {open: Check the hardware sensor option and its measured temperature output.}
+    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
+        control.}
+    proximity: {open: Check for an integrated sensor that can wake the display when someone
+        approaches.}
+    display-presence: {open: Check for an external presence input that controls the display state.}
+    day-night: {open: Review the day and night signal and its configurable polarity.}
+    brightness: {open: Distinguish brightness commands for the display or indicators from sensor
+        outputs.}
+    lock: covered
+includes:
+  - module: mdt/glass-control
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: 1..84
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-2, CH-5, CH-2, CH-2, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4,
+            CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4,
+        CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4,
+            CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4,
+        CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-5, CH-5, CH-5, CH-5, CH-5,
+            CH-5, CH-5, CH-5, CH-5, CH-5, CH-5, CH-5, CH-6, CH-6, CH-6]
+      object-1: [O-119_R-112, O-120_R-129, O-1039_R-20, O-158_R-262, O-159_R-279,
+            MD-2_M-2_MI-1_O-2-9_R-193, MD-2_M-2_MI-2_O-2-9_R-193, MD-2_M-2_MI-3_O-2-9_R-193,
+            MD-2_M-2_MI-4_O-2-9_R-193, MD-2_M-2_MI-5_O-2-9_R-193, MD-2_M-2_MI-6_O-2-9_R-193,
+            MD-2_M-2_MI-7_O-2-9_R-193, MD-2_M-2_MI-8_O-2-9_R-193, MD-2_M-6_MI-1_O-2-9_R-193,
+            MD-2_M-6_MI-2_O-2-9_R-193, MD-2_M-6_MI-3_O-2-9_R-193, MD-2_M-6_MI-4_O-2-9_R-193,
+            MD-2_M-6_MI-5_O-2-9_R-193, MD-2_M-6_MI-6_O-2-9_R-193, MD-2_M-6_MI-7_O-2-9_R-193,
+            MD-2_M-6_MI-8_O-2-9_R-193, MD-2_M-7_MI-1_O-2-9_R-193, MD-2_M-7_MI-2_O-2-9_R-193,
+            MD-2_M-7_MI-3_O-2-9_R-193, MD-2_M-7_MI-4_O-2-9_R-193, MD-2_M-7_MI-5_O-2-9_R-193,
+            MD-2_M-7_MI-6_O-2-9_R-193, MD-2_M-7_MI-7_O-2-9_R-193, MD-2_M-7_MI-8_O-2-9_R-193,
+            MD-2_M-8_MI-1_O-2-9_R-193, MD-2_M-8_MI-2_O-2-9_R-193, MD-2_M-8_MI-3_O-2-9_R-193,
+            MD-2_M-8_MI-4_O-2-9_R-193, MD-2_M-8_MI-5_O-2-9_R-193, MD-2_M-8_MI-6_O-2-9_R-193,
+            MD-2_M-8_MI-7_O-2-9_R-193, MD-2_M-8_MI-8_O-2-9_R-193, MD-2_M-9_MI-1_O-2-9_R-193,
+            MD-2_M-9_MI-2_O-2-9_R-193, MD-2_M-9_MI-3_O-2-9_R-193, MD-2_M-9_MI-4_O-2-9_R-193,
+            MD-2_M-9_MI-5_O-2-9_R-193, MD-2_M-9_MI-6_O-2-9_R-193, MD-2_M-9_MI-7_O-2-9_R-193,
+            MD-2_M-9_MI-8_O-2-9_R-193, MD-2_M-10_MI-1_O-2-9_R-193, MD-2_M-10_MI-2_O-2-9_R-193,
+            MD-2_M-10_MI-3_O-2-9_R-193, MD-2_M-10_MI-4_O-2-9_R-193, MD-2_M-10_MI-5_O-2-9_R-193,
+            MD-2_M-10_MI-6_O-2-9_R-193, MD-2_M-10_MI-7_O-2-9_R-193, MD-2_M-10_MI-8_O-2-9_R-193,
+            MD-2_M-11_MI-1_O-2-9_R-193, MD-2_M-11_MI-2_O-2-9_R-193, MD-2_M-11_MI-3_O-2-9_R-193,
+            MD-2_M-11_MI-4_O-2-9_R-193, MD-2_M-11_MI-5_O-2-9_R-193, MD-2_M-11_MI-6_O-2-9_R-193,
+            MD-2_M-11_MI-7_O-2-9_R-193, MD-2_M-11_MI-8_O-2-9_R-193, MD-2_M-12_MI-1_O-2-9_R-193,
+            MD-2_M-12_MI-2_O-2-9_R-193, MD-2_M-12_MI-3_O-2-9_R-193, MD-2_M-12_MI-4_O-2-9_R-193,
+            MD-2_M-12_MI-5_O-2-9_R-193, MD-2_M-12_MI-6_O-2-9_R-193, MD-2_M-12_MI-7_O-2-9_R-193,
+            MD-2_M-12_MI-8_O-2-9_R-193, MD-9_M-17_MI-1_O-2-5_R-35, MD-9_M-17_MI-2_O-2-5_R-35,
+            MD-9_M-17_MI-3_O-2-5_R-35, MD-9_M-17_MI-4_O-2-5_R-35, MD-9_M-17_MI-5_O-2-5_R-35,
+            MD-9_M-17_MI-6_O-2-5_R-35, MD-9_M-17_MI-7_O-2-5_R-35, MD-9_M-17_MI-8_O-2-5_R-35,
+            MD-9_M-17_MI-9_O-2-5_R-35, MD-9_M-17_MI-10_O-2-5_R-35, MD-9_M-17_MI-11_O-2-5_R-35,
+            MD-9_M-17_MI-12_O-2-5_R-35, MD-10_M-18_MI-1_O-2-9_R-193, MD-10_M-19_MI-1_O-2-9_R-193,
+            MD-11_M-20_MI-1_O-2-9_R-193]
+  - module: mdt/glass-control
+    alias: mdt/actuator-scene-2
+    blocks: [actuator-scene-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      object-1: O-16_R-58
+  - module: mdt/glass-control
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: 1..37
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-6_M-13_MI-1_O-2-9_R-89, MD-8_M-14_MI-1_O-2-8_R-59, MD-8_M-14_MI-1_O-2-8_R-73,
+            MD-8_M-14_MI-1_O-2-8_R-83, MD-8_M-14_MI-2_O-2-8_R-59, MD-8_M-14_MI-2_O-2-8_R-73,
+            MD-8_M-14_MI-2_O-2-8_R-83, MD-8_M-14_MI-3_O-2-8_R-59, MD-8_M-14_MI-3_O-2-8_R-73,
+            MD-8_M-14_MI-3_O-2-8_R-83, MD-8_M-14_MI-4_O-2-8_R-59, MD-8_M-14_MI-4_O-2-8_R-73,
+            MD-8_M-14_MI-4_O-2-8_R-83, MD-8_M-16_MI-1_O-2-8_R-59, MD-8_M-16_MI-1_O-2-8_R-73,
+            MD-8_M-16_MI-1_O-2-8_R-83, MD-8_M-16_MI-2_O-2-8_R-59, MD-8_M-16_MI-2_O-2-8_R-73,
+            MD-8_M-16_MI-2_O-2-8_R-83, MD-8_M-16_MI-3_O-2-8_R-59, MD-8_M-16_MI-3_O-2-8_R-73,
+            MD-8_M-16_MI-3_O-2-8_R-83, MD-8_M-16_MI-4_O-2-8_R-59, MD-8_M-16_MI-4_O-2-8_R-73,
+            MD-8_M-16_MI-4_O-2-8_R-83, MD-8_M-16_MI-5_O-2-8_R-59, MD-8_M-16_MI-5_O-2-8_R-73,
+            MD-8_M-16_MI-5_O-2-8_R-83, MD-8_M-16_MI-6_O-2-8_R-59, MD-8_M-16_MI-6_O-2-8_R-73,
+            MD-8_M-16_MI-6_O-2-8_R-83, MD-8_M-16_MI-7_O-2-8_R-59, MD-8_M-16_MI-7_O-2-8_R-73,
+            MD-8_M-16_MI-7_O-2-8_R-83, MD-8_M-16_MI-8_O-2-8_R-59, MD-8_M-16_MI-8_O-2-8_R-73,
+            MD-8_M-16_MI-8_O-2-8_R-83]

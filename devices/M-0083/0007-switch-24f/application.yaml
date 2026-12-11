@@ -1,65 +1,190 @@
 manufacturer: M-0083
-application_number: "0007"
+application_number: '0007'
 name: 24-output relay actuator
 variant: switch-24f
 versions:
-  - "23"
+  - '23'
+family: switch-actuator
+derived_activation: true
+coverage:
+  "23":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
 includes:
-  - module: mdt/switch
+  - module: mdt/switch-actuator
+    alias: mdt/relay
+    blocks: [relay]
     instances: "1..24"
-    addressing: module_def
-    module_def: $slot
+    addressing: name_template
     instance_bindings:
-      command: O-2-0_R-1
-      feedback: O-2-7_R-3
-      channel: CH-0
-      slot:
-        - MD-1_M-1_MI-1
-        - MD-1_M-4_MI-1
-        - MD-1_M-7_MI-1
-        - MD-1_M-10_MI-1
-        - MD-1_M-13_MI-1
-        - MD-1_M-16_MI-1
-        - MD-1_M-19_MI-1
-        - MD-1_M-22_MI-1
-        - MD-1_M-25_MI-1
-        - MD-1_M-28_MI-1
-        - MD-1_M-31_MI-1
-        - MD-1_M-34_MI-1
-        - MD-1_M-37_MI-1
-        - MD-1_M-40_MI-1
-        - MD-1_M-43_MI-1
-        - MD-1_M-46_MI-1
-        - MD-1_M-49_MI-1
-        - MD-1_M-52_MI-1
-        - MD-1_M-55_MI-1
-        - MD-1_M-58_MI-1
-        - MD-1_M-61_MI-1
-        - MD-1_M-64_MI-1
-        - MD-1_M-67_MI-1
-        - MD-1_M-70_MI-1
-      mode:
-        - P-6_R-6
-        - P-8_R-9
-        - P-10_R-12
-        - P-12_R-15
-        - P-14_R-18
-        - P-16_R-21
-        - P-18_R-24
-        - P-20_R-27
-        - P-22_R-30
-        - P-24_R-33
-        - P-26_R-36
-        - P-28_R-39
-        - P-978_R-42
-        - P-1055_R-45
-        - P-1132_R-48
-        - P-1209_R-51
-        - P-1286_R-54
-        - P-1288_R-57
-        - P-1396_R-60
-        - P-29_R-63
-        - P-1546_R-66
-        - P-1623_R-69
-        - P-1700_R-72
-        - P-1777_R-75
+      channel: [MD-1_M-1_MI-1_CH-0, MD-1_M-4_MI-1_CH-0, MD-1_M-7_MI-1_CH-0, MD-1_M-10_MI-1_CH-0,
+            MD-1_M-13_MI-1_CH-0, MD-1_M-16_MI-1_CH-0, MD-1_M-19_MI-1_CH-0, MD-1_M-22_MI-1_CH-0,
+            MD-1_M-25_MI-1_CH-0, MD-1_M-28_MI-1_CH-0, MD-1_M-31_MI-1_CH-0, MD-1_M-34_MI-1_CH-0,
+            MD-1_M-37_MI-1_CH-0, MD-1_M-40_MI-1_CH-0, MD-1_M-43_MI-1_CH-0, MD-1_M-46_MI-1_CH-0,
+            MD-1_M-49_MI-1_CH-0, MD-1_M-52_MI-1_CH-0, MD-1_M-55_MI-1_CH-0, MD-1_M-58_MI-1_CH-0,
+            MD-1_M-61_MI-1_CH-0, MD-1_M-64_MI-1_CH-0, MD-1_M-67_MI-1_CH-0, MD-1_M-70_MI-1_CH-0]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-1, MD-1_M-4_MI-1_O-2-0_R-1, MD-1_M-7_MI-1_O-2-0_R-1,
+            MD-1_M-10_MI-1_O-2-0_R-1, MD-1_M-13_MI-1_O-2-0_R-1, MD-1_M-16_MI-1_O-2-0_R-1,
+            MD-1_M-19_MI-1_O-2-0_R-1, MD-1_M-22_MI-1_O-2-0_R-1, MD-1_M-25_MI-1_O-2-0_R-1,
+            MD-1_M-28_MI-1_O-2-0_R-1, MD-1_M-31_MI-1_O-2-0_R-1, MD-1_M-34_MI-1_O-2-0_R-1,
+            MD-1_M-37_MI-1_O-2-0_R-1, MD-1_M-40_MI-1_O-2-0_R-1, MD-1_M-43_MI-1_O-2-0_R-1,
+            MD-1_M-46_MI-1_O-2-0_R-1, MD-1_M-49_MI-1_O-2-0_R-1, MD-1_M-52_MI-1_O-2-0_R-1,
+            MD-1_M-55_MI-1_O-2-0_R-1, MD-1_M-58_MI-1_O-2-0_R-1, MD-1_M-61_MI-1_O-2-0_R-1,
+            MD-1_M-64_MI-1_O-2-0_R-1, MD-1_M-67_MI-1_O-2-0_R-1, MD-1_M-70_MI-1_O-2-0_R-1]
+      object-2: [MD-1_M-1_MI-1_O-2-7_R-3, MD-1_M-4_MI-1_O-2-7_R-3, MD-1_M-7_MI-1_O-2-7_R-3,
+            MD-1_M-10_MI-1_O-2-7_R-3, MD-1_M-13_MI-1_O-2-7_R-3, MD-1_M-16_MI-1_O-2-7_R-3,
+            MD-1_M-19_MI-1_O-2-7_R-3, MD-1_M-22_MI-1_O-2-7_R-3, MD-1_M-25_MI-1_O-2-7_R-3,
+            MD-1_M-28_MI-1_O-2-7_R-3, MD-1_M-31_MI-1_O-2-7_R-3, MD-1_M-34_MI-1_O-2-7_R-3,
+            MD-1_M-37_MI-1_O-2-7_R-3, MD-1_M-40_MI-1_O-2-7_R-3, MD-1_M-43_MI-1_O-2-7_R-3,
+            MD-1_M-46_MI-1_O-2-7_R-3, MD-1_M-49_MI-1_O-2-7_R-3, MD-1_M-52_MI-1_O-2-7_R-3,
+            MD-1_M-55_MI-1_O-2-7_R-3, MD-1_M-58_MI-1_O-2-7_R-3, MD-1_M-61_MI-1_O-2-7_R-3,
+            MD-1_M-64_MI-1_O-2-7_R-3, MD-1_M-67_MI-1_O-2-7_R-3, MD-1_M-70_MI-1_O-2-7_R-3]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-289_R-1
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-290_R-58
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..72"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-1_M-1_MI-1_CH-0, MD-2_M-2_MI-1_CH-1, MD-3_M-3_MI-1_CH-2, MD-1_M-4_MI-1_CH-0,
+            MD-2_M-5_MI-1_CH-1, MD-3_M-6_MI-1_CH-2, MD-1_M-7_MI-1_CH-0, MD-2_M-8_MI-1_CH-1,
+            MD-3_M-9_MI-1_CH-2, MD-1_M-10_MI-1_CH-0, MD-2_M-11_MI-1_CH-1, MD-3_M-12_MI-1_CH-2,
+            MD-1_M-13_MI-1_CH-0, MD-2_M-14_MI-1_CH-1, MD-3_M-15_MI-1_CH-2, MD-1_M-16_MI-1_CH-0,
+            MD-2_M-17_MI-1_CH-1, MD-3_M-18_MI-1_CH-2, MD-1_M-19_MI-1_CH-0, MD-2_M-20_MI-1_CH-1,
+            MD-3_M-21_MI-1_CH-2, MD-1_M-22_MI-1_CH-0, MD-2_M-23_MI-1_CH-1, MD-3_M-24_MI-1_CH-2,
+            MD-1_M-25_MI-1_CH-0, MD-2_M-26_MI-1_CH-1, MD-3_M-27_MI-1_CH-2, MD-1_M-28_MI-1_CH-0,
+            MD-2_M-29_MI-1_CH-1, MD-3_M-30_MI-1_CH-2, MD-1_M-31_MI-1_CH-0, MD-2_M-32_MI-1_CH-1,
+            MD-3_M-33_MI-1_CH-2, MD-1_M-34_MI-1_CH-0, MD-2_M-35_MI-1_CH-1, MD-3_M-36_MI-1_CH-2,
+            MD-1_M-37_MI-1_CH-0, MD-2_M-38_MI-1_CH-1, MD-3_M-39_MI-1_CH-2, MD-1_M-40_MI-1_CH-0,
+            MD-2_M-41_MI-1_CH-1, MD-3_M-42_MI-1_CH-2, MD-1_M-43_MI-1_CH-0, MD-2_M-44_MI-1_CH-1,
+            MD-3_M-45_MI-1_CH-2, MD-1_M-46_MI-1_CH-0, MD-2_M-47_MI-1_CH-1, MD-3_M-48_MI-1_CH-2,
+            MD-1_M-49_MI-1_CH-0, MD-2_M-50_MI-1_CH-1, MD-3_M-51_MI-1_CH-2, MD-1_M-52_MI-1_CH-0,
+            MD-2_M-53_MI-1_CH-1, MD-3_M-54_MI-1_CH-2, MD-1_M-55_MI-1_CH-0, MD-2_M-56_MI-1_CH-1,
+            MD-3_M-57_MI-1_CH-2, MD-1_M-58_MI-1_CH-0, MD-2_M-59_MI-1_CH-1, MD-3_M-60_MI-1_CH-2,
+            MD-1_M-61_MI-1_CH-0, MD-2_M-62_MI-1_CH-1, MD-3_M-63_MI-1_CH-2, MD-1_M-64_MI-1_CH-0,
+            MD-2_M-65_MI-1_CH-1, MD-3_M-66_MI-1_CH-2, MD-1_M-67_MI-1_CH-0, MD-2_M-68_MI-1_CH-1,
+            MD-3_M-69_MI-1_CH-2, MD-1_M-70_MI-1_CH-0, MD-2_M-71_MI-1_CH-1, MD-3_M-72_MI-1_CH-2]
+      object-1: [MD-1_M-1_MI-1_O-2-4_R-2, MD-2_M-2_MI-1_O-2-4_R-2, MD-3_M-3_MI-1_O-2-5_R-2,
+            MD-1_M-4_MI-1_O-2-4_R-2, MD-2_M-5_MI-1_O-2-4_R-2, MD-3_M-6_MI-1_O-2-5_R-2,
+            MD-1_M-7_MI-1_O-2-4_R-2, MD-2_M-8_MI-1_O-2-4_R-2, MD-3_M-9_MI-1_O-2-5_R-2,
+            MD-1_M-10_MI-1_O-2-4_R-2, MD-2_M-11_MI-1_O-2-4_R-2, MD-3_M-12_MI-1_O-2-5_R-2,
+            MD-1_M-13_MI-1_O-2-4_R-2, MD-2_M-14_MI-1_O-2-4_R-2, MD-3_M-15_MI-1_O-2-5_R-2,
+            MD-1_M-16_MI-1_O-2-4_R-2, MD-2_M-17_MI-1_O-2-4_R-2, MD-3_M-18_MI-1_O-2-5_R-2,
+            MD-1_M-19_MI-1_O-2-4_R-2, MD-2_M-20_MI-1_O-2-4_R-2, MD-3_M-21_MI-1_O-2-5_R-2,
+            MD-1_M-22_MI-1_O-2-4_R-2, MD-2_M-23_MI-1_O-2-4_R-2, MD-3_M-24_MI-1_O-2-5_R-2,
+            MD-1_M-25_MI-1_O-2-4_R-2, MD-2_M-26_MI-1_O-2-4_R-2, MD-3_M-27_MI-1_O-2-5_R-2,
+            MD-1_M-28_MI-1_O-2-4_R-2, MD-2_M-29_MI-1_O-2-4_R-2, MD-3_M-30_MI-1_O-2-5_R-2,
+            MD-1_M-31_MI-1_O-2-4_R-2, MD-2_M-32_MI-1_O-2-4_R-2, MD-3_M-33_MI-1_O-2-5_R-2,
+            MD-1_M-34_MI-1_O-2-4_R-2, MD-2_M-35_MI-1_O-2-4_R-2, MD-3_M-36_MI-1_O-2-5_R-2,
+            MD-1_M-37_MI-1_O-2-4_R-2, MD-2_M-38_MI-1_O-2-4_R-2, MD-3_M-39_MI-1_O-2-5_R-2,
+            MD-1_M-40_MI-1_O-2-4_R-2, MD-2_M-41_MI-1_O-2-4_R-2, MD-3_M-42_MI-1_O-2-5_R-2,
+            MD-1_M-43_MI-1_O-2-4_R-2, MD-2_M-44_MI-1_O-2-4_R-2, MD-3_M-45_MI-1_O-2-5_R-2,
+            MD-1_M-46_MI-1_O-2-4_R-2, MD-2_M-47_MI-1_O-2-4_R-2, MD-3_M-48_MI-1_O-2-5_R-2,
+            MD-1_M-49_MI-1_O-2-4_R-2, MD-2_M-50_MI-1_O-2-4_R-2, MD-3_M-51_MI-1_O-2-5_R-2,
+            MD-1_M-52_MI-1_O-2-4_R-2, MD-2_M-53_MI-1_O-2-4_R-2, MD-3_M-54_MI-1_O-2-5_R-2,
+            MD-1_M-55_MI-1_O-2-4_R-2, MD-2_M-56_MI-1_O-2-4_R-2, MD-3_M-57_MI-1_O-2-5_R-2,
+            MD-1_M-58_MI-1_O-2-4_R-2, MD-2_M-59_MI-1_O-2-4_R-2, MD-3_M-60_MI-1_O-2-5_R-2,
+            MD-1_M-61_MI-1_O-2-4_R-2, MD-2_M-62_MI-1_O-2-4_R-2, MD-3_M-63_MI-1_O-2-5_R-2,
+            MD-1_M-64_MI-1_O-2-4_R-2, MD-2_M-65_MI-1_O-2-4_R-2, MD-3_M-66_MI-1_O-2-5_R-2,
+            MD-1_M-67_MI-1_O-2-4_R-2, MD-2_M-68_MI-1_O-2-4_R-2, MD-3_M-69_MI-1_O-2-5_R-2,
+            MD-1_M-70_MI-1_O-2-4_R-2, MD-2_M-71_MI-1_O-2-4_R-2, MD-3_M-72_MI-1_O-2-5_R-2]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..96"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-1_M-1_MI-1_CH-0, MD-1_M-1_MI-1_CH-0, MD-2_M-2_MI-1_CH-1, MD-2_M-2_MI-1_CH-1,
+            MD-1_M-4_MI-1_CH-0, MD-1_M-4_MI-1_CH-0, MD-2_M-5_MI-1_CH-1, MD-2_M-5_MI-1_CH-1,
+            MD-1_M-7_MI-1_CH-0, MD-1_M-7_MI-1_CH-0, MD-2_M-8_MI-1_CH-1, MD-2_M-8_MI-1_CH-1,
+            MD-1_M-10_MI-1_CH-0, MD-1_M-10_MI-1_CH-0, MD-2_M-11_MI-1_CH-1, MD-2_M-11_MI-1_CH-1,
+            MD-1_M-13_MI-1_CH-0, MD-1_M-13_MI-1_CH-0, MD-2_M-14_MI-1_CH-1, MD-2_M-14_MI-1_CH-1,
+            MD-1_M-16_MI-1_CH-0, MD-1_M-16_MI-1_CH-0, MD-2_M-17_MI-1_CH-1, MD-2_M-17_MI-1_CH-1,
+            MD-1_M-19_MI-1_CH-0, MD-1_M-19_MI-1_CH-0, MD-2_M-20_MI-1_CH-1, MD-2_M-20_MI-1_CH-1,
+            MD-1_M-22_MI-1_CH-0, MD-1_M-22_MI-1_CH-0, MD-2_M-23_MI-1_CH-1, MD-2_M-23_MI-1_CH-1,
+            MD-1_M-25_MI-1_CH-0, MD-1_M-25_MI-1_CH-0, MD-2_M-26_MI-1_CH-1, MD-2_M-26_MI-1_CH-1,
+            MD-1_M-28_MI-1_CH-0, MD-1_M-28_MI-1_CH-0, MD-2_M-29_MI-1_CH-1, MD-2_M-29_MI-1_CH-1,
+            MD-1_M-31_MI-1_CH-0, MD-1_M-31_MI-1_CH-0, MD-2_M-32_MI-1_CH-1, MD-2_M-32_MI-1_CH-1,
+            MD-1_M-34_MI-1_CH-0, MD-1_M-34_MI-1_CH-0, MD-2_M-35_MI-1_CH-1, MD-2_M-35_MI-1_CH-1,
+            MD-1_M-37_MI-1_CH-0, MD-1_M-37_MI-1_CH-0, MD-2_M-38_MI-1_CH-1, MD-2_M-38_MI-1_CH-1,
+            MD-1_M-40_MI-1_CH-0, MD-1_M-40_MI-1_CH-0, MD-2_M-41_MI-1_CH-1, MD-2_M-41_MI-1_CH-1,
+            MD-1_M-43_MI-1_CH-0, MD-1_M-43_MI-1_CH-0, MD-2_M-44_MI-1_CH-1, MD-2_M-44_MI-1_CH-1,
+            MD-1_M-46_MI-1_CH-0, MD-1_M-46_MI-1_CH-0, MD-2_M-47_MI-1_CH-1, MD-2_M-47_MI-1_CH-1,
+            MD-1_M-49_MI-1_CH-0, MD-1_M-49_MI-1_CH-0, MD-2_M-50_MI-1_CH-1, MD-2_M-50_MI-1_CH-1,
+            MD-1_M-52_MI-1_CH-0, MD-1_M-52_MI-1_CH-0, MD-2_M-53_MI-1_CH-1, MD-2_M-53_MI-1_CH-1,
+            MD-1_M-55_MI-1_CH-0, MD-1_M-55_MI-1_CH-0, MD-2_M-56_MI-1_CH-1, MD-2_M-56_MI-1_CH-1,
+            MD-1_M-58_MI-1_CH-0, MD-1_M-58_MI-1_CH-0, MD-2_M-59_MI-1_CH-1, MD-2_M-59_MI-1_CH-1,
+            MD-1_M-61_MI-1_CH-0, MD-1_M-61_MI-1_CH-0, MD-2_M-62_MI-1_CH-1, MD-2_M-62_MI-1_CH-1,
+            MD-1_M-64_MI-1_CH-0, MD-1_M-64_MI-1_CH-0, MD-2_M-65_MI-1_CH-1, MD-2_M-65_MI-1_CH-1,
+            MD-1_M-67_MI-1_CH-0, MD-1_M-67_MI-1_CH-0, MD-2_M-68_MI-1_CH-1, MD-2_M-68_MI-1_CH-1,
+            MD-1_M-70_MI-1_CH-0, MD-1_M-70_MI-1_CH-0, MD-2_M-71_MI-1_CH-1, MD-2_M-71_MI-1_CH-1]
+      object-1: [MD-1_M-1_MI-1_O-2-6_R-8, MD-1_M-1_MI-1_O-2-6_R-9, MD-2_M-2_MI-1_O-2-6_R-8,
+            MD-2_M-2_MI-1_O-2-6_R-9, MD-1_M-4_MI-1_O-2-6_R-8, MD-1_M-4_MI-1_O-2-6_R-9,
+            MD-2_M-5_MI-1_O-2-6_R-8, MD-2_M-5_MI-1_O-2-6_R-9, MD-1_M-7_MI-1_O-2-6_R-8,
+            MD-1_M-7_MI-1_O-2-6_R-9, MD-2_M-8_MI-1_O-2-6_R-8, MD-2_M-8_MI-1_O-2-6_R-9,
+            MD-1_M-10_MI-1_O-2-6_R-8, MD-1_M-10_MI-1_O-2-6_R-9, MD-2_M-11_MI-1_O-2-6_R-8,
+            MD-2_M-11_MI-1_O-2-6_R-9, MD-1_M-13_MI-1_O-2-6_R-8, MD-1_M-13_MI-1_O-2-6_R-9,
+            MD-2_M-14_MI-1_O-2-6_R-8, MD-2_M-14_MI-1_O-2-6_R-9, MD-1_M-16_MI-1_O-2-6_R-8,
+            MD-1_M-16_MI-1_O-2-6_R-9, MD-2_M-17_MI-1_O-2-6_R-8, MD-2_M-17_MI-1_O-2-6_R-9,
+            MD-1_M-19_MI-1_O-2-6_R-8, MD-1_M-19_MI-1_O-2-6_R-9, MD-2_M-20_MI-1_O-2-6_R-8,
+            MD-2_M-20_MI-1_O-2-6_R-9, MD-1_M-22_MI-1_O-2-6_R-8, MD-1_M-22_MI-1_O-2-6_R-9,
+            MD-2_M-23_MI-1_O-2-6_R-8, MD-2_M-23_MI-1_O-2-6_R-9, MD-1_M-25_MI-1_O-2-6_R-8,
+            MD-1_M-25_MI-1_O-2-6_R-9, MD-2_M-26_MI-1_O-2-6_R-8, MD-2_M-26_MI-1_O-2-6_R-9,
+            MD-1_M-28_MI-1_O-2-6_R-8, MD-1_M-28_MI-1_O-2-6_R-9, MD-2_M-29_MI-1_O-2-6_R-8,
+            MD-2_M-29_MI-1_O-2-6_R-9, MD-1_M-31_MI-1_O-2-6_R-8, MD-1_M-31_MI-1_O-2-6_R-9,
+            MD-2_M-32_MI-1_O-2-6_R-8, MD-2_M-32_MI-1_O-2-6_R-9, MD-1_M-34_MI-1_O-2-6_R-8,
+            MD-1_M-34_MI-1_O-2-6_R-9, MD-2_M-35_MI-1_O-2-6_R-8, MD-2_M-35_MI-1_O-2-6_R-9,
+            MD-1_M-37_MI-1_O-2-6_R-8, MD-1_M-37_MI-1_O-2-6_R-9, MD-2_M-38_MI-1_O-2-6_R-8,
+            MD-2_M-38_MI-1_O-2-6_R-9, MD-1_M-40_MI-1_O-2-6_R-8, MD-1_M-40_MI-1_O-2-6_R-9,
+            MD-2_M-41_MI-1_O-2-6_R-8, MD-2_M-41_MI-1_O-2-6_R-9, MD-1_M-43_MI-1_O-2-6_R-8,
+            MD-1_M-43_MI-1_O-2-6_R-9, MD-2_M-44_MI-1_O-2-6_R-8, MD-2_M-44_MI-1_O-2-6_R-9,
+            MD-1_M-46_MI-1_O-2-6_R-8, MD-1_M-46_MI-1_O-2-6_R-9, MD-2_M-47_MI-1_O-2-6_R-8,
+            MD-2_M-47_MI-1_O-2-6_R-9, MD-1_M-49_MI-1_O-2-6_R-8, MD-1_M-49_MI-1_O-2-6_R-9,
+            MD-2_M-50_MI-1_O-2-6_R-8, MD-2_M-50_MI-1_O-2-6_R-9, MD-1_M-52_MI-1_O-2-6_R-8,
+            MD-1_M-52_MI-1_O-2-6_R-9, MD-2_M-53_MI-1_O-2-6_R-8, MD-2_M-53_MI-1_O-2-6_R-9,
+            MD-1_M-55_MI-1_O-2-6_R-8, MD-1_M-55_MI-1_O-2-6_R-9, MD-2_M-56_MI-1_O-2-6_R-8,
+            MD-2_M-56_MI-1_O-2-6_R-9, MD-1_M-58_MI-1_O-2-6_R-8, MD-1_M-58_MI-1_O-2-6_R-9,
+            MD-2_M-59_MI-1_O-2-6_R-8, MD-2_M-59_MI-1_O-2-6_R-9, MD-1_M-61_MI-1_O-2-6_R-8,
+            MD-1_M-61_MI-1_O-2-6_R-9, MD-2_M-62_MI-1_O-2-6_R-8, MD-2_M-62_MI-1_O-2-6_R-9,
+            MD-1_M-64_MI-1_O-2-6_R-8, MD-1_M-64_MI-1_O-2-6_R-9, MD-2_M-65_MI-1_O-2-6_R-8,
+            MD-2_M-65_MI-1_O-2-6_R-9, MD-1_M-67_MI-1_O-2-6_R-8, MD-1_M-67_MI-1_O-2-6_R-9,
+            MD-2_M-68_MI-1_O-2-6_R-8, MD-2_M-68_MI-1_O-2-6_R-9, MD-1_M-70_MI-1_O-2-6_R-8,
+            MD-1_M-70_MI-1_O-2-6_R-9, MD-2_M-71_MI-1_O-2-6_R-8, MD-2_M-71_MI-1_O-2-6_R-9]
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-2_M-2_MI-1_CH-1, MD-2_M-5_MI-1_CH-1, MD-2_M-8_MI-1_CH-1, MD-2_M-11_MI-1_CH-1,
+            MD-2_M-14_MI-1_CH-1, MD-2_M-17_MI-1_CH-1, MD-2_M-20_MI-1_CH-1, MD-2_M-23_MI-1_CH-1,
+            MD-2_M-26_MI-1_CH-1, MD-2_M-29_MI-1_CH-1, MD-2_M-32_MI-1_CH-1, MD-2_M-35_MI-1_CH-1,
+            MD-2_M-38_MI-1_CH-1, MD-2_M-41_MI-1_CH-1, MD-2_M-44_MI-1_CH-1, MD-2_M-47_MI-1_CH-1,
+            MD-2_M-50_MI-1_CH-1, MD-2_M-53_MI-1_CH-1, MD-2_M-56_MI-1_CH-1, MD-2_M-59_MI-1_CH-1,
+            MD-2_M-62_MI-1_CH-1, MD-2_M-65_MI-1_CH-1, MD-2_M-68_MI-1_CH-1, MD-2_M-71_MI-1_CH-1]
+      object-1: [MD-2_M-2_MI-1_O-2-1_R-1, MD-2_M-5_MI-1_O-2-1_R-1, MD-2_M-8_MI-1_O-2-1_R-1,
+            MD-2_M-11_MI-1_O-2-1_R-1, MD-2_M-14_MI-1_O-2-1_R-1, MD-2_M-17_MI-1_O-2-1_R-1,
+            MD-2_M-20_MI-1_O-2-1_R-1, MD-2_M-23_MI-1_O-2-1_R-1, MD-2_M-26_MI-1_O-2-1_R-1,
+            MD-2_M-29_MI-1_O-2-1_R-1, MD-2_M-32_MI-1_O-2-1_R-1, MD-2_M-35_MI-1_O-2-1_R-1,
+            MD-2_M-38_MI-1_O-2-1_R-1, MD-2_M-41_MI-1_O-2-1_R-1, MD-2_M-44_MI-1_O-2-1_R-1,
+            MD-2_M-47_MI-1_O-2-1_R-1, MD-2_M-50_MI-1_O-2-1_R-1, MD-2_M-53_MI-1_O-2-1_R-1,
+            MD-2_M-56_MI-1_O-2-1_R-1, MD-2_M-59_MI-1_O-2-1_R-1, MD-2_M-62_MI-1_O-2-1_R-1,
+            MD-2_M-65_MI-1_O-2-1_R-1, MD-2_M-68_MI-1_O-2-1_R-1, MD-2_M-71_MI-1_O-2-1_R-1]

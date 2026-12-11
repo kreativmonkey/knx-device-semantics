@@ -1,1 +1,3690 @@
-profiles: []
+profiles:
+  - id: glass-touch-layout-2-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor, instance: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-119_R-4352, value: 1}
+      - {param: P-327_R-4358, value: 1}
+    provides: [mdt/indoor-climate-sensor#2/indoor-climate-sensor]
+    verification: inferred
+  - id: glass-touch-layout-3-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor-2, instance: 3}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-129_R-4384, value: 255}
+      - {param: P-333_R-4390, value: 1}
+    provides: [mdt/indoor-climate-sensor-2#3/indoor-climate-sensor-2]
+    verification: inferred
+  - id: glass-touch-layout-7-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-1_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-1_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#1/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#1/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-1_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-1_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#1/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-1-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-1_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-1_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#1/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-1_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#1/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-1_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-1_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#1/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 3}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-2_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#3/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 3}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-2_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#3/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 2}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#2/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-2_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-2_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#5/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-2-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 2}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-2_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-2_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#2/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 3}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-2_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#3/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-2_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-2_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#5/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-3-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-3_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#5/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-3-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-3_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#5/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-3-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 3}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#3/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-3_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-3_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#9/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-3-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 3}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-3_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-3_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#3/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-3_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#5/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-3_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-3_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#9/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-4-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 7}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-4_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#7/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-4-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 7}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-4_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#7/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-4-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 4}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#4/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-4_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-4_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#13/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-4-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 4}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-4_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-4_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#4/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 7}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-4_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#7/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-4_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-4_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#13/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-5-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-5_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#9/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-5-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-5_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#9/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-5-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#5/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-5-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-5_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-5_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#17/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-5-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 5}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-5_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-5_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#5/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-5-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-5_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#9/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-5-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-5_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-5_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#17/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-6-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 11}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-6_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#11/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-6-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 11}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-6_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#11/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-6-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 6}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#6/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-6-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-6_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-6_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#21/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-6-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 6}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-6_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-6_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#6/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-6-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 11}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-6_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#11/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-6-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-6_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-6_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#21/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-7-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-7_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#13/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-7-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-7_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#13/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-7-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 7}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#7/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-7-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-7_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-7_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#25/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-7-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 7}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-7_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-7_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#7/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-7-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-7_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#13/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-7-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-7_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-7_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#25/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-8-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 15}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 3}
+      - {param: MD-2_M-2_MI-8_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#15/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-8-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 15}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 11}
+      - {param: MD-2_M-2_MI-8_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#15/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-8-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 8}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#8/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-8-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 4}
+      - {param: MD-2_M-2_MI-8_UP-127_R-208, value: 4}
+      - {param: MD-2_M-2_MI-8_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#29/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-8-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 8}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 50}
+      - {param: MD-2_M-2_MI-8_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-2_MI-8_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#8/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 15}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 10}
+      - {param: MD-2_M-2_MI-8_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#15/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-8-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-310, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-2_MI-8_P-107_R-5, value: 1}
+      - {param: MD-2_M-2_MI-8_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#29/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-1_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#17/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-1_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#17/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#9/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 33}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-1_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-1_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#33/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 9}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-1_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-1_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#9/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-1_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#17/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 33}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-1_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-1_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#33/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 19}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-2_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#19/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 19}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-2_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#19/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 10}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#10/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 37}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-2_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-2_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#37/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 10}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-2_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-2_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#10/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 19}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-2_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#19/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 37}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-2_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-2_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#37/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-3_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#21/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-3_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#21/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 11}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#11/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 41}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-3_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-3_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#41/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 11}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-3_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-3_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#11/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-3_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#21/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 41}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-3_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-3_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#41/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 23}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-4_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#23/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 23}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-4_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#23/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 12}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#12/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 45}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-4_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-4_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#45/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 12}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-4_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-4_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#12/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 23}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-4_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#23/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 45}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-4_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-4_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#45/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-5_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#25/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-5_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#25/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#13/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 49}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-5_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-5_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#49/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 13}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-5_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-5_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#13/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-5_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#25/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-5-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 49}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-5_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-5_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#49/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 27}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-6_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#27/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 27}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-6_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#27/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 14}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#14/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 53}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-6_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-6_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#53/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 14}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-6_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-6_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#14/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 27}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-6_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#27/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-6-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 53}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-6_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-6_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#53/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-7_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#29/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-7_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#29/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 15}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#15/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 57}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-7_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-7_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#57/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 15}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-7_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-7_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#15/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-7_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#29/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-7-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 57}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-7_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-7_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#57/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 31}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 3}
+      - {param: MD-2_M-6_MI-8_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#31/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 31}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 11}
+      - {param: MD-2_M-6_MI-8_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#31/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 16}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#16/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 61}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 4}
+      - {param: MD-2_M-6_MI-8_UP-127_R-208, value: 4}
+      - {param: MD-2_M-6_MI-8_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#61/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 16}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 50}
+      - {param: MD-2_M-6_MI-8_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-6_MI-8_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#16/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 31}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 10}
+      - {param: MD-2_M-6_MI-8_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#31/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-2-8-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 61}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-312, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-6_MI-8_P-107_R-5, value: 1}
+      - {param: MD-2_M-6_MI-8_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#61/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 33}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-1_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#33/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 33}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-1_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#33/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#17/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 65}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-1_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-1_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#65/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 17}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-1_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-1_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#17/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 33}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-1_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#33/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 65}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-1_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-1_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#65/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 35}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-2_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#35/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 35}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-2_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#35/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 18}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#18/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 69}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-2_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-2_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#69/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 18}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-2_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-2_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#18/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 35}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-2_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#35/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 69}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-2_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-2_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#69/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 37}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-3_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#37/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 37}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-3_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#37/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 19}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#19/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 73}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-3_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-3_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#73/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 19}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-3_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-3_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#19/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 37}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-3_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#37/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 73}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-3_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-3_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#73/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 39}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-4_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#39/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 39}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-4_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#39/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 20}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#20/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 77}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-4_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-4_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#77/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 20}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-4_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-4_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#20/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 39}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-4_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#39/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 77}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-4_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-4_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#77/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 41}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-5_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#41/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 41}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-5_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#41/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#21/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 81}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-5_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-5_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#81/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 21}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-5_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-5_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#21/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 41}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-5_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#41/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-5-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 81}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-5_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-5_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#81/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 43}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-6_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#43/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 43}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-6_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#43/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 22}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#22/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 85}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-6_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-6_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#85/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 22}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-6_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-6_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#22/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 43}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-6_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#43/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-6-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 85}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-6_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-6_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#85/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 45}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-7_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#45/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 45}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-7_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#45/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 23}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#23/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 89}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-7_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-7_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#89/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 23}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-7_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-7_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#23/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 45}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-7_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#45/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-7-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 89}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-7_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-7_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#89/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 47}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 3}
+      - {param: MD-2_M-7_MI-8_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#47/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 47}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 11}
+      - {param: MD-2_M-7_MI-8_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#47/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 24}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#24/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 93}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 4}
+      - {param: MD-2_M-7_MI-8_UP-127_R-208, value: 4}
+      - {param: MD-2_M-7_MI-8_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#93/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 24}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 50}
+      - {param: MD-2_M-7_MI-8_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-7_MI-8_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#24/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 47}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 10}
+      - {param: MD-2_M-7_MI-8_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#47/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-3-8-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 93}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-314, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-7_MI-8_P-107_R-5, value: 1}
+      - {param: MD-2_M-7_MI-8_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#93/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 49}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-1_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#49/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 49}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-1_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#49/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#25/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 97}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-1_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-1_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#97/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 25}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-1_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-1_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#25/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 49}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-1_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#49/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 97}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-1_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-1_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#97/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 51}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-2_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#51/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 51}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-2_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#51/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 26}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#26/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 101}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-2_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-2_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#101/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 26}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-2_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-2_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#26/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 51}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-2_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#51/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 101}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-2_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-2_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#101/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 53}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-3_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#53/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 53}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-3_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#53/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 27}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#27/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 105}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-3_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-3_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#105/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 27}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-3_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-3_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#27/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 53}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-3_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#53/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 105}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-3_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-3_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#105/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 55}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-4_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#55/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 55}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-4_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#55/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 28}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#28/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 109}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-4_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-4_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#109/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 28}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-4_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-4_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#28/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 55}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-4_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#55/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 109}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-4_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-4_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#109/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 57}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-5_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#57/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 57}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-5_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#57/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#29/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 113}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-5_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-5_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#113/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 29}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-5_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-5_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#29/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 57}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-5_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#57/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-5-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 113}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-5_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-5_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#113/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 59}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-6_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#59/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 59}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-6_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#59/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 30}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#30/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 117}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-6_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-6_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#117/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 30}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-6_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-6_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#30/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 59}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-6_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#59/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-6-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 117}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-6_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-6_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#117/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 61}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-7_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#61/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 61}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-7_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#61/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 31}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#31/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 121}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-7_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-7_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#121/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 31}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-7_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-7_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#31/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 61}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-7_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#61/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-7-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 121}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-7_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-7_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#121/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 63}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 3}
+      - {param: MD-2_M-8_MI-8_UP-254_R-112, value: 1}
+    provides: [mdt/blind-key#63/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-3, instance: 63}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 11}
+      - {param: MD-2_M-8_MI-8_UP-407_R-1295, value: 23}
+    provides: [mdt/colour-control-sensor-3#63/colour-control-sensor-3]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-5, instance: 32}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 2}
+    provides: [mdt/dim-key-5#32/dim-key-5]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 125}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 4}
+      - {param: MD-2_M-8_MI-8_UP-127_R-208, value: 4}
+      - {param: MD-2_M-8_MI-8_P-129_R-211, value: 3}
+    provides: [mdt/preset-value-sender#125/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 32}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 50}
+      - {param: MD-2_M-8_MI-8_UP-420_R-2145, value: 1}
+      - {param: MD-2_M-8_MI-8_UP-422_R-2146, value: 0}
+    provides: [mdt/raw-button-input#32/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 63}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 10}
+      - {param: MD-2_M-8_MI-8_UP-406_R-1235, value: 0}
+    provides: [mdt/scene-sender#63/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-7-set-4-8-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 125}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-5_R-316, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-2_M-8_MI-8_P-107_R-5, value: 1}
+      - {param: MD-2_M-8_MI-8_UP-110_R-6, value: 1}
+    provides: [mdt/switch-key#125/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-8-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 4}
+      - {param: MD-6_M-13_MI-1_P-129_R-6, value: 9}
+    provides: [mdt/colour-control-sensor-2#1/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-touch-layout-8-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 4}
+      - {param: MD-6_M-13_MI-1_P-129_R-6, value: 3}
+    provides: [mdt/preset-value-sender-2#1/preset-value-sender-2]
+    verification: inferred
+  - id: glass-touch-layout-8-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 10}
+    provides: [mdt/scene-sender-2#1/scene-sender-2]
+    verification: inferred
+  - id: glass-touch-layout-8-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 1}
+    provides: [mdt/switch-key-5#1/switch-key-5]
+    verification: inferred
+  - id: glass-touch-layout-9-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 65}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-565_R-4323, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-8_M-14_MI-1_P-2_R-3, value: 2}
+      - {param: MD-8_M-14_MI-1_P-140_R-199, value: 1}
+      - {param: MD-8_M-14_MI-1_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#65/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-9-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 66}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-565_R-4323, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-8_M-14_MI-2_P-2_R-3, value: 2}
+      - {param: MD-8_M-14_MI-2_P-140_R-199, value: 1}
+      - {param: MD-8_M-14_MI-2_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#66/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-9-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 67}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-565_R-4323, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-8_M-14_MI-3_P-2_R-3, value: 2}
+      - {param: MD-8_M-14_MI-3_P-140_R-199, value: 1}
+      - {param: MD-8_M-14_MI-3_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#67/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-9-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 68}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+      - {param: P-565_R-4323, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: MD-8_M-14_MI-4_P-2_R-3, value: 2}
+      - {param: MD-8_M-14_MI-4_P-140_R-199, value: 1}
+      - {param: MD-8_M-14_MI-4_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#68/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 69}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-1_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-1_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-1_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#69/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 70}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-2_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-2_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-2_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#70/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 71}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-3_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-3_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-3_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#71/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 72}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-4_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-4_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-4_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#72/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-5-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 73}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-5_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-5_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-5_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#73/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-6-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 74}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-6_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-6_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-6_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#74/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-7-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 75}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 7}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-7_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-7_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-7_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#75/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-10-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 76}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-677_R-4324, at_least: 8}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-8_M-16_MI-8_P-2_R-3, value: 2}
+      - {param: MD-8_M-16_MI-8_P-140_R-199, value: 1}
+      - {param: MD-8_M-16_MI-8_P-156_R-222, value: 2}
+    provides: [mdt/scene-sender#76/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 129}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-1_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-1_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-1_P-6_R-15, value: 2}
+    provides: [mdt/preset-value-sender#129/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 77}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-1_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-1_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-1_P-6_R-15, value: 4}
+    provides: [mdt/scene-sender#77/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 129}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 1}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-1_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-1_P-3_R-12, value: 0}
+    provides: [mdt/switch-key#129/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-11-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 133}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-2_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-2_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-2_P-6_R-15, value: 2}
+    provides: [mdt/preset-value-sender#133/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 78}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-2_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-2_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-2_P-6_R-15, value: 4}
+    provides: [mdt/scene-sender#78/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 130}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 2}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-2_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-2_P-3_R-12, value: 0}
+    provides: [mdt/switch-key#130/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-11-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 137}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-3_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-3_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-3_P-6_R-15, value: 2}
+    provides: [mdt/preset-value-sender#137/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 79}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-3_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-3_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-3_P-6_R-15, value: 4}
+    provides: [mdt/scene-sender#79/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 131}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 3}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-3_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-3_P-3_R-12, value: 0}
+    provides: [mdt/switch-key#131/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-11-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 141}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-4_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-4_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-4_P-6_R-15, value: 2}
+    provides: [mdt/preset-value-sender#141/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 80}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-4_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-4_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-4_P-6_R-15, value: 4}
+    provides: [mdt/scene-sender#80/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 132}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 4}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-4_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-4_P-3_R-12, value: 0}
+    provides: [mdt/switch-key#132/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-11-5-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 145}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-5_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-5_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-5_P-6_R-15, value: 2}
+    provides: [mdt/preset-value-sender#145/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-5-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 81}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-5_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-5_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-5_P-6_R-15, value: 4}
+    provides: [mdt/scene-sender#81/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-5-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 133}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 5}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-5_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-5_P-3_R-12, value: 0}
+    provides: [mdt/switch-key#133/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-11-6-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 149}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-6_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-6_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-6_P-6_R-15, value: 2}
+    provides: [mdt/preset-value-sender#149/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-6-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 82}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-6_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-6_P-3_R-12, value: 1}
+      - {param: MD-9_M-23_MI-6_P-6_R-15, value: 4}
+    provides: [mdt/scene-sender#82/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-11-6-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 134}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+      - {param: P-1211_R-8307, at_least: 6}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: MD-9_M-23_MI-6_P-394_R-1, value: 1}
+      - {param: MD-9_M-23_MI-6_P-3_R-12, value: 0}
+    provides: [mdt/switch-key#134/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-12-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 65}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 3}
+    provides: [mdt/blind-key#65/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-12-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor, instance: 65}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 4}
+      - {param: MD-10_M-18_MI-1_UP-127_R-31, value: 4}
+      - {param: MD-10_M-18_MI-1_P-129_R-32, value: 9}
+    provides: [mdt/colour-control-sensor#65/colour-control-sensor]
+    verification: inferred
+  - id: glass-touch-layout-12-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 2}
+    provides: [mdt/dim-key#1/dim-key]
+    verification: inferred
+  - id: glass-touch-layout-12-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 153}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 4}
+      - {param: MD-10_M-18_MI-1_UP-127_R-31, value: 4}
+      - {param: MD-10_M-18_MI-1_P-129_R-32, value: 3}
+    provides: [mdt/preset-value-sender#153/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-12-1-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 33}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 7}
+      - {param: MD-10_M-18_MI-1_UP-3_R-11, value: 1}
+      - {param: MD-10_M-18_MI-1_UP-4_R-13, value: 0}
+    provides: [mdt/raw-button-input#33/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-12-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 83}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 10}
+      - {param: MD-10_M-18_MI-1_UP-406_R-193, value: 0}
+    provides: [mdt/scene-sender#83/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-12-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 135}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-18_MI-1_P-107_R-2, value: 1}
+    provides: [mdt/switch-key#135/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-12-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 67}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 3}
+    provides: [mdt/blind-key#67/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-12-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor, instance: 67}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 4}
+      - {param: MD-10_M-19_MI-1_UP-127_R-31, value: 4}
+      - {param: MD-10_M-19_MI-1_P-129_R-32, value: 9}
+    provides: [mdt/colour-control-sensor#67/colour-control-sensor]
+    verification: inferred
+  - id: glass-touch-layout-12-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key, instance: 2}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 2}
+    provides: [mdt/dim-key#2/dim-key]
+    verification: inferred
+  - id: glass-touch-layout-12-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 157}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 4}
+      - {param: MD-10_M-19_MI-1_UP-127_R-31, value: 4}
+      - {param: MD-10_M-19_MI-1_P-129_R-32, value: 3}
+    provides: [mdt/preset-value-sender#157/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-12-2-raw
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    scope: {module: mdt/raw-button-input, instance: 34}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 7}
+      - {param: MD-10_M-19_MI-1_UP-3_R-11, value: 1}
+      - {param: MD-10_M-19_MI-1_UP-4_R-13, value: 0}
+    provides: [mdt/raw-button-input#34/raw-button-input]
+    verification: inferred
+  - id: glass-touch-layout-12-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 85}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 10}
+      - {param: MD-10_M-19_MI-1_UP-406_R-193, value: 0}
+    provides: [mdt/scene-sender#85/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-12-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 139}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 2}
+      - {param: MD-10_M-19_MI-1_P-107_R-2, value: 1}
+    provides: [mdt/switch-key#139/switch-key]
+    verification: inferred
+  - id: glass-touch-layout-13-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 69}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 1}
+      - {param: MD-11_M-20_MI-1_P-107_R-4, value: 3}
+      - {param: MD-11_M-20_MI-1_UP-105_R-25, value: 0}
+    provides: [mdt/blind-key#69/blind-key]
+    verification: inferred
+  - id: glass-touch-layout-13-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor, instance: 69}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 1}
+      - {param: MD-11_M-20_MI-1_P-107_R-4, value: 4}
+      - {param: MD-11_M-20_MI-1_UP-127_R-34, value: 7}
+      - {param: MD-11_M-20_MI-1_P-129_R-35, value: 9}
+    provides: [mdt/colour-control-sensor#69/colour-control-sensor]
+    verification: inferred
+  - id: glass-touch-layout-13-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key, instance: 3}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 1}
+      - {param: MD-11_M-20_MI-1_P-107_R-4, value: 2}
+    provides: [mdt/dim-key#3/dim-key]
+    verification: inferred
+  - id: glass-touch-layout-13-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender, instance: 161}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 1}
+      - {param: MD-11_M-20_MI-1_P-107_R-4, value: 4}
+      - {param: MD-11_M-20_MI-1_UP-127_R-34, value: 7}
+      - {param: MD-11_M-20_MI-1_P-129_R-35, value: 3}
+    provides: [mdt/preset-value-sender#161/preset-value-sender]
+    verification: inferred
+  - id: glass-touch-layout-13-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 87}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 1}
+      - {param: MD-11_M-20_MI-1_P-107_R-4, value: 4}
+      - {param: MD-11_M-20_MI-1_UP-127_R-34, value: 7}
+      - {param: MD-11_M-20_MI-1_P-129_R-35, value: 5}
+    provides: [mdt/scene-sender#87/scene-sender]
+    verification: inferred
+  - id: glass-touch-layout-13-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key, instance: 143}
+    prerequisites:
+      - {param: P-646_R-1, in: [3]}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-1048_R-8305, value: 1}
+      - {param: MD-11_M-20_MI-1_P-107_R-4, value: 1}
+    provides: [mdt/switch-key#143/switch-key]
+    verification: inferred

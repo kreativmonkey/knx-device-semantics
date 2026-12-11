@@ -1,6 +1,58 @@
 manufacturer: M-0083
-application_number: "0015"
+application_number: '0015'
 name: 8-output relay actuator, legacy layout
 variant: switch-8f-legacy-layout
 versions:
-  - "21"
+  - '21'
+family: switch-actuator
+derived_activation: true
+coverage:
+  '21':
+    switching: covered
+    status: {open: This firmware has no reviewed mapping for its relay feedback reference.}
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer-2
+    blocks: [staircase-timer-2]
+    instances: 1..28
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-1_R-10009, O-2_R-19, O-13_R-47, O-14_R-50, O-13_R-79, O-25_R-112, O-26_R-115,
+            O-37_R-175, O-38_R-178, O-37_R-203, O-49_R-237, O-50_R-240, O-61_R-299, O-62_R-302,
+            O-61_R-322, O-62_R-325, O-14_R-327, O-26_R-328, O-38_R-329, O-50_R-330, O-73_R-361,
+            O-74_R-364, O-73_R-393, O-74_R-396, O-85_R-428, O-86_R-429, O-85_R-460, O-86_R-461]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: 1..43
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-4_R-10002, O-4_R-10010, O-97_R-212, O-4_R-22, O-16_R-25, O-16_R-48, O-16_R-55,
+            O-16_R-58, O-16_R-80, O-16_R-88, O-28_R-90, O-28_R-113, O-28_R-120, O-28_R-122,
+            O-28_R-151, O-40_R-153, O-40_R-176, O-40_R-183, O-40_R-185, O-40_R-204, O-52_R-215,
+            O-52_R-238, O-52_R-245, O-52_R-247, O-52_R-276, O-64_R-277, O-64_R-300, O-64_R-307,
+            O-64_R-309, O-64_R-323, O-64_R-337, O-76_R-339, O-76_R-362, O-76_R-369, O-76_R-371,
+            O-76_R-394, O-76_R-404, O-88_R-406, O-88_R-430, O-88_R-436, O-88_R-438, O-88_R-462,
+            O-88_R-471]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene-2
+    blocks: [actuator-scene-2]
+    instances: 1..23
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-6_R-10004, O-18_R-34, O-18_R-67, O-30_R-99, O-30_R-131, O-42_R-162, O-42_R-190,
+            O-54_R-224, O-54_R-256, O-66_R-286, O-78_R-348, O-78_R-380, O-90_R-415, O-90_R-447,
+            O-6_R-1267, O-18_R-1268, O-30_R-1269, O-42_R-1270, O-54_R-1271, O-66_R-1272, O-78_R-1273,
+        O-90_R-1274, O-18_R-1287]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      object-1: O-96_R-10256

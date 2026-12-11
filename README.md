@@ -9,7 +9,8 @@ cover all 232 entries in the current inventory, the two retained owner versions 
 additional older versions distributed in the same ETS archives. Of the 83, 54 share their
 product variant and 29 have fingerprint-only entries for different products or layouts. See the [MDT coverage plan](docs/plans/2026-12-11-mdt-family-coverage.md).
 
-The current release format is 1.1.0.
+The current release format is 1.2.0. Applications with a family review publish
+their feature coverage for the selected firmware.
 
 ## Use the release bundle
 

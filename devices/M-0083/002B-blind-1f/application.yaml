@@ -1,14 +1,84 @@
 manufacturer: M-0083
-application_number: "002B"
+application_number: 002B
 name: 1-output blind actuator
 variant: blind-1f
 versions:
-  - "38"
+  - '38'
+family: blind-actuator
+derived_activation: true
+coverage:
+  "38":
+    movement: covered
+    slats: covered
+    position: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    weather-alarm: covered
 includes:
-  - module: mdt/blind-flat
+  - module: mdt/blind-actuator
+    alias: mdt/blind
+    blocks: [blind]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      command: O-23_R-113
-      feedback: O-24_R-114
-      mode: P-10000_R-10000
+      object-1: O-23_R-113
+      object-2: O-24_R-114
+  - module: mdt/blind-actuator
+    alias: mdt/blind-2
+    blocks: [blind-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-0_R-1
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position
+    blocks: [blind-position]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-3_R-4, O-4_R-5, O-30_R-103, O-30_R-116, O-31_R-117]
+  - module: mdt/blind-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-26_R-108, O-26_R-123, O-26_R-1027, O-26_R-1028]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position-2
+    blocks: [blind-position-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-32_R-104, O-32_R-118]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position-3
+    blocks: [blind-position-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-33_R-119
+  - module: mdt/blind-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..17"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-40_R-124, O-41_R-110, O-41_R-125, O-45_R-303, O-45_R-313, O-39_R-352, O-39_R-378,
+            O-40_R-365, O-40_R-1011, O-40_R-1031, O-41_R-1058, O-41_R-1059, O-39_R-1060, O-39_R-1061,
+        O-49_R-1180, O-49_R-1182, O-49_R-1184]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-3
+    blocks: [blind-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-42_R-300, O-42_R-310]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-4
+    blocks: [blind-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-43_R-301, O-43_R-311]

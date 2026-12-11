@@ -1,34 +1,164 @@
 manufacturer: M-0083
-application_number: "0318"
+application_number: '0318'
 name: 8-output relay with current sensing
 variant: switch-8f-current
 versions:
-  - "30"
-  - "31"
+  - '30'
+  - '31'
+family: switch-actuator
+derived_activation: true
+coverage:
+  "30":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: covered
+  "31":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: covered
 includes:
-  - module: mdt/switch
+  - module: mdt/switch-actuator
+    alias: mdt/relay
+    blocks: [relay]
     instances: "1..8"
-    addressing: module_def
-    module_def: $slot
+    addressing: name_template
     instance_bindings:
-      command: O-2-0_R-1
-      feedback: O-2-7_R-3
-      channel: CH-4
-      slot:
-        - MD-1_M-10_MI-1
-        - MD-1_M-1_MI-1
-        - MD-1_M-4_MI-1
-        - MD-1_M-7_MI-1
-        - MD-1_M-15_MI-1
-        - MD-1_M-19_MI-1
-        - MD-1_M-23_MI-1
-        - MD-1_M-26_MI-1
-      mode:
-        - P-5037_R-48
-        - P-61_R-51
-        - P-194_R-54
-        - P-301_R-57
-        - P-14_R-60
-        - P-17_R-63
-        - P-20_R-66
-        - P-23_R-69
+      channel: [MD-1_M-10_MI-1_CH-4, MD-1_M-1_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-1_M-7_MI-1_CH-4,
+            MD-1_M-15_MI-1_CH-4, MD-1_M-19_MI-1_CH-4, MD-1_M-23_MI-1_CH-4, MD-1_M-26_MI-1_CH-4]
+      object-1: [MD-1_M-10_MI-1_O-2-0_R-1, MD-1_M-1_MI-1_O-2-0_R-1, MD-1_M-4_MI-1_O-2-0_R-1,
+            MD-1_M-7_MI-1_O-2-0_R-1, MD-1_M-15_MI-1_O-2-0_R-1, MD-1_M-19_MI-1_O-2-0_R-1,
+            MD-1_M-23_MI-1_O-2-0_R-1, MD-1_M-26_MI-1_O-2-0_R-1]
+      object-2: [MD-1_M-10_MI-1_O-2-7_R-3, MD-1_M-1_MI-1_O-2-7_R-3, MD-1_M-4_MI-1_O-2-7_R-3,
+            MD-1_M-7_MI-1_O-2-7_R-3, MD-1_M-15_MI-1_O-2-7_R-3, MD-1_M-19_MI-1_O-2-7_R-3,
+            MD-1_M-23_MI-1_O-2-7_R-3, MD-1_M-26_MI-1_O-2-7_R-3]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-160_R-1
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-161_R-10
+  - module: mdt/switch-actuator
+    alias: mdt/electrical-meter-3
+    blocks: [electrical-meter-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-164_R-11, O-164_R-12]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-1_M-10_MI-1_CH-4, MD-2_M-12_MI-1_CH-5, MD-3_M-11_MI-1_CH-6, MD-1_M-1_MI-1_CH-4,
+            MD-2_M-2_MI-1_CH-5, MD-3_M-3_MI-1_CH-6, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5,
+            MD-3_M-6_MI-1_CH-6, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5, MD-3_M-9_MI-1_CH-6,
+            MD-1_M-15_MI-1_CH-4, MD-2_M-16_MI-1_CH-5, MD-3_M-17_MI-1_CH-6, MD-1_M-19_MI-1_CH-4,
+            MD-2_M-20_MI-1_CH-5, MD-3_M-21_MI-1_CH-6, MD-1_M-23_MI-1_CH-4, MD-2_M-24_MI-1_CH-5,
+            MD-3_M-25_MI-1_CH-6, MD-1_M-26_MI-1_CH-4, MD-2_M-27_MI-1_CH-5, MD-3_M-28_MI-1_CH-6]
+      object-1: [MD-1_M-10_MI-1_O-2-4_R-2, MD-2_M-12_MI-1_O-2-4_R-3, MD-3_M-11_MI-1_O-2-4_R-2,
+            MD-1_M-1_MI-1_O-2-4_R-2, MD-2_M-2_MI-1_O-2-4_R-3, MD-3_M-3_MI-1_O-2-4_R-2,
+            MD-1_M-4_MI-1_O-2-4_R-2, MD-2_M-5_MI-1_O-2-4_R-3, MD-3_M-6_MI-1_O-2-4_R-2,
+            MD-1_M-7_MI-1_O-2-4_R-2, MD-2_M-8_MI-1_O-2-4_R-3, MD-3_M-9_MI-1_O-2-4_R-2,
+            MD-1_M-15_MI-1_O-2-4_R-2, MD-2_M-16_MI-1_O-2-4_R-3, MD-3_M-17_MI-1_O-2-4_R-2,
+            MD-1_M-19_MI-1_O-2-4_R-2, MD-2_M-20_MI-1_O-2-4_R-3, MD-3_M-21_MI-1_O-2-4_R-2,
+            MD-1_M-23_MI-1_O-2-4_R-2, MD-2_M-24_MI-1_O-2-4_R-3, MD-3_M-25_MI-1_O-2-4_R-2,
+            MD-1_M-26_MI-1_O-2-4_R-2, MD-2_M-27_MI-1_O-2-4_R-3, MD-3_M-28_MI-1_O-2-4_R-2]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..32"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-1_M-10_MI-1_CH-4, MD-1_M-10_MI-1_CH-4, MD-2_M-12_MI-1_CH-5, MD-2_M-12_MI-1_CH-5,
+            MD-1_M-1_MI-1_CH-4, MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
+            MD-1_M-4_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5,
+            MD-1_M-7_MI-1_CH-4, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5, MD-2_M-8_MI-1_CH-5,
+            MD-1_M-15_MI-1_CH-4, MD-1_M-15_MI-1_CH-4, MD-2_M-16_MI-1_CH-5, MD-2_M-16_MI-1_CH-5,
+            MD-1_M-19_MI-1_CH-4, MD-1_M-19_MI-1_CH-4, MD-2_M-20_MI-1_CH-5, MD-2_M-20_MI-1_CH-5,
+            MD-1_M-23_MI-1_CH-4, MD-1_M-23_MI-1_CH-4, MD-2_M-24_MI-1_CH-5, MD-2_M-24_MI-1_CH-5,
+            MD-1_M-26_MI-1_CH-4, MD-1_M-26_MI-1_CH-4, MD-2_M-27_MI-1_CH-5, MD-2_M-27_MI-1_CH-5]
+      object-1: [MD-1_M-10_MI-1_O-2-6_R-11, MD-1_M-10_MI-1_O-2-6_R-12, MD-2_M-12_MI-1_O-2-6_R-12,
+            MD-2_M-12_MI-1_O-2-6_R-13, MD-1_M-1_MI-1_O-2-6_R-11, MD-1_M-1_MI-1_O-2-6_R-12,
+            MD-2_M-2_MI-1_O-2-6_R-12, MD-2_M-2_MI-1_O-2-6_R-13, MD-1_M-4_MI-1_O-2-6_R-11,
+            MD-1_M-4_MI-1_O-2-6_R-12, MD-2_M-5_MI-1_O-2-6_R-12, MD-2_M-5_MI-1_O-2-6_R-13,
+            MD-1_M-7_MI-1_O-2-6_R-11, MD-1_M-7_MI-1_O-2-6_R-12, MD-2_M-8_MI-1_O-2-6_R-12,
+            MD-2_M-8_MI-1_O-2-6_R-13, MD-1_M-15_MI-1_O-2-6_R-11, MD-1_M-15_MI-1_O-2-6_R-12,
+            MD-2_M-16_MI-1_O-2-6_R-12, MD-2_M-16_MI-1_O-2-6_R-13, MD-1_M-19_MI-1_O-2-6_R-11,
+            MD-1_M-19_MI-1_O-2-6_R-12, MD-2_M-20_MI-1_O-2-6_R-12, MD-2_M-20_MI-1_O-2-6_R-13,
+            MD-1_M-23_MI-1_O-2-6_R-11, MD-1_M-23_MI-1_O-2-6_R-12, MD-2_M-24_MI-1_O-2-6_R-12,
+            MD-2_M-24_MI-1_O-2-6_R-13, MD-1_M-26_MI-1_O-2-6_R-11, MD-1_M-26_MI-1_O-2-6_R-12,
+            MD-2_M-27_MI-1_O-2-6_R-12, MD-2_M-27_MI-1_O-2-6_R-13]
+  - module: mdt/switch-actuator
+    alias: mdt/electrical-meter
+    blocks: [electrical-meter]
+    instances: "1..60"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-1_M-10_MI-1_CH-4, MD-1_M-10_MI-1_CH-4, MD-1_M-10_MI-1_CH-4, MD-2_M-12_MI-1_CH-5,
+            MD-2_M-12_MI-1_CH-5, MD-2_M-12_MI-1_CH-5, MD-1_M-1_MI-1_CH-4, MD-1_M-1_MI-1_CH-4,
+            MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
+            MD-4_M-13_MI-1_CH-1, MD-4_M-13_MI-1_CH-1, MD-4_M-13_MI-1_CH-1, MD-1_M-4_MI-1_CH-4,
+            MD-1_M-4_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5,
+            MD-2_M-5_MI-1_CH-5, MD-4_M-14_MI-1_CH-1, MD-4_M-14_MI-1_CH-1, MD-4_M-14_MI-1_CH-1,
+            MD-1_M-7_MI-1_CH-4, MD-1_M-7_MI-1_CH-4, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5,
+            MD-2_M-8_MI-1_CH-5, MD-2_M-8_MI-1_CH-5, MD-1_M-15_MI-1_CH-4, MD-1_M-15_MI-1_CH-4,
+            MD-1_M-15_MI-1_CH-4, MD-2_M-16_MI-1_CH-5, MD-2_M-16_MI-1_CH-5, MD-2_M-16_MI-1_CH-5,
+            MD-4_M-18_MI-1_CH-1, MD-4_M-18_MI-1_CH-1, MD-4_M-18_MI-1_CH-1, MD-1_M-19_MI-1_CH-4,
+            MD-1_M-19_MI-1_CH-4, MD-1_M-19_MI-1_CH-4, MD-2_M-20_MI-1_CH-5, MD-2_M-20_MI-1_CH-5,
+            MD-2_M-20_MI-1_CH-5, MD-4_M-22_MI-1_CH-1, MD-4_M-22_MI-1_CH-1, MD-4_M-22_MI-1_CH-1,
+            MD-1_M-23_MI-1_CH-4, MD-1_M-23_MI-1_CH-4, MD-1_M-23_MI-1_CH-4, MD-2_M-24_MI-1_CH-5,
+            MD-2_M-24_MI-1_CH-5, MD-2_M-24_MI-1_CH-5, MD-1_M-26_MI-1_CH-4, MD-1_M-26_MI-1_CH-4,
+            MD-1_M-26_MI-1_CH-4, MD-2_M-27_MI-1_CH-5, MD-2_M-27_MI-1_CH-5, MD-2_M-27_MI-1_CH-5]
+      object-1: [MD-1_M-10_MI-1_O-2-12_R-28, MD-1_M-10_MI-1_O-2-12_R-29, MD-1_M-10_MI-1_O-2-12_R-30,
+            MD-2_M-12_MI-1_O-2-12_R-17, MD-2_M-12_MI-1_O-2-12_R-18, MD-2_M-12_MI-1_O-2-12_R-19,
+            MD-1_M-1_MI-1_O-2-12_R-28, MD-1_M-1_MI-1_O-2-12_R-29, MD-1_M-1_MI-1_O-2-12_R-30,
+            MD-2_M-2_MI-1_O-2-12_R-17, MD-2_M-2_MI-1_O-2-12_R-18, MD-2_M-2_MI-1_O-2-12_R-19,
+            MD-4_M-13_MI-1_O-3-12_R-4, MD-4_M-13_MI-1_O-3-12_R-5, MD-4_M-13_MI-1_O-3-12_R-6,
+            MD-1_M-4_MI-1_O-2-12_R-28, MD-1_M-4_MI-1_O-2-12_R-29, MD-1_M-4_MI-1_O-2-12_R-30,
+            MD-2_M-5_MI-1_O-2-12_R-17, MD-2_M-5_MI-1_O-2-12_R-18, MD-2_M-5_MI-1_O-2-12_R-19,
+            MD-4_M-14_MI-1_O-3-12_R-4, MD-4_M-14_MI-1_O-3-12_R-5, MD-4_M-14_MI-1_O-3-12_R-6,
+            MD-1_M-7_MI-1_O-2-12_R-28, MD-1_M-7_MI-1_O-2-12_R-29, MD-1_M-7_MI-1_O-2-12_R-30,
+            MD-2_M-8_MI-1_O-2-12_R-17, MD-2_M-8_MI-1_O-2-12_R-18, MD-2_M-8_MI-1_O-2-12_R-19,
+            MD-1_M-15_MI-1_O-2-12_R-28, MD-1_M-15_MI-1_O-2-12_R-29, MD-1_M-15_MI-1_O-2-12_R-30,
+            MD-2_M-16_MI-1_O-2-12_R-17, MD-2_M-16_MI-1_O-2-12_R-18, MD-2_M-16_MI-1_O-2-12_R-19,
+            MD-4_M-18_MI-1_O-3-12_R-4, MD-4_M-18_MI-1_O-3-12_R-5, MD-4_M-18_MI-1_O-3-12_R-6,
+            MD-1_M-19_MI-1_O-2-12_R-28, MD-1_M-19_MI-1_O-2-12_R-29, MD-1_M-19_MI-1_O-2-12_R-30,
+            MD-2_M-20_MI-1_O-2-12_R-17, MD-2_M-20_MI-1_O-2-12_R-18, MD-2_M-20_MI-1_O-2-12_R-19,
+            MD-4_M-22_MI-1_O-3-12_R-4, MD-4_M-22_MI-1_O-3-12_R-5, MD-4_M-22_MI-1_O-3-12_R-6,
+            MD-1_M-23_MI-1_O-2-12_R-28, MD-1_M-23_MI-1_O-2-12_R-29, MD-1_M-23_MI-1_O-2-12_R-30,
+            MD-2_M-24_MI-1_O-2-12_R-17, MD-2_M-24_MI-1_O-2-12_R-18, MD-2_M-24_MI-1_O-2-12_R-19,
+            MD-1_M-26_MI-1_O-2-12_R-28, MD-1_M-26_MI-1_O-2-12_R-29, MD-1_M-26_MI-1_O-2-12_R-30,
+            MD-2_M-27_MI-1_O-2-12_R-17, MD-2_M-27_MI-1_O-2-12_R-18, MD-2_M-27_MI-1_O-2-12_R-19]
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-2_M-12_MI-1_CH-5, MD-2_M-12_MI-1_CH-5, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
+            MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5, MD-2_M-8_MI-1_CH-5, MD-2_M-8_MI-1_CH-5,
+            MD-2_M-16_MI-1_CH-5, MD-2_M-16_MI-1_CH-5, MD-2_M-20_MI-1_CH-5, MD-2_M-20_MI-1_CH-5,
+            MD-2_M-24_MI-1_CH-5, MD-2_M-24_MI-1_CH-5, MD-2_M-27_MI-1_CH-5, MD-2_M-27_MI-1_CH-5]
+      object-1: [MD-2_M-12_MI-1_O-2-1_R-1, MD-2_M-12_MI-1_O-2-2_R-2, MD-2_M-2_MI-1_O-2-1_R-1,
+            MD-2_M-2_MI-1_O-2-2_R-2, MD-2_M-5_MI-1_O-2-1_R-1, MD-2_M-5_MI-1_O-2-2_R-2,
+            MD-2_M-8_MI-1_O-2-1_R-1, MD-2_M-8_MI-1_O-2-2_R-2, MD-2_M-16_MI-1_O-2-1_R-1,
+            MD-2_M-16_MI-1_O-2-2_R-2, MD-2_M-20_MI-1_O-2-1_R-1, MD-2_M-20_MI-1_O-2-2_R-2,
+            MD-2_M-24_MI-1_O-2-1_R-1, MD-2_M-24_MI-1_O-2-2_R-2, MD-2_M-27_MI-1_O-2-1_R-1,
+            MD-2_M-27_MI-1_O-2-2_R-2]

@@ -1,27 +1,77 @@
 manufacturer: M-0083
-application_number: "0012"
+application_number: '0012'
 name: 3-output relay with power metering
 variant: switch-3f-power
 versions:
-  - "12"
+  - '12'
+family: switch-actuator
+derived_activation: true
+coverage:
+  "12":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: covered
 includes:
-  - module: mdt/switch
+  - module: mdt/switch-actuator
+    alias: mdt/relay
+    blocks: [relay]
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      command:
-        - O-0_R-10000
-        - O-36_R-85
-        - O-72_R-176
-      feedback:
-        - O-4_R-10005
-        - O-40_R-119
-        - O-76_R-179
-      channel:
-        - CH-1
-        - CH-2
-        - CH-3
-      mode:
-        - P-1019_R-1019
-        - P-213_R-297
-        - P-303_R-411
+      channel: [CH-1, CH-2, CH-3]
+      object-1: [O-0_R-10000, O-36_R-85, O-72_R-176]
+      object-2: [O-4_R-10005, O-40_R-119, O-76_R-179]
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-2, CH-3]
+      object-1: [O-1_R-10009, O-37_R-125, O-73_R-185]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..7"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-1, CH-0, CH-2, CH-2, CH-3, CH-3]
+      object-1: [O-2_R-10002, O-2_R-10010, O-109_R-107, O-38_R-117, O-38_R-118, O-74_R-177,
+            O-74_R-178]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-2, CH-3]
+      object-1: [O-3_R-10004, O-39_R-124, O-75_R-184]
+  - module: mdt/switch-actuator
+    alias: mdt/electrical-meter
+    blocks: [electrical-meter]
+    instances: "1..9"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3]
+      object-1: [O-8_R-9, O-8_R-10, O-8_R-11, O-44_R-135, O-44_R-136, O-44_R-137, O-80_R-222,
+            O-80_R-223, O-80_R-224]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-3
+    blocks: [relay-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-108_R-5
+  - module: mdt/switch-actuator
+    alias: mdt/electrical-meter-2
+    blocks: [electrical-meter-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-1, CH-2, CH-2, CH-3, CH-3]
+      object-1: [O-7_R-6, O-7_R-7, O-43_R-126, O-43_R-127, O-79_R-227, O-79_R-228]

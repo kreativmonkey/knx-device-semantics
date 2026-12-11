@@ -108,8 +108,13 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     _assert_channels(apps["M-0083", number, version], _BLIND, _MOVEMENT_ROLES, channels)
   blind4 = apps["M-0083", "0029", "38"]
   assert len(blind4["profiles"]) == 4
+  motion_blocks = {
+    block["id"]
+    for block in blind4["blocks"]
+    if {point["role"] for point in block["datapoints"]} == _MOVEMENT_ROLES
+  }
   assert {tuple(profile["provides"]) for profile in blind4["profiles"]} == {
-    (block["id"],) for block in blind4["blocks"]
+    (block,) for block in motion_blocks
   }
   assert all(profile["scope"]["application"] is True for profile in blind4["profiles"])
 
@@ -122,6 +127,25 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     and block["datapoints"][0]["com_object"] == "MD-2_M-3_MI-64_O-5-12_R-64"
     for block in dali["blocks"]
   )
+
+
+@pytest.mark.parametrize("version", ["30", "31"])
+def test_smart_panel_coverage(
+  apps: dict[tuple[str, str, str], dict[str, Any]], version: str
+) -> None:
+  app = apps["M-0083", "018A", version]
+  assert app["family"] == "glass-control"
+  assert app["coverage"]["proximity"] == "not_present"
+  assert set(app["coverage"].values()) == {"covered", "not_present"}
+  roles = {
+    point["com_object"]: point["role"] for block in app["blocks"] for point in block["datapoints"]
+  }
+  assert roles["O-147_R-17"] == "XDR-DisplayText"
+  assert roles["O-142_R-116"] == "XDR-DisplayAlarm"
+  assert roles["O-134_R-13"] == "XDR-DisplayPresence"
+  assert roles["O-156_R-14"] == "XDR-DisplayBrightness"
+  assert roles["O-103_R-259"] == "XDR-IndicatorValue"
+  assert roles["O-131_R-256"] == "XDR-FunctionLock"
 
 
 @pytest.mark.parametrize("number", ["0400", "0402"])

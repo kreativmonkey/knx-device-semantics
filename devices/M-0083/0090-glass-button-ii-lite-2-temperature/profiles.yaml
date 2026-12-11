@@ -1,1 +1,2500 @@
-profiles: []
+profiles:
+  - id: glass-button-lite-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 2}
+    provides: [mdt/blind-key-7#1/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-35_R-90, value: 9}
+      - {param: P-36_R-110, value: 1}
+    provides: [mdt/colour-control-sensor-2#1/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-3, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 1}
+    provides: [mdt/dim-key-3#1/dim-key-3]
+    verification: inferred
+  - id: glass-button-lite-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-35_R-90, value: 2}
+    provides: [mdt/preset-value-sender-2#1/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 3}
+      - {param: P-53_R-423, value: 0}
+    provides: [mdt/scene-sender-2#1/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 0}
+      - {param: P-25_R-51, value: 0}
+    provides: [mdt/switch-key-5#1/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 2}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 2}
+    provides: [mdt/blind-key-7#2/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 2}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-253_R-1354, value: 9}
+      - {param: P-254_R-1374, value: 1}
+    provides: [mdt/colour-control-sensor-2#2/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-3, instance: 2}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 1}
+    provides: [mdt/dim-key-3#2/dim-key-3]
+    verification: inferred
+  - id: glass-button-lite-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 5}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-253_R-1354, value: 2}
+    provides: [mdt/preset-value-sender-2#5/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 3}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 3}
+      - {param: P-271_R-1687, value: 0}
+    provides: [mdt/scene-sender-2#3/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 3}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 0}
+      - {param: P-243_R-1315, value: 0}
+    provides: [mdt/switch-key-5#3/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-2-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 3}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-37_R-111, value: 0}
+      - {param: P-28_R-112, value: 1}
+      - {param: P-35_R-90, value: 9}
+      - {param: P-36_R-110, value: 1}
+    provides: [mdt/colour-control-sensor-2#3/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-2-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 9}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-37_R-111, value: 0}
+      - {param: P-28_R-112, value: 1}
+      - {param: P-35_R-90, value: 2}
+    provides: [mdt/preset-value-sender-2#9/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-2-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-37_R-111, value: 0}
+      - {param: P-28_R-112, value: 1}
+      - {param: P-35_R-90, value: 4}
+    provides: [mdt/scene-sender-2#5/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-2-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 0}
+      - {param: P-25_R-51, value: 0}
+      - {param: P-28_R-56, value: 1}
+    provides: [mdt/switch-key-5#5/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-2-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 4}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-255_R-1375, value: 0}
+      - {param: P-246_R-1376, value: 1}
+      - {param: P-253_R-1354, value: 9}
+      - {param: P-254_R-1374, value: 1}
+    provides: [mdt/colour-control-sensor-2#4/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-2-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 13}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-255_R-1375, value: 0}
+      - {param: P-246_R-1376, value: 1}
+      - {param: P-253_R-1354, value: 2}
+    provides: [mdt/preset-value-sender-2#13/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-2-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 6}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-255_R-1375, value: 0}
+      - {param: P-246_R-1376, value: 1}
+      - {param: P-253_R-1354, value: 4}
+    provides: [mdt/scene-sender-2#6/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-2-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 6}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 0}
+      - {param: P-243_R-1315, value: 0}
+      - {param: P-246_R-1320, value: 1}
+    provides: [mdt/switch-key-5#6/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-3-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 3}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 2}
+      - {param: P-54_R-429, value: 0}
+      - {param: P-55_R-432, value: 1}
+    provides: [mdt/blind-key-7#3/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-3-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-37_R-111, value: 0}
+      - {param: P-28_R-112, value: 1}
+      - {param: P-29_R-115, value: 1}
+      - {param: P-35_R-90, value: 9}
+      - {param: P-36_R-110, value: 1}
+    provides: [mdt/colour-control-sensor-2#5/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-3-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 17}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-37_R-111, value: 0}
+      - {param: P-28_R-112, value: 1}
+      - {param: P-29_R-115, value: 1}
+      - {param: P-35_R-90, value: 2}
+    provides: [mdt/preset-value-sender-2#17/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-3-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 7}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-37_R-111, value: 0}
+      - {param: P-28_R-112, value: 1}
+      - {param: P-29_R-115, value: 1}
+      - {param: P-35_R-90, value: 4}
+    provides: [mdt/scene-sender-2#7/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-3-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 7}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 0}
+      - {param: P-25_R-51, value: 0}
+      - {param: P-28_R-56, value: 1}
+      - {param: P-29_R-59, value: 1}
+    provides: [mdt/switch-key-5#7/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-3-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 4}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 2}
+      - {param: P-272_R-1693, value: 0}
+      - {param: P-273_R-1696, value: 1}
+    provides: [mdt/blind-key-7#4/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-3-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 6}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-255_R-1375, value: 0}
+      - {param: P-246_R-1376, value: 1}
+      - {param: P-247_R-1379, value: 1}
+      - {param: P-253_R-1354, value: 9}
+      - {param: P-254_R-1374, value: 1}
+    provides: [mdt/colour-control-sensor-2#6/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-3-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 21}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-255_R-1375, value: 0}
+      - {param: P-246_R-1376, value: 1}
+      - {param: P-247_R-1379, value: 1}
+      - {param: P-253_R-1354, value: 2}
+    provides: [mdt/preset-value-sender-2#21/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-3-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 8}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-255_R-1375, value: 0}
+      - {param: P-246_R-1376, value: 1}
+      - {param: P-247_R-1379, value: 1}
+      - {param: P-253_R-1354, value: 4}
+    provides: [mdt/scene-sender-2#8/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-3-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 8}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 0}
+      - {param: P-243_R-1315, value: 0}
+      - {param: P-246_R-1320, value: 1}
+      - {param: P-247_R-1323, value: 1}
+    provides: [mdt/switch-key-5#8/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-4-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 7}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 0}
+      - {param: P-35_R-174, value: 9}
+      - {param: P-36_R-208, value: 1}
+    provides: [mdt/colour-control-sensor-2#7/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-4-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 25}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 0}
+      - {param: P-35_R-174, value: 2}
+    provides: [mdt/preset-value-sender-2#25/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-4-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 9}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 0}
+      - {param: P-35_R-174, value: 4}
+    provides: [mdt/scene-sender-2#9/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-4-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 9}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 0}
+      - {param: P-35_R-174, value: 10}
+    provides: [mdt/switch-key-5#9/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-4-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 8}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 0}
+      - {param: P-253_R-1438, value: 9}
+      - {param: P-254_R-1472, value: 1}
+    provides: [mdt/colour-control-sensor-2#8/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-4-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 29}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 0}
+      - {param: P-253_R-1438, value: 2}
+    provides: [mdt/preset-value-sender-2#29/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-4-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 10}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 0}
+      - {param: P-253_R-1438, value: 4}
+    provides: [mdt/scene-sender-2#10/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-4-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 10}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 0}
+      - {param: P-253_R-1438, value: 10}
+    provides: [mdt/switch-key-5#10/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-5-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 9}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-216, value: 9}
+      - {param: P-36_R-234, value: 1}
+    provides: [mdt/colour-control-sensor-2#9/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 33}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-216, value: 2}
+    provides: [mdt/preset-value-sender-2#33/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 11}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-216, value: 4}
+    provides: [mdt/scene-sender-2#11/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 11}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-216, value: 10}
+    provides: [mdt/switch-key-5#11/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-5-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 10}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-237, value: 9}
+      - {param: P-36_R-255, value: 1}
+    provides: [mdt/colour-control-sensor-2#10/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 37}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-237, value: 2}
+    provides: [mdt/preset-value-sender-2#37/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 12}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-237, value: 4}
+    provides: [mdt/scene-sender-2#12/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 12}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: P-35_R-237, value: 10}
+    provides: [mdt/switch-key-5#12/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-5-3-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 11}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1480, value: 9}
+      - {param: P-254_R-1498, value: 1}
+    provides: [mdt/colour-control-sensor-2#11/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 41}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1480, value: 2}
+    provides: [mdt/preset-value-sender-2#41/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 13}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1480, value: 4}
+    provides: [mdt/scene-sender-2#13/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 13}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1480, value: 10}
+    provides: [mdt/switch-key-5#13/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-5-4-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 12}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1501, value: 9}
+      - {param: P-254_R-1519, value: 1}
+    provides: [mdt/colour-control-sensor-2#12/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 45}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1501, value: 2}
+    provides: [mdt/preset-value-sender-2#45/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 14}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1501, value: 4}
+    provides: [mdt/scene-sender-2#14/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-5-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 14}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: P-253_R-1501, value: 10}
+    provides: [mdt/switch-key-5#14/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-6-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 49}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: UP-143_R-172, value: 2}
+      - {param: P-35_R-258, value: 2}
+    provides: [mdt/preset-value-sender-2#49/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-6-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 15}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: UP-143_R-172, value: 2}
+      - {param: P-35_R-258, value: 4}
+    provides: [mdt/scene-sender-2#15/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-6-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 15}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 3}
+      - {param: P-42_R-171, value: 1}
+      - {param: UP-143_R-172, value: 2}
+      - {param: P-35_R-258, value: 10}
+    provides: [mdt/switch-key-5#15/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-6-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 51}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: UP-345_R-1436, value: 2}
+      - {param: P-253_R-1522, value: 2}
+    provides: [mdt/preset-value-sender-2#51/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-6-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 16}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: UP-345_R-1436, value: 2}
+      - {param: P-253_R-1522, value: 4}
+    provides: [mdt/scene-sender-2#16/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-6-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 16}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 3}
+      - {param: P-260_R-1435, value: 1}
+      - {param: UP-345_R-1436, value: 2}
+      - {param: P-253_R-1522, value: 10}
+    provides: [mdt/switch-key-5#16/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-7-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 14}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-51_R-392, value: 3}
+      - {param: P-52_R-398, value: 9}
+      - {param: P-40_R-414, value: 1}
+    provides: [mdt/colour-control-sensor-2#14/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-7-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 53}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-51_R-392, value: 3}
+      - {param: P-52_R-398, value: 2}
+    provides: [mdt/preset-value-sender-2#53/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-7-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 17}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-51_R-392, value: 3}
+      - {param: P-52_R-398, value: 4}
+    provides: [mdt/scene-sender-2#17/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-7-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 18}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-51_R-392, value: 0}
+    provides: [mdt/switch-key-5#18/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-7-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 16}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-269_R-1656, value: 3}
+      - {param: P-270_R-1662, value: 9}
+      - {param: P-258_R-1678, value: 1}
+    provides: [mdt/colour-control-sensor-2#16/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-7-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 57}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-269_R-1656, value: 3}
+      - {param: P-270_R-1662, value: 2}
+    provides: [mdt/preset-value-sender-2#57/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-7-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 18}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-269_R-1656, value: 3}
+      - {param: P-270_R-1662, value: 4}
+    provides: [mdt/scene-sender-2#18/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-7-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 20}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-269_R-1656, value: 0}
+    provides: [mdt/switch-key-5#20/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-8-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 17}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-48_R-366, value: 3}
+      - {param: P-49_R-372, value: 9}
+      - {param: P-36_R-388, value: 1}
+    provides: [mdt/colour-control-sensor-2#17/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-8-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 61}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-48_R-366, value: 3}
+      - {param: P-49_R-372, value: 2}
+    provides: [mdt/preset-value-sender-2#61/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-8-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 19}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-48_R-366, value: 3}
+      - {param: P-49_R-372, value: 4}
+    provides: [mdt/scene-sender-2#19/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-8-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 21}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 7}
+      - {param: P-48_R-366, value: 0}
+    provides: [mdt/switch-key-5#21/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-8-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 18}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-266_R-1630, value: 3}
+      - {param: P-267_R-1636, value: 9}
+      - {param: P-254_R-1652, value: 1}
+    provides: [mdt/colour-control-sensor-2#18/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-8-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 65}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-266_R-1630, value: 3}
+      - {param: P-267_R-1636, value: 2}
+    provides: [mdt/preset-value-sender-2#65/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-8-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 20}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-266_R-1630, value: 3}
+      - {param: P-267_R-1636, value: 4}
+    provides: [mdt/scene-sender-2#20/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-8-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 22}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 7}
+      - {param: P-266_R-1630, value: 0}
+    provides: [mdt/switch-key-5#22/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-9-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 2}
+    provides: [mdt/blind-key-7#5/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-9-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 19}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-69_R-506, value: 9}
+      - {param: P-70_R-524, value: 1}
+    provides: [mdt/colour-control-sensor-2#19/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-9-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-3, instance: 3}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 1}
+    provides: [mdt/dim-key-3#3/dim-key-3]
+    verification: inferred
+  - id: glass-button-lite-layout-9-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 69}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-69_R-506, value: 2}
+    provides: [mdt/preset-value-sender-2#69/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-9-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 21}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 3}
+      - {param: P-87_R-839, value: 0}
+    provides: [mdt/scene-sender-2#21/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-9-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 23}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 0}
+      - {param: P-59_R-467, value: 0}
+    provides: [mdt/switch-key-5#23/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-9-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 6}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 2}
+    provides: [mdt/blind-key-7#6/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-9-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 20}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-287_R-1770, value: 9}
+      - {param: P-288_R-1788, value: 1}
+    provides: [mdt/colour-control-sensor-2#20/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-9-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-3, instance: 4}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 1}
+    provides: [mdt/dim-key-3#4/dim-key-3]
+    verification: inferred
+  - id: glass-button-lite-layout-9-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 73}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-287_R-1770, value: 2}
+    provides: [mdt/preset-value-sender-2#73/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-9-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 23}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 3}
+      - {param: P-305_R-2103, value: 0}
+    provides: [mdt/scene-sender-2#23/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-9-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 25}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 0}
+      - {param: P-277_R-1731, value: 0}
+    provides: [mdt/switch-key-5#25/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-10-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 21}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-71_R-527, value: 0}
+      - {param: P-62_R-528, value: 1}
+      - {param: P-69_R-506, value: 9}
+      - {param: P-70_R-524, value: 1}
+    provides: [mdt/colour-control-sensor-2#21/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-10-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 77}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-71_R-527, value: 0}
+      - {param: P-62_R-528, value: 1}
+      - {param: P-69_R-506, value: 2}
+    provides: [mdt/preset-value-sender-2#77/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-10-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 25}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-71_R-527, value: 0}
+      - {param: P-62_R-528, value: 1}
+      - {param: P-69_R-506, value: 4}
+    provides: [mdt/scene-sender-2#25/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-10-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 27}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 0}
+      - {param: P-59_R-467, value: 0}
+      - {param: P-62_R-472, value: 1}
+    provides: [mdt/switch-key-5#27/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-10-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 22}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-289_R-1791, value: 0}
+      - {param: P-280_R-1792, value: 1}
+      - {param: P-287_R-1770, value: 9}
+      - {param: P-288_R-1788, value: 1}
+    provides: [mdt/colour-control-sensor-2#22/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-10-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 81}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-289_R-1791, value: 0}
+      - {param: P-280_R-1792, value: 1}
+      - {param: P-287_R-1770, value: 2}
+    provides: [mdt/preset-value-sender-2#81/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-10-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 26}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-289_R-1791, value: 0}
+      - {param: P-280_R-1792, value: 1}
+      - {param: P-287_R-1770, value: 4}
+    provides: [mdt/scene-sender-2#26/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-10-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 28}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 0}
+      - {param: P-277_R-1731, value: 0}
+      - {param: P-280_R-1736, value: 1}
+    provides: [mdt/switch-key-5#28/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-11-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 7}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 2}
+      - {param: P-88_R-845, value: 0}
+      - {param: P-89_R-848, value: 1}
+    provides: [mdt/blind-key-7#7/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-11-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 23}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-71_R-527, value: 0}
+      - {param: P-62_R-528, value: 1}
+      - {param: P-63_R-531, value: 1}
+      - {param: P-69_R-506, value: 9}
+      - {param: P-70_R-524, value: 1}
+    provides: [mdt/colour-control-sensor-2#23/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-11-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 85}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-71_R-527, value: 0}
+      - {param: P-62_R-528, value: 1}
+      - {param: P-63_R-531, value: 1}
+      - {param: P-69_R-506, value: 2}
+    provides: [mdt/preset-value-sender-2#85/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-11-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 27}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-71_R-527, value: 0}
+      - {param: P-62_R-528, value: 1}
+      - {param: P-63_R-531, value: 1}
+      - {param: P-69_R-506, value: 4}
+    provides: [mdt/scene-sender-2#27/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-11-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 29}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 0}
+      - {param: P-59_R-467, value: 0}
+      - {param: P-62_R-472, value: 1}
+      - {param: P-63_R-475, value: 1}
+    provides: [mdt/switch-key-5#29/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-11-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 8}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 2}
+      - {param: P-306_R-2109, value: 0}
+      - {param: P-307_R-2112, value: 1}
+    provides: [mdt/blind-key-7#8/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-11-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 24}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-289_R-1791, value: 0}
+      - {param: P-280_R-1792, value: 1}
+      - {param: P-281_R-1795, value: 1}
+      - {param: P-287_R-1770, value: 9}
+      - {param: P-288_R-1788, value: 1}
+    provides: [mdt/colour-control-sensor-2#24/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-11-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 89}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-289_R-1791, value: 0}
+      - {param: P-280_R-1792, value: 1}
+      - {param: P-281_R-1795, value: 1}
+      - {param: P-287_R-1770, value: 2}
+    provides: [mdt/preset-value-sender-2#89/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-11-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 28}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-289_R-1791, value: 0}
+      - {param: P-280_R-1792, value: 1}
+      - {param: P-281_R-1795, value: 1}
+      - {param: P-287_R-1770, value: 4}
+    provides: [mdt/scene-sender-2#28/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-11-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 30}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 0}
+      - {param: P-277_R-1731, value: 0}
+      - {param: P-280_R-1736, value: 1}
+      - {param: P-281_R-1739, value: 1}
+    provides: [mdt/switch-key-5#30/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-12-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 25}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 0}
+      - {param: P-69_R-590, value: 9}
+      - {param: P-70_R-624, value: 1}
+    provides: [mdt/colour-control-sensor-2#25/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-12-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 93}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 0}
+      - {param: P-69_R-590, value: 2}
+    provides: [mdt/preset-value-sender-2#93/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-12-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 29}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 0}
+      - {param: P-69_R-590, value: 4}
+    provides: [mdt/scene-sender-2#29/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-12-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 31}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 0}
+      - {param: P-69_R-590, value: 10}
+    provides: [mdt/switch-key-5#31/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-12-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 26}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 0}
+      - {param: P-287_R-1854, value: 9}
+      - {param: P-288_R-1888, value: 1}
+    provides: [mdt/colour-control-sensor-2#26/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-12-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 97}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 0}
+      - {param: P-287_R-1854, value: 2}
+    provides: [mdt/preset-value-sender-2#97/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-12-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 30}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 0}
+      - {param: P-287_R-1854, value: 4}
+    provides: [mdt/scene-sender-2#30/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-12-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 32}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 0}
+      - {param: P-287_R-1854, value: 10}
+    provides: [mdt/switch-key-5#32/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-13-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 27}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-632, value: 9}
+      - {param: P-70_R-650, value: 1}
+    provides: [mdt/colour-control-sensor-2#27/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 101}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-632, value: 2}
+    provides: [mdt/preset-value-sender-2#101/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 31}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-632, value: 4}
+    provides: [mdt/scene-sender-2#31/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 33}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-632, value: 10}
+    provides: [mdt/switch-key-5#33/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-13-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 28}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-653, value: 9}
+      - {param: P-70_R-671, value: 1}
+    provides: [mdt/colour-control-sensor-2#28/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 105}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-653, value: 2}
+    provides: [mdt/preset-value-sender-2#105/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 32}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-653, value: 4}
+    provides: [mdt/scene-sender-2#32/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 34}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: P-69_R-653, value: 10}
+    provides: [mdt/switch-key-5#34/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-13-3-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 29}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1896, value: 9}
+      - {param: P-288_R-1914, value: 1}
+    provides: [mdt/colour-control-sensor-2#29/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-3-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 109}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1896, value: 2}
+    provides: [mdt/preset-value-sender-2#109/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 33}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1896, value: 4}
+    provides: [mdt/scene-sender-2#33/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-3-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 35}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1896, value: 10}
+    provides: [mdt/switch-key-5#35/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-13-4-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 30}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1917, value: 9}
+      - {param: P-288_R-1935, value: 1}
+    provides: [mdt/colour-control-sensor-2#30/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-4-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 113}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1917, value: 2}
+    provides: [mdt/preset-value-sender-2#113/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 34}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1917, value: 4}
+    provides: [mdt/scene-sender-2#34/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-13-4-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 36}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: P-287_R-1917, value: 10}
+    provides: [mdt/switch-key-5#36/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-14-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 31}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: UP-201_R-588, value: 2}
+      - {param: P-69_R-674, value: 9}
+      - {param: P-70_R-692, value: 1}
+    provides: [mdt/colour-control-sensor-2#31/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-14-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 117}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: UP-201_R-588, value: 2}
+      - {param: P-69_R-674, value: 2}
+    provides: [mdt/preset-value-sender-2#117/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-14-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 35}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: UP-201_R-588, value: 2}
+      - {param: P-69_R-674, value: 4}
+    provides: [mdt/scene-sender-2#35/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-14-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 37}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 3}
+      - {param: P-75_R-587, value: 1}
+      - {param: UP-201_R-588, value: 2}
+      - {param: P-69_R-674, value: 10}
+    provides: [mdt/switch-key-5#37/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-14-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 32}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: UP-403_R-1852, value: 2}
+      - {param: P-287_R-1938, value: 9}
+      - {param: P-288_R-1956, value: 1}
+    provides: [mdt/colour-control-sensor-2#32/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-14-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 121}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: UP-403_R-1852, value: 2}
+      - {param: P-287_R-1938, value: 2}
+    provides: [mdt/preset-value-sender-2#121/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-14-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 36}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: UP-403_R-1852, value: 2}
+      - {param: P-287_R-1938, value: 4}
+    provides: [mdt/scene-sender-2#36/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-14-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 38}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 3}
+      - {param: P-293_R-1851, value: 1}
+      - {param: UP-403_R-1852, value: 2}
+      - {param: P-287_R-1938, value: 10}
+    provides: [mdt/switch-key-5#38/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-15-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 34}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-85_R-808, value: 3}
+      - {param: P-86_R-814, value: 9}
+      - {param: P-73_R-830, value: 1}
+    provides: [mdt/colour-control-sensor-2#34/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-15-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 125}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-85_R-808, value: 3}
+      - {param: P-86_R-814, value: 2}
+    provides: [mdt/preset-value-sender-2#125/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-15-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 37}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-85_R-808, value: 3}
+      - {param: P-86_R-814, value: 4}
+    provides: [mdt/scene-sender-2#37/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-15-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 40}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-85_R-808, value: 0}
+    provides: [mdt/switch-key-5#40/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-15-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 36}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-303_R-2072, value: 3}
+      - {param: P-304_R-2078, value: 9}
+      - {param: P-291_R-2094, value: 1}
+    provides: [mdt/colour-control-sensor-2#36/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-15-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 129}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-303_R-2072, value: 3}
+      - {param: P-304_R-2078, value: 2}
+    provides: [mdt/preset-value-sender-2#129/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-15-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 38}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-303_R-2072, value: 3}
+      - {param: P-304_R-2078, value: 4}
+    provides: [mdt/scene-sender-2#38/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-15-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 42}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-303_R-2072, value: 0}
+    provides: [mdt/switch-key-5#42/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-16-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 37}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-82_R-782, value: 3}
+      - {param: P-83_R-788, value: 9}
+      - {param: P-70_R-804, value: 1}
+    provides: [mdt/colour-control-sensor-2#37/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-16-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 133}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-82_R-782, value: 3}
+      - {param: P-83_R-788, value: 2}
+    provides: [mdt/preset-value-sender-2#133/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-16-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 39}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-82_R-782, value: 3}
+      - {param: P-83_R-788, value: 4}
+    provides: [mdt/scene-sender-2#39/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-16-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 43}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 7}
+      - {param: P-82_R-782, value: 0}
+    provides: [mdt/switch-key-5#43/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-16-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 38}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-300_R-2046, value: 3}
+      - {param: P-301_R-2052, value: 9}
+      - {param: P-288_R-2068, value: 1}
+    provides: [mdt/colour-control-sensor-2#38/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-16-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 137}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-300_R-2046, value: 3}
+      - {param: P-301_R-2052, value: 2}
+    provides: [mdt/preset-value-sender-2#137/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-16-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 40}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-300_R-2046, value: 3}
+      - {param: P-301_R-2052, value: 4}
+    provides: [mdt/scene-sender-2#40/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-16-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 44}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 7}
+      - {param: P-300_R-2046, value: 0}
+    provides: [mdt/switch-key-5#44/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-17-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 9}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 2}
+      - {param: P-104_R-1258, value: 0}
+      - {param: P-105_R-1259, value: 0}
+    provides: [mdt/blind-key-7#9/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-17-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 39}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-39_R-929, value: 9}
+      - {param: P-36_R-964, value: 1}
+    provides: [mdt/colour-control-sensor-2#39/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-17-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-3, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 1}
+    provides: [mdt/dim-key-3#5/dim-key-3]
+    verification: inferred
+  - id: glass-button-lite-layout-17-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 141}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-39_R-929, value: 2}
+    provides: [mdt/preset-value-sender-2#141/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-17-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 41}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-39_R-929, value: 4}
+    provides: [mdt/scene-sender-2#41/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-17-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 45}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 0}
+    provides: [mdt/switch-key-5#45/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-17-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 10}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 2}
+      - {param: P-664_R-2522, value: 0}
+      - {param: P-674_R-2523, value: 0}
+    provides: [mdt/blind-key-7#10/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-17-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 40}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-257_R-2193, value: 9}
+      - {param: P-254_R-2228, value: 1}
+    provides: [mdt/colour-control-sensor-2#40/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-17-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key-3, instance: 6}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 1}
+    provides: [mdt/dim-key-3#6/dim-key-3]
+    verification: inferred
+  - id: glass-button-lite-layout-17-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 145}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-257_R-2193, value: 2}
+    provides: [mdt/preset-value-sender-2#145/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-17-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 42}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-257_R-2193, value: 4}
+    provides: [mdt/scene-sender-2#42/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-17-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 47}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 0}
+    provides: [mdt/switch-key-5#47/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-18-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 41}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-37_R-969, value: 0}
+      - {param: P-28_R-970, value: 1}
+      - {param: P-39_R-929, value: 9}
+      - {param: P-36_R-964, value: 1}
+    provides: [mdt/colour-control-sensor-2#41/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-18-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 149}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-37_R-969, value: 0}
+      - {param: P-28_R-970, value: 1}
+      - {param: P-39_R-929, value: 2}
+    provides: [mdt/preset-value-sender-2#149/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-18-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 43}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-37_R-969, value: 0}
+      - {param: P-28_R-970, value: 1}
+      - {param: P-39_R-929, value: 4}
+    provides: [mdt/scene-sender-2#43/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-18-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 49}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 0}
+      - {param: P-28_R-888, value: 1}
+    provides: [mdt/switch-key-5#49/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-18-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 42}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-255_R-2233, value: 0}
+      - {param: P-246_R-2234, value: 1}
+      - {param: P-257_R-2193, value: 9}
+      - {param: P-254_R-2228, value: 1}
+    provides: [mdt/colour-control-sensor-2#42/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-18-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 153}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-255_R-2233, value: 0}
+      - {param: P-246_R-2234, value: 1}
+      - {param: P-257_R-2193, value: 2}
+    provides: [mdt/preset-value-sender-2#153/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-18-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 44}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-255_R-2233, value: 0}
+      - {param: P-246_R-2234, value: 1}
+      - {param: P-257_R-2193, value: 4}
+    provides: [mdt/scene-sender-2#44/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-18-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 50}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 0}
+      - {param: P-246_R-2152, value: 1}
+    provides: [mdt/switch-key-5#50/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-19-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 11}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 2}
+      - {param: P-55_R-1268, value: 1}
+    provides: [mdt/blind-key-7#11/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-19-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 43}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-37_R-969, value: 0}
+      - {param: P-28_R-970, value: 1}
+      - {param: P-29_R-978, value: 1}
+      - {param: P-39_R-929, value: 9}
+      - {param: P-36_R-964, value: 1}
+    provides: [mdt/colour-control-sensor-2#43/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-19-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 157}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-37_R-969, value: 0}
+      - {param: P-28_R-970, value: 1}
+      - {param: P-29_R-978, value: 1}
+      - {param: P-39_R-929, value: 2}
+    provides: [mdt/preset-value-sender-2#157/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-19-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 45}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-37_R-969, value: 0}
+      - {param: P-28_R-970, value: 1}
+      - {param: P-29_R-978, value: 1}
+      - {param: P-39_R-929, value: 4}
+    provides: [mdt/scene-sender-2#45/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-19-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 51}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 0}
+      - {param: P-28_R-888, value: 1}
+      - {param: P-29_R-906, value: 1}
+    provides: [mdt/switch-key-5#51/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-19-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-7, instance: 12}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 2}
+      - {param: P-273_R-2532, value: 1}
+    provides: [mdt/blind-key-7#12/blind-key-7]
+    verification: inferred
+  - id: glass-button-lite-layout-19-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 44}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-255_R-2233, value: 0}
+      - {param: P-246_R-2234, value: 1}
+      - {param: P-247_R-2242, value: 1}
+      - {param: P-257_R-2193, value: 9}
+      - {param: P-254_R-2228, value: 1}
+    provides: [mdt/colour-control-sensor-2#44/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-19-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 161}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-255_R-2233, value: 0}
+      - {param: P-246_R-2234, value: 1}
+      - {param: P-247_R-2242, value: 1}
+      - {param: P-257_R-2193, value: 2}
+    provides: [mdt/preset-value-sender-2#161/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-19-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 46}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-255_R-2233, value: 0}
+      - {param: P-246_R-2234, value: 1}
+      - {param: P-247_R-2242, value: 1}
+      - {param: P-257_R-2193, value: 4}
+    provides: [mdt/scene-sender-2#46/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-19-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 52}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 0}
+      - {param: P-246_R-2152, value: 1}
+      - {param: P-247_R-2170, value: 1}
+    provides: [mdt/switch-key-5#52/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-20-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 45}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-102_R-1200, value: 3}
+      - {param: P-52_R-1216, value: 9}
+      - {param: P-40_R-1247, value: 1}
+    provides: [mdt/colour-control-sensor-2#45/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-20-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 165}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-102_R-1200, value: 3}
+      - {param: P-52_R-1216, value: 2}
+    provides: [mdt/preset-value-sender-2#165/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-20-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 47}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-102_R-1200, value: 3}
+      - {param: P-52_R-1216, value: 4}
+    provides: [mdt/scene-sender-2#47/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-20-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 53}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-102_R-1200, value: 0}
+    provides: [mdt/switch-key-5#53/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-20-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 46}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-671_R-2464, value: 3}
+      - {param: P-270_R-2480, value: 9}
+      - {param: P-258_R-2511, value: 1}
+    provides: [mdt/colour-control-sensor-2#46/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-20-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 169}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-671_R-2464, value: 3}
+      - {param: P-270_R-2480, value: 2}
+    provides: [mdt/preset-value-sender-2#169/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-20-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 48}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-671_R-2464, value: 3}
+      - {param: P-270_R-2480, value: 4}
+    provides: [mdt/scene-sender-2#48/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-20-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 54}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-671_R-2464, value: 0}
+    provides: [mdt/switch-key-5#54/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-21-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 47}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-101_R-1148, value: 3}
+      - {param: P-49_R-1157, value: 9}
+      - {param: P-36_R-1188, value: 1}
+    provides: [mdt/colour-control-sensor-2#47/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-21-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 173}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-101_R-1148, value: 3}
+      - {param: P-49_R-1157, value: 2}
+    provides: [mdt/preset-value-sender-2#173/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-21-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 49}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-101_R-1148, value: 3}
+      - {param: P-49_R-1157, value: 4}
+    provides: [mdt/scene-sender-2#49/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-21-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 55}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 5}
+      - {param: P-101_R-1148, value: 0}
+    provides: [mdt/switch-key-5#55/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-21-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 48}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-356_R-2412, value: 3}
+      - {param: P-267_R-2421, value: 9}
+      - {param: P-254_R-2452, value: 1}
+    provides: [mdt/colour-control-sensor-2#48/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-21-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 177}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-356_R-2412, value: 3}
+      - {param: P-267_R-2421, value: 2}
+    provides: [mdt/preset-value-sender-2#177/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-21-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 50}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-356_R-2412, value: 3}
+      - {param: P-267_R-2421, value: 4}
+    provides: [mdt/scene-sender-2#50/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-21-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 56}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 5}
+      - {param: P-356_R-2412, value: 0}
+    provides: [mdt/switch-key-5#56/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-22-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 49}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-428_R-2579, value: 3}
+      - {param: P-430_R-2585, value: 9}
+      - {param: P-431_R-2599, value: 1}
+    provides: [mdt/colour-control-sensor-2#49/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-22-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 181}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-428_R-2579, value: 3}
+      - {param: P-430_R-2585, value: 2}
+    provides: [mdt/preset-value-sender-2#181/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-22-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 51}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-428_R-2579, value: 3}
+      - {param: P-430_R-2585, value: 4}
+    provides: [mdt/scene-sender-2#51/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-22-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 57}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-428_R-2579, value: 0}
+    provides: [mdt/switch-key-5#57/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-22-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 50}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-432_R-2605, value: 3}
+      - {param: P-430_R-2611, value: 9}
+      - {param: P-434_R-2625, value: 1}
+    provides: [mdt/colour-control-sensor-2#50/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-button-lite-layout-22-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 185}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-432_R-2605, value: 3}
+      - {param: P-430_R-2611, value: 2}
+    provides: [mdt/preset-value-sender-2#185/preset-value-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-22-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 52}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-432_R-2605, value: 3}
+      - {param: P-430_R-2611, value: 4}
+    provides: [mdt/scene-sender-2#52/scene-sender-2]
+    verification: inferred
+  - id: glass-button-lite-layout-22-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 58}
+    set:
+      - {param: P-10_R-20, value: 1}
+      - {param: P-427_R-2578, value: 0}
+      - {param: P-432_R-2605, value: 0}
+    provides: [mdt/switch-key-5#58/switch-key-5]
+    verification: inferred
+  - id: glass-button-lite-layout-23-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 1}
+    set:
+      - {param: P-578_R-2881, value: 0}
+      - {param: P-580_R-2885, value: 2}
+    provides: [mdt/scene-sender#1/scene-sender]
+    verification: inferred
+  - id: glass-button-lite-layout-23-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 2}
+    set:
+      - {param: P-583_R-2908, value: 0}
+      - {param: P-585_R-2912, value: 2}
+    provides: [mdt/scene-sender#2/scene-sender]
+    verification: inferred
+  - id: glass-button-lite-layout-23-3-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 3}
+    set:
+      - {param: P-588_R-2935, value: 0}
+      - {param: P-590_R-2939, value: 2}
+    provides: [mdt/scene-sender#3/scene-sender]
+    verification: inferred
+  - id: glass-button-lite-layout-23-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender, instance: 4}
+    set:
+      - {param: P-593_R-2962, value: 0}
+      - {param: P-595_R-2966, value: 2}
+    provides: [mdt/scene-sender#4/scene-sender]
+    verification: inferred
+  - id: glass-button-lite-layout-24-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor, instance: 1}
+    set:
+      - {param: P-656_R-3072, value: 1}
+      - {param: P-657_R-3073, value: 0}
+    provides: [mdt/indoor-climate-sensor#1/indoor-climate-sensor]
+    verification: inferred

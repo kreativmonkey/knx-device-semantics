@@ -1,6 +1,97 @@
 manufacturer: M-0083
-application_number: "0007"
+application_number: '0007'
 name: 24-output relay actuator, legacy layout
 variant: switch-24f-legacy-layout
 versions:
-  - "22"
+  - '22'
+family: switch-actuator
+derived_activation: true
+coverage:
+  '22':
+    switching: covered
+    status: {open: This firmware has no reviewed mapping for its relay feedback reference.}
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      object-1: O-289_R-1
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      object-1: O-290_R-58
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: 1..72
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-4, CH-4, CH-4, CH-5, CH-5,
+            CH-5, CH-6, CH-6, CH-6, CH-7, CH-7, CH-7, CH-8, CH-8, CH-8, CH-9, CH-9, CH-9, CH-10,
+            CH-10, CH-10, CH-11, CH-11, CH-11, CH-12, CH-12, CH-12, CH-13, CH-13, CH-13, CH-14,
+            CH-14, CH-14, CH-15, CH-15, CH-15, CH-16, CH-16, CH-16, CH-17, CH-17, CH-17, CH-18,
+            CH-18, CH-18, CH-19, CH-19, CH-19, CH-20, CH-20, CH-20, CH-21, CH-21, CH-21, CH-22,
+            CH-22, CH-22, CH-23, CH-23, CH-23, CH-24, CH-24, CH-24]
+      object-1: [O-5_R-60, O-5_R-69, O-5_R-78, O-17_R-80, O-17_R-89, O-17_R-98, O-29_R-100,
+            O-29_R-109, O-29_R-118, O-41_R-120, O-41_R-129, O-41_R-138, O-53_R-140, O-53_R-149,
+            O-53_R-158, O-65_R-160, O-65_R-169, O-65_R-178, O-77_R-180, O-77_R-189, O-77_R-198,
+            O-89_R-200, O-89_R-209, O-89_R-218, O-101_R-220, O-101_R-229, O-101_R-238, O-113_R-240,
+            O-113_R-249, O-113_R-258, O-125_R-260, O-125_R-269, O-125_R-278, O-137_R-280,
+            O-137_R-289, O-137_R-298, O-149_R-300, O-149_R-309, O-149_R-318, O-161_R-320,
+            O-161_R-329, O-161_R-338, O-173_R-340, O-173_R-349, O-173_R-358, O-185_R-360,
+            O-185_R-369, O-185_R-378, O-197_R-380, O-197_R-389, O-197_R-398, O-209_R-400,
+            O-209_R-409, O-209_R-418, O-221_R-420, O-221_R-429, O-221_R-438, O-233_R-449,
+            O-233_R-458, O-233_R-467, O-245_R-469, O-245_R-478, O-245_R-487, O-257_R-489,
+            O-257_R-498, O-257_R-507, O-269_R-509, O-269_R-518, O-269_R-527, O-281_R-529,
+            O-281_R-538, O-281_R-547]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: 1..96
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3, CH-3, CH-4, CH-4,
+            CH-4, CH-4, CH-5, CH-5, CH-5, CH-5, CH-6, CH-6, CH-6, CH-6, CH-7, CH-7, CH-7, CH-7, CH-8,
+        CH-8, CH-8, CH-8, CH-9, CH-9, CH-9, CH-9, CH-10, CH-10, CH-10, CH-10, CH-11, CH-11, CH-11,
+            CH-11, CH-12, CH-12, CH-12, CH-12, CH-13, CH-13, CH-13, CH-13, CH-14, CH-14, CH-14,
+            CH-14, CH-15, CH-15, CH-15, CH-15, CH-16, CH-16, CH-16, CH-16, CH-17, CH-17, CH-17,
+            CH-17, CH-18, CH-18, CH-18, CH-18, CH-19, CH-19, CH-19, CH-19, CH-20, CH-20, CH-20,
+            CH-20, CH-21, CH-21, CH-21, CH-21, CH-22, CH-22, CH-22, CH-22, CH-23, CH-23, CH-23,
+            CH-23, CH-24, CH-24, CH-24, CH-24]
+      object-1: [O-7_R-66, O-7_R-67, O-7_R-75, O-7_R-76, O-19_R-86, O-19_R-87, O-19_R-95, O-19_R-96,
+            O-31_R-106, O-31_R-107, O-31_R-115, O-31_R-116, O-43_R-126, O-43_R-127, O-43_R-135,
+            O-43_R-136, O-55_R-146, O-55_R-147, O-55_R-155, O-55_R-156, O-67_R-166, O-67_R-167,
+            O-67_R-175, O-67_R-176, O-79_R-186, O-79_R-187, O-79_R-195, O-79_R-196, O-91_R-206,
+            O-91_R-207, O-91_R-215, O-91_R-216, O-103_R-226, O-103_R-227, O-103_R-235, O-103_R-236,
+            O-115_R-246, O-115_R-247, O-115_R-255, O-115_R-256, O-127_R-266, O-127_R-267,
+            O-127_R-275, O-127_R-276, O-139_R-286, O-139_R-287, O-139_R-295, O-139_R-296,
+            O-151_R-306, O-151_R-307, O-151_R-315, O-151_R-316, O-163_R-326, O-163_R-327,
+            O-163_R-335, O-163_R-336, O-175_R-346, O-175_R-347, O-175_R-355, O-175_R-356,
+            O-187_R-366, O-187_R-367, O-187_R-375, O-187_R-376, O-199_R-386, O-199_R-387,
+            O-199_R-395, O-199_R-396, O-211_R-406, O-211_R-407, O-211_R-415, O-211_R-416,
+            O-223_R-426, O-223_R-427, O-223_R-435, O-223_R-436, O-235_R-455, O-235_R-456,
+            O-235_R-464, O-235_R-465, O-247_R-475, O-247_R-476, O-247_R-484, O-247_R-485,
+            O-259_R-495, O-259_R-496, O-259_R-504, O-259_R-505, O-271_R-515, O-271_R-516,
+            O-271_R-524, O-271_R-525, O-283_R-535, O-283_R-536, O-283_R-544, O-283_R-545]
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: 1..24
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-2, CH-3, CH-4, CH-5, CH-6, CH-7, CH-8, CH-9, CH-10, CH-11, CH-12, CH-13,
+            CH-14, CH-15, CH-16, CH-17, CH-18, CH-19, CH-20, CH-21, CH-22, CH-23, CH-24]
+      object-1: [O-2_R-68, O-14_R-88, O-26_R-108, O-38_R-128, O-50_R-148, O-62_R-168, O-74_R-188,
+            O-86_R-208, O-98_R-228, O-110_R-248, O-122_R-268, O-134_R-288, O-146_R-308, O-158_R-328,
+            O-170_R-348, O-182_R-368, O-194_R-388, O-206_R-408, O-218_R-428, O-230_R-457,
+            O-242_R-477, O-254_R-497, O-266_R-517, O-278_R-537]

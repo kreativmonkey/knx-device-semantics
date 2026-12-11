@@ -1,6 +1,49 @@
 manufacturer: M-0083
-application_number: "000C"
+application_number: 000C
 name: 4-output relay actuator, legacy layout
 variant: switch-4f-legacy-layout
 versions:
-  - "21"
+  - '21'
+family: switch-actuator
+derived_activation: true
+coverage:
+  '21':
+    switching: covered
+    status: {open: This firmware has no reviewed mapping for its relay feedback reference.}
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer-2
+    blocks: [staircase-timer-2]
+    instances: 1..4
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-1_R-10009, O-13_R-47, O-25_R-112, O-37_R-175]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: 1..13
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-4_R-10002, O-4_R-10010, O-49_R-212, O-4_R-22, O-16_R-25, O-16_R-48, O-16_R-55,
+            O-28_R-90, O-28_R-113, O-28_R-120, O-40_R-153, O-40_R-176, O-40_R-183]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene-2
+    blocks: [actuator-scene-2]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-6_R-10004, O-18_R-34, O-30_R-99, O-42_R-162, O-6_R-1267, O-18_R-1268, O-30_R-1269,
+        O-42_R-1270, O-6_R-15, O-6_R-16, O-18_R-17, O-18_R-18, O-30_R-23, O-30_R-24, O-42_R-27,
+            O-42_R-28]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      object-1: O-48_R-10256

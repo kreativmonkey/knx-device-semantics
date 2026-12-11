@@ -29,27 +29,34 @@ equivalences:
         - O-89_R-546
         - O-94_R-567
         - O-99_R-578
-    rationale: In the guarded switch-output configuration the logic result sends on and off as a one-bit boolean.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Time_Switch_01.pdf#page=33
+    rationale: In the guarded switch-output configuration the logic result sends on and off as a
+      one-bit boolean.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Time_Switch_01.pdf#page=33
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/button-blind-key/semantics.yaml: [O-18_R-49, O-23_R-76]
-    rationale: The external switch function uses this status ref to receive binary switching feedback.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=37
+    rationale: The external switch function uses this status ref to receive binary switching
+      feedback.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=37
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/dimmer-analogue-output/semantics.yaml: [O-19_R-10019, O-34_R-10034, O-49_R-10049, O-4_R-10004]
+      modules/mdt/dimmer-analogue-output/semantics.yaml: [O-19_R-10019, O-34_R-10034, O-49_R-10049,
+            O-4_R-10004]
     rationale: The selected state ref carries the channel's binary on/off feedback.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Dimming_Actuator_1_10V_02.pdf#page=10
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Dimming_Actuator_1_10V_02.pdf#page=10
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/dimmer-output/semantics.yaml: [O-102_R-210, O-38_R-66, O-6_R-18, O-70_R-162]
       modules/mdt/dimmer-paired/semantics.yaml: [O-6_R-114, O-70_R-258]
     rationale: The selected state ref carries the channel's binary on/off feedback.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_AKD_02_Dimming_Actuator.pdf#page=16
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_AKD_02_Dimming_Actuator.pdf#page=16
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
@@ -60,31 +67,115 @@ equivalences:
         - O-52_R-177
         - O-53_R-158
         - O-53_R-193
-      modules/mdt/glass-button-lite-secure-layout-3/semantics.yaml: [O-51_R-10, O-52_R-177]
-      modules/mdt/glass-button-lite-secure-layout-7/semantics.yaml: [O-53_R-193]
-      modules/mdt/glass-button-lite-secure-layout-8/semantics.yaml: [O-51_R-181]
+      devices/M-0083/04C1-glass-button-ii-lite-secure/semantics.yaml#switch-key-2:
+        - O-51_R-10
+        - O-53_R-193
+        - O-51_R-181
+      devices/M-0083/04C1-glass-button-ii-lite-secure/semantics.yaml#switch-key-3:
+        - O-52_R-177
     rationale: The guarded toggle-status refs receive the current binary switching state.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Glass_Push_Button_II_Lite_55_63_Basic.pdf#page=26
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Glass_Push_Button_II_Lite_55_63_Basic.pdf#page=26
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/glass-button-smart-layout-10/semantics.yaml: [native:O-2-3_R-99]
-      modules/mdt/glass-button-smart-layout-11/semantics.yaml: [native:O-2-1_R-6, native:O-2-3_R-182]
-      modules/mdt/glass-button-smart-layout-12/semantics.yaml: [native:O-2-3_R-99]
-      modules/mdt/glass-button-smart-layout-2/semantics.yaml: [O-87_R-235]
-      modules/mdt/glass-button-smart-layout-3/semantics.yaml: [O-85_R-223]
-      modules/mdt/glass-button-smart-layout-5/semantics.yaml: [O-85_R-135, O-86_R-120]
-      modules/mdt/glass-button-smart-layout-9/semantics.yaml:
-        - native:O-2-1_R-6
-        - native:O-2-2_R-210
-        - native:O-2-3_R-182
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#switch-key-4:
+        - O-87_R-235
+        - O-85_R-223
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#switch-key-2:
+        - O-85_R-135
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#switch-key-3:
+        - O-86_R-120
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#switch-key-6:
+        - MD-1_M-1_MI-1_O-2-1_R-6
+        - MD-1_M-1_MI-1_O-2-3_R-182
+        - MD-1_M-2_MI-1_O-2-1_R-6
+        - MD-1_M-2_MI-1_O-2-3_R-182
+        - MD-1_M-3_MI-1_O-2-1_R-6
+        - MD-1_M-3_MI-1_O-2-3_R-182
+        - MD-1_M-4_MI-1_O-2-1_R-6
+        - MD-1_M-4_MI-1_O-2-3_R-182
+        - MD-1_M-5_MI-1_O-2-1_R-6
+        - MD-1_M-5_MI-1_O-2-3_R-182
+        - MD-1_M-6_MI-1_O-2-1_R-6
+        - MD-1_M-6_MI-1_O-2-3_R-182
+        - MD-1_M-7_MI-1_O-2-1_R-6
+        - MD-1_M-7_MI-1_O-2-3_R-182
+        - MD-1_M-8_MI-1_O-2-1_R-6
+        - MD-1_M-8_MI-1_O-2-3_R-182
+        - MD-1_M-9_MI-1_O-2-1_R-6
+        - MD-1_M-9_MI-1_O-2-3_R-182
+        - MD-1_M-10_MI-1_O-2-1_R-6
+        - MD-1_M-10_MI-1_O-2-3_R-182
+        - MD-1_M-11_MI-1_O-2-1_R-6
+        - MD-1_M-11_MI-1_O-2-3_R-182
+        - MD-1_M-12_MI-1_O-2-1_R-6
+        - MD-1_M-12_MI-1_O-2-3_R-182
+        - MD-2_M-13_MI-1_O-2-3_R-99
+        - MD-2_M-14_MI-1_O-2-3_R-99
+        - MD-2_M-15_MI-1_O-2-3_R-99
+        - MD-2_M-16_MI-1_O-2-3_R-99
+        - MD-2_M-17_MI-1_O-2-3_R-99
+        - MD-2_M-18_MI-1_O-2-3_R-99
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#switch-key-7:
+        - MD-1_M-1_MI-1_O-2-2_R-210
+        - MD-1_M-2_MI-1_O-2-2_R-210
+        - MD-1_M-3_MI-1_O-2-2_R-210
+        - MD-1_M-4_MI-1_O-2-2_R-210
+        - MD-1_M-5_MI-1_O-2-2_R-210
+        - MD-1_M-6_MI-1_O-2-2_R-210
+        - MD-1_M-7_MI-1_O-2-2_R-210
+        - MD-1_M-8_MI-1_O-2-2_R-210
+        - MD-1_M-9_MI-1_O-2-2_R-210
+        - MD-1_M-10_MI-1_O-2-2_R-210
+        - MD-1_M-11_MI-1_O-2-2_R-210
+        - MD-1_M-12_MI-1_O-2-2_R-210
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#switch-key-4:
+        - O-87_R-235
+        - O-85_R-223
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#switch-key-2:
+        - O-85_R-135
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#switch-key-3:
+        - O-86_R-120
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#switch-key-6:
+        - MD-1_M-1_MI-1_O-2-1_R-6
+        - MD-1_M-1_MI-1_O-2-3_R-182
+        - MD-1_M-2_MI-1_O-2-1_R-6
+        - MD-1_M-2_MI-1_O-2-3_R-182
+        - MD-1_M-3_MI-1_O-2-1_R-6
+        - MD-1_M-3_MI-1_O-2-3_R-182
+        - MD-1_M-4_MI-1_O-2-1_R-6
+        - MD-1_M-4_MI-1_O-2-3_R-182
+        - MD-1_M-5_MI-1_O-2-1_R-6
+        - MD-1_M-5_MI-1_O-2-3_R-182
+        - MD-1_M-6_MI-1_O-2-1_R-6
+        - MD-1_M-6_MI-1_O-2-3_R-182
+        - MD-1_M-7_MI-1_O-2-1_R-6
+        - MD-1_M-7_MI-1_O-2-3_R-182
+        - MD-1_M-8_MI-1_O-2-1_R-6
+        - MD-1_M-8_MI-1_O-2-3_R-182
+        - MD-1_M-9_MI-1_O-2-1_R-6
+        - MD-1_M-9_MI-1_O-2-3_R-182
+        - MD-1_M-10_MI-1_O-2-1_R-6
+        - MD-1_M-10_MI-1_O-2-3_R-182
+        - MD-1_M-11_MI-1_O-2-1_R-6
+        - MD-1_M-11_MI-1_O-2-3_R-182
+        - MD-1_M-12_MI-1_O-2-1_R-6
+        - MD-1_M-12_MI-1_O-2-3_R-182
+        - MD-2_M-13_MI-1_O-2-3_R-99
+        - MD-2_M-14_MI-1_O-2-3_R-99
+        - MD-2_M-15_MI-1_O-2-3_R-99
+        - MD-2_M-16_MI-1_O-2-3_R-99
+        - MD-2_M-17_MI-1_O-2-3_R-99
+        - MD-2_M-18_MI-1_O-2-3_R-99
     rationale: These toggle and display-status refs receive the current binary switching state.
     source: https://www.mdt.de/download/MDT_TM_Glass_Push_Button_Smart.pdf#page=10
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/led-auxiliary-relay-din/semantics.yaml: [O-142_R-290, O-142_R-61]
-      modules/mdt/led-auxiliary-relay/semantics.yaml: [O-142_R-132, O-142_R-134, O-142_R-290, O-142_R-61]
+      modules/mdt/led-auxiliary-relay/semantics.yaml: [O-142_R-132, O-142_R-134, O-142_R-290,
+            O-142_R-61]
       modules/mdt/led-constant-current-output/semantics.yaml: [native:O-2-4_R-1]
       modules/mdt/led-constant-current-secondary-output/semantics.yaml: [native:O-2-4_R-1]
       modules/mdt/led-dimmer-first-output-pair/semantics.yaml:
@@ -94,8 +185,10 @@ equivalences:
         - O-4_R-10004
         - O-4_R-209
         - O-4_R-353
-      modules/mdt/led-dimmer-second-output-pair/semantics.yaml: [O-36_R-12, O-36_R-330, O-52_R-334, O-52_R-39]
-      modules/mdt/led-dimmer-with-white-mode/semantics.yaml: [O-20_R-1, O-20_R-211, O-4_R-10004, O-4_R-209]
+      modules/mdt/led-dimmer-second-output-pair/semantics.yaml: [O-36_R-12, O-36_R-330, O-52_R-334,
+            O-52_R-39]
+      modules/mdt/led-dimmer-with-white-mode/semantics.yaml: [O-20_R-1, O-20_R-211, O-4_R-10004,
+            O-4_R-209]
       modules/mdt/led-individual-dimmer/semantics.yaml: [O-36_R-12]
       modules/mdt/led-paired-output/semantics.yaml: [O-36_R-169, O-36_R-365, O-4_R-150, O-4_R-354]
       modules/mdt/led-parallel-output/semantics.yaml: [O-4_R-150]
@@ -118,33 +211,41 @@ equivalences:
       modules/mdt/led-tunable-white-subchannel/semantics.yaml: [O-20_R-12, O-4_R-8]
       modules/mdt/led-white-dimmer/semantics.yaml: [O-20_R-1, O-20_R-211, O-4_R-10004, O-4_R-209]
     rationale: The selected state ref carries the channel's binary on/off feedback.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_LED_Controller_01.pdf#page=12
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_LED_Controller_01.pdf#page=12
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/openknx/virtual-button/semantics.yaml#light: ["pattern:O-[0-9]+_R-50[0-9]{2}02101"]
+      modules/openknx/virtual-button/semantics.yaml#light: ['pattern:O-[0-9]+_R-50[0-9]{2}02101']
     rationale: The dedicated toggle-status ref receives binary output feedback.
-    source: https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
+    source:
+      https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/rf-dimmer-a/semantics.yaml: [native:O-2-5_R-1]
       modules/mdt/rf-dimmer-b/semantics.yaml: [native:O-2-5_R-1]
       modules/mdt/rf-dimmer-tunable-white/semantics.yaml: [O-21_R-27, O-41_R-17, O-5_R-25]
-    rationale: The ETS state refs report binary feedback for the selected switching or dimming output.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-AKD2x0CC_02S_MDT_KP_V10.knxprod
+    rationale: The ETS state refs report binary feedback for the selected switching or dimming
+      output.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-AKD2x0CC_02S_MDT_KP_V10.knxprod
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/rf-relay/semantics.yaml: [O-13_R-10021, O-13_R-10029, O-5_R-10005, O-5_R-10013]
-    rationale: The ETS state refs report binary feedback for the selected switching or dimming output.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Switch_Actuator.pdf#page=10
+    rationale: The ETS state refs report binary feedback for the selected switching or dimming
+      output.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Switch_Actuator.pdf#page=10
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/rf-socket/semantics.yaml: [O-5_R-10005, O-5_R-10013]
-    rationale: The ETS state refs report binary feedback for the selected switching or dimming output.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Socket.pdf#page=9
+    rationale: The ETS state refs report binary feedback for the selected switching or dimming
+      output.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Socket.pdf#page=9
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
@@ -174,43 +275,283 @@ equivalences:
         - O-99_R-384
         - O-99_R-387
     rationale: The selected state ref carries the channel's binary on/off feedback.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=19
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=19
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/switch-fan-coil-auxiliary/semantics.yaml: [O-38_R-109]
-      modules/mdt/switch-fan-coil/semantics.yaml: [O-16_R-36, O-16_R-39, O-27_R-46, O-27_R-86, O-5_R-104, O-5_R-15]
       modules/mdt/switch-paired/semantics.yaml: [native:O-2-38_R-3, native:O-2-7_R-3]
-      modules/mdt/switch/semantics.yaml:
+      modules/mdt/universal-staircase/semantics.yaml: [native:O-2-38_R-4, native:O-2-7_R-4]
+      devices/M-0083/0004-switch-24f/semantics.yaml#relay:
+        - O-8_R-18
+        - MD-1_M-1_MI-1_O-2-8_R-3
+        - MD-1_M-4_MI-1_O-2-8_R-3
+        - MD-1_M-7_MI-1_O-2-8_R-3
+        - MD-1_M-10_MI-1_O-2-8_R-3
+        - MD-1_M-13_MI-1_O-2-8_R-3
+        - MD-1_M-16_MI-1_O-2-8_R-3
+        - MD-1_M-19_MI-1_O-2-8_R-3
+        - MD-1_M-22_MI-1_O-2-8_R-3
+        - MD-1_M-25_MI-1_O-2-8_R-3
+        - MD-1_M-28_MI-1_O-2-8_R-3
+        - MD-1_M-31_MI-1_O-2-8_R-3
+        - MD-1_M-34_MI-1_O-2-8_R-3
+        - MD-1_M-37_MI-1_O-2-8_R-3
+        - MD-1_M-40_MI-1_O-2-8_R-3
+        - MD-1_M-43_MI-1_O-2-8_R-3
+        - MD-1_M-46_MI-1_O-2-8_R-3
+        - MD-1_M-49_MI-1_O-2-8_R-3
+        - MD-1_M-52_MI-1_O-2-8_R-3
+        - MD-1_M-55_MI-1_O-2-8_R-3
+        - MD-1_M-58_MI-1_O-2-8_R-3
+        - MD-1_M-61_MI-1_O-2-8_R-3
+        - MD-1_M-64_MI-1_O-2-8_R-3
+        - MD-1_M-67_MI-1_O-2-8_R-3
+      devices/M-0083/0007-switch-24f/semantics.yaml#relay:
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-22_MI-1_O-2-7_R-3
+        - MD-1_M-25_MI-1_O-2-7_R-3
+        - MD-1_M-28_MI-1_O-2-7_R-3
+        - MD-1_M-31_MI-1_O-2-7_R-3
+        - MD-1_M-34_MI-1_O-2-7_R-3
+        - MD-1_M-37_MI-1_O-2-7_R-3
+        - MD-1_M-40_MI-1_O-2-7_R-3
+        - MD-1_M-43_MI-1_O-2-7_R-3
+        - MD-1_M-46_MI-1_O-2-7_R-3
+        - MD-1_M-49_MI-1_O-2-7_R-3
+        - MD-1_M-52_MI-1_O-2-7_R-3
+        - MD-1_M-55_MI-1_O-2-7_R-3
+        - MD-1_M-58_MI-1_O-2-7_R-3
+        - MD-1_M-61_MI-1_O-2-7_R-3
+        - MD-1_M-64_MI-1_O-2-7_R-3
+        - MD-1_M-67_MI-1_O-2-7_R-3
+        - MD-1_M-70_MI-1_O-2-7_R-3
+      devices/M-0083/0008-switch-2f/semantics.yaml#relay:
+        - MD-2_M-1_MI-1_O-2-7_R-3
+        - MD-2_M-4_MI-1_O-2-7_R-3
+      devices/M-0083/0009-switch-16f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-22_MI-1_O-2-7_R-3
+        - MD-1_M-25_MI-1_O-2-7_R-3
+        - MD-1_M-28_MI-1_O-2-7_R-3
+        - MD-1_M-31_MI-1_O-2-7_R-3
+        - MD-1_M-34_MI-1_O-2-7_R-3
+        - MD-1_M-37_MI-1_O-2-7_R-3
+        - MD-1_M-40_MI-1_O-2-7_R-3
+        - MD-1_M-43_MI-1_O-2-7_R-3
+      devices/M-0083/000A-switch-16f/semantics.yaml#relay:
+        - MD-2_M-1_MI-1_O-2-7_R-3
+        - MD-2_M-4_MI-1_O-2-7_R-3
+        - MD-2_M-7_MI-1_O-2-7_R-3
+        - MD-2_M-10_MI-1_O-2-7_R-3
+        - MD-2_M-13_MI-1_O-2-7_R-3
+        - MD-2_M-16_MI-1_O-2-7_R-3
+        - MD-2_M-19_MI-1_O-2-7_R-3
+        - MD-2_M-22_MI-1_O-2-7_R-3
+        - MD-2_M-25_MI-1_O-2-7_R-3
+        - MD-2_M-28_MI-1_O-2-7_R-3
+        - MD-2_M-31_MI-1_O-2-7_R-3
+        - MD-2_M-34_MI-1_O-2-7_R-3
+        - MD-2_M-37_MI-1_O-2-7_R-3
+        - MD-2_M-40_MI-1_O-2-7_R-3
+        - MD-2_M-43_MI-1_O-2-7_R-3
+        - MD-2_M-46_MI-1_O-2-7_R-3
+      devices/M-0083/000B-switch-8f/semantics.yaml#relay:
+        - MD-2_M-1_MI-1_O-2-7_R-3
+        - MD-2_M-4_MI-1_O-2-7_R-3
+        - MD-2_M-7_MI-1_O-2-7_R-3
+        - MD-2_M-10_MI-1_O-2-7_R-3
+        - MD-2_M-13_MI-1_O-2-7_R-3
+        - MD-2_M-16_MI-1_O-2-7_R-3
+        - MD-2_M-19_MI-1_O-2-7_R-3
+        - MD-2_M-22_MI-1_O-2-7_R-3
+      devices/M-0083/000C-switch-4f/semantics.yaml#relay:
+        - MD-2_M-1_MI-1_O-2-7_R-3
+        - MD-2_M-4_MI-1_O-2-7_R-3
+        - MD-2_M-7_MI-1_O-2-7_R-3
+        - MD-2_M-10_MI-1_O-2-7_R-3
+      devices/M-0083/000D-switch-2f/semantics.yaml#relay:
+        - MD-2_M-1_MI-1_O-2-7_R-3
+        - MD-2_M-4_MI-1_O-2-7_R-3
+      devices/M-0083/000E-switch-1f/semantics.yaml#relay:
+        - MD-2_M-1_MI-1_O-2-7_R-3
+      devices/M-0083/0011-switch-6f-power/semantics.yaml#relay:
+        - O-4_R-10005
+        - O-40_R-119
+        - O-76_R-179
         - O-112_R-56
         - O-148_R-246
         - O-184_R-314
-        - O-40_R-119
+      devices/M-0083/0012-switch-3f-power/semantics.yaml#relay:
         - O-4_R-10005
+        - O-40_R-119
         - O-76_R-179
+      devices/M-0083/0013-switch-20f/semantics.yaml#relay:
         - O-7_R-18
-        - O-8_R-18
-        - native:O-2-7_R-3
-        - native:O-2-8_R-3
-      modules/mdt/universal-staircase/semantics.yaml: [native:O-2-38_R-4, native:O-2-7_R-4]
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-22_MI-1_O-2-7_R-3
+        - MD-1_M-25_MI-1_O-2-7_R-3
+        - MD-1_M-28_MI-1_O-2-7_R-3
+        - MD-1_M-31_MI-1_O-2-7_R-3
+        - MD-1_M-34_MI-1_O-2-7_R-3
+        - MD-1_M-37_MI-1_O-2-7_R-3
+        - MD-1_M-40_MI-1_O-2-7_R-3
+        - MD-1_M-43_MI-1_O-2-7_R-3
+        - MD-1_M-46_MI-1_O-2-7_R-3
+        - MD-1_M-49_MI-1_O-2-7_R-3
+        - MD-1_M-52_MI-1_O-2-7_R-3
+        - MD-1_M-55_MI-1_O-2-7_R-3
+      devices/M-0083/0014-switch-12f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-22_MI-1_O-2-7_R-3
+        - MD-1_M-25_MI-1_O-2-7_R-3
+        - MD-1_M-28_MI-1_O-2-7_R-3
+        - MD-1_M-31_MI-1_O-2-7_R-3
+      devices/M-0083/0015-switch-8f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+      devices/M-0083/0016-switch-4f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+      devices/M-0083/001A-switch-3f-fan-coil/semantics.yaml#relay-4:
+        - O-5_R-104
+        - O-16_R-39
+        - O-27_R-46
+      devices/M-0083/0023-switch-4f-fan-coil/semantics.yaml#relay-4:
+        - O-5_R-15
+        - O-16_R-36
+        - O-27_R-86
+        - O-38_R-109
+      devices/M-0083/00A4-switch-12f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-22_MI-1_O-2-7_R-3
+        - MD-1_M-25_MI-1_O-2-7_R-3
+        - MD-1_M-28_MI-1_O-2-7_R-3
+        - MD-1_M-31_MI-1_O-2-7_R-3
+      devices/M-0083/00A5-switch-8f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-13_MI-1_O-2-7_R-3
+        - MD-1_M-16_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+      devices/M-0083/00A6-switch-4f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+      devices/M-0083/00A7-switch-2f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+      devices/M-0083/00A8-switch-2f/semantics.yaml#relay:
+        - O-7_R-18
+        - MD-1_M-1_MI-1_O-2-7_R-3
+      devices/M-0083/00A9-switch-1f/semantics.yaml#relay:
+        - O-7_R-18
+      devices/M-0083/0211-switch-6f-power-v2/semantics.yaml#relay:
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-15_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+      devices/M-0083/0212-switch-3f-power-v2/semantics.yaml#relay:
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+      devices/M-0083/0317-switch-12f-current/semantics.yaml#relay:
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-15_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-23_MI-1_O-2-7_R-3
+        - MD-1_M-26_MI-1_O-2-7_R-3
+        - MD-1_M-30_MI-1_O-2-7_R-3
+        - MD-1_M-34_MI-1_O-2-7_R-3
+        - MD-1_M-37_MI-1_O-2-7_R-3
+        - MD-1_M-41_MI-1_O-2-7_R-3
+      devices/M-0083/0318-switch-8f-current/semantics.yaml#relay:
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
+        - MD-1_M-15_MI-1_O-2-7_R-3
+        - MD-1_M-19_MI-1_O-2-7_R-3
+        - MD-1_M-23_MI-1_O-2-7_R-3
+        - MD-1_M-26_MI-1_O-2-7_R-3
+      devices/M-0083/0319-switch-4f-current/semantics.yaml#relay:
+        - MD-1_M-10_MI-1_O-2-7_R-3
+        - MD-1_M-1_MI-1_O-2-7_R-3
+        - MD-1_M-4_MI-1_O-2-7_R-3
+        - MD-1_M-7_MI-1_O-2-7_R-3
     rationale: The selected state ref carries the channel's binary on/off feedback.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Switch_Actuator_03.pdf#page=13
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Switch_Actuator_03.pdf#page=13
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/visualization-layout-2/semantics.yaml#switch-1: [native:O-2-1_R-2]
-    rationale: The configured switch status object receives on/off state for the display and toggle operation.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/VC-EASY-03_MDT_TM_V11_EN.pdf#page=39
+    rationale: The configured switch status object receives on/off state for the display and toggle
+      operation.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/VC-EASY-03_MDT_TM_V11_EN.pdf#page=39
   - role: DR-5
     dpts: [DPST-1-1]
     contexts:
-      modules/openknx/virtual-button/semantics.yaml#blind: ["pattern:O-[0-9]+_R-50[0-9]{2}10201"]
+      modules/openknx/virtual-button/semantics.yaml#blind: ['pattern:O-[0-9]+_R-50[0-9]{2}10201']
     rationale: The configured binary press output sends the direction of blind movement.
-    source: https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
+    source:
+      https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/binary-input-contact-2/semantics.yaml: [O-11_R-52, O-16_R-96, O-21_R-144, O-26_R-188]
+      modules/mdt/binary-input-contact-2/semantics.yaml: [O-11_R-52, O-16_R-96, O-21_R-144,
+            O-26_R-188]
       modules/mdt/binary-input-contact-3/semantics.yaml:
         - O-11_R-10103
         - O-16_R-10131
@@ -237,7 +578,8 @@ equivalences:
         - O-31_R-11175
         - O-36_R-11203
         - O-6_R-11035
-      modules/mdt/binary-input-contact/semantics.yaml: [O-11_R-11063, O-16_R-11091, O-1_R-11007, O-6_R-11035]
+      modules/mdt/binary-input-contact/semantics.yaml: [O-11_R-11063, O-16_R-11091, O-1_R-11007,
+            O-6_R-11035]
       modules/mdt/binary-input-paired/semantics.yaml:
         - O-11_R-10006
         - O-11_R-50
@@ -246,12 +588,15 @@ equivalences:
         - O-21_R-142
         - O-31_R-10016
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Binary_Input_Universal_Interface.pdf#page=49
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Binary_Input_Universal_Interface.pdf#page=49
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/binary-input-contact-module-2/semantics.yaml: [native:O-3-1_R-155, native:O-3-4_R-158]
-      modules/mdt/binary-input-contact-module/semantics.yaml: [native:O-3-1_R-155, native:O-3-4_R-158]
+      modules/mdt/binary-input-contact-module-2/semantics.yaml: [native:O-3-1_R-155,
+            native:O-3-4_R-158]
+      modules/mdt/binary-input-contact-module/semantics.yaml: [native:O-3-1_R-155,
+            native:O-3-4_R-158]
       modules/mdt/binary-input-paired-module-2/semantics.yaml:
         - native:O-5-1_R-365
         - native:O-5-1_R-4
@@ -261,7 +606,8 @@ equivalences:
         - native:O-5-1_R-4
         - native:O-5-4_R-772
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Binary_Input_Universal_Interface.pdf#page=49
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Binary_Input_Universal_Interface.pdf#page=49
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
@@ -275,7 +621,8 @@ equivalences:
         - O-6_R-31
         - O-6_R-33
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=29
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=29
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
@@ -288,9 +635,11 @@ equivalences:
         - O-31_R-11175
         - O-36_R-11203
         - O-6_R-11035
-      modules/mdt/button-legacy-rocker/semantics.yaml: [O-11_R-10006, O-1_R-10001, O-21_R-10011, O-31_R-10016]
+      modules/mdt/button-legacy-rocker/semantics.yaml: [O-11_R-10006, O-1_R-10001, O-21_R-10011,
+            O-31_R-10016]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Push_Button.pdf#page=21
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Push_Button.pdf#page=21
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
@@ -317,60 +666,138 @@ equivalences:
         - O-96_R-760
         - O-99_R-780
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Central_Operation_Unit_Smart.pdf#page=141
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Central_Operation_Unit_Smart.pdf#page=141
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/glass-button-plus-layout-2/semantics.yaml:
+      devices/M-0083/0084-glass-button-plus-8/semantics.yaml#blind-key:
+        - O-1_R-10001
+        - O-11_R-10006
+        - O-21_R-65
+        - O-31_R-223
+        - O-21_R-132
+        - O-31_R-263
+      devices/M-0083/0084-glass-button-plus-8/semantics.yaml#blind-key-2:
+        - O-1_R-11007
+        - O-6_R-11035
         - O-11_R-11063
         - O-16_R-11091
-        - O-1_R-11007
         - O-26_R-181
         - O-36_R-292
+      devices/M-0083/0085-glass-button-plus-8-temperature/semantics.yaml#blind-key:
+        - O-1_R-10001
+        - O-11_R-10006
+        - O-21_R-65
+        - O-31_R-223
+        - O-21_R-132
+        - O-31_R-263
+      devices/M-0083/0085-glass-button-plus-8-temperature/semantics.yaml#blind-key-2:
+        - O-1_R-11007
         - O-6_R-11035
-      modules/mdt/glass-button-plus-layout-3/semantics.yaml: [O-21_R-132]
-      modules/mdt/glass-button-plus-layout-4/semantics.yaml: [O-31_R-263]
-      modules/mdt/glass-button-plus/semantics.yaml: [O-11_R-10006, O-1_R-10001, O-21_R-65, O-31_R-223]
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-26_R-181
+        - O-36_R-292
+      devices/M-0083/0086-glass-button-plus-4/semantics.yaml#blind-key:
+        - O-1_R-10001
+        - O-11_R-10006
+      devices/M-0083/0086-glass-button-plus-4/semantics.yaml#blind-key-2:
+        - O-1_R-11007
+        - O-6_R-11035
+        - O-11_R-11063
+        - O-16_R-11091
+      devices/M-0083/0087-glass-button-plus-4-temperature/semantics.yaml#blind-key:
+        - O-1_R-10001
+        - O-11_R-10006
+      devices/M-0083/0087-glass-button-plus-4-temperature/semantics.yaml#blind-key-2:
+        - O-1_R-11007
+        - O-6_R-11035
+        - O-11_R-11063
+        - O-16_R-11091
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Glass_Push_Button.pdf#page=25
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Glass_Push_Button.pdf#page=25
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
       modules/mdt/button-lite-key-lower-2/semantics.yaml: [O-11_R-374, O-14_R-377]
-      modules/mdt/button-lite-key-lower/semantics.yaml: [O-11_R-374, O-14_R-377, O-31_R-854, O-34_R-857]
+      modules/mdt/button-lite-key-lower/semantics.yaml: [O-11_R-374, O-14_R-377, O-31_R-854,
+            O-34_R-857]
       modules/mdt/button-lite-key-upper-2/semantics.yaml: [O-1_R-198, O-4_R-201]
       modules/mdt/button-lite-key-upper-3/semantics.yaml: [O-1_R-198, O-4_R-201]
-      modules/mdt/button-lite-key-upper/semantics.yaml: [O-1_R-198, O-21_R-662, O-24_R-665, O-4_R-201]
+      modules/mdt/button-lite-key-upper/semantics.yaml: [O-1_R-198, O-21_R-662, O-24_R-665,
+            O-4_R-201]
       modules/mdt/button-lite-rocker-2/semantics.yaml: [O-1_R-489, O-4_R-491]
       modules/mdt/button-lite-rocker-3/semantics.yaml: [O-1_R-489, O-4_R-491]
       modules/mdt/button-lite-rocker-4/semantics.yaml: [O-1_R-489, O-4_R-491]
       modules/mdt/button-lite-rocker/semantics.yaml: [O-1_R-489, O-21_R-969, O-24_R-971, O-4_R-491]
-      modules/mdt/glass-button-lite-layout-11/semantics.yaml: [O-14_R-377, O-34_R-857]
-      modules/mdt/glass-button-lite-layout-17/semantics.yaml: [O-1_R-489, O-21_R-969]
-      modules/mdt/glass-button-lite-layout-19/semantics.yaml: [O-24_R-971, O-4_R-491]
-      modules/mdt/glass-button-lite-layout-3/semantics.yaml: [O-24_R-665, O-4_R-201]
-      modules/mdt/glass-button-lite-layout-9/semantics.yaml: [O-11_R-374, O-31_R-854]
-      modules/mdt/glass-button-lite/semantics.yaml: [O-1_R-198, O-21_R-662]
+      devices/M-0083/0090-glass-button-ii-lite-2-temperature/semantics.yaml#blind-key-7:
+        - O-1_R-198
+        - O-21_R-662
+        - O-4_R-201
+        - O-24_R-665
+        - O-11_R-374
+        - O-31_R-854
+        - O-14_R-377
+        - O-34_R-857
+        - O-1_R-489
+        - O-21_R-969
+        - O-4_R-491
+        - O-24_R-971
+      devices/M-0083/0091-glass-button-ii-lite-2/semantics.yaml#blind-key-7:
+        - O-1_R-198
+        - O-21_R-662
+        - O-4_R-201
+        - O-24_R-665
+        - O-11_R-374
+        - O-31_R-854
+        - O-14_R-377
+        - O-34_R-857
+        - O-1_R-489
+        - O-21_R-969
+        - O-4_R-491
+        - O-24_R-971
+      devices/M-0083/0092-glass-button-ii-lite-1-temperature/semantics.yaml#blind-key-7:
+        - O-1_R-198
+        - O-4_R-201
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-489
+        - O-4_R-491
+      devices/M-0083/0093-glass-button-ii-lite-1/semantics.yaml#blind-key-7:
+        - O-1_R-198
+        - O-4_R-201
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-489
+        - O-4_R-491
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Glass_Push_Button_II_Lite_55_63_Basic.pdf#page=44
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Glass_Push_Button_II_Lite_55_63_Basic.pdf#page=44
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/openknx/virtual-button/semantics.yaml#blind: ["pattern:O-[0-9]+_R-50[0-9]{2}10501"]
+      modules/openknx/virtual-button/semantics.yaml#blind: ['pattern:O-[0-9]+_R-50[0-9]{2}10501']
     rationale: The configured binary release output sends the dedicated stop telegram.
-    source: https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
+    source:
+      https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
       modules/mdt/rf-blind/semantics.yaml: [O-15_R-101, O-2_R-3]
-    rationale: The guarded shutter stop and slat-adjustment refs receive the corresponding binary commands.
-    source: https://www.mdt.ch/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Shutter_Actuator.pdf#page=12
+    rationale: The guarded shutter stop and slat-adjustment refs receive the corresponding binary
+      commands.
+    source:
+      https://www.mdt.ch/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Shutter_Actuator.pdf#page=12
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
       modules/mdt/rf-blind/semantics.yaml: [O-14_R-114, O-1_R-2]
-    rationale: The guarded shutter stop and slat-adjustment refs receive the corresponding binary commands.
-    source: https://www.mdt.ch/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Shutter_Actuator.pdf#page=12
+    rationale: The guarded shutter stop and slat-adjustment refs receive the corresponding binary
+      commands.
+    source:
+      https://www.mdt.ch/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Shutter_Actuator.pdf#page=12
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
@@ -382,8 +809,10 @@ equivalences:
         - O-60_R-32
         - O-72_R-32
         - O-87_R-32
-    rationale: The input refs for short travel and stop receive a binary telegram in the selected blind or shutter mode.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=21
+    rationale: The input refs for short travel and stop receive a binary telegram in the selected
+      blind or shutter mode.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=21
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
@@ -395,8 +824,10 @@ equivalences:
         - O-59_R-28
         - O-71_R-28
         - O-86_R-28
-    rationale: The input refs for short travel and stop receive a binary telegram in the selected blind or shutter mode.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=21
+    rationale: The input refs for short travel and stop receive a binary telegram in the selected
+      blind or shutter mode.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=21
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
@@ -404,19 +835,22 @@ equivalences:
       modules/mdt/rf-secure-rocker-blind/semantics.yaml: [native:O-2-1_R-4, native:O-2-4_R-6]
       modules/mdt/rf-secure-secondary-key-blind/semantics.yaml: [native:O-2-1_R-2, native:O-2-4_R-5]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
   - role: DR-6
     dpts: [DPST-1-8]
     contexts:
       modules/mdt/rf-secure-button-shutter/semantics.yaml#shutter-short-operation: [native:O-2-1_R-2]
     rationale: The selected short-travel ref receives a directional step or stop command.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
   - role: DR-6
     dpts: [DPST-1-17]
     contexts:
       modules/mdt/rf-secure-button-shutter/semantics.yaml#shutter: [native:O-2-2_R-1]
     rationale: The selected stop-only ref receives a stop telegram in shutter mode.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
@@ -443,7 +877,8 @@ equivalences:
         - O-31_R-10016
         - O-31_R-223
     rationale: The separately selected blind-mode refs transmit a stop or slat-step telegram.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=17
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=17
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
@@ -451,12 +886,90 @@ equivalences:
       modules/mdt/button-55-rocker/semantics.yaml: [native:O-2-1_R-90, native:O-2-4_R-92]
       modules/mdt/button-smart-key/semantics.yaml: [native:O-2-1_R-142, native:O-2-5_R-145]
       modules/mdt/button-smart-rocker/semantics.yaml: [native:O-2-1_R-100]
-      modules/mdt/glass-button-smart-layout-10/semantics.yaml: [native:O-2-1_R-126, native:O-2-5_R-128]
-      modules/mdt/glass-button-smart-layout-11/semantics.yaml: [native:O-2-1_R-203, native:O-2-5_R-207]
-      modules/mdt/glass-button-smart-layout-12/semantics.yaml: [native:O-2-1_R-126, native:O-2-5_R-128]
-      modules/mdt/glass-button-smart-layout-5/semantics.yaml: [O-85_R-214]
-      modules/mdt/glass-button-smart-layout-7/semantics.yaml: [O-89_R-217]
-      modules/mdt/glass-button-smart-layout-9/semantics.yaml: [native:O-2-1_R-203, native:O-2-5_R-207]
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#blind-key:
+        - O-85_R-214
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#blind-key-9:
+        - O-89_R-217
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#blind-key-10:
+        - MD-1_M-1_MI-1_O-2-1_R-203
+        - MD-1_M-2_MI-1_O-2-1_R-203
+        - MD-1_M-3_MI-1_O-2-1_R-203
+        - MD-1_M-4_MI-1_O-2-1_R-203
+        - MD-1_M-5_MI-1_O-2-1_R-203
+        - MD-1_M-6_MI-1_O-2-1_R-203
+        - MD-1_M-7_MI-1_O-2-1_R-203
+        - MD-1_M-8_MI-1_O-2-1_R-203
+        - MD-1_M-9_MI-1_O-2-1_R-203
+        - MD-1_M-10_MI-1_O-2-1_R-203
+        - MD-1_M-11_MI-1_O-2-1_R-203
+        - MD-1_M-12_MI-1_O-2-1_R-203
+      devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#blind-key-7:
+        - MD-1_M-1_MI-1_O-2-5_R-207
+        - MD-1_M-2_MI-1_O-2-5_R-207
+        - MD-1_M-3_MI-1_O-2-5_R-207
+        - MD-1_M-4_MI-1_O-2-5_R-207
+        - MD-1_M-5_MI-1_O-2-5_R-207
+        - MD-1_M-6_MI-1_O-2-5_R-207
+        - MD-1_M-7_MI-1_O-2-5_R-207
+        - MD-1_M-8_MI-1_O-2-5_R-207
+        - MD-1_M-9_MI-1_O-2-5_R-207
+        - MD-1_M-10_MI-1_O-2-5_R-207
+        - MD-1_M-11_MI-1_O-2-5_R-207
+        - MD-1_M-12_MI-1_O-2-5_R-207
+        - MD-2_M-13_MI-1_O-2-1_R-126
+        - MD-2_M-13_MI-1_O-2-5_R-128
+        - MD-2_M-14_MI-1_O-2-1_R-126
+        - MD-2_M-14_MI-1_O-2-5_R-128
+        - MD-2_M-15_MI-1_O-2-1_R-126
+        - MD-2_M-15_MI-1_O-2-5_R-128
+        - MD-2_M-16_MI-1_O-2-1_R-126
+        - MD-2_M-16_MI-1_O-2-5_R-128
+        - MD-2_M-17_MI-1_O-2-1_R-126
+        - MD-2_M-17_MI-1_O-2-5_R-128
+        - MD-2_M-18_MI-1_O-2-1_R-126
+        - MD-2_M-18_MI-1_O-2-5_R-128
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#blind-key:
+        - O-85_R-214
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#blind-key-9:
+        - O-89_R-217
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#blind-key-10:
+        - MD-1_M-1_MI-1_O-2-1_R-203
+        - MD-1_M-2_MI-1_O-2-1_R-203
+        - MD-1_M-3_MI-1_O-2-1_R-203
+        - MD-1_M-4_MI-1_O-2-1_R-203
+        - MD-1_M-5_MI-1_O-2-1_R-203
+        - MD-1_M-6_MI-1_O-2-1_R-203
+        - MD-1_M-7_MI-1_O-2-1_R-203
+        - MD-1_M-8_MI-1_O-2-1_R-203
+        - MD-1_M-9_MI-1_O-2-1_R-203
+        - MD-1_M-10_MI-1_O-2-1_R-203
+        - MD-1_M-11_MI-1_O-2-1_R-203
+        - MD-1_M-12_MI-1_O-2-1_R-203
+      devices/M-0083/018B-glass-button-ii-smart/semantics.yaml#blind-key-7:
+        - MD-1_M-1_MI-1_O-2-5_R-207
+        - MD-1_M-2_MI-1_O-2-5_R-207
+        - MD-1_M-3_MI-1_O-2-5_R-207
+        - MD-1_M-4_MI-1_O-2-5_R-207
+        - MD-1_M-5_MI-1_O-2-5_R-207
+        - MD-1_M-6_MI-1_O-2-5_R-207
+        - MD-1_M-7_MI-1_O-2-5_R-207
+        - MD-1_M-8_MI-1_O-2-5_R-207
+        - MD-1_M-9_MI-1_O-2-5_R-207
+        - MD-1_M-10_MI-1_O-2-5_R-207
+        - MD-1_M-11_MI-1_O-2-5_R-207
+        - MD-1_M-12_MI-1_O-2-5_R-207
+        - MD-2_M-13_MI-1_O-2-1_R-126
+        - MD-2_M-13_MI-1_O-2-5_R-128
+        - MD-2_M-14_MI-1_O-2-1_R-126
+        - MD-2_M-14_MI-1_O-2-5_R-128
+        - MD-2_M-15_MI-1_O-2-1_R-126
+        - MD-2_M-15_MI-1_O-2-5_R-128
+        - MD-2_M-16_MI-1_O-2-1_R-126
+        - MD-2_M-16_MI-1_O-2-5_R-128
+        - MD-2_M-17_MI-1_O-2-1_R-126
+        - MD-2_M-17_MI-1_O-2-5_R-128
+        - MD-2_M-18_MI-1_O-2-1_R-126
+        - MD-2_M-18_MI-1_O-2-5_R-128
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source: https://www.mdt.de/download/MDT_TM_Glass_Push_Button_Smart.pdf#page=10
   - role: DR-6
@@ -484,36 +997,43 @@ equivalences:
         - O-61_R-663
         - O-7_R-597
     rationale: The configured shutter schedule provides a separate stop or slat-adjustment ref.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Time_Switch_01.pdf#page=10
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Time_Switch_01.pdf#page=10
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
       modules/mdt/visualization-layout-2/semantics.yaml#blind-1: [native:O-2-1_R-29]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/VC-EASY-03_MDT_TM_V11_EN.pdf#page=48
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/VC-EASY-03_MDT_TM_V11_EN.pdf#page=48
   - role: DR-7
     dpts: [DPST-1-1]
     contexts:
       modules/mdt/weather-facade-station/semantics.yaml#wind-alarm: [O-53_R-13]
       modules/mdt/weather-facade-station/semantics.yaml#wind-alarm-secondary: [O-61_R-99]
-    rationale: The guarded wind-threshold refs signal an alarm above the limit and clear it below the limit.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Weather_Station.pdf#page=29
+    rationale: The guarded wind-threshold refs signal an alarm above the limit and clear it below
+      the limit.
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Weather_Station.pdf#page=29
   - role: XDR-RawButton
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/button-blind-key/semantics.yaml: [O-15_R-61, O-20_R-88]
     rationale: The press and release settings use one and zero on this dedicated state ref.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=42
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=42
   - role: XDR-RawButton
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/presence-integrated-key-2/semantics.yaml: [O-136_R-230]
       modules/mdt/presence-integrated-key/semantics.yaml: [O-131_R-203]
     rationale: The ETS key-state refs send pressed and released values in the configured state mode.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_KP_SCN_02_Motion_Detector_V44a.knxprod
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_KP_SCN_02_Motion_Detector_V44a.knxprod
   - role: XDR-RawButton
     dpts: [DPST-1-11]
     contexts:
       modules/mdt/presence-integrated-key-3/semantics.yaml: [O-132_R-71, O-137_R-55]
     rationale: The ETS key-state refs send pressed and released values in the configured state mode.
-    source: https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/BWM-xxxxx-03S_MDT_KP_V11.knxprod
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/BWM-xxxxx-03S_MDT_KP_V11.knxprod

@@ -44,6 +44,18 @@ uv run kds build
 5. Run `just validate`, `just build`, `just lint` and `just test` before opening a PR.
    Describe the application versions covered and the evidence for the semantics.
 
+For applications using derived activation, select the exact ETS references for
+each block. The fingerprint supplies their visibility. Use an authored `when`
+where a visible reference changes its meaning with a parameter value. Bind the
+concrete selectors in the module include. An include can select named `blocks`
+from a shared module and specify the firmware `versions` that use its selectors.
+Use profile prerequisites to preserve existing shared settings and prove that
+the configured references are visible after the profile's writes.
+
+Apply the relevant `library/families.yaml` checklist to each covered version.
+Record `covered` after mapping the feature, `not_present` when the product lacks
+the feature, and `{open: <reason>}` for a known review gap.
+
 For a firmware update, fingerprint the new version and run `kds diff` against a covered
 version. Review the reported changes and provisionally add the new version to `application.yaml`.
 Check the shared mappings against ETS activation for both builds, then validate both versions

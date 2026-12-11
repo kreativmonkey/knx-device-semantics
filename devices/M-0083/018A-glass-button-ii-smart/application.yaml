@@ -1,6 +1,574 @@
 manufacturer: M-0083
-application_number: "018A"
+application_number: 018A
 name: Glass push-button panel with display
 variant: glass-button-ii-smart
 versions:
-  - "30"
+  - '30'
+  - "31"
+family: glass-control
+derived_activation: true
+coverage:
+  "30":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: covered
+    display-text: covered
+    display-alarm: covered
+    room-temperature: covered
+    thermostat: covered
+    proximity: not_present
+    display-presence: covered
+    day-night: covered
+    brightness: covered
+    lock: covered
+  "31":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: covered
+    display-text: covered
+    display-alarm: covered
+    room-temperature: covered
+    thermostat: covered
+    proximity: not_present
+    display-presence: covered
+    day-night: covered
+    brightness: covered
+    lock: covered
+includes:
+  - module: mdt/glass-control
+    alias: mdt/switch-key-documented
+    blocks: [switch-key]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-1, MD-1_M-2_MI-1_O-2-0_R-1, MD-1_M-3_MI-1_O-2-0_R-1,
+            MD-1_M-4_MI-1_O-2-0_R-1, MD-1_M-5_MI-1_O-2-0_R-1, MD-1_M-6_MI-1_O-2-0_R-1,
+            MD-1_M-7_MI-1_O-2-0_R-1, MD-1_M-8_MI-1_O-2-0_R-1, MD-1_M-9_MI-1_O-2-0_R-1,
+            MD-1_M-10_MI-1_O-2-0_R-1, MD-1_M-11_MI-1_O-2-0_R-1, MD-1_M-12_MI-1_O-2-0_R-1]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ["30"]
+  - module: mdt/glass-control
+    alias: mdt/indoor-climate-sensor-documented
+    blocks: [indoor-climate-sensor]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: O-135_R-370
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ["30"]
+  - module: mdt/glass-control
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..11"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-3, CH-3, CH-3, CH-3, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1]
+      object-1: [O-93_R-337, O-96_R-341, O-99_R-345, O-102_R-349, O-86_R-239, O-84_R-227, O-86_R-211,
+        O-86_R-212, O-86_R-153, O-88_R-163, O-86_R-173]
+  - module: mdt/glass-control
+    alias: mdt/colour-control-sensor
+    blocks: [colour-control-sensor]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-86_R-243, O-84_R-231, O-84_R-147, O-86_R-157, O-88_R-167, O-86_R-177]
+  - module: mdt/glass-control
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-86_R-237, O-86_R-238, O-86_R-241, O-86_R-242, O-84_R-225, O-84_R-226, O-84_R-229,
+            O-84_R-230, O-84_R-141, O-84_R-142, O-84_R-145, O-84_R-146, O-86_R-151, O-86_R-152,
+            O-86_R-155, O-86_R-156, O-88_R-161, O-88_R-162, O-88_R-165, O-88_R-166, O-86_R-171,
+            O-86_R-172, O-86_R-175, O-86_R-176]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-4
+    blocks: [switch-key-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-87_R-235, O-85_R-223]
+      object-2: [O-86_R-234, O-84_R-222]
+  - module: mdt/glass-control
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-86_R-233, O-84_R-220, O-84_R-131, O-86_R-132, O-88_R-133, O-86_R-169]
+  - module: mdt/glass-control
+    alias: mdt/indoor-climate-sensor
+    blocks: [indoor-climate-sensor]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: O-135_R-368
+    versions: ["30"]
+  - module: mdt/glass-control
+    alias: mdt/blind-key
+    blocks: [blind-key]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-84_R-213
+      object-2: O-85_R-214
+  - module: mdt/glass-control
+    alias: mdt/dim-key
+    blocks: [dim-key]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-84_R-218
+      object-2: O-85_R-219
+  - module: mdt/glass-control
+    alias: mdt/switch-key-2
+    blocks: [switch-key-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-84_R-134
+      object-2: O-85_R-135
+  - module: mdt/glass-control
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-86_R-120
+  - module: mdt/glass-control
+    alias: mdt/blind-key-9
+    blocks: [blind-key-9]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-89_R-217
+      object-2: O-88_R-216
+  - module: mdt/glass-control
+    alias: mdt/blind-key-10
+    blocks: [blind-key-10]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-202, MD-1_M-2_MI-1_O-2-0_R-202, MD-1_M-3_MI-1_O-2-0_R-202,
+            MD-1_M-4_MI-1_O-2-0_R-202, MD-1_M-5_MI-1_O-2-0_R-202, MD-1_M-6_MI-1_O-2-0_R-202,
+            MD-1_M-7_MI-1_O-2-0_R-202, MD-1_M-8_MI-1_O-2-0_R-202, MD-1_M-9_MI-1_O-2-0_R-202,
+            MD-1_M-10_MI-1_O-2-0_R-202, MD-1_M-11_MI-1_O-2-0_R-202, MD-1_M-12_MI-1_O-2-0_R-202]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-203, MD-1_M-2_MI-1_O-2-1_R-203, MD-1_M-3_MI-1_O-2-1_R-203,
+            MD-1_M-4_MI-1_O-2-1_R-203, MD-1_M-5_MI-1_O-2-1_R-203, MD-1_M-6_MI-1_O-2-1_R-203,
+            MD-1_M-7_MI-1_O-2-1_R-203, MD-1_M-8_MI-1_O-2-1_R-203, MD-1_M-9_MI-1_O-2-1_R-203,
+            MD-1_M-10_MI-1_O-2-1_R-203, MD-1_M-11_MI-1_O-2-1_R-203, MD-1_M-12_MI-1_O-2-1_R-203]
+      object-3: [MD-1_M-1_MI-1_O-2-3_R-205, MD-1_M-2_MI-1_O-2-3_R-205, MD-1_M-3_MI-1_O-2-3_R-205,
+            MD-1_M-4_MI-1_O-2-3_R-205, MD-1_M-5_MI-1_O-2-3_R-205, MD-1_M-6_MI-1_O-2-3_R-205,
+            MD-1_M-7_MI-1_O-2-3_R-205, MD-1_M-8_MI-1_O-2-3_R-205, MD-1_M-9_MI-1_O-2-3_R-205,
+            MD-1_M-10_MI-1_O-2-3_R-205, MD-1_M-11_MI-1_O-2-3_R-205, MD-1_M-12_MI-1_O-2-3_R-205]
+  - module: mdt/glass-control
+    alias: mdt/blind-key-7
+    blocks: [blind-key-7]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-4_R-206, MD-1_M-2_MI-1_O-2-4_R-206, MD-1_M-3_MI-1_O-2-4_R-206,
+            MD-1_M-4_MI-1_O-2-4_R-206, MD-1_M-5_MI-1_O-2-4_R-206, MD-1_M-6_MI-1_O-2-4_R-206,
+            MD-1_M-7_MI-1_O-2-4_R-206, MD-1_M-8_MI-1_O-2-4_R-206, MD-1_M-9_MI-1_O-2-4_R-206,
+            MD-1_M-10_MI-1_O-2-4_R-206, MD-1_M-11_MI-1_O-2-4_R-206, MD-1_M-12_MI-1_O-2-4_R-206,
+            MD-2_M-13_MI-1_O-2-0_R-125, MD-2_M-13_MI-1_O-2-4_R-127, MD-2_M-14_MI-1_O-2-0_R-125,
+            MD-2_M-14_MI-1_O-2-4_R-127, MD-2_M-15_MI-1_O-2-0_R-125, MD-2_M-15_MI-1_O-2-4_R-127,
+            MD-2_M-16_MI-1_O-2-0_R-125, MD-2_M-16_MI-1_O-2-4_R-127, MD-2_M-17_MI-1_O-2-0_R-125,
+            MD-2_M-17_MI-1_O-2-4_R-127, MD-2_M-18_MI-1_O-2-0_R-125, MD-2_M-18_MI-1_O-2-4_R-127]
+      object-2: [MD-1_M-1_MI-1_O-2-5_R-207, MD-1_M-2_MI-1_O-2-5_R-207, MD-1_M-3_MI-1_O-2-5_R-207,
+            MD-1_M-4_MI-1_O-2-5_R-207, MD-1_M-5_MI-1_O-2-5_R-207, MD-1_M-6_MI-1_O-2-5_R-207,
+            MD-1_M-7_MI-1_O-2-5_R-207, MD-1_M-8_MI-1_O-2-5_R-207, MD-1_M-9_MI-1_O-2-5_R-207,
+            MD-1_M-10_MI-1_O-2-5_R-207, MD-1_M-11_MI-1_O-2-5_R-207, MD-1_M-12_MI-1_O-2-5_R-207,
+            MD-2_M-13_MI-1_O-2-1_R-126, MD-2_M-13_MI-1_O-2-5_R-128, MD-2_M-14_MI-1_O-2-1_R-126,
+            MD-2_M-14_MI-1_O-2-5_R-128, MD-2_M-15_MI-1_O-2-1_R-126, MD-2_M-15_MI-1_O-2-5_R-128,
+            MD-2_M-16_MI-1_O-2-1_R-126, MD-2_M-16_MI-1_O-2-5_R-128, MD-2_M-17_MI-1_O-2-1_R-126,
+            MD-2_M-17_MI-1_O-2-5_R-128, MD-2_M-18_MI-1_O-2-1_R-126, MD-2_M-18_MI-1_O-2-5_R-128]
+  - module: mdt/glass-control
+    alias: mdt/colour-control-sensor-2
+    blocks: [colour-control-sensor-2]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-27, MD-1_M-2_MI-1_O-2-0_R-27, MD-1_M-3_MI-1_O-2-0_R-27,
+            MD-1_M-4_MI-1_O-2-0_R-27, MD-1_M-5_MI-1_O-2-0_R-27, MD-1_M-6_MI-1_O-2-0_R-27,
+            MD-1_M-7_MI-1_O-2-0_R-27, MD-1_M-8_MI-1_O-2-0_R-27, MD-1_M-9_MI-1_O-2-0_R-27,
+            MD-1_M-10_MI-1_O-2-0_R-27, MD-1_M-11_MI-1_O-2-0_R-27, MD-1_M-12_MI-1_O-2-0_R-27,
+            MD-2_M-13_MI-1_O-2-0_R-21, MD-2_M-14_MI-1_O-2-0_R-21, MD-2_M-15_MI-1_O-2-0_R-21,
+            MD-2_M-16_MI-1_O-2-0_R-21, MD-2_M-17_MI-1_O-2-0_R-21, MD-2_M-18_MI-1_O-2-0_R-21]
+  - module: mdt/glass-control
+    alias: mdt/dim-key-3
+    blocks: [dim-key-3]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-208, MD-1_M-2_MI-1_O-2-0_R-208, MD-1_M-3_MI-1_O-2-0_R-208,
+            MD-1_M-4_MI-1_O-2-0_R-208, MD-1_M-5_MI-1_O-2-0_R-208, MD-1_M-6_MI-1_O-2-0_R-208,
+            MD-1_M-7_MI-1_O-2-0_R-208, MD-1_M-8_MI-1_O-2-0_R-208, MD-1_M-9_MI-1_O-2-0_R-208,
+            MD-1_M-10_MI-1_O-2-0_R-208, MD-1_M-11_MI-1_O-2-0_R-208, MD-1_M-12_MI-1_O-2-0_R-208,
+            MD-2_M-13_MI-1_O-2-0_R-129, MD-2_M-14_MI-1_O-2-0_R-129, MD-2_M-15_MI-1_O-2-0_R-129,
+            MD-2_M-16_MI-1_O-2-0_R-129, MD-2_M-17_MI-1_O-2-0_R-129, MD-2_M-18_MI-1_O-2-0_R-129]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-209, MD-1_M-2_MI-1_O-2-1_R-209, MD-1_M-3_MI-1_O-2-1_R-209,
+            MD-1_M-4_MI-1_O-2-1_R-209, MD-1_M-5_MI-1_O-2-1_R-209, MD-1_M-6_MI-1_O-2-1_R-209,
+            MD-1_M-7_MI-1_O-2-1_R-209, MD-1_M-8_MI-1_O-2-1_R-209, MD-1_M-9_MI-1_O-2-1_R-209,
+            MD-1_M-10_MI-1_O-2-1_R-209, MD-1_M-11_MI-1_O-2-1_R-209, MD-1_M-12_MI-1_O-2-1_R-209,
+            MD-2_M-13_MI-1_O-2-1_R-130, MD-2_M-14_MI-1_O-2-1_R-130, MD-2_M-15_MI-1_O-2-1_R-130,
+            MD-2_M-16_MI-1_O-2-1_R-130, MD-2_M-17_MI-1_O-2-1_R-130, MD-2_M-18_MI-1_O-2-1_R-130]
+  - module: mdt/glass-control
+    alias: mdt/dim-key-4
+    blocks: [dim-key-4]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-3_R-216, MD-1_M-2_MI-1_O-2-3_R-216, MD-1_M-3_MI-1_O-2-3_R-216,
+            MD-1_M-4_MI-1_O-2-3_R-216, MD-1_M-5_MI-1_O-2-3_R-216, MD-1_M-6_MI-1_O-2-3_R-216,
+            MD-1_M-7_MI-1_O-2-3_R-216, MD-1_M-8_MI-1_O-2-3_R-216, MD-1_M-9_MI-1_O-2-3_R-216,
+            MD-1_M-10_MI-1_O-2-3_R-216, MD-1_M-11_MI-1_O-2-3_R-216, MD-1_M-12_MI-1_O-2-3_R-216,
+            MD-2_M-13_MI-1_O-2-3_R-140, MD-2_M-14_MI-1_O-2-3_R-140, MD-2_M-15_MI-1_O-2-3_R-140,
+            MD-2_M-16_MI-1_O-2-3_R-140, MD-2_M-17_MI-1_O-2-3_R-140, MD-2_M-18_MI-1_O-2-3_R-140]
+  - module: mdt/glass-control
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: "1..72"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-15, MD-1_M-1_MI-1_O-2-0_R-17, MD-1_M-1_MI-1_O-2-0_R-23,
+            MD-1_M-1_MI-1_O-2-0_R-25, MD-1_M-2_MI-1_O-2-0_R-15, MD-1_M-2_MI-1_O-2-0_R-17,
+            MD-1_M-2_MI-1_O-2-0_R-23, MD-1_M-2_MI-1_O-2-0_R-25, MD-1_M-3_MI-1_O-2-0_R-15,
+            MD-1_M-3_MI-1_O-2-0_R-17, MD-1_M-3_MI-1_O-2-0_R-23, MD-1_M-3_MI-1_O-2-0_R-25,
+            MD-1_M-4_MI-1_O-2-0_R-15, MD-1_M-4_MI-1_O-2-0_R-17, MD-1_M-4_MI-1_O-2-0_R-23,
+            MD-1_M-4_MI-1_O-2-0_R-25, MD-1_M-5_MI-1_O-2-0_R-15, MD-1_M-5_MI-1_O-2-0_R-17,
+            MD-1_M-5_MI-1_O-2-0_R-23, MD-1_M-5_MI-1_O-2-0_R-25, MD-1_M-6_MI-1_O-2-0_R-15,
+            MD-1_M-6_MI-1_O-2-0_R-17, MD-1_M-6_MI-1_O-2-0_R-23, MD-1_M-6_MI-1_O-2-0_R-25,
+            MD-1_M-7_MI-1_O-2-0_R-15, MD-1_M-7_MI-1_O-2-0_R-17, MD-1_M-7_MI-1_O-2-0_R-23,
+            MD-1_M-7_MI-1_O-2-0_R-25, MD-1_M-8_MI-1_O-2-0_R-15, MD-1_M-8_MI-1_O-2-0_R-17,
+            MD-1_M-8_MI-1_O-2-0_R-23, MD-1_M-8_MI-1_O-2-0_R-25, MD-1_M-9_MI-1_O-2-0_R-15,
+            MD-1_M-9_MI-1_O-2-0_R-17, MD-1_M-9_MI-1_O-2-0_R-23, MD-1_M-9_MI-1_O-2-0_R-25,
+            MD-1_M-10_MI-1_O-2-0_R-15, MD-1_M-10_MI-1_O-2-0_R-17, MD-1_M-10_MI-1_O-2-0_R-23,
+            MD-1_M-10_MI-1_O-2-0_R-25, MD-1_M-11_MI-1_O-2-0_R-15, MD-1_M-11_MI-1_O-2-0_R-17,
+            MD-1_M-11_MI-1_O-2-0_R-23, MD-1_M-11_MI-1_O-2-0_R-25, MD-1_M-12_MI-1_O-2-0_R-15,
+            MD-1_M-12_MI-1_O-2-0_R-17, MD-1_M-12_MI-1_O-2-0_R-23, MD-1_M-12_MI-1_O-2-0_R-25,
+            MD-2_M-13_MI-1_O-2-0_R-9, MD-2_M-13_MI-1_O-2-0_R-11, MD-2_M-13_MI-1_O-2-0_R-17,
+            MD-2_M-13_MI-1_O-2-0_R-19, MD-2_M-14_MI-1_O-2-0_R-9, MD-2_M-14_MI-1_O-2-0_R-11,
+            MD-2_M-14_MI-1_O-2-0_R-17, MD-2_M-14_MI-1_O-2-0_R-19, MD-2_M-15_MI-1_O-2-0_R-9,
+            MD-2_M-15_MI-1_O-2-0_R-11, MD-2_M-15_MI-1_O-2-0_R-17, MD-2_M-15_MI-1_O-2-0_R-19,
+            MD-2_M-16_MI-1_O-2-0_R-9, MD-2_M-16_MI-1_O-2-0_R-11, MD-2_M-16_MI-1_O-2-0_R-17,
+            MD-2_M-16_MI-1_O-2-0_R-19, MD-2_M-17_MI-1_O-2-0_R-9, MD-2_M-17_MI-1_O-2-0_R-11,
+            MD-2_M-17_MI-1_O-2-0_R-17, MD-2_M-17_MI-1_O-2-0_R-19, MD-2_M-18_MI-1_O-2-0_R-9,
+            MD-2_M-18_MI-1_O-2-0_R-11, MD-2_M-18_MI-1_O-2-0_R-17, MD-2_M-18_MI-1_O-2-0_R-19]
+  - module: mdt/glass-control
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-200, MD-1_M-1_MI-1_O-2-2_R-201, MD-1_M-2_MI-1_O-2-2_R-200,
+            MD-1_M-2_MI-1_O-2-2_R-201, MD-1_M-3_MI-1_O-2-2_R-200, MD-1_M-3_MI-1_O-2-2_R-201,
+            MD-1_M-4_MI-1_O-2-2_R-200, MD-1_M-4_MI-1_O-2-2_R-201, MD-1_M-5_MI-1_O-2-2_R-200,
+            MD-1_M-5_MI-1_O-2-2_R-201, MD-1_M-6_MI-1_O-2-2_R-200, MD-1_M-6_MI-1_O-2-2_R-201,
+            MD-1_M-7_MI-1_O-2-2_R-200, MD-1_M-7_MI-1_O-2-2_R-201, MD-1_M-8_MI-1_O-2-2_R-200,
+            MD-1_M-8_MI-1_O-2-2_R-201, MD-1_M-9_MI-1_O-2-2_R-200, MD-1_M-9_MI-1_O-2-2_R-201,
+            MD-1_M-10_MI-1_O-2-2_R-200, MD-1_M-10_MI-1_O-2-2_R-201, MD-1_M-11_MI-1_O-2-2_R-200,
+            MD-1_M-11_MI-1_O-2-2_R-201, MD-1_M-12_MI-1_O-2-2_R-200, MD-1_M-12_MI-1_O-2-2_R-201,
+            MD-2_M-13_MI-1_O-2-0_R-13, MD-2_M-14_MI-1_O-2-0_R-13, MD-2_M-15_MI-1_O-2-0_R-13,
+            MD-2_M-16_MI-1_O-2-0_R-13, MD-2_M-17_MI-1_O-2-0_R-13, MD-2_M-18_MI-1_O-2-0_R-13]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-5
+    blocks: [switch-key-5]
+    instances: "1..42"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-4_R-4, MD-1_M-1_MI-1_O-2-2_R-179, MD-1_M-2_MI-1_O-2-4_R-4,
+            MD-1_M-2_MI-1_O-2-2_R-179, MD-1_M-3_MI-1_O-2-4_R-4, MD-1_M-3_MI-1_O-2-2_R-179,
+            MD-1_M-4_MI-1_O-2-4_R-4, MD-1_M-4_MI-1_O-2-2_R-179, MD-1_M-5_MI-1_O-2-4_R-4,
+            MD-1_M-5_MI-1_O-2-2_R-179, MD-1_M-6_MI-1_O-2-4_R-4, MD-1_M-6_MI-1_O-2-2_R-179,
+            MD-1_M-7_MI-1_O-2-4_R-4, MD-1_M-7_MI-1_O-2-2_R-179, MD-1_M-8_MI-1_O-2-4_R-4,
+            MD-1_M-8_MI-1_O-2-2_R-179, MD-1_M-9_MI-1_O-2-4_R-4, MD-1_M-9_MI-1_O-2-2_R-179,
+            MD-1_M-10_MI-1_O-2-4_R-4, MD-1_M-10_MI-1_O-2-2_R-179, MD-1_M-11_MI-1_O-2-4_R-4,
+            MD-1_M-11_MI-1_O-2-2_R-179, MD-1_M-12_MI-1_O-2-4_R-4, MD-1_M-12_MI-1_O-2-2_R-179,
+            MD-2_M-13_MI-1_O-2-0_R-1, MD-2_M-13_MI-1_O-2-2_R-3, MD-2_M-13_MI-1_O-2-4_R-4,
+            MD-2_M-14_MI-1_O-2-0_R-1, MD-2_M-14_MI-1_O-2-2_R-3, MD-2_M-14_MI-1_O-2-4_R-4,
+            MD-2_M-15_MI-1_O-2-0_R-1, MD-2_M-15_MI-1_O-2-2_R-3, MD-2_M-15_MI-1_O-2-4_R-4,
+            MD-2_M-16_MI-1_O-2-0_R-1, MD-2_M-16_MI-1_O-2-2_R-3, MD-2_M-16_MI-1_O-2-4_R-4,
+            MD-2_M-17_MI-1_O-2-0_R-1, MD-2_M-17_MI-1_O-2-2_R-3, MD-2_M-17_MI-1_O-2-4_R-4,
+            MD-2_M-18_MI-1_O-2-0_R-1, MD-2_M-18_MI-1_O-2-2_R-3, MD-2_M-18_MI-1_O-2-4_R-4]
+    versions: ["30"]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-6
+    blocks: [switch-key-6]
+    instances: "1..36"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-5, MD-1_M-1_MI-1_O-2-2_R-181, MD-1_M-2_MI-1_O-2-0_R-5,
+            MD-1_M-2_MI-1_O-2-2_R-181, MD-1_M-3_MI-1_O-2-0_R-5, MD-1_M-3_MI-1_O-2-2_R-181,
+            MD-1_M-4_MI-1_O-2-0_R-5, MD-1_M-4_MI-1_O-2-2_R-181, MD-1_M-5_MI-1_O-2-0_R-5,
+            MD-1_M-5_MI-1_O-2-2_R-181, MD-1_M-6_MI-1_O-2-0_R-5, MD-1_M-6_MI-1_O-2-2_R-181,
+            MD-1_M-7_MI-1_O-2-0_R-5, MD-1_M-7_MI-1_O-2-2_R-181, MD-1_M-8_MI-1_O-2-0_R-5,
+            MD-1_M-8_MI-1_O-2-2_R-181, MD-1_M-9_MI-1_O-2-0_R-5, MD-1_M-9_MI-1_O-2-2_R-181,
+            MD-1_M-10_MI-1_O-2-0_R-5, MD-1_M-10_MI-1_O-2-2_R-181, MD-1_M-11_MI-1_O-2-0_R-5,
+            MD-1_M-11_MI-1_O-2-2_R-181, MD-1_M-12_MI-1_O-2-0_R-5, MD-1_M-12_MI-1_O-2-2_R-181,
+            MD-2_M-13_MI-1_O-2-0_R-78, MD-2_M-13_MI-1_O-2-2_R-98, MD-2_M-14_MI-1_O-2-0_R-78,
+            MD-2_M-14_MI-1_O-2-2_R-98, MD-2_M-15_MI-1_O-2-0_R-78, MD-2_M-15_MI-1_O-2-2_R-98,
+            MD-2_M-16_MI-1_O-2-0_R-78, MD-2_M-16_MI-1_O-2-2_R-98, MD-2_M-17_MI-1_O-2-0_R-78,
+            MD-2_M-17_MI-1_O-2-2_R-98, MD-2_M-18_MI-1_O-2-0_R-78, MD-2_M-18_MI-1_O-2-2_R-98]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-6, MD-1_M-1_MI-1_O-2-3_R-182, MD-1_M-2_MI-1_O-2-1_R-6,
+            MD-1_M-2_MI-1_O-2-3_R-182, MD-1_M-3_MI-1_O-2-1_R-6, MD-1_M-3_MI-1_O-2-3_R-182,
+            MD-1_M-4_MI-1_O-2-1_R-6, MD-1_M-4_MI-1_O-2-3_R-182, MD-1_M-5_MI-1_O-2-1_R-6,
+            MD-1_M-5_MI-1_O-2-3_R-182, MD-1_M-6_MI-1_O-2-1_R-6, MD-1_M-6_MI-1_O-2-3_R-182,
+            MD-1_M-7_MI-1_O-2-1_R-6, MD-1_M-7_MI-1_O-2-3_R-182, MD-1_M-8_MI-1_O-2-1_R-6,
+            MD-1_M-8_MI-1_O-2-3_R-182, MD-1_M-9_MI-1_O-2-1_R-6, MD-1_M-9_MI-1_O-2-3_R-182,
+            MD-1_M-10_MI-1_O-2-1_R-6, MD-1_M-10_MI-1_O-2-3_R-182, MD-1_M-11_MI-1_O-2-1_R-6,
+            MD-1_M-11_MI-1_O-2-3_R-182, MD-1_M-12_MI-1_O-2-1_R-6, MD-1_M-12_MI-1_O-2-3_R-182,
+            MD-2_M-13_MI-1_O-2-1_R-79, MD-2_M-13_MI-1_O-2-3_R-99, MD-2_M-14_MI-1_O-2-1_R-79,
+            MD-2_M-14_MI-1_O-2-3_R-99, MD-2_M-15_MI-1_O-2-1_R-79, MD-2_M-15_MI-1_O-2-3_R-99,
+            MD-2_M-16_MI-1_O-2-1_R-79, MD-2_M-16_MI-1_O-2-3_R-99, MD-2_M-17_MI-1_O-2-1_R-79,
+            MD-2_M-17_MI-1_O-2-3_R-99, MD-2_M-18_MI-1_O-2-1_R-79, MD-2_M-18_MI-1_O-2-3_R-99]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-7
+    blocks: [switch-key-7]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-210, MD-1_M-2_MI-1_O-2-2_R-210, MD-1_M-3_MI-1_O-2-2_R-210,
+            MD-1_M-4_MI-1_O-2-2_R-210, MD-1_M-5_MI-1_O-2-2_R-210, MD-1_M-6_MI-1_O-2-2_R-210,
+            MD-1_M-7_MI-1_O-2-2_R-210, MD-1_M-8_MI-1_O-2-2_R-210, MD-1_M-9_MI-1_O-2-2_R-210,
+            MD-1_M-10_MI-1_O-2-2_R-210, MD-1_M-11_MI-1_O-2-2_R-210, MD-1_M-12_MI-1_O-2-2_R-210]
+  - module: mdt/glass-control
+    alias: mdt/thermostat-control-4
+    blocks: [thermostat-control-4]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-199, MD-1_M-2_MI-1_O-2-0_R-199, MD-1_M-3_MI-1_O-2-0_R-199,
+            MD-1_M-4_MI-1_O-2-0_R-199, MD-1_M-5_MI-1_O-2-0_R-199, MD-1_M-6_MI-1_O-2-0_R-199,
+            MD-1_M-7_MI-1_O-2-0_R-199, MD-1_M-8_MI-1_O-2-0_R-199, MD-1_M-9_MI-1_O-2-0_R-199,
+            MD-1_M-10_MI-1_O-2-0_R-199, MD-1_M-11_MI-1_O-2-0_R-199, MD-1_M-12_MI-1_O-2-0_R-199,
+            MD-2_M-13_MI-1_O-2-0_R-122, MD-2_M-14_MI-1_O-2-0_R-122, MD-2_M-15_MI-1_O-2-0_R-122,
+            MD-2_M-16_MI-1_O-2-0_R-122, MD-2_M-17_MI-1_O-2-0_R-122, MD-2_M-18_MI-1_O-2-0_R-122]
+  - module: mdt/glass-control
+    alias: mdt/blind-key-8
+    blocks: [blind-key-8]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-13_MI-1_O-2-0_R-123, MD-2_M-13_MI-1_O-2-1_R-124, MD-2_M-14_MI-1_O-2-0_R-123,
+            MD-2_M-14_MI-1_O-2-1_R-124, MD-2_M-15_MI-1_O-2-0_R-123, MD-2_M-15_MI-1_O-2-1_R-124,
+            MD-2_M-16_MI-1_O-2-0_R-123, MD-2_M-16_MI-1_O-2-1_R-124, MD-2_M-17_MI-1_O-2-0_R-123,
+            MD-2_M-17_MI-1_O-2-1_R-124, MD-2_M-18_MI-1_O-2-0_R-123, MD-2_M-18_MI-1_O-2-1_R-124]
+  - module: mdt/glass-control
+    alias: mdt/blind-key-11
+    blocks: [blind-key-11]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-13_MI-1_O-2-3_R-138, MD-2_M-14_MI-1_O-2-3_R-138, MD-2_M-15_MI-1_O-2-3_R-138,
+            MD-2_M-16_MI-1_O-2-3_R-138, MD-2_M-17_MI-1_O-2-3_R-138, MD-2_M-18_MI-1_O-2-3_R-138]
+  - module: mdt/glass-control
+    alias: mdt/blind-key-12
+    blocks: [blind-key-12]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-13_MI-1_O-2-2_R-139, MD-2_M-14_MI-1_O-2-2_R-139, MD-2_M-15_MI-1_O-2-2_R-139,
+            MD-2_M-16_MI-1_O-2-2_R-139, MD-2_M-17_MI-1_O-2-2_R-139, MD-2_M-18_MI-1_O-2-2_R-139]
+  - module: mdt/glass-control
+    alias: mdt/thermostat-control-5
+    blocks: [thermostat-control-5]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-13_MI-1_O-2-2_R-114, MD-2_M-14_MI-1_O-2-2_R-114, MD-2_M-15_MI-1_O-2-2_R-114,
+            MD-2_M-16_MI-1_O-2-2_R-114, MD-2_M-17_MI-1_O-2-2_R-114, MD-2_M-18_MI-1_O-2-2_R-114]
+  - module: mdt/glass-control
+    alias: mdt/thermostat-control-6
+    blocks: [thermostat-control-6]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-13_MI-1_O-2-1_R-133, MD-2_M-14_MI-1_O-2-1_R-133, MD-2_M-15_MI-1_O-2-1_R-133,
+            MD-2_M-16_MI-1_O-2-1_R-133, MD-2_M-17_MI-1_O-2-1_R-133, MD-2_M-18_MI-1_O-2-1_R-133]
+  - module: mdt/glass-control
+    alias: mdt/function-lock-documented
+    blocks: [function-lock]
+    instances: "1..21"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-2, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1,
+            CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1]
+      object-1: [O-90_R-245, O-131_R-256, O-132_R-19, MD-1_M-1_MI-1_O-2-6_R-229,
+            MD-1_M-2_MI-1_O-2-6_R-229, MD-2_M-13_MI-1_O-2-6_R-153, MD-1_M-3_MI-1_O-2-6_R-229,
+            MD-1_M-4_MI-1_O-2-6_R-229, MD-2_M-14_MI-1_O-2-6_R-153, MD-1_M-5_MI-1_O-2-6_R-229,
+            MD-1_M-6_MI-1_O-2-6_R-229, MD-2_M-15_MI-1_O-2-6_R-153, MD-1_M-7_MI-1_O-2-6_R-229,
+            MD-1_M-8_MI-1_O-2-6_R-229, MD-2_M-16_MI-1_O-2-6_R-153, MD-1_M-9_MI-1_O-2-6_R-229,
+            MD-1_M-10_MI-1_O-2-6_R-229, MD-2_M-17_MI-1_O-2-6_R-153, MD-1_M-11_MI-1_O-2-6_R-229,
+            MD-1_M-12_MI-1_O-2-6_R-229, MD-2_M-18_MI-1_O-2-6_R-153]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/status-indicator-documented
+    blocks: [status-indicator]
+    instances: "1..70"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-104_R-264, O-118_R-267, O-120_R-277, O-119_R-272, O-104_R-265, O-105_R-269,
+            O-105_R-270, O-118_R-268, O-119_R-273, O-106_R-274, O-106_R-275, O-120_R-278,
+            O-103_R-259, O-117_R-262, O-117_R-263, O-107_R-279, O-107_R-280, O-121_R-282,
+            O-121_R-283, O-108_R-284, O-108_R-285, O-122_R-287, O-122_R-288, O-109_R-289,
+            O-109_R-290, O-123_R-292, O-123_R-293, O-110_R-294, O-110_R-295, O-124_R-297,
+            O-124_R-298, O-111_R-299, O-111_R-300, O-125_R-302, O-125_R-303, O-112_R-304,
+            O-112_R-305, O-126_R-307, O-126_R-308, O-113_R-309, O-113_R-310, O-127_R-312,
+            O-127_R-313, O-114_R-314, O-114_R-315, O-128_R-317, O-128_R-318, O-115_R-319,
+            O-129_R-322, O-129_R-323, O-116_R-324, O-130_R-327, O-130_R-328, O-103_R-261,
+            O-103_R-260, O-104_R-266, O-105_R-271, O-106_R-276, O-107_R-281, O-108_R-286,
+            O-109_R-291, O-110_R-296, O-111_R-301, O-112_R-306, O-113_R-311, O-114_R-316,
+            O-115_R-320, O-115_R-321, O-116_R-325, O-116_R-326]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ["30"]
+  - module: mdt/glass-control
+    alias: mdt/display-panel-documented
+    blocks: [display-panel]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-133_R-11, O-133_R-12]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/display-panel-2-documented
+    blocks: [display-panel-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-156_R-15, O-156_R-14]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/display-panel-3-documented
+    blocks: [display-panel-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-134_R-13
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/display-panel-4-documented
+    blocks: [display-panel-4]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-142_R-116, O-143_R-117, O-144_R-118, O-145_R-119]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/display-panel-5-documented
+    blocks: [display-panel-5]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [O-146_R-16, O-147_R-17, O-148_R-18]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/room-setpoint-control-documented
+    blocks: [room-setpoint-control]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: [MD-2_M-13_MI-1_O-2-0_R-120, MD-2_M-14_MI-1_O-2-0_R-120, MD-2_M-15_MI-1_O-2-0_R-120,
+            MD-2_M-16_MI-1_O-2-0_R-120, MD-2_M-17_MI-1_O-2-0_R-120, MD-2_M-18_MI-1_O-2-0_R-120]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - module: mdt/glass-control
+    alias: mdt/indoor-climate-sensor
+    blocks: [indoor-climate-sensor]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [O-135_R-368, O-135_R-370]
+    versions: ["31"]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-5
+    blocks: [switch-key-5]
+    instances: "1..54"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-1, MD-1_M-1_MI-1_O-2-4_R-4, MD-1_M-1_MI-1_O-2-2_R-179,
+            MD-1_M-2_MI-1_O-2-0_R-1, MD-1_M-2_MI-1_O-2-4_R-4, MD-1_M-2_MI-1_O-2-2_R-179,
+            MD-1_M-3_MI-1_O-2-0_R-1, MD-1_M-3_MI-1_O-2-4_R-4, MD-1_M-3_MI-1_O-2-2_R-179,
+            MD-1_M-4_MI-1_O-2-0_R-1, MD-1_M-4_MI-1_O-2-4_R-4, MD-1_M-4_MI-1_O-2-2_R-179,
+            MD-1_M-5_MI-1_O-2-0_R-1, MD-1_M-5_MI-1_O-2-4_R-4, MD-1_M-5_MI-1_O-2-2_R-179,
+            MD-1_M-6_MI-1_O-2-0_R-1, MD-1_M-6_MI-1_O-2-4_R-4, MD-1_M-6_MI-1_O-2-2_R-179,
+            MD-1_M-7_MI-1_O-2-0_R-1, MD-1_M-7_MI-1_O-2-4_R-4, MD-1_M-7_MI-1_O-2-2_R-179,
+            MD-1_M-8_MI-1_O-2-0_R-1, MD-1_M-8_MI-1_O-2-4_R-4, MD-1_M-8_MI-1_O-2-2_R-179,
+            MD-1_M-9_MI-1_O-2-0_R-1, MD-1_M-9_MI-1_O-2-4_R-4, MD-1_M-9_MI-1_O-2-2_R-179,
+            MD-1_M-10_MI-1_O-2-0_R-1, MD-1_M-10_MI-1_O-2-4_R-4, MD-1_M-10_MI-1_O-2-2_R-179,
+            MD-1_M-11_MI-1_O-2-0_R-1, MD-1_M-11_MI-1_O-2-4_R-4, MD-1_M-11_MI-1_O-2-2_R-179,
+            MD-1_M-12_MI-1_O-2-0_R-1, MD-1_M-12_MI-1_O-2-4_R-4, MD-1_M-12_MI-1_O-2-2_R-179,
+            MD-2_M-13_MI-1_O-2-0_R-1, MD-2_M-13_MI-1_O-2-2_R-3, MD-2_M-13_MI-1_O-2-4_R-4,
+            MD-2_M-14_MI-1_O-2-0_R-1, MD-2_M-14_MI-1_O-2-2_R-3, MD-2_M-14_MI-1_O-2-4_R-4,
+            MD-2_M-15_MI-1_O-2-0_R-1, MD-2_M-15_MI-1_O-2-2_R-3, MD-2_M-15_MI-1_O-2-4_R-4,
+            MD-2_M-16_MI-1_O-2-0_R-1, MD-2_M-16_MI-1_O-2-2_R-3, MD-2_M-16_MI-1_O-2-4_R-4,
+            MD-2_M-17_MI-1_O-2-0_R-1, MD-2_M-17_MI-1_O-2-2_R-3, MD-2_M-17_MI-1_O-2-4_R-4,
+            MD-2_M-18_MI-1_O-2-0_R-1, MD-2_M-18_MI-1_O-2-2_R-3, MD-2_M-18_MI-1_O-2-4_R-4]
+    versions: ["31"]
+  - module: mdt/glass-control
+    alias: mdt/status-indicator-documented
+    blocks: [status-indicator]
+    instances: "1..56"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-104_R-264, O-118_R-267, O-120_R-277, O-119_R-272, O-104_R-265, O-105_R-269,
+            O-105_R-270, O-106_R-274, O-106_R-275, O-103_R-259, O-117_R-262, O-107_R-279,
+            O-107_R-280, O-121_R-282, O-108_R-284, O-108_R-285, O-122_R-287, O-109_R-289,
+            O-109_R-290, O-123_R-292, O-110_R-294, O-110_R-295, O-124_R-297, O-111_R-299,
+            O-111_R-300, O-125_R-302, O-112_R-304, O-112_R-305, O-126_R-307, O-113_R-309,
+            O-113_R-310, O-127_R-312, O-114_R-314, O-114_R-315, O-128_R-317, O-115_R-319,
+            O-129_R-322, O-116_R-324, O-130_R-327, O-103_R-261, O-103_R-260, O-104_R-266,
+            O-105_R-271, O-106_R-276, O-107_R-281, O-108_R-286, O-109_R-291, O-110_R-296,
+            O-111_R-301, O-112_R-306, O-113_R-311, O-114_R-316, O-115_R-320, O-115_R-321,
+            O-116_R-325, O-116_R-326]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ["31"]

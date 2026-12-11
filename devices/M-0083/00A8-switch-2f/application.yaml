@@ -1,25 +1,64 @@
 manufacturer: M-0083
-application_number: "00A8"
+application_number: 00A8
 name: 2-output relay actuator
 variant: switch-2f
 versions:
-  - "32"
+  - '32'
+family: switch-actuator
+derived_activation: true
+coverage:
+  "32":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
 includes:
-  - module: mdt/switch
+  - module: mdt/switch-actuator
+    alias: mdt/relay
+    blocks: [relay]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, MD-1_M-1_MI-1_CH-4]
+      object-1: [O-0_R-16, MD-1_M-1_MI-1_O-2-0_R-1]
+      object-2: [O-7_R-18, MD-1_M-1_MI-1_O-2-7_R-3]
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-2, CH-7, CH-7, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5]
+      object-1: [O-1_R-38, O-2_R-39, O-13_R-86, O-14_R-87, MD-2_M-2_MI-1_O-2-1_R-1,
+            MD-2_M-2_MI-1_O-2-2_R-2]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..9"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-2, CH-3, CH-7, CH-7, CH-7, MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5,
+            MD-3_M-3_MI-1_CH-6]
+      object-1: [O-4_R-17, O-4_R-40, O-4_R-50, O-16_R-65, O-16_R-88, O-16_R-98,
+            MD-1_M-1_MI-1_O-2-4_R-2, MD-2_M-2_MI-1_O-2-4_R-3, MD-3_M-3_MI-1_O-2-4_R-2]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-7, CH-2, CH-7, CH-2, CH-1, CH-7, CH-7, MD-1_M-1_MI-1_CH-4,
+            MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5]
+      object-1: [O-6_R-24, O-18_R-72, O-6_R-47, O-18_R-94, O-6_R-48, O-6_R-25, O-18_R-73, O-18_R-95,
+            MD-1_M-1_MI-1_O-2-6_R-11, MD-1_M-1_MI-1_O-2-6_R-12, MD-2_M-2_MI-1_O-2-6_R-12,
+            MD-2_M-2_MI-1_O-2-6_R-13]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      command: O-0_R-16
-      feedback: O-7_R-18
-      channel: CH-1
-      mode: P-5037_R-16
-  - module: mdt/switch
-    instances: "2..2"
-    addressing: module_def
-    module_def: $slot
-    instance_bindings:
-      command: O-2-0_R-1
-      feedback: O-2-7_R-3
-      channel: CH-4
-      slot: MD-1_M-1_MI-1
-      mode: P-61_R-19
+      object-1: O-24_R-1

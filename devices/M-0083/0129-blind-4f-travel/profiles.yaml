@@ -1,0 +1,33 @@
+profiles:
+  - id: blind-1-blind
+    implements: actuator.blind
+    title: Move and stop blind A
+    scope: {channel: CH-3}
+    set:
+      - {param: P-1_R-944, value: 0}
+    provides: [mdt/blind-5#1/blind-5]
+    verification: inferred
+  - id: blind-2-blind
+    implements: actuator.blind
+    title: Move and stop blind B
+    scope: {channel: MD-1_M-3_MI-1_CH-1}
+    set:
+      - {param: P-122_R-945, value: 0}
+    provides: [mdt/blind-5#2/blind-5]
+    verification: inferred
+  - id: blind-3-blind
+    implements: actuator.blind
+    title: Move and stop blind C
+    scope: {channel: MD-1_M-5_MI-1_CH-1}
+    set:
+      - {param: P-123_R-946, value: 0}
+    provides: [mdt/blind-5#3/blind-5]
+    verification: inferred
+  - id: blind-4-blind
+    implements: actuator.blind
+    title: Move and stop blind D
+    scope: {channel: MD-1_M-1_MI-1_CH-1}
+    set:
+      - {param: P-124_R-947, value: 0}
+    provides: [mdt/blind-5#4/blind-5]
+    verification: inferred

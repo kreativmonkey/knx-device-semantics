@@ -555,8 +555,63 @@ roles:
   - id: XDR-DayNightState
     name: Day and night state
     description: Carries the day or night state with the configured polarity.
-    dpt: [DPST-1-1, DPST-1-24]
+    dpt: [DPST-1-1, DPST-1-2, DPST-1-24]
     rationale: Day or night state can influence multiple building functions.
+    standard_candidate: DR-2
+  - id: XDR-DisplayText
+    name: Display text input
+    description: Supplies text for a user-facing display or notification.
+    dpt: [DPST-16-0, DPST-16-1]
+    rationale: KNX defines string telegrams without a display input role.
+    standard_candidate: DR-2
+  - id: XDR-DisplayAlarm
+    name: Display message trigger
+    description: Activates a configured message or alarm on a display.
+    dpt: [DPST-1-5, DPST-1-19]
+    rationale: A panel can show messages for any building function.
+    standard_candidate: DR-7
+  - id: XDR-IndicatorValue
+    name: Indicator value input
+    description: Supplies a binary state, percentage or number to an indicator.
+    dpt: [DPST-1-1, DPST-5-1, DPST-5-5, DPST-5-10]
+    rationale: Indicator thresholds and colours can use more than binary feedback.
+    standard_candidate: DR-2
+  - id: XDR-DisplayPresence
+    name: Display presence input
+    description: Receives presence from the bus to control whether a display wakes or sleeps.
+    dpt: [DPST-1-1, DPST-1-2, DPST-1-18]
+    rationale: This input uses presence to manage the display independently of lighting or HVAC.
+    standard_candidate: DR-2
+  - id: XDR-FunctionLock
+    name: Function lock input
+    description: Receives a command that enables or inhibits a device function.
+    dpt: [DPST-1-3, DPST-1-1]
+    rationale: A lock controls whether subsequent commands are processed.
+    standard_candidate: DR-1
+  - id: XDR-DisplayBrightness
+    name: Display brightness level
+    description: Sets or reports the brightness of a display as a percentage.
+    dpt: [DPST-5-1]
+    rationale: Display brightness is independent of the building lighting load.
+    standard_candidate: DR-14
+  - id: XDR-SceneRecall
+    name: Actuator scene command
+    description: Receives a scene number or a scene control command for a configured output.
+    dpt: [DPST-17-1, DPST-18-1]
+    rationale: Standard actuator roles describe individual loads and do not receive scene commands.
+    standard_candidate: DR-1
+  - id: XDR-StaircaseTrigger
+    name: Staircase timer command
+    description: Starts a timed switching interval on an output.
+    dpt: [DPST-1-1, DPST-1-10, DPST-5-5]
+    rationale: A staircase trigger activates an interval with automatic switch-off.
+    standard_candidate: DR-1
+  - id: XDR-BlindPositionCommand
+    name: Blind position target
+    description: Requests an absolute travel position as a percentage.
+    dpt: [DPST-5-1]
+    rationale: The standard blind roles cover motion, step commands and position feedback.
+    standard_candidate: DR-15
   - id: XDR-DaylightSavingState
     name: Daylight saving state
     description: Reports whether the clock uses summer or winter time with the configured polarity.
@@ -722,7 +777,38 @@ blocks:
     description: Displays a binary status received from the bus.
     roles:
       - DR-2
+      - XDR-IndicatorValue
     rationale: A status indicator displays feedback about a device or process.
+  - id: XFB-DisplayPanel
+    name: Display panel
+    description: Receives content and controls the operating state of a display.
+    roles: [XDR-DisplayText, XDR-DisplayAlarm, XDR-DisplayPresence, XDR-DayNightState, XDR-DisplayBrightness]
+    rationale: The standard blocks do not describe the content and controls of a display.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-FunctionLock
+    name: Function lock control
+    description: Enables or inhibits a device function from the bus.
+    roles: [XDR-FunctionLock]
+    rationale: The same kind of lock applies to buttons, indicators and output channels.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-ActuatorScene
+    name: Actuator scene
+    description: Applies a configured scene to actuator outputs.
+    roles: [XDR-SceneRecall]
+    rationale: A scene can coordinate function blocks for several types of output.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-StaircaseTimer
+    name: Staircase timer
+    description: Operates a relay for a configured duration after a trigger.
+    roles: [XDR-StaircaseTrigger]
+    rationale: The timed switching behavior is a distinct load control function.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-BlindPosition
+    name: Absolute blind position
+    description: Sets or reports an absolute travel or slat position.
+    roles: [XDR-BlindPositionCommand, DR-15, DR-16]
+    rationale: A blind actuator can offer absolute position independently of step and stop control.
+    standard_candidate: FB-Sunblind.20Actuator.20Basic
   - id: XFB-WeatherStatusDisplay
     name: Weather status display
     description: Receives illuminance and displays rain or wind alerts.
