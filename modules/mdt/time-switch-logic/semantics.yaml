@@ -1,0 +1,42 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-6
+    function_types: [FT-1]
+    when:
+      all:
+        - {param: $operation, in: [0, 1, 2]}
+        - {param: $output-type, in: [1]}
+    datapoints:
+      - {com_object: $switch, role: DR-1}
+  - id: scene
+    block: XFB-SceneSender
+    channel: CH-6
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $operation, in: [0, 1, 2]}
+        - {param: $output-type, in: [2]}
+    datapoints:
+      - {com_object: $scene, role: XDR-SceneTrigger}
+  - id: byte-value
+    block: XFB-PresetValueSender
+    channel: CH-6
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $operation, in: [0, 1, 2]}
+        - {param: $output-type, in: [3]}
+    datapoints:
+      - {com_object: $byte-value, role: XDR-PresetValue}
+  - id: percent-value
+    block: XFB-PresetValueSender
+    channel: CH-6
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: $operation, in: [0, 1, 2]}
+        - {param: $output-type, in: [4]}
+    datapoints:
+      - {com_object: $percent-value, role: XDR-PresetValue}

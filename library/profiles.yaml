@@ -277,3 +277,57 @@ profile_types:
         roles: [XDR-SupervisionFault]
       - block: XFB-BusDeviceMonitor
         roles: [XDR-SupervisionIncomingValue]
+  - id: sensor.analog-voltage
+    title: Measure an analog voltage
+    description: Reports voltage measured at an analog input.
+    requires:
+      - block: XFB-AnalogInput
+        roles: [XDR-MeasuredSignalVoltage]
+  - id: sensor.analog-current
+    title: Measure an analog current
+    description: Reports current measured at an analog input.
+    requires:
+      - block: XFB-AnalogInput
+        roles: [XDR-MeasuredSignalCurrent]
+  - id: actuator.analog-level
+    title: Set an analog output level
+    description: Sets and reports the analog output level as a percentage.
+    requires:
+      - block: XFB-AnalogOutput
+        roles: [XDR-AnalogOutputRatioCommand]
+      - block: XFB-AnalogOutput
+        roles: [XDR-AnalogOutputRatioStatus]
+  - id: schedule.shade
+    title: Move a shade on a schedule
+    description: Sends scheduled movement commands to a blind or shutter.
+    requires:
+      - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+        roles: [DR-5]
+  - id: schedule.scene
+    title: Send a scene on a schedule
+    description: Sends configured scenes at the user's scheduled times.
+    requires:
+      - block: XFB-SceneSender
+        roles: [XDR-SceneTrigger]
+  - id: logic.timed-switch
+    title: Send timed switching commands
+    description: Configures a timer to send binary switching commands.
+    requires:
+      - block: FB-Light.20Switching.20Sensor.20Basic
+        roles: [DR-1]
+  - id: gateway.diagnostics
+    title: Report gateway diagnostics
+    description: Exposes a communication error indication and text diagnostics.
+    requires:
+      - block: XFB-DeviceDiagnostics
+        roles: [XDR-CommunicationError]
+      - block: XFB-DeviceDiagnostics
+        roles: [XDR-DiagnosticText]
+  - id: monitor.binary-device
+    title: Monitor a binary group address
+    description: Actively checks a binary group address and reports a supervision alarm.
+    requires:
+      - block: XFB-DeviceSupervision
+        roles: [XDR-SupervisedValue]
+      - block: XFB-DeviceSupervision
+        roles: [XDR-SupervisionAlarm]

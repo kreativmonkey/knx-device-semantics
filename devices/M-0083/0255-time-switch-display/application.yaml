@@ -1,0 +1,94 @@
+manufacturer: M-0083
+application_number: "0255"
+name: Twenty-channel schedule controller with display
+variant: time-switch-display
+versions:
+  - "21"
+includes:
+  - module: mdt/time-switch
+    instances: "1..20"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      enabled:
+        - P-1023_R-2657
+        - P-1024_R-2660
+        - P-2212_R-2663
+        - P-2576_R-2666
+        - P-2953_R-2669
+        - P-3320_R-2672
+        - P-3687_R-2675
+        - P-4054_R-2678
+        - P-4421_R-2681
+        - P-4791_R-2684
+        - P-5161_R-2687
+        - P-5531_R-2690
+        - P-5901_R-2693
+        - P-6271_R-2696
+        - P-6641_R-2699
+        - P-7011_R-2702
+        - P-7381_R-2705
+        - P-7751_R-2708
+        - P-8121_R-2711
+        - P-8491_R-2714
+  - module: mdt/time-switch-display-clock
+    instances: "1..1"
+    addressing: name_template
+  - module: mdt/time-switch-logic
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      operation:
+        - P-1026_R-3841
+        - P-1034_R-3855
+        - P-1042_R-3869
+        - P-2107_R-3883
+        - P-2115_R-3897
+        - P-2123_R-3911
+        - P-81_R-3925
+        - P-109_R-3939
+      output-type:
+        - P-1027_R-3842
+        - P-1035_R-3856
+        - P-1523_R-3870
+        - P-2108_R-3884
+        - P-2116_R-3898
+        - P-2124_R-3912
+        - P-83_R-3926
+        - P-110_R-3940
+      switch:
+        - O-166_R-48
+        - O-171_R-56
+        - O-176_R-64
+        - O-181_R-72
+        - O-186_R-80
+        - O-191_R-88
+        - O-196_R-96
+        - O-201_R-104
+      scene:
+        - O-166_R-49
+        - O-171_R-57
+        - O-176_R-65
+        - O-181_R-73
+        - O-186_R-81
+        - O-191_R-89
+        - O-196_R-97
+        - O-201_R-105
+      byte-value:
+        - O-166_R-50
+        - O-171_R-58
+        - O-176_R-66
+        - O-181_R-74
+        - O-186_R-82
+        - O-191_R-90
+        - O-196_R-98
+        - O-201_R-106
+      percent-value:
+        - O-166_R-51
+        - O-171_R-59
+        - O-176_R-67
+        - O-181_R-75
+        - O-186_R-83
+        - O-191_R-91
+        - O-196_R-99
+        - O-201_R-107

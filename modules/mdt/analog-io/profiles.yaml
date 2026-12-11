@@ -1,0 +1,31 @@
+profiles:
+  - id: voltage-0
+    implements: sensor.analog-voltage
+    title: Measure a 0–10 V signal on channel {n:letter}
+    scope: {module: mdt/analog-io, instance: 1}
+    set:
+      - {param: $direction, value: 1}
+      - {param: $input-range, value: 0}
+      - {param: $reading-voltage-zero, value: 1}
+    provides: [voltage-0]
+    verification: inferred
+  - id: current-1
+    implements: sensor.analog-current
+    title: Measure a 4–20 mA signal on channel {n:letter}
+    scope: {module: mdt/analog-io, instance: 1}
+    set:
+      - {param: $direction, value: 1}
+      - {param: $input-range, value: 3}
+      - {param: $reading-current-offset, value: 1}
+    provides: [current-1]
+    verification: inferred
+  - id: output-ratio-0
+    implements: actuator.analog-level
+    title: Set an analog output level on channel {n:letter}
+    scope: {module: mdt/analog-io, instance: 1}
+    set:
+      - {param: $direction, value: 2}
+      - {param: $output-mode, value: 0}
+      - {param: $feedback-type, value: 1}
+    provides: [output-ratio-0, output-feedback-ratio]
+    verification: inferred

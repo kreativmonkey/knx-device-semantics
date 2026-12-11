@@ -1,0 +1,26 @@
+verification: inferred
+blocks:
+  - id: heartbeat
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-2_R-3, at_least: 1}
+    datapoints:
+      - {com_object: O-452_R-1, role: XDR-DeviceHeartbeat}
+  - id: diagnostic-text
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-14, in: [1]}
+    datapoints:
+      - {com_object: O-453_R-2, role: XDR-DiagnosticText}
+  - id: communication-error
+    block: XFB-DeviceDiagnostics
+    function_types: [FT-0]
+    when:
+      all:
+        - {param: P-12_R-14, in: [1]}
+    datapoints:
+      - {com_object: O-454_R-3, role: XDR-CommunicationError}

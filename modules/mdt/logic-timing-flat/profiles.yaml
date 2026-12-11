@@ -1,0 +1,10 @@
+profiles:
+  - id: timed-switch
+    implements: logic.timed-switch
+    title: Configure timed switching on logic slot {n}
+    scope: {module: mdt/logic-timing-flat, instance: 1}
+    set:
+      - {param: $mode, value: 12}
+      - {param: $timed-output-type, value: 0}
+    provides: [timed-switch]
+    verification: inferred

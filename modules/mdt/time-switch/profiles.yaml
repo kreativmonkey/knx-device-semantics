@@ -1,0 +1,47 @@
+profiles:
+  - id: switch
+    implements: input.light-switch
+    title: Switch on a schedule for channel {n}
+    scope: {module: mdt/time-switch, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: P-3_R-3, value: 0}
+    provides: [switch]
+    verification: inferred
+  - id: blinds
+    implements: schedule.shade
+    title: Move a blind on a schedule for channel {n}
+    scope: {module: mdt/time-switch, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: P-3_R-3, value: 4}
+    provides: [blinds]
+    verification: inferred
+  - id: shutter
+    implements: schedule.shade
+    title: Move a shutter on a schedule for channel {n}
+    scope: {module: mdt/time-switch, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: P-3_R-3, value: 5}
+    provides: [shutter]
+    verification: inferred
+  - id: dimming
+    implements: input.light-level
+    title: Set a dimming level on a schedule for channel {n}
+    scope: {module: mdt/time-switch, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: P-3_R-3, value: 6}
+    provides: [dimming]
+    verification: inferred
+  - id: scene
+    implements: schedule.scene
+    title: Send a scene on a schedule for channel {n}
+    scope: {module: mdt/time-switch, instance: 1}
+    set:
+      - {param: $enabled, value: 1}
+      - {param: P-3_R-3, value: 1}
+      - {param: P-6_R-6, value: 4}
+    provides: [scene]
+    verification: inferred
