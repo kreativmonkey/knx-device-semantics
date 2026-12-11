@@ -179,3 +179,15 @@ profile_types:
     requires:
       - block: XFB-PulseElectricityMeter
         roles: [XDR-AccumulatedElectricalEnergy, XDR-ActivePower]
+  - id: display.binary-indicator
+    title: Display a binary status
+    description: Uses a binary feedback telegram to drive a visual status indicator.
+    requires:
+      - block: XFB-StatusIndicator
+        roles: [DR-2]
+  - id: button.colour
+    title: Send a light colour command
+    description: Configures a control surface to send a combined colour telegram.
+    requires:
+      - block: XFB-ColourControlSensor
+        roles: [XDR-LightColourCommand]

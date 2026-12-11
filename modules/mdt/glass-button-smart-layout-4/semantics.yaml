@@ -1,0 +1,26 @@
+verification: inferred
+blocks:
+  - id: temperature-1
+    block: XFB-IndoorClimateSensor
+    channel: $temperature-channel-1
+    when:
+      all:
+        - param: $temperature-gate-1
+          in: [1]
+        - param: $temperature-gate-2
+          not_in: [0]
+    datapoints:
+      - com_object: $temperature-object-1
+        role: DR-9
+  - id: temperature-2
+    block: XFB-IndoorClimateSensor
+    channel: $temperature-channel-1
+    when:
+      all:
+        - param: $temperature-gate-1
+          in: [1]
+        - param: $temperature-gate-2
+          in: [0]
+    datapoints:
+      - com_object: $temperature-object-2
+        role: DR-9

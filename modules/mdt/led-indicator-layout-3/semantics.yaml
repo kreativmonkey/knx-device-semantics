@@ -1,0 +1,47 @@
+verification: inferred
+blocks:
+  - id: indicator-1
+    block: XFB-StatusIndicator
+    channel: $indicator-channel-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $indicator-gate-1
+          in: [1]
+        - param: $indicator-gate-2
+          in: [1]
+        - param: $indicator-gate-3
+          in: [0]
+    datapoints:
+      - com_object: $indicator-object-1
+        role: DR-2
+  - id: indicator-2
+    block: XFB-StatusIndicator
+    channel: $indicator-channel-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $indicator-gate-1
+          in: [2]
+        - param: $indicator-gate-4
+          in: [1]
+        - param: $indicator-gate-5
+          in: [0]
+    datapoints:
+      - com_object: $indicator-object-2
+        role: DR-2
+  - id: indicator-3
+    block: XFB-StatusIndicator
+    channel: $indicator-channel-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $indicator-gate-1
+          in: [0]
+        - param: $indicator-gate-6
+          in: [1]
+        - param: $indicator-gate-7
+          in: [0]
+    datapoints:
+      - com_object: $indicator-object-3
+        role: DR-2

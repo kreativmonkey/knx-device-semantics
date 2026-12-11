@@ -1,0 +1,13 @@
+verification: inferred
+blocks:
+  - id: thermostat
+    block: XFB-ThermostatControl
+    when:
+      all:
+        - param: $slot-mode-1
+          in: [1]
+        - param: UP-4_R-2
+          in: [14]
+    datapoints:
+      - com_object: O-2-0_R-20
+        role: DR-12

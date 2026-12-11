@@ -1,0 +1,12 @@
+verification: inferred
+blocks:
+  - id: thermostat
+    block: XFB-ThermostatControl
+    channel: $thermostat-channel-1
+    when:
+      all:
+        - param: $thermostat-gate-1
+          in: [1, 2, 3]
+    datapoints:
+      - com_object: $thermostat-object-1
+        role: DR-10

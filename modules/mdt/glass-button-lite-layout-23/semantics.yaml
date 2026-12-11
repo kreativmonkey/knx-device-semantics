@@ -1,0 +1,14 @@
+verification: inferred
+blocks:
+  - id: scene
+    block: XFB-SceneSender
+    channel: $scene-channel-1
+    when:
+      all:
+        - param: $scene-gate-1
+          in: [0, 1]
+        - param: $scene-gate-2
+          in: [2]
+    datapoints:
+      - com_object: $scene-object-1
+        role: XDR-SceneTrigger

@@ -1,0 +1,74 @@
+profiles:
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind from a button
+    scope:
+      module: mdt/visualization-layout-2
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-23_R-40
+        value: 4
+    provides: [blind-1]
+    verification: inferred
+  - id: colour
+    implements: button.colour
+    title: Send a light colour command
+    scope:
+      module: mdt/visualization-layout-2
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-23_R-40
+        value: 9
+      - param: P-43_R-193
+        value: 51
+    provides: [colour-2]
+    verification: inferred
+  - id: dimmer
+    implements: button.light-dimming
+    title: Switch and dim a light
+    scope:
+      module: mdt/visualization-layout-2
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-23_R-40
+        value: 2
+      - param: P-29_R-93
+        value: 2
+    provides: [dimmer-1]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/visualization-layout-2
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-23_R-40
+        value: 6
+      - param: UP-40_R-121
+        value: 0
+    provides: [scene-1]
+    verification: inferred
+  - id: switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope:
+      module: mdt/visualization-layout-2
+      instance: 1
+    set:
+      - param: $slot-mode-1
+        value: 1
+      - param: P-23_R-40
+        value: 1
+      - param: UP-25_R-41
+        value: 0
+    provides: [switch-1]
+    verification: inferred

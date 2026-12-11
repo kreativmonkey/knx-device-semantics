@@ -1,0 +1,109 @@
+profiles:
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind from a button
+    scope:
+      module: mdt/smart-central-panel-layout-18
+      instance: 1
+    set:
+      - param: $blind-gate-1
+        value: 1
+      - param: $blind-gate-2
+        value: 0
+      - param: $blind-gate-3
+        value: 2
+      - param: $blind-gate-4
+        value: 0
+      - param: $blind-gate-5
+        value: 0
+    provides: [blind]
+    verification: inferred
+  - id: colour
+    implements: button.colour
+    title: Send a light colour command
+    scope:
+      module: mdt/smart-central-panel-layout-18
+      instance: 1
+    set:
+      - param: $colour-gate-1
+        value: 1
+      - param: $colour-gate-2
+        value: 0
+      - param: $colour-gate-3
+        value: 3
+      - param: $colour-gate-4
+        value: 1
+      - param: $colour-gate-5
+        value: 9
+      - param: $colour-gate-6
+        value: 1
+    provides: [colour]
+    verification: inferred
+  - id: dimmer
+    implements: button.light-dimming
+    title: Switch and dim a light
+    scope:
+      module: mdt/smart-central-panel-layout-18
+      instance: 1
+    set:
+      - param: $dimmer-gate-1
+        value: 1
+      - param: $dimmer-gate-2
+        value: 0
+      - param: $dimmer-gate-3
+        value: 1
+    provides: [dimmer-1]
+    verification: inferred
+  - id: preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope:
+      module: mdt/smart-central-panel-layout-18
+      instance: 1
+    set:
+      - param: $preset-gate-1
+        value: 1
+      - param: $preset-gate-2
+        value: 0
+      - param: $preset-gate-3
+        value: 3
+      - param: $preset-gate-4
+        value: 1
+      - param: $preset-gate-5
+        value: 2
+    provides: [preset-1]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/smart-central-panel-layout-18
+      instance: 1
+    set:
+      - param: $scene-gate-1
+        value: 1
+      - param: $scene-gate-2
+        value: 0
+      - param: $scene-gate-3
+        value: 3
+      - param: $scene-gate-4
+        value: 1
+      - param: $scene-gate-5
+        value: 4
+    provides: [scene]
+    verification: inferred
+  - id: switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope:
+      module: mdt/smart-central-panel-layout-18
+      instance: 1
+    set:
+      - param: $switch-gate-1
+        value: 1
+      - param: $switch-gate-2
+        value: 0
+      - param: $switch-gate-3
+        value: 0
+    provides: [switch]
+    verification: inferred

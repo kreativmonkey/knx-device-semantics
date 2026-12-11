@@ -1,0 +1,14 @@
+profiles:
+  - id: temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope:
+      module: mdt/glass-button-lite-layout-24
+      instance: 1
+    set:
+      - param: $temperature-gate-1
+        value: 1
+      - param: $temperature-gate-2
+        value: 0
+    provides: [temperature]
+    verification: inferred

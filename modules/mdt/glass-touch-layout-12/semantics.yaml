@@ -1,0 +1,306 @@
+verification: inferred
+blocks:
+  - id: blind-1
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [3]
+    datapoints:
+      - com_object: O-2-0_R-213
+        role: DR-5
+      - com_object: O-2-1_R-214
+        role: DR-6
+  - id: blind-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-7]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [3]
+        - param: UP-254_R-25
+          in: [1, 13, 14]
+        - param: UP-140_R-26
+          in: [0]
+        - param: P-113_R-28
+          in: [1]
+    datapoints:
+      - com_object: O-2-4_R-218
+        role: DR-5
+      - com_object: O-2-5_R-221
+        role: DR-6
+  - id: colour-1
+    block: XFB-ColourControlSensor
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-129_R-32
+          in: [9]
+    datapoints:
+      - com_object: O-2-0_R-206
+        role: XDR-LightColourCommand
+  - id: colour-2
+    block: XFB-ColourControlSensor
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-129_R-32
+          in: [10]
+    datapoints:
+      - com_object: O-2-0_R-15
+        role: XDR-LightColourCommand
+  - id: dimmer
+    block: FB-Dimming.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-6]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [2]
+    datapoints:
+      - com_object: O-2-0_R-209
+        role: DR-1
+      - com_object: O-2-1_R-210
+        role: DR-3
+  - id: preset-1
+    block: XFB-PresetValueSender
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-129_R-32
+          in: [3]
+    datapoints:
+      - com_object: O-2-0_R-199
+        role: XDR-PresetValue
+  - id: preset-2
+    block: XFB-PresetValueSender
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-129_R-32
+          in: [4]
+    datapoints:
+      - com_object: O-2-0_R-200
+        role: XDR-PresetValue
+  - id: preset-3
+    block: XFB-PresetValueSender
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-129_R-32
+          in: [7]
+    datapoints:
+      - com_object: O-2-0_R-203
+        role: XDR-PresetValue
+  - id: preset-4
+    block: XFB-PresetValueSender
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-129_R-32
+          in: [8]
+    datapoints:
+      - com_object: O-2-0_R-204
+        role: XDR-PresetValue
+  - id: raw
+    block: XFB-RawButtonInput
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [7]
+        - param: UP-3_R-11
+          in: [1]
+        - param: UP-4_R-13
+          in: [0]
+    datapoints:
+      - com_object: O-2-0_R-4
+        role: XDR-RawButton
+  - id: scene-1
+    block: XFB-SceneSender
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [10]
+        - param: UP-406_R-193
+          in: [0]
+    datapoints:
+      - com_object: O-2-0_R-142
+        role: XDR-SceneTrigger
+  - id: scene-2
+    block: XFB-SceneSender
+    channel: CH-1
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [10]
+        - param: UP-406_R-193
+          in: [1]
+    datapoints:
+      - com_object: O-2-0_R-143
+        role: XDR-SceneTrigger
+  - id: switch-1
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [1]
+    datapoints:
+      - com_object: O-2-0_R-194
+        role: DR-1
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [1]
+        - param: UP-110_R-4
+          in: [3]
+        - param: P-112_R-6
+          in: [1]
+        - param: P-113_R-8
+          in: [1]
+    datapoints:
+      - com_object: O-2-3_R-197
+        role: DR-1
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [2]
+    datapoints:
+      - com_object: O-2-3_R-211
+        role: DR-2
+  - id: switch-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [4]
+        - param: UP-127_R-31
+          in: [4]
+        - param: P-263_R-112
+          in: [1]
+        - param: P-266_R-141
+          in: [1]
+    datapoints:
+      - com_object: O-2-4_R-47
+        role: DR-1
+  - id: switch-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    channel: CH-1
+    function_types: [FT-1]
+    when:
+      all:
+        - param: $hardware-selection
+          in: [3]
+        - param: $slot-mode-2
+          in: [2]
+        - param: P-107_R-2
+          in: [6]
+        - param: P-385_R-173
+          in: [0, 1, 2]
+    datapoints:
+      - com_object: O-2-2_R-82
+        role: DR-1

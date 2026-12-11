@@ -1,0 +1,72 @@
+profiles:
+  - id: blind
+    implements: button.blind-control
+    title: Move and stop a blind from a button
+    scope:
+      module: mdt/glass-button-plus-layout-4
+      instance: 1
+    set:
+      - param: $blind-gate-1
+        value: 2
+      - param: $blind-gate-2
+        value: 2
+    provides: [blind]
+    verification: inferred
+  - id: dimmer
+    implements: button.light-dimming
+    title: Switch and dim a light
+    scope:
+      module: mdt/glass-button-plus-layout-4
+      instance: 1
+    set:
+      - param: $dimmer-gate-1
+        value: 2
+      - param: $dimmer-gate-2
+        value: 1
+    provides: [dimmer]
+    verification: inferred
+  - id: preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope:
+      module: mdt/glass-button-plus-layout-4
+      instance: 1
+    set:
+      - param: $preset-gate-1
+        value: 2
+      - param: $preset-gate-2
+        value: 0
+      - param: $preset-gate-3
+        value: 258
+      - param: $preset-gate-4
+        value: 0
+    provides: [preset]
+    verification: inferred
+  - id: scene
+    implements: button.scene-trigger
+    title: Send a scene from a button
+    scope:
+      module: mdt/glass-button-plus-layout-4
+      instance: 1
+    set:
+      - param: $scene-gate-1
+        value: 2
+      - param: $scene-gate-2
+        value: 3
+    provides: [scene]
+    verification: inferred
+  - id: switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope:
+      module: mdt/glass-button-plus-layout-4
+      instance: 1
+    set:
+      - param: $switch-gate-1
+        value: 2
+      - param: $switch-gate-2
+        value: 0
+      - param: $switch-gate-3
+        value: 0
+    provides: [switch-2]
+    verification: inferred
