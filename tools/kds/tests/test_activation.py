@@ -113,3 +113,30 @@ def test_family_review_requires_all_features(tmp_path: Path, application_xml: Pa
   )
   app.write_text(original + 'family: relay\ncoverage: {"10": {switch: covered}}\n')
   assert not [f for f in validate(tmp_path) if f.severity == "error"]
+
+
+def test_validator_rejects_repeated_visibility(tmp_path: Path, application_xml: Path) -> None:
+  app = application_xml.stem
+  reference = f'<ComObjectRefRef RefId="{app}_O-10_R-1"/>'
+  source = tmp_path / "conditional.xml"
+  source.write_text(
+    application_xml.read_text().replace(
+      reference,
+      f'<choose ParamRefId="{app}_P-1_R-1"><when test="1">{reference}</when></choose>',
+    )
+  )
+  device = scaffold(read_application(source), tmp_path, "example")
+  metadata = device / "application.yaml"
+  metadata.write_text(metadata.read_text() + "derived_activation: true\n")
+  semantics = device / "semantics.yaml"
+  block = (
+    "verification: inferred\n"
+    "blocks:\n"
+    "  - id: output\n"
+    "    block: FB-Example\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  semantics.write_text(block + "    when: {all: [{param: P-1_R-1, in: [1]}]}\n")
+  assert any(f.rule == "R20" and f.yaml_path == "blocks[0].when" for f in validate(tmp_path))
+  semantics.write_text(block + "    when: {all: [{param: P-2_R-2, in: [1]}]}\n")
+  assert not any(f.rule == "R20" for f in validate(tmp_path))
