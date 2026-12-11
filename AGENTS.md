@@ -228,8 +228,9 @@ Findings identify a file, YAML path and numbered rule. For example, a duplicate 
 Warnings allow validation and builds to complete. Resolve errors before contributing.
 Use [the DPT equivalences](vocab/dpt-equivalences.yaml) for established differences between
 a role's standard subtype and the subtype declared in ETS. Each entry lists the role, accepted
-subtypes, a rationale and a public source. Add an equivalence only for a documented use of
-the role with the same DPT main type. Keep a reference-selection comment where the active
+subtypes, a rationale and a public source. Its `contexts` map names the source semantics
+files and the exact expanded refs covered by that evidence. Add an equivalence only for a
+documented mapping with the same DPT main type. Keep a reference-selection comment where the active
 ref still needs explanation. Missing DPTs have their own R05 warning because the checker
 cannot verify the wire format. Keep any local evidence for an untyped ref and leave the
 fingerprint's DPT empty.

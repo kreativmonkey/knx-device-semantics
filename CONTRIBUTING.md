@@ -61,5 +61,5 @@ shared hardware or layout setting. Check that the generated profiles preserve th
 through prerequisites. [Module instructions](AGENTS.md#reuse-a-module)
 
 Review R05 by separating missing ETS typing from a declared subtype difference. An existing
-equivalence applies to the listed role only. New equivalences need a rationale and a public
-source. Preserve evidence for objects whose DPT is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)
+equivalence applies to the listed role and the exact expanded refs in its source semantics
+file. New equivalences need a rationale and a public source for that mapping. Preserve evidence for objects whose DPT is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)

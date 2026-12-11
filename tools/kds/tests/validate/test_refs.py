@@ -110,6 +110,7 @@ def test_equivalence_only_accepts_a_listed_subtype(
     "equivalences:\n"
     "  - role: DR-1\n"
     "    dpts: [DPST-1-11]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
     "    rationale: The example uses a one-bit state as its switch command.\n"
     "    source: https://example.com/fixture\n"
   )
@@ -126,6 +127,7 @@ def test_equivalence_cannot_add_a_main_type(tmp_path: Path, make_repo: Callable[
     "equivalences:\n"
     "  - role: DR-1\n"
     "    dpts: [DPST-5-1]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
     "    rationale: Invalid example.\n"
     "    source: https://example.com/fixture\n"
   )
@@ -236,3 +238,25 @@ def test_firmware_workflow_lists_version_before_validating(
     text = (Path(__file__).parents[4] / document).read_text().lower()
     assert "provisionally add the new version" in text
     assert "validate both versions" in text
+
+
+def test_equivalence_leaves_other_refs_in_the_same_block_visible(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(tmp_path)
+  fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  original = gzip.decompress(fp.read_bytes())
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b'"DPST-1-11"')))
+  (root / "vocab/dpt-equivalences.yaml").write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-1-11]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
+    "    rationale: The example uses a one-bit state as its switch command.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  semantics = fp.parent.parent / "semantics.yaml"
+  semantics.write_text(
+    semantics.read_text().replace("com_object: O-10_R-1", "com_object: O-11_R-1")
+  )
+  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]

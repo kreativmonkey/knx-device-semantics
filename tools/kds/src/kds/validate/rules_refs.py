@@ -39,7 +39,7 @@ def _subtype_mismatch(actual: set[str], expected: set[str], equivalents: set[str
 
 def dpt_equivalence_findings(vocab: Vocab, root: Path) -> Iterator[Finding]:
   file = root / "vocab/dpt-equivalences.yaml"
-  seen: set[tuple[str, str]] = set()
+  seen: set[tuple[str, str, str, str]] = set()
   for index, entry in enumerate(vocab.equivalences):
     base = f"equivalences[{index}]"
     if vocab.role(entry.role) is None:
@@ -48,9 +48,14 @@ def dpt_equivalence_findings(vocab: Vocab, root: Path) -> Iterator[Finding]:
     expected = main_dpts(vocab.dpts_for_role(entry.role))
     for i, dpt in enumerate(entry.dpts):
       path = f"{base}.dpts[{i}]"
-      if (entry.role, dpt) in seen:
-        yield Finding("R07", "error", file, path, f"Duplicate equivalence for {entry.role}")
-      seen.add((entry.role, dpt))
+      for context, refs in entry.contexts.items():
+        for ref in refs:
+          key = context, entry.role, ref, dpt
+          if key in seen:
+            yield Finding(
+              "R07", "error", file, path, f"Duplicate equivalence for {entry.role} on {ref}"
+            )
+          seen.add(key)
       if not main_dpts({dpt}) <= expected:
         yield Finding(
           "R05", "error", file, path, f"DPT {dpt} has the wrong main type for {entry.role}"
@@ -232,7 +237,11 @@ def block_fingerprint(
           key,
           f"DPT {ko.dpt} on {ko.id} is incompatible with {datapoint.role} in version {version}",
         )
-      elif _subtype_mismatch(actual, expected, vocab.equivalent_dpts.get(datapoint.role, set())):
+      elif _subtype_mismatch(
+        actual,
+        expected,
+        vocab.equivalent_dpts.get(("/".join(file.parts[-4:]), datapoint.role, ko.id), set()),
+      ):
         yield Finding(
           "R05",
           "warning",

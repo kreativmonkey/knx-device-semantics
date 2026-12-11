@@ -262,9 +262,13 @@ class ExtensionsFile(_SourceModel):
 type _DptSubtype = Annotated[str, StringConstraints(pattern=r"^DPST-[0-9]+-[0-9]+$")]
 
 
+type _ScopedRefs = Annotated[list[_Text], Field(min_length=1)]
+
+
 class DptEquivalence(_SourceModel):
   role: _Text
   dpts: list[_DptSubtype] = Field(min_length=1)
+  contexts: dict[_Text, _ScopedRefs] = Field(min_length=1)
   rationale: _Text
   source: HttpUrl
 

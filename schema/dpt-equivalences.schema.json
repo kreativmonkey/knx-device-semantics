@@ -14,6 +14,17 @@
           "title": "Dpts",
           "type": "array"
         },
+        "contexts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_ScopedRefs"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/_Text"
+          },
+          "title": "Contexts",
+          "type": "object"
+        },
         "rationale": {
           "$ref": "#/$defs/_Text"
         },
@@ -28,6 +39,7 @@
       "required": [
         "role",
         "dpts",
+        "contexts",
         "rationale",
         "source"
       ],
@@ -37,6 +49,13 @@
     "_DptSubtype": {
       "pattern": "^DPST-[0-9]+-[0-9]+$",
       "type": "string"
+    },
+    "_ScopedRefs": {
+      "items": {
+        "$ref": "#/$defs/_Text"
+      },
+      "minItems": 1,
+      "type": "array"
     },
     "_Text": {
       "pattern": "\\S",

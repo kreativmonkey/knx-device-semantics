@@ -172,10 +172,12 @@ class Vocab:
   equivalences: list[DptEquivalence] = field(default_factory=list[DptEquivalence])
 
   @cached_property
-  def equivalent_dpts(self) -> dict[str, set[str]]:
-    result: dict[str, set[str]] = {}
+  def equivalent_dpts(self) -> dict[tuple[str, str, str], set[str]]:
+    result: dict[tuple[str, str, str], set[str]] = {}
     for equivalence in self.equivalences:
-      result.setdefault(equivalence.role, set()).update(equivalence.dpts)
+      for context, refs in equivalence.contexts.items():
+        for ref in refs:
+          result.setdefault((context, equivalence.role, ref), set()).update(equivalence.dpts)
     return result
 
   @cached_property
