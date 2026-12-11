@@ -56,9 +56,11 @@ hash. Add that evidence to `compatible_build_hashes`. Check each source with `--
 the comparison after replacing the canonical fingerprint. [Firmware instructions](AGENTS.md#extend-firmware-coverage)
 
 For reuse across native ETS module instances, select the exact instance path, including any
-nested submodule segments. Use include `activation_conditions` when the module depends on a
-shared hardware or layout setting. Check that the generated profiles preserve that setting
-through prerequisites. [Module instructions](AGENTS.md#reuse-a-module)
+nested submodule segments. Use `$key` bindings for slots, channels, object refs or
+application parameters. List bindings follow the include's instance range. Use
+`activation_conditions` for hardware or layout settings that control ETS visibility, and
+`profile_prerequisites` for preset-only checks. An `instance_count_param` adds a
+per-instance visibility condition and a prerequisite that preserves the user's count. [Module instructions](AGENTS.md#reuse-a-module)
 
 Review R05 by separating missing ETS typing from a declared subtype difference. An existing
 equivalence applies to the listed role and the exact expanded refs in its source semantics

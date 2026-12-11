@@ -193,20 +193,40 @@ profile can set `scope: {module: openknx/virtual-button, instance: 3}` and provi
 expanded block such as `openknx/virtual-button#3/input`. Verify every instance across all
 covered versions.
 
-Use `instance_count_param` on an include when a global count controls instance visibility.
-Expansion adds a profile prerequisite using `at_least: <instance>`. Use
-`profile_prerequisites` for other include-wide preconditions, such as a module enable flag.
-Consumers must check all exported `prerequisites` against current values before applying
-`set`. When a profile needs a larger count, let the user enable the instance and preserve
-any already higher count.
+Use `activation_conditions` when an ETS selector determines the presence of the module or
+its refs. Expansion adds these conditions to each block's `when.all` and each profile's
+`prerequisites`. Use `profile_prerequisites` for preconditions that apply only to using
+the preset. Consumers check the prerequisites against current values before applying `set`.
 
-Use `activation_conditions` on an include when application parameters control the
-presence of the whole module. Supply application-relative parameter refs or selectors
-bound through `instance_bindings` or `parameter_bindings`. Expansion adds the conditions
-to every block's `when.all` and to every profile's `prerequisites`. A module used with
-these conditions must express its local block conditions with `when.all`.
-The profile keeps its channel or module scope, and consumers check the application
-parameters before applying the profile's settings.
+When an ETS count enables the first N instances, set `instance_count_param`. Expansion
+adds `at_least: <instance>` on that parameter to both the block's `when.all` and the
+profile's `prerequisites`. Keep the count out of the preset's writes so a higher
+configured count remains intact. Use local `when.all` conditions with either include guard.
+
+The include below selects two native slots. The list supplies one slot per ordinal in
+`instances`. A module can use `$channel` in a channel field and `$command` in a
+communication-object selector. The `$layout` parameter selector resolves application-wide.
+
+```yaml
+manufacturer: M-FFFF
+application_number: "0001"
+name: Example input module
+variant: example
+versions: ["10"]
+includes:
+  - module: example/button
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: [MD-1_M-2_MI-1, MD-1_M-7_MI-1]
+      channel: CH-1
+      command: O-2_R-1
+      layout: P-7_R-1
+    activation_conditions: [{param: $layout, in: [1]}]
+    profile_prerequisites: [{param: P-8_R-1, in: [1]}]
+    instance_count_param: P-9_R-1
+```
 
 ## Verification levels
 
@@ -244,7 +264,7 @@ fingerprint's DPT empty.
 | R05 | A standard role must occur in a declared FunctionType if any are declared. A KO must match the role's DPT main number. Missing DPTs and subtypes outside the role and its documented equivalences warn. |
 | R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
 | R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
-| R08 | Profile settings and matching prerequisites satisfy the conditions of every provided block. |
+| R08 | Profile prerequisites have a common value in each native parameter domain. Profile settings and prerequisites activate every provided block. |
 | R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
 | R10 | Each extension and profile type is used by a real device or module. |
 | R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |

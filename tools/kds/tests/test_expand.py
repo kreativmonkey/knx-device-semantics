@@ -3,8 +3,9 @@ from typing import cast
 
 import pytest
 from pydantic import ValidationError
+from ruamel.yaml import YAML
 
-from kds.expand import expand_application
+from kds.expand import expand_application, module_instance_id, module_instances
 from kds.fingerprint import load_fingerprint, write_fingerprint
 from kds.model import (
   ApplicationFile,
@@ -431,3 +432,25 @@ def test_instance_count_controls_block_visibility_and_preserves_profile_count(
     assert block.when == When(all=[count])
     assert count in profile.prerequisites
     assert all(setting.param != count.param for setting in profile.set)
+
+
+def test_contributor_example_separates_visibility_from_profile_prerequisites() -> None:
+  docs = Path(__file__).parents[3] / "AGENTS.md"
+  examples = docs.read_text().split("```yaml\n")[1:]
+  example = next(body.split("```")[0] for body in examples if "module_def: $slot" in body)
+  data: object = YAML(typ="safe").load(example)  # pyright: ignore[reportUnknownMemberType]
+  fixture = ApplicationFile.model_validate(data)
+  (include,) = fixture.includes
+  assert [module_instance_id(include, i) for i in module_instances(include)] == [
+    "MD-1_M-2_MI-1",
+    "MD-1_M-7_MI-1",
+  ]
+  assert include.instance_bindings["channel"] == "CH-1"
+  assert include.instance_bindings["command"] == "O-2_R-1"
+  assert include.activation_conditions == [
+    Condition.model_validate({"param": "$layout", "in": [1]})
+  ]
+  assert include.profile_prerequisites == [
+    Condition.model_validate({"param": "P-8_R-1", "in": [1]})
+  ]
+  assert include.instance_count_param == "P-9_R-1"
