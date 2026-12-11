@@ -110,7 +110,7 @@ def test_module_scope_rejects_provides_from_another_instance(
   profile.scope.module = MODULE_ID
   profile.scope.instance = 1
   entry.profiles.profiles.append(profile)
-  assert [f.yaml_path for f in validate_repo(repo, tmp_path) if f.rule == "R17"] == [
+  assert [f.yaml_path for f in validate_repo(repo, tmp_path, full=True) if f.rule == "R17"] == [
     "profiles[0].provides[0]"
   ]
 
@@ -187,7 +187,7 @@ def test_ref_template_renders_padded_instance(tmp_path: Path, application_xml: P
   assert expanded.findings == []
   assert expanded.blocks[0].datapoints[0].com_object == "O-11_R-01"
   assert expanded.blocks[0].id == f"{MODULE_ID}#1/button-01"
-  assert {finding.rule for finding in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+  assert {finding.rule for finding in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
 
 
 def test_module_def_resolves_distinct_concrete_instances(tmp_path: Path, module_xml: Path) -> None:
@@ -262,7 +262,7 @@ def test_module_include_binds_nonconsecutive_slots(tmp_path: Path, module_xml: P
   assert [p.title for p in expanded.profiles] == ["Output B", "Output C"]
   assert all(b.verification == "documentation" for b in expanded.blocks)
   assert all(str(p.source) == "https://example.com/manual" for p in expanded.profiles)
-  assert {f.rule for f in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+  assert {f.rule for f in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
 
 
 def test_instance_binding_requires_a_value_per_instance() -> None:
@@ -303,7 +303,7 @@ def test_module_aliases_allow_two_instances_with_the_same_ordinal(
     "example/second#1/button-1",
   ]
   assert [p.scope.module for p in expanded.profiles] == ["example/first", "example/second"]
-  assert {f.rule for f in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+  assert {f.rule for f in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
 
 
 def test_include_activation_expands_per_instance_and_preserves_scope(
@@ -335,7 +335,7 @@ def test_include_activation_expands_per_instance_and_preserves_scope(
       module="example/installed-button", instance=index + 1
     )
     assert expanded.profiles[index].set == profile.set
-  assert {finding.rule for finding in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+  assert {finding.rule for finding in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
 
 
 def test_include_activation_guards_an_unconditional_native_block(
@@ -359,7 +359,7 @@ def test_include_activation_guards_an_unconditional_native_block(
   activation = Condition(param="P-4_R-4", at_least=1)
   assert all(block.when == When(all=[activation]) for block in expanded.blocks)
   assert all(profile.prerequisites == [activation] for profile in expanded.profiles)
-  assert {finding.rule for finding in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+  assert {finding.rule for finding in validate_repo(repo, tmp_path, full=True)} == {"R04", "R09"}
 
 
 def test_include_activation_reports_unrepresentable_disjunction(
@@ -407,7 +407,7 @@ def test_expanded_id_collision_reports_both_sources(
   else:
     identifier = _make_collision(module.profiles.profiles, entry.profiles.profiles, origin)
     filename = "profiles.yaml"
-  findings = validate_repo(repo, tmp_path)
+  findings = validate_repo(repo, tmp_path, full=True)
   finding = next(f for f in findings if f.rule == "R07" and "expanded" in f.message)
   assert finding.file == module.dir / filename
   second_index = int(origin == "template")
