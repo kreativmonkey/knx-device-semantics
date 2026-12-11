@@ -223,9 +223,12 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/rf-dimmer-a/semantics.yaml: [native:O-2-5_R-1]
-      modules/mdt/rf-dimmer-b/semantics.yaml: [native:O-2-5_R-1]
-      modules/mdt/rf-dimmer-tunable-white/semantics.yaml: [O-21_R-27, O-41_R-17, O-5_R-25]
+      modules/mdt/rf-devices/semantics.yaml#dim-output-2: [native:O-2-5_R-1]
+      modules/mdt/rf-devices/semantics.yaml#dim-output-3: [O-5_R-25, native:O-2-5_R-1]
+      modules/mdt/rf-devices/semantics.yaml#dim-output-4: [O-41_R-17]
+      modules/mdt/rf-devices/semantics.yaml#dim-output-8: [O-21_R-27]
+      modules/mdt/rf-devices/semantics.yaml#rf-dimmer-a-dim-output: [native:O-2-5_R-1]
+      modules/mdt/rf-devices/semantics.yaml#rf-dimmer-b-dim-output: [native:O-2-5_R-1]
     rationale: The ETS state refs report binary feedback for the selected switching or dimming
       output.
     source:
@@ -233,7 +236,8 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/rf-relay/semantics.yaml: [O-13_R-10021, O-13_R-10029, O-5_R-10005, O-5_R-10013]
+      modules/mdt/rf-devices/semantics.yaml#rf-relay-relay: [O-13_R-10021, O-5_R-10005]
+      modules/mdt/rf-devices/semantics.yaml#rf-relay-relay-2: [O-13_R-10029, O-5_R-10013]
     rationale: The ETS state refs report binary feedback for the selected switching or dimming
       output.
     source:
@@ -241,7 +245,8 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/rf-socket/semantics.yaml: [O-5_R-10005, O-5_R-10013]
+      modules/mdt/rf-devices/semantics.yaml#rf-socket-relay: [O-5_R-10005]
+      modules/mdt/rf-devices/semantics.yaml#rf-socket-relay-2: [O-5_R-10013]
     rationale: The ETS state refs report binary feedback for the selected switching or dimming
       output.
     source:
@@ -249,31 +254,12 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/rf-button-relay/semantics.yaml:
-        - O-109_R-420
-        - O-109_R-421
-        - O-119_R-439
-        - O-119_R-440
-        - O-32_R-371
-        - O-32_R-376
-        - O-42_R-384
-        - O-42_R-387
-        - O-50_R-371
-        - O-50_R-376
-        - O-60_R-384
-        - O-60_R-387
-        - O-62_R-371
-        - O-62_R-376
-        - O-72_R-384
-        - O-72_R-387
-        - O-74_R-371
-        - O-74_R-376
-        - O-84_R-384
-        - O-84_R-387
-        - O-89_R-371
-        - O-89_R-376
-        - O-99_R-384
-        - O-99_R-387
+      modules/mdt/rf-devices/semantics.yaml#rf-button-relay-relay: [O-109_R-420, O-119_R-439,
+            O-32_R-371, O-42_R-384, O-50_R-371, O-60_R-384, O-62_R-371, O-72_R-384, O-74_R-371,
+            O-84_R-384, O-89_R-371, O-99_R-384]
+      modules/mdt/rf-devices/semantics.yaml#rf-button-relay-relay-2: [O-109_R-421, O-119_R-440,
+            O-32_R-376, O-42_R-387, O-50_R-376, O-60_R-387, O-62_R-376, O-72_R-387, O-74_R-376,
+            O-84_R-387, O-89_R-376, O-99_R-387]
     rationale: The selected state ref carries the channel's binary on/off feedback.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=19
@@ -535,7 +521,8 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/visualization-layout-2/semantics.yaml#switch-1: [native:O-2-1_R-2]
+      modules/mdt/display-visualization/semantics.yaml#visualization-layout-2-switch-key: [
+            native:O-2-1_R-2]
     rationale: The configured switch status object receives on/off state for the display and toggle
       operation.
     source:
@@ -643,28 +630,14 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/glass-central-panel-layout-7/semantics.yaml: [O-63_R-117]
-      modules/mdt/glass-central-panel-layout-8/semantics.yaml: [O-69_R-281]
-      modules/mdt/glass-central-panel-layout-9/semantics.yaml:
-        - O-102_R-800
-        - O-105_R-820
-        - O-108_R-860
-        - O-111_R-880
-        - O-114_R-900
-        - O-117_R-920
-        - O-120_R-940
-        - O-123_R-960
-        - O-126_R-980
-        - O-72_R-854
-        - O-75_R-620
-        - O-78_R-640
-        - O-81_R-660
-        - O-84_R-680
-        - O-87_R-700
-        - O-90_R-720
-        - O-93_R-740
-        - O-96_R-760
-        - O-99_R-780
+      modules/mdt/display-visualization/semantics.yaml#glass-central-panel-layout-7-blind-key: [
+            O-63_R-117]
+      modules/mdt/display-visualization/semantics.yaml#glass-central-panel-layout-8-blind-key: [
+            O-69_R-281]
+      modules/mdt/display-visualization/semantics.yaml#glass-central-panel-layout-9-blind-key: [
+            O-102_R-800, O-105_R-820, O-108_R-860, O-111_R-880, O-114_R-900, O-117_R-920,
+            O-120_R-940, O-123_R-960, O-126_R-980, O-72_R-854, O-75_R-620, O-78_R-640, O-81_R-660,
+            O-84_R-680, O-87_R-700, O-90_R-720, O-93_R-740, O-96_R-760, O-99_R-780]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Central_Operation_Unit_Smart.pdf#page=141
@@ -785,7 +758,8 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/rf-blind/semantics.yaml: [O-15_R-101, O-2_R-3]
+      modules/mdt/rf-devices/semantics.yaml#blind-output-8: [O-2_R-3]
+      modules/mdt/rf-devices/semantics.yaml#rf-blind-blind-output-2: [O-15_R-101]
     rationale: The guarded shutter stop and slat-adjustment refs receive the corresponding binary
       commands.
     source:
@@ -793,7 +767,8 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/rf-blind/semantics.yaml: [O-14_R-114, O-1_R-2]
+      modules/mdt/rf-devices/semantics.yaml#blind-output-7: [O-1_R-2]
+      modules/mdt/rf-devices/semantics.yaml#rf-blind-blind-output: [O-14_R-114]
     rationale: The guarded shutter stop and slat-adjustment refs receive the corresponding binary
       commands.
     source:
@@ -801,14 +776,8 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/rf-button-shading/semantics.yaml:
-        - O-107_R-445
-        - O-30_R-32
-        - O-48_R-32
-        - O-59_R-32
-        - O-60_R-32
-        - O-72_R-32
-        - O-87_R-32
+      modules/mdt/rf-devices/semantics.yaml#rf-button-shading-blind-output-2: [O-107_R-445,
+            O-30_R-32, O-48_R-32, O-59_R-32, O-60_R-32, O-72_R-32, O-87_R-32]
     rationale: The input refs for short travel and stop receive a binary telegram in the selected
       blind or shutter mode.
     source:
@@ -816,14 +785,8 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/rf-button-shading/semantics.yaml:
-        - O-106_R-392
-        - O-29_R-28
-        - O-47_R-28
-        - O-58_R-28
-        - O-59_R-28
-        - O-71_R-28
-        - O-86_R-28
+      modules/mdt/rf-devices/semantics.yaml#rf-button-shading-blind-output: [O-106_R-392, O-29_R-28,
+            O-47_R-28, O-58_R-28, O-59_R-28, O-71_R-28, O-86_R-28]
     rationale: The input refs for short travel and stop receive a binary telegram in the selected
       blind or shutter mode.
     source:
@@ -831,51 +794,39 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/rf-secure-primary-key-blind/semantics.yaml: [native:O-2-1_R-2, native:O-2-4_R-5]
-      modules/mdt/rf-secure-rocker-blind/semantics.yaml: [native:O-2-1_R-4, native:O-2-4_R-6]
-      modules/mdt/rf-secure-secondary-key-blind/semantics.yaml: [native:O-2-1_R-2, native:O-2-4_R-5]
+      modules/mdt/rf-devices/semantics.yaml#blind-key: [native:O-2-4_R-5, native:O-2-4_R-6]
+      modules/mdt/rf-devices/semantics.yaml#blind-key-2: [native:O-2-1_R-4]
+      modules/mdt/rf-devices/semantics.yaml#rf-secure-primary-key-blind-blind-key: [native:O-2-1_R-2]
+      modules/mdt/rf-devices/semantics.yaml#rf-secure-rocker-blind-blind-key: [native:O-2-1_R-4]
+      modules/mdt/rf-devices/semantics.yaml#rf-secure-secondary-key-blind-blind-key: [
+            native:O-2-1_R-2]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
   - role: DR-6
     dpts: [DPST-1-8]
     contexts:
-      modules/mdt/rf-secure-button-shutter/semantics.yaml#shutter-short-operation: [native:O-2-1_R-2]
+      modules/mdt/rf-devices/semantics.yaml#blind-output-7: [native:O-2-1_R-2]
     rationale: The selected short-travel ref receives a directional step or stop command.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
   - role: DR-6
     dpts: [DPST-1-17]
     contexts:
-      modules/mdt/rf-secure-button-shutter/semantics.yaml#shutter: [native:O-2-2_R-1]
+      modules/mdt/rf-devices/semantics.yaml#rf-secure-button-shutter-blind-output: [native:O-2-2_R-1]
     rationale: The selected stop-only ref receives a stop telegram in shutter mode.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/RF-TAL55Bx0x-01S_MDT_KP_V12.knxprod
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/rf-binary-input-key/semantics.yaml: [O-1_R-11007, O-6_R-11035]
-      modules/mdt/rf-binary-input-rocker/semantics.yaml: [O-1_R-10001]
-      modules/mdt/rf-button-key/semantics.yaml:
-        - O-11_R-11063
-        - O-16_R-11091
-        - O-1_R-11007
-        - O-21_R-11119
-        - O-21_R-132
-        - O-26_R-11147
-        - O-26_R-181
-        - O-31_R-11175
-        - O-31_R-263
-        - O-36_R-11203
-        - O-36_R-292
-        - O-6_R-11035
-      modules/mdt/rf-button-rocker/semantics.yaml#blind:
-        - O-11_R-10006
-        - O-1_R-10001
-        - O-21_R-10011
-        - O-21_R-65
-        - O-31_R-10016
-        - O-31_R-223
+      modules/mdt/rf-devices/semantics.yaml#blind: [O-11_R-10006, O-1_R-10001, O-21_R-10011,
+            O-21_R-65, O-31_R-10016, O-31_R-223]
+      modules/mdt/rf-devices/semantics.yaml#rf-binary-input-key-blind-key: [O-1_R-11007, O-6_R-11035]
+      modules/mdt/rf-devices/semantics.yaml#rf-binary-input-rocker-blind-key: [O-1_R-10001]
+      modules/mdt/rf-devices/semantics.yaml#rf-button-key-blind-key: [O-11_R-11063, O-16_R-11091,
+            O-1_R-11007, O-21_R-11119, O-21_R-132, O-26_R-11147, O-26_R-181, O-31_R-11175,
+            O-31_R-263, O-36_R-11203, O-36_R-292, O-6_R-11035]
     rationale: The separately selected blind-mode refs transmit a stop or slat-step telegram.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_RF_Glass_Push_Button.pdf#page=17
@@ -1002,7 +953,7 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/visualization-layout-2/semantics.yaml#blind-1: [native:O-2-1_R-29]
+      modules/mdt/display-visualization/semantics.yaml#blind-1: [native:O-2-1_R-29]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/VC-EASY-03_MDT_TM_V11_EN.pdf#page=48
