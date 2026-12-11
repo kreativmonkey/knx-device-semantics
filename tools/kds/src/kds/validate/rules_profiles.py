@@ -119,10 +119,25 @@ def _condition(condition: Condition, settings: dict[str, int]) -> bool:
   return value not in (condition.not_in or [])
 
 
-def _satisfied(when: When, settings: dict[str, int]) -> bool:
+def _satisfied(when: When, settings: dict[str, int], prerequisites: list[Condition]) -> bool:
+  def guaranteed(condition: Condition) -> bool:
+    if condition.param in settings:
+      return _condition(condition, settings)
+    return any(
+      prerequisite.param == condition.param
+      and (
+        prerequisite == condition
+        or (
+          prerequisite.in_
+          and all(_condition(condition, {condition.param: value}) for value in prerequisite.in_)
+        )
+      )
+      for prerequisite in prerequisites
+    )
+
   if when.all is not None:
-    return all(_condition(condition, settings) for condition in when.all)
-  return any(_condition(condition, settings) for condition in when.any or [])
+    return all(guaranteed(condition) for condition in when.all)
+  return any(guaranteed(condition) for condition in when.any or [])
 
 
 def profile_settings(
@@ -178,11 +193,11 @@ def profile_settings(
       )
 
   for block in provided:
-    if block.when is not None and not _satisfied(block.when, values):
+    if block.when is not None and not _satisfied(block.when, values, profile.prerequisites):
       yield Finding(
         "R08",
         "error",
         file,
         f"{path}.provides",
-        f"Settings do not activate {block.id} in version {fp.version}",
+        f"Settings and prerequisites do not activate {block.id} in version {fp.version}",
       )

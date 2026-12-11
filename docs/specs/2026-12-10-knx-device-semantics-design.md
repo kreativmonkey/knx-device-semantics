@@ -174,6 +174,9 @@ Standalone parser (lxml + zipfile), **not** depending on xknxeditor packages (GP
 
 Sources accepted everywhere: `.knxprod`, unencrypted `.knxproj`, bare application XML.
 
+A profile can establish a block's activation condition through a setting or a prerequisite.
+Consumers check the prerequisites against current values before applying the profile settings.
+
 ### 7.1 Fingerprint storage
 
 Each `module_defs` entry contains a definition's channels, KOs and parameters once, with
