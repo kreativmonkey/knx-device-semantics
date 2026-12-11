@@ -1,0 +1,105 @@
+# The prerequisites preserve the hardware selection. The same value in set lets
+# the validator prove the corresponding ETS guard for the provided blocks.
+profiles:
+  - id: external-valve-control-hardware-1
+    title: Control the valve from a separate room controller (display with AA batteries)
+    implements: actuator.heating-continuous
+    scope:
+      module: mdt/rf-heating-valve
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $controller-mode
+        value: 1
+    provides: [valve-command]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+  - id: external-valve-control-hardware-2
+    title: Control the valve from a separate room controller (display with long-life battery)
+    implements: actuator.heating-continuous
+    scope:
+      module: mdt/rf-heating-valve
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 2
+      - param: $controller-mode
+        value: 1
+    provides: [valve-command]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [2]
+  - id: external-valve-control-hardware-3
+    title: Control the valve from a separate room controller (industrial model)
+    implements: actuator.heating-continuous
+    scope:
+      module: mdt/rf-heating-valve
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 3
+      - param: $controller-mode
+        value: 1
+    provides: [valve-command]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [3]
+  - id: internal-room-control-hardware-1
+    title: Use the internal controller with an external sensor (display with AA batteries)
+    implements: actuator.heating-thermostat
+    scope:
+      module: mdt/rf-heating-valve
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $controller-mode
+        value: 0
+      - param: $external-temperature-condition-3
+        value: 1
+    provides: [internal-setpoint, external-temperature]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]
+  - id: internal-room-control-hardware-2
+    title: Use the internal controller with an external sensor (display with long-life battery)
+    implements: actuator.heating-thermostat
+    scope:
+      module: mdt/rf-heating-valve
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 2
+      - param: $controller-mode
+        value: 0
+      - param: $external-temperature-condition-3
+        value: 1
+    provides: [internal-setpoint, external-temperature]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [2]
+  - id: internal-room-control-hardware-3
+    title: Use the internal controller with an external sensor (industrial model)
+    implements: actuator.heating-thermostat
+    scope:
+      module: mdt/rf-heating-valve
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 3
+      - param: $controller-mode
+        value: 0
+      - param: $external-temperature-condition-3
+        value: 1
+    provides: [internal-setpoint, external-temperature]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [3]

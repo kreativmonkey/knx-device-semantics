@@ -1,0 +1,157 @@
+manufacturer: M-0083
+application_number: "00F2"
+name: Secure RF wall button with configurable outputs
+variant: rf-tal55
+versions:
+  - "12"
+includes:
+  - module: mdt/rf-temperature-secure-button
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      temperature: O-62_R-62
+      channel: CH-4
+      hardware-type: P-10_R-0
+      temperature-enabled: P-215_R-1099
+      temperature-source: P-216_R-1100
+  - module: mdt/rf-secure-button-relay
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      switch-command: O-2-0_R-1
+      switch-feedback: O-2-7_R-3
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+      output-function: [P-147_R-1097, P-148_R-1098]
+      slot: [MD-1_M-3, MD-1_M-7]
+  - module: mdt/rf-secure-button-staircase
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      staircase-command: O-2-1_R-1
+      staircase-feedback: O-2-7_R-4
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+      output-function: [P-147_R-1097, P-148_R-1098]
+      switch-command: O-2-0_R-5
+      slot: [MD-2_M-4, MD-2_M-8]
+  - module: mdt/rf-secure-button-pulse
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      pulse-command: O-2-1_R-1
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+      output-function: [P-147_R-1097, P-148_R-1098]
+      slot: [MD-3_M-5, MD-3_M-9]
+  - module: mdt/rf-secure-button-heating
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+      output-function: [P-147_R-1097, P-148_R-1098]
+      slot: [MD-4_M-6, MD-4_M-10]
+  - module: mdt/rf-secure-button-blind
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-move: O-2-0_R-1
+      blind-stop: O-2-1_R-2
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+      shading-function: P-140_R-1090
+      position-1: O-2-9_R-7
+      position-2: O-2-10_R-8
+      wind-1: O-2-19_R-18
+      rain-1: O-2-20_R-19
+      slot: MD-5_M-1
+  - module: mdt/rf-secure-button-shutter
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      shutter-move: O-2-0_R-3
+      shutter-stop: O-2-2_R-1
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+      shading-function: P-140_R-1090
+      shutter-short-operation-move: O-2-0_R-3
+      shutter-short-operation-stop: O-2-1_R-2
+      position-1: O-2-9_R-9
+      wind-1: O-2-19_R-19
+      rain-1: O-2-20_R-20
+      slot: MD-6_M-2
+  - module: mdt/rf-secure-button-central
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      central-switch-command: O-83_R-25
+      hardware-type: P-10_R-0
+      output-layout: P-128_R-1078
+  - module: mdt/rf-secure-button-gesture
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch-short-921-command: O-41_R-921
+      hardware-type: P-10_R-0
+      gesture-enabled: P-234_R-921
+      gesture-duration: P-420_R-972
+      switch-short-921-condition-4: P-421_R-973
+      switch-short-922-command: O-41_R-922
+      switch-short-923-command: O-41_R-923
+      feedback-short-924: O-42_R-924
+      preset-short-926-output: O-41_R-926
+      preset-short-926-condition-5: P-423_R-979
+      preset-short-927-output: O-41_R-927
+      scene-short-928-trigger: O-41_R-928
+      preset-short-929-output: O-41_R-929
+      preset-short-930-output: O-41_R-930
+      preset-short-931-output: O-41_R-931
+      preset-short-931-condition-6: P-424_R-993
+      switch-long-933-command: O-43_R-933
+      switch-long-933-condition-4: P-425_R-997
+      switch-long-934-command: O-43_R-934
+      switch-long-935-command: O-43_R-935
+      feedback-long-936: O-44_R-936
+      preset-long-938-output: O-43_R-938
+      preset-long-938-condition-5: P-423_R-1003
+      preset-long-939-output: O-43_R-939
+      scene-long-940-trigger: O-43_R-940
+      preset-long-941-output: O-43_R-941
+      preset-long-942-output: O-43_R-942
+      preset-long-943-output: O-43_R-943
+      preset-long-943-condition-6: P-427_R-1017
+      switch-short-945-command: O-41_R-945
+      switch-short-945-condition-4: P-421_R-1021
+      switch-short-946-command: O-41_R-946
+      switch-short-947-command: O-41_R-947
+      feedback-short-948: O-42_R-948
+      preset-short-950-output: O-41_R-950
+      preset-short-950-condition-5: P-423_R-1027
+      preset-short-951-output: O-41_R-951
+      scene-short-952-trigger: O-41_R-952
+      preset-short-953-output: O-41_R-953
+      preset-short-954-output: O-41_R-954
+      preset-short-955-output: O-41_R-955
+      preset-short-956-output: O-41_R-956
+      preset-short-956-condition-6: P-424_R-1043
+      switch-long-958-command: O-43_R-958
+      switch-long-958-condition-4: P-425_R-1048
+      switch-long-959-command: O-43_R-959
+      switch-long-960-command: O-43_R-960
+      feedback-long-961: O-44_R-961
+      preset-long-963-output: O-43_R-963
+      preset-long-963-condition-5: P-423_R-1054
+      preset-long-964-output: O-43_R-964
+      scene-long-965-trigger: O-43_R-965
+      preset-long-966-output: O-43_R-966
+      preset-long-967-output: O-43_R-967
+      preset-long-968-output: O-43_R-968
+      preset-long-969-output: O-43_R-969
+      preset-long-969-condition-6: P-427_R-1070

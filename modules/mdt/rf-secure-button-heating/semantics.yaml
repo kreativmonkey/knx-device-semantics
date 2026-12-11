@@ -1,0 +1,17 @@
+verification: inferred
+blocks:
+  - id: valve-command
+    block: XFB-HeatingZone
+    function_types: [FT-9]
+    channel: CH-5
+    when:
+      all:
+        - param: $hardware-type
+          in: [0, 1]
+        - param: $output-layout
+          in: [1]
+        - param: $output-function
+          in: [17]
+    datapoints:
+      - com_object: O-2-11_R-2
+        role: DR-11

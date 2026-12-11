@@ -1,0 +1,43 @@
+# The prerequisites preserve the hardware selection. The same value in set lets
+# the validator prove the corresponding ETS guard for the provided blocks.
+profiles:
+  - id: dimming-hardware-0
+    title: Configure brightness on dimmer output A (60 W dimmer)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-a
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 0
+      - param: $output-layout
+        value: 0
+      - param: $channel-enabled
+        value: 1
+      - param: P-3_R-3
+        value: 0
+    provides: [dimming]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [0]
+  - id: dimming-hardware-1
+    title: Configure brightness on dimmer output A (30 W dimmer)
+    implements: actuator.dim
+    scope:
+      module: mdt/rf-dimmer-a
+      instance: 1
+    set:
+      - param: $hardware-type
+        value: 1
+      - param: $output-layout
+        value: 0
+      - param: $channel-enabled
+        value: 1
+      - param: P-3_R-3
+        value: 0
+    provides: [dimming]
+    verification: inferred
+    prerequisites:
+      - param: $hardware-type
+        in: [1]

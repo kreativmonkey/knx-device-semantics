@@ -1,0 +1,68 @@
+manufacturer: M-0083
+application_number: "00ED"
+name: Secure RF two-channel dimmer with tunable white
+variant: rf-akd2x0cc
+versions:
+  - "10"
+includes:
+  - module: mdt/rf-dimmer-central
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch: O-69_R-8
+      relative: O-70_R-9
+      absolute: O-71_R-10
+      hardware-type: P-2_R-2
+      output-layout: P-6_R-10
+  - module: mdt/rf-dimmer-b
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      hardware-type: P-2_R-2
+      output-layout: P-6_R-10
+      channel-assignment: UP-69_R-16
+      channel-enabled: P-11_R-17
+      slot: MD-1_M-1
+  - module: mdt/rf-dimmer-a
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      hardware-type: P-2_R-2
+      output-layout: P-6_R-10
+      channel-enabled: P-8_R-12
+      slot: MD-1_M-2
+  - module: mdt/rf-dimmer-tunable-white
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      switch: O-33_R-16
+      switch-feedback: O-41_R-17
+      channel: CH-2
+      hardware-type: P-2_R-2
+      output-layout: P-6_R-10
+      staircase: O-34_R-18
+      staircase-condition-3: P-72_R-883
+      cool-switch: O-1_R-19
+      cool-relative: O-3_R-20
+      cool-absolute: O-4_R-21
+      independent-white-controls: P-87_R-926
+      cool-switch-feedback: O-5_R-25
+      cool-brightness-feedback: O-6_R-26
+      white-feedback: P-95_R-936
+      warm-switch: O-17_R-22
+      warm-relative: O-19_R-23
+      warm-absolute: O-20_R-24
+      warm-switch-feedback: O-21_R-27
+      warm-brightness-feedback: O-22_R-28
+      relative: O-40_R-37
+      absolute: O-37_R-34
+      combined-control-mode: P-116_R-963
+      brightness-mode: P-119_R-966
+      relative-alternate: O-40_R-39
+      absolute-alternate: O-37_R-38
+      brightness-feedback: O-44_R-31
+      combined-feedback: P-96_R-937
+      kelvin-setpoint: O-36_R-33
+      kelvin-feedback: O-43_R-30
