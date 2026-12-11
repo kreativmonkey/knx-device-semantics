@@ -212,6 +212,8 @@ def test_fingerprint_check_accepts_only_declared_equivalent_builds(
   assert "changed since the compatibility review" in capsys.readouterr().err
   path.write_bytes(original)
   assert main(args) == 1
+  assert main([*args, "--force"]) == 0
+  assert not any(f.rule in {"R15", "R22"} for f in validate(tmp_path, full=True))
   alternative.write_text(xml.replace('Number="10"', 'Number="13"'), encoding="utf-8")
   assert main([*args, "--check"]) == 1
   assert path.read_bytes() == original
