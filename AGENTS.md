@@ -93,8 +93,8 @@ Intesis input 1, `O-120_R-14` is the binary switching ref. ETS uses `O-120_R-16`
 and `O-120_R-76` for blind control.
 
 A block's optional `when` uses one of `all` and `any`, containing clauses with a relative
-`param` and either `in` or `not_in` followed by an integer list. The validator uses explicit
-profile settings to establish each clause's parameter value.
+`param` and `in`, `not_in` or `at_least`. The validator uses explicit profile settings or
+matching profile prerequisites to establish whether a clause holds.
 
 In `profiles.yaml`, give each profile a unique local `id`, an English `title`, the generic
 `implements` ID, and a `scope` for a channel, module instance, or whole application.
@@ -180,6 +180,14 @@ Consumers must check all exported `prerequisites` against current values before 
 `set`. When a profile needs a larger count, let the user enable the instance and preserve
 any already higher count.
 
+Use `activation_conditions` on an include when application parameters control the
+presence of the whole module. Supply application-relative parameter refs or selectors
+bound through `instance_bindings` or `parameter_bindings`. Expansion adds the conditions
+to every block's `when.all` and to every profile's `prerequisites`. A module used with
+these conditions must express its local block conditions with `when.all`.
+The profile keeps its channel or module scope, and consumers check the application
+parameters before applying the profile's settings.
+
 ## Verification levels
 
 | Level | Use |
@@ -211,7 +219,7 @@ use a DPT 1.001 ref for long-press up/down and release step/stop telegrams.
 | R05 | A standard role must occur in a declared FunctionType if any are declared. Its KO DPT must match the applicable role's main number. Missing DPTs and mismatching explicit subtypes warn. |
 | R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
 | R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
-| R08 | Profile settings satisfy the conditions of every provided block. |
+| R08 | Profile settings and matching prerequisites satisfy the conditions of every provided block. |
 | R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
 | R10 | Each extension and profile type is used by a real device or module. |
 | R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |

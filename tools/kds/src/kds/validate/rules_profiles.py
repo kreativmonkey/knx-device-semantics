@@ -119,10 +119,15 @@ def _condition(condition: Condition, settings: dict[str, int]) -> bool:
   return value not in (condition.not_in or [])
 
 
-def _satisfied(when: When, settings: dict[str, int]) -> bool:
+def _satisfied(when: When, settings: dict[str, int], prerequisites: list[Condition]) -> bool:
+  def established(condition: Condition) -> bool:
+    if condition.param in settings:
+      return _condition(condition, settings)
+    return condition in prerequisites
+
   if when.all is not None:
-    return all(_condition(condition, settings) for condition in when.all)
-  return any(_condition(condition, settings) for condition in when.any or [])
+    return all(established(condition) for condition in when.all)
+  return any(established(condition) for condition in when.any or [])
 
 
 def profile_settings(
@@ -178,7 +183,7 @@ def profile_settings(
       )
 
   for block in provided:
-    if block.when is not None and not _satisfied(block.when, values):
+    if block.when is not None and not _satisfied(block.when, values, profile.prerequisites):
       yield Finding(
         "R08",
         "error",

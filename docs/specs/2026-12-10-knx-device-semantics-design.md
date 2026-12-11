@@ -126,6 +126,7 @@ verification: device                    # default for the file: device | documen
 - One channel may carry several blocks (a virtual button is both a light-switching sensor and a sunblind sensor).
 - `when` supports `all` or `any` over conditions with `in`, `not_in`, or `at_least`.
 - OpenKNX virtual buttons share one flattened channel (`CH-BTN`). Modules can select KOs through a name template such as `BTN_{n}In1` and parameters through relative ID templates. Numeric offsets are available for systematic layouts. `module_def` addressing selects an ETS instance prefix such as `MD-1_M-4_MI-{n}`. Each include declares a range and addressing method. An optional `alias` distinguishes independently numbered families that reuse one module. An include can bind a module parameter selector such as `$dt8-enable` to an application-relative ref through `parameter_bindings`. The build expands every selector to a concrete relative ID.
+- Use an include's `activation_conditions` for the application parameter checks that govern the entire module. For example, `activation_conditions: [{param: $layout, in: [2, 3]}]` can bind `$layout` to a different application parameter per instance through `instance_bindings`. Expansion conjoins the conditions with each block's local `when.all` and copies them into each expanded profile's prerequisites. This composition supports unconditional blocks and conjunctions.
 - *(Builder-check call)* FunctionTypes. A block may additionally name the FunctionType(s) it serves (`function_types: [FT-7]`), because ETS links channels to functions via FunctionTypes/FunctionPoints and FunctionalBlocks in the master carry parameters only. Role + FunctionType identifies the FunctionPoint; FunctionPoints are the source of the role→DPT compatibility check (extensions declare their DPT themselves).
 - Every block and datapoint may override `verification`.
 
@@ -146,7 +147,7 @@ profiles:
     provides: [btn3-light, btn3-blind]      # block ids from semantics.yaml that are active afterwards
     verification: device
 ```
-The validator checks that the `set` values activate every provided block and that the blocks
+The validator checks that the `set` values and matching prerequisites activate every provided block and that the blocks
 belong to the declared scope. Use `scope: {module: openknx/virtual-button, instance: 3}` for a
 specific module instance and `scope: {application: true}` for application-wide settings.
 Application scope includes outputs that have no declared channel or module.
