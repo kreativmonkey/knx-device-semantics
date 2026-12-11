@@ -181,6 +181,12 @@ class _Resolver:
     return selector
 
   @cached_property
+  def count_condition(self) -> Condition | None:
+    if (selector := self.include.instance_count_param) is not None:
+      return Condition(param=self.application_param(selector), at_least=self.instance)
+    return None
+
+  @cached_property
   def activation_conditions(self) -> list[Condition]:
     return [
       condition.model_copy(
@@ -194,11 +200,15 @@ class _Resolver:
     ]
 
   def when(self, when: When | None) -> When | None:
-    activation = self.activation_conditions
+    activation = self.activation_conditions + (
+      [self.count_condition] if self.count_condition else []
+    )
     if when is None:
       return When(all=activation) if activation else None
     if activation and when.any is not None:
-      raise ValueError("Include activation_conditions cannot be combined with a block's when.any")
+      raise ValueError(
+        "Include activation_conditions or instance_count_param cannot accompany a block's when.any"
+      )
     key = "all" if when.all is not None else "any"
     conditions = when.all if when.all is not None else when.any
     return when.model_copy(
@@ -238,8 +248,8 @@ class _Resolver:
       condition.model_copy(update={"param": self.application_param(condition.param)})
       for condition in self.include.profile_prerequisites
     )
-    if (count := self.include.instance_count_param) is not None:
-      prerequisites.append(Condition(param=self.application_param(count), at_least=self.instance))
+    if self.count_condition is not None:
+      prerequisites.append(self.count_condition)
     prerequisites.extend(self.activation_conditions)
     return profile.model_copy(
       update={

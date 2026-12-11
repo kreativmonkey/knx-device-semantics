@@ -416,3 +416,18 @@ def test_expanded_id_collision_reports_both_sources(
   assert identifier in finding.message
   if origin == "direct":
     assert any(f.file == first_file and "reserved" in f.message for f in findings)
+
+
+def test_instance_count_controls_block_visibility_and_preserves_profile_count(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  repo, entry = _entries(
+    tmp_path, application_xml, "name:BTN_{n}In1", instance_count_param="P-1_R-1"
+  )
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  for index, (block, profile) in enumerate(zip(expanded.blocks, expanded.profiles, strict=True), 1):
+    count = Condition(param="P-1_R-1", at_least=index)
+    assert block.when == When(all=[count])
+    assert count in profile.prerequisites
+    assert all(setting.param != count.param for setting in profile.set)
