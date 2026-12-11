@@ -4,7 +4,33 @@ name: Flush-mounted room temperature sensor
 variant: temperature-sensor-up
 versions:
   - "14"
+derived_activation: true
+family: room-climate
+coverage:
+  "14":
+    room-temperature: covered
+    external-temperature: not_present
+    humidity: not_present
+    air-quality: not_present
+    setpoint: not_present
+    thermostat-mode: not_present
+    heating: not_present
+    cooling: not_present
+    changeover: not_present
+    window: not_present
+    fan: not_present
+    equipment: not_present
+    lock: not_present
+    protection: not_present
+    faults: {open: Verify the relevant fault payload and distinguish sensor failure from equipment
+        diagnostics.}
+    day-night: not_present
 includes:
-  - module: mdt/climate-room-temperature
+  - module: mdt/room-climate
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
     instances: "1..1"
     addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-0_R-1

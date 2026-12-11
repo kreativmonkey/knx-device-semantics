@@ -2,45 +2,31 @@ profiles:
   - id: air-conditioner
     implements: climate.air-conditioner
     title: Control air conditioner power and target temperature
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     set:
-      - param: P-208_R-208
-        value: 1
-    provides:
-      - mdt/climate-ac-gateway#1/air-conditioner
-      - mdt/climate-ac-setpoint-status#1/setpoint-status
-      - mdt/climate-ac-mode-enabled#1/hvac-mode
+      - {param: P-208_R-208, value: 1}
+    provides: [mdt/power-command#1/power-command, mdt/setpoint-4#1/setpoint-4,
+          mdt/hvac-control-mode-command#1/hvac-control-mode-command]
     verification: inferred
   - id: fan-stage-2-speeds
     implements: climate.fan-stage
     title: Use 2 enumerated fan speeds
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     prerequisites:
-      - param: P-109_R-109
-        in: [2]
+      - {param: P-109_R-109, in: [2]}
     set:
-      - param: P-109_R-109
-        value: 2
-      - param: P-27_R-27
-        value: 1
-    provides:
-      - mdt/climate-ac-two-or-three-speed-fan#1/fan-stage-2-speeds
+      - {param: P-109_R-109, value: 2}
+      - {param: P-27_R-27, value: 1}
+    provides: [mdt/fan-stage-command-2#1/fan-stage-command-2]
     verification: inferred
   - id: fan-stage-3-speeds
     implements: climate.fan-stage
     title: Use 3 enumerated fan speeds
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     prerequisites:
-      - param: P-109_R-109
-        in: [3]
+      - {param: P-109_R-109, in: [3]}
     set:
-      - param: P-109_R-109
-        value: 3
-      - param: P-27_R-257
-        value: 1
-    provides:
-      - mdt/climate-ac-two-or-three-speed-fan#1/fan-stage-3-speeds
+      - {param: P-109_R-109, value: 3}
+      - {param: P-27_R-257, value: 1}
+    provides: [mdt/fan-stage-command-2#2/fan-stage-command-2]
     verification: inferred

@@ -2,70 +2,45 @@ profiles:
   - id: room-temperature
     implements: sensor.room-temperature
     title: Report room temperature
-    scope:
-      application: true
+    scope: {application: true}
     set:
-      - param: P-22_R-22
-        value: 1
-      - param: P-645_R-645
-        value: 0
-    provides:
-      - mdt/climate-temperature-source-3-2#1/temperature
+      - {param: P-22_R-22, value: 1}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/room-temperature#1/room-temperature]
     verification: inferred
   - id: heating-continuous
     implements: climate.heating-continuous
     title: Room heating with continuous output
-    scope:
-      application: true
+    scope: {application: true}
     set:
-      - param: P-22_R-22
-        value: 1
-      - param: P-136_R-558
-        value: 1
-      - param: P-559_R-559
-        value: 0
-      - param: P-645_R-645
-        value: 0
-    provides:
-      - mdt/climate-legacy-zone#1/heating-continuous
-      - mdt/climate-legacy-zone#1/heating-setpoints
-      - mdt/climate-temperature-source-3-2#1/temperature
+      - {param: P-22_R-22, value: 1}
+      - {param: P-136_R-558, value: 1}
+      - {param: P-559_R-559, value: 0}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/valve-position-2#1/valve-position-2, mdt/comfort-setpoint#1/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
     verification: inferred
   - id: heating-pwm
     implements: climate.heating-switching
     title: Room heating with PWM output
-    scope:
-      application: true
+    scope: {application: true}
     set:
-      - param: P-22_R-22
-        value: 1
-      - param: P-136_R-558
-        value: 1
-      - param: P-559_R-559
-        value: 1
-      - param: P-645_R-645
-        value: 0
-    provides:
-      - mdt/climate-legacy-zone#1/heating-pwm
-      - mdt/climate-legacy-zone#1/heating-setpoints
-      - mdt/climate-temperature-source-3-2#1/temperature
+      - {param: P-22_R-22, value: 1}
+      - {param: P-136_R-558, value: 1}
+      - {param: P-559_R-559, value: 1}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/valve-switch-2#3/valve-switch-2, mdt/comfort-setpoint#1/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
     verification: inferred
   - id: cooling-continuous
     implements: climate.cooling-continuous
     title: Room cooling with continuous output
-    scope:
-      application: true
+    scope: {application: true}
     set:
-      - param: P-22_R-22
-        value: 1
-      - param: P-136_R-558
-        value: 2
-      - param: P-589_R-589
-        value: 0
-      - param: P-645_R-645
-        value: 0
-    provides:
-      - mdt/climate-legacy-zone#1/cooling-continuous
-      - mdt/climate-legacy-zone#1/cooling-setpoints
-      - mdt/climate-temperature-source-3-2#1/temperature
+      - {param: P-22_R-22, value: 1}
+      - {param: P-136_R-558, value: 2}
+      - {param: P-589_R-589, value: 0}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/valve-position#1/valve-position, mdt/comfort-setpoint#2/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
     verification: inferred

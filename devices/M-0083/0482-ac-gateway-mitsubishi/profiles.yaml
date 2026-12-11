@@ -2,65 +2,44 @@ profiles:
   - id: air-conditioner
     implements: climate.air-conditioner
     title: Control air conditioner power and target temperature
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     set: []
-    provides:
-      - mdt/climate-ac-gateway#1/air-conditioner
-      - mdt/climate-ac-setpoint-status#1/setpoint-status
-      - mdt/climate-ac-mode#1/hvac-mode
+    provides: [mdt/power-command#1/power-command, mdt/setpoint-4#1/setpoint-4,
+          mdt/hvac-control-mode-command#1/hvac-control-mode-command]
     verification: inferred
   - id: fan-stage-2-speeds
     implements: climate.fan-stage
     title: Use 2 enumerated fan speeds
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     prerequisites:
-      - param: P-9_R-9
-        in: [1]
-      - param: P-75_R-75
-        in: [2]
+      - {param: P-9_R-9, in: [1]}
+      - {param: P-75_R-75, in: [2]}
     set:
-      - param: P-9_R-9
-        value: 1
-      - param: P-75_R-75
-        value: 2
-    provides:
-      - mdt/climate-ac-selectable-fan#1/fan-stage-2-speeds
+      - {param: P-9_R-9, value: 1}
+      - {param: P-75_R-75, value: 2}
+    provides: [mdt/fan-stage-command-2#1/fan-stage-command-2]
     verification: inferred
   - id: fan-stage-3-speeds
     implements: climate.fan-stage
     title: Use 3 enumerated fan speeds
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     prerequisites:
-      - param: P-9_R-9
-        in: [1]
-      - param: P-75_R-75
-        in: [3]
+      - {param: P-9_R-9, in: [1]}
+      - {param: P-75_R-75, in: [3]}
     set:
-      - param: P-9_R-9
-        value: 1
-      - param: P-75_R-75
-        value: 3
-    provides:
-      - mdt/climate-ac-selectable-fan#1/fan-stage-3-speeds
+      - {param: P-9_R-9, value: 1}
+      - {param: P-75_R-75, value: 3}
+    provides: [mdt/fan-stage-command-2#2/fan-stage-command-2]
     verification: inferred
   - id: fan-stage-4-speeds
     implements: climate.fan-stage
     title: Use 4 enumerated fan speeds
-    scope:
-      channel: CH-0
+    scope: {channel: CH-0}
     prerequisites:
-      - param: P-9_R-9
-        in: [1]
-      - param: P-75_R-75
-        in: [4]
+      - {param: P-9_R-9, in: [1]}
+      - {param: P-75_R-75, in: [4]}
     set:
-      - param: P-9_R-9
-        value: 1
-      - param: P-75_R-75
-        value: 4
-    provides:
-      - mdt/climate-ac-selectable-fan#1/fan-stage-4-speeds
+      - {param: P-9_R-9, value: 1}
+      - {param: P-75_R-75, value: 4}
+    provides: [mdt/fan-stage-command-2#3/fan-stage-command-2]
     verification: inferred

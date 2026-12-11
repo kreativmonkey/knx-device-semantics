@@ -5,108 +5,229 @@ variant: room-controller-extension
 versions:
   - "13"
   - "14"
+derived_activation: true
+family: room-climate
+coverage:
+  "13":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: covered
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: covered
+    heating: not_present
+    cooling: not_present
+    changeover: covered
+    window: not_present
+    fan: covered
+    equipment: not_present
+    lock: covered
+    protection: not_present
+    faults: covered
+    day-night: covered
+  "14":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: covered
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: covered
+    heating: not_present
+    cooling: not_present
+    changeover: covered
+    window: not_present
+    fan: covered
+    equipment: not_present
+    lock: covered
+    protection: not_present
+    faults: covered
+    day-night: covered
 includes:
-  - module: mdt/climate-ventilation-stage-2
+  - module: mdt/room-climate
+    alias: mdt/active-fan-stage
+    blocks: [active-fan-stage]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      stage-status-1-enable: P-169_R-464
-      stage-status-1: O-42_R-155
-  - module: mdt/climate-button-light-switch
+      channel: CH-1
+      object: O-42_R-155
+  - module: mdt/room-climate
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "1..13"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object: [O-74_R-224, O-74_R-232, O-74_R-238, O-76_R-244, O-79_R-288, O-79_R-294, O-81_R-299,
+            O-74_R-233, O-74_R-239, O-76_R-245, O-79_R-289, O-79_R-67, O-81_R-68]
+  - module: mdt/room-climate
+    alias: mdt/switch-2
+    blocks: [switch-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
       channel: CH-2
-      light-switch-gate-1: P-204_R-849
-      light-switch-gate-2: P-210_R-915
-      light-switch: O-74_R-224
-  - module: mdt/climate-button-dimming
+      object-1: O-74_R-225
+      object-2: O-75_R-226
+  - module: mdt/room-climate
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-53_R-85
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-2
+    blocks: [room-temperature-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-54_R-86
+  - module: mdt/room-climate
+    alias: mdt/relative-humidity
+    blocks: [relative-humidity]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-61_R-93
+  - module: mdt/room-climate
+    alias: mdt/absolute-humidity
+    blocks: [absolute-humidity]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-69_R-96
+  - module: mdt/room-climate
+    alias: mdt/setpoint-2
+    blocks: [setpoint-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-1]
+      object: [O-0_R-116, O-6_R-101]
+  - module: mdt/room-climate
+    alias: mdt/operating-mode-2
+    blocks: [operating-mode-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-15_R-102
+      mode-1: P-360_R-1024
+  - module: mdt/room-climate
+    alias: mdt/operating-mode-3
+    blocks: [operating-mode-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-15_R-102
+      mode-1: P-360_R-1024
+      mode-2: P-374_R-1216
+  - module: mdt/room-climate
+    alias: mdt/operating-mode
+    blocks: [operating-mode]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-20_R-111
+  - module: mdt/room-climate
+    alias: mdt/fan-stage-command
+    blocks: [fan-stage-command]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-47_R-158
+  - module: mdt/room-climate
+    alias: mdt/blind-travel
+    blocks: [blind-travel]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
       channel: CH-2
-      dimming-gate-1: P-204_R-849
-      dimming-gate-2: P-210_R-915
-      dimming: O-74_R-225
-      dimming-secondary: O-75_R-226
-  - module: mdt/climate-temperature-weighted
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      temperature: O-53_R-85
-      external-room-temperature: O-54_R-86
-  - module: mdt/climate-indoor-humidity
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      relative-humidity: O-61_R-93
-      absolute-humidity: O-69_R-96
-  - module: mdt/climate-remote-setpoint-command
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      setpoint-command-gate-1: P-190_R-848
-      setpoint-command-gate-2: P-227_R-858
-      setpoint-command: O-0_R-116
-  - module: mdt/climate-remote-setpoint-feedback-2
-    instances: "1..1"
-    addressing: name_template
-  - module: mdt/climate-remote-operating-mode-2
-    instances: "1..1"
-    addressing: name_template
-  - module: mdt/climate-ventilation-manual
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      stage-command-enable: P-169_R-464
-      stage-command: O-47_R-158
-  - module: mdt/climate-button-blind
-    instances: "1..1"
+      object-1: O-74_R-227
+      object-2: O-75_R-228
+  - module: mdt/room-climate
+    alias: mdt/preset-value
+    blocks: [preset-value]
+    instances: "1..12"
     addressing: name_template
     instance_bindings:
       channel: CH-2
-      blind-gate-1: P-204_R-849
-      blind-gate-2: P-210_R-915
-      blind: O-74_R-227
-      blind-secondary: O-75_R-228
-  - module: mdt/climate-room-panel-single-controls
+      object: [O-74_R-241, O-74_R-242, O-74_R-235, O-74_R-236, O-76_R-247, O-76_R-248, O-79_R-296,
+            O-79_R-297, O-79_R-291, O-79_R-292, O-81_R-301, O-81_R-302]
+  - module: mdt/room-climate
+    alias: mdt/scene-trigger
+    blocks: [scene-trigger]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object: [O-74_R-243, O-74_R-237, O-76_R-249, O-79_R-298, O-79_R-293, O-81_R-303]
+  - module: mdt/room-climate
+    alias: mdt/switch-status
+    blocks: [switch-status]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object: [O-75_R-234, O-75_R-240, O-80_R-290, O-80_R-295]
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-4
+    blocks: [heating-cooling-selection-4]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      preset-value-1: O-74_R-241
-      preset-value-2: O-74_R-242
-      preset-value-3: O-74_R-235
-      preset-value-4: O-74_R-236
-      preset-value-5: O-76_R-247
-      preset-value-6: O-76_R-248
-      preset-value-7: O-79_R-296
-      preset-value-8: O-79_R-297
-      preset-value-9: O-79_R-291
-      preset-value-10: O-79_R-292
-      preset-value-11: O-81_R-301
-      preset-value-12: O-81_R-302
-      scene-1: O-74_R-243
-      scene-2: O-74_R-237
-      scene-3: O-76_R-249
-      scene-4: O-79_R-298
-      scene-5: O-79_R-293
-      scene-6: O-81_R-303
-      switch-1: O-74_R-232
-      switch-2: O-74_R-238
-      switch-3: O-76_R-244
-      switch-4: O-79_R-288
-      switch-5: O-79_R-294
-      switch-6: O-81_R-299
-      toggle-1: O-74_R-233
-      toggle-1-feedback: O-75_R-234
-      toggle-2: O-74_R-239
-      toggle-2-feedback: O-75_R-240
-      toggle-3: O-76_R-245
-      toggle-4: O-79_R-289
-      toggle-4-feedback: O-80_R-290
-      toggle-5: O-79_R-67
-      toggle-5-feedback: O-80_R-295
-      toggle-6: O-81_R-68
-  - module: mdt/climate-heat-cool-2
+      channel: CH-1
+      object: O-32_R-106
+      mode-1: P-360_R-1024
+      mode-2: P-374_R-1216
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-3
+    blocks: [heating-cooling-selection-3]
     instances: "1..1"
     addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-32_R-106
+      mode-1: P-360_R-1024
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-5
+    blocks: [heating-cooling-selection-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: O-33_R-107
+  - module: mdt/room-climate
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-106_R-62, O-106_R-63]
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault
+    blocks: [equipment-fault]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object: [O-60_R-87, O-68_R-95]
+  - module: mdt/room-climate
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-2, CH-1, CH-1, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2, CH-2,
+            CH-2, CH-2]
+      object: [O-28_R-118, O-29_R-119, O-37_R-165, O-37_R-166, O-78_R-231, O-78_R-263, O-83_R-317,
+            O-78_R-264, O-78_R-265, O-78_R-266, O-78_R-267, O-83_R-318, O-83_R-319, O-83_R-320,
+            O-83_R-321, O-104_R-117]

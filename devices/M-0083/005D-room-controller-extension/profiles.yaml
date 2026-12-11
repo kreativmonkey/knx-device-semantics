@@ -2,76 +2,52 @@ profiles:
   - id: room-temperature
     implements: sensor.room-temperature
     title: Report room temperature
-    scope:
-      channel: CH-1
+    scope: {channel: CH-1}
     set:
-      - param: P-23_R-139
-        value: 0
-    provides:
-      - mdt/climate-temperature-weighted#1/temperature
+      - {param: P-23_R-139, value: 0}
+    provides: [mdt/room-temperature#1/room-temperature]
     verification: inferred
   - id: indoor-humidity
     implements: sensor.relative-humidity
     title: Report indoor humidity
-    scope:
-      channel: CH-1
+    scope: {channel: CH-1}
     set:
-      - param: P-35_R-151
-        value: 0
-    provides:
-      - mdt/climate-indoor-humidity#1/relative-humidity
-      - mdt/climate-indoor-humidity#1/absolute-humidity
+      - {param: P-35_R-151, value: 0}
+    provides: [mdt/relative-humidity#1/relative-humidity, mdt/absolute-humidity#1/absolute-humidity]
     verification: inferred
   - id: remote-setpoint
     implements: climate.room-setpoint-extension
     title: Adjust a remote room temperature setpoint
-    scope:
-      application: true
+    scope: {application: true}
     set:
-      - param: P-190_R-848
-        value: 1
-      - param: P-227_R-858
-        value: 2
-    provides:
-      - mdt/climate-remote-setpoint-command#1/setpoint-command
-      - mdt/climate-remote-setpoint-feedback-2#1/setpoint-feedback
+      - {param: P-190_R-848, value: 1}
+      - {param: P-227_R-858, value: 2}
+    provides: [mdt/setpoint-2#1/setpoint-2, mdt/setpoint-2#2/setpoint-2]
     verification: inferred
   - id: light-switch-1
     implements: input.light-switch
     title: Light switch from buttons 1
-    scope:
-      channel: CH-2
+    scope: {channel: CH-2}
     set:
-      - param: P-204_R-849
-        value: 1
-      - param: P-210_R-915
-        value: 0
-    provides:
-      - mdt/climate-button-light-switch#1/light-switch
+      - {param: P-204_R-849, value: 1}
+      - {param: P-210_R-915, value: 0}
+    provides: [mdt/switch#1/switch]
     verification: inferred
   - id: dimming-1
     implements: input.light-dim
     title: Dimming controls from buttons 1
-    scope:
-      channel: CH-2
+    scope: {channel: CH-2}
     set:
-      - param: P-204_R-849
-        value: 1
-      - param: P-210_R-915
-        value: 1
-    provides:
-      - mdt/climate-button-dimming#1/dimming
+      - {param: P-204_R-849, value: 1}
+      - {param: P-210_R-915, value: 1}
+    provides: [mdt/switch-2#1/switch-2]
     verification: inferred
   - id: blind-1
     implements: input.blind
     title: Blind controls from buttons 1
-    scope:
-      channel: CH-2
+    scope: {channel: CH-2}
     set:
-      - param: P-204_R-849
-        value: 1
-      - param: P-210_R-915
-        value: 2
-    provides:
-      - mdt/climate-button-blind#1/blind
+      - {param: P-204_R-849, value: 1}
+      - {param: P-210_R-915, value: 2}
+    provides: [mdt/blind-travel#1/blind-travel]
     verification: inferred

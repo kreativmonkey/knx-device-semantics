@@ -4,69 +4,153 @@ name: Four-zone temperature controller
 variant: temperature-controller-4f
 versions:
   - "13"
+derived_activation: true
+family: room-climate
+coverage:
+  "13":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: not_present
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: covered
+    heating: covered
+    cooling: covered
+    changeover: not_present
+    window: not_present
+    fan: not_present
+    equipment: not_present
+    lock: covered
+    protection: not_present
+    faults: {open: Verify the relevant fault payload and distinguish sensor failure from equipment
+        diagnostics.}
+    day-night: not_present
 includes:
-  - module: mdt/climate-temperature-input-10-2
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-2
+    blocks: [room-temperature-2]
+    instances: "1..40"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-5_R-522, O-5_R-175, O-5_R-178, O-5_R-181, O-5_R-184, O-5_R-246, O-5_R-249,
+            O-5_R-252, O-5_R-256, O-5_R-259, O-38_R-261, O-38_R-264, O-38_R-326, O-38_R-329,
+            O-38_R-332, O-38_R-336, O-38_R-339, O-38_R-342, O-38_R-375, O-38_R-407, O-71_R-164,
+            O-71_R-410, O-71_R-413, O-71_R-417, O-71_R-420, O-71_R-423, O-71_R-528, O-71_R-531,
+            O-71_R-534, O-71_R-537, O-104_R-244, O-104_R-540, O-104_R-543, O-104_R-546, O-104_R-549,
+            O-104_R-552, O-104_R-555, O-104_R-558, O-104_R-561, O-104_R-564]
+  - module: mdt/room-climate
+    alias: mdt/valve-position
+    blocks: [valve-position]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-9_R-10, O-9_R-78, O-8_R-72, O-42_R-153, O-42_R-156, O-41_R-147, O-75_R-233,
+            O-75_R-236, O-74_R-227, O-108_R-313, O-108_R-316, O-107_R-307]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch
+    blocks: [valve-switch]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-9_R-79, O-9_R-80, O-9_R-70, O-9_R-71, O-8_R-73, O-8_R-74, O-42_R-157, O-42_R-158,
+            O-42_R-154, O-42_R-155, O-41_R-148, O-41_R-149, O-75_R-237, O-75_R-238, O-75_R-234,
+            O-75_R-235, O-74_R-228, O-74_R-229, O-108_R-317, O-108_R-318, O-108_R-314, O-108_R-315,
+            O-107_R-308, O-107_R-309]
+  - module: mdt/room-climate
+    alias: mdt/valve-position-2
+    blocks: [valve-position-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-8_R-9, O-8_R-75, O-41_R-144, O-41_R-150, O-74_R-224, O-74_R-230, O-107_R-304,
+            O-107_R-310]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch-2
+    blocks: [valve-switch-2]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-8_R-76, O-8_R-77, O-8_R-68, O-8_R-69, O-41_R-151, O-41_R-152, O-41_R-145,
+            O-41_R-146, O-74_R-231, O-74_R-232, O-74_R-225, O-74_R-226, O-107_R-311, O-107_R-312,
+            O-107_R-305, O-107_R-306]
+  - module: mdt/room-climate
+    alias: mdt/comfort-setpoint
+    blocks: [comfort-setpoint]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-6_R-7, O-6_R-46, O-6_R-55, O-39_R-109, O-39_R-110, O-39_R-111, O-72_R-189,
+            O-72_R-190, O-72_R-191, O-105_R-269, O-105_R-270, O-105_R-271]
+      object-2: [O-24_R-25, O-24_R-47, O-24_R-56, O-57_R-112, O-57_R-113, O-57_R-114, O-90_R-192,
+            O-90_R-193, O-90_R-194, O-123_R-272, O-123_R-273, O-123_R-274]
+  - module: mdt/room-climate
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
+    instances: "1..40"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-0_R-1, O-0_R-172, O-0_R-176, O-0_R-179, O-0_R-182, O-0_R-215, O-0_R-247, O-0_R-250,
+            O-0_R-253, O-0_R-257, O-33_R-6, O-33_R-262, O-33_R-295, O-33_R-327, O-33_R-330,
+            O-33_R-333, O-33_R-337, O-33_R-340, O-33_R-343, O-33_R-405, O-66_R-19, O-66_R-408,
+            O-66_R-411, O-66_R-415, O-66_R-418, O-66_R-421, O-66_R-424, O-66_R-529, O-66_R-532,
+            O-66_R-535, O-99_R-20, O-99_R-538, O-99_R-541, O-99_R-544, O-99_R-547, O-99_R-550,
+            O-99_R-553, O-99_R-556, O-99_R-559, O-99_R-562]
+  - module: mdt/room-climate
+    alias: mdt/comfort-mode-input
+    blocks: [comfort-mode-input]
+    instances: "1..14"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-10_R-11, O-10_R-49, O-10_R-58, O-43_R-118, O-43_R-119, O-43_R-120, O-76_R-198,
+            O-76_R-199, O-76_R-200, O-109_R-278, O-109_R-279, O-109_R-280, O-142_R-362, O-175_R-135]
+  - module: mdt/room-climate
+    alias: mdt/night-mode-input
+    blocks: [night-mode-input]
+    instances: "1..14"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-11_R-12, O-11_R-50, O-11_R-59, O-44_R-121, O-44_R-122, O-44_R-123, O-77_R-201,
+            O-77_R-202, O-77_R-203, O-110_R-281, O-110_R-282, O-110_R-283, O-143_R-363, O-176_R-165]
+  - module: mdt/room-climate
+    alias: mdt/frost-protection-mode-input
+    blocks: [frost-protection-mode-input]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      room-temperature-input-1-gate-1: [P-175_R-175, P-5_R-5, P-285_R-285, P-425_R-425]
-      room-temperature-input-1-gate-2: [P-843_R-843, P-1715_R-1715, P-1716_R-1716, P-1717_R-1717]
-      room-temperature-input-1: [O-5_R-522, O-38_R-261, O-71_R-164, O-104_R-244]
-      room-temperature-input-2: [O-5_R-175, O-38_R-264, O-71_R-410, O-104_R-540]
-      room-temperature-input-3: [O-5_R-178, O-38_R-326, O-71_R-413, O-104_R-543]
-      room-temperature-input-4: [O-5_R-181, O-38_R-329, O-71_R-417, O-104_R-546]
-      room-temperature-input-5: [O-5_R-184, O-38_R-332, O-71_R-420, O-104_R-549]
-      room-temperature-input-6: [O-5_R-246, O-38_R-336, O-71_R-423, O-104_R-552]
-      room-temperature-input-7: [O-5_R-249, O-38_R-339, O-71_R-528, O-104_R-555]
-      room-temperature-input-8: [O-5_R-252, O-38_R-342, O-71_R-531, O-104_R-558]
-      room-temperature-input-9: [O-5_R-256, O-38_R-375, O-71_R-534, O-104_R-561]
-      room-temperature-input-10: [O-5_R-259, O-38_R-407, O-71_R-537, O-104_R-564]
-  - module: mdt/climate-legacy-zone
+      channel: CH-0
+      object: [O-12_R-13, O-45_R-124, O-78_R-204, O-111_R-284]
+  - module: mdt/room-climate
+    alias: mdt/heat-protection-mode-input
+    blocks: [heat-protection-mode-input]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      zone-enabled: [P-175_R-175, P-5_R-5, P-285_R-285, P-425_R-425]
-      controller-mode: [P-66_R-66, P-129_R-129, P-300_R-300, P-440_R-440]
-      cooling-output-type: [P-97_R-97, P-244_R-244, P-384_R-384, P-524_R-524]
-      cooling-continuous: [O-9_R-10, O-42_R-153, O-75_R-233, O-108_R-313]
-      combined-output-layout: [P-141_R-141, P-275_R-275, P-415_R-415, P-555_R-555]
-      cooling-in-combined-mode-output-type: [P-97_R-98, P-244_R-245, P-384_R-385, P-524_R-525]
-      cooling-in-combined-mode-continuous: [O-9_R-78, O-42_R-156, O-75_R-236, O-108_R-316]
-      cooling-in-combined-mode-pwm: [O-9_R-79, O-42_R-157, O-75_R-237, O-108_R-317]
-      cooling-in-combined-mode-two-point: [O-9_R-80, O-42_R-158, O-75_R-238, O-108_R-318]
-      cooling-pwm: [O-9_R-70, O-42_R-154, O-75_R-234, O-108_R-314]
-      cooling-two-point: [O-9_R-71, O-42_R-155, O-75_R-235, O-108_R-315]
-      heating-output-type: [P-67_R-67, P-208_R-208, P-348_R-348, P-488_R-488]
-      heating-continuous: [O-8_R-9, O-41_R-144, O-74_R-224, O-107_R-304]
-      heating-cooling-shared-output-type: [P-67_R-68, P-208_R-209, P-348_R-349, P-488_R-489]
-      heating-cooling-shared-continuous: [O-8_R-72, O-41_R-147, O-74_R-227, O-107_R-307]
-      heating-cooling-shared-pwm: [O-8_R-73, O-41_R-148, O-74_R-228, O-107_R-308]
-      heating-cooling-shared-two-point: [O-8_R-74, O-41_R-149, O-74_R-229, O-107_R-309]
-      heating-in-combined-mode-output-type: [P-67_R-69, P-208_R-210, P-348_R-350, P-488_R-490]
-      heating-in-combined-mode-continuous: [O-8_R-75, O-41_R-150, O-74_R-230, O-107_R-310]
-      heating-in-combined-mode-pwm: [O-8_R-76, O-41_R-151, O-74_R-231, O-107_R-311]
-      heating-in-combined-mode-two-point: [O-8_R-77, O-41_R-152, O-74_R-232, O-107_R-312]
-      heating-pwm: [O-8_R-68, O-41_R-145, O-74_R-225, O-107_R-305]
-      heating-two-point: [O-8_R-69, O-41_R-146, O-74_R-226, O-107_R-306]
-      heating-target: [O-6_R-7, O-39_R-109, O-72_R-189, O-105_R-269]
-      heating-current-target: [O-24_R-25, O-57_R-112, O-90_R-192, O-123_R-272]
-      cooling-target: [O-6_R-46, O-39_R-110, O-72_R-190, O-105_R-270]
-      cooling-current-target: [O-24_R-47, O-57_R-113, O-90_R-193, O-123_R-273]
-      heating-cooling-target: [O-6_R-55, O-39_R-111, O-72_R-191, O-105_R-271]
-      heating-cooling-current-target: [O-24_R-56, O-57_R-114, O-90_R-194, O-123_R-274]
-  - module: mdt/climate-temperature-source-10
-    instances: "1..4"
+      channel: CH-0
+      object: [O-12_R-51, O-45_R-125, O-78_R-205, O-111_R-285]
+  - module: mdt/room-climate
+    alias: mdt/frost-heat-protection-mode-input
+    blocks: [frost-heat-protection-mode-input]
+    instances: "1..6"
     addressing: name_template
     instance_bindings:
-      temperature-gate-1: [P-175_R-175, P-5_R-5, P-285_R-285, P-425_R-425]
-      temperature-gate-2: [P-843_R-843, P-1715_R-1715, P-1716_R-1716, P-1717_R-1717]
-      temperature: [O-0_R-1, O-33_R-6, O-66_R-19, O-99_R-20]
-      temperature-source-2: [O-0_R-172, O-33_R-262, O-66_R-408, O-99_R-538]
-      temperature-source-3: [O-0_R-176, O-33_R-295, O-66_R-411, O-99_R-541]
-      temperature-source-4: [O-0_R-179, O-33_R-327, O-66_R-415, O-99_R-544]
-      temperature-source-5: [O-0_R-182, O-33_R-330, O-66_R-418, O-99_R-547]
-      temperature-source-6: [O-0_R-215, O-33_R-333, O-66_R-421, O-99_R-550]
-      temperature-source-7: [O-0_R-247, O-33_R-337, O-66_R-424, O-99_R-553]
-      temperature-source-8: [O-0_R-250, O-33_R-340, O-66_R-529, O-99_R-556]
-      temperature-source-9: [O-0_R-253, O-33_R-343, O-66_R-532, O-99_R-559]
-      temperature-source-10: [O-0_R-257, O-33_R-405, O-66_R-535, O-99_R-562]
+      channel: CH-0
+      object: [O-12_R-60, O-45_R-126, O-78_R-206, O-111_R-286, O-144_R-364, O-177_R-166]
+  - module: mdt/room-climate
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-13_R-14, O-13_R-64, O-14_R-15, O-14_R-65, O-46_R-136, O-46_R-137, O-47_R-140,
+            O-47_R-141, O-79_R-216, O-79_R-217, O-80_R-220, O-80_R-221, O-112_R-296, O-112_R-297,
+            O-113_R-300, O-113_R-301, O-145_R-365, O-146_R-366, O-178_R-167, O-179_R-168]

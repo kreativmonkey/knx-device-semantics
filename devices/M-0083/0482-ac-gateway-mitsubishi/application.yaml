@@ -4,41 +4,101 @@ name: Air conditioner gateway for Mitsubishi units
 variant: ac-gateway-mitsubishi
 versions:
   - "10"
+derived_activation: true
+family: room-climate
+coverage:
+  "10":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: not_present
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: not_present
+    heating: not_present
+    cooling: not_present
+    changeover: covered
+    window: covered
+    fan: covered
+    equipment: covered
+    lock: not_present
+    protection: not_present
+    faults: covered
+    day-night: not_present
 includes:
-  - module: mdt/climate-heat-cool-7
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-5
+    blocks: [heating-cooling-selection-5]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-2_R-5, O-48_R-105]
+  - module: mdt/room-climate
+    alias: mdt/power-command
+    blocks: [power-command]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      changeover-1: O-2_R-5
-      changeover-status-2: O-48_R-105
-  - module: mdt/climate-ac-gateway
+      channel: CH-0
+      object-1: O-0_R-1
+      object-2: O-46_R-101
+      object-3: O-27_R-48
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-5
+    blocks: [room-temperature-5]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-29_R-49, O-74_R-31]
+  - module: mdt/room-climate
+    alias: mdt/setpoint-4
+    blocks: [setpoint-4]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      power-status: O-46_R-101
-      setpoint-command: O-27_R-48
-  - module: mdt/climate-ac-external-temperature
+      channel: CH-0
+      object: O-73_R-200
+  - module: mdt/room-climate
+    alias: mdt/hvac-control-mode-command
+    blocks: [hvac-control-mode-command]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      external-room-temperature-enable: P-144_R-144
-      external-room-temperature: O-29_R-49
-  - module: mdt/climate-ac-setpoint-status
+      channel: CH-0
+      object-1: O-1_R-4
+      object-2: O-47_R-104
+  - module: mdt/room-climate
+    alias: mdt/fan-speed-command
+    blocks: [fan-speed-command]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-10_R-37, O-10_R-22, O-10_R-36]
+      object-2: [O-56_R-25, O-56_R-51, O-56_R-44]
+  - module: mdt/room-climate
+    alias: mdt/fan-stage-command-2
+    blocks: [fan-stage-command-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-9_R-38, O-9_R-34, O-9_R-128]
+      object-2: [O-55_R-103, O-55_R-41, O-55_R-160]
+  - module: mdt/room-climate
+    alias: mdt/window-closed-input
+    blocks: [window-closed-input]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      setpoint-status: O-73_R-200
-  - module: mdt/climate-ac-mode
+      channel: CH-0
+      object: O-32_R-238
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault
+    blocks: [equipment-fault]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      mode-command: O-1_R-4
-      mode-status: O-47_R-104
-  - module: mdt/climate-ac-selectable-fan
-    instances: "1..1"
-    addressing: name_template
-  - module: mdt/climate-ac-temperature
-    instances: "1..1"
-    addressing: name_template
-    instance_bindings:
-      return-temperature: O-74_R-31
+      channel: CH-0
+      object: O-75_R-202
