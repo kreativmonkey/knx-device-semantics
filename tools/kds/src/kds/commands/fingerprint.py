@@ -12,7 +12,7 @@ from ruamel.yaml.error import YAMLError
 
 from kds.appdata import AppId, parse_app_id
 from kds.fingerprint import check_fingerprint, write_fingerprint
-from kds.source import list_applications, read_application
+from kds.source import list_applications, read_application, report_application_warnings
 
 if TYPE_CHECKING:
   from kds.cli import Subparsers
@@ -68,8 +68,7 @@ def _run(args: Namespace) -> int:
         else write_fingerprint(app, root, target_variant, force=bool(args.force))
       )
       print(path)
-      for warning in app.warnings:
-        print(f"{app.app_id.full}: warning: {warning}", file=sys.stderr)
+      report_application_warnings(app)
   except (OSError, ValueError, BadZipFile, XMLSyntaxError, YAMLError, RuntimeError) as error:
     print(error, file=sys.stderr)
     return 1

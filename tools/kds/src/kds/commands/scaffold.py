@@ -10,7 +10,7 @@ from lxml.etree import XMLSyntaxError
 from ruamel.yaml.error import YAMLError
 
 from kds.scaffold import scaffold
-from kds.source import read_application
+from kds.source import read_application, report_application_warnings
 
 if TYPE_CHECKING:
   from kds.cli import Subparsers
@@ -21,6 +21,7 @@ def _run(args: Namespace) -> int:
   channels = [item for group in groups for item in group] if groups is not None else None
   try:
     app = read_application(cast(Path, args.source), cast(str | None, args.app))
+    report_application_warnings(app)
     print(scaffold(app, cast(Path, args.root), cast(str, args.variant), channels))
   except (OSError, ValueError, BadZipFile, XMLSyntaxError, YAMLError, RuntimeError) as error:
     print(error, file=sys.stderr)

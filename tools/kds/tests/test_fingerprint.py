@@ -14,6 +14,58 @@ from kds.fingerprint import (
   write_fingerprint,
 )
 from kds.source import read_application
+from kds.validate import validate
+
+
+def test_zero_repeat_omits_template_enum(tmp_path: Path, application_xml: Path) -> None:
+  app_id = application_xml.stem
+  xml = application_xml.read_text().replace('maxInclusive="255"', 'maxInclusive="0"')
+  xml = xml.replace(
+    f'<ModuleDef Id="{app_id}_MD-1" Name="Example module"/>',
+    f"""<ModuleDef Id="{app_id}_MD-1"><Static>
+      <ParameterTypes><ParameterType Id="{app_id}_MD-1_PT-1"><TypeRestriction>
+        <Enumeration Value="2"/>
+      </TypeRestriction></ParameterType></ParameterTypes>
+      <Parameters><Parameter Id="{app_id}_MD-1_P-1" ParameterType="{app_id}_MD-1_PT-1"/></Parameters>
+      <ParameterRefs><ParameterRef Id="{app_id}_MD-1_P-1_R-1" RefId="{app_id}_MD-1_P-1"/></ParameterRefs>
+    </Static></ModuleDef>""",
+  )
+  xml = xml.replace(
+    "<Dynamic>",
+    f'<Dynamic><Repeat Id="{app_id}_X-1" ParameterRefId="{app_id}_P-2_R-2">'
+    f'<Module Id="{app_id}_MD-1_M-1" RefId="{app_id}_MD-1"/></Repeat>',
+    1,
+  )
+  path = tmp_path / "zero.xml"
+  path.write_text(xml)
+  app = read_application(path)
+  fingerprint = load_fingerprint(write_fingerprint(app, tmp_path, "example"))
+  assert not fingerprint.module_defs
+  assert all(not row.id.startswith("MD-") for row in fingerprint.parameters)
+
+
+@pytest.mark.parametrize("overlap", ["explicit", "series"])
+def test_duplicate_expanded_fingerprint_ids_are_r01(
+  tmp_path: Path, application_xml: Path, overlap: str
+) -> None:
+  args = ["scaffold", str(application_xml), "--variant", "example", "--root", str(tmp_path)]
+  assert main(args) == 0
+  path = tmp_path / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  raw = json.loads(gzip.decompress(path.read_bytes()))
+  duplicate = dict(raw["com_objects"][0], dpt="DPST-5-1")
+  if overlap == "explicit":
+    raw["com_objects"].append(duplicate)
+  else:
+    raw["com_object_series"].append(
+      {
+        "first": 1,
+        "count": 3,
+        "record": duplicate,
+        "stride": {"id": [700, 0]},
+      }
+    )
+  path.write_bytes(gzip.compress(json.dumps(raw).encode()))
+  assert any(f.rule == "R01" and "O-10_R-1" in f.message for f in validate(tmp_path))
 
 
 def test_fingerprint_has_no_texts(application_xml: Path) -> None:

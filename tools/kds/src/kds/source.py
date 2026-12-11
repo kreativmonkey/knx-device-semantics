@@ -380,6 +380,8 @@ def _with_module_instances(app: ApplicationData, records: _Records) -> Applicati
     if limit is None:
       warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
       continue
+    if limit == 0:
+      continue
     definition = module + "_"
     parent = relative_id(instance.channel, app_id) if instance.channel is not None else None
     instance_objects: list[tuple[ComObjectInfo, int | None]] = []
@@ -467,3 +469,8 @@ def read_application(
     parameters=tuple(_parameters(records, app, labels)),
   )
   return _with_module_instances(application, records)
+
+
+def report_application_warnings(app: ApplicationData) -> None:
+  for warning in app.warnings:
+    print(f"{app.app_id.full}: warning: {warning}", file=sys.stderr)

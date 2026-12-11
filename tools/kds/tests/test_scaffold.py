@@ -1,11 +1,20 @@
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
+
 from kds.cli import main
 from kds.repo import load_repo
 from kds.scaffold import scaffold
 from kds.source import read_application
 from kds.validate import validate
+
+
+def test_scaffold_reports_omitted_module(
+  tmp_path: Path, module_xml: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+  assert main(["scaffold", str(module_xml), "--variant", "example", "--root", str(tmp_path)]) == 0
+  assert "warning: Module MD-1_M-5 omitted: unresolved BaseNumber" in capsys.readouterr().err
 
 
 def test_scaffold_creates_files(tmp_path: Path, application_xml: Path) -> None:

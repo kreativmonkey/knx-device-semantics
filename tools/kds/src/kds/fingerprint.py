@@ -347,7 +347,11 @@ def _expand_fingerprint(data: Row) -> Fingerprint:
         raise ValueError(f"Invalid enum value list index {key!r}")
       row["values"] = enums[key]
   for section in ("channels", "module_defs", "com_objects", "parameters"):
-    cast(list[Row], metadata[section]).sort(key=lambda row: row["id"])
+    rows = cast(list[Row], metadata[section])
+    rows.sort(key=lambda row: row["id"])
+    for previous, current in zip(rows, rows[1:]):
+      if previous["id"] == current["id"]:
+        raise ValueError(f"{section}: Duplicate ID {current['id']}")
   fingerprint = Fingerprint.model_validate(metadata)
   fingerprint._templates = groups  # pyright: ignore[reportPrivateUsage]
   return fingerprint
