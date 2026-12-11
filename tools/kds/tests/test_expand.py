@@ -1,0 +1,222 @@
+from pathlib import Path
+from typing import cast
+
+from kds.expand import expand_application
+from kds.fingerprint import load_fingerprint, write_fingerprint
+from kds.model import (
+  ApplicationFile,
+  LibraryProfilesFile,
+  ModuleFile,
+  ProfilesFile,
+  Scope,
+  SemanticsFile,
+)
+from kds.repo import AppEntry, ModuleEntry, Repo
+from kds.source import read_application
+from kds.validate import validate_repo
+from kds.vocab import Vocab
+
+MODULE_ID = "example/button"
+
+
+def _entries(
+  root: Path,
+  application_xml: Path,
+  selector: str,
+  **include: object,
+) -> tuple[Repo, AppEntry]:
+  fp = load_fingerprint(write_fingerprint(read_application(application_xml), root, "example"))
+  app = ApplicationFile.model_validate(
+    {
+      "manufacturer": fp.manufacturer,
+      "application_number": fp.application_number,
+      "name": "Example",
+      "variant": "example",
+      "versions": [fp.version],
+      "includes": [
+        {"module": MODULE_ID, "instances": "1..2", "addressing": "name_template", **include}
+      ],
+    }
+  )
+  app_dir = root / "devices/M-FFFF/0001-example"
+  empty = SemanticsFile(verification="inferred", blocks=[])
+  entry = AppEntry(app_dir, app, empty, ProfilesFile(profiles=[]), {fp.version: fp})
+  module_entry = ModuleEntry(
+    root / "modules" / MODULE_ID,
+    ModuleFile(id=MODULE_ID, name="Example button"),
+    SemanticsFile.model_validate(
+      {
+        "verification": "inferred",
+        "blocks": [
+          {
+            "id": "button-{n}",
+            "block": "FB-Example",
+            "channel": "CH-BTN",
+            "datapoints": [{"com_object": selector, "role": "DR-1"}],
+          }
+        ],
+      }
+    ),
+    ProfilesFile.model_validate(
+      {
+        "profiles": [
+          {
+            "id": "press-{n}",
+            "title": "Press",
+            "implements": "button.press",
+            "scope": {"channel": "CH-BTN"},
+            "set": [],
+            "provides": ["button-{n}"],
+            "verification": "inferred",
+          }
+        ]
+      }
+    ),
+  )
+  return Repo(
+    {app_dir: entry},
+    {MODULE_ID: module_entry},
+    Vocab({}, {}),
+    LibraryProfilesFile(profile_types=[]),
+  ), entry
+
+
+def test_name_template_expands_all_instances(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1")
+  expanded = expand_application(repo, entry, "10")
+  assert expanded.findings == []
+  assert [b.id for b in expanded.blocks] == [f"{MODULE_ID}#1/button-1", f"{MODULE_ID}#2/button-2"]
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == ["O-11_R-1", "O-12_R-1"]
+  assert expanded.profiles[1].provides == [f"{MODULE_ID}#2/button-2"]
+
+
+def test_module_scope_rejects_provides_from_another_instance(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1")
+  profile = repo.modules[MODULE_ID].profiles.profiles[0].model_copy(deep=True)
+  profile.provides = [f"{MODULE_ID}#2/button-2"]
+  profile.scope.channel = None
+  profile.scope.module = MODULE_ID
+  profile.scope.instance = 1
+  entry.profiles.profiles.append(profile)
+  assert [f.yaml_path for f in validate_repo(repo, tmp_path) if f.rule == "R17"] == [
+    "profiles[0].provides[0]"
+  ]
+
+
+def test_template_missing_instance_is_error(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", instances="1..3")
+  expanded = expand_application(repo, entry, "10")
+  assert len(expanded.blocks) == 2
+  finding = expanded.findings[0]
+  assert (finding.rule, finding.severity) == ("R16", "error")
+  assert "instance 3" in finding.message
+
+
+def test_offset_addressing(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    application_xml,
+    "O-1_R-1",
+    addressing="offset",
+    ko_offset=10,
+    param_offset=0,
+    stride=1,
+  )
+  block = repo.modules[MODULE_ID].semantics.blocks[0]
+  block.parameters = (
+    SemanticsFile.model_validate(
+      {
+        "verification": "inferred",
+        "blocks": [
+          {
+            "id": "param",
+            "block": "FB-Example",
+            "datapoints": [],
+            "parameters": [{"param": "P-1", "property": "PID-999-1"}],
+          }
+        ],
+      }
+    )
+    .blocks[0]
+    .parameters
+  )
+  expanded = expand_application(repo, entry, "10")
+  assert expanded.findings == []
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == ["O-11_R-1", "O-12_R-1"]
+  assert [b.parameters[0].param for b in expanded.blocks] == ["P-1_R-1", "P-2_R-2"]
+
+
+def test_name_template_ref_suffix(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:Switch", instances="1..1")
+  source = repo.modules[MODULE_ID].semantics.blocks[0].datapoints[0]
+  expanded = expand_application(repo, entry, "10")
+  assert (expanded.findings[0].rule, expanded.findings[0].severity) == ("R16", "warning")
+  assert expanded.blocks[0].datapoints[0].com_object == "O-10_R-1"
+  data = cast(dict[str, object], source.model_dump())
+  repo.modules[MODULE_ID].semantics.blocks[0].datapoints[0] = type(source).model_validate(
+    data | {"ref": "R-2"}
+  )
+  expanded = expand_application(repo, entry, "10")
+  assert expanded.findings == []
+  assert expanded.blocks[0].datapoints[0].com_object == "O-10_R-2"
+
+
+def test_ref_template_renders_padded_instance(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", instances="1..1")
+  fingerprint = entry.fingerprints["10"]
+  index = next(i for i, ko in enumerate(fingerprint.com_objects) if ko.name == "BTN_1In1")
+  reference = fingerprint.com_objects[index]
+  fingerprint.com_objects[index] = reference.model_copy(update={"id": "O-11_R-01"})
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].datapoints[0].ref = "R-{n:02d}"
+  module.semantics.blocks[0].id = "button-{n:02d}"
+  module.profiles.profiles[0].provides = ["button-{n:02d}"]
+  expanded = expand_application(repo, entry, "10")
+  assert expanded.findings == []
+  assert expanded.blocks[0].datapoints[0].com_object == "O-11_R-01"
+  assert expanded.blocks[0].id == f"{MODULE_ID}#1/button-01"
+  assert {finding.rule for finding in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+
+
+def test_module_def_resolves_distinct_concrete_instances(tmp_path: Path, module_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, module_xml, "O-2", addressing="module_def", module_def="MD-1")
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "CH-1"
+  module.profiles.profiles[0].scope.channel = "CH-1"
+  expanded = expand_application(repo, entry, "10")
+  assert expanded.findings == []
+  assert [b.datapoints[0].com_object for b in expanded.blocks] == [
+    "MD-1_M-1_MI-1_O-2_R-1",
+    "MD-1_M-2_MI-1_O-2_R-1",
+  ]
+
+
+def test_module_aliases_allow_two_instances_with_the_same_ordinal(
+  tmp_path: Path, module_xml: Path
+) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    module_xml,
+    "O-2",
+    addressing="module_def",
+    instances="1..1",
+    module_def="MD-1_M-1_MI-{n}",
+    alias="example/first",
+  )
+  include = entry.application.includes[0]
+  entry.application.includes.append(
+    include.model_copy(update={"module_def": "MD-1_M-2_MI-{n}", "alias": "example/second"})
+  )
+  module = repo.modules[MODULE_ID]
+  module.semantics.blocks[0].channel = "CH-1"
+  module.profiles.profiles[0].scope = Scope(module=MODULE_ID, instance=1)
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.id for b in expanded.blocks] == [
+    "example/first#1/button-1",
+    "example/second#1/button-1",
+  ]
+  assert [p.scope.module for p in expanded.profiles] == ["example/first", "example/second"]
+  assert {f.rule for f in validate_repo(repo, tmp_path)} == {"R04", "R09"}

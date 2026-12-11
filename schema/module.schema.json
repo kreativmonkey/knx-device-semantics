@@ -1,0 +1,35 @@
+{
+  "$defs": {
+    "_ModuleId": {
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "type": "string"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/_ModuleId"
+    },
+    "name": {
+      "$ref": "#/$defs/_Name"
+    },
+    "ko_template_vars": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ko Template Vars",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ],
+  "title": "ModuleFile",
+  "type": "object"
+}

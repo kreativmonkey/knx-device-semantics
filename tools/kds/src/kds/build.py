@@ -1,0 +1,79 @@
+from pathlib import Path
+from typing import Annotated, Any, Literal
+
+from pydantic import BaseModel, ConfigDict, StringConstraints
+
+from kds.expand import expand_application
+from kds.model import Block, ExtensionsFile, LibraryProfilesFile, Profile
+from kds.repo import Finding, load_repo
+from kds.validate import validate_repo
+from kds.vocab import VocabData
+
+
+class _BundleModel(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class BundleVocabulary(_BundleModel):
+  standard: VocabData
+  extensions: ExtensionsFile
+
+
+class BundleApplication(_BundleModel):
+  manufacturer: Annotated[str, StringConstraints(pattern=r"^M-[0-9A-F]{4}$")]
+  application_number: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
+  version: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{2}$")]
+  hash: Annotated[str, StringConstraints(pattern=r"^[0-9A-F]{4}$")]
+  name: str
+  blocks: list[Block]
+  profiles: list[Profile]
+
+
+class Bundle(_BundleModel):
+  bundle_version: Literal["1.0.0"]
+  data_version: Annotated[str, StringConstraints(pattern=r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$")]
+  vocabulary: BundleVocabulary
+  library: LibraryProfilesFile
+  applications: list[BundleApplication]
+
+
+class BundleValidationError(ValueError):
+  def __init__(self, findings: list[Finding]) -> None:
+    self.findings = findings
+    super().__init__("\n".join(str(finding) for finding in findings))
+
+
+def build_bundle(root: Path, data_version: str) -> dict[str, Any]:
+  repo = load_repo(root)
+  errors = [item for item in validate_repo(repo, root) if item.severity == "error"]
+  if errors:
+    raise BundleValidationError(errors)
+
+  applications: list[BundleApplication] = []
+  for entry in repo.applications.values():
+    if not entry.dir.is_relative_to(root / "devices"):
+      continue
+    for version in entry.application.versions:
+      expanded = expand_application(repo, entry, version)
+      applications.append(
+        BundleApplication(
+          manufacturer=entry.application.manufacturer,
+          application_number=entry.application.application_number,
+          version=version,
+          hash=entry.fingerprints[version].hash,
+          name=entry.application.name,
+          blocks=expanded.blocks,
+          profiles=expanded.profiles,
+        )
+      )
+  applications.sort(key=lambda item: (item.manufacturer, item.application_number, item.version))
+  bundle = Bundle(
+    bundle_version="1.0.0",
+    data_version=data_version,
+    vocabulary=BundleVocabulary(
+      standard=repo.vocab.standard, extensions=ExtensionsFile.model_validate(repo.vocab.extensions)
+    ),
+    library=repo.library,
+    applications=applications,
+  )
+  return bundle.model_dump(mode="json", by_alias=True)

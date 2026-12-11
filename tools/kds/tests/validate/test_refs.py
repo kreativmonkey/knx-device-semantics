@@ -1,0 +1,131 @@
+import gzip
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from kds.cli import main
+from kds.validate import Finding, validate
+
+
+@pytest.mark.parametrize(
+  ("rule", "overrides"),
+  [
+    (
+      "R02",
+      {
+        "semantics": "verification: device\nblocks: [{id: b, block: FB-Example, "
+        "datapoints: [{com_object: O-99_R-1, role: DR-1}]}]\n"
+      },
+    ),
+    (
+      "R03",
+      {
+        "application": 'manufacturer: M-FFFF\napplication_number: "0001"\n'
+        'name: Test Relay\nvariant: example\nversions: ["11"]\n'
+      },
+    ),
+    (
+      "R04",
+      {
+        "semantics": "verification: inferred\nblocks: [{id: b, block: FB-Unknown, "
+        "datapoints: [{com_object: O-10_R-1, role: DR-1}]}]\n"
+      },
+    ),
+    (
+      "R05",
+      {
+        "semantics": "verification: inferred\nblocks: [{id: b, block: FB-Example, "
+        "datapoints: [{com_object: O-10_R-1, role: DR-3}]}]\n"
+      },
+    ),
+    (
+      "R06",
+      {
+        "semantics": "verification: inferred\nblocks: [{id: b, block: FB-Example, "
+        "datapoints: [], parameters: [{param: P-1_R-1, property: PID-999-1, "
+        "map: {2: 99}}]}]\n"
+      },
+    ),
+    (
+      "R07",
+      {
+        "semantics": "verification: inferred\nblocks: "
+        "[{id: b, block: FB-Example, datapoints: []}, "
+        "{id: b, block: FB-Example, datapoints: []}]\n"
+      },
+    ),
+    (
+      "R16",
+      {
+        "application": 'manufacturer: M-FFFF\napplication_number: "0001"\n'
+        'name: Test Relay\nvariant: example\nversions: ["10"]\n'
+        'includes: [{module: example/missing, instances: "1..2", '
+        "addressing: name_template}]\n"
+      },
+    ),
+  ],
+)
+def test_reference_rules(
+  tmp_path: Path, make_repo: Callable[..., Path], rule: str, overrides: dict[str, object]
+) -> None:
+  assert validate(make_repo(tmp_path / "pass")) == []
+  findings = validate(make_repo(tmp_path / "fail", **overrides))
+  assert any(item.rule == rule and item.severity == "error" for item in findings)
+
+
+def test_dpt_warns_on_subtype_mismatch_and_missing_dpt(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(tmp_path)
+  fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  original = gzip.decompress(fp.read_bytes())
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b'"DPST-1-42"')))
+  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b'"DPT-1"')))
+  assert validate(root) == []
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b"null")))
+  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
+
+
+def test_application_identity_matches_path(tmp_path: Path, make_repo: Callable[..., Path]) -> None:
+  root = make_repo(tmp_path)
+  entry = root / "devices/M-FFFF/0001-example"
+  entry.rename(entry.with_name("0002-wrong"))
+  assert [(f.rule, f.severity) for f in validate(root)] == [("R03", "error")]
+
+
+def test_extension_blocks_allow_only_declared_roles(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(
+    tmp_path,
+    extensions="roles: []\nproperties: []\n"
+    "blocks: [{id: XFB-Generic, name: Generic, description: Test block, "
+    "rationale: Fixture block, roles: [DR-3]}]\n",
+    semantics="verification: inferred\n"
+    "blocks: [{id: switch, block: XFB-Generic, channel: CH-1, "
+    "datapoints: [{com_object: O-10_R-1, role: DR-1}]}]\n",
+    profiles="profiles: []\n",
+  )
+  finding = next(f for f in validate(root) if f.rule == "R18")
+  assert finding.yaml_path == "blocks[0].datapoints[0].role"
+
+
+def test_hash_conflict_and_cli_output(
+  tmp_path: Path, make_repo: Callable[..., Path], capsys: pytest.CaptureFixture[str]
+) -> None:
+  root = make_repo(tmp_path)
+  assert validate(root) == []
+  fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  original = gzip.decompress(fp.read_bytes())
+  fp.write_bytes(gzip.compress(original.replace(b'"hash": "ABCD"', b'"hash": "EEEE"')))
+  findings = validate(root)
+  assert any(
+    isinstance(f, Finding) and f.rule == "R15" and "ABCD" in f.message and "EEEE" in f.message
+    for f in findings
+  )
+  assert main(["validate", "--root", str(root)]) == 1
+  assert any(
+    line.startswith(f"{fp}:hash: R15 error: ") for line in capsys.readouterr().out.splitlines()
+  )

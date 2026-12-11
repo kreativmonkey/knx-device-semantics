@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import re
+import sys
+from argparse import ArgumentTypeError, Namespace
+from collections.abc import Iterator
+from pathlib import Path
+from typing import TYPE_CHECKING, cast
+
+from ruamel.yaml import YAML
+from ruamel.yaml.error import YAMLError
+
+from kds.diff import describe_changes, diff_fingerprints
+from kds.fingerprint import FINGERPRINT_SUFFIX, load_fingerprint
+
+if TYPE_CHECKING:
+  from kds.cli import Subparsers
+
+_REFERENCES = {"channel": "channels", "com_object": "com_objects", "param": "parameters"}
+
+
+def _version(text: str) -> str:
+  if not re.fullmatch(r"[0-9A-F]{2}", text):
+    raise ArgumentTypeError("version must be two uppercase hexadecimal digits")
+  return text
+
+
+def _affected(
+  document: object,
+  removed: dict[str, set[str]],
+  path: str = "",
+  ancestors: frozenset[int] = frozenset(),
+) -> Iterator[tuple[str, str]]:
+  if id(document) in ancestors:
+    return
+  branch = ancestors | {id(document)}
+  if isinstance(document, dict):
+    for key, value in cast(dict[object, object], document).items():
+      where = f"{path}.{key}" if path else str(key)
+      if isinstance(key, str) and isinstance(value, str):
+        field = _REFERENCES.get(key)
+        if field is not None and value in removed[field]:
+          yield where, value
+      yield from _affected(value, removed, where, branch)
+  elif isinstance(document, list):
+    for i, value in enumerate(cast(list[object], document)):
+      yield from _affected(value, removed, f"{path}[{i}]", branch)
+
+
+def _run(args: Namespace) -> int:
+  directory = cast(Path, args.app_dir)
+  fingerprints = directory / "fingerprints"
+  affected: list[tuple[Path, str, str]] = []
+  try:
+    old = load_fingerprint(fingerprints / f"{args.old}{FINGERPRINT_SUFFIX}")
+    new = load_fingerprint(fingerprints / f"{args.new}{FINGERPRINT_SUFFIX}")
+    changes = diff_fingerprints(old, new)
+    if any(changes.removed.values()):
+      removed = {key: set(items) for key, items in changes.removed.items()}
+      yaml = YAML(typ="safe")
+      for file in (directory / "semantics.yaml", directory / "profiles.yaml"):
+        if file.is_file():
+          document: object = yaml.load(file)  # pyright: ignore[reportUnknownMemberType]
+          affected.extend((file, path, value) for path, value in _affected(document, removed))
+    changes = describe_changes(old, new, changes)
+  except (OSError, ValueError, YAMLError) as error:
+    print(error, file=sys.stderr)
+    return 1
+  for section, added in changes.added.items():
+    print(f"{section}:")
+    print(f"  added: {', '.join(added) or '-'}")
+    print(f"  removed: {', '.join(changes.removed[section]) or '-'}")
+    print(f"  changed: {', '.join(changes.changed[section]) or '-'}")
+  if affected:
+    print("Affected entries:")
+    for file, path, value in affected:
+      print(f"{file}:{path}: {value}")
+  return 0
+
+
+def register(subparsers: Subparsers) -> None:
+  parser = subparsers.add_parser("diff", help="compare two application fingerprints")
+  parser.add_argument("app_dir", type=Path)
+  parser.add_argument("old", type=_version)
+  parser.add_argument("new", type=_version)
+  parser.set_defaults(handler=_run)

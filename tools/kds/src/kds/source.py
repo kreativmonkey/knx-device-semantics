@@ -1,0 +1,469 @@
+from collections.abc import Generator, Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
+from pathlib import Path, PurePosixPath
+from typing import IO, Literal, cast
+from zipfile import ZipFile
+
+from lxml import etree
+
+from kds.appdata import (
+  AppId,
+  ApplicationData,
+  ChannelInfo,
+  ComObjectInfo,
+  ModuleDefInfo,
+  ModuleInstanceInfo,
+  ModuleTemplate,
+  ParameterInfo,
+  module_element_id,
+  parse_app_id,
+  relative_id,
+)
+
+_ARCHIVES = {".knxprod", ".knxproj"}
+_LABELS = {"Name", "Text", "FunctionText"}
+_FLAGS = {
+  "C": "CommunicationFlag",
+  "R": "ReadFlag",
+  "W": "WriteFlag",
+  "T": "TransmitFlag",
+  "U": "UpdateFlag",
+  "I": "ReadOnInitFlag",
+}
+_RECORDS = {"Channel", "ModuleDef", "ComObject", "ComObjectRef", "Parameter", "ParameterRef"}
+
+type Element = etree._Element  # pyright: ignore[reportPrivateUsage]
+type Attributes = dict[str, str]
+type Labels = dict[tuple[str, str], str]
+
+
+def _tag(element: Element) -> str:
+  return element.tag.rpartition("}")[2]
+
+
+def _elements(stream: IO[bytes]) -> Iterator[tuple[str, str, Element]]:
+  retained: Element | None = None
+  for event, element in etree.iterparse(
+    stream, events=("start", "end"), resolve_entities=False, no_network=True
+  ):
+    tag = _tag(element)
+    if event == "start" and tag in {"ParameterType", "Module"}:
+      retained = element
+    yield event, tag, element
+    if event == "end" and (retained is None or retained is element):
+      retained = None
+      element.clear()
+      parent = element.getparent()
+      if parent is not None:
+        while element.getprevious() is not None:
+          del parent[0]
+
+
+def _members(archive: ZipFile) -> dict[str, str]:
+  members: dict[str, str] = {}
+  for name in archive.namelist():
+    member = PurePosixPath(name)
+    if member.suffix.lower() != ".xml":
+      continue
+    try:
+      app_id = parse_app_id(member.stem)
+    except ValueError:
+      continue
+    if app_id.full in members:
+      raise ValueError(f"Duplicate application {app_id.full} in {archive.filename}")
+    members[app_id.full] = name
+  return members
+
+
+def list_applications(path: Path) -> list[str]:
+  if path.suffix.lower() in _ARCHIVES:
+    with ZipFile(path) as archive:
+      return sorted(_members(archive))
+  if path.suffix.lower() != ".xml":
+    raise ValueError(f"Unsupported product data source: {path}")
+  with path.open("rb") as stream:
+    return sorted(
+      app_id
+      for event, tag, element in _elements(stream)
+      if event == "start" and tag == "ApplicationProgram" and (app_id := element.get("Id"))
+    )
+
+
+@contextmanager
+def _application_stream(path: Path, app_id: str | None) -> Generator[IO[bytes]]:
+  if path.suffix.lower() == ".xml":
+    with path.open("rb") as stream:
+      yield stream
+    return
+  if path.suffix.lower() not in _ARCHIVES:
+    raise ValueError(f"Unsupported product data source: {path}")
+  with ZipFile(path) as archive:
+    members = _members(archive)
+    if app_id is None and len(members) == 1:
+      app_id = next(iter(members))
+    if app_id is None and members:
+      raise ValueError(f"Multiple applications in {path}; specify an application ID")
+    if app_id not in members:
+      raise ValueError(f"Application {app_id or 'program'} not found in {path}")
+    with archive.open(members[app_id]) as stream:
+      yield stream
+
+
+@dataclass(frozen=True)
+class _ParameterType:
+  kind: Literal["enum", "number", "text", "other"] = "other"
+  values: tuple[int, ...] | None = None
+  minimum: float | None = None
+  maximum: float | None = None
+
+
+def _number(value: str) -> int:
+  return int(value, 16 if value.lower().lstrip("+-").startswith("0x") else 10)
+
+
+def _parameter_type(element: Element) -> _ParameterType:
+  for child in element:
+    match _tag(child):
+      case "TypeRestriction":
+        values = (
+          _number(value)
+          for item in child
+          if _tag(item) == "Enumeration" and (value := item.get("Value")) is not None
+        )
+        return _ParameterType("enum", tuple(sorted(set(values))))
+      case "TypeNumber" | "TypeFloat":
+        minimum, maximum = child.get("minInclusive"), child.get("maxInclusive")
+        return _ParameterType(
+          "number",
+          minimum=float(minimum) if minimum is not None else None,
+          maximum=float(maximum) if maximum is not None else None,
+        )
+      case "TypeText":
+        return _ParameterType("text")
+      case _:
+        pass
+  return _ParameterType()
+
+
+def _ancestor(element: Element, tag: str) -> Element | None:
+  return next((parent for parent in element.iterancestors() if _tag(parent) == tag), None)
+
+
+@dataclass(frozen=True)
+class _ModuleInstance:
+  id: str
+  definition: str | None
+  channel: str | None
+  arguments: dict[str, int | None]
+  skipped: str | None
+  repeat: Attributes | None = None
+
+
+def _module_instance(element: Element, instance_id: str) -> _ModuleInstance:
+  definition = element.get("RefId")
+  channel = _ancestor(element, "Channel")
+  parent = channel.get("Id") if channel is not None else None
+  if definition is None:
+    return _ModuleInstance(instance_id, None, parent, {}, "missing ModuleDef reference")
+  if _ancestor(element, "ModuleDef") is not None:
+    return _ModuleInstance(instance_id, definition, parent, {}, "nested module")
+  repeat = _ancestor(element, "Repeat")
+  if repeat is not None and _ancestor(repeat, "Repeat") is not None:
+    return _ModuleInstance(instance_id, definition, parent, {}, "nested Repeat")
+  arguments: dict[str, int | None] = {}
+  for argument in element.findall("{*}NumericArg"):
+    ref_id, value = argument.get("RefId"), argument.get("Value")
+    if ref_id is not None and argument.get("AllocatorRefId") is not None:
+      arguments[ref_id] = None  # The allocated number depends on active sibling modules.
+    elif ref_id is not None and value is not None:
+      try:
+        arguments[ref_id] = _number(value)
+      except ValueError:
+        return _ModuleInstance(instance_id, definition, parent, {}, "nonliteral numeric argument")
+  bounds = cast(Attributes, dict(repeat.attrib)) if repeat is not None else None
+  return _ModuleInstance(instance_id, definition, parent, arguments, None, bounds)
+
+
+@dataclass
+class _Records:
+  application: Attributes = field(default_factory=dict[str, str])
+  by_tag: dict[str, dict[str, Attributes]] = field(
+    default_factory=lambda: {tag: {} for tag in _RECORDS}
+  )
+  parameter_types: dict[str, _ParameterType] = field(default_factory=dict[str, _ParameterType])
+  memberships: dict[str, str] = field(default_factory=dict[str, str])
+  instances: list[_ModuleInstance] = field(default_factory=list[_ModuleInstance])
+
+
+def _collect(stream: IO[bytes], requested: str | None) -> _Records:
+  records = _Records()
+  active = False
+  for event, tag, element in _elements(stream):
+    if tag == "ApplicationProgram":
+      if event == "start":
+        full_id = element.get("Id")
+        active = full_id is not None and (requested is None or full_id == requested)
+        if active:
+          if records.application:
+            raise ValueError("Multiple applications in source; specify an application ID")
+          records.application = cast(Attributes, dict(element.attrib))
+      else:
+        active = False
+    if not active or event != "end":
+      continue
+    if tag == "ComObjectRefRef":
+      channel = _ancestor(element, "Channel")
+      ref_id = element.get("RefId")
+      if channel is not None and ref_id is not None and (channel_id := channel.get("Id")):
+        records.memberships.setdefault(ref_id, channel_id)
+    elif (record_id := element.get("Id")) is not None:
+      if tag in _RECORDS:
+        records.by_tag[tag][record_id] = cast(Attributes, dict(element.attrib))
+      elif tag == "ParameterType":
+        records.parameter_types[record_id] = _parameter_type(element)
+      elif tag == "Module":
+        records.instances.append(_module_instance(element, record_id))
+  return records
+
+
+def _translations(stream: IO[bytes], records: _Records, language: str, default: str) -> Labels:
+  ids = {records.application["Id"]}
+  for by_id in records.by_tag.values():
+    ids.update(by_id)
+  labels: dict[str, Labels] = {default: {}, language: {}}
+  for event, tag, element in _elements(stream):
+    if event != "end" or tag != "Translation":
+      continue
+    attribute, text = element.get("AttributeName"), element.get("Text")
+    if attribute not in _LABELS or text is None:
+      continue
+    parent = element.getparent()
+    if parent is None or (ref := parent.get("RefId")) not in ids:
+      continue
+    locale = _ancestor(element, "Language")
+    if locale is not None and (identifier := locale.get("Identifier")) in labels:
+      labels[identifier][ref, attribute] = text
+  return labels[default] | labels[language]
+
+
+def _label(labels: Labels, attrs: Attributes, key: str) -> str | None:
+  return labels.get((attrs["Id"], key), attrs.get(key))
+
+
+def _ref_label(
+  labels: Labels, definition: Attributes, reference: Attributes, key: str
+) -> str | None:
+  value = _label(labels, reference, key)
+  return value if value is not None else _label(labels, definition, key)
+
+
+def _objects(records: _Records, app: AppId, labels: Labels) -> Iterator[ComObjectInfo]:
+  definitions = records.by_tag["ComObject"]
+  for ref_id, reference in records.by_tag["ComObjectRef"].items():
+    object_id = reference["RefId"]
+    definition = definitions.get(object_id, {"Id": object_id})
+    attrs = definition | reference
+    if "Number" not in attrs:
+      raise ValueError(f"Communication object reference {ref_id} has no object number")
+    channel = records.memberships.get(ref_id)
+    yield ComObjectInfo(
+      id=relative_id(ref_id, app),
+      object_id=relative_id(object_id, app),
+      number=_number(attrs["Number"]),
+      name=_ref_label(labels, definition, reference, "Name") or "",
+      text=_ref_label(labels, definition, reference, "Text"),
+      function_text=_ref_label(labels, definition, reference, "FunctionText"),
+      dpt=attrs.get("DatapointType") or None,
+      size=attrs.get("ObjectSize"),
+      flags="".join(letter for letter, attr in _FLAGS.items() if attrs.get(attr) == "Enabled"),
+      channel=relative_id(channel, app) if channel is not None else None,
+      base_number=attrs.get("BaseNumber"),
+    )
+
+
+def _parameters(records: _Records, app: AppId, labels: Labels) -> Iterator[ParameterInfo]:
+  definitions = records.by_tag["Parameter"]
+  for ref_id, reference in records.by_tag["ParameterRef"].items():
+    parameter_id = reference["RefId"]
+    definition = definitions.get(parameter_id, {"Id": parameter_id})
+    type_id = (definition | reference).get("ParameterType", "")
+    param_type = records.parameter_types.get(type_id, _ParameterType())
+    yield ParameterInfo(
+      id=relative_id(ref_id, app),
+      parameter_id=relative_id(parameter_id, app),
+      name=_ref_label(labels, definition, reference, "Name") or "",
+      text=_ref_label(labels, definition, reference, "Text"),
+      kind=param_type.kind,
+      values=param_type.values,
+      minimum=param_type.minimum,
+      maximum=param_type.maximum,
+    )
+
+
+def _repeat_limit(repeat: Attributes | None, parameters: dict[str, ParameterInfo]) -> int | None:
+  if repeat is None:
+    return 1
+  if ref := repeat.get("ParameterRefId"):
+    param = parameters.get(ref)
+    if param is None:
+      return None
+    maximum = max(param.values) if param.values else param.maximum
+  elif count := repeat.get("Count"):
+    try:
+      maximum = _number(count)
+    except ValueError:
+      return None
+  else:
+    return None
+  if maximum is None or not 0 <= maximum <= 10_000 or int(maximum) != maximum:
+    return None
+  return int(maximum)
+
+
+def _project_object(
+  obj: ComObjectInfo, number: int | None, parent: str | None, prefix: str, definition: str
+) -> ComObjectInfo:
+  channel = obj.channel
+  if channel is not None and channel.startswith(definition):
+    channel = _qualified(channel, prefix, definition)
+  return replace(
+    obj,
+    id=_qualified(obj.id, prefix, definition),
+    object_id=_qualified(obj.object_id, prefix, definition),
+    number=number,
+    channel=channel or parent,
+  )
+
+
+def _qualified(identifier: str, prefix: str, definition: str) -> str:
+  return f"{prefix}_{module_element_id(identifier.removeprefix(definition))}"
+
+
+def _with_module_instances(app: ApplicationData, records: _Records) -> ApplicationData:
+  if not records.instances:
+    return app
+  app_id = app.app_id
+  instantiated = {
+    relative_id(item.definition, app_id)
+    for item in records.instances
+    if item.definition is not None
+  }
+
+  def in_template(identifier: str) -> bool:
+    return identifier.partition("_")[0] in instantiated or any(
+      identifier.startswith(f"{definition}_") for definition in nested_templates
+    )
+
+  nested_templates = [definition for definition in instantiated if "_" in definition]
+  channels = [item for item in app.channels if not in_template(item.id)]
+  objects = [item for item in app.com_objects if not in_template(item.id)]
+  parameters = [item for item in app.parameters if not in_template(item.id)]
+  modules = [
+    item for item in app.module_defs if item.id not in instantiated and not in_template(item.id)
+  ]
+  module_names = {item.id: item.name for item in app.module_defs}
+  parameter_refs = {f"{app_id.full}_{item.id}": item for item in app.parameters}
+  warnings: list[str] = []
+  instances: list[ModuleInstanceInfo] = []
+  templates: dict[str, ModuleTemplate] = {}
+  for instance in records.instances:
+    instance_id = module_element_id(relative_id(instance.id, app_id))
+    if instance.skipped is not None or instance.definition is None:
+      warnings.append(f"Module {instance_id} omitted: {instance.skipped}")
+      continue
+    module = relative_id(instance.definition, app_id)
+    if module not in module_names:
+      warnings.append(f"Module {instance_id} omitted: missing ModuleDef {module}")
+      continue
+    limit = _repeat_limit(instance.repeat, parameter_refs)
+    if limit is None:
+      warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
+      continue
+    definition = module + "_"
+    parent = relative_id(instance.channel, app_id) if instance.channel is not None else None
+    instance_objects: list[tuple[ComObjectInfo, int | None]] = []
+    for obj in app.com_objects:
+      if not obj.id.startswith(definition):
+        continue
+      argument = obj.base_number
+      if argument is not None and argument not in instance.arguments:
+        warnings.append(f"Module {instance_id} omitted: unresolved BaseNumber for {obj.id}")
+        break
+      offset = instance.arguments[argument] if argument is not None else 0
+      number = obj.number + offset if obj.number is not None and offset is not None else None
+      instance_objects.append((obj, number))
+    else:
+      template_channels = tuple(item for item in app.channels if item.id.startswith(definition))
+      template_parameters = tuple(item for item in app.parameters if item.id.startswith(definition))
+      templates[module] = ModuleTemplate(
+        template_channels, tuple(obj for obj, _ in instance_objects), template_parameters
+      )
+      arguments = {
+        module_element_id(relative_id(key, app_id).removeprefix(definition)): value
+        for key, value in instance.arguments.items()
+      }
+      for ordinal in range(1, limit + 1):
+        prefix = f"{instance_id}_MI-{ordinal}"
+        instances.append(ModuleInstanceInfo(prefix, module, arguments, parent))
+        modules.append(ModuleDefInfo(prefix, module_names[module]))
+        channels.extend(
+          replace(channel, id=_qualified(channel.id, prefix, definition))
+          for channel in template_channels
+        )
+        objects.extend(
+          _project_object(obj, number, parent, prefix, definition)
+          for obj, number in instance_objects
+        )
+        parameters.extend(
+          replace(
+            param,
+            id=_qualified(param.id, prefix, definition),
+            parameter_id=_qualified(param.parameter_id, prefix, definition),
+          )
+          for param in template_parameters
+        )
+  return replace(
+    app,
+    channels=tuple(channels),
+    module_defs=tuple(modules),
+    com_objects=tuple(objects),
+    parameters=tuple(parameters),
+    warnings=tuple(warnings),
+    module_instances=tuple(instances),
+    module_templates=templates,
+  )
+
+
+def read_application(
+  path: Path, app_id: str | None = None, language: str = "en-US"
+) -> ApplicationData:
+  with _application_stream(path, app_id) as stream:
+    records = _collect(stream, app_id)
+  if not records.application:
+    raise ValueError(f"Application {app_id or 'program'} not found in {path}")
+  app = parse_app_id(records.application["Id"])
+  default = records.application.get("DefaultLanguage", "en-US")
+  with _application_stream(path, app_id) as stream:
+    labels = _translations(stream, records, language, default)
+  application = ApplicationData(
+    app_id=app,
+    name=_label(labels, records.application, "Name") or "",
+    default_language=default,
+    channels=tuple(
+      ChannelInfo(
+        relative_id(channel_id, app),
+        attrs.get("Number"),
+        _label(labels, attrs, "Name") or "",
+        _label(labels, attrs, "Text"),
+      )
+      for channel_id, attrs in records.by_tag["Channel"].items()
+    ),
+    module_defs=tuple(
+      ModuleDefInfo(relative_id(module_id, app), _label(labels, attrs, "Name") or "")
+      for module_id, attrs in records.by_tag["ModuleDef"].items()
+    ),
+    com_objects=tuple(_objects(records, app, labels)),
+    parameters=tuple(_parameters(records, app, labels)),
+  )
+  return _with_module_instances(application, records)

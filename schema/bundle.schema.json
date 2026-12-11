@@ -1,0 +1,1035 @@
+{
+  "$defs": {
+    "Block": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "function_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Function Types",
+          "type": "array"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "datapoints": {
+          "items": {
+            "$ref": "#/$defs/Datapoint"
+          },
+          "title": "Datapoints",
+          "type": "array"
+        },
+        "parameters": {
+          "items": {
+            "$ref": "#/$defs/ParamMapping"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "id",
+        "block",
+        "datapoints"
+      ],
+      "title": "Block",
+      "type": "object"
+    },
+    "BundleApplication": {
+      "additionalProperties": false,
+      "properties": {
+        "manufacturer": {
+          "pattern": "^M-[0-9A-F]{4}$",
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "application_number": {
+          "pattern": "^[0-9A-F]{4}$",
+          "title": "Application Number",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9A-F]{2}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "hash": {
+          "pattern": "^[0-9A-F]{4}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "profiles": {
+          "items": {
+            "$ref": "#/$defs/Profile"
+          },
+          "title": "Profiles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "manufacturer",
+        "application_number",
+        "version",
+        "hash",
+        "name",
+        "blocks",
+        "profiles"
+      ],
+      "title": "BundleApplication",
+      "type": "object"
+    },
+    "BundleVocabulary": {
+      "additionalProperties": false,
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/VocabData"
+        },
+        "extensions": {
+          "$ref": "#/$defs/ExtensionsFile"
+        }
+      },
+      "required": [
+        "standard",
+        "extensions"
+      ],
+      "title": "BundleVocabulary",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "in": {
+              "type": "array"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "in"
+          ]
+        },
+        {
+          "properties": {
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "not_in"
+          ]
+        }
+      ],
+      "properties": {
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "not_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not In"
+        }
+      },
+      "required": [
+        "param"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Datapoint": {
+      "additionalProperties": false,
+      "properties": {
+        "com_object": {
+          "title": "Com Object",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Name"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "required": [
+        "com_object",
+        "role"
+      ],
+      "title": "Datapoint",
+      "type": "object"
+    },
+    "ExtensionBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/_Text"
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "rationale",
+        "roles"
+      ],
+      "title": "ExtensionBlock",
+      "type": "object"
+    },
+    "ExtensionProperty": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/_Text"
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "rationale"
+      ],
+      "title": "ExtensionProperty",
+      "type": "object"
+    },
+    "ExtensionRole": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "rationale": {
+          "$ref": "#/$defs/_Text"
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "dpt": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dpt",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "rationale",
+        "dpt"
+      ],
+      "title": "ExtensionRole",
+      "type": "object"
+    },
+    "ExtensionsFile": {
+      "additionalProperties": false,
+      "properties": {
+        "roles": {
+          "items": {
+            "$ref": "#/$defs/ExtensionRole"
+          },
+          "title": "Roles",
+          "type": "array"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/ExtensionBlock"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExtensionProperty"
+          },
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "roles",
+        "blocks",
+        "properties"
+      ],
+      "title": "ExtensionsFile",
+      "type": "object"
+    },
+    "LanguageCode": {
+      "pattern": "^[a-z]{2}-[A-Z]{2}$",
+      "type": "string"
+    },
+    "LibraryProfileType": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/_Text"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "requires": {
+          "items": {
+            "$ref": "#/$defs/RequiredBlock"
+          },
+          "title": "Requires",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "requires"
+      ],
+      "title": "LibraryProfileType",
+      "type": "object"
+    },
+    "LibraryProfilesFile": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_types": {
+          "items": {
+            "$ref": "#/$defs/LibraryProfileType"
+          },
+          "title": "Profile Types",
+          "type": "array"
+        }
+      },
+      "required": [
+        "profile_types"
+      ],
+      "title": "LibraryProfilesFile",
+      "type": "object"
+    },
+    "ParamMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "property": {
+          "title": "Property",
+          "type": "string"
+        },
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "map": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map"
+        }
+      },
+      "required": [
+        "property",
+        "param"
+      ],
+      "title": "ParamMapping",
+      "type": "object"
+    },
+    "Profile": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "implements": {
+          "title": "Implements",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/_Text"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "set": {
+          "items": {
+            "$ref": "#/$defs/ProfileSetting"
+          },
+          "title": "Set",
+          "type": "array"
+        },
+        "provides": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Provides",
+          "type": "array"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "id",
+        "implements",
+        "title",
+        "scope",
+        "set",
+        "provides",
+        "verification"
+      ],
+      "title": "Profile",
+      "type": "object"
+    },
+    "ProfileSetting": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "param": {
+              "type": "null"
+            },
+            "property": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "property"
+          ]
+        },
+        {
+          "properties": {
+            "param": {
+              "type": "string"
+            },
+            "property": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "param"
+          ]
+        }
+      ],
+      "properties": {
+        "property": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Property"
+        },
+        "param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Param"
+        },
+        "value": {
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "ProfileSetting",
+      "type": "object"
+    },
+    "RequiredBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "block",
+        "roles"
+      ],
+      "title": "RequiredBlock",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "application": {
+              "type": "null"
+            },
+            "channel": {
+              "type": "string"
+            },
+            "instance": {
+              "type": "null"
+            },
+            "module": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "channel"
+          ]
+        },
+        {
+          "properties": {
+            "application": {
+              "type": "null"
+            },
+            "channel": {
+              "type": "null"
+            },
+            "instance": {
+              "type": "integer"
+            },
+            "module": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "module",
+            "instance"
+          ]
+        },
+        {
+          "properties": {
+            "application": {
+              "type": "boolean"
+            },
+            "channel": {
+              "type": "null"
+            },
+            "instance": {
+              "type": "null"
+            },
+            "module": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "application"
+          ]
+        }
+      ],
+      "properties": {
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "module": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_ModuleId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "instance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Instance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "application": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Application"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    },
+    "Translation": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "title": "Translation",
+      "type": "object"
+    },
+    "Verification": {
+      "enum": [
+        "device",
+        "documentation",
+        "inferred"
+      ],
+      "type": "string"
+    },
+    "VocabData": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/VocabEntry"
+        },
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "VocabEntry": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "When": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "all": {
+              "type": "array"
+            },
+            "any": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "all"
+          ]
+        },
+        {
+          "properties": {
+            "all": {
+              "type": "null"
+            },
+            "any": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "any"
+          ]
+        }
+      ],
+      "properties": {
+        "all": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All"
+        },
+        "any": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Any"
+        }
+      },
+      "title": "When",
+      "type": "object"
+    },
+    "_Instance": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "_ModuleId": {
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "type": "string"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Text": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bundle_version": {
+      "const": "1.0.0",
+      "title": "Bundle Version",
+      "type": "string"
+    },
+    "data_version": {
+      "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$",
+      "title": "Data Version",
+      "type": "string"
+    },
+    "vocabulary": {
+      "$ref": "#/$defs/BundleVocabulary"
+    },
+    "library": {
+      "$ref": "#/$defs/LibraryProfilesFile"
+    },
+    "applications": {
+      "items": {
+        "$ref": "#/$defs/BundleApplication"
+      },
+      "title": "Applications",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bundle_version",
+    "data_version",
+    "vocabulary",
+    "library",
+    "applications"
+  ],
+  "title": "Bundle",
+  "type": "object"
+}
