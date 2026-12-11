@@ -149,7 +149,11 @@ def profile_settings(
   path: str,
 ) -> Iterator[Finding]:
   values: dict[str, int] = {}
-  scoped = [block for block in blocks if _in_scope(block, profile.scope)]
+  scoped = (
+    [block for block in blocks if _in_scope(block, profile.scope)]
+    if any(setting.property is not None for setting in profile.set)
+    else []
+  )
   for i, setting in enumerate(profile.set):
     key = f"{path}.set[{i}]"
     try:
