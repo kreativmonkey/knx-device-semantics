@@ -1,0 +1,2179 @@
+profiles:
+  - id: glass-central-panel-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-temperature-set-1
+        value: 0
+    provides:
+      - glass-central-panel-indoor-climate-sensor
+    verification: inferred
+  - id: glass-central-panel-layout-7-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-7-blind-set-1
+        value: 1
+      - param: $glass-central-panel-layout-7-blind-set-2
+        value: 2
+    provides:
+      - glass-central-panel-layout-7-blind-key
+    verification: inferred
+  - id: glass-central-panel-layout-7-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-7-dimmer-set-1
+        value: 1
+      - param: $glass-central-panel-layout-7-dimmer-set-2
+        value: 1
+    provides:
+      - glass-central-panel-layout-7-dim-key
+    verification: inferred
+  - id: glass-central-panel-layout-7-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-7-preset-set-1
+        value: 2
+      - param: $glass-central-panel-layout-7-preset-set-2
+        value: 0
+      - param: $glass-central-panel-layout-7-preset-set-3
+        value: 256
+    provides:
+      - glass-central-panel-layout-7-preset-value-sender
+    verification: inferred
+  - id: glass-central-panel-layout-7-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-7-scene-set-1
+        value: 2
+      - param: $glass-central-panel-layout-7-scene-set-2
+        value: 3
+    provides:
+      - glass-central-panel-layout-7-scene-sender
+    verification: inferred
+  - id: glass-central-panel-layout-7-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-7-switch-set-1
+        value: 1
+      - param: $glass-central-panel-layout-7-switch-set-2
+        value: 0
+    provides:
+      - glass-central-panel-layout-7-switch-key
+    verification: inferred
+  - id: glass-central-panel-layout-8-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-8-blind-set-1
+        value: 1
+      - param: $glass-central-panel-layout-8-blind-set-2
+        value: 2
+    provides:
+      - glass-central-panel-layout-8-blind-key
+    verification: inferred
+  - id: glass-central-panel-layout-8-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-8-dimmer-set-1
+        value: 1
+      - param: $glass-central-panel-layout-8-dimmer-set-2
+        value: 1
+    provides:
+      - glass-central-panel-layout-8-dim-key
+    verification: inferred
+  - id: glass-central-panel-layout-8-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-8-preset-set-1
+        value: 1
+      - param: $glass-central-panel-layout-8-preset-set-2
+        value: 0
+      - param: $glass-central-panel-layout-8-preset-set-3
+        value: 3
+    provides:
+      - glass-central-panel-layout-8-preset-value-sender
+    verification: inferred
+  - id: glass-central-panel-layout-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-8-scene-set-1
+        value: 1
+      - param: $glass-central-panel-layout-8-scene-set-2
+        value: 3
+    provides:
+      - glass-central-panel-layout-8-scene-sender
+    verification: inferred
+  - id: glass-central-panel-layout-8-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-8-switch-set-1
+        value: 1
+      - param: $glass-central-panel-layout-8-switch-set-2
+        value: 0
+      - param: $glass-central-panel-layout-8-switch-set-3
+        value: 0
+    provides:
+      - glass-central-panel-layout-8-switch-key
+    verification: inferred
+  - id: glass-central-panel-layout-9-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-9-blind-set-1
+        value: 1
+      - param: $glass-central-panel-layout-9-blind-set-2
+        value: 2
+    provides:
+      - glass-central-panel-layout-9-blind-key
+    verification: inferred
+  - id: glass-central-panel-layout-9-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-9-dimmer-set-1
+        value: 1
+      - param: $glass-central-panel-layout-9-dimmer-set-2
+        value: 1
+    provides:
+      - glass-central-panel-layout-9-dim-key
+    verification: inferred
+  - id: glass-central-panel-layout-9-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-9-preset-set-1
+        value: 1
+      - param: $glass-central-panel-layout-9-preset-set-2
+        value: 0
+      - param: $glass-central-panel-layout-9-preset-set-3
+        value: 3
+    provides:
+      - glass-central-panel-layout-9-preset-value-sender
+    verification: inferred
+  - id: glass-central-panel-layout-9-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-9-scene-set-1
+        value: 1
+      - param: $glass-central-panel-layout-9-scene-set-2
+        value: 3
+    provides:
+      - glass-central-panel-layout-9-scene-sender
+    verification: inferred
+  - id: glass-central-panel-layout-9-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $glass-central-panel-layout-9-switch-set-1
+        value: 1
+      - param: $glass-central-panel-layout-9-switch-set-2
+        value: 0
+      - param: $glass-central-panel-layout-9-switch-set-3
+        value: 0
+    provides:
+      - glass-central-panel-layout-9-switch-key
+    verification: inferred
+  - id: smart-central-panel-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-temperature-set-1
+        value: 0
+    provides:
+      - smart-central-panel-indoor-climate-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-8-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-8-blind-set-1
+        value: 2
+      - param: $smart-central-panel-layout-8-blind-set-2
+        value: 0
+      - param: $smart-central-panel-layout-8-blind-set-3
+        value: 2
+    provides:
+      - smart-central-panel-layout-8-blind-key
+    verification: inferred
+  - id: smart-central-panel-layout-8-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-8-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-8-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-8-colour-set-3
+        value: 4
+      - param: $smart-central-panel-layout-8-colour-set-4
+        value: 0
+      - param: $smart-central-panel-layout-8-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-8-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-8-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-8-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-8-dimmer-set-1
+        value: 2
+      - param: $smart-central-panel-layout-8-dimmer-set-2
+        value: 0
+      - param: $smart-central-panel-layout-8-dimmer-set-3
+        value: 1
+    provides:
+      - smart-central-panel-layout-8-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-8-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-8-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-8-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-8-preset-set-3
+        value: 4
+      - param: $smart-central-panel-layout-8-preset-set-4
+        value: 0
+      - param: $smart-central-panel-layout-8-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-8-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-8-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-8-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-8-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-8-scene-set-3
+        value: 3
+      - param: $smart-central-panel-layout-8-scene-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-8-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-8-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-8-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-8-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-8-switch-set-3
+        value: 0
+      - param: $smart-central-panel-layout-8-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-8-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-9-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-9-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-9-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-9-colour-set-3
+        value: 7
+      - param: $smart-central-panel-layout-9-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-9-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-9-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-9-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-9-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-9-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-9-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-9-preset-set-3
+        value: 7
+      - param: $smart-central-panel-layout-9-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-9-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-9-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-9-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-9-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-9-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-9-scene-set-3
+        value: 7
+      - param: $smart-central-panel-layout-9-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-9-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-9-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-9-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-9-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-9-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-9-switch-set-3
+        value: 7
+      - param: $smart-central-panel-layout-9-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-9-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-10-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-10-blind-set-1
+        value: 2
+      - param: $smart-central-panel-layout-10-blind-set-2
+        value: 0
+      - param: $smart-central-panel-layout-10-blind-set-3
+        value: 2
+    provides:
+      - smart-central-panel-layout-10-blind-key
+    verification: inferred
+  - id: smart-central-panel-layout-10-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-10-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-10-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-10-colour-set-3
+        value: 4
+      - param: $smart-central-panel-layout-10-colour-set-4
+        value: 0
+      - param: $smart-central-panel-layout-10-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-10-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-10-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-10-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-10-dimmer-set-1
+        value: 2
+      - param: $smart-central-panel-layout-10-dimmer-set-2
+        value: 0
+      - param: $smart-central-panel-layout-10-dimmer-set-3
+        value: 1
+    provides:
+      - smart-central-panel-layout-10-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-10-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-10-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-10-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-10-preset-set-3
+        value: 4
+      - param: $smart-central-panel-layout-10-preset-set-4
+        value: 0
+      - param: $smart-central-panel-layout-10-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-10-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-10-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-10-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-10-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-10-scene-set-3
+        value: 3
+      - param: $smart-central-panel-layout-10-scene-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-10-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-10-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-10-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-10-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-10-switch-set-3
+        value: 0
+      - param: $smart-central-panel-layout-10-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-10-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-11-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-11-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-11-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-11-colour-set-3
+        value: 7
+      - param: $smart-central-panel-layout-11-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-11-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-11-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-11-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-11-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-11-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-11-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-11-preset-set-3
+        value: 7
+      - param: $smart-central-panel-layout-11-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-11-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-11-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-11-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-11-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-11-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-11-scene-set-3
+        value: 7
+      - param: $smart-central-panel-layout-11-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-11-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-11-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-11-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-11-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-11-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-11-switch-set-3
+        value: 7
+      - param: $smart-central-panel-layout-11-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-11-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-12-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-12-blind-set-1
+        value: 1
+      - param: $smart-central-panel-layout-12-blind-set-2
+        value: 0
+      - param: $smart-central-panel-layout-12-blind-set-3
+        value: 2
+      - param: $smart-central-panel-layout-12-blind-set-4
+        value: 0
+      - param: $smart-central-panel-layout-12-blind-set-5
+        value: 0
+    provides:
+      - smart-central-panel-layout-12-blind-key
+    verification: inferred
+  - id: smart-central-panel-layout-12-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-12-colour-set-1
+        value: 1
+      - param: $smart-central-panel-layout-12-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-12-colour-set-3
+        value: 3
+      - param: $smart-central-panel-layout-12-colour-set-4
+        value: 1
+      - param: $smart-central-panel-layout-12-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-12-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-12-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-12-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-12-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-12-dimmer-set-2
+        value: 0
+      - param: $smart-central-panel-layout-12-dimmer-set-3
+        value: 1
+    provides:
+      - smart-central-panel-layout-12-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-12-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-12-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-12-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-12-preset-set-3
+        value: 3
+      - param: $smart-central-panel-layout-12-preset-set-4
+        value: 1
+      - param: $smart-central-panel-layout-12-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-12-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-12-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-12-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-12-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-12-scene-set-3
+        value: 3
+      - param: $smart-central-panel-layout-12-scene-set-4
+        value: 1
+      - param: $smart-central-panel-layout-12-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-12-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-12-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-12-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-12-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-12-switch-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-12-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-13-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-13-colour-set-1
+        value: 1
+      - param: $smart-central-panel-layout-13-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-13-colour-set-3
+        value: 5
+      - param: $smart-central-panel-layout-13-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-13-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-13-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-13-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-13-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-13-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-13-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-13-preset-set-3
+        value: 5
+      - param: $smart-central-panel-layout-13-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-13-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-13-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-13-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-13-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-13-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-13-scene-set-3
+        value: 5
+      - param: $smart-central-panel-layout-13-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-13-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-13-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-13-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-13-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-13-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-13-switch-set-3
+        value: 5
+      - param: $smart-central-panel-layout-13-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-13-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-14-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-14-blind-set-1
+        value: 2
+      - param: $smart-central-panel-layout-14-blind-set-2
+        value: 0
+      - param: $smart-central-panel-layout-14-blind-set-3
+        value: 2
+    provides:
+      - smart-central-panel-layout-14-blind-key
+    verification: inferred
+  - id: smart-central-panel-layout-14-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-14-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-14-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-14-colour-set-3
+        value: 4
+      - param: $smart-central-panel-layout-14-colour-set-4
+        value: 0
+      - param: $smart-central-panel-layout-14-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-14-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-14-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-14-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-14-dimmer-set-1
+        value: 2
+      - param: $smart-central-panel-layout-14-dimmer-set-2
+        value: 0
+      - param: $smart-central-panel-layout-14-dimmer-set-3
+        value: 1
+    provides:
+      - smart-central-panel-layout-14-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-14-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-14-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-14-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-14-preset-set-3
+        value: 4
+      - param: $smart-central-panel-layout-14-preset-set-4
+        value: 0
+      - param: $smart-central-panel-layout-14-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-14-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-14-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-14-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-14-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-14-scene-set-3
+        value: 3
+      - param: $smart-central-panel-layout-14-scene-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-14-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-14-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-14-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-14-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-14-switch-set-3
+        value: 0
+      - param: $smart-central-panel-layout-14-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-14-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-15-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-15-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-15-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-15-colour-set-3
+        value: 7
+      - param: $smart-central-panel-layout-15-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-15-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-15-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-15-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-15-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-15-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-15-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-15-preset-set-3
+        value: 7
+      - param: $smart-central-panel-layout-15-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-15-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-15-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-15-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-15-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-15-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-15-scene-set-3
+        value: 7
+      - param: $smart-central-panel-layout-15-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-15-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-15-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-15-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-15-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-15-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-15-switch-set-3
+        value: 7
+      - param: $smart-central-panel-layout-15-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-15-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-16-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-16-blind-set-1
+        value: 2
+      - param: $smart-central-panel-layout-16-blind-set-2
+        value: 0
+      - param: $smart-central-panel-layout-16-blind-set-3
+        value: 2
+    provides:
+      - smart-central-panel-layout-16-blind-key
+    verification: inferred
+  - id: smart-central-panel-layout-16-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-16-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-16-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-16-colour-set-3
+        value: 4
+      - param: $smart-central-panel-layout-16-colour-set-4
+        value: 2
+      - param: $smart-central-panel-layout-16-colour-set-5
+        value: 9
+    provides:
+      - smart-central-panel-layout-16-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-16-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-16-dimmer-set-1
+        value: 2
+      - param: $smart-central-panel-layout-16-dimmer-set-2
+        value: 0
+      - param: $smart-central-panel-layout-16-dimmer-set-3
+        value: 1
+    provides:
+      - smart-central-panel-layout-16-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-16-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-16-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-16-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-16-preset-set-3
+        value: 4
+      - param: $smart-central-panel-layout-16-preset-set-4
+        value: 0
+      - param: $smart-central-panel-layout-16-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-16-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-16-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-16-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-16-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-16-scene-set-3
+        value: 3
+      - param: $smart-central-panel-layout-16-scene-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-16-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-16-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-16-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-16-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-16-switch-set-3
+        value: 0
+      - param: $smart-central-panel-layout-16-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-16-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-17-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-17-colour-set-1
+        value: 2
+      - param: $smart-central-panel-layout-17-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-17-colour-set-3
+        value: 7
+      - param: $smart-central-panel-layout-17-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-17-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-17-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-17-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-17-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-17-preset-set-1
+        value: 2
+      - param: $smart-central-panel-layout-17-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-17-preset-set-3
+        value: 7
+      - param: $smart-central-panel-layout-17-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-17-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-17-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-17-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-17-scene-set-1
+        value: 2
+      - param: $smart-central-panel-layout-17-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-17-scene-set-3
+        value: 7
+      - param: $smart-central-panel-layout-17-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-17-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-17-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-17-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-17-switch-set-1
+        value: 2
+      - param: $smart-central-panel-layout-17-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-17-switch-set-3
+        value: 7
+      - param: $smart-central-panel-layout-17-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-17-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-18-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-18-blind-set-1
+        value: 1
+      - param: $smart-central-panel-layout-18-blind-set-2
+        value: 0
+      - param: $smart-central-panel-layout-18-blind-set-3
+        value: 2
+      - param: $smart-central-panel-layout-18-blind-set-4
+        value: 0
+      - param: $smart-central-panel-layout-18-blind-set-5
+        value: 0
+    provides:
+      - smart-central-panel-layout-18-blind-key
+    verification: inferred
+  - id: smart-central-panel-layout-18-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-18-colour-set-1
+        value: 1
+      - param: $smart-central-panel-layout-18-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-18-colour-set-3
+        value: 3
+      - param: $smart-central-panel-layout-18-colour-set-4
+        value: 1
+      - param: $smart-central-panel-layout-18-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-18-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-18-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-18-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-18-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-18-dimmer-set-2
+        value: 0
+      - param: $smart-central-panel-layout-18-dimmer-set-3
+        value: 1
+    provides:
+      - smart-central-panel-layout-18-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-18-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-18-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-18-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-18-preset-set-3
+        value: 3
+      - param: $smart-central-panel-layout-18-preset-set-4
+        value: 1
+      - param: $smart-central-panel-layout-18-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-18-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-18-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-18-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-18-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-18-scene-set-3
+        value: 3
+      - param: $smart-central-panel-layout-18-scene-set-4
+        value: 1
+      - param: $smart-central-panel-layout-18-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-18-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-18-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-18-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-18-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-18-switch-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-18-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-19-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-19-colour-set-1
+        value: 1
+      - param: $smart-central-panel-layout-19-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-19-colour-set-3
+        value: 5
+      - param: $smart-central-panel-layout-19-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-19-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-19-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-19-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-19-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-19-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-19-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-19-preset-set-3
+        value: 5
+      - param: $smart-central-panel-layout-19-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-19-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-19-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-19-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-19-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-19-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-19-scene-set-3
+        value: 5
+      - param: $smart-central-panel-layout-19-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-19-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-19-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-19-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-19-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-19-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-19-switch-set-3
+        value: 5
+      - param: $smart-central-panel-layout-19-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-19-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-20-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-20-colour-set-1
+        value: 1
+      - param: $smart-central-panel-layout-20-colour-set-2
+        value: 0
+      - param: $smart-central-panel-layout-20-colour-set-3
+        value: 5
+      - param: $smart-central-panel-layout-20-colour-set-4
+        value: 3
+      - param: $smart-central-panel-layout-20-colour-set-5
+        value: 9
+      - param: $smart-central-panel-layout-20-colour-set-6
+        value: 1
+    provides:
+      - smart-central-panel-layout-20-colour-control-sensor
+    verification: inferred
+  - id: smart-central-panel-layout-20-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-20-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-20-preset-set-2
+        value: 0
+      - param: $smart-central-panel-layout-20-preset-set-3
+        value: 5
+      - param: $smart-central-panel-layout-20-preset-set-4
+        value: 3
+      - param: $smart-central-panel-layout-20-preset-set-5
+        value: 2
+    provides:
+      - smart-central-panel-layout-20-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-20-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-20-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-20-scene-set-2
+        value: 0
+      - param: $smart-central-panel-layout-20-scene-set-3
+        value: 5
+      - param: $smart-central-panel-layout-20-scene-set-4
+        value: 3
+      - param: $smart-central-panel-layout-20-scene-set-5
+        value: 4
+    provides:
+      - smart-central-panel-layout-20-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-20-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-20-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-20-switch-set-2
+        value: 0
+      - param: $smart-central-panel-layout-20-switch-set-3
+        value: 5
+      - param: $smart-central-panel-layout-20-switch-set-4
+        value: 0
+    provides:
+      - smart-central-panel-layout-20-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-21-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-21-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-21-dimmer-set-2
+        value: 1
+      - param: $smart-central-panel-layout-21-dimmer-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-21-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-21-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-21-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-21-preset-set-2
+        value: 3
+      - param: $smart-central-panel-layout-21-preset-set-3
+        value: 1
+      - param: $smart-central-panel-layout-21-preset-set-4
+        value: 2
+    provides:
+      - smart-central-panel-layout-21-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-21-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-21-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-21-scene-set-2
+        value: 3
+      - param: $smart-central-panel-layout-21-scene-set-3
+        value: 1
+      - param: $smart-central-panel-layout-21-scene-set-4
+        value: 4
+    provides:
+      - smart-central-panel-layout-21-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-21-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-21-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-21-switch-set-2
+        value: 0
+    provides:
+      - smart-central-panel-layout-21-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-24-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-24-scene-set-1
+        value: 0
+      - param: $smart-central-panel-layout-24-scene-set-2
+        value: 2
+    provides:
+      - smart-central-panel-layout-24-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-25-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-25-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-25-dimmer-set-2
+        value: 1
+      - param: $smart-central-panel-layout-25-dimmer-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-25-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-25-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-25-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-25-preset-set-2
+        value: 3
+      - param: $smart-central-panel-layout-25-preset-set-3
+        value: 1
+      - param: $smart-central-panel-layout-25-preset-set-4
+        value: 2
+    provides:
+      - smart-central-panel-layout-25-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-25-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-25-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-25-scene-set-2
+        value: 3
+      - param: $smart-central-panel-layout-25-scene-set-3
+        value: 1
+      - param: $smart-central-panel-layout-25-scene-set-4
+        value: 4
+      - param: $smart-central-panel-layout-25-scene-set-5
+        value: 0
+    provides:
+      - smart-central-panel-layout-25-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-25-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-25-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-25-switch-set-2
+        value: 0
+    provides:
+      - smart-central-panel-layout-25-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-26-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-dimmer-set-2
+        value: 1
+      - param: $smart-central-panel-layout-26-dimmer-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-26-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-26-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-set-2
+        value: 3
+      - param: $smart-central-panel-layout-26-preset-set-3
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-set-4
+        value: 2
+    provides:
+      - smart-central-panel-layout-26-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-26-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-scene-set-2
+        value: 3
+      - param: $smart-central-panel-layout-26-scene-set-3
+        value: 1
+      - param: $smart-central-panel-layout-26-scene-set-4
+        value: 4
+    provides:
+      - smart-central-panel-layout-26-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-26-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-switch-set-2
+        value: 0
+    provides:
+      - smart-central-panel-layout-26-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-26-preset-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-preset-2-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-dimmer-set-2
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-dimmer-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-26-preset-2-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-26-preset-2-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-preset-2-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-preset-set-2
+        value: 3
+      - param: $smart-central-panel-layout-26-preset-2-preset-set-3
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-preset-set-4
+        value: 2
+    provides:
+      - smart-central-panel-layout-26-preset-2-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-26-preset-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-preset-2-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-scene-set-2
+        value: 3
+      - param: $smart-central-panel-layout-26-preset-2-scene-set-3
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-scene-set-4
+        value: 4
+    provides:
+      - smart-central-panel-layout-26-preset-2-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-26-preset-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-26-preset-2-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-26-preset-2-switch-set-2
+        value: 0
+    provides:
+      - smart-central-panel-layout-26-preset-2-switch-key
+    verification: inferred
+  - id: smart-central-panel-layout-27-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-27-dimmer-set-1
+        value: 1
+      - param: $smart-central-panel-layout-27-dimmer-set-2
+        value: 1
+      - param: $smart-central-panel-layout-27-dimmer-set-3
+        value: 0
+    provides:
+      - smart-central-panel-layout-27-dim-key
+    verification: inferred
+  - id: smart-central-panel-layout-27-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-27-preset-set-1
+        value: 1
+      - param: $smart-central-panel-layout-27-preset-set-2
+        value: 3
+      - param: $smart-central-panel-layout-27-preset-set-3
+        value: 1
+      - param: $smart-central-panel-layout-27-preset-set-4
+        value: 2
+    provides:
+      - smart-central-panel-layout-27-preset-value-sender
+    verification: inferred
+  - id: smart-central-panel-layout-27-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-27-scene-set-1
+        value: 1
+      - param: $smart-central-panel-layout-27-scene-set-2
+        value: 3
+      - param: $smart-central-panel-layout-27-scene-set-3
+        value: 1
+      - param: $smart-central-panel-layout-27-scene-set-4
+        value: 4
+    provides:
+      - smart-central-panel-layout-27-scene-sender
+    verification: inferred
+  - id: smart-central-panel-layout-27-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $smart-central-panel-layout-27-switch-set-1
+        value: 1
+      - param: $smart-central-panel-layout-27-switch-set-2
+        value: 0
+    provides:
+      - smart-central-panel-layout-27-switch-key
+    verification: inferred
+  - id: visualization-layout-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $visualization-layout-2-blind-set-1
+        value: 1
+      - param: $visualization-layout-2-blind-set-2
+        value: 4
+    provides:
+      - blind-1
+    verification: inferred
+  - id: visualization-layout-2-colour
+    implements: button.colour
+    title: Send a light colour command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $visualization-layout-2-colour-set-1
+        value: 1
+      - param: $visualization-layout-2-colour-set-2
+        value: 9
+      - param: $visualization-layout-2-colour-set-3
+        value: 51
+    provides:
+      - visualization-layout-2-colour-control-sensor
+    verification: inferred
+  - id: visualization-layout-2-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $visualization-layout-2-dimmer-set-1
+        value: 1
+      - param: $visualization-layout-2-dimmer-set-2
+        value: 2
+      - param: $visualization-layout-2-dimmer-set-3
+        value: 2
+    provides:
+      - visualization-layout-2-dim-key
+    verification: inferred
+  - id: visualization-layout-2-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $visualization-layout-2-scene-set-1
+        value: 1
+      - param: $visualization-layout-2-scene-set-2
+        value: 6
+      - param: $visualization-layout-2-scene-set-3
+        value: 0
+    provides:
+      - visualization-layout-2-scene-sender
+    verification: inferred
+  - id: visualization-layout-2-switch
+    implements: input.light-switch
+    title: Send a switch command
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $visualization-layout-2-switch-set-1
+        value: 1
+      - param: $visualization-layout-2-switch-set-2
+        value: 1
+      - param: $visualization-layout-2-switch-set-3
+        value: 0
+    provides:
+      - visualization-layout-2-switch-key
+    verification: inferred
+  - id: led-indicator-indicator
+    implements: display.binary-indicator
+    title: Display a binary status
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $led-indicator-indicator-set-1
+        value: 0
+      - param: $led-indicator-indicator-set-2
+        value: 1
+      - param: $led-indicator-indicator-set-3
+        value: 0
+    provides:
+      - led-indicator-status-indicator
+    verification: inferred
+  - id: led-indicator-layout-2-indicator
+    implements: display.binary-indicator
+    title: Display a binary status
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $led-indicator-layout-2-indicator-set-1
+        value: 1
+      - param: $led-indicator-layout-2-indicator-set-2
+        value: 1
+      - param: $led-indicator-layout-2-indicator-set-3
+        value: 0
+    provides:
+      - led-indicator-layout-2-status-indicator
+    verification: inferred
+  - id: led-indicator-layout-3-indicator
+    implements: display.binary-indicator
+    title: Display a binary status
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $led-indicator-layout-3-indicator-set-1
+        value: 1
+      - param: $led-indicator-layout-3-indicator-set-2
+        value: 1
+      - param: $led-indicator-layout-3-indicator-set-3
+        value: 0
+    provides:
+      - led-indicator-layout-3-status-indicator
+    verification: inferred
+  - id: led-indicator-layout-4-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    translations: {}
+    scope:
+      module: mdt/display-visualization
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $led-indicator-layout-4-scene-set-1
+        value: 1
+      - param: $led-indicator-layout-4-scene-set-2
+        value: 2
+    provides:
+      - led-indicator-layout-4-scene-sender
+    verification: inferred

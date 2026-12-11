@@ -766,6 +766,24 @@ roles:
     rationale: The HVAC interlock uses the open and close encoding rather than the standard window 
       status encoding.
     standard_candidate: DR-13
+  - id: XDR-BatteryLevel
+    name: Battery charge level
+    description: Reports the remaining battery charge as a percentage.
+    dpt: [DPST-5-1]
+    rationale: Standard percentage feedback roles describe dimming or blind position.
+    standard_candidate: DR-14
+  - id: XDR-LowBatteryWarning
+    name: Local low battery warning
+    description: Reports that the device's own battery is low.
+    dpt: [DPST-1-1, DPST-1-5]
+    rationale: The warning concerns the sending device's battery rather than a supervised group.
+    standard_candidate: DR-2
+  - id: XDR-SlatPositionCommand
+    name: Slat position target
+    description: Requests an absolute slat position as a percentage.
+    dpt: [DPST-5-1]
+    rationale: The standard position role reports slat feedback, and the step command is relative.
+    standard_candidate: DR-16
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -965,7 +983,7 @@ blocks:
   - id: XFB-BlindPosition
     name: Absolute blind position
     description: Sets or reports an absolute travel or slat position.
-    roles: [XDR-BlindPositionCommand, DR-15, DR-16]
+    roles: [XDR-BlindPositionCommand, DR-15, DR-16, XDR-SlatPositionCommand]
     rationale: A blind actuator can offer absolute position independently of step and stop control.
     standard_candidate: FB-Sunblind.20Actuator.20Basic
   - id: XFB-WeatherStatusDisplay
@@ -1205,4 +1223,9 @@ blocks:
     roles: [DR-2]
     rationale: This describes sensor maintenance rather than a lighting or room heating load.
     standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-BatteryStatus
+    name: Battery status
+    description: Reports remaining battery charge and battery warnings.
+    roles: [XDR-BatteryLevel, XDR-LowBatteryWarning]
+    rationale: Battery charge and battery maintenance are independent of the application function.
 properties: []

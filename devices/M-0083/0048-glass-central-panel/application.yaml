@@ -1,714 +1,314 @@
 manufacturer: M-0083
-application_number: "0048"
+application_number: '0048'
 name: Glass central control panel
 variant: glass-central-panel
 versions:
-  - "13"
+  - '13'
+family: display-visualization
+derived_activation: true
+coverage:
+  "13":
+    switching: covered
+    dimming: covered
+    shading: covered
+    scenes: covered
+    room-climate: covered
+    indicator: not_present
+    text: covered
+    alarm: covered
+    presence: not_present
+    brightness: not_present
+    day-night: covered
+    lock: not_present
+    project-objects: not_present
+    weather: not_present
+    notification: not_present
 includes:
-  - module: mdt/glass-central-panel
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel
+    blocks: [glass-central-panel-indoor-climate-sensor, indoor-climate-sensor,
+          indoor-climate-sensor-2, indoor-climate-sensor-3, indoor-climate-sensor-4,
+          indoor-climate-sensor-5, indoor-climate-sensor-6, indoor-climate-sensor-7,
+          indoor-climate-sensor-8, indoor-climate-sensor-9]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      temperature-channel-1: CH-0
-      temperature-gate-1: P-645_R-645
-      temperature-object-1: O-0_R-1
-      temperature-object-2: O-0_R-82
-      temperature-object-3: O-0_R-100
-      temperature-object-4: O-0_R-141
-      temperature-object-5: O-0_R-157
-      temperature-object-6: O-0_R-185
-      temperature-object-7: O-0_R-187
-      temperature-object-8: O-0_R-188
-      temperature-object-9: O-0_R-189
-      temperature-object-10: O-0_R-190
-  - module: mdt/glass-central-panel-layout-2
+      glass-central-panel-indoor-climate-sensor-channel: CH-0
+      glass-central-panel-indoor-climate-sensor-object-1: O-0_R-1
+      glass-central-panel-temperature-set-1: P-645_R-645
+      indoor-climate-sensor-2-channel: CH-0
+      indoor-climate-sensor-2-object-1: O-0_R-100
+      indoor-climate-sensor-3-channel: CH-0
+      indoor-climate-sensor-3-object-1: O-0_R-141
+      indoor-climate-sensor-4-channel: CH-0
+      indoor-climate-sensor-4-object-1: O-0_R-157
+      indoor-climate-sensor-5-channel: CH-0
+      indoor-climate-sensor-5-object-1: O-0_R-185
+      indoor-climate-sensor-6-channel: CH-0
+      indoor-climate-sensor-6-object-1: O-0_R-187
+      indoor-climate-sensor-7-channel: CH-0
+      indoor-climate-sensor-7-object-1: O-0_R-188
+      indoor-climate-sensor-8-channel: CH-0
+      indoor-climate-sensor-8-object-1: O-0_R-189
+      indoor-climate-sensor-9-channel: CH-0
+      indoor-climate-sensor-9-object-1: O-0_R-190
+      indoor-climate-sensor-channel: CH-0
+      indoor-climate-sensor-object-1: O-0_R-82
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-2
+    blocks: [thermostat-control]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      thermostat-channel-1: CH-0
-      thermostat-gate-1: P-558_R-558
-      thermostat-object-1:
-        - O-6_R-21
-        - O-29_R-93
-  - module: mdt/glass-central-panel-layout-3
+      thermostat-control-channel: CH-0
+      thermostat-control-object-1: [O-6_R-21, O-29_R-93]
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-3
+    blocks: [thermostat-control-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      thermostat-channel-1: CH-0
-      thermostat-gate-1: P-558_R-558
-      thermostat-gate-2: P-359_R-359
-      thermostat-object-1: O-8_R-254
-  - module: mdt/glass-central-panel-layout-4
+      thermostat-control-2-channel: CH-0
+      thermostat-control-2-object-1: O-8_R-254
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-4
+    blocks: [thermostat-control-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      thermostat-channel-1: CH-0
-      thermostat-gate-1: P-558_R-558
-      thermostat-gate-2: P-415_R-415
-      thermostat-gate-3: P-359_R-417
-      thermostat-object-1: O-8_R-263
-  - module: mdt/glass-central-panel-layout-5
+      thermostat-control-2-channel: CH-0
+      thermostat-control-2-object-1: O-8_R-263
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-5
+    blocks: [thermostat-control-2]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      thermostat-channel-1: CH-0
-      thermostat-gate-1: P-558_R-558
-      thermostat-gate-2: P-391_R-391
-      thermostat-object-1: O-10_R-258
+      thermostat-control-2-channel: CH-0
+      thermostat-control-2-object-1: O-10_R-258
   - module: mdt/panel-ventilation
     alias: mdt/glass-central-panel-layout-6
-    instances: "1..1"
+    instances: 1..1
     addressing: name_template
     instance_bindings:
       ventilation-channel-1: CH-0
-      ventilation-gate-1: P-1386_R-1386
       ventilation-object-1: O-43_R-982
-  - module: mdt/glass-central-panel-layout-7
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-7
+    blocks: [glass-central-panel-layout-7-blind-key, glass-central-panel-layout-7-dim-key,
+          glass-central-panel-layout-7-preset-value-sender,
+          glass-central-panel-layout-7-scene-sender, glass-central-panel-layout-7-switch-key,
+          switch-key, switch-key-2, switch-key-3, switch-key-4, switch-key-5]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      blind-channel-1: CH-0
-      blind-gate-1: P-160_R-160
-      blind-gate-2: P-161_R-161
-      blind-object-1: O-62_R-116
-      blind-object-2: O-63_R-117
-      blind-object-3: O-64_R-173
-      dimmer-channel-1: CH-0
-      dimmer-gate-1: P-160_R-160
-      dimmer-gate-2: P-161_R-161
-      dimmer-object-1: O-62_R-65
-      dimmer-object-2: O-63_R-115
-      dimmer-object-3: O-64_R-172
-      preset-channel-1: CH-0
-      preset-gate-1: P-160_R-160
-      preset-gate-2: UP-11_R-11
-      preset-gate-3: UP-13_R-13
-      preset-object-1: O-62_R-142
-      scene-channel-1: CH-0
-      scene-gate-1: P-160_R-160
-      scene-gate-2: UP-11_R-11
-      scene-object-1: O-64_R-143
-      switch-channel-1: CH-0
-      switch-gate-1: P-160_R-160
-      switch-gate-2: P-161_R-161
-      switch-object-1: O-62_R-64
-      switch-gate-3: UP-11_R-11
-      switch-gate-4: UP-13_R-13
-      switch-object-2: O-62_R-119
-      switch-object-3: O-63_R-120
-      switch-gate-5: P-136_R-136
-      switch-object-4: O-64_R-150
-      switch-gate-6: UP-32_R-194
-      switch-gate-7: UP-195_R-195
-      switch-object-5: O-65_R-156
-      switch-object-6: O-65_R-158
-      switch-object-7: O-66_R-159
-      switch-gate-8: P-223_R-223
-      switch-object-8: O-67_R-168
-  - module: mdt/glass-central-panel-layout-8
+      glass-central-panel-layout-7-blind-key-channel: CH-0
+      glass-central-panel-layout-7-blind-key-object-1: O-62_R-116
+      glass-central-panel-layout-7-blind-key-object-2: O-63_R-117
+      glass-central-panel-layout-7-blind-key-object-3: O-64_R-173
+      glass-central-panel-layout-7-blind-set-1: P-160_R-160
+      glass-central-panel-layout-7-blind-set-2: P-161_R-161
+      glass-central-panel-layout-7-dim-key-channel: CH-0
+      glass-central-panel-layout-7-dim-key-object-1: O-62_R-65
+      glass-central-panel-layout-7-dim-key-object-2: O-63_R-115
+      glass-central-panel-layout-7-dim-key-object-3: O-64_R-172
+      glass-central-panel-layout-7-dimmer-set-1: P-160_R-160
+      glass-central-panel-layout-7-dimmer-set-2: P-161_R-161
+      glass-central-panel-layout-7-preset-set-1: P-160_R-160
+      glass-central-panel-layout-7-preset-set-2: UP-11_R-11
+      glass-central-panel-layout-7-preset-set-3: UP-13_R-13
+      glass-central-panel-layout-7-preset-value-sender-channel: CH-0
+      glass-central-panel-layout-7-preset-value-sender-object-1: O-62_R-142
+      glass-central-panel-layout-7-scene-sender-channel: CH-0
+      glass-central-panel-layout-7-scene-sender-object-1: O-64_R-143
+      glass-central-panel-layout-7-scene-set-1: P-160_R-160
+      glass-central-panel-layout-7-scene-set-2: UP-11_R-11
+      glass-central-panel-layout-7-switch-key-channel: CH-0
+      glass-central-panel-layout-7-switch-key-object-1: O-62_R-64
+      glass-central-panel-layout-7-switch-set-1: P-160_R-160
+      glass-central-panel-layout-7-switch-set-2: P-161_R-161
+      switch-key-2-channel: CH-0
+      switch-key-2-object-1: O-64_R-150
+      switch-key-3-channel: CH-0
+      switch-key-3-object-1: O-65_R-156
+      switch-key-4-channel: CH-0
+      switch-key-4-object-1: O-65_R-158
+      switch-key-4-object-2: O-66_R-159
+      switch-key-5-channel: CH-0
+      switch-key-5-object-1: O-67_R-168
+      switch-key-channel: CH-0
+      switch-key-object-1: O-62_R-119
+      switch-key-object-2: O-63_R-120
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-8
+    blocks: [glass-central-panel-layout-8-blind-key, glass-central-panel-layout-8-dim-key,
+          glass-central-panel-layout-8-preset-value-sender,
+          glass-central-panel-layout-8-scene-sender, glass-central-panel-layout-8-switch-key,
+          thermostat-control]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      blind-channel-1: CH-0
-      blind-gate-1: P-228_R-228
-      blind-gate-2: P-231_R-231
-      blind-object-1: O-68_R-286
-      blind-object-2: O-69_R-281
-      blind-object-3: O-70_R-280
-      dimmer-channel-1: CH-0
-      dimmer-gate-1: P-228_R-228
-      dimmer-gate-2: P-231_R-231
-      dimmer-object-1: O-68_R-277
-      dimmer-object-2: O-69_R-278
-      dimmer-object-3: O-70_R-279
-      preset-channel-1: CH-0
-      preset-gate-1: P-228_R-228
-      preset-gate-2: P-231_R-231
-      preset-gate-3: P-604_R-604
-      preset-object-1: O-68_R-230
-      scene-channel-1: CH-0
-      scene-gate-1: P-228_R-228
-      scene-gate-2: P-231_R-231
-      scene-object-1: O-70_R-489
-      switch-channel-1: CH-0
-      switch-gate-1: P-228_R-228
-      switch-gate-2: P-231_R-231
-      switch-gate-3: P-604_R-604
-      switch-object-1: O-68_R-227
-      switch-object-2: O-70_R-840
-      thermostat-channel-1: CH-0
-      thermostat-gate-1: P-228_R-228
-      thermostat-gate-2: P-231_R-231
-      thermostat-gate-3: P-604_R-604
-      thermostat-gate-4: P-857_R-857
-      thermostat-object-1: O-68_R-276
-  - module: mdt/glass-central-panel-layout-9
+      glass-central-panel-layout-8-blind-key-channel: CH-0
+      glass-central-panel-layout-8-blind-key-object-1: O-68_R-286
+      glass-central-panel-layout-8-blind-key-object-2: O-69_R-281
+      glass-central-panel-layout-8-blind-key-object-3: O-70_R-280
+      glass-central-panel-layout-8-blind-set-1: P-228_R-228
+      glass-central-panel-layout-8-blind-set-2: P-231_R-231
+      glass-central-panel-layout-8-dim-key-channel: CH-0
+      glass-central-panel-layout-8-dim-key-object-1: O-68_R-277
+      glass-central-panel-layout-8-dim-key-object-2: O-69_R-278
+      glass-central-panel-layout-8-dim-key-object-3: O-70_R-279
+      glass-central-panel-layout-8-dimmer-set-1: P-228_R-228
+      glass-central-panel-layout-8-dimmer-set-2: P-231_R-231
+      glass-central-panel-layout-8-preset-set-1: P-228_R-228
+      glass-central-panel-layout-8-preset-set-2: P-231_R-231
+      glass-central-panel-layout-8-preset-set-3: P-604_R-604
+      glass-central-panel-layout-8-preset-value-sender-channel: CH-0
+      glass-central-panel-layout-8-preset-value-sender-object-1: O-68_R-230
+      glass-central-panel-layout-8-scene-sender-channel: CH-0
+      glass-central-panel-layout-8-scene-sender-object-1: O-70_R-489
+      glass-central-panel-layout-8-scene-set-1: P-228_R-228
+      glass-central-panel-layout-8-scene-set-2: P-231_R-231
+      glass-central-panel-layout-8-switch-key-channel: CH-0
+      glass-central-panel-layout-8-switch-key-object-1: O-68_R-227
+      glass-central-panel-layout-8-switch-key-object-2: O-70_R-840
+      glass-central-panel-layout-8-switch-set-1: P-228_R-228
+      glass-central-panel-layout-8-switch-set-2: P-231_R-231
+      glass-central-panel-layout-8-switch-set-3: P-604_R-604
+      thermostat-control-channel: CH-0
+      thermostat-control-object-1: O-68_R-276
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-9
+    blocks: [glass-central-panel-layout-9-blind-key, glass-central-panel-layout-9-dim-key,
+          glass-central-panel-layout-9-preset-value-sender,
+          glass-central-panel-layout-9-scene-sender, glass-central-panel-layout-9-switch-key,
+          thermostat-control-3]
     instances: "1..19"
     addressing: name_template
     instance_bindings:
-      blind-channel-1: CH-0
-      blind-gate-1:
-        - P-885_R-885
-        - P-886_R-886
-        - P-1168_R-1168
-        - P-1169_R-1169
-        - P-1170_R-1170
-        - P-1171_R-1171
-        - P-1172_R-1172
-        - P-1173_R-1173
-        - P-1175_R-1175
-        - P-1176_R-1176
-        - P-1177_R-1177
-        - P-1178_R-1178
-        - P-1179_R-1179
-        - P-1180_R-1180
-        - P-1181_R-1181
-        - P-1182_R-1182
-        - P-1183_R-1183
-        - P-1184_R-1184
-        - P-1174_R-1174
-      blind-gate-2:
-        - P-138_R-138
-        - P-1192_R-1192
-        - P-1553_R-1553
-        - P-1676_R-1676
-        - P-1799_R-1799
-        - P-1922_R-1922
-        - P-2045_R-2045
-        - P-2168_R-2168
-        - P-2291_R-2291
-        - P-2414_R-2414
-        - P-2537_R-2537
-        - P-2660_R-2660
-        - P-2783_R-2783
-        - P-2906_R-2906
-        - P-3029_R-3029
-        - P-3152_R-3152
-        - P-3275_R-3275
-        - P-3398_R-3398
-        - P-3521_R-3521
-      blind-object-1:
-        - O-71_R-594
-        - O-74_R-608
-        - O-77_R-628
-        - O-80_R-648
-        - O-83_R-668
-        - O-86_R-688
-        - O-89_R-708
-        - O-92_R-728
-        - O-95_R-748
-        - O-98_R-768
-        - O-101_R-788
-        - O-104_R-808
-        - O-107_R-828
-        - O-110_R-868
-        - O-113_R-888
-        - O-116_R-908
-        - O-119_R-928
-        - O-122_R-948
-        - O-125_R-968
-      blind-object-2:
-        - O-72_R-854
-        - O-75_R-620
-        - O-78_R-640
-        - O-81_R-660
-        - O-84_R-680
-        - O-87_R-700
-        - O-90_R-720
-        - O-93_R-740
-        - O-96_R-760
-        - O-99_R-780
-        - O-102_R-800
-        - O-105_R-820
-        - O-108_R-860
-        - O-111_R-880
-        - O-114_R-900
-        - O-117_R-920
-        - O-120_R-940
-        - O-123_R-960
-        - O-126_R-980
-      blind-object-3:
-        - O-73_R-598
-        - O-76_R-612
-        - O-79_R-632
-        - O-82_R-652
-        - O-85_R-672
-        - O-88_R-692
-        - O-91_R-712
-        - O-94_R-732
-        - O-97_R-752
-        - O-100_R-772
-        - O-103_R-792
-        - O-106_R-812
-        - O-109_R-832
-        - O-112_R-872
-        - O-115_R-892
-        - O-118_R-912
-        - O-121_R-932
-        - O-124_R-952
-        - O-127_R-972
-      dimmer-channel-1: CH-0
-      dimmer-gate-1:
-        - P-885_R-885
-        - P-886_R-886
-        - P-1168_R-1168
-        - P-1169_R-1169
-        - P-1170_R-1170
-        - P-1171_R-1171
-        - P-1172_R-1172
-        - P-1173_R-1173
-        - P-1175_R-1175
-        - P-1176_R-1176
-        - P-1177_R-1177
-        - P-1178_R-1178
-        - P-1179_R-1179
-        - P-1180_R-1180
-        - P-1181_R-1181
-        - P-1182_R-1182
-        - P-1183_R-1183
-        - P-1184_R-1184
-        - P-1174_R-1174
-      dimmer-gate-2:
-        - P-138_R-138
-        - P-1192_R-1192
-        - P-1553_R-1553
-        - P-1676_R-1676
-        - P-1799_R-1799
-        - P-1922_R-1922
-        - P-2045_R-2045
-        - P-2168_R-2168
-        - P-2291_R-2291
-        - P-2414_R-2414
-        - P-2537_R-2537
-        - P-2660_R-2660
-        - P-2783_R-2783
-        - P-2906_R-2906
-        - P-3029_R-3029
-        - P-3152_R-3152
-        - P-3275_R-3275
-        - P-3398_R-3398
-        - P-3521_R-3521
-      dimmer-object-1:
-        - O-71_R-593
-        - O-74_R-607
-        - O-77_R-627
-        - O-80_R-647
-        - O-83_R-667
-        - O-86_R-687
-        - O-89_R-707
-        - O-92_R-727
-        - O-95_R-747
-        - O-98_R-767
-        - O-101_R-787
-        - O-104_R-807
-        - O-107_R-827
-        - O-110_R-867
-        - O-113_R-887
-        - O-116_R-907
-        - O-119_R-927
-        - O-122_R-947
-        - O-125_R-967
-      dimmer-object-2:
-        - O-72_R-853
-        - O-75_R-619
-        - O-78_R-639
-        - O-81_R-659
-        - O-84_R-679
-        - O-87_R-699
-        - O-90_R-719
-        - O-93_R-739
-        - O-96_R-759
-        - O-99_R-779
-        - O-102_R-799
-        - O-105_R-819
-        - O-108_R-859
-        - O-111_R-879
-        - O-114_R-899
-        - O-117_R-919
-        - O-120_R-939
-        - O-123_R-959
-        - O-126_R-979
-      dimmer-object-3:
-        - O-73_R-597
-        - O-76_R-611
-        - O-79_R-631
-        - O-82_R-651
-        - O-85_R-671
-        - O-88_R-691
-        - O-91_R-711
-        - O-94_R-731
-        - O-97_R-751
-        - O-100_R-771
-        - O-103_R-791
-        - O-106_R-811
-        - O-109_R-831
-        - O-112_R-871
-        - O-115_R-891
-        - O-118_R-911
-        - O-121_R-931
-        - O-124_R-951
-        - O-127_R-971
-      preset-channel-1: CH-0
-      preset-gate-1:
-        - P-885_R-885
-        - P-886_R-886
-        - P-1168_R-1168
-        - P-1169_R-1169
-        - P-1170_R-1170
-        - P-1171_R-1171
-        - P-1172_R-1172
-        - P-1173_R-1173
-        - P-1175_R-1175
-        - P-1176_R-1176
-        - P-1177_R-1177
-        - P-1178_R-1178
-        - P-1179_R-1179
-        - P-1180_R-1180
-        - P-1181_R-1181
-        - P-1182_R-1182
-        - P-1183_R-1183
-        - P-1184_R-1184
-        - P-1174_R-1174
-      preset-gate-2:
-        - P-138_R-138
-        - P-1192_R-1192
-        - P-1553_R-1553
-        - P-1676_R-1676
-        - P-1799_R-1799
-        - P-1922_R-1922
-        - P-2045_R-2045
-        - P-2168_R-2168
-        - P-2291_R-2291
-        - P-2414_R-2414
-        - P-2537_R-2537
-        - P-2660_R-2660
-        - P-2783_R-2783
-        - P-2906_R-2906
-        - P-3029_R-3029
-        - P-3152_R-3152
-        - P-3275_R-3275
-        - P-3398_R-3398
-        - P-3521_R-3521
-      preset-gate-3:
-        - P-1316_R-1316
-        - P-1377_R-1377
-        - P-1558_R-1558
-        - P-1681_R-1681
-        - P-1804_R-1804
-        - P-1927_R-1927
-        - P-2050_R-2050
-        - P-2173_R-2173
-        - P-2296_R-2296
-        - P-2419_R-2419
-        - P-2542_R-2542
-        - P-2665_R-2665
-        - P-2788_R-2788
-        - P-2911_R-2911
-        - P-3034_R-3034
-        - P-3157_R-3157
-        - P-3280_R-3280
-        - P-3403_R-3403
-        - P-3526_R-3526
-      preset-object-1:
-        - O-71_R-166
-        - O-74_R-604
-        - O-77_R-624
-        - O-80_R-644
-        - O-83_R-664
-        - O-86_R-684
-        - O-89_R-704
-        - O-92_R-724
-        - O-95_R-744
-        - O-98_R-764
-        - O-101_R-784
-        - O-104_R-804
-        - O-107_R-824
-        - O-110_R-864
-        - O-113_R-884
-        - O-116_R-904
-        - O-119_R-924
-        - O-122_R-944
-        - O-125_R-964
-      scene-channel-1: CH-0
-      scene-gate-1:
-        - P-885_R-885
-        - P-886_R-886
-        - P-1168_R-1168
-        - P-1169_R-1169
-        - P-1170_R-1170
-        - P-1171_R-1171
-        - P-1172_R-1172
-        - P-1173_R-1173
-        - P-1175_R-1175
-        - P-1176_R-1176
-        - P-1177_R-1177
-        - P-1178_R-1178
-        - P-1179_R-1179
-        - P-1180_R-1180
-        - P-1181_R-1181
-        - P-1182_R-1182
-        - P-1183_R-1183
-        - P-1184_R-1184
-        - P-1174_R-1174
-      scene-gate-2:
-        - P-138_R-138
-        - P-1192_R-1192
-        - P-1553_R-1553
-        - P-1676_R-1676
-        - P-1799_R-1799
-        - P-1922_R-1922
-        - P-2045_R-2045
-        - P-2168_R-2168
-        - P-2291_R-2291
-        - P-2414_R-2414
-        - P-2537_R-2537
-        - P-2660_R-2660
-        - P-2783_R-2783
-        - P-2906_R-2906
-        - P-3029_R-3029
-        - P-3152_R-3152
-        - P-3275_R-3275
-        - P-3398_R-3398
-        - P-3521_R-3521
-      scene-object-1:
-        - O-73_R-599
-        - O-76_R-613
-        - O-79_R-633
-        - O-82_R-653
-        - O-85_R-673
-        - O-88_R-693
-        - O-91_R-713
-        - O-94_R-733
-        - O-97_R-753
-        - O-100_R-773
-        - O-103_R-793
-        - O-106_R-813
-        - O-109_R-833
-        - O-112_R-873
-        - O-115_R-893
-        - O-118_R-913
-        - O-121_R-933
-        - O-124_R-953
-        - O-127_R-973
-      switch-channel-1: CH-0
-      switch-gate-1:
-        - P-885_R-885
-        - P-886_R-886
-        - P-1168_R-1168
-        - P-1169_R-1169
-        - P-1170_R-1170
-        - P-1171_R-1171
-        - P-1172_R-1172
-        - P-1173_R-1173
-        - P-1175_R-1175
-        - P-1176_R-1176
-        - P-1177_R-1177
-        - P-1178_R-1178
-        - P-1179_R-1179
-        - P-1180_R-1180
-        - P-1181_R-1181
-        - P-1182_R-1182
-        - P-1183_R-1183
-        - P-1184_R-1184
-        - P-1174_R-1174
-      switch-gate-2:
-        - P-138_R-138
-        - P-1192_R-1192
-        - P-1553_R-1553
-        - P-1676_R-1676
-        - P-1799_R-1799
-        - P-1922_R-1922
-        - P-2045_R-2045
-        - P-2168_R-2168
-        - P-2291_R-2291
-        - P-2414_R-2414
-        - P-2537_R-2537
-        - P-2660_R-2660
-        - P-2783_R-2783
-        - P-2906_R-2906
-        - P-3029_R-3029
-        - P-3152_R-3152
-        - P-3275_R-3275
-        - P-3398_R-3398
-        - P-3521_R-3521
-      switch-gate-3:
-        - P-1316_R-1316
-        - P-1377_R-1377
-        - P-1558_R-1558
-        - P-1681_R-1681
-        - P-1804_R-1804
-        - P-1927_R-1927
-        - P-2050_R-2050
-        - P-2173_R-2173
-        - P-2296_R-2296
-        - P-2419_R-2419
-        - P-2542_R-2542
-        - P-2665_R-2665
-        - P-2788_R-2788
-        - P-2911_R-2911
-        - P-3034_R-3034
-        - P-3157_R-3157
-        - P-3280_R-3280
-        - P-3403_R-3403
-        - P-3526_R-3526
-      switch-object-1:
-        - O-71_R-80
-        - O-74_R-601
-        - O-77_R-621
-        - O-80_R-641
-        - O-83_R-661
-        - O-86_R-681
-        - O-89_R-701
-        - O-92_R-721
-        - O-95_R-741
-        - O-98_R-761
-        - O-101_R-781
-        - O-104_R-801
-        - O-107_R-821
-        - O-110_R-861
-        - O-113_R-881
-        - O-116_R-901
-        - O-119_R-921
-        - O-122_R-941
-        - O-125_R-961
-      switch-object-2:
-        - O-73_R-851
-        - O-76_R-617
-        - O-79_R-637
-        - O-82_R-657
-        - O-85_R-677
-        - O-88_R-697
-        - O-91_R-717
-        - O-94_R-737
-        - O-97_R-757
-        - O-100_R-777
-        - O-103_R-797
-        - O-106_R-817
-        - O-109_R-857
-        - O-112_R-877
-        - O-115_R-897
-        - O-118_R-917
-        - O-121_R-937
-        - O-124_R-957
-        - O-127_R-977
-      thermostat-channel-1: CH-0
-      thermostat-gate-1:
-        - P-885_R-885
-        - P-886_R-886
-        - P-1168_R-1168
-        - P-1169_R-1169
-        - P-1170_R-1170
-        - P-1171_R-1171
-        - P-1172_R-1172
-        - P-1173_R-1173
-        - P-1175_R-1175
-        - P-1176_R-1176
-        - P-1177_R-1177
-        - P-1178_R-1178
-        - P-1179_R-1179
-        - P-1180_R-1180
-        - P-1181_R-1181
-        - P-1182_R-1182
-        - P-1183_R-1183
-        - P-1184_R-1184
-        - P-1174_R-1174
-      thermostat-gate-2:
-        - P-138_R-138
-        - P-1192_R-1192
-        - P-1553_R-1553
-        - P-1676_R-1676
-        - P-1799_R-1799
-        - P-1922_R-1922
-        - P-2045_R-2045
-        - P-2168_R-2168
-        - P-2291_R-2291
-        - P-2414_R-2414
-        - P-2537_R-2537
-        - P-2660_R-2660
-        - P-2783_R-2783
-        - P-2906_R-2906
-        - P-3029_R-3029
-        - P-3152_R-3152
-        - P-3275_R-3275
-        - P-3398_R-3398
-        - P-3521_R-3521
-      thermostat-gate-3:
-        - P-1316_R-1316
-        - P-1377_R-1377
-        - P-1558_R-1558
-        - P-1681_R-1681
-        - P-1804_R-1804
-        - P-1927_R-1927
-        - P-2050_R-2050
-        - P-2173_R-2173
-        - P-2296_R-2296
-        - P-2419_R-2419
-        - P-2542_R-2542
-        - P-2665_R-2665
-        - P-2788_R-2788
-        - P-2911_R-2911
-        - P-3034_R-3034
-        - P-3157_R-3157
-        - P-3280_R-3280
-        - P-3403_R-3403
-        - P-3526_R-3526
-      thermostat-gate-4:
-        - P-5228_R-5228
-        - P-5277_R-5277
-        - P-5326_R-5326
-        - P-5237_R-5237
-        - P-5403_R-5403
-        - P-5285_R-5285
-        - P-5330_R-5330
-        - P-5409_R-5409
-        - P-5416_R-5416
-        - P-5489_R-5489
-        - P-5529_R-5529
-        - P-5569_R-5569
-        - P-5576_R-5576
-        - P-5616_R-5616
-        - P-5656_R-5656
-        - P-5696_R-5696
-        - P-5703_R-5703
-        - P-5743_R-5743
-        - P-5783_R-5783
-      thermostat-object-1:
-        - O-71_R-592
-        - O-74_R-606
-        - O-77_R-626
-        - O-80_R-646
-        - O-83_R-666
-        - O-86_R-686
-        - O-89_R-706
-        - O-92_R-726
-        - O-95_R-746
-        - O-98_R-766
-        - O-101_R-786
-        - O-104_R-806
-        - O-107_R-826
-        - O-110_R-866
-        - O-113_R-886
-        - O-116_R-906
-        - O-119_R-926
-        - O-122_R-946
-        - O-125_R-966
-      thermostat-object-2:
-        - O-73_R-850
-        - O-76_R-616
-        - O-79_R-636
-        - O-82_R-656
-        - O-85_R-676
-        - O-88_R-696
-        - O-91_R-716
-        - O-94_R-736
-        - O-97_R-756
-        - O-100_R-776
-        - O-103_R-796
-        - O-106_R-816
-        - O-109_R-856
-        - O-112_R-876
-        - O-115_R-896
-        - O-118_R-916
-        - O-121_R-936
-        - O-124_R-956
-        - O-127_R-976
+      glass-central-panel-layout-9-blind-key-channel: CH-0
+      glass-central-panel-layout-9-blind-key-object-1: [O-71_R-594, O-74_R-608, O-77_R-628,
+            O-80_R-648, O-83_R-668, O-86_R-688, O-89_R-708, O-92_R-728, O-95_R-748, O-98_R-768,
+            O-101_R-788, O-104_R-808, O-107_R-828, O-110_R-868, O-113_R-888, O-116_R-908,
+            O-119_R-928, O-122_R-948, O-125_R-968]
+      glass-central-panel-layout-9-blind-key-object-2: [O-72_R-854, O-75_R-620, O-78_R-640,
+            O-81_R-660, O-84_R-680, O-87_R-700, O-90_R-720, O-93_R-740, O-96_R-760, O-99_R-780,
+            O-102_R-800, O-105_R-820, O-108_R-860, O-111_R-880, O-114_R-900, O-117_R-920,
+            O-120_R-940, O-123_R-960, O-126_R-980]
+      glass-central-panel-layout-9-blind-key-object-3: [O-73_R-598, O-76_R-612, O-79_R-632,
+            O-82_R-652, O-85_R-672, O-88_R-692, O-91_R-712, O-94_R-732, O-97_R-752, O-100_R-772,
+            O-103_R-792, O-106_R-812, O-109_R-832, O-112_R-872, O-115_R-892, O-118_R-912,
+            O-121_R-932, O-124_R-952, O-127_R-972]
+      glass-central-panel-layout-9-blind-set-1: [P-885_R-885, P-886_R-886, P-1168_R-1168,
+            P-1169_R-1169, P-1170_R-1170, P-1171_R-1171, P-1172_R-1172, P-1173_R-1173, P-1175_R-1175,
+        P-1176_R-1176, P-1177_R-1177, P-1178_R-1178, P-1179_R-1179, P-1180_R-1180, P-1181_R-1181,
+            P-1182_R-1182, P-1183_R-1183, P-1184_R-1184, P-1174_R-1174]
+      glass-central-panel-layout-9-blind-set-2: [P-138_R-138, P-1192_R-1192, P-1553_R-1553,
+            P-1676_R-1676, P-1799_R-1799, P-1922_R-1922, P-2045_R-2045, P-2168_R-2168, P-2291_R-2291,
+        P-2414_R-2414, P-2537_R-2537, P-2660_R-2660, P-2783_R-2783, P-2906_R-2906, P-3029_R-3029,
+            P-3152_R-3152, P-3275_R-3275, P-3398_R-3398, P-3521_R-3521]
+      glass-central-panel-layout-9-dim-key-channel: CH-0
+      glass-central-panel-layout-9-dim-key-object-1: [O-71_R-593, O-74_R-607, O-77_R-627, O-80_R-647,
+        O-83_R-667, O-86_R-687, O-89_R-707, O-92_R-727, O-95_R-747, O-98_R-767, O-101_R-787,
+            O-104_R-807, O-107_R-827, O-110_R-867, O-113_R-887, O-116_R-907, O-119_R-927,
+            O-122_R-947, O-125_R-967]
+      glass-central-panel-layout-9-dim-key-object-2: [O-72_R-853, O-75_R-619, O-78_R-639, O-81_R-659,
+        O-84_R-679, O-87_R-699, O-90_R-719, O-93_R-739, O-96_R-759, O-99_R-779, O-102_R-799,
+            O-105_R-819, O-108_R-859, O-111_R-879, O-114_R-899, O-117_R-919, O-120_R-939,
+            O-123_R-959, O-126_R-979]
+      glass-central-panel-layout-9-dim-key-object-3: [O-73_R-597, O-76_R-611, O-79_R-631, O-82_R-651,
+        O-85_R-671, O-88_R-691, O-91_R-711, O-94_R-731, O-97_R-751, O-100_R-771, O-103_R-791,
+            O-106_R-811, O-109_R-831, O-112_R-871, O-115_R-891, O-118_R-911, O-121_R-931,
+            O-124_R-951, O-127_R-971]
+      glass-central-panel-layout-9-dimmer-set-1: [P-885_R-885, P-886_R-886, P-1168_R-1168,
+            P-1169_R-1169, P-1170_R-1170, P-1171_R-1171, P-1172_R-1172, P-1173_R-1173, P-1175_R-1175,
+        P-1176_R-1176, P-1177_R-1177, P-1178_R-1178, P-1179_R-1179, P-1180_R-1180, P-1181_R-1181,
+            P-1182_R-1182, P-1183_R-1183, P-1184_R-1184, P-1174_R-1174]
+      glass-central-panel-layout-9-dimmer-set-2: [P-138_R-138, P-1192_R-1192, P-1553_R-1553,
+            P-1676_R-1676, P-1799_R-1799, P-1922_R-1922, P-2045_R-2045, P-2168_R-2168, P-2291_R-2291,
+        P-2414_R-2414, P-2537_R-2537, P-2660_R-2660, P-2783_R-2783, P-2906_R-2906, P-3029_R-3029,
+            P-3152_R-3152, P-3275_R-3275, P-3398_R-3398, P-3521_R-3521]
+      glass-central-panel-layout-9-preset-set-1: [P-885_R-885, P-886_R-886, P-1168_R-1168,
+            P-1169_R-1169, P-1170_R-1170, P-1171_R-1171, P-1172_R-1172, P-1173_R-1173, P-1175_R-1175,
+        P-1176_R-1176, P-1177_R-1177, P-1178_R-1178, P-1179_R-1179, P-1180_R-1180, P-1181_R-1181,
+            P-1182_R-1182, P-1183_R-1183, P-1184_R-1184, P-1174_R-1174]
+      glass-central-panel-layout-9-preset-set-2: [P-138_R-138, P-1192_R-1192, P-1553_R-1553,
+            P-1676_R-1676, P-1799_R-1799, P-1922_R-1922, P-2045_R-2045, P-2168_R-2168, P-2291_R-2291,
+        P-2414_R-2414, P-2537_R-2537, P-2660_R-2660, P-2783_R-2783, P-2906_R-2906, P-3029_R-3029,
+            P-3152_R-3152, P-3275_R-3275, P-3398_R-3398, P-3521_R-3521]
+      glass-central-panel-layout-9-preset-set-3: [P-1316_R-1316, P-1377_R-1377, P-1558_R-1558,
+            P-1681_R-1681, P-1804_R-1804, P-1927_R-1927, P-2050_R-2050, P-2173_R-2173, P-2296_R-2296,
+        P-2419_R-2419, P-2542_R-2542, P-2665_R-2665, P-2788_R-2788, P-2911_R-2911, P-3034_R-3034,
+            P-3157_R-3157, P-3280_R-3280, P-3403_R-3403, P-3526_R-3526]
+      glass-central-panel-layout-9-preset-value-sender-channel: CH-0
+      glass-central-panel-layout-9-preset-value-sender-object-1: [O-71_R-166, O-74_R-604, O-77_R-624,
+        O-80_R-644, O-83_R-664, O-86_R-684, O-89_R-704, O-92_R-724, O-95_R-744, O-98_R-764,
+            O-101_R-784, O-104_R-804, O-107_R-824, O-110_R-864, O-113_R-884, O-116_R-904,
+            O-119_R-924, O-122_R-944, O-125_R-964]
+      glass-central-panel-layout-9-scene-sender-channel: CH-0
+      glass-central-panel-layout-9-scene-sender-object-1: [O-73_R-599, O-76_R-613, O-79_R-633,
+            O-82_R-653, O-85_R-673, O-88_R-693, O-91_R-713, O-94_R-733, O-97_R-753, O-100_R-773,
+            O-103_R-793, O-106_R-813, O-109_R-833, O-112_R-873, O-115_R-893, O-118_R-913,
+            O-121_R-933, O-124_R-953, O-127_R-973]
+      glass-central-panel-layout-9-scene-set-1: [P-885_R-885, P-886_R-886, P-1168_R-1168,
+            P-1169_R-1169, P-1170_R-1170, P-1171_R-1171, P-1172_R-1172, P-1173_R-1173, P-1175_R-1175,
+        P-1176_R-1176, P-1177_R-1177, P-1178_R-1178, P-1179_R-1179, P-1180_R-1180, P-1181_R-1181,
+            P-1182_R-1182, P-1183_R-1183, P-1184_R-1184, P-1174_R-1174]
+      glass-central-panel-layout-9-scene-set-2: [P-138_R-138, P-1192_R-1192, P-1553_R-1553,
+            P-1676_R-1676, P-1799_R-1799, P-1922_R-1922, P-2045_R-2045, P-2168_R-2168, P-2291_R-2291,
+        P-2414_R-2414, P-2537_R-2537, P-2660_R-2660, P-2783_R-2783, P-2906_R-2906, P-3029_R-3029,
+            P-3152_R-3152, P-3275_R-3275, P-3398_R-3398, P-3521_R-3521]
+      glass-central-panel-layout-9-switch-key-channel: CH-0
+      glass-central-panel-layout-9-switch-key-object-1: [O-71_R-80, O-74_R-601, O-77_R-621,
+            O-80_R-641, O-83_R-661, O-86_R-681, O-89_R-701, O-92_R-721, O-95_R-741, O-98_R-761,
+            O-101_R-781, O-104_R-801, O-107_R-821, O-110_R-861, O-113_R-881, O-116_R-901,
+            O-119_R-921, O-122_R-941, O-125_R-961]
+      glass-central-panel-layout-9-switch-key-object-2: [O-73_R-851, O-76_R-617, O-79_R-637,
+            O-82_R-657, O-85_R-677, O-88_R-697, O-91_R-717, O-94_R-737, O-97_R-757, O-100_R-777,
+            O-103_R-797, O-106_R-817, O-109_R-857, O-112_R-877, O-115_R-897, O-118_R-917,
+            O-121_R-937, O-124_R-957, O-127_R-977]
+      glass-central-panel-layout-9-switch-set-1: [P-885_R-885, P-886_R-886, P-1168_R-1168,
+            P-1169_R-1169, P-1170_R-1170, P-1171_R-1171, P-1172_R-1172, P-1173_R-1173, P-1175_R-1175,
+        P-1176_R-1176, P-1177_R-1177, P-1178_R-1178, P-1179_R-1179, P-1180_R-1180, P-1181_R-1181,
+            P-1182_R-1182, P-1183_R-1183, P-1184_R-1184, P-1174_R-1174]
+      glass-central-panel-layout-9-switch-set-2: [P-138_R-138, P-1192_R-1192, P-1553_R-1553,
+            P-1676_R-1676, P-1799_R-1799, P-1922_R-1922, P-2045_R-2045, P-2168_R-2168, P-2291_R-2291,
+        P-2414_R-2414, P-2537_R-2537, P-2660_R-2660, P-2783_R-2783, P-2906_R-2906, P-3029_R-3029,
+            P-3152_R-3152, P-3275_R-3275, P-3398_R-3398, P-3521_R-3521]
+      glass-central-panel-layout-9-switch-set-3: [P-1316_R-1316, P-1377_R-1377, P-1558_R-1558,
+            P-1681_R-1681, P-1804_R-1804, P-1927_R-1927, P-2050_R-2050, P-2173_R-2173, P-2296_R-2296,
+        P-2419_R-2419, P-2542_R-2542, P-2665_R-2665, P-2788_R-2788, P-2911_R-2911, P-3034_R-3034,
+            P-3157_R-3157, P-3280_R-3280, P-3403_R-3403, P-3526_R-3526]
+      thermostat-control-3-channel: CH-0
+      thermostat-control-3-object-1: [O-71_R-592, O-74_R-606, O-77_R-626, O-80_R-646, O-83_R-666,
+            O-86_R-686, O-89_R-706, O-92_R-726, O-95_R-746, O-98_R-766, O-101_R-786, O-104_R-806,
+            O-107_R-826, O-110_R-866, O-113_R-886, O-116_R-906, O-119_R-926, O-122_R-946,
+            O-125_R-966]
+      thermostat-control-3-object-2: [O-73_R-850, O-76_R-616, O-79_R-636, O-82_R-656, O-85_R-676,
+            O-88_R-696, O-91_R-716, O-94_R-736, O-97_R-756, O-100_R-776, O-103_R-796, O-106_R-816,
+            O-109_R-856, O-112_R-876, O-115_R-896, O-118_R-916, O-121_R-936, O-124_R-956,
+            O-127_R-976]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-day-night-channel
+    blocks: [display-panel]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      display-panel-channel: CH-0
+      display-panel-object-1: O-27_R-81
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-alarm-channel
+    blocks: [display-panel-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      display-panel-2-channel: CH-0
+      display-panel-2-object-1: [O-57_R-110, O-58_R-111, O-59_R-112, O-60_R-113]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-text-channel
+    blocks: [display-panel-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      display-panel-3-channel: CH-0
+      display-panel-3-object-1: O-61_R-114
