@@ -1,1 +1,10 @@
-profiles: []
+profiles:
+  - id: modbus-diagnostics-1-communication-diagnostics
+    implements: gateway.diagnostics
+    title: Report gateway communication errors
+    scope: {application: true}
+    set:
+      - {param: P-12_R-14, value: 1}
+    provides: [mdt/device-diagnostics-6#1/device-diagnostics-6,
+          mdt/device-diagnostics-5#1/device-diagnostics-5]
+    verification: inferred
