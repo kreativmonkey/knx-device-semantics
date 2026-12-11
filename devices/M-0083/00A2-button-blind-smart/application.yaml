@@ -4,118 +4,207 @@ name: Blind control push button
 variant: button-blind-smart
 versions: ["10"]
 includes:
-  - module: mdt/button-blind-auxiliary
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key
+    blocks: [switch-key]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      mode: [P-710_R-3553, P-718_R-3567, P-726_R-3581, P-734_R-3595, P-742_R-3609, P-750_R-3623, P-758_R-3637,
-            P-766_R-3651]
-      mode-2: [P-711_R-3554, P-719_R-3568, P-727_R-3582, P-735_R-3596, P-743_R-3610, P-751_R-3624,
-            P-759_R-3638, P-767_R-3652]
       channel: CH-2
-      switch: [O-45_R-109, O-50_R-118, O-55_R-135, O-60_R-152, O-65_R-160, O-70_R-189, O-75_R-197, O-80_R-205]
-  - module: mdt/button-blind-auxiliary-2
+      object-1: [O-45_R-109, O-50_R-118, O-55_R-135, O-60_R-152, O-65_R-160, O-70_R-189, O-75_R-197,
+            O-80_R-205]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      mode: [P-710_R-3553, P-718_R-3567, P-726_R-3581, P-734_R-3595, P-742_R-3609, P-750_R-3623, P-758_R-3637,
-            P-766_R-3651]
-      mode-2: [P-711_R-3554, P-719_R-3568, P-727_R-3582, P-735_R-3596, P-743_R-3610, P-751_R-3624,
-            P-759_R-3638, P-767_R-3652]
       channel: CH-2
-      scene: [O-45_R-110, O-50_R-119, O-55_R-136, O-60_R-153, O-65_R-161, O-70_R-190, O-75_R-198, O-80_R-206]
-  - module: mdt/button-blind-auxiliary-3
-    instances: "1..8"
+      object-1: [O-45_R-110, O-50_R-119, O-55_R-136, O-60_R-153, O-65_R-161, O-70_R-190, O-75_R-198,
+            O-80_R-206]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..16"
     addressing: name_template
     instance_bindings:
-      mode: [P-710_R-3553, P-718_R-3567, P-726_R-3581, P-734_R-3595, P-742_R-3609, P-750_R-3623, P-758_R-3637,
-            P-766_R-3651]
-      mode-2: [P-711_R-3554, P-719_R-3568, P-727_R-3582, P-735_R-3596, P-743_R-3610, P-751_R-3624,
-            P-759_R-3638, P-767_R-3652]
       channel: CH-2
-      value: [O-45_R-112, O-50_R-120, O-55_R-137, O-60_R-154, O-65_R-162, O-70_R-191, O-75_R-199, O-80_R-207]
-      value-2: [O-45_R-113, O-50_R-121, O-55_R-138, O-60_R-155, O-65_R-184, O-70_R-192, O-75_R-200, O-80_R-208]
-  - module: mdt/button-blind-auxiliary-4
+      object-1: [O-45_R-112, O-45_R-113, O-50_R-120, O-50_R-121, O-55_R-137, O-55_R-138, O-60_R-154,
+            O-60_R-155, O-65_R-162, O-65_R-184, O-70_R-191, O-70_R-192, O-75_R-199, O-75_R-200,
+            O-80_R-207, O-80_R-208]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-4
+    blocks: [blind-key-4]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      mode: P-192_R-991
-      dr-7: O-11_R-142
-  - module: mdt/button-blind-auxiliary-5
+      object-1: O-11_R-142
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-5
+    blocks: [blind-key-5]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      mode: P-192_R-991
-      dr-8: O-13_R-145
-  - module: mdt/button-blind-auxiliary-6
+      object-1: O-13_R-145
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-6
+    blocks: [blind-key-6]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      mode: P-575_R-1537
       channel: CH-1
-      move: O-25_R-165
-  - module: mdt/button-blind-key
+      object-1: O-25_R-165
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
     instances: "1..2"
     addressing: name_template
     instance_bindings:
-      mode: [P-122_R-1073, P-126_R-1075]
-      mode-2: [P-213_R-1201, P-128_R-1377]
-      mode-3: [P-230_R-1210, P-229_R-1386]
-      mode-4: [P-232_R-1212, P-231_R-1388]
-      switch: [O-15_R-36, O-20_R-34]
-      switch-2: [O-15_R-37, O-20_R-35]
-      feedback: [O-16_R-38, O-21_R-65]
-      mode-5: [P-217_R-1218, P-233_R-1394]
-      switch-3: [O-15_R-39, O-20_R-66]
-      mode-6: [P-226_R-1233, P-235_R-1409]
-      switch-4: [O-17_R-47, O-22_R-74]
-      switch-5: [O-15_R-40, O-20_R-67]
-      feedback-2: [O-16_R-41, O-21_R-68]
-      switch-6: [O-17_R-48, O-22_R-75]
-      feedback-3: [O-18_R-49, O-23_R-76]
-      switch-7: [O-15_R-55, O-20_R-82]
-      feedback-4: [O-17_R-57, O-22_R-84]
-      relative: [O-16_R-56, O-21_R-83]
-      move: [O-15_R-58, O-20_R-85]
-      stop: [O-16_R-59, O-21_R-86]
-      pressed-value: [UP-250_R-1259, UP-272_R-1435]
-      released-value: [UP-237_R-1260, UP-287_R-1436]
-      state: [O-15_R-61, O-20_R-88]
-      mode-7: [P-249_R-1270, P-259_R-1446]
-      scene: [O-15_R-64, O-20_R-91]
-      mode-8: [P-218_R-1222, P-234_R-1398]
-      scene-2: [O-15_R-46, O-20_R-73]
-      mode-9: [P-227_R-1237, P-238_R-1413]
-      scene-3: [O-17_R-54, O-22_R-81]
-      value: [O-15_R-62, O-20_R-89]
-      value-2: [O-15_R-63, O-20_R-90]
-      value-3: [O-15_R-42, O-20_R-69]
-      value-4: [O-17_R-50, O-22_R-77]
-      value-5: [O-15_R-43, O-20_R-70]
-      value-6: [O-17_R-51, O-22_R-78]
-  - module: mdt/button-blind-rocker
+      object-1: [O-15_R-36, O-20_R-34]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5
+    blocks: [switch-key-5]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-37, O-15_R-40, O-17_R-48, O-20_R-35, O-20_R-67, O-22_R-75]
+      object-2: [O-16_R-38, O-16_R-41, O-18_R-49, O-21_R-65, O-21_R-68, O-23_R-76]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode
+    blocks: [switch-key-mode]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-217_R-1218, P-226_R-1233, P-233_R-1394, P-235_R-1409]
+      object-1: [O-15_R-39, O-17_R-47, O-20_R-66, O-22_R-74]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-2
+    blocks: [switch-key-mode-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [P-217_R-1218, P-226_R-1233, P-233_R-1394, P-235_R-1409]
+      object-1: [O-15_R-39, O-17_R-47, O-20_R-66, O-22_R-74]
+  - module: mdt/wired-push-button
+    alias: mdt/dim-key-3
+    blocks: [dim-key-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-55, O-20_R-82]
+      object-2: [O-17_R-57, O-22_R-84]
+      object-3: [O-16_R-56, O-21_R-83]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2
+    blocks: [blind-key-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-58, O-20_R-85, O-5_R-20, O-5_R-29, O-5_R-30, O-5_R-32]
+      object-2: [O-16_R-59, O-21_R-86, O-6_R-21, O-6_R-28, O-6_R-31, O-6_R-33]
+  - module: mdt/wired-push-button
+    alias: mdt/raw-button-input-mode-3
+    blocks: [raw-button-input-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [UP-250_R-1259, UP-272_R-1435]
+      mode-2: [UP-237_R-1260, UP-287_R-1436]
+      object-1: [O-15_R-61, O-20_R-88]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-64, O-15_R-46, O-17_R-54, O-20_R-91, O-20_R-73, O-22_R-81]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-62, O-15_R-63, O-15_R-42, O-17_R-50, O-15_R-43, O-17_R-51, O-20_R-89,
+            O-20_R-90, O-20_R-69, O-22_R-77, O-20_R-70, O-22_R-78]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-7
+    blocks: [blind-key-7]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      mode: P-121_R-1072
-      mode-2: P-134_R-1091
-      dr-15: O-3_R-132
-      dr-16: O-4_R-133
-      move: O-1_R-18
-      stop: O-2_R-19
-      move-2: O-1_R-22
-      stop-2: O-2_R-23
-      move-3: O-1_R-25
-      stop-3: O-2_R-24
-      move-4: O-1_R-26
-      stop-4: O-2_R-27
-      mode-3: P-139_R-1092
-      mode-4: P-141_R-1109
-      move-5: O-5_R-20
-      stop-5: O-6_R-21
-      move-6: O-5_R-29
-      stop-6: O-6_R-28
-      move-7: O-5_R-30
-      stop-7: O-6_R-31
-      move-8: O-5_R-32
-      stop-8: O-6_R-33
+      object-1: O-3_R-132
+      object-2: O-4_R-133
+      object-3: O-1_R-18
+      object-4: O-2_R-19
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-8
+    blocks: [blind-key-8]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-3_R-132
+      object-2: [O-1_R-22, O-1_R-25, O-1_R-26]
+      object-3: [O-2_R-23, O-2_R-24, O-2_R-27]
+  - module: mdt/wired-push-button
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-36_R-2, O-36_R-3]
+  - module: mdt/wired-push-button
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-28_R-6
+  - module: mdt/wired-push-button
+    alias: mdt/display-presence
+    blocks: [display-presence]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-35_R-4
+  - module: mdt/wired-push-button
+    alias: mdt/display-brightness-2
+    blocks: [display-brightness-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-37_R-5
+  - module: mdt/wired-push-button
+    alias: mdt/display-ambient-light-2
+    blocks: [display-ambient-light-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-37_R-17
+  - module: mdt/wired-push-button
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-19_R-148, O-24_R-105]
+family: wired-push-button
+derived_activation: true
+coverage:
+  "10":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: not_present
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: not_present
+    thermostat: not_present
+    display-presence: covered
+    day-night: covered
+    brightness: covered
+    lock: covered
+    raw-key: covered
+    forced-operation: not_present

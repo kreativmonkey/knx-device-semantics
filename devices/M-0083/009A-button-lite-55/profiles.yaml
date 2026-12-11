@@ -1,1 +1,349 @@
-profiles: []
+profiles:
+  - id: button-lite-key-lower-1-switch
+    implements: input.light-switch
+    title: Switch a light (lower key of rocker 1)
+    scope: {module: mdt/switch-key-3, instance: 13}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 0}
+      - {param: P-59_R-467, value: 0}
+    provides: [mdt/switch-key-3#13/switch-key-3]
+    verification: inferred
+  - id: button-lite-key-lower-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (lower key of rocker 1)
+    scope: {module: mdt/dim-key-3, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 1}
+    provides: [mdt/dim-key-3#1/dim-key-3]
+    verification: inferred
+  - id: button-lite-key-lower-1-blind
+    implements: input.blind
+    title: Move and stop a blind (lower key of rocker 1)
+    scope: {module: mdt/blind-key-2, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 2}
+    provides: [mdt/blind-key-2#1/blind-key-2]
+    verification: inferred
+  - id: button-lite-key-lower-1-raw
+    implements: input.push-button-raw
+    title: Forward press and release (lower key of rocker 1)
+    scope: {module: mdt/raw-button-input-mode-2, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 0}
+      - {param: P-59_R-467, value: 2}
+      - {param: UP-169_R-493, value: 1}
+      - {param: UP-166_R-494, value: 0}
+      - {param: P-112_R-856, value: 0}
+    provides: [mdt/raw-button-input-mode-2#1/raw-button-input-mode-2]
+    verification: inferred
+  - id: button-lite-key-lower-1-scene
+    implements: scene.trigger
+    title: Send a scene (lower key of rocker 1)
+    scope: {module: mdt/scene-sender-2, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 3}
+      - {param: P-87_R-839, value: 0}
+    provides: [mdt/scene-sender-2#5/scene-sender-2]
+    verification: inferred
+  - id: button-lite-key-lower-1-value
+    implements: button.value-send
+    title: Send a preset value (lower key of rocker 1)
+    scope: {module: mdt/preset-value-sender-2, instance: 23}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-58_R-465, value: 4}
+      - {param: P-68_R-504, value: 0}
+      - {param: P-69_R-506, value: 2}
+    provides: [mdt/preset-value-sender-2#23/preset-value-sender-2]
+    verification: inferred
+  - id: button-lite-key-lower-2-switch
+    implements: input.light-switch
+    title: Switch a light (lower key of rocker 2)
+    scope: {module: mdt/switch-key-3, instance: 29}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 0}
+      - {param: P-277_R-1731, value: 0}
+    provides: [mdt/switch-key-3#29/switch-key-3]
+    verification: inferred
+  - id: button-lite-key-lower-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (lower key of rocker 2)
+    scope: {module: mdt/dim-key-3, instance: 2}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 1}
+    provides: [mdt/dim-key-3#2/dim-key-3]
+    verification: inferred
+  - id: button-lite-key-lower-2-blind
+    implements: input.blind
+    title: Move and stop a blind (lower key of rocker 2)
+    scope: {module: mdt/blind-key-2, instance: 3}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 2}
+    provides: [mdt/blind-key-2#3/blind-key-2]
+    verification: inferred
+  - id: button-lite-key-lower-2-raw
+    implements: input.push-button-raw
+    title: Forward press and release (lower key of rocker 2)
+    scope: {module: mdt/raw-button-input-mode-2, instance: 2}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 0}
+      - {param: P-277_R-1731, value: 2}
+      - {param: UP-371_R-1757, value: 1}
+      - {param: UP-368_R-1758, value: 0}
+      - {param: P-170_R-2120, value: 0}
+    provides: [mdt/raw-button-input-mode-2#2/raw-button-input-mode-2]
+    verification: inferred
+  - id: button-lite-key-lower-2-scene
+    implements: scene.trigger
+    title: Send a scene (lower key of rocker 2)
+    scope: {module: mdt/scene-sender-2, instance: 20}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 3}
+      - {param: P-305_R-2103, value: 0}
+    provides: [mdt/scene-sender-2#20/scene-sender-2]
+    verification: inferred
+  - id: button-lite-key-lower-2-value
+    implements: button.value-send
+    title: Send a preset value (lower key of rocker 2)
+    scope: {module: mdt/preset-value-sender-2, instance: 101}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-276_R-1729, value: 4}
+      - {param: P-286_R-1768, value: 0}
+      - {param: P-287_R-1770, value: 2}
+    provides: [mdt/preset-value-sender-2#101/preset-value-sender-2]
+    verification: inferred
+  - id: button-lite-key-upper-1-switch
+    implements: input.light-switch
+    title: Switch a light (upper key of rocker 1)
+    scope: {module: mdt/switch-key-3, instance: 45}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 0}
+      - {param: P-25_R-51, value: 0}
+    provides: [mdt/switch-key-3#45/switch-key-3]
+    verification: inferred
+  - id: button-lite-key-upper-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (upper key of rocker 1)
+    scope: {module: mdt/dim-key-3, instance: 3}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 1}
+    provides: [mdt/dim-key-3#3/dim-key-3]
+    verification: inferred
+  - id: button-lite-key-upper-1-blind
+    implements: input.blind
+    title: Move and stop a blind (upper key of rocker 1)
+    scope: {module: mdt/blind-key-2, instance: 5}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 2}
+    provides: [mdt/blind-key-2#5/blind-key-2]
+    verification: inferred
+  - id: button-lite-key-upper-1-raw
+    implements: input.push-button-raw
+    title: Forward press and release (upper key of rocker 1)
+    scope: {module: mdt/raw-button-input-mode-2, instance: 3}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 0}
+      - {param: P-25_R-51, value: 2}
+      - {param: UP-111_R-77, value: 1}
+      - {param: UP-108_R-78, value: 0}
+      - {param: P-283_R-440, value: 0}
+    provides: [mdt/raw-button-input-mode-2#3/raw-button-input-mode-2]
+    verification: inferred
+  - id: button-lite-key-upper-1-scene
+    implements: scene.trigger
+    title: Send a scene (upper key of rocker 1)
+    scope: {module: mdt/scene-sender-2, instance: 35}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 3}
+      - {param: P-53_R-423, value: 0}
+    provides: [mdt/scene-sender-2#35/scene-sender-2]
+    verification: inferred
+  - id: button-lite-key-upper-1-value
+    implements: button.value-send
+    title: Send a preset value (upper key of rocker 1)
+    scope: {module: mdt/preset-value-sender-2, instance: 179}
+    set:
+      - {param: P-8_R-16, value: 2}
+      - {param: P-24_R-49, value: 4}
+      - {param: P-34_R-88, value: 0}
+      - {param: P-35_R-90, value: 2}
+    provides: [mdt/preset-value-sender-2#179/preset-value-sender-2]
+    verification: inferred
+  - id: button-lite-key-upper-2-switch
+    implements: input.light-switch
+    title: Switch a light (upper key of rocker 2)
+    scope: {module: mdt/switch-key-3, instance: 61}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 0}
+      - {param: P-243_R-1315, value: 0}
+    provides: [mdt/switch-key-3#61/switch-key-3]
+    verification: inferred
+  - id: button-lite-key-upper-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (upper key of rocker 2)
+    scope: {module: mdt/dim-key-3, instance: 4}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 1}
+    provides: [mdt/dim-key-3#4/dim-key-3]
+    verification: inferred
+  - id: button-lite-key-upper-2-blind
+    implements: input.blind
+    title: Move and stop a blind (upper key of rocker 2)
+    scope: {module: mdt/blind-key-2, instance: 7}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 2}
+    provides: [mdt/blind-key-2#7/blind-key-2]
+    verification: inferred
+  - id: button-lite-key-upper-2-raw
+    implements: input.push-button-raw
+    title: Forward press and release (upper key of rocker 2)
+    scope: {module: mdt/raw-button-input-mode-2, instance: 4}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 0}
+      - {param: P-243_R-1315, value: 2}
+      - {param: UP-313_R-1341, value: 1}
+      - {param: UP-310_R-1342, value: 0}
+      - {param: P-66_R-1704, value: 0}
+    provides: [mdt/raw-button-input-mode-2#4/raw-button-input-mode-2]
+    verification: inferred
+  - id: button-lite-key-upper-2-scene
+    implements: scene.trigger
+    title: Send a scene (upper key of rocker 2)
+    scope: {module: mdt/scene-sender-2, instance: 50}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 3}
+      - {param: P-271_R-1687, value: 0}
+    provides: [mdt/scene-sender-2#50/scene-sender-2]
+    verification: inferred
+  - id: button-lite-key-upper-2-value
+    implements: button.value-send
+    title: Send a preset value (upper key of rocker 2)
+    scope: {module: mdt/preset-value-sender-2, instance: 254}
+    set:
+      - {param: P-9_R-17, value: 2}
+      - {param: P-242_R-1313, value: 4}
+      - {param: P-252_R-1352, value: 0}
+      - {param: P-253_R-1354, value: 2}
+    provides: [mdt/preset-value-sender-2#254/preset-value-sender-2]
+    verification: inferred
+  - id: button-lite-rocker-1-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 1)
+    scope: {module: mdt/switch-key-3, instance: 77}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 0}
+    provides: [mdt/switch-key-3#77/switch-key-3]
+    verification: inferred
+  - id: button-lite-rocker-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 1)
+    scope: {module: mdt/dim-key-4, instance: 1}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 1}
+    provides: [mdt/dim-key-4#1/dim-key-4]
+    verification: inferred
+  - id: button-lite-rocker-1-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 1)
+    scope: {module: mdt/blind-key-2, instance: 9}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 2}
+      - {param: P-55_R-1268, value: 1}
+    provides: [mdt/blind-key-2#9/blind-key-2]
+    verification: inferred
+  - id: button-lite-rocker-1-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 1)
+    scope: {module: mdt/scene-sender-2, instance: 65}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-39_R-929, value: 4}
+    provides: [mdt/scene-sender-2#65/scene-sender-2]
+    verification: inferred
+  - id: button-lite-rocker-1-value
+    implements: button.value-send
+    title: Send a preset value (rocker 1)
+    scope: {module: mdt/preset-value-sender-2, instance: 329}
+    set:
+      - {param: P-8_R-16, value: 1}
+      - {param: P-91_R-881, value: 3}
+      - {param: P-95_R-924, value: 1}
+      - {param: P-39_R-929, value: 2}
+    provides: [mdt/preset-value-sender-2#329/preset-value-sender-2]
+    verification: inferred
+  - id: button-lite-rocker-2-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 2)
+    scope: {module: mdt/switch-key-3, instance: 86}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 0}
+    provides: [mdt/switch-key-3#86/switch-key-3]
+    verification: inferred
+  - id: button-lite-rocker-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 2)
+    scope: {module: mdt/dim-key-4, instance: 2}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 1}
+    provides: [mdt/dim-key-4#2/dim-key-4]
+    verification: inferred
+  - id: button-lite-rocker-2-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 2)
+    scope: {module: mdt/blind-key-2, instance: 10}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 2}
+      - {param: P-273_R-2532, value: 1}
+    provides: [mdt/blind-key-2#10/blind-key-2]
+    verification: inferred
+  - id: button-lite-rocker-2-scene
+    implements: scene.trigger
+    title: Send a scene (rocker 2)
+    scope: {module: mdt/scene-sender-2, instance: 72}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-257_R-2193, value: 4}
+    provides: [mdt/scene-sender-2#72/scene-sender-2]
+    verification: inferred
+  - id: button-lite-rocker-2-value
+    implements: button.value-send
+    title: Send a preset value (rocker 2)
+    scope: {module: mdt/preset-value-sender-2, instance: 373}
+    set:
+      - {param: P-9_R-17, value: 1}
+      - {param: P-309_R-2145, value: 3}
+      - {param: P-663_R-2188, value: 1}
+      - {param: P-257_R-2193, value: 2}
+    provides: [mdt/preset-value-sender-2#373/preset-value-sender-2]
+    verification: inferred

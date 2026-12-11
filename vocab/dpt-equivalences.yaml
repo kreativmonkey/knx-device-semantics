@@ -2,33 +2,31 @@ equivalences:
   - role: DR-1
     dpts: [DPST-1-2]
     contexts:
-      modules/mdt/time-switch-logic-flat/semantics.yaml#switch-0:
-        - O-104_R-472
+      devices/M-0083/0055-time-switch/semantics.yaml#switch-key-2:
         - O-69_R-313
-        - O-74_R-335
-        - O-79_R-357
-        - O-84_R-379
-        - O-89_R-423
-        - O-94_R-402
-        - O-99_R-447
-      modules/mdt/time-switch-logic-flat/semantics.yaml#switch-1:
-        - O-104_R-471
         - O-69_R-310
-        - O-74_R-334
-        - O-79_R-356
-        - O-84_R-378
-        - O-89_R-422
-        - O-94_R-401
-        - O-99_R-446
-      modules/mdt/time-switch-logic-flat/semantics.yaml#switch-2:
-        - O-104_R-589
         - O-69_R-502
+        - O-74_R-335
+        - O-74_R-334
         - O-74_R-513
+        - O-79_R-357
+        - O-79_R-356
         - O-79_R-524
+        - O-84_R-379
+        - O-84_R-378
         - O-84_R-535
+        - O-89_R-423
+        - O-89_R-422
         - O-89_R-546
+        - O-94_R-402
+        - O-94_R-401
         - O-94_R-567
+        - O-99_R-447
+        - O-99_R-446
         - O-99_R-578
+        - O-104_R-472
+        - O-104_R-471
+        - O-104_R-589
     rationale: In the guarded switch-output configuration the logic result sends on and off as a
       one-bit boolean.
     source:
@@ -36,7 +34,9 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/button-blind-key/semantics.yaml: [O-18_R-49, O-23_R-76]
+      devices/M-0083/00A2-button-blind-smart/semantics.yaml#switch-key-5:
+        - O-18_R-49
+        - O-23_R-76
     rationale: The external switch function uses this status ref to receive binary switching
       feedback.
     source:
@@ -63,18 +63,19 @@ equivalences:
   - role: DR-2
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/button-secure-slap-key/semantics.yaml:
-        - O-51_R-10
-        - O-51_R-146
-        - O-51_R-181
-        - O-52_R-177
-        - O-53_R-158
-        - O-53_R-193
       devices/M-0083/04C1-glass-button-ii-lite-secure/semantics.yaml#switch-key-2:
         - O-51_R-10
         - O-53_R-193
         - O-51_R-181
       devices/M-0083/04C1-glass-button-ii-lite-secure/semantics.yaml#switch-key-3:
+        - O-52_R-177
+      devices/M-0083/04C0-button-light-secure/semantics.yaml#switch-key-2:
+        - O-51_R-181
+        - O-53_R-193
+        - O-51_R-10
+        - O-51_R-146
+        - O-53_R-158
+      devices/M-0083/04C0-button-light-secure/semantics.yaml#dim-key:
         - O-52_R-177
     rationale: The guarded toggle-status refs receive the current binary switching state.
     source:
@@ -633,9 +634,19 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/binary-input-contact-2/semantics.yaml: [O-11_R-52, O-16_R-96, O-21_R-144,
-            O-26_R-188]
-      modules/mdt/binary-input-contact-3/semantics.yaml:
+      devices/M-0083/002C-interface-6f/semantics.yaml#blind-key:
+        - O-11_R-52
+        - O-16_R-96
+        - O-1_R-11007
+        - O-21_R-144
+        - O-26_R-188
+        - O-6_R-11035
+      devices/M-0083/002E-interface-4f/semantics.yaml#blind-key: [O-11_R-10006, O-1_R-10001]
+      devices/M-0083/002F-interface-2f/semantics.yaml#blind-key:
+        - O-1_R-11007
+        - O-6_R-11035
+        - O-1_R-10001
+      devices/M-0083/0030-binary-input-16f/semantics.yaml#blind-key:
         - O-11_R-10103
         - O-16_R-10131
         - O-1_R-10047
@@ -648,11 +659,28 @@ equivalences:
         - O-51_R-10327
         - O-56_R-10355
         - O-61_R-10383
+        - O-66_R-10411
         - O-6_R-10075
         - O-71_R-10439
         - O-76_R-10467
-      modules/mdt/binary-input-contact-4/semantics.yaml: [O-66_R-10411]
-      modules/mdt/binary-input-contact-5/semantics.yaml:
+      devices/M-0083/0032-binary-input-4f/semantics.yaml#blind-key: [O-11_R-10006, O-1_R-10001]
+      devices/M-0083/012F-binary-input-mains-2f/semantics.yaml#blind-key:
+        - O-1_R-11007
+        - O-6_R-11035
+        - O-1_R-10001
+      devices/M-0083/002C-interface-6f/semantics.yaml#blind-key-preset: [O-11_R-50, O-1_R-10001,
+            O-21_R-142]
+      devices/M-0083/002E-interface-4f/semantics.yaml#blind-key-preset-2:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-6_R-11035
+      devices/M-0083/0030-binary-input-16f/semantics.yaml#blind-key-preset:
+        - O-11_R-10006
+        - O-1_R-10001
+        - O-21_R-10011
+        - O-31_R-10016
+      devices/M-0083/0031-binary-input-8f/semantics.yaml#blind-key-preset-2:
         - O-11_R-11063
         - O-16_R-11091
         - O-1_R-11007
@@ -661,44 +689,91 @@ equivalences:
         - O-31_R-11175
         - O-36_R-11203
         - O-6_R-11035
-      modules/mdt/binary-input-contact/semantics.yaml: [O-11_R-11063, O-16_R-11091, O-1_R-11007,
-            O-6_R-11035]
-      modules/mdt/binary-input-paired/semantics.yaml:
+      devices/M-0083/0031-binary-input-8f/semantics.yaml#blind-key-preset:
         - O-11_R-10006
-        - O-11_R-50
         - O-1_R-10001
         - O-21_R-10011
-        - O-21_R-142
         - O-31_R-10016
+      devices/M-0083/0032-binary-input-4f/semantics.yaml#blind-key-preset-2:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-6_R-11035
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Binary_Input_Universal_Interface.pdf#page=49
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/binary-input-contact-module-2/semantics.yaml: [native:O-3-1_R-155,
-            native:O-3-4_R-158]
-      modules/mdt/binary-input-contact-module/semantics.yaml: [native:O-3-1_R-155,
-            native:O-3-4_R-158]
-      modules/mdt/binary-input-paired-module-2/semantics.yaml:
-        - native:O-5-1_R-365
-        - native:O-5-1_R-4
-        - native:O-5-4_R-772
-      modules/mdt/binary-input-paired-module/semantics.yaml:
-        - native:O-5-1_R-365
-        - native:O-5-1_R-4
-        - native:O-5-4_R-772
+      devices/M-0083/00B0-binary-input-32f/semantics.yaml#blind-key-3: [native:O-3-4_R-158,
+            native:O-5-4_R-772]
+      devices/M-0083/00B0-binary-input-32f/semantics.yaml#blind-key-mode-2: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B1-binary-input-16f/semantics.yaml#blind-key-3: [native:O-3-4_R-158]
+      devices/M-0083/00B1-binary-input-16f/semantics.yaml#blind-key-mode-2: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B1-binary-input-16f/semantics.yaml#blind-key-4: [native:O-5-4_R-772]
+      devices/M-0083/00B2-binary-input-8f/semantics.yaml#blind-key-3: [native:O-3-4_R-158]
+      devices/M-0083/00B2-binary-input-8f/semantics.yaml#blind-key-mode-2: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B2-binary-input-8f/semantics.yaml#blind-key-4: [native:O-5-4_R-772]
+      devices/M-0083/00B3-binary-input-4f/semantics.yaml#blind-key-3: [native:O-3-4_R-158,
+            native:O-5-4_R-772]
+      devices/M-0083/00B3-binary-input-4f/semantics.yaml#blind-key-mode: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B3-binary-input-4f/semantics.yaml#blind-key-mode-2: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B4-interface-6f/semantics.yaml#blind-key-3: [native:O-3-4_R-158, native:O-5-4_R-772]
+      devices/M-0083/00B4-interface-6f/semantics.yaml#blind-key-mode-2: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B5-interface-4f/semantics.yaml#blind-key-3: [native:O-3-4_R-158, native:O-5-4_R-772]
+      devices/M-0083/00B5-interface-4f/semantics.yaml#blind-key-mode: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B5-interface-4f/semantics.yaml#blind-key-mode-2: [native:O-5-1_R-365,
+            native:O-5-1_R-4]
+      devices/M-0083/00B6-interface-2f/semantics.yaml#blind-key-3: [native:O-3-1_R-155, native:O-3-4_R-158,
+        MD-1_M-1_MI-1_O-5-4_R-772]
+      devices/M-0083/00B6-interface-2f/semantics.yaml#blind-key-mode:
+        - MD-1_M-1_MI-1_O-5-1_R-4
+        - MD-1_M-1_MI-1_O-5-1_R-365
+      devices/M-0083/00B6-interface-2f/semantics.yaml#blind-key-mode-2:
+        - MD-1_M-1_MI-1_O-5-1_R-4
+        - MD-1_M-1_MI-1_O-5-1_R-365
+      devices/M-0083/00B7-binary-input-mains-2f/semantics.yaml#blind-key-3: [native:O-3-1_R-155,
+            native:O-3-4_R-158, MD-1_M-1_MI-1_O-5-4_R-772]
+      devices/M-0083/00B7-binary-input-mains-2f/semantics.yaml#blind-key-mode:
+        - MD-1_M-1_MI-1_O-5-1_R-4
+        - MD-1_M-1_MI-1_O-5-1_R-365
+      devices/M-0083/00B7-binary-input-mains-2f/semantics.yaml#blind-key-mode-2:
+        - MD-1_M-1_MI-1_O-5-1_R-4
+        - MD-1_M-1_MI-1_O-5-1_R-365
+      devices/M-0083/00B0-binary-input-32f/semantics.yaml#blind-key-3-preset: [native:O-3-1_R-155]
+      devices/M-0083/00B0-binary-input-32f/semantics.yaml#blind-key-mode-preset: [native:O-5-1_R-4]
+      devices/M-0083/00B0-binary-input-32f/semantics.yaml#blind-key-mode-preset-2: [native:O-5-1_R-365]
+      devices/M-0083/00B1-binary-input-16f/semantics.yaml#blind-key-3-preset: [native:O-3-1_R-155]
+      devices/M-0083/00B1-binary-input-16f/semantics.yaml#blind-key-mode-preset: [native:O-5-1_R-4]
+      devices/M-0083/00B1-binary-input-16f/semantics.yaml#blind-key-mode-preset-2: [native:O-5-1_R-365]
+      devices/M-0083/00B2-binary-input-8f/semantics.yaml#blind-key-3-preset: [native:O-3-1_R-155]
+      devices/M-0083/00B2-binary-input-8f/semantics.yaml#blind-key-mode-preset: [native:O-5-1_R-4]
+      devices/M-0083/00B2-binary-input-8f/semantics.yaml#blind-key-mode-preset-2: [native:O-5-1_R-365]
+      devices/M-0083/00B3-binary-input-4f/semantics.yaml#blind-key-3-preset: [native:O-3-1_R-155]
+      devices/M-0083/00B4-interface-6f/semantics.yaml#blind-key-3-preset: [native:O-3-1_R-155]
+      devices/M-0083/00B4-interface-6f/semantics.yaml#blind-key-mode-preset: [native:O-5-1_R-4]
+      devices/M-0083/00B4-interface-6f/semantics.yaml#blind-key-mode-preset-2: [native:O-5-1_R-365]
+      devices/M-0083/00B5-interface-4f/semantics.yaml#blind-key-3-preset: [native:O-3-1_R-155]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Binary_Input_Universal_Interface.pdf#page=49
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/button-blind-rocker/semantics.yaml:
+      devices/M-0083/00A2-button-blind-smart/semantics.yaml#blind-key-7:
         - O-2_R-19
+      devices/M-0083/00A2-button-blind-smart/semantics.yaml#blind-key-8:
         - O-2_R-23
         - O-2_R-24
         - O-2_R-27
+      devices/M-0083/00A2-button-blind-smart/semantics.yaml#blind-key-2:
         - O-6_R-21
         - O-6_R-28
         - O-6_R-31
@@ -709,7 +784,13 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-1]
     contexts:
-      modules/mdt/button-legacy-key/semantics.yaml:
+      devices/M-0083/0022-button-first/semantics.yaml#blind-key: [O-11_R-10006, O-1_R-10001]
+      devices/M-0083/0026-button-plus-first/semantics.yaml#blind-key: [O-11_R-10006, O-1_R-10001]
+      devices/M-0083/0027-button-plus-first/semantics.yaml#blind-key:
+        - O-1_R-11007
+        - O-6_R-11035
+        - O-1_R-10001
+      devices/M-0083/0020-button-first/semantics.yaml#blind-key-preset:
         - O-11_R-11063
         - O-16_R-11091
         - O-1_R-11007
@@ -718,8 +799,53 @@ equivalences:
         - O-31_R-11175
         - O-36_R-11203
         - O-6_R-11035
-      modules/mdt/button-legacy-rocker/semantics.yaml: [O-11_R-10006, O-1_R-10001, O-21_R-10011,
-            O-31_R-10016]
+      devices/M-0083/0020-button-first/semantics.yaml#blind-key-preset-2:
+        - O-11_R-10006
+        - O-1_R-10001
+        - O-21_R-10011
+        - O-31_R-10016
+      devices/M-0083/0021-button-first/semantics.yaml#blind-key-preset:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-21_R-11119
+        - O-26_R-11147
+        - O-6_R-11035
+      devices/M-0083/0021-button-first/semantics.yaml#blind-key-preset-2: [O-11_R-10006, O-1_R-10001,
+            O-21_R-10011]
+      devices/M-0083/0022-button-first/semantics.yaml#blind-key-preset:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-6_R-11035
+      devices/M-0083/0024-button-plus-first/semantics.yaml#blind-key-preset:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-21_R-11119
+        - O-26_R-11147
+        - O-31_R-11175
+        - O-36_R-11203
+        - O-6_R-11035
+      devices/M-0083/0024-button-plus-first/semantics.yaml#blind-key-preset-2:
+        - O-11_R-10006
+        - O-1_R-10001
+        - O-21_R-10011
+        - O-31_R-10016
+      devices/M-0083/0025-button-plus-first/semantics.yaml#blind-key-preset:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-21_R-11119
+        - O-26_R-11147
+        - O-6_R-11035
+      devices/M-0083/0025-button-plus-first/semantics.yaml#blind-key-preset-2: [O-11_R-10006, O-1_R-10001,
+            O-21_R-10011]
+      devices/M-0083/0026-button-plus-first/semantics.yaml#blind-key-preset:
+        - O-11_R-11063
+        - O-16_R-11091
+        - O-1_R-11007
+        - O-6_R-11035
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_Push_Button.pdf#page=21
@@ -804,17 +930,6 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/button-lite-key-lower-2/semantics.yaml: [O-11_R-374, O-14_R-377]
-      modules/mdt/button-lite-key-lower/semantics.yaml: [O-11_R-374, O-14_R-377, O-31_R-854,
-            O-34_R-857]
-      modules/mdt/button-lite-key-upper-2/semantics.yaml: [O-1_R-198, O-4_R-201]
-      modules/mdt/button-lite-key-upper-3/semantics.yaml: [O-1_R-198, O-4_R-201]
-      modules/mdt/button-lite-key-upper/semantics.yaml: [O-1_R-198, O-21_R-662, O-24_R-665,
-            O-4_R-201]
-      modules/mdt/button-lite-rocker-2/semantics.yaml: [O-1_R-489, O-4_R-491]
-      modules/mdt/button-lite-rocker-3/semantics.yaml: [O-1_R-489, O-4_R-491]
-      modules/mdt/button-lite-rocker-4/semantics.yaml: [O-1_R-489, O-4_R-491]
-      modules/mdt/button-lite-rocker/semantics.yaml: [O-1_R-489, O-21_R-969, O-24_R-971, O-4_R-491]
       devices/M-0083/0090-glass-button-ii-lite-2-temperature/semantics.yaml#blind-key-7:
         - O-1_R-198
         - O-21_R-662
@@ -855,6 +970,141 @@ equivalences:
         - O-14_R-377
         - O-1_R-489
         - O-4_R-491
+      devices/M-0083/0094-button-lite-55/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-31_R-854
+        - O-34_R-857
+        - O-1_R-198
+        - O-4_R-201
+        - O-21_R-662
+        - O-24_R-665
+        - O-24_R-971
+        - O-4_R-491
+      devices/M-0083/0094-button-lite-55/semantics.yaml#blind-key-mode:
+        - O-21_R-969
+        - O-1_R-489
+      devices/M-0083/0094-button-lite-55/semantics.yaml#blind-key-mode-4:
+        - O-21_R-969
+        - O-1_R-489
+      devices/M-0083/0095-button-lite-55/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-31_R-854
+        - O-34_R-857
+        - O-1_R-198
+        - O-4_R-201
+        - O-21_R-662
+        - O-24_R-665
+        - O-4_R-491
+        - O-24_R-971
+      devices/M-0083/0095-button-lite-55/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+        - O-21_R-969
+      devices/M-0083/0095-button-lite-55/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+        - O-21_R-969
+      devices/M-0083/0096-button-lite-55/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-198
+        - O-4_R-201
+        - O-4_R-491
+      devices/M-0083/0096-button-lite-55/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+      devices/M-0083/0096-button-lite-55/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+      devices/M-0083/0097-button-lite-55/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-198
+        - O-4_R-201
+        - O-4_R-491
+      devices/M-0083/0097-button-lite-55/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+      devices/M-0083/0097-button-lite-55/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+      devices/M-0083/009A-button-lite-55/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-31_R-854
+        - O-34_R-857
+        - O-1_R-198
+        - O-4_R-201
+        - O-21_R-662
+        - O-24_R-665
+        - O-4_R-491
+        - O-24_R-971
+      devices/M-0083/009A-button-lite-55/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+        - O-21_R-969
+      devices/M-0083/009A-button-lite-55/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+        - O-21_R-969
+      devices/M-0083/009B-button-lite-55/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-198
+        - O-4_R-201
+        - O-4_R-491
+      devices/M-0083/009B-button-lite-55/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+      devices/M-0083/009B-button-lite-55/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+      devices/M-0083/009C-button-lite-60/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-31_R-854
+        - O-34_R-857
+        - O-1_R-198
+        - O-4_R-201
+        - O-21_R-662
+        - O-24_R-665
+        - O-24_R-971
+        - O-4_R-491
+      devices/M-0083/009C-button-lite-60/semantics.yaml#blind-key-mode:
+        - O-21_R-969
+        - O-1_R-489
+      devices/M-0083/009C-button-lite-60/semantics.yaml#blind-key-mode-4:
+        - O-21_R-969
+        - O-1_R-489
+      devices/M-0083/009D-button-lite-60/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-31_R-854
+        - O-34_R-857
+        - O-1_R-198
+        - O-4_R-201
+        - O-21_R-662
+        - O-24_R-665
+        - O-4_R-491
+        - O-24_R-971
+      devices/M-0083/009D-button-lite-60/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+        - O-21_R-969
+      devices/M-0083/009D-button-lite-60/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+        - O-21_R-969
+      devices/M-0083/009E-button-lite-60/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-198
+        - O-4_R-201
+        - O-4_R-491
+      devices/M-0083/009E-button-lite-60/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+      devices/M-0083/009E-button-lite-60/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
+      devices/M-0083/009F-button-lite-60/semantics.yaml#blind-key-2:
+        - O-11_R-374
+        - O-14_R-377
+        - O-1_R-198
+        - O-4_R-201
+        - O-4_R-491
+      devices/M-0083/009F-button-lite-60/semantics.yaml#blind-key-mode:
+        - O-1_R-489
+      devices/M-0083/009F-button-lite-60/semantics.yaml#blind-key-mode-4:
+        - O-1_R-489
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Glass_Push_Button_II_Lite_55_63_Basic.pdf#page=44
@@ -965,10 +1215,6 @@ equivalences:
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/button-55-key/semantics.yaml: [native:O-2-1_R-151, native:O-2-4_R-154]
-      modules/mdt/button-55-rocker/semantics.yaml: [native:O-2-1_R-90, native:O-2-4_R-92]
-      modules/mdt/button-smart-key/semantics.yaml: [native:O-2-1_R-142, native:O-2-5_R-145]
-      modules/mdt/button-smart-rocker/semantics.yaml: [native:O-2-1_R-100]
       devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#blind-key:
         - O-85_R-214
       devices/M-0083/018A-glass-button-ii-smart/semantics.yaml#blind-key-9:
@@ -1053,12 +1299,84 @@ equivalences:
         - MD-2_M-17_MI-1_O-2-5_R-128
         - MD-2_M-18_MI-1_O-2-1_R-126
         - MD-2_M-18_MI-1_O-2-5_R-128
+      devices/M-0083/0098-button-smart/semantics.yaml#blind-key-2: [native:O-2-5_R-145]
+      devices/M-0083/0098-button-smart/semantics.yaml#blind-key-mode: [native:O-2-1_R-100]
+      devices/M-0083/0098-button-smart/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-100]
+      devices/M-0083/0099-button-smart/semantics.yaml#blind-key-2: [native:O-2-5_R-145]
+      devices/M-0083/0099-button-smart/semantics.yaml#blind-key-mode: [native:O-2-1_R-100]
+      devices/M-0083/0099-button-smart/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-100]
+      devices/M-0083/0220-button-55/semantics.yaml#blind-key-2: [native:O-2-4_R-154]
+      devices/M-0083/0220-button-55/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0220-button-55/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0221-button-55/semantics.yaml#blind-key-2: [native:O-2-4_R-154]
+      devices/M-0083/0221-button-55/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0221-button-55/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0222-button-55/semantics.yaml#blind-key-2: [native:O-2-4_R-154, native:O-2-4_R-92]
+      devices/M-0083/0222-button-55/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0222-button-55/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0223-button-55/semantics.yaml#blind-key-2: [native:O-2-1_R-151, native:O-2-4_R-154,
+            MD-1_M-1_MI-1_O-2-4_R-92]
+      devices/M-0083/0223-button-55/semantics.yaml#blind-key-mode:
+        - MD-1_M-1_MI-1_O-2-1_R-90
+      devices/M-0083/0223-button-55/semantics.yaml#blind-key-mode-4:
+        - MD-1_M-1_MI-1_O-2-1_R-90
+      devices/M-0083/0224-button-55-plus/semantics.yaml#blind-key-2: [native:O-2-4_R-154]
+      devices/M-0083/0224-button-55-plus/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0224-button-55-plus/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0225-button-55-plus/semantics.yaml#blind-key-2: [native:O-2-4_R-154]
+      devices/M-0083/0225-button-55-plus/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0225-button-55-plus/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0226-button-55-plus/semantics.yaml#blind-key-2: [native:O-2-4_R-154,
+            native:O-2-4_R-92]
+      devices/M-0083/0226-button-55-plus/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0226-button-55-plus/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0227-button-55-plus/semantics.yaml#blind-key-2: [native:O-2-1_R-151,
+            native:O-2-4_R-154, MD-1_M-1_MI-1_O-2-4_R-92]
+      devices/M-0083/0227-button-55-plus/semantics.yaml#blind-key-mode:
+        - MD-1_M-1_MI-1_O-2-1_R-90
+      devices/M-0083/0227-button-55-plus/semantics.yaml#blind-key-mode-4:
+        - MD-1_M-1_MI-1_O-2-1_R-90
+      devices/M-0083/0228-button-55-temperature/semantics.yaml#blind-key-2: [native:O-2-4_R-154]
+      devices/M-0083/0228-button-55-temperature/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0228-button-55-temperature/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/0229-button-55-temperature/semantics.yaml#blind-key-2: [native:O-2-4_R-154]
+      devices/M-0083/0229-button-55-temperature/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/0229-button-55-temperature/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/022A-button-55-temperature/semantics.yaml#blind-key-2: [native:O-2-4_R-154,
+            native:O-2-4_R-92]
+      devices/M-0083/022A-button-55-temperature/semantics.yaml#blind-key-mode: [native:O-2-1_R-90]
+      devices/M-0083/022A-button-55-temperature/semantics.yaml#blind-key-mode-4: [native:O-2-1_R-90]
+      devices/M-0083/022B-button-55-temperature/semantics.yaml#blind-key-2: [native:O-2-1_R-151,
+            native:O-2-4_R-154, MD-1_M-1_MI-1_O-2-4_R-92]
+      devices/M-0083/022B-button-55-temperature/semantics.yaml#blind-key-mode:
+        - MD-1_M-1_MI-1_O-2-1_R-90
+      devices/M-0083/022B-button-55-temperature/semantics.yaml#blind-key-mode-4:
+        - MD-1_M-1_MI-1_O-2-1_R-90
+      devices/M-0083/0098-button-smart/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-142]
+      devices/M-0083/0099-button-smart/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-142]
+      devices/M-0083/0220-button-55/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0220-button-55/semantics.yaml#blind-key-2-preset-2: [native:O-2-4_R-92]
+      devices/M-0083/0221-button-55/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0221-button-55/semantics.yaml#blind-key-2-preset-2: [native:O-2-4_R-92]
+      devices/M-0083/0222-button-55/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0224-button-55-plus/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0224-button-55-plus/semantics.yaml#blind-key-2-preset-2: [native:O-2-4_R-92]
+      devices/M-0083/0225-button-55-plus/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0225-button-55-plus/semantics.yaml#blind-key-2-preset-2: [native:O-2-4_R-92]
+      devices/M-0083/0226-button-55-plus/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0228-button-55-temperature/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0228-button-55-temperature/semantics.yaml#blind-key-2-preset-2: [native:O-2-4_R-92]
+      devices/M-0083/0229-button-55-temperature/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
+      devices/M-0083/0229-button-55-temperature/semantics.yaml#blind-key-2-preset-2: [native:O-2-4_R-92]
+      devices/M-0083/022A-button-55-temperature/semantics.yaml#blind-key-2-preset: [native:O-2-1_R-151]
     rationale: The selected one-bit blind ref stops motion or makes a short slat adjustment.
     source: https://www.mdt.de/download/MDT_TM_Glass_Push_Button_Smart.pdf#page=10
   - role: DR-6
     dpts: [DPST-1-9]
     contexts:
-      modules/mdt/time-switch-flat/semantics.yaml:
+      devices/M-0083/0055-time-switch/semantics.yaml#blind-key-preset:
+        - O-4_R-281
+        - O-7_R-597
         - O-10_R-610
         - O-13_R-45
         - O-16_R-63
@@ -1073,12 +1391,10 @@ equivalences:
         - O-43_R-241
         - O-46_R-260
         - O-49_R-284
-        - O-4_R-281
         - O-52_R-400
         - O-55_R-627
         - O-58_R-645
         - O-61_R-663
-        - O-7_R-597
     rationale: The configured shutter schedule provides a separate stop or slat-adjustment ref.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/Archiv/MDT_TM_Time_Switch_01.pdf#page=10
@@ -1101,7 +1417,9 @@ equivalences:
   - role: XDR-RawButton
     dpts: [DPST-1-11]
     contexts:
-      modules/mdt/button-blind-key/semantics.yaml: [O-15_R-61, O-20_R-88]
+      devices/M-0083/00A2-button-blind-smart/semantics.yaml#raw-button-input-mode-3:
+        - O-15_R-61
+        - O-20_R-88
     rationale: The press and release settings use one and zero on this dedicated state ref.
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_01_Blind_Push_Button_Smart_55.pdf#page=42

@@ -5,17 +5,289 @@ variant: interface-2f
 versions:
   - "32"
 includes:
-  - module: mdt/binary-input-contact-module-2
+  - module: mdt/binary-input
+    alias: mdt/switch-key-4
+    blocks: [switch-key-4]
+    instances: "1..53"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-1, MD-2_M-2_MI-1_O-3-0_R-6, MD-2_M-2_MI-1_O-3-0_R-14,
+            MD-2_M-2_MI-1_O-3-0_R-63, MD-2_M-2_MI-1_O-3-0_R-73, MD-2_M-2_MI-1_O-3-0_R-128,
+            MD-2_M-2_MI-1_O-3-0_R-129, MD-2_M-2_MI-1_O-3-1_R-83, MD-2_M-2_MI-1_O-3-2_R-2,
+            MD-2_M-2_MI-1_O-3-2_R-4, MD-2_M-2_MI-1_O-3-2_R-8, MD-2_M-2_MI-1_O-3-2_R-24,
+            MD-2_M-2_MI-1_O-3-2_R-44, MD-2_M-2_MI-1_O-3-2_R-93, MD-2_M-2_MI-1_O-3-2_R-140,
+            MD-2_M-2_MI-1_O-3-2_R-141, MD-2_M-2_MI-1_O-3-3_R-103, MD-2_M-2_MI-1_O-3-4_R-3,
+            MD-2_M-2_MI-1_O-3-4_R-34, MD-2_M-2_MI-1_O-3-4_R-192, MD-2_M-3_MI-1_O-3-0_R-1,
+            MD-2_M-3_MI-1_O-3-0_R-6, MD-2_M-3_MI-1_O-3-0_R-14, MD-2_M-3_MI-1_O-3-0_R-63,
+            MD-2_M-3_MI-1_O-3-0_R-73, MD-2_M-3_MI-1_O-3-0_R-128, MD-2_M-3_MI-1_O-3-0_R-129,
+            MD-2_M-3_MI-1_O-3-1_R-83, MD-2_M-3_MI-1_O-3-2_R-2, MD-2_M-3_MI-1_O-3-2_R-4,
+            MD-2_M-3_MI-1_O-3-2_R-8, MD-2_M-3_MI-1_O-3-2_R-24, MD-2_M-3_MI-1_O-3-2_R-44,
+            MD-2_M-3_MI-1_O-3-2_R-93, MD-2_M-3_MI-1_O-3-2_R-140, MD-2_M-3_MI-1_O-3-2_R-141,
+            MD-2_M-3_MI-1_O-3-3_R-103, MD-2_M-3_MI-1_O-3-4_R-3, MD-2_M-3_MI-1_O-3-4_R-34,
+            MD-2_M-3_MI-1_O-3-4_R-192, MD-1_M-1_MI-1_O-5-0_R-71, MD-1_M-1_MI-1_O-5-0_R-92,
+            MD-1_M-1_MI-1_O-5-0_R-93, MD-1_M-1_MI-1_O-5-0_R-301, MD-1_M-1_MI-1_O-5-2_R-1,
+            MD-1_M-1_MI-1_O-5-2_R-481, MD-1_M-1_MI-1_O-5-2_R-492, MD-1_M-1_MI-1_O-5-2_R-502,
+            MD-1_M-1_MI-1_O-5-2_R-503, MD-1_M-1_MI-1_O-5-2_R-504, MD-1_M-1_MI-1_O-5-2_R-658,
+            MD-1_M-1_MI-1_O-5-4_R-762, MD-1_M-1_MI-1_O-5-4_R-812]
+  - module: mdt/binary-input
+    alias: mdt/raw-button-input-mode-2
+    blocks: [raw-button-input-mode-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_P-24_R-2, MD-2_M-2_MI-1_P-24_R-2, MD-2_M-2_MI-1_P-24_R-2,
+            MD-2_M-3_MI-1_P-24_R-2, MD-2_M-3_MI-1_P-24_R-2, MD-2_M-3_MI-1_P-24_R-2]
+      mode-2: [MD-2_M-2_MI-1_P-22_R-4, MD-2_M-2_MI-1_P-22_R-4, MD-2_M-2_MI-1_P-22_R-4,
+            MD-2_M-3_MI-1_P-22_R-4, MD-2_M-3_MI-1_P-22_R-4, MD-2_M-3_MI-1_P-22_R-4]
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-11, MD-2_M-2_MI-1_O-3-2_R-12, MD-2_M-2_MI-1_O-3-2_R-13,
+            MD-2_M-3_MI-1_O-3-0_R-11, MD-2_M-3_MI-1_O-3-2_R-12, MD-2_M-3_MI-1_O-3-2_R-13]
+  - module: mdt/binary-input
+    alias: mdt/raw-button-input-mode-3
+    blocks: [raw-button-input-mode-3]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_P-24_R-2, MD-2_M-2_MI-1_P-24_R-2, MD-2_M-2_MI-1_P-24_R-2,
+            MD-2_M-3_MI-1_P-24_R-2, MD-2_M-3_MI-1_P-24_R-2, MD-2_M-3_MI-1_P-24_R-2]
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-11, MD-2_M-2_MI-1_O-3-2_R-12, MD-2_M-2_MI-1_O-3-2_R-13,
+            MD-2_M-3_MI-1_O-3-0_R-11, MD-2_M-3_MI-1_O-3-2_R-12, MD-2_M-3_MI-1_O-3-2_R-13]
+  - module: mdt/binary-input
+    alias: mdt/blind-key-3
+    blocks: [blind-key-3]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-154, MD-2_M-2_MI-1_O-3-3_R-157, MD-2_M-3_MI-1_O-3-0_R-154,
+            MD-2_M-3_MI-1_O-3-3_R-157, MD-1_M-1_MI-1_O-5-3_R-706]
+      object-2: [MD-2_M-2_MI-1_O-3-1_R-155, MD-2_M-2_MI-1_O-3-4_R-158, MD-2_M-3_MI-1_O-3-1_R-155,
+            MD-2_M-3_MI-1_O-3-4_R-158, MD-1_M-1_MI-1_O-5-4_R-772]
+  - module: mdt/binary-input
+    alias: mdt/dim-key-3
+    blocks: [dim-key-3]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-159, MD-2_M-3_MI-1_O-3-0_R-159, MD-1_M-1_MI-1_O-5-0_R-105]
+      object-2: [MD-2_M-2_MI-1_O-3-1_R-160, MD-2_M-3_MI-1_O-3-1_R-160, MD-1_M-1_MI-1_O-5-1_R-366]
+  - module: mdt/binary-input
+    alias: mdt/pulse-electricity-meter
+    blocks: [pulse-electricity-meter]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-164, MD-2_M-2_MI-1_O-3-0_R-164, MD-2_M-2_MI-1_O-3-0_R-165,
+            MD-2_M-2_MI-1_O-3-0_R-165, MD-2_M-3_MI-1_O-3-0_R-164, MD-2_M-3_MI-1_O-3-0_R-164,
+            MD-2_M-3_MI-1_O-3-0_R-165, MD-2_M-3_MI-1_O-3-0_R-165]
+      object-2: [MD-2_M-2_MI-1_O-3-1_R-166, MD-2_M-2_MI-1_O-3-1_R-167, MD-2_M-2_MI-1_O-3-1_R-166,
+            MD-2_M-2_MI-1_O-3-1_R-167, MD-2_M-3_MI-1_O-3-1_R-166, MD-2_M-3_MI-1_O-3-1_R-167,
+            MD-2_M-3_MI-1_O-3-1_R-166, MD-2_M-3_MI-1_O-3-1_R-167]
+  - module: mdt/binary-input
+    alias: mdt/switch-output-2
+    blocks: [switch-output-2]
     instances: "1..2"
-    addressing: module_def
-    module_def: $slot
+    addressing: name_template
     instance_bindings:
-      switch-mode: P-5_R-8
-      slot: [MD-2_M-2_MI-1, MD-2_M-3_MI-1]
-  - module: mdt/binary-input-paired-module
-    instances: "1..1"
-    addressing: module_def
-    module_def: $slot
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-191, MD-2_M-3_MI-1_O-3-0_R-191]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-5
+    blocks: [switch-key-5]
+    instances: "1..10"
+    addressing: name_template
     instance_bindings:
-      blind-mode: P-5_R-8
-      slot: MD-1_M-1_MI-1
+      object-1: [MD-2_M-2_MI-1_O-3-1_R-7, MD-2_M-2_MI-1_O-3-1_R-130, MD-2_M-2_MI-1_O-3-2_R-161,
+            MD-2_M-2_MI-1_O-3-3_R-142, MD-2_M-3_MI-1_O-3-1_R-7, MD-2_M-3_MI-1_O-3-1_R-130,
+            MD-2_M-3_MI-1_O-3-2_R-161, MD-2_M-3_MI-1_O-3-3_R-142, MD-1_M-1_MI-1_O-5-1_R-363,
+            MD-1_M-1_MI-1_O-5-3_R-705]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode
+    blocks: [switch-key-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_P-22_R-4, MD-2_M-3_MI-1_P-22_R-4]
+      mode-2: [MD-2_M-2_MI-1_P-4_R-25, MD-2_M-3_MI-1_P-4_R-25]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-9, MD-2_M-3_MI-1_O-3-2_R-9]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-2
+    blocks: [switch-key-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_P-22_R-4, MD-2_M-3_MI-1_P-22_R-4]
+      mode-2: [MD-2_M-2_MI-1_P-30_R-39, MD-2_M-3_MI-1_P-30_R-39]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-9, MD-2_M-3_MI-1_O-3-2_R-9]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-3
+    blocks: [switch-key-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_UP-44_R-329, MD-2_M-3_MI-1_UP-44_R-329]
+      mode-2: [MD-2_M-2_MI-1_P-7_R-328, MD-2_M-3_MI-1_P-7_R-328]
+      mode-3: [MD-2_M-2_MI-1_UP-89_R-379, MD-2_M-3_MI-1_UP-89_R-379]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-127, MD-2_M-3_MI-1_O-3-2_R-127]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-4
+    blocks: [switch-key-mode-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_UP-44_R-329, MD-2_M-3_MI-1_UP-44_R-329]
+      mode-2: [MD-2_M-2_MI-1_P-7_R-328, MD-2_M-3_MI-1_P-7_R-328]
+      mode-3: [MD-2_M-2_MI-1_UP-90_R-380, MD-2_M-3_MI-1_UP-90_R-380]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-127, MD-2_M-3_MI-1_O-3-2_R-127]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-5
+    blocks: [switch-key-mode-5]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_UP-44_R-329, MD-2_M-3_MI-1_UP-44_R-329]
+      mode-2: [MD-2_M-2_MI-1_P-7_R-328, MD-2_M-3_MI-1_P-7_R-328]
+      mode-3: [MD-2_M-2_MI-1_UP-91_R-381, MD-2_M-3_MI-1_UP-91_R-381]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-127, MD-2_M-3_MI-1_O-3-2_R-127]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-6
+    blocks: [switch-key-mode-6]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_UP-44_R-329, MD-2_M-3_MI-1_UP-44_R-329]
+      mode-2: [MD-2_M-2_MI-1_P-7_R-328, MD-2_M-3_MI-1_P-7_R-328]
+      mode-3: [MD-2_M-2_MI-1_UP-92_R-382, MD-2_M-3_MI-1_UP-92_R-382]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-127, MD-2_M-3_MI-1_O-3-2_R-127]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-7
+    blocks: [switch-key-mode-7]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_UP-44_R-329, MD-2_M-3_MI-1_UP-44_R-329]
+      mode-2: [MD-2_M-2_MI-1_P-7_R-328, MD-2_M-3_MI-1_P-7_R-328]
+      mode-3: [MD-2_M-2_MI-1_UP-93_R-383, MD-2_M-3_MI-1_UP-93_R-383]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-127, MD-2_M-3_MI-1_O-3-2_R-127]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-mode-8
+    blocks: [switch-key-mode-8]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-2_M-2_MI-1_UP-44_R-329, MD-2_M-3_MI-1_UP-44_R-329]
+      mode-2: [MD-2_M-2_MI-1_P-7_R-328, MD-2_M-3_MI-1_P-7_R-328]
+      mode-3: [MD-2_M-2_MI-1_UP-92_R-384, MD-2_M-3_MI-1_UP-92_R-384]
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-127, MD-2_M-3_MI-1_O-3-2_R-127]
+  - module: mdt/binary-input
+    alias: mdt/blind-key-mode
+    blocks: [blind-key-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: MD-1_M-1_MI-1_P-40_R-450
+      object-1: [MD-1_M-1_MI-1_O-5-0_R-3, MD-1_M-1_MI-1_O-5-0_R-104]
+      object-2: [MD-1_M-1_MI-1_O-5-1_R-4, MD-1_M-1_MI-1_O-5-1_R-365]
+  - module: mdt/binary-input
+    alias: mdt/blind-key-mode-2
+    blocks: [blind-key-mode-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: MD-1_M-1_MI-1_P-40_R-450
+      object-1: [MD-1_M-1_MI-1_O-5-0_R-3, MD-1_M-1_MI-1_O-5-0_R-104]
+      object-2: [MD-1_M-1_MI-1_O-5-1_R-4, MD-1_M-1_MI-1_O-5-1_R-365]
+  - module: mdt/binary-input
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..68"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-144, MD-2_M-2_MI-1_O-3-2_R-145, MD-2_M-2_MI-1_O-3-2_R-95,
+            MD-2_M-2_MI-1_O-3-2_R-96, MD-2_M-2_MI-1_O-3-2_R-26, MD-2_M-2_MI-1_O-3-2_R-27,
+            MD-2_M-2_MI-1_O-3-2_R-46, MD-2_M-2_MI-1_O-3-2_R-47, MD-2_M-2_MI-1_O-3-4_R-36,
+            MD-2_M-2_MI-1_O-3-4_R-37, MD-2_M-2_MI-1_O-3-1_R-85, MD-2_M-2_MI-1_O-3-1_R-86,
+            MD-2_M-2_MI-1_O-3-3_R-105, MD-2_M-2_MI-1_O-3-3_R-106, MD-2_M-2_MI-1_O-3-0_R-16,
+            MD-2_M-2_MI-1_O-3-0_R-17, MD-2_M-2_MI-1_O-3-0_R-55, MD-2_M-2_MI-1_O-3-0_R-56,
+            MD-2_M-2_MI-1_O-3-0_R-65, MD-2_M-2_MI-1_O-3-0_R-66, MD-2_M-2_MI-1_O-3-0_R-75,
+            MD-2_M-2_MI-1_O-3-0_R-76, MD-2_M-2_MI-1_O-3-0_R-114, MD-2_M-2_MI-1_O-3-0_R-116,
+            MD-2_M-2_MI-1_O-3-0_R-132, MD-2_M-2_MI-1_O-3-0_R-133, MD-2_M-3_MI-1_O-3-2_R-144,
+            MD-2_M-3_MI-1_O-3-2_R-145, MD-2_M-3_MI-1_O-3-2_R-95, MD-2_M-3_MI-1_O-3-2_R-96,
+            MD-2_M-3_MI-1_O-3-2_R-26, MD-2_M-3_MI-1_O-3-2_R-27, MD-2_M-3_MI-1_O-3-2_R-46,
+            MD-2_M-3_MI-1_O-3-2_R-47, MD-2_M-3_MI-1_O-3-4_R-36, MD-2_M-3_MI-1_O-3-4_R-37,
+            MD-2_M-3_MI-1_O-3-1_R-85, MD-2_M-3_MI-1_O-3-1_R-86, MD-2_M-3_MI-1_O-3-3_R-105,
+            MD-2_M-3_MI-1_O-3-3_R-106, MD-2_M-3_MI-1_O-3-0_R-16, MD-2_M-3_MI-1_O-3-0_R-17,
+            MD-2_M-3_MI-1_O-3-0_R-55, MD-2_M-3_MI-1_O-3-0_R-56, MD-2_M-3_MI-1_O-3-0_R-65,
+            MD-2_M-3_MI-1_O-3-0_R-66, MD-2_M-3_MI-1_O-3-0_R-75, MD-2_M-3_MI-1_O-3-0_R-76,
+            MD-2_M-3_MI-1_O-3-0_R-114, MD-2_M-3_MI-1_O-3-0_R-116, MD-2_M-3_MI-1_O-3-0_R-132,
+            MD-2_M-3_MI-1_O-3-0_R-133, MD-1_M-1_MI-1_O-5-0_R-73, MD-1_M-1_MI-1_O-5-0_R-74,
+            MD-1_M-1_MI-1_O-5-0_R-82, MD-1_M-1_MI-1_O-5-0_R-83, MD-1_M-1_MI-1_O-5-0_R-90,
+            MD-1_M-1_MI-1_O-5-0_R-91, MD-1_M-1_MI-1_O-5-0_R-95, MD-1_M-1_MI-1_O-5-0_R-96,
+            MD-1_M-1_MI-1_O-5-2_R-483, MD-1_M-1_MI-1_O-5-2_R-484, MD-1_M-1_MI-1_O-5-2_R-494,
+            MD-1_M-1_MI-1_O-5-2_R-495, MD-1_M-1_MI-1_O-5-2_R-506, MD-1_M-1_MI-1_O-5-2_R-507,
+            MD-1_M-1_MI-1_O-5-4_R-764, MD-1_M-1_MI-1_O-5-4_R-765]
+  - module: mdt/binary-input
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..37"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-146, MD-2_M-2_MI-1_O-3-2_R-97, MD-2_M-2_MI-1_O-3-2_R-152,
+            MD-2_M-2_MI-1_O-3-2_R-153, MD-2_M-2_MI-1_O-3-2_R-28, MD-2_M-2_MI-1_O-3-2_R-48,
+            MD-2_M-2_MI-1_O-3-4_R-38, MD-2_M-2_MI-1_O-3-1_R-87, MD-2_M-2_MI-1_O-3-3_R-107,
+            MD-2_M-2_MI-1_O-3-0_R-18, MD-2_M-2_MI-1_O-3-0_R-57, MD-2_M-2_MI-1_O-3-0_R-67,
+            MD-2_M-2_MI-1_O-3-0_R-77, MD-2_M-2_MI-1_O-3-0_R-118, MD-2_M-2_MI-1_O-3-0_R-134,
+            MD-2_M-3_MI-1_O-3-2_R-146, MD-2_M-3_MI-1_O-3-2_R-97, MD-2_M-3_MI-1_O-3-2_R-152,
+            MD-2_M-3_MI-1_O-3-2_R-153, MD-2_M-3_MI-1_O-3-2_R-28, MD-2_M-3_MI-1_O-3-2_R-48,
+            MD-2_M-3_MI-1_O-3-4_R-38, MD-2_M-3_MI-1_O-3-1_R-87, MD-2_M-3_MI-1_O-3-3_R-107,
+            MD-2_M-3_MI-1_O-3-0_R-18, MD-2_M-3_MI-1_O-3-0_R-57, MD-2_M-3_MI-1_O-3-0_R-67,
+            MD-2_M-3_MI-1_O-3-0_R-77, MD-2_M-3_MI-1_O-3-0_R-118, MD-2_M-3_MI-1_O-3-0_R-134,
+            MD-1_M-1_MI-1_O-5-0_R-75, MD-1_M-1_MI-1_O-5-0_R-84, MD-1_M-1_MI-1_O-5-0_R-97,
+            MD-1_M-1_MI-1_O-5-2_R-485, MD-1_M-1_MI-1_O-5-2_R-496, MD-1_M-1_MI-1_O-5-2_R-508,
+            MD-1_M-1_MI-1_O-5-4_R-766]
+  - module: mdt/binary-input
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [MD-2_M-2_MI-1_O-3-5_R-187, MD-2_M-3_MI-1_O-3-5_R-187, MD-1_M-1_MI-1_O-5-5_R-825]
+  - module: mdt/binary-input
+    alias: mdt/pulse-counter-2
+    blocks: [pulse-counter-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-177, MD-2_M-3_MI-1_O-3-0_R-177]
+  - module: mdt/binary-input
+    alias: mdt/pulse-counter
+    blocks: [pulse-counter]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [MD-2_M-2_MI-1_O-3-2_R-162, MD-2_M-3_MI-1_O-3-2_R-162]
+  - module: mdt/binary-input
+    alias: mdt/status-indicator
+    blocks: [status-indicator]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: [MD-2_M-2_MI-1_O-3-0_R-191, MD-2_M-3_MI-1_O-3-0_R-191]
+family: binary-input
+derived_activation: true
+coverage:
+  "32":
+    contact-state: covered
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    pulse-counter: covered
+    metering: covered
+    status-led: covered
+    lock: covered
+    forced-operation: not_present

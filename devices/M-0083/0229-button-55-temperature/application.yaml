@@ -6,55 +6,934 @@ versions:
   - "20"
   - "21"
 includes:
-  - module: mdt/button-55-key
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3-preset-1
+    blocks: [switch-key-3-preset]
     instances: "1..6"
     addressing: module_def
     module_def: $slot
     instance_bindings:
-      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1, MD-2_M-8_MI-1]
-      layout: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
-  - module: mdt/button-55-rocker
+      object-1: O-2-0_R-1
+      preset-set-1: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
+      preset-set-2: [MD-2_M-3_MI-1_P-2_R-2, MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
+            MD-2_M-6_MI-1_P-2_R-2, MD-2_M-7_MI-1_P-2_R-2, MD-2_M-8_MI-1_P-2_R-2]
+      preset-set-3: [MD-2_M-3_MI-1_P-4_R-4, MD-2_M-4_MI-1_P-4_R-4, MD-2_M-5_MI-1_P-4_R-4,
+            MD-2_M-6_MI-1_P-4_R-4, MD-2_M-7_MI-1_P-4_R-4, MD-2_M-8_MI-1_P-4_R-4]
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1,
+            MD-2_M-8_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3-preset-2
+    blocks: [switch-key-3-preset-2]
     instances: "1..3"
     addressing: module_def
     module_def: $slot
     instance_bindings:
+      object-1: O-2-0_R-1
+      preset-set-1: [P-8_R-16, P-9_R-21, P-5_R-26]
+      preset-set-2: [MD-1_M-1_MI-1_P-2_R-2, MD-1_M-2_MI-1_P-2_R-2, MD-1_M-9_MI-1_P-2_R-2]
       slot: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1]
-      layout: [P-8_R-16, P-9_R-21, P-5_R-26]
-  - module: mdt/button-auxiliary
-    instances: "1..4"
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
+    instances: "1..84"
     addressing: name_template
     instance_bindings:
-      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
-      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
-      channel: CH-3
-      scene: [O-62_R-1121, O-65_R-1129, O-68_R-1137, O-71_R-1145]
-      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
-      scene-2: [O-62_R-1125, O-65_R-1133, O-68_R-1141, O-71_R-1149]
-  - module: mdt/button-auxiliary-2
-    instances: "1..4"
+      object-1: [MD-2_M-3_MI-1_O-2-0_R-123, MD-2_M-3_MI-1_O-2-0_R-124, MD-2_M-3_MI-1_O-2-2_R-2,
+            MD-2_M-3_MI-1_O-2-2_R-6, MD-2_M-3_MI-1_O-2-0_R-9, MD-2_M-3_MI-1_O-2-4_R-3,
+            MD-2_M-3_MI-1_O-2-4_R-7, MD-2_M-3_MI-1_O-2-2_R-39, MD-2_M-3_MI-1_O-2-2_R-19,
+            MD-2_M-3_MI-1_O-2-4_R-29, MD-2_M-4_MI-1_O-2-0_R-123, MD-2_M-4_MI-1_O-2-0_R-124,
+            MD-2_M-4_MI-1_O-2-2_R-2, MD-2_M-4_MI-1_O-2-2_R-6, MD-2_M-4_MI-1_O-2-0_R-9,
+            MD-2_M-4_MI-1_O-2-4_R-3, MD-2_M-4_MI-1_O-2-4_R-7, MD-2_M-4_MI-1_O-2-2_R-39,
+            MD-2_M-4_MI-1_O-2-2_R-19, MD-2_M-4_MI-1_O-2-4_R-29, MD-2_M-5_MI-1_O-2-0_R-123,
+            MD-2_M-5_MI-1_O-2-0_R-124, MD-2_M-5_MI-1_O-2-2_R-2, MD-2_M-5_MI-1_O-2-2_R-6,
+            MD-2_M-5_MI-1_O-2-0_R-9, MD-2_M-5_MI-1_O-2-4_R-3, MD-2_M-5_MI-1_O-2-4_R-7,
+            MD-2_M-5_MI-1_O-2-2_R-39, MD-2_M-5_MI-1_O-2-2_R-19, MD-2_M-5_MI-1_O-2-4_R-29,
+            MD-2_M-6_MI-1_O-2-0_R-123, MD-2_M-6_MI-1_O-2-0_R-124, MD-2_M-6_MI-1_O-2-2_R-2,
+            MD-2_M-6_MI-1_O-2-2_R-6, MD-2_M-6_MI-1_O-2-0_R-9, MD-2_M-6_MI-1_O-2-4_R-3,
+            MD-2_M-6_MI-1_O-2-4_R-7, MD-2_M-6_MI-1_O-2-2_R-39, MD-2_M-6_MI-1_O-2-2_R-19,
+            MD-2_M-6_MI-1_O-2-4_R-29, MD-2_M-7_MI-1_O-2-0_R-123, MD-2_M-7_MI-1_O-2-0_R-124,
+            MD-2_M-7_MI-1_O-2-2_R-2, MD-2_M-7_MI-1_O-2-2_R-6, MD-2_M-7_MI-1_O-2-0_R-9,
+            MD-2_M-7_MI-1_O-2-4_R-3, MD-2_M-7_MI-1_O-2-4_R-7, MD-2_M-7_MI-1_O-2-2_R-39,
+            MD-2_M-7_MI-1_O-2-2_R-19, MD-2_M-7_MI-1_O-2-4_R-29, MD-2_M-8_MI-1_O-2-0_R-123,
+            MD-2_M-8_MI-1_O-2-0_R-124, MD-2_M-8_MI-1_O-2-2_R-2, MD-2_M-8_MI-1_O-2-2_R-6,
+            MD-2_M-8_MI-1_O-2-0_R-9, MD-2_M-8_MI-1_O-2-4_R-3, MD-2_M-8_MI-1_O-2-4_R-7,
+            MD-2_M-8_MI-1_O-2-2_R-39, MD-2_M-8_MI-1_O-2-2_R-19, MD-2_M-8_MI-1_O-2-4_R-29,
+            MD-1_M-1_MI-1_O-2-2_R-2, MD-1_M-1_MI-1_O-2-0_R-63, MD-1_M-1_MI-1_O-2-2_R-75,
+            MD-1_M-1_MI-1_O-2-4_R-3, MD-1_M-1_MI-1_O-2-0_R-4, MD-1_M-1_MI-1_O-2-2_R-34,
+            MD-1_M-1_MI-1_O-2-2_R-14, MD-1_M-1_MI-1_O-2-4_R-24, MD-1_M-2_MI-1_O-2-2_R-2,
+            MD-1_M-2_MI-1_O-2-0_R-63, MD-1_M-2_MI-1_O-2-2_R-75, MD-1_M-2_MI-1_O-2-4_R-3,
+            MD-1_M-2_MI-1_O-2-0_R-4, MD-1_M-2_MI-1_O-2-2_R-34, MD-1_M-2_MI-1_O-2-2_R-14,
+            MD-1_M-2_MI-1_O-2-4_R-24, MD-1_M-9_MI-1_O-2-2_R-2, MD-1_M-9_MI-1_O-2-0_R-63,
+            MD-1_M-9_MI-1_O-2-2_R-75, MD-1_M-9_MI-1_O-2-4_R-3, MD-1_M-9_MI-1_O-2-0_R-4,
+            MD-1_M-9_MI-1_O-2-2_R-34, MD-1_M-9_MI-1_O-2-2_R-14, MD-1_M-9_MI-1_O-2-4_R-24]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5-slots-1
+    blocks: &id001 [switch-key-5]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      object-1: O-2-0_R-4
+      object-2: O-2-1_R-5
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5-slots-2
+    blocks: *id001
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      object-1: O-2-0_R-125
+      object-2: O-2-1_R-126
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5-slots-3
+    blocks: *id001
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      object-1: O-2-2_R-137
+      object-2: O-2-3_R-138
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5
+    blocks: *id001
+    instances: "1..6"
     addressing: name_template
     instance_bindings:
-      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
-      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
-      channel: CH-3
-      value: [O-62_R-1122, O-65_R-1130, O-68_R-1138, O-71_R-1146]
-      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
-      value-2: [O-62_R-1126, O-65_R-1134, O-68_R-1142, O-71_R-1150]
-  - module: mdt/button-auxiliary-3
-    instances: "1..4"
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-64, MD-1_M-1_MI-1_O-2-2_R-76, MD-1_M-2_MI-1_O-2-0_R-64,
+            MD-1_M-2_MI-1_O-2-2_R-76, MD-1_M-9_MI-1_O-2-0_R-64, MD-1_M-9_MI-1_O-2-2_R-76]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-65, MD-1_M-1_MI-1_O-2-3_R-77, MD-1_M-2_MI-1_O-2-1_R-65,
+            MD-1_M-2_MI-1_O-2-3_R-77, MD-1_M-9_MI-1_O-2-1_R-65, MD-1_M-9_MI-1_O-2-3_R-77]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-slots-1
+    blocks: [switch-key-mode]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_P-86_R-346
+      object-1: O-2-2_R-136
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-2-slots-1
+    blocks: [switch-key-mode-2]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_P-86_R-346
+      object-1: O-2-2_R-136
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-3-slots-1
+    blocks: [switch-key-mode-3]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_UP-71_R-256
+      mode-2: MD-2_M-{n}_MI-1_P-46_R-255
+      mode-3: MD-2_M-{n}_MI-1_UP-74_R-307
+      object-1: O-2-2_R-122
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-4-slots-1
+    blocks: [switch-key-mode-4]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_UP-71_R-256
+      mode-2: MD-2_M-{n}_MI-1_P-46_R-255
+      mode-3: MD-2_M-{n}_MI-1_UP-75_R-308
+      object-1: O-2-2_R-122
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-10-slots-1
+    blocks: [switch-key-mode-10]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_UP-71_R-256
+      mode-2: MD-2_M-{n}_MI-1_P-46_R-255
+      mode-3: MD-2_M-{n}_MI-1_UP-76_R-309
+      object-1: O-2-2_R-122
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-7-slots-1
+    blocks: [switch-key-mode-7]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_UP-71_R-256
+      mode-2: MD-2_M-{n}_MI-1_P-46_R-255
+      mode-3: MD-2_M-{n}_MI-1_UP-77_R-310
+      object-1: O-2-2_R-122
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-8-slots-1
+    blocks: [switch-key-mode-8]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_UP-71_R-256
+      mode-2: MD-2_M-{n}_MI-1_P-46_R-255
+      mode-3: MD-2_M-{n}_MI-1_UP-78_R-311
+      object-1: O-2-2_R-122
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-9-slots-1
+    blocks: [switch-key-mode-9]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      mode-1: MD-2_M-{n}_MI-1_UP-71_R-256
+      mode-2: MD-2_M-{n}_MI-1_P-46_R-255
+      mode-3: MD-2_M-{n}_MI-1_UP-79_R-312
+      object-1: O-2-2_R-122
+  - module: mdt/wired-push-button
+    alias: mdt/dim-key-3-preset-1
+    blocks: [dim-key-3-preset]
+    instances: "1..6"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-155
+      object-2: O-2-2_R-157
+      object-3: O-2-1_R-156
+      preset-set-1: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
+      preset-set-2: [MD-2_M-3_MI-1_P-2_R-2, MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
+            MD-2_M-6_MI-1_P-2_R-2, MD-2_M-7_MI-1_P-2_R-2, MD-2_M-8_MI-1_P-2_R-2]
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1,
+            MD-2_M-8_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2-preset-1
+    blocks: [blind-key-2-preset]
+    instances: "1..6"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-150
+      object-2: O-2-1_R-151
+      preset-set-1: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
+      preset-set-2: [MD-2_M-3_MI-1_P-2_R-2, MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
+            MD-2_M-6_MI-1_P-2_R-2, MD-2_M-7_MI-1_P-2_R-2, MD-2_M-8_MI-1_P-2_R-2]
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1,
+            MD-2_M-8_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2-preset-2
+    blocks: [blind-key-2-preset-2]
+    instances: "1..3"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-3_R-91
+      object-2: O-2-4_R-92
+      preset-set-1: [P-8_R-16, P-9_R-21, P-5_R-26]
+      preset-set-2: [MD-1_M-1_MI-1_P-2_R-2, MD-1_M-2_MI-1_P-2_R-2, MD-1_M-9_MI-1_P-2_R-2]
+      preset-set-3: [MD-1_M-1_MI-1_P-108_R-392, MD-1_M-2_MI-1_P-108_R-392, MD-1_M-9_MI-1_P-108_R-392]
+      slot: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2-slots-3
+    blocks: [blind-key-2]
+    instances: "3..8"
+    addressing: module_def
+    module_def: MD-2_M-{n}_MI-1
+    instance_bindings:
+      object-1: O-2-3_R-153
+      object-2: O-2-4_R-154
+  - module: mdt/wired-push-button
+    alias: mdt/raw-button-input-mode-2-preset-1
+    blocks: [raw-button-input-mode-2-preset]
+    instances: "1..6"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      mode-1: [MD-2_M-3_MI-1_UP-15_R-28, MD-2_M-4_MI-1_UP-15_R-28, MD-2_M-5_MI-1_UP-15_R-28,
+            MD-2_M-6_MI-1_UP-15_R-28, MD-2_M-7_MI-1_UP-15_R-28, MD-2_M-8_MI-1_UP-15_R-28]
+      mode-2: [MD-2_M-3_MI-1_UP-8_R-29, MD-2_M-4_MI-1_UP-8_R-29, MD-2_M-5_MI-1_UP-8_R-29,
+            MD-2_M-6_MI-1_UP-8_R-29, MD-2_M-7_MI-1_UP-8_R-29, MD-2_M-8_MI-1_UP-8_R-29]
+      mode-3: [MD-2_M-3_MI-1_P-16_R-30, MD-2_M-4_MI-1_P-16_R-30, MD-2_M-5_MI-1_P-16_R-30,
+            MD-2_M-6_MI-1_P-16_R-30, MD-2_M-7_MI-1_P-16_R-30, MD-2_M-8_MI-1_P-16_R-30]
+      object-1: O-2-0_R-8
+      preset-set-1: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
+      preset-set-2: [MD-2_M-3_MI-1_P-2_R-2, MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
+            MD-2_M-6_MI-1_P-2_R-2, MD-2_M-7_MI-1_P-2_R-2, MD-2_M-8_MI-1_P-2_R-2]
+      preset-set-3: [MD-2_M-3_MI-1_P-4_R-4, MD-2_M-4_MI-1_P-4_R-4, MD-2_M-5_MI-1_P-4_R-4,
+            MD-2_M-6_MI-1_P-4_R-4, MD-2_M-7_MI-1_P-4_R-4, MD-2_M-8_MI-1_P-4_R-4]
+      preset-set-4: [MD-2_M-3_MI-1_UP-15_R-28, MD-2_M-4_MI-1_UP-15_R-28, MD-2_M-5_MI-1_UP-15_R-28,
+            MD-2_M-6_MI-1_UP-15_R-28, MD-2_M-7_MI-1_UP-15_R-28, MD-2_M-8_MI-1_UP-15_R-28]
+      preset-set-5: [MD-2_M-3_MI-1_UP-8_R-29, MD-2_M-4_MI-1_UP-8_R-29, MD-2_M-5_MI-1_UP-8_R-29,
+            MD-2_M-6_MI-1_UP-8_R-29, MD-2_M-7_MI-1_UP-8_R-29, MD-2_M-8_MI-1_UP-8_R-29]
+      preset-set-6: [MD-2_M-3_MI-1_P-16_R-30, MD-2_M-4_MI-1_P-16_R-30, MD-2_M-5_MI-1_P-16_R-30,
+            MD-2_M-6_MI-1_P-16_R-30, MD-2_M-7_MI-1_P-16_R-30, MD-2_M-8_MI-1_P-16_R-30]
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1,
+            MD-2_M-8_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2-preset-1
+    blocks: [scene-sender-2-preset]
+    instances: "1..6"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-2_R-148
+      preset-set-1: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
+      preset-set-2: [MD-2_M-3_MI-1_P-2_R-2, MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
+            MD-2_M-6_MI-1_P-2_R-2, MD-2_M-7_MI-1_P-2_R-2, MD-2_M-8_MI-1_P-2_R-2]
+      preset-set-3: [MD-2_M-3_MI-1_P-88_R-374, MD-2_M-4_MI-1_P-88_R-374, MD-2_M-5_MI-1_P-88_R-374,
+            MD-2_M-6_MI-1_P-88_R-374, MD-2_M-7_MI-1_P-88_R-374, MD-2_M-8_MI-1_P-88_R-374]
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1,
+            MD-2_M-8_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2-preset-2
+    blocks: [scene-sender-2-preset-2]
+    instances: "1..3"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-8
+      preset-set-1: [P-8_R-16, P-9_R-21, P-5_R-26]
+      preset-set-2: [MD-1_M-1_MI-1_P-2_R-2, MD-1_M-2_MI-1_P-2_R-2, MD-1_M-9_MI-1_P-2_R-2]
+      preset-set-3: [MD-1_M-1_MI-1_P-20_R-45, MD-1_M-2_MI-1_P-20_R-45, MD-1_M-9_MI-1_P-20_R-45]
+      preset-set-4: [MD-1_M-1_MI-1_P-21_R-50, MD-1_M-2_MI-1_P-21_R-50, MD-1_M-9_MI-1_P-21_R-50]
+      slot: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: "1..72"
     addressing: name_template
     instance_bindings:
-      mode: [P-578_R-257, P-583_R-286, P-588_R-315, P-593_R-344]
-      mode-2: [P-580_R-263, P-585_R-292, P-590_R-321, P-595_R-350]
+      object-1: [MD-2_M-3_MI-1_O-2-2_R-149, MD-2_M-3_MI-1_O-2-0_R-13, MD-2_M-3_MI-1_O-2-0_R-52,
+            MD-2_M-3_MI-1_O-2-0_R-113, MD-2_M-3_MI-1_O-2-0_R-130, MD-2_M-3_MI-1_O-2-2_R-142,
+            MD-2_M-3_MI-1_O-2-2_R-43, MD-2_M-3_MI-1_O-2-2_R-23, MD-2_M-3_MI-1_O-2-4_R-33,
+            MD-2_M-4_MI-1_O-2-2_R-149, MD-2_M-4_MI-1_O-2-0_R-13, MD-2_M-4_MI-1_O-2-0_R-52,
+            MD-2_M-4_MI-1_O-2-0_R-113, MD-2_M-4_MI-1_O-2-0_R-130, MD-2_M-4_MI-1_O-2-2_R-142,
+            MD-2_M-4_MI-1_O-2-2_R-43, MD-2_M-4_MI-1_O-2-2_R-23, MD-2_M-4_MI-1_O-2-4_R-33,
+            MD-2_M-5_MI-1_O-2-2_R-149, MD-2_M-5_MI-1_O-2-0_R-13, MD-2_M-5_MI-1_O-2-0_R-52,
+            MD-2_M-5_MI-1_O-2-0_R-113, MD-2_M-5_MI-1_O-2-0_R-130, MD-2_M-5_MI-1_O-2-2_R-142,
+            MD-2_M-5_MI-1_O-2-2_R-43, MD-2_M-5_MI-1_O-2-2_R-23, MD-2_M-5_MI-1_O-2-4_R-33,
+            MD-2_M-6_MI-1_O-2-2_R-149, MD-2_M-6_MI-1_O-2-0_R-13, MD-2_M-6_MI-1_O-2-0_R-52,
+            MD-2_M-6_MI-1_O-2-0_R-113, MD-2_M-6_MI-1_O-2-0_R-130, MD-2_M-6_MI-1_O-2-2_R-142,
+            MD-2_M-6_MI-1_O-2-2_R-43, MD-2_M-6_MI-1_O-2-2_R-23, MD-2_M-6_MI-1_O-2-4_R-33,
+            MD-2_M-7_MI-1_O-2-2_R-149, MD-2_M-7_MI-1_O-2-0_R-13, MD-2_M-7_MI-1_O-2-0_R-52,
+            MD-2_M-7_MI-1_O-2-0_R-113, MD-2_M-7_MI-1_O-2-0_R-130, MD-2_M-7_MI-1_O-2-2_R-142,
+            MD-2_M-7_MI-1_O-2-2_R-43, MD-2_M-7_MI-1_O-2-2_R-23, MD-2_M-7_MI-1_O-2-4_R-33,
+            MD-2_M-8_MI-1_O-2-2_R-149, MD-2_M-8_MI-1_O-2-0_R-13, MD-2_M-8_MI-1_O-2-0_R-52,
+            MD-2_M-8_MI-1_O-2-0_R-113, MD-2_M-8_MI-1_O-2-0_R-130, MD-2_M-8_MI-1_O-2-2_R-142,
+            MD-2_M-8_MI-1_O-2-2_R-43, MD-2_M-8_MI-1_O-2-2_R-23, MD-2_M-8_MI-1_O-2-4_R-33,
+            MD-1_M-1_MI-1_O-2-0_R-49, MD-1_M-1_MI-1_O-2-0_R-69, MD-1_M-1_MI-1_O-2-2_R-81,
+            MD-1_M-1_MI-1_O-2-2_R-38, MD-1_M-1_MI-1_O-2-2_R-18, MD-1_M-1_MI-1_O-2-4_R-28,
+            MD-1_M-2_MI-1_O-2-0_R-49, MD-1_M-2_MI-1_O-2-0_R-69, MD-1_M-2_MI-1_O-2-2_R-81,
+            MD-1_M-2_MI-1_O-2-2_R-38, MD-1_M-2_MI-1_O-2-2_R-18, MD-1_M-2_MI-1_O-2-4_R-28,
+            MD-1_M-9_MI-1_O-2-0_R-49, MD-1_M-9_MI-1_O-2-0_R-69, MD-1_M-9_MI-1_O-2-2_R-81,
+            MD-1_M-9_MI-1_O-2-2_R-38, MD-1_M-9_MI-1_O-2-2_R-18, MD-1_M-9_MI-1_O-2-4_R-28]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2-preset-1
+    blocks: [preset-value-sender-2-preset]
+    instances: "1..6"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-11
+      preset-set-1: [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26]
+      preset-set-2: [MD-2_M-3_MI-1_P-2_R-2, MD-2_M-4_MI-1_P-2_R-2, MD-2_M-5_MI-1_P-2_R-2,
+            MD-2_M-6_MI-1_P-2_R-2, MD-2_M-7_MI-1_P-2_R-2, MD-2_M-8_MI-1_P-2_R-2]
+      preset-set-3: [MD-2_M-3_MI-1_P-19_R-38, MD-2_M-4_MI-1_P-19_R-38, MD-2_M-5_MI-1_P-19_R-38,
+            MD-2_M-6_MI-1_P-19_R-38, MD-2_M-7_MI-1_P-19_R-38, MD-2_M-8_MI-1_P-19_R-38]
+      preset-set-4: [MD-2_M-3_MI-1_P-20_R-40, MD-2_M-4_MI-1_P-20_R-40, MD-2_M-5_MI-1_P-20_R-40,
+            MD-2_M-6_MI-1_P-20_R-40, MD-2_M-7_MI-1_P-20_R-40, MD-2_M-8_MI-1_P-20_R-40]
+      slot: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1, MD-2_M-7_MI-1,
+            MD-2_M-8_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2-preset-2
+    blocks: [preset-value-sender-2-preset-2]
+    instances: "1..3"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-6
+      preset-set-1: [P-8_R-16, P-9_R-21, P-5_R-26]
+      preset-set-2: [MD-1_M-1_MI-1_P-2_R-2, MD-1_M-2_MI-1_P-2_R-2, MD-1_M-9_MI-1_P-2_R-2]
+      preset-set-3: [MD-1_M-1_MI-1_P-20_R-45, MD-1_M-2_MI-1_P-20_R-45, MD-1_M-9_MI-1_P-20_R-45]
+      preset-set-4: [MD-1_M-1_MI-1_P-21_R-50, MD-1_M-2_MI-1_P-21_R-50, MD-1_M-9_MI-1_P-21_R-50]
+      slot: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: "1..405"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-3_MI-1_O-2-0_R-12, MD-2_M-3_MI-1_O-2-0_R-14, MD-2_M-3_MI-1_O-2-0_R-15,
+            MD-2_M-3_MI-1_O-2-0_R-16, MD-2_M-3_MI-1_O-2-0_R-50, MD-2_M-3_MI-1_O-2-0_R-51,
+            MD-2_M-3_MI-1_O-2-0_R-53, MD-2_M-3_MI-1_O-2-0_R-54, MD-2_M-3_MI-1_O-2-0_R-55,
+            MD-2_M-3_MI-1_O-2-0_R-109, MD-2_M-3_MI-1_O-2-0_R-111, MD-2_M-3_MI-1_O-2-0_R-114,
+            MD-2_M-3_MI-1_O-2-0_R-116, MD-2_M-3_MI-1_O-2-0_R-118, MD-2_M-3_MI-1_O-2-0_R-128,
+            MD-2_M-3_MI-1_O-2-2_R-140, MD-2_M-3_MI-1_O-2-0_R-129, MD-2_M-3_MI-1_O-2-2_R-141,
+            MD-2_M-3_MI-1_O-2-0_R-131, MD-2_M-3_MI-1_O-2-2_R-143, MD-2_M-3_MI-1_O-2-0_R-132,
+            MD-2_M-3_MI-1_O-2-2_R-144, MD-2_M-3_MI-1_O-2-0_R-133, MD-2_M-3_MI-1_O-2-2_R-145,
+            MD-2_M-3_MI-1_O-2-2_R-41, MD-2_M-3_MI-1_O-2-2_R-42, MD-2_M-3_MI-1_O-2-2_R-44,
+            MD-2_M-3_MI-1_O-2-2_R-45, MD-2_M-3_MI-1_O-2-2_R-46, MD-2_M-3_MI-1_O-2-0_R-17,
+            MD-2_M-3_MI-1_O-2-0_R-56, MD-2_M-3_MI-1_O-2-0_R-120, MD-2_M-3_MI-1_O-2-0_R-134,
+            MD-2_M-3_MI-1_O-2-2_R-146, MD-2_M-3_MI-1_O-2-2_R-21, MD-2_M-3_MI-1_O-2-2_R-22,
+            MD-2_M-3_MI-1_O-2-2_R-24, MD-2_M-3_MI-1_O-2-2_R-25, MD-2_M-3_MI-1_O-2-2_R-26,
+            MD-2_M-3_MI-1_O-2-2_R-47, MD-2_M-3_MI-1_O-2-4_R-31, MD-2_M-3_MI-1_O-2-4_R-32,
+            MD-2_M-3_MI-1_O-2-4_R-34, MD-2_M-3_MI-1_O-2-4_R-35, MD-2_M-3_MI-1_O-2-4_R-36,
+            MD-2_M-3_MI-1_O-2-2_R-27, MD-2_M-3_MI-1_O-2-4_R-37, MD-2_M-4_MI-1_O-2-0_R-12,
+            MD-2_M-4_MI-1_O-2-0_R-14, MD-2_M-4_MI-1_O-2-0_R-15, MD-2_M-4_MI-1_O-2-0_R-16,
+            MD-2_M-4_MI-1_O-2-0_R-50, MD-2_M-4_MI-1_O-2-0_R-51, MD-2_M-4_MI-1_O-2-0_R-53,
+            MD-2_M-4_MI-1_O-2-0_R-54, MD-2_M-4_MI-1_O-2-0_R-55, MD-2_M-4_MI-1_O-2-0_R-109,
+            MD-2_M-4_MI-1_O-2-0_R-111, MD-2_M-4_MI-1_O-2-0_R-114, MD-2_M-4_MI-1_O-2-0_R-116,
+            MD-2_M-4_MI-1_O-2-0_R-118, MD-2_M-4_MI-1_O-2-0_R-128, MD-2_M-4_MI-1_O-2-2_R-140,
+            MD-2_M-4_MI-1_O-2-0_R-129, MD-2_M-4_MI-1_O-2-2_R-141, MD-2_M-4_MI-1_O-2-0_R-131,
+            MD-2_M-4_MI-1_O-2-2_R-143, MD-2_M-4_MI-1_O-2-0_R-132, MD-2_M-4_MI-1_O-2-2_R-144,
+            MD-2_M-4_MI-1_O-2-0_R-133, MD-2_M-4_MI-1_O-2-2_R-145, MD-2_M-4_MI-1_O-2-2_R-41,
+            MD-2_M-4_MI-1_O-2-2_R-42, MD-2_M-4_MI-1_O-2-2_R-44, MD-2_M-4_MI-1_O-2-2_R-45,
+            MD-2_M-4_MI-1_O-2-2_R-46, MD-2_M-4_MI-1_O-2-0_R-17, MD-2_M-4_MI-1_O-2-0_R-56,
+            MD-2_M-4_MI-1_O-2-0_R-120, MD-2_M-4_MI-1_O-2-0_R-134, MD-2_M-4_MI-1_O-2-2_R-146,
+            MD-2_M-4_MI-1_O-2-2_R-21, MD-2_M-4_MI-1_O-2-2_R-22, MD-2_M-4_MI-1_O-2-2_R-24,
+            MD-2_M-4_MI-1_O-2-2_R-25, MD-2_M-4_MI-1_O-2-2_R-26, MD-2_M-4_MI-1_O-2-2_R-47,
+            MD-2_M-4_MI-1_O-2-4_R-31, MD-2_M-4_MI-1_O-2-4_R-32, MD-2_M-4_MI-1_O-2-4_R-34,
+            MD-2_M-4_MI-1_O-2-4_R-35, MD-2_M-4_MI-1_O-2-4_R-36, MD-2_M-4_MI-1_O-2-2_R-27,
+            MD-2_M-4_MI-1_O-2-4_R-37, MD-2_M-5_MI-1_O-2-0_R-12, MD-2_M-5_MI-1_O-2-0_R-14,
+            MD-2_M-5_MI-1_O-2-0_R-15, MD-2_M-5_MI-1_O-2-0_R-16, MD-2_M-5_MI-1_O-2-0_R-50,
+            MD-2_M-5_MI-1_O-2-0_R-51, MD-2_M-5_MI-1_O-2-0_R-53, MD-2_M-5_MI-1_O-2-0_R-54,
+            MD-2_M-5_MI-1_O-2-0_R-55, MD-2_M-5_MI-1_O-2-0_R-109, MD-2_M-5_MI-1_O-2-0_R-111,
+            MD-2_M-5_MI-1_O-2-0_R-114, MD-2_M-5_MI-1_O-2-0_R-116, MD-2_M-5_MI-1_O-2-0_R-118,
+            MD-2_M-5_MI-1_O-2-0_R-128, MD-2_M-5_MI-1_O-2-2_R-140, MD-2_M-5_MI-1_O-2-0_R-129,
+            MD-2_M-5_MI-1_O-2-2_R-141, MD-2_M-5_MI-1_O-2-0_R-131, MD-2_M-5_MI-1_O-2-2_R-143,
+            MD-2_M-5_MI-1_O-2-0_R-132, MD-2_M-5_MI-1_O-2-2_R-144, MD-2_M-5_MI-1_O-2-0_R-133,
+            MD-2_M-5_MI-1_O-2-2_R-145, MD-2_M-5_MI-1_O-2-2_R-41, MD-2_M-5_MI-1_O-2-2_R-42,
+            MD-2_M-5_MI-1_O-2-2_R-44, MD-2_M-5_MI-1_O-2-2_R-45, MD-2_M-5_MI-1_O-2-2_R-46,
+            MD-2_M-5_MI-1_O-2-0_R-17, MD-2_M-5_MI-1_O-2-0_R-56, MD-2_M-5_MI-1_O-2-0_R-120,
+            MD-2_M-5_MI-1_O-2-0_R-134, MD-2_M-5_MI-1_O-2-2_R-146, MD-2_M-5_MI-1_O-2-2_R-21,
+            MD-2_M-5_MI-1_O-2-2_R-22, MD-2_M-5_MI-1_O-2-2_R-24, MD-2_M-5_MI-1_O-2-2_R-25,
+            MD-2_M-5_MI-1_O-2-2_R-26, MD-2_M-5_MI-1_O-2-2_R-47, MD-2_M-5_MI-1_O-2-4_R-31,
+            MD-2_M-5_MI-1_O-2-4_R-32, MD-2_M-5_MI-1_O-2-4_R-34, MD-2_M-5_MI-1_O-2-4_R-35,
+            MD-2_M-5_MI-1_O-2-4_R-36, MD-2_M-5_MI-1_O-2-2_R-27, MD-2_M-5_MI-1_O-2-4_R-37,
+            MD-2_M-6_MI-1_O-2-0_R-12, MD-2_M-6_MI-1_O-2-0_R-14, MD-2_M-6_MI-1_O-2-0_R-15,
+            MD-2_M-6_MI-1_O-2-0_R-16, MD-2_M-6_MI-1_O-2-0_R-50, MD-2_M-6_MI-1_O-2-0_R-51,
+            MD-2_M-6_MI-1_O-2-0_R-53, MD-2_M-6_MI-1_O-2-0_R-54, MD-2_M-6_MI-1_O-2-0_R-55,
+            MD-2_M-6_MI-1_O-2-0_R-109, MD-2_M-6_MI-1_O-2-0_R-111, MD-2_M-6_MI-1_O-2-0_R-114,
+            MD-2_M-6_MI-1_O-2-0_R-116, MD-2_M-6_MI-1_O-2-0_R-118, MD-2_M-6_MI-1_O-2-0_R-128,
+            MD-2_M-6_MI-1_O-2-2_R-140, MD-2_M-6_MI-1_O-2-0_R-129, MD-2_M-6_MI-1_O-2-2_R-141,
+            MD-2_M-6_MI-1_O-2-0_R-131, MD-2_M-6_MI-1_O-2-2_R-143, MD-2_M-6_MI-1_O-2-0_R-132,
+            MD-2_M-6_MI-1_O-2-2_R-144, MD-2_M-6_MI-1_O-2-0_R-133, MD-2_M-6_MI-1_O-2-2_R-145,
+            MD-2_M-6_MI-1_O-2-2_R-41, MD-2_M-6_MI-1_O-2-2_R-42, MD-2_M-6_MI-1_O-2-2_R-44,
+            MD-2_M-6_MI-1_O-2-2_R-45, MD-2_M-6_MI-1_O-2-2_R-46, MD-2_M-6_MI-1_O-2-0_R-17,
+            MD-2_M-6_MI-1_O-2-0_R-56, MD-2_M-6_MI-1_O-2-0_R-120, MD-2_M-6_MI-1_O-2-0_R-134,
+            MD-2_M-6_MI-1_O-2-2_R-146, MD-2_M-6_MI-1_O-2-2_R-21, MD-2_M-6_MI-1_O-2-2_R-22,
+            MD-2_M-6_MI-1_O-2-2_R-24, MD-2_M-6_MI-1_O-2-2_R-25, MD-2_M-6_MI-1_O-2-2_R-26,
+            MD-2_M-6_MI-1_O-2-2_R-47, MD-2_M-6_MI-1_O-2-4_R-31, MD-2_M-6_MI-1_O-2-4_R-32,
+            MD-2_M-6_MI-1_O-2-4_R-34, MD-2_M-6_MI-1_O-2-4_R-35, MD-2_M-6_MI-1_O-2-4_R-36,
+            MD-2_M-6_MI-1_O-2-2_R-27, MD-2_M-6_MI-1_O-2-4_R-37, MD-2_M-7_MI-1_O-2-0_R-12,
+            MD-2_M-7_MI-1_O-2-0_R-14, MD-2_M-7_MI-1_O-2-0_R-15, MD-2_M-7_MI-1_O-2-0_R-16,
+            MD-2_M-7_MI-1_O-2-0_R-50, MD-2_M-7_MI-1_O-2-0_R-51, MD-2_M-7_MI-1_O-2-0_R-53,
+            MD-2_M-7_MI-1_O-2-0_R-54, MD-2_M-7_MI-1_O-2-0_R-55, MD-2_M-7_MI-1_O-2-0_R-109,
+            MD-2_M-7_MI-1_O-2-0_R-111, MD-2_M-7_MI-1_O-2-0_R-114, MD-2_M-7_MI-1_O-2-0_R-116,
+            MD-2_M-7_MI-1_O-2-0_R-118, MD-2_M-7_MI-1_O-2-0_R-128, MD-2_M-7_MI-1_O-2-2_R-140,
+            MD-2_M-7_MI-1_O-2-0_R-129, MD-2_M-7_MI-1_O-2-2_R-141, MD-2_M-7_MI-1_O-2-0_R-131,
+            MD-2_M-7_MI-1_O-2-2_R-143, MD-2_M-7_MI-1_O-2-0_R-132, MD-2_M-7_MI-1_O-2-2_R-144,
+            MD-2_M-7_MI-1_O-2-0_R-133, MD-2_M-7_MI-1_O-2-2_R-145, MD-2_M-7_MI-1_O-2-2_R-41,
+            MD-2_M-7_MI-1_O-2-2_R-42, MD-2_M-7_MI-1_O-2-2_R-44, MD-2_M-7_MI-1_O-2-2_R-45,
+            MD-2_M-7_MI-1_O-2-2_R-46, MD-2_M-7_MI-1_O-2-0_R-17, MD-2_M-7_MI-1_O-2-0_R-56,
+            MD-2_M-7_MI-1_O-2-0_R-120, MD-2_M-7_MI-1_O-2-0_R-134, MD-2_M-7_MI-1_O-2-2_R-146,
+            MD-2_M-7_MI-1_O-2-2_R-21, MD-2_M-7_MI-1_O-2-2_R-22, MD-2_M-7_MI-1_O-2-2_R-24,
+            MD-2_M-7_MI-1_O-2-2_R-25, MD-2_M-7_MI-1_O-2-2_R-26, MD-2_M-7_MI-1_O-2-2_R-47,
+            MD-2_M-7_MI-1_O-2-4_R-31, MD-2_M-7_MI-1_O-2-4_R-32, MD-2_M-7_MI-1_O-2-4_R-34,
+            MD-2_M-7_MI-1_O-2-4_R-35, MD-2_M-7_MI-1_O-2-4_R-36, MD-2_M-7_MI-1_O-2-2_R-27,
+            MD-2_M-7_MI-1_O-2-4_R-37, MD-2_M-8_MI-1_O-2-0_R-12, MD-2_M-8_MI-1_O-2-0_R-14,
+            MD-2_M-8_MI-1_O-2-0_R-15, MD-2_M-8_MI-1_O-2-0_R-16, MD-2_M-8_MI-1_O-2-0_R-50,
+            MD-2_M-8_MI-1_O-2-0_R-51, MD-2_M-8_MI-1_O-2-0_R-53, MD-2_M-8_MI-1_O-2-0_R-54,
+            MD-2_M-8_MI-1_O-2-0_R-55, MD-2_M-8_MI-1_O-2-0_R-109, MD-2_M-8_MI-1_O-2-0_R-111,
+            MD-2_M-8_MI-1_O-2-0_R-114, MD-2_M-8_MI-1_O-2-0_R-116, MD-2_M-8_MI-1_O-2-0_R-118,
+            MD-2_M-8_MI-1_O-2-0_R-128, MD-2_M-8_MI-1_O-2-2_R-140, MD-2_M-8_MI-1_O-2-0_R-129,
+            MD-2_M-8_MI-1_O-2-2_R-141, MD-2_M-8_MI-1_O-2-0_R-131, MD-2_M-8_MI-1_O-2-2_R-143,
+            MD-2_M-8_MI-1_O-2-0_R-132, MD-2_M-8_MI-1_O-2-2_R-144, MD-2_M-8_MI-1_O-2-0_R-133,
+            MD-2_M-8_MI-1_O-2-2_R-145, MD-2_M-8_MI-1_O-2-2_R-41, MD-2_M-8_MI-1_O-2-2_R-42,
+            MD-2_M-8_MI-1_O-2-2_R-44, MD-2_M-8_MI-1_O-2-2_R-45, MD-2_M-8_MI-1_O-2-2_R-46,
+            MD-2_M-8_MI-1_O-2-0_R-17, MD-2_M-8_MI-1_O-2-0_R-56, MD-2_M-8_MI-1_O-2-0_R-120,
+            MD-2_M-8_MI-1_O-2-0_R-134, MD-2_M-8_MI-1_O-2-2_R-146, MD-2_M-8_MI-1_O-2-2_R-21,
+            MD-2_M-8_MI-1_O-2-2_R-22, MD-2_M-8_MI-1_O-2-2_R-24, MD-2_M-8_MI-1_O-2-2_R-25,
+            MD-2_M-8_MI-1_O-2-2_R-26, MD-2_M-8_MI-1_O-2-2_R-47, MD-2_M-8_MI-1_O-2-4_R-31,
+            MD-2_M-8_MI-1_O-2-4_R-32, MD-2_M-8_MI-1_O-2-4_R-34, MD-2_M-8_MI-1_O-2-4_R-35,
+            MD-2_M-8_MI-1_O-2-4_R-36, MD-2_M-8_MI-1_O-2-2_R-27, MD-2_M-8_MI-1_O-2-4_R-37,
+            MD-1_M-1_MI-1_O-2-0_R-7, MD-1_M-1_MI-1_O-2-0_R-9, MD-1_M-1_MI-1_O-2-0_R-10,
+            MD-1_M-1_MI-1_O-2-0_R-11, MD-1_M-1_MI-1_O-2-0_R-45, MD-1_M-1_MI-1_O-2-0_R-47,
+            MD-1_M-1_MI-1_O-2-0_R-50, MD-1_M-1_MI-1_O-2-0_R-52, MD-1_M-1_MI-1_O-2-0_R-54,
+            MD-1_M-1_MI-1_O-2-0_R-67, MD-1_M-1_MI-1_O-2-2_R-79, MD-1_M-1_MI-1_O-2-0_R-68,
+            MD-1_M-1_MI-1_O-2-2_R-80, MD-1_M-1_MI-1_O-2-0_R-70, MD-1_M-1_MI-1_O-2-2_R-82,
+            MD-1_M-1_MI-1_O-2-0_R-71, MD-1_M-1_MI-1_O-2-2_R-83, MD-1_M-1_MI-1_O-2-0_R-72,
+            MD-1_M-1_MI-1_O-2-2_R-84, MD-1_M-1_MI-1_O-2-2_R-36, MD-1_M-1_MI-1_O-2-2_R-37,
+            MD-1_M-1_MI-1_O-2-2_R-39, MD-1_M-1_MI-1_O-2-2_R-40, MD-1_M-1_MI-1_O-2-2_R-41,
+            MD-1_M-1_MI-1_O-2-0_R-12, MD-1_M-1_MI-1_O-2-0_R-56, MD-1_M-1_MI-1_O-2-0_R-73,
+            MD-1_M-1_MI-1_O-2-2_R-85, MD-1_M-1_MI-1_O-2-2_R-16, MD-1_M-1_MI-1_O-2-2_R-17,
+            MD-1_M-1_MI-1_O-2-2_R-19, MD-1_M-1_MI-1_O-2-2_R-20, MD-1_M-1_MI-1_O-2-2_R-21,
+            MD-1_M-1_MI-1_O-2-2_R-42, MD-1_M-1_MI-1_O-2-4_R-26, MD-1_M-1_MI-1_O-2-4_R-27,
+            MD-1_M-1_MI-1_O-2-4_R-29, MD-1_M-1_MI-1_O-2-4_R-30, MD-1_M-1_MI-1_O-2-4_R-31,
+            MD-1_M-1_MI-1_O-2-2_R-22, MD-1_M-1_MI-1_O-2-4_R-32, MD-1_M-2_MI-1_O-2-0_R-7,
+            MD-1_M-2_MI-1_O-2-0_R-9, MD-1_M-2_MI-1_O-2-0_R-10, MD-1_M-2_MI-1_O-2-0_R-11,
+            MD-1_M-2_MI-1_O-2-0_R-45, MD-1_M-2_MI-1_O-2-0_R-47, MD-1_M-2_MI-1_O-2-0_R-50,
+            MD-1_M-2_MI-1_O-2-0_R-52, MD-1_M-2_MI-1_O-2-0_R-54, MD-1_M-2_MI-1_O-2-0_R-67,
+            MD-1_M-2_MI-1_O-2-2_R-79, MD-1_M-2_MI-1_O-2-0_R-68, MD-1_M-2_MI-1_O-2-2_R-80,
+            MD-1_M-2_MI-1_O-2-0_R-70, MD-1_M-2_MI-1_O-2-2_R-82, MD-1_M-2_MI-1_O-2-0_R-71,
+            MD-1_M-2_MI-1_O-2-2_R-83, MD-1_M-2_MI-1_O-2-0_R-72, MD-1_M-2_MI-1_O-2-2_R-84,
+            MD-1_M-2_MI-1_O-2-2_R-36, MD-1_M-2_MI-1_O-2-2_R-37, MD-1_M-2_MI-1_O-2-2_R-39,
+            MD-1_M-2_MI-1_O-2-2_R-40, MD-1_M-2_MI-1_O-2-2_R-41, MD-1_M-2_MI-1_O-2-0_R-12,
+            MD-1_M-2_MI-1_O-2-0_R-56, MD-1_M-2_MI-1_O-2-0_R-73, MD-1_M-2_MI-1_O-2-2_R-85,
+            MD-1_M-2_MI-1_O-2-2_R-16, MD-1_M-2_MI-1_O-2-2_R-17, MD-1_M-2_MI-1_O-2-2_R-19,
+            MD-1_M-2_MI-1_O-2-2_R-20, MD-1_M-2_MI-1_O-2-2_R-21, MD-1_M-2_MI-1_O-2-2_R-42,
+            MD-1_M-2_MI-1_O-2-4_R-26, MD-1_M-2_MI-1_O-2-4_R-27, MD-1_M-2_MI-1_O-2-4_R-29,
+            MD-1_M-2_MI-1_O-2-4_R-30, MD-1_M-2_MI-1_O-2-4_R-31, MD-1_M-2_MI-1_O-2-2_R-22,
+            MD-1_M-2_MI-1_O-2-4_R-32, MD-1_M-9_MI-1_O-2-0_R-7, MD-1_M-9_MI-1_O-2-0_R-9,
+            MD-1_M-9_MI-1_O-2-0_R-10, MD-1_M-9_MI-1_O-2-0_R-11, MD-1_M-9_MI-1_O-2-0_R-45,
+            MD-1_M-9_MI-1_O-2-0_R-47, MD-1_M-9_MI-1_O-2-0_R-50, MD-1_M-9_MI-1_O-2-0_R-52,
+            MD-1_M-9_MI-1_O-2-0_R-54, MD-1_M-9_MI-1_O-2-0_R-67, MD-1_M-9_MI-1_O-2-2_R-79,
+            MD-1_M-9_MI-1_O-2-0_R-68, MD-1_M-9_MI-1_O-2-2_R-80, MD-1_M-9_MI-1_O-2-0_R-70,
+            MD-1_M-9_MI-1_O-2-2_R-82, MD-1_M-9_MI-1_O-2-0_R-71, MD-1_M-9_MI-1_O-2-2_R-83,
+            MD-1_M-9_MI-1_O-2-0_R-72, MD-1_M-9_MI-1_O-2-2_R-84, MD-1_M-9_MI-1_O-2-2_R-36,
+            MD-1_M-9_MI-1_O-2-2_R-37, MD-1_M-9_MI-1_O-2-2_R-39, MD-1_M-9_MI-1_O-2-2_R-40,
+            MD-1_M-9_MI-1_O-2-2_R-41, MD-1_M-9_MI-1_O-2-0_R-12, MD-1_M-9_MI-1_O-2-0_R-56,
+            MD-1_M-9_MI-1_O-2-0_R-73, MD-1_M-9_MI-1_O-2-2_R-85, MD-1_M-9_MI-1_O-2-2_R-16,
+            MD-1_M-9_MI-1_O-2-2_R-17, MD-1_M-9_MI-1_O-2-2_R-19, MD-1_M-9_MI-1_O-2-2_R-20,
+            MD-1_M-9_MI-1_O-2-2_R-21, MD-1_M-9_MI-1_O-2-2_R-42, MD-1_M-9_MI-1_O-2-4_R-26,
+            MD-1_M-9_MI-1_O-2-4_R-27, MD-1_M-9_MI-1_O-2-4_R-29, MD-1_M-9_MI-1_O-2-4_R-30,
+            MD-1_M-9_MI-1_O-2-4_R-31, MD-1_M-9_MI-1_O-2-2_R-22, MD-1_M-9_MI-1_O-2-4_R-32]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-11
+    blocks: [switch-key-mode-11]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-75_R-213, MD-1_M-2_MI-1_UP-75_R-213, MD-1_M-9_MI-1_UP-75_R-213]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-35
+    blocks: [switch-key-mode-35]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-77_R-215, MD-1_M-2_MI-1_UP-77_R-215, MD-1_M-9_MI-1_UP-77_R-215]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-13
+    blocks: [switch-key-mode-13]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-79_R-217, MD-1_M-2_MI-1_UP-79_R-217, MD-1_M-9_MI-1_UP-79_R-217]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-36
+    blocks: [switch-key-mode-36]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-81_R-219, MD-1_M-2_MI-1_UP-81_R-219, MD-1_M-9_MI-1_UP-81_R-219]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-15
+    blocks: [switch-key-mode-15]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-83_R-221, MD-1_M-2_MI-1_UP-83_R-221, MD-1_M-9_MI-1_UP-83_R-221]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-16
+    blocks: [switch-key-mode-16]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-85_R-223, MD-1_M-2_MI-1_UP-85_R-223, MD-1_M-9_MI-1_UP-85_R-223]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-17
+    blocks: [switch-key-mode-17]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-76_R-227, MD-1_M-2_MI-1_UP-76_R-227, MD-1_M-9_MI-1_UP-76_R-227]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-18
+    blocks: [switch-key-mode-18]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-78_R-229, MD-1_M-2_MI-1_UP-78_R-229, MD-1_M-9_MI-1_UP-78_R-229]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-19
+    blocks: [switch-key-mode-19]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-80_R-231, MD-1_M-2_MI-1_UP-80_R-231, MD-1_M-9_MI-1_UP-80_R-231]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-20
+    blocks: [switch-key-mode-20]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-82_R-233, MD-1_M-2_MI-1_UP-82_R-233, MD-1_M-9_MI-1_UP-82_R-233]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-21
+    blocks: [switch-key-mode-21]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-84_R-235, MD-1_M-2_MI-1_UP-84_R-235, MD-1_M-9_MI-1_UP-84_R-235]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-22
+    blocks: [switch-key-mode-22]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-86_R-237, MD-1_M-2_MI-1_UP-86_R-237, MD-1_M-9_MI-1_UP-86_R-237]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-23
+    blocks: [switch-key-mode-23]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-75_R-213, MD-1_M-2_MI-1_UP-75_R-213, MD-1_M-9_MI-1_UP-75_R-213]
+      mode-5: [MD-1_M-1_MI-1_UP-76_R-214, MD-1_M-2_MI-1_UP-76_R-214, MD-1_M-9_MI-1_UP-76_R-214]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-37
+    blocks: [switch-key-mode-37]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-77_R-215, MD-1_M-2_MI-1_UP-77_R-215, MD-1_M-9_MI-1_UP-77_R-215]
+      mode-5: [MD-1_M-1_MI-1_UP-78_R-216, MD-1_M-2_MI-1_UP-78_R-216, MD-1_M-9_MI-1_UP-78_R-216]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-25
+    blocks: [switch-key-mode-25]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-79_R-217, MD-1_M-2_MI-1_UP-79_R-217, MD-1_M-9_MI-1_UP-79_R-217]
+      mode-5: [MD-1_M-1_MI-1_UP-80_R-218, MD-1_M-2_MI-1_UP-80_R-218, MD-1_M-9_MI-1_UP-80_R-218]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-38
+    blocks: [switch-key-mode-38]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-81_R-219, MD-1_M-2_MI-1_UP-81_R-219, MD-1_M-9_MI-1_UP-81_R-219]
+      mode-5: [MD-1_M-1_MI-1_UP-82_R-220, MD-1_M-2_MI-1_UP-82_R-220, MD-1_M-9_MI-1_UP-82_R-220]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-27
+    blocks: [switch-key-mode-27]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-83_R-221, MD-1_M-2_MI-1_UP-83_R-221, MD-1_M-9_MI-1_UP-83_R-221]
+      mode-5: [MD-1_M-1_MI-1_UP-84_R-222, MD-1_M-2_MI-1_UP-84_R-222, MD-1_M-9_MI-1_UP-84_R-222]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-28
+    blocks: [switch-key-mode-28]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-85_R-223, MD-1_M-2_MI-1_UP-85_R-223, MD-1_M-9_MI-1_UP-85_R-223]
+      mode-5: [MD-1_M-1_MI-1_UP-86_R-224, MD-1_M-2_MI-1_UP-86_R-224, MD-1_M-9_MI-1_UP-86_R-224]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-29
+    blocks: [switch-key-mode-29]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-76_R-227, MD-1_M-2_MI-1_UP-76_R-227, MD-1_M-9_MI-1_UP-76_R-227]
+      mode-5: [MD-1_M-1_MI-1_UP-75_R-228, MD-1_M-2_MI-1_UP-75_R-228, MD-1_M-9_MI-1_UP-75_R-228]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-30
+    blocks: [switch-key-mode-30]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-78_R-229, MD-1_M-2_MI-1_UP-78_R-229, MD-1_M-9_MI-1_UP-78_R-229]
+      mode-5: [MD-1_M-1_MI-1_UP-77_R-230, MD-1_M-2_MI-1_UP-77_R-230, MD-1_M-9_MI-1_UP-77_R-230]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-31
+    blocks: [switch-key-mode-31]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-80_R-231, MD-1_M-2_MI-1_UP-80_R-231, MD-1_M-9_MI-1_UP-80_R-231]
+      mode-5: [MD-1_M-1_MI-1_UP-79_R-232, MD-1_M-2_MI-1_UP-79_R-232, MD-1_M-9_MI-1_UP-79_R-232]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-32
+    blocks: [switch-key-mode-32]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-82_R-233, MD-1_M-2_MI-1_UP-82_R-233, MD-1_M-9_MI-1_UP-82_R-233]
+      mode-5: [MD-1_M-1_MI-1_UP-81_R-234, MD-1_M-2_MI-1_UP-81_R-234, MD-1_M-9_MI-1_UP-81_R-234]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-33
+    blocks: [switch-key-mode-33]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-84_R-235, MD-1_M-2_MI-1_UP-84_R-235, MD-1_M-9_MI-1_UP-84_R-235]
+      mode-5: [MD-1_M-1_MI-1_UP-83_R-236, MD-1_M-2_MI-1_UP-83_R-236, MD-1_M-9_MI-1_UP-83_R-236]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-34
+    blocks: [switch-key-mode-34]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155]
+      mode-2: [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157]
+      mode-3: [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158]
+      mode-4: [MD-1_M-1_MI-1_UP-86_R-237, MD-1_M-2_MI-1_UP-86_R-237, MD-1_M-9_MI-1_UP-86_R-237]
+      mode-5: [MD-1_M-1_MI-1_UP-85_R-238, MD-1_M-2_MI-1_UP-85_R-238, MD-1_M-9_MI-1_UP-85_R-238]
+      object-1: [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/dim-key-4-preset-1
+    blocks: [dim-key-4-preset]
+    instances: "1..3"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-93
+      object-2: O-2-1_R-94
+      preset-set-1: [P-8_R-16, P-9_R-21, P-5_R-26]
+      preset-set-2: [MD-1_M-1_MI-1_P-2_R-2, MD-1_M-2_MI-1_P-2_R-2, MD-1_M-9_MI-1_P-2_R-2]
+      slot: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode
+    blocks: [blind-key-mode]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-89, MD-1_M-2_MI-1_O-2-0_R-89, MD-1_M-9_MI-1_O-2-0_R-89]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-90, MD-1_M-2_MI-1_O-2-1_R-90, MD-1_M-9_MI-1_O-2-1_R-90]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-2
+    blocks: [blind-key-mode-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382]
+      mode-2: [MD-1_M-1_MI-1_P-107_R-383, MD-1_M-2_MI-1_P-107_R-383, MD-1_M-9_MI-1_P-107_R-383]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-87, MD-1_M-2_MI-1_O-2-0_R-87, MD-1_M-9_MI-1_O-2-0_R-87]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-3
+    blocks: [blind-key-mode-3]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-87, MD-1_M-2_MI-1_O-2-0_R-87, MD-1_M-9_MI-1_O-2-0_R-87]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-88, MD-1_M-2_MI-1_O-2-1_R-88, MD-1_M-9_MI-1_O-2-1_R-88]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-4
+    blocks: [blind-key-mode-4]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-89, MD-1_M-2_MI-1_O-2-0_R-89, MD-1_M-9_MI-1_O-2-0_R-89]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-90, MD-1_M-2_MI-1_O-2-1_R-90, MD-1_M-9_MI-1_O-2-1_R-90]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-5
+    blocks: [blind-key-mode-5]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382]
+      mode-2: [MD-1_M-1_MI-1_P-107_R-393, MD-1_M-2_MI-1_P-107_R-393, MD-1_M-9_MI-1_P-107_R-393]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-87, MD-1_M-2_MI-1_O-2-0_R-87, MD-1_M-9_MI-1_O-2-0_R-87]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-6
+    blocks: [blind-key-mode-6]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382]
+      object-1: [MD-1_M-1_MI-1_O-2-0_R-87, MD-1_M-2_MI-1_O-2-0_R-87, MD-1_M-9_MI-1_O-2-0_R-87]
+      object-2: [MD-1_M-1_MI-1_O-2-1_R-88, MD-1_M-2_MI-1_O-2-1_R-88, MD-1_M-9_MI-1_O-2-1_R-88]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
       channel: CH-3
-      switch: [O-62_R-1120, O-65_R-1128, O-68_R-1136, O-71_R-1144]
-      mode-3: [P-580_R-275, P-585_R-304, P-590_R-333, P-595_R-362]
-      switch-2: [O-62_R-1124, O-65_R-1132, O-68_R-1140, O-71_R-1148]
-  - module: mdt/button-climate
+      object-1: [O-62_R-1121, O-62_R-1125, O-65_R-1129, O-65_R-1133, O-68_R-1137, O-68_R-1141,
+            O-71_R-1145, O-71_R-1149]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1: [O-62_R-1122, O-62_R-1126, O-65_R-1130, O-65_R-1134, O-68_R-1138, O-68_R-1142,
+            O-71_R-1146, O-71_R-1150]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1: [O-62_R-1120, O-62_R-1124, O-65_R-1128, O-65_R-1132, O-68_R-1136, O-68_R-1140,
+            O-71_R-1144, O-71_R-1148]
+  - module: mdt/wired-push-button
+    alias: mdt/indoor-climate-sensor
+    blocks: [indoor-climate-sensor]
     instances: "1..1"
     addressing: name_template
     instance_bindings:
-      mode: P-1_R-4
-      mode-2: P-22_R-5
       channel: CH-1
-      temperature: O-86_R-2
+      object-1: O-86_R-2
+  - module: mdt/wired-push-button
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-2, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4]
+      object-1: [O-84_R-1088, MD-2_M-3_MI-1_O-2-9_R-158, MD-2_M-4_MI-1_O-2-9_R-158,
+            MD-1_M-1_MI-1_O-2-9_R-95, MD-2_M-5_MI-1_O-2-9_R-158, MD-2_M-6_MI-1_O-2-9_R-158,
+            MD-1_M-2_MI-1_O-2-9_R-95, MD-2_M-7_MI-1_O-2-9_R-158, MD-2_M-8_MI-1_O-2-9_R-158,
+            MD-1_M-9_MI-1_O-2-9_R-95]
+  - module: mdt/wired-push-button
+    alias: mdt/status-indicator
+    blocks: [status-indicator]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [MD-3_M-14_MI-1_O-2-0_R-1, MD-3_M-13_MI-1_O-2-0_R-1, MD-3_M-15_MI-1_O-2-0_R-1,
+            MD-3_M-16_MI-1_O-2-0_R-1, MD-3_M-17_MI-1_O-2-0_R-1, MD-3_M-18_MI-1_O-2-0_R-1]
+  - module: mdt/wired-push-button
+    alias: mdt/status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [MD-3_M-14_MI-1_O-2-6_R-2, MD-3_M-13_MI-1_O-2-6_R-2, MD-3_M-15_MI-1_O-2-6_R-2,
+            MD-3_M-16_MI-1_O-2-6_R-2, MD-3_M-17_MI-1_O-2-6_R-2, MD-3_M-18_MI-1_O-2-6_R-2]
+family: wired-push-button
+derived_activation: true
+coverage:
+  "20":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: covered
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: covered
+    thermostat: not_present
+    display-presence: not_present
+    day-night: not_present
+    brightness: not_present
+    lock: covered
+    raw-key: covered
+    forced-operation: not_present
+  "21":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: covered
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: covered
+    thermostat: not_present
+    display-presence: not_present
+    day-night: not_present
+    brightness: not_present
+    lock: covered
+    raw-key: covered
+    forced-operation: not_present

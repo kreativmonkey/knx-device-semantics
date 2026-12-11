@@ -7,24 +7,21 @@ versions:
 family: glass-control
 derived_activation: true
 coverage:
-  '13':
+  "13":
     switch-key: covered
     dim-key: covered
     blind-key: covered
     scene-key: covered
     value-key: covered
-    status-led: {open: Review the indicator inputs and how the key layout associates them with keys.}
-    display-text: {open: Check for writable text inputs and distinguish status text from alarm text.}
-    display-alarm: {open: 'Review the message inputs, priority and the supported text or binary encoding.'}
+    status-led: covered
+    display-text: not_present
+    display-alarm: not_present
     room-temperature: covered
-    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
-        control.}
-    proximity: {open: Check for an integrated sensor that can wake the display when someone
-        approaches.}
-    display-presence: {open: Check for an external presence input that controls the display state.}
-    day-night: {open: Review the day and night signal and its configurable polarity.}
-    brightness: {open: Distinguish brightness commands for the display or indicators from sensor
-        outputs.}
+    thermostat: not_present
+    proximity: not_present
+    display-presence: not_present
+    day-night: covered
+    brightness: covered
     lock: covered
 includes:
   - module: mdt/glass-control
@@ -178,3 +175,50 @@ includes:
     instance_bindings:
       channel: CH-2
       object-1: O-70_R-1088
+  - module: mdt/glass-control
+    alias: mdt/review-day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-71_R-32, O-71_R-33]
+  - module: mdt/glass-control
+    alias: mdt/review-function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-49_R-1058
+  - module: mdt/glass-control
+    alias: mdt/review-display-ambient-light
+    blocks: [display-ambient-light]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: O-79_R-1091
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel-2
+    blocks: [display-panel-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: O-79_R-1092
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator
+    blocks: [status-indicator]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-62_R-1093, O-62_R-1094, O-63_R-1096, O-63_R-1097, O-64_R-1099, O-64_R-1100,
+            O-65_R-1102, O-65_R-1103, O-62_R-1105, O-63_R-1106, O-64_R-1107, O-65_R-1108]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-66_R-1095, O-67_R-1098, O-68_R-1101, O-69_R-1104]

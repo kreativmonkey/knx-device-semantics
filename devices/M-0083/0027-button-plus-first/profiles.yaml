@@ -1,1 +1,150 @@
-profiles: []
+profiles:
+  - id: button-legacy-key-1-switch
+    implements: input.light-switch
+    title: Switch a light (key 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 0}
+      - {param: UP-5501_R-5501, value: 0}
+    provides: [mdt/switch-key#1/switch-key]
+    verification: inferred
+  - id: button-legacy-key-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 1}
+    provides: [mdt/dim-key#1/dim-key]
+    verification: inferred
+  - id: button-legacy-key-1-blind
+    implements: input.blind
+    title: Move and stop a blind (key 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 2}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+  - id: button-legacy-key-1-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 0}
+      - {param: UP-5501_R-5501, value: 5}
+      - {param: UP-5517_R-5518, value: 1}
+      - {param: UP-5519_R-5520, value: 0}
+    provides: [mdt/raw-button-input-mode#1/raw-button-input-mode]
+    verification: inferred
+  - id: button-legacy-key-1-scene
+    implements: scene.trigger
+    title: Send a scene (key 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 3}
+      - {param: UP-5502_R-5502, value: 0}
+    provides: [mdt/scene-sender#1/scene-sender]
+    verification: inferred
+  - id: button-legacy-key-1-value
+    implements: button.value-send
+    title: Send a preset value (key 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 0}
+      - {param: UP-5501_R-5501, value: 256}
+      - {param: P-96_R-96, value: 0}
+    provides: [mdt/preset-value-sender#1/preset-value-sender]
+    verification: inferred
+  - id: button-legacy-key-2-switch
+    implements: input.light-switch
+    title: Switch a light (key 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 0}
+      - {param: UP-5560_R-5560, value: 0}
+    provides: [mdt/switch-key#9/switch-key]
+    verification: inferred
+  - id: button-legacy-key-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 1}
+    provides: [mdt/dim-key#2/dim-key]
+    verification: inferred
+  - id: button-legacy-key-2-blind
+    implements: input.blind
+    title: Move and stop a blind (key 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 2}
+    provides: [mdt/blind-key#2/blind-key]
+    verification: inferred
+  - id: button-legacy-key-2-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 0}
+      - {param: UP-5560_R-5560, value: 5}
+      - {param: UP-5576_R-5577, value: 1}
+      - {param: UP-5578_R-5579, value: 0}
+    provides: [mdt/raw-button-input-mode#2/raw-button-input-mode]
+    verification: inferred
+  - id: button-legacy-key-2-scene
+    implements: scene.trigger
+    title: Send a scene (key 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 3}
+      - {param: UP-5561_R-5561, value: 0}
+    provides: [mdt/scene-sender#2/scene-sender]
+    verification: inferred
+  - id: button-legacy-key-2-value
+    implements: button.value-send
+    title: Send a preset value (key 2)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 0}
+      - {param: UP-5560_R-5560, value: 256}
+      - {param: P-115_R-115, value: 0}
+    provides: [mdt/preset-value-sender#6/preset-value-sender]
+    verification: inferred
+  - id: button-legacy-rocker-1-switch
+    implements: input.light-switch
+    title: Switch a light (rocker 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 0}
+    provides: [mdt/switch-key#17/switch-key]
+    verification: inferred
+  - id: button-legacy-rocker-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (rocker 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 1}
+    provides: [mdt/dim-key-2#1/dim-key-2]
+    verification: inferred
+  - id: button-legacy-rocker-1-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 1)
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 2}
+    provides: [mdt/blind-key#3/blind-key]
+    verification: inferred

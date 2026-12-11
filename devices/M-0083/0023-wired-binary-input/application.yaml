@@ -4,3 +4,112 @@ name: Wired binary input
 variant: wired-binary-input
 versions:
   - "15"
+family: binary-input
+derived_activation: true
+coverage:
+  "15":
+    contact-state: covered
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    pulse-counter: not_present
+    metering: not_present
+    status-led: not_present
+    lock: covered
+    forced-operation: covered
+includes:
+  - module: mdt/binary-input
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..17"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11000, O-0_R-11002, O-0_R-11005, O-0_R-11014, O-0_R-10020, O-2_R-10023,
+            O-0_R-10021, O-2_R-10024, O-5_R-11028, O-5_R-11030, O-5_R-11033, O-5_R-11042,
+            O-5_R-10026, O-7_R-10029, O-5_R-10027, O-7_R-10030, O-0_R-38]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-2
+    blocks: [switch-key-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11001, O-0_R-11003, O-0_R-10022, O-2_R-10025, O-5_R-11029, O-5_R-11031,
+            O-5_R-10028, O-7_R-10031]
+      object-2: [O-1_R-11011, O-1_R-11012, O-1_R-11013, O-3_R-11024, O-6_R-11039, O-6_R-11040,
+            O-6_R-11041, O-8_R-11052]
+  - module: mdt/binary-input
+    alias: mdt/dim-key
+    blocks: [dim-key]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11009, O-5_R-11037]
+      object-2: [O-2_R-11010, O-7_R-11038]
+      object-3: [O-1_R-11008, O-6_R-11036]
+  - module: mdt/binary-input
+    alias: mdt/blind-key
+    blocks: [blind-key]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11006, O-5_R-11034, O-0_R-10000]
+      object-2: [O-1_R-11007, O-6_R-11035, O-1_R-10001]
+  - module: mdt/binary-input
+    alias: mdt/raw-button-input-mode
+    blocks: [raw-button-input-mode]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      mode-1: [UP-5517_R-5518, UP-5576_R-5577]
+      mode-2: [UP-5519_R-5520, UP-5578_R-5579]
+      object-1: [O-0_R-11004, O-5_R-11032]
+  - module: mdt/binary-input
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-2_R-11015, O-7_R-11043]
+  - module: mdt/binary-input
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11025, O-0_R-11026, O-0_R-11027, O-0_R-11, O-2_R-43, O-5_R-11053, O-5_R-11054,
+        O-5_R-11055, O-5_R-45, O-7_R-47]
+  - module: mdt/binary-input
+    alias: mdt/dim-key-2
+    blocks: [dim-key-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-0_R-10004
+      object-2: O-1_R-10003
+  - module: mdt/binary-input
+    alias: mdt/forced-switch-sender
+    blocks: [forced-switch-sender]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19]
+  - module: mdt/binary-input
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..11"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023,
+            O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051]

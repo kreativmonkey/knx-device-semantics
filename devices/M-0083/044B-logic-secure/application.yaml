@@ -5,102 +5,720 @@ variant: logic-secure
 versions:
   - "10"
 includes:
-  - module: mdt/logic-secure-device
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics
+    blocks: [device-diagnostics]
     instances: "1..1"
     addressing: name_template
-  - module: mdt/logic-secure-clock
+    instance_bindings:
+      object-1: O-1_R-8
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-7
+    blocks: [device-diagnostics-7]
     instances: "1..1"
     addressing: name_template
-  - module: mdt/logic-secure-device-monitor
-    instances: "1..10"
+    instance_bindings:
+      object-1: O-546_R-30
+  - module: mdt/logic-and-timing
+    alias: mdt/time-input
+    blocks: [time-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-6_R-25
+  - module: mdt/logic-and-timing
+    alias: mdt/date-input
+    blocks: [date-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-7_R-10
+  - module: mdt/logic-and-timing
+    alias: mdt/date-time-input
+    blocks: [date-time-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-8_R-11
+  - module: mdt/logic-and-timing
+    alias: mdt/solar-event-pulse
+    blocks: [solar-event-pulse]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-26_R-3, O-27_R-4, O-28_R-18, O-29_R-19]
+  - module: mdt/logic-and-timing
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-30_R-27, O-30_R-26]
+  - module: mdt/logic-and-timing
+    alias: mdt/daylight-saving-state
+    blocks: [daylight-saving-state]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-12_R-17
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-slots-1
+    blocks: [bus-device-monitor]
+    instances: "1..60"
     addressing: module_def
-    module_def: MD-2_M-2_MI-{n}
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-    instance_count_param: P-124_R-943
-    alias: mdt/logic-monitor-group-1
-  - module: mdt/logic-secure-device-monitor
-    instances: "1..10"
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-10
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-2-slots-1
+    blocks: [bus-device-monitor-2]
+    instances: "1..60"
     addressing: module_def
-    module_def: MD-2_M-3_MI-{n}
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-    instance_count_param: P-125_R-971
-    alias: mdt/logic-monitor-group-2
-  - module: mdt/logic-secure-device-monitor
-    instances: "1..10"
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-9
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-3-slots-1
+    blocks: &id001 [bus-device-monitor-3]
+    instances: "1..60"
     addressing: module_def
-    module_def: MD-2_M-4_MI-{n}
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-    instance_count_param: P-126_R-972
-    alias: mdt/logic-monitor-group-3
-  - module: mdt/logic-secure-device-monitor
-    instances: "1..10"
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-1
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-3-slots-2
+    blocks: *id001
+    instances: "1..60"
     addressing: module_def
-    module_def: MD-2_M-5_MI-{n}
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-    instance_count_param: P-127_R-973
-    alias: mdt/logic-monitor-group-4
-  - module: mdt/logic-secure-device-monitor
-    instances: "1..10"
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-3
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-3-slots-3
+    blocks: *id001
+    instances: "1..60"
     addressing: module_def
-    module_def: MD-2_M-6_MI-{n}
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-    instance_count_param: P-128_R-974
-    alias: mdt/logic-monitor-group-5
-  - module: mdt/logic-secure-device-monitor
-    instances: "1..10"
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-4
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-mode-slots-1
+    blocks: [bus-device-monitor-mode]
+    instances: "1..60"
     addressing: module_def
-    module_def: MD-2_M-7_MI-{n}
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-    instance_count_param: P-129_R-975
-    alias: mdt/logic-monitor-group-6
-  - module: mdt/device-monitor-group
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      mode-1: [MD-2_M-2_MI-1_UP-1_R-1, MD-2_M-2_MI-2_UP-1_R-1, MD-2_M-2_MI-3_UP-1_R-1,
+            MD-2_M-2_MI-4_UP-1_R-1, MD-2_M-2_MI-5_UP-1_R-1, MD-2_M-2_MI-6_UP-1_R-1,
+            MD-2_M-2_MI-7_UP-1_R-1, MD-2_M-2_MI-8_UP-1_R-1, MD-2_M-2_MI-9_UP-1_R-1,
+            MD-2_M-2_MI-10_UP-1_R-1, MD-2_M-3_MI-1_UP-1_R-1, MD-2_M-3_MI-2_UP-1_R-1,
+            MD-2_M-3_MI-3_UP-1_R-1, MD-2_M-3_MI-4_UP-1_R-1, MD-2_M-3_MI-5_UP-1_R-1,
+            MD-2_M-3_MI-6_UP-1_R-1, MD-2_M-3_MI-7_UP-1_R-1, MD-2_M-3_MI-8_UP-1_R-1,
+            MD-2_M-3_MI-9_UP-1_R-1, MD-2_M-3_MI-10_UP-1_R-1, MD-2_M-4_MI-1_UP-1_R-1,
+            MD-2_M-4_MI-2_UP-1_R-1, MD-2_M-4_MI-3_UP-1_R-1, MD-2_M-4_MI-4_UP-1_R-1,
+            MD-2_M-4_MI-5_UP-1_R-1, MD-2_M-4_MI-6_UP-1_R-1, MD-2_M-4_MI-7_UP-1_R-1,
+            MD-2_M-4_MI-8_UP-1_R-1, MD-2_M-4_MI-9_UP-1_R-1, MD-2_M-4_MI-10_UP-1_R-1,
+            MD-2_M-5_MI-1_UP-1_R-1, MD-2_M-5_MI-2_UP-1_R-1, MD-2_M-5_MI-3_UP-1_R-1,
+            MD-2_M-5_MI-4_UP-1_R-1, MD-2_M-5_MI-5_UP-1_R-1, MD-2_M-5_MI-6_UP-1_R-1,
+            MD-2_M-5_MI-7_UP-1_R-1, MD-2_M-5_MI-8_UP-1_R-1, MD-2_M-5_MI-9_UP-1_R-1,
+            MD-2_M-5_MI-10_UP-1_R-1, MD-2_M-6_MI-1_UP-1_R-1, MD-2_M-6_MI-2_UP-1_R-1,
+            MD-2_M-6_MI-3_UP-1_R-1, MD-2_M-6_MI-4_UP-1_R-1, MD-2_M-6_MI-5_UP-1_R-1,
+            MD-2_M-6_MI-6_UP-1_R-1, MD-2_M-6_MI-7_UP-1_R-1, MD-2_M-6_MI-8_UP-1_R-1,
+            MD-2_M-6_MI-9_UP-1_R-1, MD-2_M-6_MI-10_UP-1_R-1, MD-2_M-7_MI-1_UP-1_R-1,
+            MD-2_M-7_MI-2_UP-1_R-1, MD-2_M-7_MI-3_UP-1_R-1, MD-2_M-7_MI-4_UP-1_R-1,
+            MD-2_M-7_MI-5_UP-1_R-1, MD-2_M-7_MI-6_UP-1_R-1, MD-2_M-7_MI-7_UP-1_R-1,
+            MD-2_M-7_MI-8_UP-1_R-1, MD-2_M-7_MI-9_UP-1_R-1, MD-2_M-7_MI-10_UP-1_R-1]
+      mode-2: [MD-2_M-2_MI-1_P-2_R-14, MD-2_M-2_MI-2_P-2_R-14, MD-2_M-2_MI-3_P-2_R-14,
+            MD-2_M-2_MI-4_P-2_R-14, MD-2_M-2_MI-5_P-2_R-14, MD-2_M-2_MI-6_P-2_R-14,
+            MD-2_M-2_MI-7_P-2_R-14, MD-2_M-2_MI-8_P-2_R-14, MD-2_M-2_MI-9_P-2_R-14,
+            MD-2_M-2_MI-10_P-2_R-14, MD-2_M-3_MI-1_P-2_R-14, MD-2_M-3_MI-2_P-2_R-14,
+            MD-2_M-3_MI-3_P-2_R-14, MD-2_M-3_MI-4_P-2_R-14, MD-2_M-3_MI-5_P-2_R-14,
+            MD-2_M-3_MI-6_P-2_R-14, MD-2_M-3_MI-7_P-2_R-14, MD-2_M-3_MI-8_P-2_R-14,
+            MD-2_M-3_MI-9_P-2_R-14, MD-2_M-3_MI-10_P-2_R-14, MD-2_M-4_MI-1_P-2_R-14,
+            MD-2_M-4_MI-2_P-2_R-14, MD-2_M-4_MI-3_P-2_R-14, MD-2_M-4_MI-4_P-2_R-14,
+            MD-2_M-4_MI-5_P-2_R-14, MD-2_M-4_MI-6_P-2_R-14, MD-2_M-4_MI-7_P-2_R-14,
+            MD-2_M-4_MI-8_P-2_R-14, MD-2_M-4_MI-9_P-2_R-14, MD-2_M-4_MI-10_P-2_R-14,
+            MD-2_M-5_MI-1_P-2_R-14, MD-2_M-5_MI-2_P-2_R-14, MD-2_M-5_MI-3_P-2_R-14,
+            MD-2_M-5_MI-4_P-2_R-14, MD-2_M-5_MI-5_P-2_R-14, MD-2_M-5_MI-6_P-2_R-14,
+            MD-2_M-5_MI-7_P-2_R-14, MD-2_M-5_MI-8_P-2_R-14, MD-2_M-5_MI-9_P-2_R-14,
+            MD-2_M-5_MI-10_P-2_R-14, MD-2_M-6_MI-1_P-2_R-14, MD-2_M-6_MI-2_P-2_R-14,
+            MD-2_M-6_MI-3_P-2_R-14, MD-2_M-6_MI-4_P-2_R-14, MD-2_M-6_MI-5_P-2_R-14,
+            MD-2_M-6_MI-6_P-2_R-14, MD-2_M-6_MI-7_P-2_R-14, MD-2_M-6_MI-8_P-2_R-14,
+            MD-2_M-6_MI-9_P-2_R-14, MD-2_M-6_MI-10_P-2_R-14, MD-2_M-7_MI-1_P-2_R-14,
+            MD-2_M-7_MI-2_P-2_R-14, MD-2_M-7_MI-3_P-2_R-14, MD-2_M-7_MI-4_P-2_R-14,
+            MD-2_M-7_MI-5_P-2_R-14, MD-2_M-7_MI-6_P-2_R-14, MD-2_M-7_MI-7_P-2_R-14,
+            MD-2_M-7_MI-8_P-2_R-14, MD-2_M-7_MI-9_P-2_R-14, MD-2_M-7_MI-10_P-2_R-14]
+      object-1: O-2-0_R-2
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-4-slots-1
+    blocks: &id002 [bus-device-monitor-4]
+    instances: "1..60"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-5
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-4-slots-2
+    blocks: *id002
+    instances: "1..60"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-6
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-4-slots-3
+    blocks: *id002
+    instances: "1..60"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-7
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-4-slots-4
+    blocks: *id002
+    instances: "1..60"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-8
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-mode-2-slots-1
+    blocks: [bus-device-monitor-mode-2]
+    instances: "1..60"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      channel: CH-1
+      mode-1: [MD-2_M-2_MI-1_UP-1_R-1, MD-2_M-2_MI-2_UP-1_R-1, MD-2_M-2_MI-3_UP-1_R-1,
+            MD-2_M-2_MI-4_UP-1_R-1, MD-2_M-2_MI-5_UP-1_R-1, MD-2_M-2_MI-6_UP-1_R-1,
+            MD-2_M-2_MI-7_UP-1_R-1, MD-2_M-2_MI-8_UP-1_R-1, MD-2_M-2_MI-9_UP-1_R-1,
+            MD-2_M-2_MI-10_UP-1_R-1, MD-2_M-3_MI-1_UP-1_R-1, MD-2_M-3_MI-2_UP-1_R-1,
+            MD-2_M-3_MI-3_UP-1_R-1, MD-2_M-3_MI-4_UP-1_R-1, MD-2_M-3_MI-5_UP-1_R-1,
+            MD-2_M-3_MI-6_UP-1_R-1, MD-2_M-3_MI-7_UP-1_R-1, MD-2_M-3_MI-8_UP-1_R-1,
+            MD-2_M-3_MI-9_UP-1_R-1, MD-2_M-3_MI-10_UP-1_R-1, MD-2_M-4_MI-1_UP-1_R-1,
+            MD-2_M-4_MI-2_UP-1_R-1, MD-2_M-4_MI-3_UP-1_R-1, MD-2_M-4_MI-4_UP-1_R-1,
+            MD-2_M-4_MI-5_UP-1_R-1, MD-2_M-4_MI-6_UP-1_R-1, MD-2_M-4_MI-7_UP-1_R-1,
+            MD-2_M-4_MI-8_UP-1_R-1, MD-2_M-4_MI-9_UP-1_R-1, MD-2_M-4_MI-10_UP-1_R-1,
+            MD-2_M-5_MI-1_UP-1_R-1, MD-2_M-5_MI-2_UP-1_R-1, MD-2_M-5_MI-3_UP-1_R-1,
+            MD-2_M-5_MI-4_UP-1_R-1, MD-2_M-5_MI-5_UP-1_R-1, MD-2_M-5_MI-6_UP-1_R-1,
+            MD-2_M-5_MI-7_UP-1_R-1, MD-2_M-5_MI-8_UP-1_R-1, MD-2_M-5_MI-9_UP-1_R-1,
+            MD-2_M-5_MI-10_UP-1_R-1, MD-2_M-6_MI-1_UP-1_R-1, MD-2_M-6_MI-2_UP-1_R-1,
+            MD-2_M-6_MI-3_UP-1_R-1, MD-2_M-6_MI-4_UP-1_R-1, MD-2_M-6_MI-5_UP-1_R-1,
+            MD-2_M-6_MI-6_UP-1_R-1, MD-2_M-6_MI-7_UP-1_R-1, MD-2_M-6_MI-8_UP-1_R-1,
+            MD-2_M-6_MI-9_UP-1_R-1, MD-2_M-6_MI-10_UP-1_R-1, MD-2_M-7_MI-1_UP-1_R-1,
+            MD-2_M-7_MI-2_UP-1_R-1, MD-2_M-7_MI-3_UP-1_R-1, MD-2_M-7_MI-4_UP-1_R-1,
+            MD-2_M-7_MI-5_UP-1_R-1, MD-2_M-7_MI-6_UP-1_R-1, MD-2_M-7_MI-7_UP-1_R-1,
+            MD-2_M-7_MI-8_UP-1_R-1, MD-2_M-7_MI-9_UP-1_R-1, MD-2_M-7_MI-10_UP-1_R-1]
+      object-1: O-2-0_R-2
+      slot: [MD-2_M-2_MI-1, MD-2_M-2_MI-2, MD-2_M-2_MI-3, MD-2_M-2_MI-4, MD-2_M-2_MI-5,
+            MD-2_M-2_MI-6, MD-2_M-2_MI-7, MD-2_M-2_MI-8, MD-2_M-2_MI-9, MD-2_M-2_MI-10,
+            MD-2_M-3_MI-1, MD-2_M-3_MI-2, MD-2_M-3_MI-3, MD-2_M-3_MI-4, MD-2_M-3_MI-5, MD-2_M-3_MI-6,
+        MD-2_M-3_MI-7, MD-2_M-3_MI-8, MD-2_M-3_MI-9, MD-2_M-3_MI-10, MD-2_M-4_MI-1, MD-2_M-4_MI-2,
+            MD-2_M-4_MI-3, MD-2_M-4_MI-4, MD-2_M-4_MI-5, MD-2_M-4_MI-6, MD-2_M-4_MI-7, MD-2_M-4_MI-8,
+        MD-2_M-4_MI-9, MD-2_M-4_MI-10, MD-2_M-5_MI-1, MD-2_M-5_MI-2, MD-2_M-5_MI-3, MD-2_M-5_MI-4,
+            MD-2_M-5_MI-5, MD-2_M-5_MI-6, MD-2_M-5_MI-7, MD-2_M-5_MI-8, MD-2_M-5_MI-9,
+            MD-2_M-5_MI-10, MD-2_M-6_MI-1, MD-2_M-6_MI-2, MD-2_M-6_MI-3, MD-2_M-6_MI-4,
+            MD-2_M-6_MI-5, MD-2_M-6_MI-6, MD-2_M-6_MI-7, MD-2_M-6_MI-8, MD-2_M-6_MI-9,
+            MD-2_M-6_MI-10, MD-2_M-7_MI-1, MD-2_M-7_MI-2, MD-2_M-7_MI-3, MD-2_M-7_MI-4,
+            MD-2_M-7_MI-5, MD-2_M-7_MI-6, MD-2_M-7_MI-7, MD-2_M-7_MI-8, MD-2_M-7_MI-9,
+            MD-2_M-7_MI-10]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-5
+    blocks: [bus-device-monitor-5]
     instances: "1..6"
     addressing: name_template
     instance_bindings:
-      operation:
-        - O-536_R-37
-        - O-537_R-38
-        - O-538_R-39
-        - O-539_R-40
-        - O-540_R-41
-        - O-547_R-42
-      alarm:
-        - O-536_R-31
-        - O-537_R-32
-        - O-538_R-33
-        - O-539_R-34
-        - O-540_R-35
-        - O-547_R-36
-    parameter_bindings:
-      enabled: P-104_R-416
-      polarity: P-105_R-448
-  - module: mdt/device-monitor-group-switch
+      object-1: [O-536_R-37, O-537_R-38, O-538_R-39, O-539_R-40, O-540_R-41, O-547_R-42]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-6
+    blocks: [bus-device-monitor-6]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-536_R-31, O-537_R-32, O-538_R-33, O-539_R-34, O-540_R-35, O-547_R-36]
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key
+    blocks: [switch-key]
     instances: "1..5"
     addressing: name_template
     instance_bindings:
-      switch:
-        - O-541_R-43
-        - O-542_R-44
-        - O-543_R-45
-        - O-544_R-46
-        - O-545_R-47
-    parameter_bindings:
-      enabled: P-104_R-416
-      switch-enabled: P-121_R-938
-  - module: mdt/logic-timing
+      object-1: [O-541_R-43, O-542_R-44, O-543_R-45, O-544_R-46, O-545_R-47]
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-2-slots-1
+    blocks: &id003 [switch-key-2]
     instances: "1..36"
     addressing: module_def
     module_def: MD-1_M-1_MI-{n}
-    instance_count_param: P-46_R-1008
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-794
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-2-slots-2
+    blocks: *id003
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-801
+  - module: mdt/logic-and-timing
+    alias: mdt/scene-sender-2-slots-1
+    blocks: &id004 [scene-sender-2]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-795
+  - module: mdt/logic-and-timing
+    alias: mdt/scene-sender-2-slots-2
+    blocks: *id004
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-802
+  - module: mdt/logic-and-timing
+    alias: mdt/preset-value-sender-2-slots-1
+    blocks: &id005 [preset-value-sender-2]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-796
+  - module: mdt/logic-and-timing
+    alias: mdt/preset-value-sender-2-slots-2
+    blocks: *id005
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-797
+  - module: mdt/logic-and-timing
+    alias: mdt/preset-value-sender-2-slots-3
+    blocks: *id005
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-803
+  - module: mdt/logic-and-timing
+    alias: mdt/preset-value-sender-2-slots-4
+    blocks: *id005
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-804
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-4-slots-1
+    blocks: &id006 [switch-key-4]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-785
+      object-2: O-2-1_R-786
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-4-slots-2
+    blocks: *id006
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-2_R-788
+      object-2: O-2-3_R-789
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-4-slots-3
+    blocks: *id006
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-4_R-790
+      object-2: O-2-5_R-791
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-4-slots-4
+    blocks: *id006
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-6_R-792
+      object-2: O-2-7_R-793
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-548_R-28
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-1
+    blocks: &id007 [boolean-logic-3]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-1
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-2
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-2_R-22
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-3
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-4_R-43
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-4
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-5_R-47
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-5
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-6_R-51
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-6
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-0_R-61
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-7
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-1_R-62
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-8
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-2_R-63
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-9
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-3_R-64
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-10
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-4_R-65
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-11
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-5_R-66
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-12
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-6_R-67
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-3-slots-13
+    blocks: *id007
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-7_R-68
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-4-slots-1
+    blocks: &id008 [boolean-logic-4]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-9_R-69
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-4-slots-2
+    blocks: *id008
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-9_R-223
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-4-slots-3
+    blocks: *id008
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-2_R-817
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-4-slots-4
+    blocks: *id008
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-5_R-820
+  - module: mdt/logic-and-timing
+    alias: mdt/boolean-logic-4-slots-5
+    blocks: *id008
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-8_R-823
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock-2-slots-1
+    blocks: &id009 [function-lock-2]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-8_R-73
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock-2-slots-2
+    blocks: *id009
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-8_R-83
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock-2-slots-3
+    blocks: *id009
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-8_R-193
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock-2-slots-4
+    blocks: *id009
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-9_R-59
+  - module: mdt/logic-and-timing
+    alias: mdt/alarm-message-sender-slots-1
+    blocks: &id010 [alarm-message-sender]
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-9_R-1168
+  - module: mdt/logic-and-timing
+    alias: mdt/alarm-message-sender-slots-2
+    blocks: *id010
+    instances: "1..36"
+    addressing: module_def
+    module_def: MD-1_M-1_MI-{n}
+    instance_bindings:
+      channel: CH-1
+      object-1: O-2-9_R-1169
+family: logic-and-timing
+derived_activation: true
+coverage:
+  "10":
+    logic: covered
+    timer: covered
+    clock: covered
+    solar: covered
+    monitor: covered
+    protection: not_present
+    notification: covered
+    gateway-data: not_present
+    diagnostics: covered
+    lock: covered

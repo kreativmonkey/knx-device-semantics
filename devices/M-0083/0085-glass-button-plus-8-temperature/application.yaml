@@ -7,24 +7,21 @@ versions:
 family: glass-control
 derived_activation: true
 coverage:
-  '10':
+  "10":
     switch-key: covered
     dim-key: covered
     blind-key: covered
     scene-key: covered
     value-key: covered
-    status-led: {open: Review the indicator inputs and how the key layout associates them with keys.}
-    display-text: {open: Check for writable text inputs and distinguish status text from alarm text.}
-    display-alarm: {open: 'Review the message inputs, priority and the supported text or binary encoding.'}
+    status-led: covered
+    display-text: not_present
+    display-alarm: not_present
     room-temperature: covered
-    thermostat: {open: Review which hardware variants expose a controller or a room setpoint
-        control.}
-    proximity: {open: Check for an integrated sensor that can wake the display when someone
-        approaches.}
-    display-presence: {open: Check for an external presence input that controls the display state.}
-    day-night: {open: Review the day and night signal and its configurable polarity.}
-    brightness: {open: Distinguish brightness commands for the display or indicators from sensor
-        outputs.}
+    thermostat: not_present
+    proximity: not_present
+    display-presence: not_present
+    day-night: covered
+    brightness: covered
     lock: covered
 includes:
   - module: mdt/glass-control
@@ -126,3 +123,51 @@ includes:
             O-29_R-189, O-29_R-190, O-34_R-230, O-34_R-231, O-34_R-268, O-34_R-269, O-34_R-270,
             O-34_R-271, O-39_R-297, O-39_R-298, O-39_R-299, O-39_R-300, O-39_R-301, O-44_R-337,
             O-74_R-6, O-74_R-90, O-74_R-96]
+  - module: mdt/glass-control
+    alias: mdt/review-forced-switch-sender
+    blocks: [forced-switch-sender]
+    instances: "1..25"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19, O-10_R-20, O-10_R-21,
+            O-10_R-22, O-15_R-23, O-15_R-24, O-15_R-25, O-20_R-61, O-20_R-66, O-20_R-146, O-25_R-176,
+        O-25_R-177, O-25_R-178, O-30_R-211, O-30_R-254, O-30_R-256, O-35_R-287, O-35_R-288,
+            O-35_R-289, O-40_R-336]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator
+    blocks: [status-indicator]
+    instances: "1..54"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-57_R-1, O-57_R-40, O-57_R-41, O-57_R-71, O-57_R-72, O-57_R-73, O-58_R-2,
+            O-58_R-80, O-58_R-81, O-58_R-84, O-58_R-85, O-58_R-98, O-59_R-3, O-59_R-88, O-59_R-97,
+            O-59_R-101, O-59_R-102, O-59_R-103, O-60_R-93, O-60_R-94, O-60_R-106, O-60_R-107,
+            O-60_R-110, O-60_R-111, O-61_R-203, O-61_R-204, O-61_R-205, O-61_R-206, O-61_R-207,
+            O-61_R-208, O-62_R-217, O-62_R-218, O-62_R-219, O-62_R-220, O-62_R-221, O-62_R-222,
+            O-63_R-233, O-63_R-234, O-63_R-235, O-63_R-311, O-63_R-312, O-63_R-313, O-64_R-320,
+            O-64_R-321, O-64_R-322, O-64_R-323, O-64_R-324, O-64_R-325, O-73_R-5, O-73_R-62,
+            O-73_R-63, O-73_R-64, O-73_R-91, O-73_R-114]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..48"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-65_R-9, O-65_R-11, O-65_R-58, O-65_R-67, O-65_R-78, O-65_R-79, O-66_R-4,
+            O-66_R-10, O-66_R-82, O-66_R-83, O-66_R-86, O-66_R-87, O-67_R-42, O-67_R-92, O-67_R-99,
+            O-67_R-100, O-67_R-104, O-67_R-105, O-68_R-13, O-68_R-95, O-68_R-108, O-68_R-109,
+            O-68_R-112, O-68_R-113, O-69_R-209, O-69_R-212, O-69_R-213, O-69_R-214, O-69_R-215,
+            O-69_R-216, O-70_R-225, O-70_R-226, O-70_R-227, O-70_R-228, O-70_R-229, O-70_R-232,
+            O-71_R-314, O-71_R-315, O-71_R-316, O-71_R-317, O-71_R-318, O-71_R-319, O-72_R-326,
+            O-72_R-327, O-72_R-328, O-72_R-329, O-72_R-330, O-72_R-331]
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel
+    blocks: [display-panel]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-75_R-7, O-75_R-89]

@@ -5,91 +5,173 @@ variant: interface-6f
 versions:
   - "16"
 includes:
-  - module: mdt/binary-input-indicator
+  - module: mdt/binary-input
+    alias: mdt/switch-output
+    blocks: [switch-output]
     instances: "1..6"
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      mode: [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021, P-19_R-19, P-19_R-19]
-      mode-2: [UP-5500_R-5500, UP-5559_R-5559, UP-60_R-60, UP-241_R-241, UP-381_R-381, UP-508_R-508]
-      output: [O-42_R-1, O-43_R-2, O-44_R-74, O-45_R-117, O-46_R-166, O-47_R-209]
-  - module: mdt/binary-input-contact
-    instances: "1..2"
-    addressing: name_template
-    instance_bindings:
-      switch-channel: CH-0
-      switch-mode: P-1007_R-1007
-      switch-mode-2: [UP-5500_R-5500, UP-5559_R-5559]
-      switch-subfunction: [UP-5501_R-5501, UP-5560_R-5560]
-      switch-output: [O-0_R-221, O-5_R-222]
-      switch-2-setting: [P-5504_R-5504, P-5563_R-5563]
-      switch-2-output: [O-0_R-10020, O-5_R-10026]
-      switch-3-output: [O-0_R-10021, O-5_R-10027]
-      switch-4-output: [O-0_R-10022, O-5_R-10028]
-      switch-5-output: [O-0_R-11000, O-5_R-11028]
-      switch-6-output: [O-0_R-11001, O-5_R-11029]
-      switch-7-output: [O-0_R-11002, O-5_R-11030]
-      switch-8-output: [O-0_R-11003, O-5_R-11031]
-      contact-state-output: [O-0_R-11004, O-5_R-11032]
-      contact-state-2-output: [O-0_R-11005, O-5_R-11033]
-      blind-move: [O-0_R-11006, O-5_R-11034]
-      blind-step-stop: [O-1_R-11007, O-6_R-11035]
-      dim-switch: [O-0_R-11009, O-5_R-11037]
-      dim-dim: [O-1_R-11008, O-6_R-11036]
-      contact-state-3-output: [O-0_R-11014, O-5_R-11042]
-      switch-feedback-output: [O-1_R-220, O-6_R-223]
-      switch-feedback-2-output: [O-1_R-11011, O-6_R-11039]
-      switch-feedback-3-output: [O-1_R-11012, O-6_R-11040]
-      switch-feedback-4-output: [O-1_R-11013, O-6_R-11041]
-      switch-9-setting: [P-5505_R-5505, P-5564_R-5564]
-      switch-9-output: [O-2_R-10023, O-7_R-10029]
-      switch-10-output: [O-2_R-10024, O-7_R-10030]
-      switch-11-output: [O-2_R-10025, O-7_R-10031]
-      switch-feedback-5-output: [O-2_R-11010, O-7_R-11038]
-      switch-feedback-6-output: [O-3_R-11024, O-8_R-11052]
-  - module: mdt/binary-input-contact-2
-    instances: "1..4"
-    addressing: name_template
-    instance_bindings:
-      switch-channel: CH-0
-      switch-mode: [P-1021_R-1021, P-1021_R-1021, P-19_R-19, P-19_R-19]
-      switch-mode-2: [UP-60_R-60, UP-241_R-241, UP-381_R-381, UP-508_R-508]
-      switch-setting: [P-189_R-189, P-301_R-301, P-456_R-456, P-568_R-568]
-      switch-output: [O-10_R-21, O-15_R-78, O-20_R-124, O-25_R-170]
-      switch-2-output: [O-10_R-22, O-15_R-79, O-20_R-125, O-25_R-171]
-      switch-3-output: [O-10_R-24, O-15_R-80, O-20_R-126, O-25_R-172]
-      switch-4-subfunction: [UP-67_R-67, UP-242_R-242, UP-388_R-388, UP-509_R-509]
-      switch-4-output: [O-10_R-25, O-15_R-81, O-20_R-127, O-25_R-173]
-      switch-5-output: [O-10_R-26, O-15_R-82, O-20_R-128, O-25_R-174]
-      switch-6-output: [O-10_R-27, O-15_R-83, O-20_R-129, O-25_R-175]
-      switch-7-output: [O-10_R-28, O-15_R-84, O-20_R-130, O-25_R-176]
-      contact-state-output: [O-10_R-29, O-15_R-85, O-20_R-131, O-25_R-177]
-      contact-state-2-output: [O-10_R-30, O-15_R-86, O-20_R-132, O-25_R-178]
-      blind-move: [O-10_R-31, O-15_R-87, O-20_R-133, O-25_R-179]
-      blind-step-stop: [O-11_R-52, O-16_R-96, O-21_R-144, O-26_R-188]
-      dim-switch: [O-10_R-32, O-15_R-88, O-20_R-134, O-25_R-180]
-      dim-dim: [O-11_R-53, O-16_R-97, O-21_R-145, O-26_R-189]
-      contact-state-3-output: [O-10_R-43, O-15_R-89, O-20_R-135, O-25_R-181]
-      switch-8-output: [O-10_R-224, O-15_R-226, O-20_R-229, O-25_R-230]
-      switch-feedback-output: [O-11_R-54, O-16_R-98, O-21_R-146, O-26_R-190]
-      switch-feedback-2-output: [O-11_R-55, O-16_R-99, O-21_R-147, O-26_R-191]
-      switch-feedback-3-output: [O-11_R-56, O-16_R-100, O-21_R-148, O-26_R-192]
-      switch-feedback-4-output: [O-11_R-225, O-16_R-227, O-21_R-228, O-26_R-231]
-      switch-9-setting: [P-193_R-193, P-305_R-305, P-460_R-460, P-572_R-572]
-      switch-9-output: [O-12_R-64, O-17_R-107, O-22_R-156, O-27_R-199]
-      switch-10-output: [O-12_R-65, O-17_R-108, O-22_R-157, O-27_R-200]
-      switch-11-output: [O-12_R-66, O-17_R-109, O-22_R-158, O-27_R-201]
-      switch-feedback-5-output: [O-12_R-67, O-17_R-110, O-22_R-159, O-27_R-202]
-      switch-feedback-6-output: [O-13_R-73, O-18_R-116, O-23_R-165, O-28_R-208]
-  - module: mdt/binary-input-paired
+      object-1: [O-42_R-1, O-43_R-2, O-44_R-74, O-45_R-117, O-46_R-166, O-47_R-209]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-preset-1
+    blocks: [switch-key-preset]
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      switch-channel: CH-0
-      switch-mode: [P-1007_R-1007, P-1021_R-1021, P-19_R-19]
-      switch-setting: [P-1014_R-1014, P-352_R-352, P-619_R-619]
-      switch-output: [O-0_R-23, O-10_R-18, O-20_R-121]
-      blind-move: [O-0_R-10000, O-10_R-19, O-20_R-122]
-      blind-step-stop: [O-1_R-10001, O-11_R-50, O-21_R-142]
-      dim-switch: [O-0_R-10004, O-10_R-20, O-20_R-123]
-      dim-dim: [O-1_R-10003, O-11_R-51, O-21_R-143]
+      channel: CH-0
+      object-1: [O-0_R-23, O-10_R-18, O-20_R-121]
+      preset-set-1: [P-1007_R-1007, P-1021_R-1021, P-19_R-19]
+      preset-set-2: [P-1014_R-1014, P-352_R-352, P-619_R-619]
+  - module: mdt/binary-input
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..66"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-221, O-0_R-10020, O-0_R-10021, O-0_R-10022, O-0_R-11000, O-0_R-11001,
+            O-0_R-11002, O-0_R-11003, O-2_R-10023, O-2_R-10024, O-2_R-10025, O-5_R-222, O-5_R-10026,
+            O-5_R-10027, O-5_R-10028, O-5_R-11028, O-5_R-11029, O-5_R-11030, O-5_R-11031,
+            O-7_R-10029, O-7_R-10030, O-7_R-10031, O-10_R-21, O-10_R-22, O-10_R-24, O-10_R-25,
+            O-10_R-26, O-10_R-27, O-10_R-28, O-10_R-224, O-12_R-64, O-12_R-65, O-12_R-66, O-15_R-78,
+            O-15_R-79, O-15_R-80, O-15_R-81, O-15_R-82, O-15_R-83, O-15_R-84, O-15_R-226, O-17_R-107,
+        O-17_R-108, O-17_R-109, O-20_R-124, O-20_R-125, O-20_R-126, O-20_R-127, O-20_R-128,
+            O-20_R-129, O-20_R-130, O-20_R-229, O-22_R-156, O-22_R-157, O-22_R-158, O-25_R-170,
+            O-25_R-171, O-25_R-172, O-25_R-173, O-25_R-174, O-25_R-175, O-25_R-176, O-25_R-230,
+            O-27_R-199, O-27_R-200, O-27_R-201]
+  - module: mdt/binary-input
+    alias: mdt/raw-button-input
+    blocks: [raw-button-input]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11004, O-0_R-11005, O-0_R-11014, O-5_R-11032, O-5_R-11033, O-5_R-11042,
+            O-10_R-29, O-10_R-30, O-10_R-43, O-15_R-85, O-15_R-86, O-15_R-89, O-20_R-131, O-20_R-132,
+        O-20_R-135, O-25_R-177, O-25_R-178, O-25_R-181]
+  - module: mdt/binary-input
+    alias: mdt/blind-key-preset-1
+    blocks: [blind-key-preset]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-10000, O-10_R-19, O-20_R-122]
+      object-2: [O-1_R-10001, O-11_R-50, O-21_R-142]
+      preset-set-1: [P-1007_R-1007, P-1021_R-1021, P-19_R-19]
+      preset-set-2: [P-1014_R-1014, P-352_R-352, P-619_R-619]
+  - module: mdt/binary-input
+    alias: mdt/blind-key
+    blocks: [blind-key]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11006, O-5_R-11034, O-10_R-31, O-15_R-87, O-20_R-133, O-25_R-179]
+      object-2: [O-1_R-11007, O-6_R-11035, O-11_R-52, O-16_R-96, O-21_R-144, O-26_R-188]
+  - module: mdt/binary-input
+    alias: mdt/dim-key-2-preset-1
+    blocks: [dim-key-2-preset]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-10004, O-10_R-20, O-20_R-123]
+      object-2: [O-1_R-10003, O-11_R-51, O-21_R-143]
+      preset-set-1: [P-1007_R-1007, P-1021_R-1021, P-19_R-19]
+      preset-set-2: [P-1014_R-1014, P-352_R-352, P-619_R-619]
+  - module: mdt/binary-input
+    alias: mdt/dim-key-2
+    blocks: [dim-key-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11009, O-5_R-11037, O-10_R-32, O-15_R-88, O-20_R-134, O-25_R-180]
+      object-2: [O-1_R-11008, O-6_R-11036, O-11_R-53, O-16_R-97, O-21_R-145, O-26_R-189]
+  - module: mdt/binary-input
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
+    instances: "1..36"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-1_R-220, O-1_R-11011, O-1_R-11012, O-1_R-11013, O-2_R-11010, O-3_R-11024,
+            O-6_R-223, O-6_R-11039, O-6_R-11040, O-6_R-11041, O-7_R-11038, O-8_R-11052, O-11_R-54,
+            O-11_R-55, O-11_R-56, O-11_R-225, O-12_R-67, O-13_R-73, O-16_R-98, O-16_R-99, O-16_R-100,
+        O-16_R-227, O-17_R-110, O-18_R-116, O-21_R-146, O-21_R-147, O-21_R-148, O-21_R-228,
+            O-22_R-159, O-23_R-165, O-26_R-190, O-26_R-191, O-26_R-192, O-26_R-231, O-27_R-202,
+            O-28_R-208]
+  - module: mdt/binary-input
+    alias: mdt/forced-switch-sender
+    blocks: [forced-switch-sender]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11, O-0_R-12, O-0_R-13, O-5_R-14, O-5_R-15, O-5_R-16, O-10_R-3, O-10_R-4,
+            O-10_R-17, O-15_R-75, O-15_R-76, O-15_R-77, O-20_R-118, O-20_R-119, O-20_R-120,
+            O-25_R-167, O-25_R-168, O-25_R-169]
+  - module: mdt/binary-input
+    alias: mdt/pulse-counter
+    blocks: [pulse-counter]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11017, O-5_R-11045, O-10_R-44, O-15_R-90, O-20_R-136, O-25_R-182]
+  - module: mdt/binary-input
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11025, O-0_R-11026, O-0_R-11027, O-5_R-11053, O-5_R-11054, O-5_R-11055,
+            O-10_R-45, O-10_R-46, O-10_R-47, O-15_R-91, O-15_R-92, O-15_R-93, O-20_R-137, O-20_R-138,
+        O-20_R-139, O-25_R-183, O-25_R-184, O-25_R-185]
+  - module: mdt/binary-input
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-2_R-11015, O-7_R-11043, O-12_R-68, O-17_R-111, O-22_R-160, O-27_R-203]
+  - module: mdt/binary-input
+    alias: mdt/pulse-counter-2
+    blocks: [pulse-counter-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-11016, O-8_R-11044, O-13_R-72, O-18_R-115, O-23_R-164, O-28_R-207]
+  - module: mdt/binary-input
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..39"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11020, O-4_R-11021, O-4_R-11022,
+            O-4_R-11023, O-9_R-11046, O-9_R-11047, O-9_R-11048, O-9_R-11049, O-9_R-11050,
+            O-9_R-11051, O-14_R-57, O-14_R-58, O-14_R-59, O-14_R-60, O-14_R-61, O-14_R-62, O-14_R-63,
+        O-19_R-101, O-19_R-102, O-19_R-103, O-19_R-104, O-19_R-105, O-19_R-106, O-24_R-149,
+            O-24_R-150, O-24_R-151, O-24_R-152, O-24_R-153, O-24_R-154, O-24_R-155, O-29_R-193,
+            O-29_R-194, O-29_R-195, O-29_R-196, O-29_R-197, O-29_R-198]
+family: binary-input
+derived_activation: true
+coverage:
+  "16":
+    contact-state: covered
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    pulse-counter: covered
+    metering: not_present
+    status-led: not_present
+    lock: covered
+    forced-operation: covered

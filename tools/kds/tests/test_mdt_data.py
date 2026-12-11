@@ -32,8 +32,13 @@ def test_central_panels_share_ventilation_and_keep_aliases(mdt_repo: Repo) -> No
 
 
 def test_dedicated_schedules_implement_timed_switch(mdt_repo: Repo) -> None:
-  for module in ("mdt/time-switch", "mdt/time-switch-flat"):
-    assert mdt_repo.modules[module].profiles.profiles[0].implements == "logic.timed-switch"
+  devices = _ROOT / "devices/M-0083"
+  for directory in ("0055-time-switch", "0255-time-switch-display"):
+    entry = mdt_repo.applications[devices / directory]
+    for version in entry.application.versions:
+      expanded = expand_application(mdt_repo, entry, version)
+      assert not expanded.findings
+      assert sum(profile.implements == "logic.timed-switch" for profile in expanded.profiles) == 20
 
 
 def test_legacy_temperature_humidity_version_reuses_current_variant(mdt_repo: Repo) -> None:
