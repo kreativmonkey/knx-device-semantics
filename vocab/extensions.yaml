@@ -617,6 +617,48 @@ roles:
     description: Reports whether the clock uses summer or winter time with the configured polarity.
     dpt: [DPST-1-1]
     rationale: The standard roles have no daylight saving state.
+  - id: XDR-ExternalMotion
+    name: External movement trigger
+    description: Accepts a motion signal from another detector to drive local detection logic.
+    dpt: [DPST-1-1, DPST-1-2, DPST-1-10, DPST-1-18]
+    rationale: A movement trigger is an input to detection logic rather than a load command.
+    standard_candidate: DR-1
+  - id: XDR-DetectionAlarm
+    name: Motion notification output
+    description: Signals motion through a dedicated monitoring channel with its configured polarity.
+    dpt: [DPST-1-1, DPST-1-5]
+    rationale: An alarm or notification from a detector is independent of its lighting channels.
+    standard_candidate: DR-2
+  - id: XDR-ForcedSwitch
+    name: Forced switching command
+    description: Overrides the automatic switching state or releases the override.
+    dpt: [DPST-2-1]
+    rationale: The standard switch command has no separate control bit to release an override.
+    standard_candidate: DR-1
+  - id: XDR-CondensationAlarm
+    name: Condensation protection alarm
+    description: Signals that condensation protection should interrupt cooling.
+    dpt: [DPST-1-5]
+    rationale: A condensation alarm inhibits cooling independently of comfort mode or demand.
+    standard_candidate: DR-12
+  - id: XDR-EquipmentFault
+    name: Equipment or sensor fault
+    description: Reports a failure detected in an equipment unit or one of its sensors.
+    dpt: [DPT-1, DPST-1-1, DPST-1-5]
+    rationale: Standard on/off feedback reports operating state and cannot identify a fault.
+    standard_candidate: DR-2
+  - id: XDR-ThermostatModeTrigger
+    name: Binary thermostat mode input
+    description: Requests the operating mode assigned to this binary input.
+    dpt: [DPST-1-1, DPST-1-2]
+    rationale: A dedicated binary input selects one mode rather than sending the HVAC mode enumeration.
+    standard_candidate: DR-12
+  - id: XDR-WindowClosedInput
+    name: Window closed input
+    description: Receives the window state using one for closed and zero for open.
+    dpt: [DPST-1-9]
+    rationale: The HVAC interlock uses the open and close encoding rather than the standard window status encoding.
+    standard_candidate: DR-13
 blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
@@ -626,9 +668,11 @@ blocks:
     rationale: The standard function blocks describe specific functions such as switching and shading.
   - id: XFB-PresenceSensor
     name: Presence sensor
-    description: Reports occupancy of a monitored area.
+    description: Reports occupancy or motion alarms and can receive triggers from other detectors.
     roles:
       - XDR-Occupancy
+      - XDR-ExternalMotion
+      - XDR-DetectionAlarm
     rationale: The standard vocabulary has no block for reporting room occupancy.
   - id: XFB-IndoorClimateSensor
     name: Indoor climate sensor
@@ -675,6 +719,7 @@ blocks:
       - XDR-FanSpeedCommand
       - XDR-ActiveFanSpeed
       - XDR-HeatingCoolingSelection
+      - XDR-WindowClosedInput
     rationale: The standard vocabulary has thermostat roles but no function block for combined fan and
       temperature controls.
   - id: XFB-ColourActuator
@@ -763,6 +808,7 @@ blocks:
       - DR-12
       - DR-13
       - DR-17
+      - XDR-ThermostatModeTrigger
     rationale: The standard defines thermostat function types and roles without a thermostat function block.
   - id: XFB-ColourControlSensor
     name: Light colour control sensor
@@ -904,6 +950,7 @@ blocks:
       - XDR-OperatingDurationReset
       - XDR-SupervisedBatteryLow
       - XDR-CommunicationError
+      - XDR-EquipmentFault
     rationale: Device health is separate from application-specific control and feedback.
   - id: XFB-AnalogInput
     name: Analog signal input
@@ -955,4 +1002,27 @@ blocks:
       - XDR-DayNightState
       - XDR-DaylightSavingState
     rationale: The standard functional blocks do not cover time distribution or calculated solar events.
+  - id: XFB-DayNightSignal
+    name: Day and night signal
+    description: Publishes or receives the day and night state for a building function.
+    roles: [XDR-DayNightState]
+    rationale: The state is shared by functions beyond display and lighting.
+    standard_candidate: FB-Light.20Switching.20Sensor.20Basic
+  - id: XFB-ForcedSwitchControl
+    name: Forced switching control
+    description: Receives a priority override and returns control to automation on release.
+    roles: [XDR-ForcedSwitch]
+    rationale: Forced switching overrides the normal load command until the override is released.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-SensorSurfaceHeating
+    name: Sensor surface heating
+    description: Reports operation of the heater used to dry or defrost a sensor surface.
+    roles: [DR-2]
+    rationale: This describes sensor maintenance rather than a lighting or room heating load.
+    standard_candidate: FB-Light.20Switching.20Actuator.20Basic
+  - id: XFB-ClimateProtection
+    name: Climate protection
+    description: Reports temperature limits or uses alarm inputs to protect the heating or cooling system.
+    roles: [XDR-ThresholdExceeded, XDR-ThresholdUnderrun, XDR-CondensationAlarm]
+    rationale: Protection signals are separate from regular thermostat setpoint and mode control.
 properties: []
