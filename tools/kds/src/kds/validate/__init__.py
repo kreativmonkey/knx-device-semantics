@@ -1,10 +1,9 @@
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Literal
 
-from kds.expand import expand_application, module_instances, render_instance
+from kds.expand import expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX
-from kds.model import LibraryProfileType
+from kds.model import Block, LibraryProfileType, Profile
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, load_repo
 from kds.validate.rules_library import library_findings
 from kds.validate.rules_profiles import (
@@ -33,6 +32,13 @@ def _source_findings(entry: AppEntry | ModuleEntry, repo: Repo) -> Iterator[Find
   yield from documentation_sources(entry)
   yield from duplicate_ids([b.id for b in entry.semantics.blocks], semantics, "blocks")
   yield from duplicate_ids([p.id for p in entry.profiles.profiles], profiles, "profiles")
+  for file, section, items in (
+    (semantics, "blocks", entry.semantics.blocks),
+    (profiles, "profiles", entry.profiles.profiles),
+  ):
+    for i, item in enumerate(items):
+      if "#" in item.id:
+        yield Finding("R07", "error", file, f"{section}[{i}].id", "'#' is reserved for expansion")
   for i, block in enumerate(entry.semantics.blocks):
     yield from block_vocabulary(block, repo.vocab, semantics, f"blocks[{i}]")
     if isinstance(entry, AppEntry):
@@ -41,25 +47,22 @@ def _source_findings(entry: AppEntry | ModuleEntry, repo: Repo) -> Iterator[Find
     yield from profile_properties(profile, repo.vocab, profiles, f"profiles[{i}]")
 
 
-def _location(
-  repo: Repo, entry: AppEntry, identifier: str, index: int, section: Literal["blocks", "profiles"]
-) -> tuple[Path, str]:
-  file = "semantics.yaml" if section == "blocks" else "profiles.yaml"
-  direct_count = len(entry.semantics.blocks if section == "blocks" else entry.profiles.profiles)
-  if index < direct_count:
-    return entry.dir / file, f"{section}[{index}]"
-  module_id, _, relative = identifier.partition("#")
-  instance, _, local_id = relative.partition("/")
-  ordinal = int(instance)
-  include = next(
-    include
-    for include in entry.application.includes
-    if include.scope_id == module_id and ordinal in module_instances(include)
-  )
-  module = repo.modules[include.module]
-  items = module.semantics.blocks if section == "blocks" else module.profiles.profiles
-  source = next(i for i, item in enumerate(items) if render_instance(item.id, ordinal) == local_id)
-  return module.dir / file, f"{section}[{source}]"
+def _expanded_duplicates(
+  items: list[Block] | list[Profile], origins: list[tuple[Path, str]], version: str
+) -> Iterator[Finding]:
+  seen: dict[str, tuple[Path, str]] = {}
+  for item, (file, path) in zip(items, origins, strict=True):
+    if (previous := seen.get(item.id)) is not None:
+      yield Finding(
+        "R07",
+        "error",
+        file,
+        f"{path}.id",
+        f"Duplicate expanded ID {item.id} in version {version}; "
+        f"first defined at {previous[0]}:{previous[1]}.id",
+      )
+    else:
+      seen[item.id] = (file, path)
 
 
 def _device_findings(
@@ -77,12 +80,17 @@ def _device_findings(
     yield from include_fingerprint(entry, fp)
     expanded = expand_application(repo, entry, version)
     yield from expanded.findings
+    duplicates = [
+      *_expanded_duplicates(expanded.blocks, expanded.block_origins, version),
+      *_expanded_duplicates(expanded.profiles, expanded.profile_origins, version),
+    ]
+    if duplicates:
+      yield from duplicates
+      continue
     blocks = {block.id: block for block in expanded.blocks}
-    for i, block in enumerate(expanded.blocks):
-      file, path = _location(repo, entry, block.id, i, "blocks")
+    for block, (file, path) in zip(expanded.blocks, expanded.block_origins, strict=True):
       yield from block_fingerprint(block, fp, repo.vocab, file, path)
-    for i, profile in enumerate(expanded.profiles):
-      file, path = _location(repo, entry, profile.id, i, "profiles")
+    for profile, (file, path) in zip(expanded.profiles, expanded.profile_origins, strict=True):
       yield from profile_scope(profile, entry, fp, file, path)
       yield from provided_scope(profile, blocks, file, path)
       provided, findings = provided_blocks(profile, blocks, file, path)

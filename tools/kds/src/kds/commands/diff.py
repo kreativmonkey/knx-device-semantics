@@ -11,7 +11,9 @@ from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
 from kds.diff import describe_changes, diff_fingerprints
-from kds.fingerprint import FINGERPRINT_SUFFIX, load_fingerprint
+from kds.expand import expand_application, module_instance_id, module_instances
+from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
+from kds.repo import load_repo
 
 if TYPE_CHECKING:
   from kds.cli import Subparsers
@@ -47,6 +49,39 @@ def _affected(
       yield from _affected(value, removed, f"{path}[{i}]", branch)
 
 
+def _affected_modules(
+  directory: Path, old: Fingerprint, new: Fingerprint, removed: dict[str, set[str]]
+) -> Iterator[tuple[Path, str, str]]:
+  absolute = directory.resolve()
+  if not (absolute / "application.yaml").is_file() or absolute.parent.parent.name not in {
+    "devices",
+    "examples",
+  }:
+    return
+  repo = load_repo(absolute.parents[2])
+  entry = repo.applications.get(absolute)
+  if entry is None:
+    return
+  expanded = expand_application(repo, entry, old.version)
+  for records, origins in (
+    (expanded.blocks, expanded.block_origins),
+    (expanded.profiles, expanded.profile_origins),
+  ):
+    for record, (file, base) in zip(records, origins, strict=True):
+      if file.parent != absolute:
+        document = record.model_dump(by_alias=True, exclude_none=True)
+        yield from ((file, path, value) for path, value in _affected(document, removed, base))
+  removed_instances = {module.id for module in old.module_defs} - {
+    module.id for module in new.module_defs
+  }
+  for index, include in enumerate(entry.application.includes):
+    if include.addressing == "module_def" and include.module_def is not None:
+      for instance in module_instances(include):
+        identifier = module_instance_id(include.module_def, instance)
+        if identifier in removed_instances:
+          yield directory / "application.yaml", f"includes[{index}].module_def", identifier
+
+
 def _run(args: Namespace) -> int:
   directory = cast(Path, args.app_dir)
   fingerprints = directory / "fingerprints"
@@ -55,13 +90,15 @@ def _run(args: Namespace) -> int:
     old = load_fingerprint(fingerprints / f"{args.old}{FINGERPRINT_SUFFIX}")
     new = load_fingerprint(fingerprints / f"{args.new}{FINGERPRINT_SUFFIX}")
     changes = diff_fingerprints(old, new)
-    if any(changes.removed.values()):
-      removed = {key: set(items) for key, items in changes.removed.items()}
+    removed = {key: set(items) for key, items in changes.removed.items()}
+    if any(removed.values()):
       yaml = YAML(typ="safe")
       for file in (directory / "semantics.yaml", directory / "profiles.yaml"):
         if file.is_file():
           document: object = yaml.load(file)  # pyright: ignore[reportUnknownMemberType]
           affected.extend((file, path, value) for path, value in _affected(document, removed))
+    if any(removed.values()) or old.module_defs != new.module_defs:
+      affected.extend(_affected_modules(directory, old, new, removed))
     changes = describe_changes(old, new, changes)
   except (OSError, ValueError, YAMLError) as error:
     print(error, file=sys.stderr)
@@ -73,7 +110,7 @@ def _run(args: Namespace) -> int:
     print(f"  changed: {', '.join(changes.changed[section]) or '-'}")
   if affected:
     print("Affected entries:")
-    for file, path, value in affected:
+    for file, path, value in sorted(set(affected)):
       print(f"{file}:{path}: {value}")
   return 0
 

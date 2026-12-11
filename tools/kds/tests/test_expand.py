@@ -1,12 +1,16 @@
 from pathlib import Path
 from typing import cast
 
+import pytest
+
 from kds.expand import expand_application
 from kds.fingerprint import load_fingerprint, write_fingerprint
 from kds.model import (
   ApplicationFile,
+  Block,
   LibraryProfilesFile,
   ModuleFile,
+  Profile,
   ProfilesFile,
   Scope,
   SemanticsFile,
@@ -220,3 +224,37 @@ def test_module_aliases_allow_two_instances_with_the_same_ordinal(
   ]
   assert [p.scope.module for p in expanded.profiles] == ["example/first", "example/second"]
   assert {f.rule for f in validate_repo(repo, tmp_path)} == {"R04", "R09"}
+
+
+def _make_collision[T: (Block, Profile)](local: list[T], direct: list[T], origin: str) -> str:
+  identifier = local[0].id.replace("{n}", "1")
+  if origin == "direct":
+    direct.append(local[0].model_copy(update={"id": f"{MODULE_ID}#1/{identifier}"}))
+  else:
+    local.append(local[0].model_copy(update={"id": identifier}))
+  return f"{MODULE_ID}#1/{identifier}"
+
+
+@pytest.mark.parametrize("section", ["blocks", "profiles"])
+@pytest.mark.parametrize("origin", ["direct", "template"])
+def test_expanded_id_collision_reports_both_sources(
+  tmp_path: Path, application_xml: Path, section: str, origin: str
+) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", instances="1..1")
+  module = repo.modules[MODULE_ID]
+  if section == "blocks":
+    identifier = _make_collision(module.semantics.blocks, entry.semantics.blocks, origin)
+    filename = "semantics.yaml"
+  else:
+    identifier = _make_collision(module.profiles.profiles, entry.profiles.profiles, origin)
+    filename = "profiles.yaml"
+  findings = validate_repo(repo, tmp_path)
+  finding = next(f for f in findings if f.rule == "R07" and "expanded" in f.message)
+  assert finding.file == module.dir / filename
+  second_index = int(origin == "template")
+  assert finding.yaml_path == f"{section}[{second_index}].id"
+  first_file = (entry.dir if origin == "direct" else module.dir) / filename
+  assert f"{first_file}:{section}[0].id" in finding.message
+  assert identifier in finding.message
+  if origin == "direct":
+    assert any(f.file == first_file and "reserved" in f.message for f in findings)

@@ -94,3 +94,46 @@ def test_diff_reports_a_series_change_once(
   )
   assert main(["diff", str(old.parent.parent), "10", "11"]) == 0
   assert "changed: O-20_R-1 series (4 records)" in capsys.readouterr().out
+
+
+def test_diff_reports_removed_reusable_module_selectors(
+  tmp_path: Path, module_xml: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+  assert main(["scaffold", str(module_xml), "--variant", "example", "--root", str(tmp_path)]) == 0
+  device = tmp_path / "devices/M-FFFF/0001-example"
+  application = device / "application.yaml"
+  with application.open("a") as stream:
+    stream.write(
+      'includes:\n  - {module: example/button, instances: "1..1", '
+      "addressing: module_def, module_def: MD-1}\n"
+    )
+  module = tmp_path / "modules/example/button"
+  module.mkdir(parents=True)
+  (module / "module.yaml").write_text("id: example/button\nname: Fixture button\n")
+  semantics = module / "semantics.yaml"
+  semantics.write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: button\n    block: FB-Example\n    datapoints:\n"
+    "      - {com_object: 'name:Module output', role: DR-1}\n"
+  )
+  app = read_application(module_xml)
+  target = next(item for item in app.com_objects if item.id == "MD-1_M-1_MI-1_O-2_R-1")
+  semantics.write_text(semantics.read_text().replace("Module output", target.name))
+  write_fingerprint(
+    replace(
+      app,
+      app_id=replace(app.app_id, version="11"),
+      module_defs=(),
+      module_instances=(),
+      module_templates={},
+      com_objects=tuple(o for o in app.com_objects if not o.id.startswith("MD-")),
+      parameters=tuple(p for p in app.parameters if not p.id.startswith("MD-")),
+      channels=tuple(c for c in app.channels if not c.id.startswith("MD-")),
+    ),
+    tmp_path,
+    "example",
+  )
+  assert main(["diff", str(device), "10", "11"]) == 0
+  output = capsys.readouterr().out
+  assert f"{semantics}:blocks[0].datapoints[0].com_object: {target.id}" in output
+  assert f"{application}:includes[0].module_def: MD-1_M-1_MI-1" in output

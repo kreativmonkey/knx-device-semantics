@@ -2,6 +2,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import cached_property
+from pathlib import Path
 
 from pydantic import HttpUrl
 
@@ -19,6 +20,8 @@ class ExpandedApplication:
   blocks: list[ExpandedBlock]
   profiles: list[ExpandedProfile]
   findings: list[Finding]
+  block_origins: list[tuple[Path, str]]
+  profile_origins: list[tuple[Path, str]]
 
 
 def module_instances(include: ModuleInclude) -> range:
@@ -209,6 +212,10 @@ def _module(
   )
 
 
+def _origins(directory: Path, file: str, section: str, count: int) -> list[tuple[Path, str]]:
+  return [(directory / file, f"{section}[{i}]") for i in range(count)]
+
+
 def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApplication:
   default = entry.semantics.verification
   result = ExpandedApplication(
@@ -226,6 +233,8 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
       for profile in entry.profiles.profiles
     ],
     [],
+    _origins(entry.dir, "semantics.yaml", "blocks", len(entry.semantics.blocks)),
+    _origins(entry.dir, "profiles.yaml", "profiles", len(entry.profiles.profiles)),
   )
   fingerprint = entry.fingerprints.get(version)
   if fingerprint is None:
@@ -255,6 +264,10 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
       else:
         result.blocks.extend(blocks)
         result.profiles.extend(profiles)
+        result.block_origins.extend(_origins(module.dir, "semantics.yaml", "blocks", len(blocks)))
+        result.profile_origins.extend(
+          _origins(module.dir, "profiles.yaml", "profiles", len(profiles))
+        )
       result.findings.extend(
         Finding("R16", "warning", file, path, f"{context}: {message}")
         for message in resolver.warnings
