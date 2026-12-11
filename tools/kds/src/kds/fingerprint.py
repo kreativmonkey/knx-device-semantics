@@ -6,6 +6,7 @@ import zlib
 from collections import defaultdict
 from functools import cached_property
 from io import BytesIO, TextIOWrapper
+from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import IO, Any, Literal, cast
@@ -349,7 +350,7 @@ def _expand_fingerprint(data: Row) -> Fingerprint:
   for section in ("channels", "module_defs", "com_objects", "parameters"):
     rows = cast(list[Row], metadata[section])
     rows.sort(key=lambda row: row["id"])
-    for previous, current in zip(rows, rows[1:]):
+    for previous, current in pairwise(rows):
       if previous["id"] == current["id"]:
         raise ValueError(f"{section}: Duplicate ID {current['id']}")
   fingerprint = Fingerprint.model_validate(metadata)

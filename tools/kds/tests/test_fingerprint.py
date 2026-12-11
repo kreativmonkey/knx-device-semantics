@@ -26,8 +26,12 @@ def test_zero_repeat_omits_template_enum(tmp_path: Path, application_xml: Path) 
       <ParameterTypes><ParameterType Id="{app_id}_MD-1_PT-1"><TypeRestriction>
         <Enumeration Value="2"/>
       </TypeRestriction></ParameterType></ParameterTypes>
-      <Parameters><Parameter Id="{app_id}_MD-1_P-1" ParameterType="{app_id}_MD-1_PT-1"/></Parameters>
-      <ParameterRefs><ParameterRef Id="{app_id}_MD-1_P-1_R-1" RefId="{app_id}_MD-1_P-1"/></ParameterRefs>
+      <Parameters>
+        <Parameter Id="{app_id}_MD-1_P-1" ParameterType="{app_id}_MD-1_PT-1"/>
+      </Parameters>
+      <ParameterRefs>
+        <ParameterRef Id="{app_id}_MD-1_P-1_R-1" RefId="{app_id}_MD-1_P-1"/>
+      </ParameterRefs>
     </Static></ModuleDef>""",
   )
   xml = xml.replace(
