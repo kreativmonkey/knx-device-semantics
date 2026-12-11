@@ -1,0 +1,1080 @@
+# Meter mode guards distinguish blocks for a single reading from combined energy and power readings
+# when ETS keeps the individual refs visible in both configurations.
+verification: inferred
+blocks:
+  - id: device-diagnostics
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-channel
+    datapoints:
+      - com_object: $device-diagnostics-object-1
+        role: XDR-DeviceHeartbeat
+  - id: bus-diagnostics
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-channel
+    datapoints:
+      - com_object: $bus-diagnostics-object-1
+        role: XDR-BusReset
+  - id: clock-input
+    block: XFB-ClockInput
+    channel: $clock-input-channel
+    datapoints:
+      - com_object: $clock-input-object-1
+        role: XDR-TimeInput
+  - id: clock-input-2
+    block: XFB-ClockInput
+    channel: $clock-input-2-channel
+    datapoints:
+      - com_object: $clock-input-2-object-1
+        role: XDR-DateInput
+  - id: clock-input-3
+    block: XFB-ClockInput
+    channel: $clock-input-3-channel
+    datapoints:
+      - com_object: $clock-input-3-object-1
+        role: XDR-DateTimeInput
+  - id: electrical-meter
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-channel
+    datapoints:
+      - com_object: $electrical-meter-object-1
+        role: XDR-ElectricalCurrent
+  - id: electrical-meter-2
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-2-channel
+    datapoints:
+      - com_object: $electrical-meter-2-object-1
+        role: XDR-ElectricalCurrent
+  - id: bus-power-supply-diagnostics-electrical-meter
+    block: XFB-ElectricalMeter
+    channel: $bus-power-supply-diagnostics-electrical-meter-channel
+    datapoints:
+      - com_object: $bus-power-supply-diagnostics-electrical-meter-object-1
+        role: XDR-ElectricalCurrent
+  - id: electrical-meter-3
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-3-channel
+    datapoints:
+      - com_object: $electrical-meter-3-object-1
+        role: XDR-ElectricalVoltage
+  - id: bus-power-supply-diagnostics-electrical-meter-2
+    block: XFB-ElectricalMeter
+    channel: $bus-power-supply-diagnostics-electrical-meter-2-channel
+    datapoints:
+      - com_object: $bus-power-supply-diagnostics-electrical-meter-2-object-1
+        role: XDR-ElectricalVoltage
+  - id: bus-power-supply-diagnostics-bus-diagnostics
+    block: XFB-BusDiagnostics
+    channel: $bus-power-supply-diagnostics-bus-diagnostics-channel
+    datapoints:
+      - com_object: $bus-power-supply-diagnostics-bus-diagnostics-object-1
+        role: XDR-BusLoad
+  - id: bus-diagnostics-2
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-2-channel
+    datapoints:
+      - com_object: $bus-diagnostics-2-object-1
+        role: XDR-ThresholdExceeded
+        name: Bus current
+  - id: bus-diagnostics-3
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-3-channel
+    datapoints:
+      - com_object: $bus-diagnostics-3-object-1
+        role: XDR-ThresholdExceeded
+        name: Bus voltage
+  - id: bus-diagnostics-4
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-4-channel
+    datapoints:
+      - com_object: $bus-diagnostics-4-object-1
+        role: XDR-ThresholdUnderrun
+        name: Bus voltage
+  - id: bus-diagnostics-5
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-5-channel
+    datapoints:
+      - com_object: $bus-diagnostics-5-object-1
+        role: XDR-ThresholdExceeded
+        name: Temperature alarm
+  - id: bus-diagnostics-6
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-6-channel
+    datapoints:
+      - com_object: $bus-diagnostics-6-object-1
+        role: XDR-ThresholdExceeded
+        name: Temperature warning
+  - id: bus-diagnostics-7
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-7-channel
+    datapoints:
+      - com_object: $bus-diagnostics-7-object-1
+        role: XDR-ThresholdExceeded
+        name: Bus traffic
+  - id: electrical-meter-4
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-4-channel
+    datapoints:
+      - com_object: $electrical-meter-4-object-1
+        role: XDR-MaximumCurrent
+  - id: electrical-meter-5
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-5-channel
+    datapoints:
+      - com_object: $electrical-meter-5-object-1
+        role: XDR-MaximumCurrent
+  - id: electrical-meter-6
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-6-channel
+    datapoints:
+      - com_object: $electrical-meter-6-object-1
+        role: XDR-MaximumCurrent
+  - id: electrical-meter-7
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-7-channel
+    datapoints:
+      - com_object: $electrical-meter-7-object-1
+        role: XDR-MinimumCurrent
+  - id: electrical-meter-8
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-8-channel
+    datapoints:
+      - com_object: $electrical-meter-8-object-1
+        role: XDR-MinimumCurrent
+  - id: electrical-meter-9
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-9-channel
+    datapoints:
+      - com_object: $electrical-meter-9-object-1
+        role: XDR-MinimumCurrent
+  - id: electrical-meter-10
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-10-channel
+    datapoints:
+      - com_object: $electrical-meter-10-object-1
+        role: XDR-MaximumVoltage
+  - id: electrical-meter-11
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-11-channel
+    datapoints:
+      - com_object: $electrical-meter-11-object-1
+        role: XDR-MaximumVoltage
+  - id: electrical-meter-12
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-12-channel
+    datapoints:
+      - com_object: $electrical-meter-12-object-1
+        role: XDR-MinimumVoltage
+  - id: electrical-meter-13
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-13-channel
+    datapoints:
+      - com_object: $electrical-meter-13-object-1
+        role: XDR-MinimumVoltage
+  - id: bus-diagnostics-8
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-8-channel
+    datapoints:
+      - com_object: $bus-diagnostics-8-object-1
+        role: XDR-MaximumBusLoad
+  - id: bus-diagnostics-9
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-9-channel
+    datapoints:
+      - com_object: $bus-diagnostics-9-object-1
+        role: XDR-MinimumBusLoad
+  - id: bus-diagnostics-10
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-10-channel
+    datapoints:
+      - com_object: $bus-diagnostics-10-object-1
+        role: XDR-MeasurementRequest
+  - id: bus-diagnostics-11
+    block: XFB-BusDiagnostics
+    channel: $bus-diagnostics-11-channel
+    datapoints:
+      - com_object: $bus-diagnostics-11-object-1
+        role: XDR-MeasurementExtremaReset
+  - id: bus-device-monitor
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-channel
+    datapoints:
+      - com_object: $bus-device-monitor-object-1
+        role: XDR-SupervisionFault
+        name: Device group 1
+  - id: bus-device-monitor-2
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-2-channel
+    datapoints:
+      - com_object: $bus-device-monitor-2-object-1
+        role: XDR-SupervisionFault
+        name: Device group 2
+  - id: bus-device-monitor-3
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-3-channel
+    datapoints:
+      - com_object: $bus-device-monitor-3-object-1
+        role: XDR-SupervisionFault
+        name: Device group 3
+  - id: bus-device-monitor-4
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-4-channel
+    datapoints:
+      - com_object: $bus-device-monitor-4-object-1
+        role: XDR-SupervisionFault
+        name: Device group 4
+  - id: bus-device-monitor-5
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-5-channel
+    datapoints:
+      - com_object: $bus-device-monitor-5-object-1
+        role: XDR-SupervisionFault
+        name: Device group 5
+  - id: switch-key
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-key-channel
+    datapoints:
+      - com_object: $switch-key-object-1
+        role: DR-1
+  - id: switch-key-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-key-2-channel
+    datapoints:
+      - com_object: $switch-key-2-object-1
+        role: DR-1
+  - id: switch-key-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-key-3-channel
+    datapoints:
+      - com_object: $switch-key-3-object-1
+        role: DR-1
+  - id: switch-key-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-key-4-channel
+    datapoints:
+      - com_object: $switch-key-4-object-1
+        role: DR-1
+  - id: switch-key-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $switch-key-5-channel
+    datapoints:
+      - com_object: $switch-key-5-object-1
+        role: DR-1
+  - id: bus-device-monitor-6
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-6-channel
+    datapoints:
+      - com_object: $bus-device-monitor-6-object-1
+        role: XDR-SupervisionFault
+        name: All monitored devices
+  - id: bus-device-monitor-7
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-7-channel
+    datapoints:
+      - com_object: $bus-device-monitor-7-object-1
+        role: XDR-SupervisionLock
+  - id: bus-device-monitor-8
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-8-channel
+    datapoints:
+      - com_object: $bus-device-monitor-8-object-1
+        role: XDR-SupervisionStatus
+  - id: device-diagnostics-2
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-2-channel
+    datapoints:
+      - com_object: $device-diagnostics-2-object-1
+        role: XDR-DiagnosticText
+  - id: device-diagnostics-3
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-3-channel
+    datapoints:
+      - com_object: $device-diagnostics-3-object-1
+        role: XDR-DiagnosticLogEntry
+  - id: device-diagnostics-4
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-4-channel
+    datapoints:
+      - com_object: $device-diagnostics-4-object-1
+        role: XDR-DiagnosticLogScroll
+  - id: device-diagnostics-5
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-5-channel
+    datapoints:
+      - com_object: $device-diagnostics-5-object-1
+        role: XDR-DiagnosticLogSelect
+  - id: device-diagnostics-6
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-6-channel
+    datapoints:
+      - com_object: $device-diagnostics-6-object-1
+        role: XDR-DiagnosticLogReset
+  - id: device-diagnostics-7
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-7-channel
+    datapoints:
+      - com_object: $device-diagnostics-7-object-1
+        role: XDR-OperatingDuration
+  - id: device-diagnostics-10
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-10-channel
+    datapoints:
+      - com_object: $device-diagnostics-10-object-1
+        role: XDR-OperatingDuration
+  - id: device-diagnostics-8
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-8-channel
+    datapoints:
+      - com_object: $device-diagnostics-8-object-1
+        role: XDR-OperatingDurationSinceRestart
+  - id: device-diagnostics-11
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-11-channel
+    datapoints:
+      - com_object: $device-diagnostics-11-object-1
+        role: XDR-OperatingDurationSinceRestart
+  - id: device-diagnostics-9
+    block: XFB-DeviceDiagnostics
+    channel: $device-diagnostics-9-channel
+    datapoints:
+      - com_object: $device-diagnostics-9-object-1
+        role: XDR-OperatingDurationReset
+  - id: bus-device-monitor-9
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-9-channel
+    datapoints:
+      - com_object: $bus-device-monitor-9-object-1
+        role: XDR-SupervisionPolledValue
+  - id: bus-device-monitor-12
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-12-channel
+    datapoints:
+      - com_object: $bus-device-monitor-12-object-1
+        role: XDR-SupervisionPolledValue
+  - id: bus-device-monitor-13
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-13-channel
+    datapoints:
+      - com_object: $bus-device-monitor-13-object-1
+        role: XDR-SupervisionPolledValue
+  - id: bus-device-monitor-14
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-14-channel
+    datapoints:
+      - com_object: $bus-device-monitor-14-object-1
+        role: XDR-SupervisionPolledValue
+  - id: bus-device-monitor-10
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-10-channel
+    datapoints:
+      - com_object: $bus-device-monitor-10-object-1
+        role: XDR-SupervisionFault
+  - id: bus-device-monitor-11
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-11-channel
+    datapoints:
+      - com_object: $bus-device-monitor-11-object-1
+        role: XDR-SupervisionFault
+  - id: bus-device-monitor-flat-bus-device-monitor
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-flat-bus-device-monitor-channel
+    datapoints:
+      - com_object: $bus-device-monitor-flat-bus-device-monitor-object-1
+        role: XDR-SupervisionFault
+  - id: bus-device-monitor-flat-bus-device-monitor-2
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-flat-bus-device-monitor-2-channel
+    datapoints:
+      - com_object: $bus-device-monitor-flat-bus-device-monitor-2-object-1
+        role: XDR-SupervisionIncomingValue
+  - id: bus-device-monitor-15
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-15-channel
+    datapoints:
+      - com_object: $bus-device-monitor-15-object-1
+        role: XDR-SupervisionIncomingValue
+  - id: bus-device-monitor-16
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-16-channel
+    datapoints:
+      - com_object: $bus-device-monitor-16-object-1
+        role: XDR-SupervisionIncomingValue
+  - id: bus-device-monitor-17
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-17-channel
+    datapoints:
+      - com_object: $bus-device-monitor-17-object-1
+        role: XDR-SupervisionIncomingValue
+  - id: bus-diagnostics-12
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-12-object-1
+        role: XDR-PowerSupplyStatus
+        name: Power supply 1
+      - com_object: $bus-diagnostics-12-object-2
+        role: XDR-PowerSupplyStatus
+        name: Power supply 2
+  - id: energy-meter-consumption-total-electrical-meter
+    block: XFB-ElectricalMeter
+    channel: $energy-meter-consumption-total-electrical-meter-channel
+    datapoints:
+      - com_object: $energy-meter-consumption-total-electrical-meter-object-1
+        role: XDR-ActivePower
+      - com_object: $energy-meter-consumption-total-electrical-meter-object-2
+        role: XDR-ImportedEnergy
+  - id: electrical-meter-14
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-14-channel
+    when:
+      all:
+        - {param: $electrical-meter-14-mode-1, in: [0]}
+    datapoints:
+      - com_object: $electrical-meter-14-object-1
+        role: XDR-ActivePower
+  - id: electrical-meter-16
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-16-channel
+    when:
+      all:
+        - {param: $electrical-meter-16-mode-1, in: [0]}
+    datapoints:
+      - com_object: $electrical-meter-16-object-1
+        role: XDR-ActivePower
+  - id: electrical-meter-15
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-15-channel
+    datapoints:
+      - com_object: $electrical-meter-15-object-1
+        role: XDR-ActivePower
+      - com_object: $electrical-meter-15-object-2
+        role: XDR-ImportedEnergy
+  - id: electrical-meter-17
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-17-channel
+    datapoints:
+      - com_object: $electrical-meter-17-object-1
+        role: XDR-ThresholdUnderrun
+        name: Power
+  - id: electrical-meter-18
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-18-channel
+    datapoints:
+      - com_object: $electrical-meter-18-object-1
+        role: XDR-ThresholdExceeded
+        name: Power limit 1
+  - id: electrical-meter-19
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-19-channel
+    datapoints:
+      - com_object: $electrical-meter-19-object-1
+        role: XDR-ThresholdExceeded
+        name: Power limit 2
+  - id: electrical-meter-20
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-20-channel
+    datapoints:
+      - com_object: $electrical-meter-20-object-1
+        role: XDR-ThresholdExceeded
+        name: Power limit 3
+  - id: electrical-meter-21
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-21-channel
+    datapoints:
+      - com_object: $electrical-meter-21-object-1
+        role: XDR-ImportedEnergy
+        name: Intermediate register, total
+  - id: electrical-meter-22
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-22-channel
+    datapoints:
+      - com_object: $electrical-meter-22-object-1
+        role: XDR-ImportedEnergy
+        name: Intermediate register, total
+  - id: electrical-meter-23
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-23-channel
+    datapoints:
+      - com_object: $electrical-meter-23-object-1
+        role: XDR-ImportedEnergy
+        name: Intermediate register, day
+  - id: electrical-meter-24
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-24-channel
+    datapoints:
+      - com_object: $electrical-meter-24-object-1
+        role: XDR-ImportedEnergy
+        name: Intermediate register, day
+  - id: electrical-meter-25
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-25-channel
+    datapoints:
+      - com_object: $electrical-meter-25-object-1
+        role: XDR-ImportedEnergy
+        name: Intermediate register, night
+  - id: electrical-meter-26
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-26-channel
+    datapoints:
+      - com_object: $electrical-meter-26-object-1
+        role: XDR-ImportedEnergy
+        name: Intermediate register, night
+  - id: electrical-meter-27
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-27-channel
+    datapoints:
+      - com_object: $electrical-meter-27-object-1
+        role: XDR-MeterRegisterReset
+        name: Intermediate register
+  - id: electrical-meter-28
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-28-channel
+    datapoints:
+      - com_object: $electrical-meter-28-object-1
+        role: XDR-ImportedEnergy
+        name: Main register, day
+  - id: electrical-meter-29
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-29-channel
+    datapoints:
+      - com_object: $electrical-meter-29-object-1
+        role: XDR-ImportedEnergy
+        name: Main register, night
+  - id: electrical-meter-30
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-30-channel
+    datapoints:
+      - com_object: $electrical-meter-30-object-1
+        role: XDR-MeterRegisterReset
+        name: Main register
+  - id: electrical-meter-31
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-31-channel
+    datapoints:
+      - com_object: $electrical-meter-31-object-1
+        role: XDR-MeterEvent
+        name: Meter event A
+  - id: electrical-meter-32
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-32-channel
+    datapoints:
+      - com_object: $electrical-meter-32-object-1
+        role: XDR-MeterEvent
+        name: Meter event B
+  - id: energy-meter-generation-total-electrical-meter
+    block: XFB-ElectricalMeter
+    channel: $energy-meter-generation-total-electrical-meter-channel
+    datapoints:
+      - com_object: $energy-meter-generation-total-electrical-meter-object-1
+        role: XDR-ActivePower
+      - com_object: $energy-meter-generation-total-electrical-meter-object-2
+        role: XDR-GeneratedEnergy
+  - id: electrical-meter-33
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-33-channel
+    datapoints:
+      - com_object: $electrical-meter-33-object-1
+        role: XDR-ActivePower
+      - com_object: $electrical-meter-33-object-2
+        role: XDR-GeneratedEnergy
+  - id: electrical-meter-34
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-34-channel
+    datapoints:
+      - com_object: $electrical-meter-34-object-1
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, total
+  - id: electrical-meter-35
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-35-channel
+    datapoints:
+      - com_object: $electrical-meter-35-object-1
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, total
+  - id: electrical-meter-36
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-36-channel
+    datapoints:
+      - com_object: $electrical-meter-36-object-1
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, day
+  - id: electrical-meter-37
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-37-channel
+    datapoints:
+      - com_object: $electrical-meter-37-object-1
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, day
+  - id: electrical-meter-38
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-38-channel
+    datapoints:
+      - com_object: $electrical-meter-38-object-1
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, night
+  - id: electrical-meter-39
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-39-channel
+    datapoints:
+      - com_object: $electrical-meter-39-object-1
+        role: XDR-GeneratedEnergy
+        name: Intermediate register, night
+  - id: electrical-meter-40
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-40-channel
+    datapoints:
+      - com_object: $electrical-meter-40-object-1
+        role: XDR-GeneratedEnergy
+        name: Main register, day
+  - id: electrical-meter-41
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-41-channel
+    datapoints:
+      - com_object: $electrical-meter-41-object-1
+        role: XDR-GeneratedEnergy
+        name: Main register, night
+  - id: energy-meter-consumption-phase-electrical-meter
+    block: XFB-ElectricalMeter
+    channel: $energy-meter-consumption-phase-electrical-meter-channel
+    datapoints:
+      - com_object: $energy-meter-consumption-phase-electrical-meter-object-1
+        role: XDR-ActivePower
+      - com_object: $energy-meter-consumption-phase-electrical-meter-object-2
+        role: XDR-ImportedEnergy
+  - id: electrical-meter-42
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-42-channel
+    when:
+      all:
+        - {param: $electrical-meter-42-mode-1, in: [0]}
+    datapoints:
+      - com_object: $electrical-meter-42-object-1
+        role: XDR-ImportedEnergy
+  - id: electrical-meter-43
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-43-channel
+    datapoints:
+      - com_object: $electrical-meter-43-object-1
+        role: XDR-ElectricalCurrent
+        name: Phase current
+  - id: electrical-meter-44
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-44-channel
+    datapoints:
+      - com_object: $electrical-meter-44-object-1
+        role: XDR-ElectricalCurrent
+        name: Phase current
+  - id: electrical-meter-45
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-45-channel
+    datapoints:
+      - com_object: $electrical-meter-45-object-1
+        role: XDR-ElectricalCurrent
+        name: Phase current
+  - id: electrical-meter-46
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-46-channel
+    datapoints:
+      - com_object: $electrical-meter-46-object-1
+        role: XDR-ElectricalVoltage
+        name: Phase voltage
+  - id: electrical-meter-47
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-47-channel
+    datapoints:
+      - com_object: $electrical-meter-47-object-1
+        role: XDR-ReactivePower
+        name: Reactive power
+  - id: electrical-meter-48
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-48-channel
+    datapoints:
+      - com_object: $electrical-meter-48-object-1
+        role: XDR-ReactivePower
+        name: Reactive power
+  - id: electrical-meter-49
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-49-channel
+    datapoints:
+      - com_object: $electrical-meter-49-object-1
+        role: XDR-ApparentPower
+        name: Apparent power
+  - id: electrical-meter-50
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-50-channel
+    datapoints:
+      - com_object: $electrical-meter-50-object-1
+        role: XDR-ApparentPower
+        name: Apparent power
+  - id: electrical-meter-51
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-51-channel
+    datapoints:
+      - com_object: $electrical-meter-51-object-1
+        role: XDR-PowerFactor
+        name: Power factor
+  - id: electrical-meter-52
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-52-channel
+    datapoints:
+      - com_object: $electrical-meter-52-object-1
+        role: XDR-ThresholdExceeded
+        name: Power
+  - id: electrical-meter-53
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-53-channel
+    datapoints:
+      - com_object: $electrical-meter-53-object-1
+        role: XDR-ThresholdUnderrun
+        name: Current
+  - id: electrical-meter-54
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-54-channel
+    datapoints:
+      - com_object: $electrical-meter-54-object-1
+        role: XDR-ThresholdExceeded
+        name: Current
+  - id: electrical-meter-55
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-55-channel
+    datapoints:
+      - com_object: $electrical-meter-55-object-1
+        role: XDR-ThresholdUnderrun
+        name: Voltage
+  - id: electrical-meter-56
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-56-channel
+    datapoints:
+      - com_object: $electrical-meter-56-object-1
+        role: XDR-ThresholdExceeded
+        name: Voltage
+  - id: energy-meter-generation-phase-electrical-meter
+    block: XFB-ElectricalMeter
+    channel: $energy-meter-generation-phase-electrical-meter-channel
+    datapoints:
+      - com_object: $energy-meter-generation-phase-electrical-meter-object-1
+        role: XDR-ActivePower
+      - com_object: $energy-meter-generation-phase-electrical-meter-object-2
+        role: XDR-GeneratedEnergy
+  - id: electrical-meter-57
+    block: XFB-ElectricalMeter
+    channel: $electrical-meter-57-channel
+    when:
+      all:
+        - {param: $electrical-meter-57-mode-1, in: [0]}
+    datapoints:
+      - com_object: $electrical-meter-57-object-1
+        role: XDR-GeneratedEnergy
+  - id: clock-input-4
+    block: XFB-ClockInput
+    datapoints:
+      - com_object: $clock-input-4-object-1
+        role: XDR-TimeInput
+  - id: electrical-meter-58
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-58-object-1
+        role: XDR-TariffDayNight
+        name: Day tariff at value 1
+  - id: electrical-meter-59
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-59-object-1
+        role: XDR-TariffDayNight
+        name: Day tariff at value 0
+  - id: device-diagnostics-12
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-12-object-1
+        role: XDR-DeviceHeartbeat
+  - id: bus-diagnostics-13
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-13-object-1
+        role: XDR-SupplyVoltageFault
+  - id: bus-diagnostics-14
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-14-object-1
+        role: XDR-BusReset
+  - id: clock-input-5
+    block: XFB-ClockInput
+    datapoints:
+      - com_object: $clock-input-5-object-1
+        role: XDR-DateInput
+  - id: clock-input-6
+    block: XFB-ClockInput
+    datapoints:
+      - com_object: $clock-input-6-object-1
+        role: XDR-DateTimeInput
+  - id: electrical-meter-60
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-60-object-1
+        role: XDR-ElectricalCurrent
+  - id: electrical-meter-61
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-61-object-1
+        role: XDR-ElectricalCurrent
+  - id: bus-power-supply-diagnostics-secure-electrical-meter
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $bus-power-supply-diagnostics-secure-electrical-meter-object-1
+        role: XDR-ElectricalCurrent
+  - id: bus-power-supply-diagnostics-secure-electrical-meter-2
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $bus-power-supply-diagnostics-secure-electrical-meter-2-object-1
+        role: XDR-ElectricalVoltage
+  - id: electrical-meter-62
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-62-object-1
+        role: XDR-ElectricalVoltage
+  - id: bus-power-supply-diagnostics-secure-bus-diagnostics
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-power-supply-diagnostics-secure-bus-diagnostics-object-1
+        role: XDR-BusLoad
+  - id: bus-diagnostics-15
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-15-object-1
+        role: XDR-ThresholdExceeded
+        name: Bus current
+  - id: bus-diagnostics-16
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-16-object-1
+        role: XDR-ThresholdUnderrun
+        name: Bus voltage
+  - id: bus-diagnostics-17
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-17-object-1
+        role: XDR-ThresholdExceeded
+        name: Temperature alarm
+  - id: bus-diagnostics-18
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-18-object-1
+        role: XDR-ThresholdExceeded
+        name: Temperature warning
+  - id: bus-diagnostics-19
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-19-object-1
+        role: XDR-ThresholdExceeded
+        name: Bus traffic
+  - id: electrical-meter-63
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-63-object-1
+        role: XDR-MaximumCurrent
+  - id: electrical-meter-64
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-64-object-1
+        role: XDR-MaximumCurrent
+  - id: electrical-meter-65
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-65-object-1
+        role: XDR-MaximumCurrent
+  - id: electrical-meter-66
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-66-object-1
+        role: XDR-MinimumCurrent
+  - id: electrical-meter-67
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-67-object-1
+        role: XDR-MinimumCurrent
+  - id: electrical-meter-68
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-68-object-1
+        role: XDR-MinimumCurrent
+  - id: electrical-meter-69
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-69-object-1
+        role: XDR-MaximumVoltage
+  - id: electrical-meter-70
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-70-object-1
+        role: XDR-MaximumVoltage
+  - id: electrical-meter-71
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-71-object-1
+        role: XDR-MinimumVoltage
+  - id: electrical-meter-72
+    block: XFB-ElectricalMeter
+    datapoints:
+      - com_object: $electrical-meter-72-object-1
+        role: XDR-MinimumVoltage
+  - id: bus-diagnostics-20
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-20-object-1
+        role: XDR-MaximumBusLoad
+  - id: bus-diagnostics-21
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-21-object-1
+        role: XDR-MinimumBusLoad
+  - id: bus-diagnostics-22
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-22-object-1
+        role: XDR-MeasurementRequest
+  - id: bus-diagnostics-23
+    block: XFB-BusDiagnostics
+    datapoints:
+      - com_object: $bus-diagnostics-23-object-1
+        role: XDR-MeasurementExtremaReset
+  - id: bus-device-monitor-18
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-18-object-1
+        role: XDR-SupervisionFault
+        name: Device group 1
+  - id: bus-device-monitor-19
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-19-object-1
+        role: XDR-SupervisionFault
+        name: Device group 2
+  - id: bus-device-monitor-20
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-20-object-1
+        role: XDR-SupervisionFault
+        name: Device group 3
+  - id: bus-device-monitor-21
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-21-object-1
+        role: XDR-SupervisionFault
+        name: Device group 4
+  - id: bus-device-monitor-22
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-22-object-1
+        role: XDR-SupervisionFault
+        name: Device group 5
+  - id: switch-key-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $switch-key-6-object-1
+        role: DR-1
+  - id: switch-key-7
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $switch-key-7-object-1
+        role: DR-1
+  - id: switch-key-8
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $switch-key-8-object-1
+        role: DR-1
+  - id: switch-key-9
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $switch-key-9-object-1
+        role: DR-1
+  - id: switch-key-10
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $switch-key-10-object-1
+        role: DR-1
+  - id: bus-device-monitor-23
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-23-object-1
+        role: XDR-SupervisionFault
+        name: All monitored devices
+  - id: bus-device-monitor-24
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-24-object-1
+        role: XDR-SupervisionLock
+  - id: bus-device-monitor-25
+    block: XFB-BusDeviceMonitor
+    datapoints:
+      - com_object: $bus-device-monitor-25-object-1
+        role: XDR-SupervisionStatus
+  - id: device-diagnostics-13
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-13-object-1
+        role: XDR-DiagnosticText
+  - id: device-diagnostics-14
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-14-object-1
+        role: XDR-DiagnosticLogEntry
+  - id: device-diagnostics-15
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-15-object-1
+        role: XDR-DiagnosticLogScroll
+  - id: device-diagnostics-16
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-16-object-1
+        role: XDR-DiagnosticLogSelect
+  - id: device-diagnostics-17
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-17-object-1
+        role: XDR-DiagnosticLogReset
+  - id: device-diagnostics-18
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-18-object-1
+        role: XDR-OperatingDuration
+  - id: device-diagnostics-21
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-21-object-1
+        role: XDR-OperatingDuration
+  - id: device-diagnostics-19
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-19-object-1
+        role: XDR-OperatingDurationSinceRestart
+  - id: device-diagnostics-22
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-22-object-1
+        role: XDR-OperatingDurationSinceRestart
+  - id: device-diagnostics-20
+    block: XFB-DeviceDiagnostics
+    datapoints:
+      - com_object: $device-diagnostics-20-object-1
+        role: XDR-OperatingDurationReset
+  - id: bus-device-monitor-bus-device-monitor
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-bus-device-monitor-channel
+    datapoints:
+      - com_object: $bus-device-monitor-bus-device-monitor-object-1
+        role: XDR-SupervisionFault
+  - id: bus-device-monitor-bus-device-monitor-2
+    block: XFB-BusDeviceMonitor
+    channel: $bus-device-monitor-bus-device-monitor-2-channel
+    datapoints:
+      - com_object: $bus-device-monitor-bus-device-monitor-2-object-1
+        role: XDR-SupervisionIncomingValue
