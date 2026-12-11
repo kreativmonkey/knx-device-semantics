@@ -8,8 +8,8 @@ roles:
     name: Occupancy state
     description: Reports whether a monitored area is occupied.
     dpt: [DPST-1-2, DPST-1-1, DPST-1-18]
-    rationale: The standard switching roles describe load control or feedback. Occupancy is independent of the
-      load.
+    rationale: The standard switching roles describe load control or feedback. Occupancy is independent of
+      the load.
   - id: XDR-Illuminance
     name: Measured illuminance
     description: Reports the measured illuminance in lux.
@@ -152,6 +152,7 @@ roles:
     description: Reports whether a window is tilted open.
     dpt: [DPST-1-1]
     rationale: A separate tilt signal distinguishes a tilted window from other open positions.
+    standard_candidate: DR-13
   - id: XDR-WindowOpenTimeout
     name: Window open timeout
     description: Signals that a window has remained open beyond the configured interval.
@@ -160,7 +161,10 @@ roles:
   - id: XDR-ElectricalCurrent
     name: Measured electrical current
     description: Reports instantaneous electrical current.
-    dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
+    dpt:
+      - DPST-7-12
+      - DPST-9-21
+      - DPST-14-19
     rationale: The standard vocabulary has no role for a current measurement.
   - id: XDR-ElectricalVoltage
     name: Measured electrical voltage
@@ -203,17 +207,20 @@ roles:
     name: Time of day input
     description: Accepts a time of day telegram for the device clock.
     dpt: [DPST-10-1]
-    rationale: The standard function roles do not describe clock distribution or synchronization.
+    rationale: The standard function roles do not describe clock distribution or synchronization. Receives
+      the time to synchronize a device clock. A time output publishes the clock's value.
   - id: XDR-DateInput
     name: Calendar date input
     description: Accepts a calendar date telegram for the device clock.
     dpt: [DPST-11-1]
-    rationale: The standard function roles do not describe clock distribution or synchronization.
+    rationale: The standard function roles do not describe clock distribution or synchronization. Receives a
+      date to synchronize a device clock. A date output publishes the clock's value.
   - id: XDR-DateTimeInput
     name: Date and time input
     description: Accepts a combined date and time telegram for the device clock.
     dpt: [DPST-19-1]
     rationale: The standard function roles do not describe clock distribution or synchronization.
+      Synchronizes a clock from a date and time telegram. A combined output publishes the clock's value.
   - id: XDR-DeviceHeartbeat
     name: Device heartbeat
     description: Publishes a periodic telegram indicating that a device is running.
@@ -266,6 +273,8 @@ roles:
     description: Reports instantaneous reactive power.
     dpt: [DPST-14-56, DPST-9-24]
     rationale: The standard function roles do not describe electrical measurements or meter registers.
+      Reactive power reports energy exchanged with the field in var. A device can use the active-power wire
+      encoding.
   - id: XDR-ApparentPower
     name: Measured apparent power
     description: Reports instantaneous apparent power.
@@ -295,7 +304,8 @@ roles:
     name: Low measurement threshold
     description: Reports a lower limit crossing for the named measurement.
     dpt: [DPST-1-5, DPST-1-11]
-    rationale: The standard function roles do not describe electrical measurements or meter registers.
+    rationale: The standard function roles do not describe electrical measurements or meter registers. The
+      lower threshold reports falling below the limit. The upper threshold reports exceeding its own limit.
   - id: XDR-TariffDayNight
     name: Day and night tariff selection
     description: Selects the day or night tariff for the meter.
@@ -315,7 +325,8 @@ roles:
     name: Minimum KNX bus load
     description: Reports the minimum measured bus traffic percentage.
     dpt: [DPST-5-1]
-    rationale: The standard function roles do not represent KNX bus diagnostics.
+    rationale: The standard function roles do not represent KNX bus diagnostics. The minimum and maximum are
+      separate stored extrema over the measurement interval.
   - id: XDR-SupplyVoltageFault
     name: Supply voltage fault
     description: Reports a fault in the monitored supply voltage.
@@ -339,22 +350,22 @@ roles:
   - id: XDR-OperatingDuration
     name: Accumulated operating duration
     description: Reports accumulated operating time.
-    dpt: [DPST-7-7, DPST-13-100]
+    dpt:
+      - DPST-7-7
+      - DPST-13-100
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-OperatingDurationSinceRestart
     name: Operating duration since restart
     description: Reports accumulated operating time since the last restart.
-    dpt: [DPST-7-7, DPST-13-100]
+    dpt:
+      - DPST-7-7
+      - DPST-13-100
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-OperatingDurationReset
     name: Operating duration reset
     description: Requests a reset of the operating time counter.
-    dpt: [DPST-1-15]
-    rationale: The standard function roles do not represent KNX bus diagnostics.
-  - id: XDR-DiagnosticEventText
-    name: Diagnostic event message
-    description: Reports text identifying the most recent diagnostic event.
-    dpt: [DPST-16-1]
+    dpt:
+      - DPST-1-15
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-DiagnosticLogEntry
     name: Displayed diagnostic log entry
@@ -370,7 +381,8 @@ roles:
     name: Diagnostic log selection command
     description: Confirms a diagnostic log selection.
     dpt: [DPST-1-10]
-    rationale: The standard function roles do not represent KNX bus diagnostics.
+    rationale: The standard function roles do not represent KNX bus diagnostics. Selection chooses an entry.
+      Scrolling moves the current position through the log.
   - id: XDR-DiagnosticLogReset
     name: Diagnostic log reset
     description: Requests deletion of stored diagnostic log entries.
@@ -384,7 +396,8 @@ roles:
   - id: XDR-SupervisionFault
     name: Device supervision alarm
     description: Reports a detected fault in a monitored device or group.
-    dpt: [DPST-1-5]
+    dpt:
+      - DPST-1-5
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-SupervisionPolledValue
     name: Polled device supervision value
@@ -400,52 +413,49 @@ roles:
     name: Device supervision lock
     description: Requests that device supervision be locked or unlocked.
     dpt: [DPST-1-3]
-    rationale: The standard function roles do not represent KNX bus diagnostics.
+    rationale: The standard function roles do not represent KNX bus diagnostics. The lock changes whether
+      monitoring runs. A fault telegram reports the result of monitoring.
   - id: XDR-SupervisionStatus
     name: Device supervision state
     description: Reports the state of the device supervision function.
     dpt: [DPST-1-11]
-    rationale: The standard function roles do not represent KNX bus diagnostics.
+    rationale: The standard function roles do not represent KNX bus diagnostics. This role describes the
+      monitor state. Its supervised device can independently report a fault.
   - id: XDR-MaximumCurrent
     name: Maximum electrical current
     description: Reports the maximum measured electrical current.
     dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
-    rationale: The standard function roles do not describe extrema of electrical measurements.
+    rationale: The standard function roles do not describe extrema of electrical measurements. This maximum
+      stores an extremum over the measurement period. Instantaneous current tracks the present load.
   - id: XDR-MinimumCurrent
     name: Minimum electrical current
     description: Reports the minimum measured electrical current.
     dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
-    rationale: The standard function roles do not describe extrema of electrical measurements.
+    rationale: The standard function roles do not describe extrema of electrical measurements. The lower and
+      upper current extrema store distinct values over the measurement period.
   - id: XDR-MaximumVoltage
     name: Maximum electrical voltage
     description: Reports the maximum measured voltage.
     dpt: [DPST-9-20, DPST-14-27]
-    rationale: The standard function roles do not describe extrema of electrical measurements.
+    rationale: The standard function roles do not describe extrema of electrical measurements. This maximum
+      stores an extremum over the measurement period. Instantaneous voltage tracks the present potential.
   - id: XDR-MinimumVoltage
     name: Minimum electrical voltage
     description: Reports the minimum measured voltage.
     dpt: [DPST-9-20, DPST-14-27]
-    rationale: The standard function roles do not describe extrema of electrical measurements.
+    rationale: The standard function roles do not describe extrema of electrical measurements. The lower and
+      upper voltage extrema store distinct values over the measurement period.
   - id: XDR-AnalogMeasurementRatio
     name: Analog input measurement in percent
     description: Reports the measured input signal as a percentage of the configured range.
     dpt: [DPST-5-1]
     rationale: A scaled sensor voltage or current can represent any measured quantity.
-  - id: XDR-MeasuredSignalVoltage
-    name: Measured analog signal voltage
-    description: Reports the input signal voltage in millivolts.
-    dpt: [DPST-9-20]
-    rationale: The standard roles do not represent voltage measurements.
-  - id: XDR-MeasuredSignalCurrent
-    name: Measured analog signal current
-    description: Reports the input signal current in milliamperes.
-    dpt: [DPST-9-21]
-    rationale: The standard roles do not represent current measurements.
   - id: XDR-MeasuredTemperature
     name: Measured sensor temperature
     description: Reports the temperature measured by a configured sensor.
     dpt: [DPST-9-1]
-    rationale: The temperature can describe a process or medium. TempRoom describes a room.
+    rationale: The temperature can describe a process or medium. TempRoom describes a room. A conditioned
+      analog input can measure process temperature independently of the outdoor environment.
     standard_candidate: DR-9
   - id: XDR-MeasuredPressure
     name: Measured pressure
@@ -495,18 +505,9 @@ roles:
     name: Device operation state
     description: Reports whether the supervised device or function is in operation.
     dpt: [DPST-1-11]
-    rationale: Switch feedback describes a controlled load state.
+    rationale: Switch feedback describes a controlled load state. This role reports the monitored endpoint's
+      operation. A separate status reports whether monitoring runs.
     standard_candidate: DR-2
-  - id: XDR-SupervisionAlarm
-    name: Device supervision alarm
-    description: Signals a failure detected by the device monitoring function.
-    dpt: [DPST-1-5]
-    rationale: The standard alarm roles cover weather events.
-  - id: XDR-SupervisedValue
-    name: Supervised group address value
-    description: Receives telegrams from a monitored group address.
-    dpt: [DPST-1-1, DPST-5-1, DPST-9-1, DPST-12-1]
-    rationale: The monitored payload can belong to any application function.
   - id: XDR-SupervisedBatteryLow
     name: Supervised device low battery indication
     description: Reports low battery in the configured group of supervised devices.
@@ -537,38 +538,10 @@ roles:
   - id: XDR-DiagnosticText
     name: Diagnostic message
     description: Reports a text description of a device event or communication error.
-    dpt: [DPST-16-0, DPST-16-1]
+    dpt:
+      - DPST-16-0
+      - DPST-16-1
     rationale: The standard roles have no text diagnostics.
-  - id: XDR-DeviceUptime
-    name: Operating time since restart
-    description: Reports operating hours since the most recent restart.
-    dpt: [DPST-7-7, DPST-13-100]
-    rationale: The standard roles do not represent operating time.
-  - id: XDR-OperatingHours
-    name: Accumulated operating hours
-    description: Reports accumulated operating hours across restarts.
-    dpt: [DPST-7-7, DPST-13-100]
-    rationale: The standard roles do not represent operating time.
-  - id: XDR-OperatingHoursReset
-    name: Operating hours reset command
-    description: Resets the accumulated operating hours counter.
-    dpt: [DPST-1-15]
-    rationale: The standard roles do not represent operating time or counter reset.
-  - id: XDR-ClockTime
-    name: Bus clock time
-    description: Carries the time of day for clock synchronization.
-    dpt: [DPST-10-1]
-    rationale: The standard roles have no time synchronization function.
-  - id: XDR-ClockDate
-    name: Bus clock calendar date
-    description: Carries the calendar date for clock synchronization.
-    dpt: [DPST-11-1]
-    rationale: The standard roles have no date synchronization function.
-  - id: XDR-ClockDateTime
-    name: Bus clock date and time
-    description: Carries the calendar date and time together for clock synchronization.
-    dpt: [DPST-19-1]
-    rationale: The standard roles have no combined date and time synchronization function.
   - id: XDR-SolarEventPulse
     name: Solar event pulse
     description: Sends a binary telegram at the configured dawn, sunrise, sunset or dusk event.
@@ -593,17 +566,22 @@ blocks:
   - id: XFB-RawButtonInput
     name: Raw button input
     description: Makes a button contact state available to downstream logic.
-    roles: [XDR-RawButton]
+    roles:
+      - XDR-RawButton
     rationale: The standard function blocks describe specific functions such as switching and shading.
   - id: XFB-PresenceSensor
     name: Presence sensor
     description: Reports occupancy of a monitored area.
-    roles: [XDR-Occupancy]
+    roles:
+      - XDR-Occupancy
     rationale: The standard vocabulary has no block for reporting room occupancy.
   - id: XFB-IndoorClimateSensor
     name: Indoor climate sensor
     description: Reports room temperature or humidity readings.
-    roles: [DR-9, XDR-RelativeHumidity, XDR-AbsoluteHumidity]
+    roles:
+      - DR-9
+      - XDR-RelativeHumidity
+      - XDR-AbsoluteHumidity
     rationale: The standard vocabulary has a room temperature role but no block for ambient measurements.
   - id: XFB-ElectricalMeter
     name: Electrical meter
@@ -630,37 +608,60 @@ blocks:
   - id: XFB-HvacUnit
     name: HVAC unit
     description: Controls air treatment through fan levels and a room temperature target.
-    roles: [XDR-FanStageCommand, XDR-ActiveFanStage, DR-10, DR-1, DR-2, DR-9, XDR-HvacControlModeCommand,
-          XDR-HvacControlModeStatus, XDR-FanSpeedCommand, XDR-ActiveFanSpeed, XDR-HeatingCoolingSelection]
+    roles:
+      - XDR-FanStageCommand
+      - XDR-ActiveFanStage
+      - DR-10
+      - DR-1
+      - DR-2
+      - DR-9
+      - XDR-HvacControlModeCommand
+      - XDR-HvacControlModeStatus
+      - XDR-FanSpeedCommand
+      - XDR-ActiveFanSpeed
+      - XDR-HeatingCoolingSelection
     rationale: The standard vocabulary has thermostat roles but no function block for combined fan and
       temperature controls.
   - id: XFB-ColourActuator
     name: Colour actuator
     description: Controls and reports combined light colour values.
-    roles: [XDR-LightColourCommand, XDR-LightColourStatus, XDR-LightColourTemperatureCommand,
-          XDR-LightColourTemperatureStatus]
+    roles:
+      - XDR-LightColourCommand
+      - XDR-LightColourStatus
+      - XDR-LightColourTemperatureCommand
+      - XDR-LightColourTemperatureStatus
     rationale: Colour choice is independent of the brightness model in the basic dimming block.
     standard_candidate: FB-Dimming.20Actuator.20Basic
   - id: XFB-HeatingZone
     name: Heating zone
     description: Receives a valve demand or uses a room temperature and setpoint to control the valve.
-    roles: [DR-9, DR-10, DR-11, DR-12, DR-13, DR-17]
+    roles:
+      - DR-9
+      - DR-10
+      - DR-11
+      - DR-12
+      - DR-13
+      - DR-17
     rationale: The standard heating FunctionTypes define these roles but have no corresponding
-      FunctionalBlock.
+      FunctionalBlock. This block represents a physical valve output that can be driven by internal or
+      external demand. A room thermostat exposes room control and generates demand.
   - id: XFB-SceneSender
     name: Scene sender
     description: Sends scene telegrams to scene participants.
-    roles: [XDR-SceneTrigger]
+    roles:
+      - XDR-SceneTrigger
     rationale: Scene activation can coordinate endpoints across several standard function blocks.
   - id: XFB-PresetValueSender
     name: Preset value sender
     description: Sends a configured numeric or colour value.
-    roles: [XDR-PresetValue]
+    roles:
+      - XDR-PresetValue
     rationale: Preset values can be used across several standard functions.
   - id: XFB-RoomSetpointControl
     name: Room setpoint control
     description: Sends a room temperature target or receives the current target for a control.
-    roles: [DR-10]
+    roles:
+      - DR-10
     rationale: The standard room setpoint role has no functional block for a standalone control.
   - id: XFB-AirQualitySensor
     name: Air quality sensor
@@ -673,86 +674,132 @@ blocks:
   - id: XFB-WeatherSensor
     name: Weather sensor
     description: Reports outdoor measurements and weather alerts.
-    roles: [XDR-Illuminance, XDR-WindSpeed, XDR-OutdoorTemperature, DR-7, DR-8]
+    roles:
+      - XDR-Illuminance
+      - XDR-WindSpeed
+      - XDR-OutdoorTemperature
+      - DR-7
+      - DR-8
     rationale: The sun protection function provides wind and rain alerts. Outdoor measurements also have
       independent uses.
     standard_candidate: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
   - id: XFB-WaterLeakSensor
     name: Water leakage sensor
     description: Reports water leakage and supports resetting a latched detector alarm.
-    roles: [XDR-WaterLeak, XDR-WaterLeakReset]
+    roles:
+      - XDR-WaterLeak
+      - XDR-WaterLeakReset
     rationale: The standard vocabulary has no block for local leakage detection.
-  - id: XFB-RoomTemperatureController
-    name: Room temperature controller
-    description: Controls room temperature through a switching or modulated valve command.
-    roles: [DR-10, DR-11, DR-12, DR-13, DR-17]
-    rationale: Heating function points supply the roles. The standard vocabulary has no corresponding
-      controller block.
   - id: XFB-PulseElectricityMeter
     name: Pulse electricity meter
     description: Derives total energy and current power from electrical meter pulses.
-    roles: [XDR-AccumulatedElectricalEnergy, XDR-ActivePower]
+    roles:
+      - XDR-AccumulatedElectricalEnergy
+      - XDR-ActivePower
     rationale: The pulse input measures energy without identifying whether electricity is imported or
       exported.
   - id: XFB-ThermostatControl
     name: Room thermostat control
     description: Exposes room temperature, setpoint, operating mode or heating and cooling demand.
-    roles: [DR-9, DR-10, DR-11, DR-12, DR-13, DR-17]
+    roles:
+      - DR-9
+      - DR-10
+      - DR-11
+      - DR-12
+      - DR-13
+      - DR-17
     rationale: The standard defines thermostat function types and roles without a thermostat function block.
   - id: XFB-ColourControlSensor
     name: Light colour control sensor
     description: Sends light colour commands or receives their feedback for a user interface.
-    roles: [XDR-LightColourCommand, XDR-LightColourStatus]
+    roles:
+      - XDR-LightColourCommand
+      - XDR-LightColourStatus
     rationale: Dimming sensors define light intensity. A colour control surface also selects colour.
     standard_candidate: FB-Dimming.20Sensor.20Basic
   - id: XFB-StatusIndicator
     name: Status indicator
     description: Displays a binary status received from the bus.
-    roles: [DR-2]
+    roles:
+      - DR-2
     rationale: A status indicator displays feedback about a device or process.
   - id: XFB-WeatherStatusDisplay
     name: Weather status display
     description: Receives illuminance and displays rain or wind alerts.
-    roles: [XDR-Illuminance, DR-7, DR-8]
+    roles:
+      - XDR-Illuminance
+      - DR-7
+      - DR-8
     rationale: The standard roles identify weather alerts, and a display uses them for observation.
   - id: XFB-WindowContactSensor
     name: Window contact sensor
     description: Publishes window position and optional tilt and prolonged opening signals.
-    roles: [DR-13, XDR-WindowTilted, XDR-WindowOpenTimeout]
+    roles:
+      - DR-13
+      - XDR-WindowTilted
+      - XDR-WindowOpenTimeout
     rationale: The standard window state role has no functional block for an independent sensor.
   - id: XFB-PulseCounter
     name: Pulse counter
     description: Counts binary input pulses and accepts an optional reset.
-    roles: [XDR-PulseCount, XDR-PulseCountReset]
+    roles:
+      - XDR-PulseCount
+      - XDR-PulseCountReset
     rationale: The standard vocabulary has no block for a general binary event count.
   - id: XFB-BusDiagnostics
     name: Bus diagnostics
     description: Reports status and measurements for a KNX bus segment.
-    roles: [XDR-SupplyVoltageFault, XDR-BusReset, XDR-BusLoad, XDR-ThresholdExceeded, XDR-ThresholdUnderrun,
-          XDR-MaximumBusLoad, XDR-MinimumBusLoad, XDR-MeasurementRequest, XDR-MeasurementExtremaReset,
-          XDR-PowerSupplyStatus]
+    roles:
+      - XDR-SupplyVoltageFault
+      - XDR-BusReset
+      - XDR-BusLoad
+      - XDR-ThresholdExceeded
+      - XDR-ThresholdUnderrun
+      - XDR-MaximumBusLoad
+      - XDR-MinimumBusLoad
+      - XDR-MeasurementRequest
+      - XDR-MeasurementExtremaReset
+      - XDR-PowerSupplyStatus
     rationale: KNX function blocks describe building controls rather than bus health.
   - id: XFB-BusDeviceMonitor
     name: Bus device supervision
     description: Monitors availability of KNX devices and reports supervision results.
-    roles: [XDR-SupervisionFault, XDR-SupervisionLock, XDR-SupervisionStatus, XDR-SupervisionPolledValue,
-          XDR-SupervisionIncomingValue]
+    roles:
+      - XDR-SupervisionFault
+      - XDR-SupervisionLock
+      - XDR-SupervisionStatus
+      - XDR-SupervisionPolledValue
+      - XDR-SupervisionIncomingValue
+      - XDR-OperationState
     rationale: Communication availability is independent of the function of a monitored device.
   - id: XFB-NetworkClock
     name: Network clock
     description: Publishes time and date from a network-synchronized clock.
-    roles: [XDR-TimeOutput, XDR-DateOutput, XDR-DateTimeOutput, XDR-ClockSyncFault]
+    roles:
+      - XDR-TimeOutput
+      - XDR-DateOutput
+      - XDR-DateTimeOutput
+      - XDR-ClockSyncFault
     rationale: The standard function blocks do not describe clock distribution.
   - id: XFB-ClockInput
     name: Clock input
     description: Receives KNX time or date telegrams to set a local clock.
-    roles: [XDR-TimeInput, XDR-DateInput, XDR-DateTimeInput]
+    roles:
+      - XDR-TimeInput
+      - XDR-DateInput
+      - XDR-DateTimeInput
     rationale: A clock input has a different purpose from a time-distribution output.
   - id: XFB-EmailNotification
     name: Email notification
     description: Accepts values and triggers for email notifications and reports delivery status.
-    roles: [XDR-NotificationQueueOverflow, XDR-NotificationErrorCode, XDR-NotificationTrigger,
-          XDR-NotificationText, DR-2, XDR-NotificationReportValue, DR-12]
+    roles:
+      - XDR-NotificationQueueOverflow
+      - XDR-NotificationErrorCode
+      - XDR-NotificationTrigger
+      - XDR-NotificationText
+      - DR-2
+      - XDR-NotificationReportValue
+      - DR-12
     rationale: The standard function blocks do not describe notifications delivered by email.
   - id: XFB-DeviceDiagnostics
     name: Device diagnostics
@@ -761,7 +808,7 @@ blocks:
       - XDR-DeviceHeartbeat
       - XDR-WebAccessLockStatus
       - XDR-WebAccessLock
-      - XDR-DiagnosticEventText
+      - XDR-DiagnosticText
       - XDR-DiagnosticLogEntry
       - XDR-DiagnosticLogScroll
       - XDR-DiagnosticLogSelect
@@ -769,40 +816,57 @@ blocks:
       - XDR-OperatingDuration
       - XDR-OperatingDurationSinceRestart
       - XDR-OperatingDurationReset
-      - XDR-DeviceUptime
-      - XDR-OperatingHours
-      - XDR-OperatingHoursReset
       - XDR-SupervisedBatteryLow
       - XDR-CommunicationError
-      - XDR-DiagnosticText
     rationale: Device health is separate from application-specific control and feedback.
   - id: XFB-AnalogInput
     name: Analog signal input
     description: Reports the signal or engineering value measured at an analog input.
-    roles: [XDR-AnalogMeasurementRatio, XDR-MeasuredSignalVoltage, XDR-MeasuredSignalCurrent,
-          XDR-MeasuredTemperature, XDR-Illuminance, XDR-WindSpeed, XDR-MeasuredPressure, XDR-RelativeHumidity,
-          XDR-CarbonDioxide, XDR-VolumeFlow, XDR-RainVolume, XDR-AnalogWireBreakAlarm]
+    roles:
+      - XDR-AnalogMeasurementRatio
+      - XDR-ElectricalVoltage
+      - XDR-ElectricalCurrent
+      - XDR-MeasuredTemperature
+      - XDR-Illuminance
+      - XDR-WindSpeed
+      - XDR-MeasuredPressure
+      - XDR-RelativeHumidity
+      - XDR-CarbonDioxide
+      - XDR-VolumeFlow
+      - XDR-RainVolume
+      - XDR-AnalogWireBreakAlarm
     rationale: The standard roles cover selected end uses. An analog input accepts several sensor types.
   - id: XFB-AnalogOutput
     name: Analog signal output
     description: Accepts a scaled set value and reports the resulting analog output level.
-    roles: [XDR-AnalogOutputVoltageStatus, XDR-AnalogOutputRatioStatus, XDR-AnalogOutputRatioCommand,
-          XDR-AnalogScaledOutputCommand]
+    roles:
+      - XDR-AnalogOutputVoltageStatus
+      - XDR-AnalogOutputRatioStatus
+      - XDR-AnalogOutputRatioCommand
+      - XDR-AnalogScaledOutputCommand
     rationale: The standard lighting and valve blocks describe specific loads.
-  - id: XFB-DeviceSupervision
-    name: Bus device supervision
-    description: Monitors devices or group addresses and reports the resulting operation or alarm state.
-    roles: [XDR-OperationState, XDR-SupervisionAlarm, XDR-SupervisedValue]
-    rationale: Existing alarm and feedback roles describe specific physical functions.
   - id: XFB-SystemProtection
     name: Bus system protection
     description: Controls a protection mode and reports programming attempts.
-    roles: [XDR-ProtectionCommand, XDR-ProtectionAcknowledge, XDR-OperationState, XDR-ProgrammingAttemptAlarm]
+    roles:
+      - XDR-ProtectionCommand
+      - XDR-ProtectionAcknowledge
+      - XDR-OperationState
+      - XDR-ProgrammingAttemptAlarm
     rationale: The standard functional blocks do not describe bus protection modes.
   - id: XFB-BusClock
     name: Bus clock and solar events
     description: Exchanges the date and time and supplies states and times calculated by the clock.
-    roles: [XDR-ClockTime, XDR-ClockDate, XDR-ClockDateTime, XDR-SolarEventPulse, XDR-SolarEventTime,
-          XDR-DayNightState, XDR-DaylightSavingState]
+    roles:
+      - XDR-TimeInput
+      - XDR-TimeOutput
+      - XDR-DateInput
+      - XDR-DateOutput
+      - XDR-DateTimeInput
+      - XDR-DateTimeOutput
+      - XDR-SolarEventPulse
+      - XDR-SolarEventTime
+      - XDR-DayNightState
+      - XDR-DaylightSavingState
     rationale: The standard functional blocks do not cover time distribution or calculated solar events.
 properties: []

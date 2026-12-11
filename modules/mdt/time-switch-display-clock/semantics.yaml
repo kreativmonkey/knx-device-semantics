@@ -7,7 +7,7 @@ blocks:
       all:
         - {param: P-3_R-32, in: [1]}
     datapoints:
-      - {com_object: O-148_R-19, role: XDR-ClockTime}
+      - {com_object: O-148_R-19, role: XDR-TimeInput}
   - id: receive-date
     block: XFB-BusClock
     function_types: [FT-0]
@@ -15,7 +15,7 @@ blocks:
       all:
         - {param: P-3_R-32, in: [1]}
     datapoints:
-      - {com_object: O-149_R-20, role: XDR-ClockDate}
+      - {com_object: O-149_R-20, role: XDR-DateInput}
   - id: receive-datetime
     block: XFB-BusClock
     function_types: [FT-0]
@@ -23,7 +23,7 @@ blocks:
       all:
         - {param: P-3_R-32, in: [1]}
     datapoints:
-      - {com_object: O-150_R-21, role: XDR-ClockDateTime}
+      - {com_object: O-150_R-21, role: XDR-DateTimeInput}
   - id: send-time
     block: XFB-BusClock
     function_types: [FT-0]
@@ -31,7 +31,7 @@ blocks:
       all:
         - {param: P-3_R-32, in: [2]}
     datapoints:
-      - {com_object: O-148_R-16, role: XDR-ClockTime}
+      - {com_object: O-148_R-16, role: XDR-TimeOutput}
   - id: send-date
     block: XFB-BusClock
     function_types: [FT-0]
@@ -39,7 +39,7 @@ blocks:
       all:
         - {param: P-3_R-32, in: [2]}
     datapoints:
-      - {com_object: O-149_R-17, role: XDR-ClockDate}
+      - {com_object: O-149_R-17, role: XDR-DateOutput}
   - id: send-datetime
     block: XFB-BusClock
     function_types: [FT-0]
@@ -47,7 +47,7 @@ blocks:
       all:
         - {param: P-3_R-32, in: [2]}
     datapoints:
-      - {com_object: O-150_R-18, role: XDR-ClockDateTime}
+      - {com_object: O-150_R-18, role: XDR-DateTimeOutput}
   - id: fallback-time
     block: XFB-BusClock
     function_types: [FT-0]
@@ -55,7 +55,8 @@ blocks:
       all:
         - {param: P-3_R-32, in: [3]}
     datapoints:
-      - {com_object: O-148_R-39, role: XDR-ClockTime}
+      - {com_object: O-148_R-39, role: XDR-TimeOutput}
+      - {com_object: O-148_R-39, role: XDR-TimeInput}
   - id: fallback-date
     block: XFB-BusClock
     function_types: [FT-0]
@@ -63,7 +64,8 @@ blocks:
       all:
         - {param: P-3_R-32, in: [3]}
     datapoints:
-      - {com_object: O-149_R-40, role: XDR-ClockDate}
+      - {com_object: O-149_R-40, role: XDR-DateOutput}
+      - {com_object: O-149_R-40, role: XDR-DateInput}
   - id: fallback-datetime
     block: XFB-BusClock
     function_types: [FT-0]
@@ -71,7 +73,8 @@ blocks:
       all:
         - {param: P-3_R-32, in: [3]}
     datapoints:
-      - {com_object: O-150_R-42, role: XDR-ClockDateTime}
+      - {com_object: O-150_R-42, role: XDR-DateTimeOutput}
+      - {com_object: O-150_R-42, role: XDR-DateTimeInput}
   - id: sunrise-time
     block: XFB-BusClock
     function_types: [FT-0]

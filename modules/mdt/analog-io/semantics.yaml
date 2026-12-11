@@ -90,7 +90,7 @@ blocks:
         - {param: $input-range, in: [0]}
         - {param: $reading-voltage-zero, in: [1]}
     datapoints:
-      - {com_object: $voltage-0, role: XDR-MeasuredSignalVoltage}
+      - {com_object: $voltage-0, role: XDR-ElectricalVoltage}
   - id: voltage-1
     block: XFB-AnalogInput
     function_types: [FT-0]
@@ -100,7 +100,7 @@ blocks:
         - {param: $input-range, in: [1]}
         - {param: $reading-voltage-offset, in: [1]}
     datapoints:
-      - {com_object: $voltage-1, role: XDR-MeasuredSignalVoltage}
+      - {com_object: $voltage-1, role: XDR-ElectricalVoltage}
   - id: illuminance-0
     block: XFB-AnalogInput
     function_types: [FT-0]
@@ -390,7 +390,7 @@ blocks:
         - {param: $input-range, in: [2]}
         - {param: $reading-current-zero, in: [1]}
     datapoints:
-      - {com_object: $current-0, role: XDR-MeasuredSignalCurrent}
+      - {com_object: $current-0, role: XDR-ElectricalCurrent}
   - id: current-1
     block: XFB-AnalogInput
     function_types: [FT-0]
@@ -400,7 +400,7 @@ blocks:
         - {param: $input-range, in: [3]}
         - {param: $reading-current-offset, in: [1]}
     datapoints:
-      - {com_object: $current-1, role: XDR-MeasuredSignalCurrent}
+      - {com_object: $current-1, role: XDR-ElectricalCurrent}
   - id: output-ratio-1
     block: XFB-AnalogOutput
     function_types: [FT-0]

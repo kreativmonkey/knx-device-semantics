@@ -1,7 +1,7 @@
 verification: inferred
 blocks:
   - id: operation
-    block: XFB-DeviceSupervision
+    block: XFB-BusDeviceMonitor
     channel: CH-3
     function_types: [FT-0]
     when:
@@ -12,7 +12,7 @@ blocks:
     datapoints:
       - {com_object: $operation, role: XDR-OperationState}
   - id: alarm
-    block: XFB-DeviceSupervision
+    block: XFB-BusDeviceMonitor
     channel: CH-3
     function_types: [FT-0]
     when:
@@ -21,9 +21,9 @@ blocks:
         - {param: $mode, in: [1, 2, 3]}
         - {param: $polarity, in: [1]}
     datapoints:
-      - {com_object: $alarm, role: XDR-SupervisionAlarm}
+      - {com_object: $alarm, role: XDR-SupervisionFault}
   - id: active-binary-input
-    block: XFB-DeviceSupervision
+    block: XFB-BusDeviceMonitor
     channel: CH-3
     function_types: [FT-0]
     when:
@@ -32,9 +32,9 @@ blocks:
         - {param: $mode, in: [2]}
         - {param: $active-type, in: [0]}
     datapoints:
-      - {com_object: $active-binary, role: XDR-SupervisedValue}
+      - {com_object: $active-binary, role: XDR-SupervisionPolledValue}
   - id: passive-binary-input
-    block: XFB-DeviceSupervision
+    block: XFB-BusDeviceMonitor
     channel: CH-3
     function_types: [FT-0]
     when:
@@ -43,4 +43,4 @@ blocks:
         - {param: $mode, in: [3]}
         - {param: $passive-type, in: [0]}
     datapoints:
-      - {com_object: $passive-binary, role: XDR-SupervisedValue}
+      - {com_object: $passive-binary, role: XDR-SupervisionIncomingValue}

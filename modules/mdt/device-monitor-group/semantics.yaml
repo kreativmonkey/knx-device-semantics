@@ -1,7 +1,7 @@
 verification: inferred
 blocks:
   - id: group-operation
-    block: XFB-DeviceSupervision
+    block: XFB-BusDeviceMonitor
     function_types: [FT-0]
     when:
       all:
@@ -10,11 +10,11 @@ blocks:
     datapoints:
       - {com_object: $operation, role: XDR-OperationState}
   - id: group-alarm
-    block: XFB-DeviceSupervision
+    block: XFB-BusDeviceMonitor
     function_types: [FT-0]
     when:
       all:
         - {param: $enabled, in: [1]}
         - {param: $polarity, in: [1]}
     datapoints:
-      - {com_object: $alarm, role: XDR-SupervisionAlarm}
+      - {com_object: $alarm, role: XDR-SupervisionFault}
