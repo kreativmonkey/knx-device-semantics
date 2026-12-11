@@ -251,6 +251,20 @@ class ExtensionsFile(_SourceModel):
   properties: list[ExtensionProperty]
 
 
+type _DptSubtype = Annotated[str, StringConstraints(pattern=r"^DPST-[0-9]+-[0-9]+$")]
+
+
+class DptEquivalence(_SourceModel):
+  role: _Text
+  dpts: list[_DptSubtype] = Field(min_length=1)
+  rationale: _Text
+  source: HttpUrl
+
+
+class DptEquivalencesFile(_SourceModel):
+  equivalences: list[DptEquivalence] = Field(default_factory=list[DptEquivalence])
+
+
 class RequiredBlock(_SourceModel):
   block: str
   roles: list[str]

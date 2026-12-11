@@ -49,7 +49,18 @@ version. Review the reported changes and provisionally add the new version to `a
 Validate both versions with the shared YAML and retain the new version only if validation passes.
 Use `gzip -dc` to inspect a fingerprint.
 With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
+An alternate build can share a version through `compatible_build_hashes` when the expanded
+fingerprint records match. Verify both sources with `--check` and preserve the canonical file.
 [Firmware instructions](AGENTS.md#extend-firmware-coverage)
+
+For reuse across native ETS module instances, select the exact instance path, including any
+nested submodule segments. Use include `activation_conditions` when the module depends on a
+shared hardware or layout setting. Check that the generated profiles preserve that setting
+through prerequisites. [Module instructions](AGENTS.md#reuse-a-module)
+
+Review R05 by separating missing ETS typing from a declared subtype difference. An existing
+equivalence applies to the listed role only. New equivalences need a rationale and a public
+source. Preserve evidence for objects whose DPT is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)
 
 For a second build with the same version, keep the canonical fingerprint. Add the
 second build hash under that version in `compatible_build_hashes` in `application.yaml`.

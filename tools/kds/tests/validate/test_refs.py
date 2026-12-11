@@ -91,6 +91,53 @@ def test_dpt_warns_on_subtype_mismatch_and_missing_dpt(
   assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
 
 
+@pytest.mark.parametrize(
+  ("dpt", "result"),
+  [
+    (b'"DPST-1-11"', []),
+    (b'"DPT-1 DPST-1-11"', []),
+    (b'"DPST-1-42"', [("R05", "warning")]),
+    (b'"DPST-5-1"', [("R05", "error")]),
+    (b"null", [("R05", "warning")]),
+  ],
+)
+def test_equivalence_only_accepts_a_listed_subtype(
+  tmp_path: Path, make_repo: Callable[..., Path], dpt: bytes, result: list[tuple[str, str]]
+) -> None:
+  root = make_repo(tmp_path)
+  rule = root / "vocab/dpt-equivalences.yaml"
+  rule.write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-1-11]\n"
+    "    rationale: The example uses a one-bit state as its switch command.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  original = gzip.decompress(fp.read_bytes())
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', dpt)))
+  assert [(f.rule, f.severity) for f in validate(root)] == result
+
+
+def test_equivalence_cannot_add_a_main_type(tmp_path: Path, make_repo: Callable[..., Path]) -> None:
+  root = make_repo(tmp_path)
+  rule = root / "vocab/dpt-equivalences.yaml"
+  rule.write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-5-1]\n"
+    "    rationale: Invalid example.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  (finding,) = validate(root)
+  assert (finding.rule, finding.severity, finding.file, finding.yaml_path) == (
+    "R05",
+    "error",
+    rule,
+    "equivalences[0].dpts[0]",
+  )
+
+
 def test_application_identity_matches_path(tmp_path: Path, make_repo: Callable[..., Path]) -> None:
   root = make_repo(tmp_path)
   entry = root / "devices/M-FFFF/0001-example"

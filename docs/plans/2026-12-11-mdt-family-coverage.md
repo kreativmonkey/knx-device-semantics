@@ -12,9 +12,11 @@ filenames, versions, product short names and module counts in ignored `local/`.
 
 ## Families
 
-The ModuleDef IDs below are relative to the example application. Confirm the label, flags,
-DPT, reference and active parameter conditions in ETS data before reusing a mapping. The
-FunctionTypes and reusable entries in the last column are starting points for that review.
+Phase 7c integrated all 18 families in the table. The current inventory has 232 covered
+application versions. Of these, 221 have mapped functions and 11 have identity and
+fingerprints for transport or project-defined objects. The ModuleDef IDs are relative to
+the example application. Confirm the active reference and its parameter conditions before
+reusing a mapping.
 
 | Family | Apps | Repeated layout and example | FunctionTypes and reuse |
 | --- | ---: | --- | --- |
@@ -22,9 +24,9 @@ FunctionTypes and reusable entries in the last column are starting points for th
 | Blind actuators | 7 | Fixed object groups without Channels in `0028`/ `0029`. `0128` starts with a flat output and repeats blind `MD-1` and shutter `MD-2` for the other outputs. | `FT-7`, `actuator.blind`, `mdt/blind`, `mdt/blind-flat`. |
 | Universal and room actuators | 9 | Repeated output pairs in `MD-1`/ `MD-2` and relay modes in `MD-3`/ `MD-5`–`MD-7` in `00C0`. `0213` and `0214` add inputs and nested definitions. | `FT-1`, `FT-7`, `mdt/switch-paired`, `actuator.switch`, `actuator.blind`. |
 | Dimmers and LED controllers | 10 | Flat, numbered output groups in `001B`. Other builds use different channel layouts for multichannel loads and combined colour outputs. | `FT-1`, `FT-6`, standard dimming blocks and `XFB-ColourActuator`. |
-| DALI gateways | 7 | Flat group channels in `0051`. Repeated lines, groups and devices are nested under `MD-1`–`MD-4` in `0154`. | `FT-1`, `FT-6`, standard dimming blocks and `XFB-ColourActuator`. Use `gira/dali-output` as a model for per-line prerequisites and verify MDT selectors independently. |
+| DALI gateways | 7 | Flat group channels in `0051`. Two lines in `0154` use top-level repeated group and device slots across `MD-1`–`MD-4`. | `FT-1`, `FT-6`, standard dimming blocks and `XFB-ColourActuator`. Per-line prerequisites follow the same model as `gira/dali-output`. |
 | Heating actuators | 6 | Flat zones in `003A` and eight `MD-2` zone slots in `013A`. | `FT-8`/ `FT-9` when the selected valve mode and available roles fit. |
-| Wired push buttons | 33 | Repeated rockers and single keys in `0220` `MD-1`/ `MD-2`. Earlier generations use flat channels. | `FT-1`, `FT-6`, `FT-7`, `input.light-switch` and `input.push-button-raw` when supported. |
+| Wired push buttons | 33 | Repeated rockers and single keys in `0220` `MD-1`/ `MD-2`. Earlier generations use flat channels. | `FT-1`, `FT-6`, `FT-7`, `input.light-switch`, `input.light-dim`, `input.blind`, raw input and scene profiles. |
 | Glass buttons and touch panels | 14 | `018A` uses repeated `MD-1` and `MD-2` slots for configurable controls. Other panels use flat channels or parameterized controls. | Same switch, dimming and blind roles as wired buttons. Reuse the owner `018A` mapping as the reference for mode guards. |
 | Displays and visualization | 5 | Display entries, navigation and group-address links repeat within `0048` and `0180`. Channel declarations vary by device. | `FT-1`/ `FT-6`/ `FT-7` for exposed controls. Use fingerprint-only entries for interfaces without applicable functions. |
 | Binary inputs and interfaces | 16 | Flat contacts in `012F`. `0476` repeats input modes across `MD-1`, `MD-2`, `MD-8` and `MD-9`. | `input.push-button-raw` for raw forwarding. `FT-1`, `FT-6`, `FT-7` for the corresponding evaluated modes. |
@@ -60,16 +62,29 @@ shared selector or a list of concrete selectors ordered by the inclusive range. 
 bindings as application-relative. Keep the hardware choice in `0400` and `0402` as a
 profile prerequisite. Each profile only changes its channel mode.
 
-## Remaining work
+## Archive verification
 
-Start with wired buttons and binary inputs. They reuse the existing light-switch and raw-input
-profiles and exercise both flat and repeated channel layouts. Continue with universal
-actuators and climate devices. Check nested and allocator-dependent ModuleDefs in `0213`,
-`0214` and the DALI gateways before promising complete fingerprints for those applications.
-Separate transport-only entries can use identity and format-2 fingerprints.
+The public ETS archives also contain 85 versions outside the latest inventory selection.
+Two were already covered for the owner. The other 83 have fingerprint-only archive entries
+so the published sources can be checked in full. Keep installed canonical fingerprints for
+`0011/12`, `0029/38`, `006C/44`, `006D/44` and `006E/44`. Their compatible public builds
+reproduce the same expanded records.
 
 The current downloads did not contain checklist numbers `0005`, `0006`, `000F`, `0010`,
 `0017`–`0019`, `001F`, `0033`, `0034`, `0037`–`0039`, `004E`, `0060`, `0061`
-and `00C8`. These entries are outside the current pilot. The checklist and the public
+and `00C8`. These entries are outside the current inventory. The checklist and the public
 archive show no MDT application or product row available solely in a legacy `.vd*` format.
 [Discontinued ETS data](https://www.mdt-group.com/static/produktarchiv/download-archiv.html)
+
+## Open checks on devices and in ETS projects
+
+| Family | What still needs confirmation |
+| --- | --- |
+| Actuators and DALI | Check shutter stop and slat payloads, commissioning-dependent DALI allocator IDs, inverted contact polarity and valve or relay behaviour. Verify older untyped colour refs, split and relative colour modes, DALI energy formats, and the timing and side effects of pulse, priority, scene and emergency functions before adding those mappings. |
+| Wired buttons | Exercise legacy one-byte scene objects without a DPT and check alternate slat and stop subtypes with a real actuator. Confirm the two-bit overrides, ambiguous HSV encoding, display or indicator logic, priority signals and setpoint shifts. |
+| Binary inputs, presence and weather | Check stop and slat direction, occupancy polarity and day/night transitions, follow-up delays, the selected hardware and contact polarity for secure inputs, and alternate night occupancy output. Confirm the secondary wind alarm on a supported hardware revision. Calibrate pulse rate and confirm meter direction in the installation. |
+| Glass controls and displays | Check untyped scene payloads, switch/status and blind step/stop interoperability, the combined move/stop gesture and secure layout prerequisites. Confirm the purpose of project-configured visualization, logic, custom controls, optional touch inputs, indicators and relative colour functions before assigning roles. |
+| Climate and HVAC | Confirm air-quality units and controller telegrams on `0046/10`, legacy packed status and mode encodings, the step/stop ref on `0047/12`, and the gateway's read/write power object. Test the enabled fan stages, thermostat modes, binary inputs and device-specific alarm, vane and humidity settings. |
+| RF+ | Test RF transmission, battery indications, shutter direction and stop timing, relay feedback and pulse reset. Confirm contact timing, incoming scenes, forced control, lock and priority, shading targets, HSV and combined colour-temperature formats where the project uses them. |
+| Infrastructure | Confirm IP HVAC-status encoding and email transport setup, energy meter cost and tariff payloads, reactive and apparent power scaling, and power-supply supervision polarity. Check if another firmware exposes the overvoltage ref on `0457`. |
+| Logic and analog I/O | Confirm legacy timer DPTs, monitor polarity and timing, analog transfer functions and wire break feedback. Use the installed register map and group-address links to identify Modbus and freely configurable logic functions. Timer date/time, setpoint offsets, blind targets and analog auxiliary controls still need evidence. |

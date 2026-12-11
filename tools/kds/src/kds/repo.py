@@ -9,6 +9,7 @@ from ruamel.yaml.error import YAMLError
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
 from kds.model import (
   ApplicationFile,
+  DptEquivalencesFile,
   ExtensionsFile,
   LibraryProfilesFile,
   ModuleFile,
@@ -168,6 +169,7 @@ def catalog_inputs(root: Path) -> set[Path]:
       *fingerprints,
       root / "vocab/standard.yaml",
       root / "vocab/extensions.yaml",
+      root / "vocab/dpt-equivalences.yaml",
       root / "library/profiles.yaml",
     )
     if path.is_file()
@@ -205,9 +207,16 @@ def load_repo(root: Path) -> Repo:
     diagnostics,
     default=ExtensionsFile(roles=[], blocks=[], properties=[]),
   )
+  equivalences = _read_model(
+    root / "vocab/dpt-equivalences.yaml",
+    DptEquivalencesFile,
+    diagnostics,
+    default=DptEquivalencesFile(),
+  )
   vocab = Vocab(
     standard.model_dump(exclude_unset=True) if standard else {},
     extensions.model_dump(exclude_unset=True) if extensions else {},
+    equivalences.equivalences if equivalences else [],
   )
   empty_library = LibraryProfilesFile(profile_types=[])
   library = _read_model(

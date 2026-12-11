@@ -4,6 +4,13 @@ KNX Device Semantics is a tool-neutral database of channel functions, communicat
 roles, parameter mappings and ready-made configuration profiles. It supplies fallback
 metadata for application programs whose manufacturer provides no semantics.
 
+The bundle contains 328 application versions from seven manufacturers. Its 317 MDT versions
+cover all 232 entries in the current inventory, the two retained owner versions and 83
+additional older versions distributed in the same ETS archives. Older versions added for
+archive matching have identity and fingerprints. See the [MDT coverage plan](docs/plans/2026-12-11-mdt-family-coverage.md).
+
+The current release format is 1.1.0.
+
 ## Use the release bundle
 
 Download `knx-device-semantics.json` from the repository's GitHub Releases and pin the
