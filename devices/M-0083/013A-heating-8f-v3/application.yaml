@@ -5,54 +5,2010 @@ variant: heating-8f-v3
 versions:
   - "32"
   - "34"
+family: heating-actuator
+derived_activation: true
+coverage:
+  "32":
+    switching: covered
+    continuous: covered
+    thermostat: covered
+    valve-status: covered
+    hvac-mode: covered
+    heating-cooling: covered
+    season: covered
+    thermal-demand: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    dew-point: covered
+    temperature-alarm: covered
+    diagnostics: covered
+  "34":
+    switching: covered
+    continuous: covered
+    thermostat: covered
+    valve-status: covered
+    hvac-mode: covered
+    heating-cooling: covered
+    season: covered
+    thermal-demand: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    dew-point: covered
+    temperature-alarm: covered
+    diagnostics: covered
 includes:
-  - module: mdt/heating-valve
+  - module: mdt/heating-actuator
+    alias: mdt/heating-valve
+    blocks: [switching-demand-2, continuous-demand-2]
     instances: "1..8"
-    addressing: module_def
-    module_def: "MD-2_M-{n}_MI-1"
+    addressing: name_template
     instance_bindings:
-      channel: CH-1
-      switching-demand: O-2-1_R-49
-      zone-enable: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96, P-46_R-112, P-50_R-128,
-            P-55_R-144]
-      demand-mode: "MD-2_M-{n}_MI-1_P-3_R-3"
-      continuous-demand: O-2-1_R-53
-  - module: mdt/heating-controller
+      switching-demand-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      switching-demand-2-object-1: "MD-2_M-{n}_MI-1_O-2-1_R-49"
+      continuous-demand-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      continuous-demand-2-object-1: "MD-2_M-{n}_MI-1_O-2-1_R-53"
+      preset-switching-demand-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      preset-switching-demand-2-write-1: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
+            P-46_R-112, P-50_R-128, P-55_R-144]
+      preset-switching-demand-2-write-2: "MD-2_M-{n}_MI-1_P-3_R-3"
+      preset-continuous-demand-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      preset-continuous-demand-2-write-1: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
+            P-46_R-112, P-50_R-128, P-55_R-144]
+      preset-continuous-demand-2-write-2: "MD-2_M-{n}_MI-1_P-3_R-3"
+  - module: mdt/heating-actuator
+    alias: mdt/heating-controller
+    blocks: [temperature-2, comfort-setpoint-7, comfort-setpoint-branch-2, comfort-setpoint-2-2,
+          comfort-setpoint-3-2, mode-command-7, mode-status-4, mode-status-2-2, mode-status-3-2,
+          mode-status-4-2, window-contact, setpoint-status-4, setpoint-status-2-2]
     instances: "1..8"
-    addressing: module_def
-    module_def: "MD-2_M-{n}_MI-1"
+    addressing: name_template
     instance_bindings:
-      channel: CH-1
-      temperature: O-2-1_R-1
-      zone-enable: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96, P-46_R-112, P-50_R-128,
-            P-55_R-144]
-      demand-mode: "MD-2_M-{n}_MI-1_P-3_R-3"
-      comfort-setpoint: O-2-3_R-9
-      thermal-mode: "MD-2_M-{n}_MI-1_P-5_R-5"
-      heating-setpoint-mode: "MD-2_M-{n}_MI-1_P-19_R-31"
-      heating-setpoint-format: "MD-2_M-{n}_MI-1_UP-31_R-44"
-      cooling-setpoint-mode: "MD-2_M-{n}_MI-1_P-52_R-72"
-      cooling-setpoint-format: "MD-2_M-{n}_MI-1_UP-31_R-85"
-      comfort-setpoint-2: O-2-3_R-14
-      comfort-setpoint-3: O-2-3_R-29
-      mode-command: O-2-17_R-5
-      mode-status: O-2-22_R-21
-      selector-8: "MD-2_M-{n}_MI-1_P-49_R-69"
-      mode-status-2: O-2-22_R-36
-      selector-9: "MD-2_M-{n}_MI-1_P-49_R-110"
-      mode-status-3: O-2-23_R-23
-      selector-10: "MD-2_M-{n}_MI-1_P-50_R-70"
-      mode-status-4: O-2-23_R-38
-      selector-11: "MD-2_M-{n}_MI-1_P-50_R-111"
-      window-contact: O-2-29_R-47
-      selector-12: "MD-2_M-{n}_MI-1_P-77_R-133"
-      selector-13: "MD-2_M-{n}_MI-1_P-78_R-134"
-      setpoint-command: O-2-2_R-3
-      setpoint-command-2: O-2-4_R-10
-      setpoint-command-3: O-2-5_R-11
-      setpoint-command-4: O-2-6_R-12
-      setpoint-command-5: O-2-6_R-28
-      setpoint-status: O-2-8_R-18
-      selector-14: "MD-2_M-{n}_MI-1_P-42_R-59"
-      setpoint-status-2: O-2-8_R-33
-      selector-15: "MD-2_M-{n}_MI-1_P-42_R-100"
+      temperature-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      temperature-2-object-1: "MD-2_M-{n}_MI-1_O-2-1_R-1"
+      comfort-setpoint-7-channel: "MD-2_M-{n}_MI-1_CH-1"
+      comfort-setpoint-7-object-1: "MD-2_M-{n}_MI-1_O-2-3_R-9"
+      comfort-setpoint-7-object-2: "MD-2_M-{n}_MI-1_O-2-4_R-10"
+      comfort-setpoint-7-object-3: "MD-2_M-{n}_MI-1_O-2-5_R-11"
+      comfort-setpoint-7-object-4: "MD-2_M-{n}_MI-1_O-2-6_R-12"
+      comfort-setpoint-branch-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      comfort-setpoint-branch-2-object-1: "MD-2_M-{n}_MI-1_O-2-3_R-9"
+      comfort-setpoint-branch-2-object-2: "MD-2_M-{n}_MI-1_O-2-4_R-10"
+      comfort-setpoint-branch-2-object-3: "MD-2_M-{n}_MI-1_O-2-5_R-11"
+      comfort-setpoint-branch-2-object-4: "MD-2_M-{n}_MI-1_O-2-6_R-28"
+      comfort-setpoint-2-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      comfort-setpoint-2-2-object-1: "MD-2_M-{n}_MI-1_O-2-3_R-14"
+      comfort-setpoint-3-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      comfort-setpoint-3-2-object-1: "MD-2_M-{n}_MI-1_O-2-3_R-29"
+      mode-command-7-channel: "MD-2_M-{n}_MI-1_CH-1"
+      mode-command-7-object-1: "MD-2_M-{n}_MI-1_O-2-17_R-5"
+      mode-command-7-object-2: "MD-2_M-{n}_MI-1_O-2-2_R-3"
+      mode-status-4-channel: "MD-2_M-{n}_MI-1_CH-1"
+      mode-status-4-object-1: "MD-2_M-{n}_MI-1_O-2-22_R-21"
+      mode-status-2-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      mode-status-2-2-object-1: "MD-2_M-{n}_MI-1_O-2-22_R-36"
+      mode-status-3-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      mode-status-3-2-object-1: "MD-2_M-{n}_MI-1_O-2-23_R-23"
+      mode-status-4-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      mode-status-4-2-object-1: "MD-2_M-{n}_MI-1_O-2-23_R-38"
+      window-contact-channel: "MD-2_M-{n}_MI-1_CH-1"
+      window-contact-object-1: "MD-2_M-{n}_MI-1_O-2-29_R-47"
+      setpoint-status-4-channel: "MD-2_M-{n}_MI-1_CH-1"
+      setpoint-status-4-object-1: "MD-2_M-{n}_MI-1_O-2-8_R-18"
+      setpoint-status-2-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      setpoint-status-2-2-object-1: "MD-2_M-{n}_MI-1_O-2-8_R-33"
+      preset-thermostat-2-channel: "MD-2_M-{n}_MI-1_CH-1"
+      preset-thermostat-2-write-1: [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
+            P-46_R-112, P-50_R-128, P-55_R-144]
+      preset-thermostat-2-write-2: "MD-2_M-{n}_MI-1_P-3_R-3"
+      preset-thermostat-2-write-3: "MD-2_M-{n}_MI-1_P-5_R-5"
+      preset-thermostat-2-write-4: "MD-2_M-{n}_MI-1_P-19_R-31"
+  - module: mdt/heating-actuator
+    alias: mdt/season
+    blocks: [season]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      season-object-1: [O-321_R-1, O-321_R-33, O-322_R-34, O-322_R-35, O-321_R-36, O-321_R-38]
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status
+    blocks: [fault-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      fault-status-object-1: [O-327_R-3, O-327_R-4]
+  - module: mdt/heating-actuator
+    alias: mdt/heating-cooling
+    blocks: [heating-cooling]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      heating-cooling-object-1: [O-323_R-5, O-324_R-32]
+  - module: mdt/heating-actuator
+    alias: mdt/heating-demand
+    blocks: [heating-demand]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      heating-demand-object-1: [O-325_R-7, O-325_R-9, O-325_R-10, O-325_R-12, O-325_R-14, O-325_R-15]
+  - module: mdt/heating-actuator
+    alias: mdt/cooling-demand
+    blocks: [heating-demand]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      heating-demand-object-1: [O-326_R-11, O-326_R-16]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status
+    blocks: [valve-status-2]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: [CH-1, CH-1, CH-2, CH-2, CH-3, CH-3, CH-4, CH-4, CH-5, CH-5, CH-6,
+            CH-6, CH-7, CH-7, CH-8, CH-8]
+      valve-status-2-object-1: [O-14_R-121, O-15_R-126, O-54_R-42, O-55_R-43, O-94_R-25, O-95_R-26,
+            O-134_R-29, O-135_R-30, O-174_R-31, O-175_R-39, O-215_R-40, O-214_R-41, O-255_R-44,
+            O-254_R-45, O-295_R-46, O-294_R-47]
+  - module: mdt/heating-actuator
+    alias: mdt/scenes
+    blocks: [scenes-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      scenes-2-channel: CH-9
+      scenes-2-object-1: O-332_R-19
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-1_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-1_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-1_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-1_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-2
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-15_R-50
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-1_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-1_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-1_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-1_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-3
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-12_R-55
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-4
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-13_R-56
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-1_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-1_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-5
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-14_R-62
+  - module: mdt/heating-actuator
+    alias: mdt/lock
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-1_MI-1_CH-1
+      lock-2-object-1: MD-2_M-1_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-2
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-1_MI-1_CH-1
+      lock-2-object-1: MD-2_M-1_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-2
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-1_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-1_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-6
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-12_R-66
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-7
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-15_R-68
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-8
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-15_R-71
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-9
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-14_R-67
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-10
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-15_R-54
+  - module: mdt/heating-actuator
+    alias: mdt/lock-3
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-1_MI-1_CH-1
+      lock-2-object-1: MD-2_M-1_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-2
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-2_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-2_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-2
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-2_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-2_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-11
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-2
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-2_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-2_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-2
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-2_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-2_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-12
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-13
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-2
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-2_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-2_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-14
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-4
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-2_MI-1_CH-1
+      lock-2-object-1: MD-2_M-2_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-5
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-2_MI-1_CH-1
+      lock-2-object-1: MD-2_M-2_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-3
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-2_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-2_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-15
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-16
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-17
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-18
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-19
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-6
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-2_MI-1_CH-1
+      lock-2-object-1: MD-2_M-2_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-3
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-3_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-3_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-3
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-3_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-3_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-20
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-3
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-3_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-3_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-3
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-3_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-3_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-21
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-22
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-3
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-3_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-3_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-23
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-7
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-3_MI-1_CH-1
+      lock-2-object-1: MD-2_M-3_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-8
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-3_MI-1_CH-1
+      lock-2-object-1: MD-2_M-3_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-4
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-3_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-3_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-24
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-25
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-26
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-27
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-28
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-9
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-3_MI-1_CH-1
+      lock-2-object-1: MD-2_M-3_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-4
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-4_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-4_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-4
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-4_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-4_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-29
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-4
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-4_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-4_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-4
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-4_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-4_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-30
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-31
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-4
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-4_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-4_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-32
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-10
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-4_MI-1_CH-1
+      lock-2-object-1: MD-2_M-4_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-11
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-4_MI-1_CH-1
+      lock-2-object-1: MD-2_M-4_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-5
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-4_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-4_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-33
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-34
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-35
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-36
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-37
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-12
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-4_MI-1_CH-1
+      lock-2-object-1: MD-2_M-4_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-5
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-5_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-5_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-5
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-5_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-5_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-38
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-5
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-5_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-5_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-5
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-5_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-5_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-39
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-40
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-5
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-5_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-5_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-41
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-13
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-5_MI-1_CH-1
+      lock-2-object-1: MD-2_M-5_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-14
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-5_MI-1_CH-1
+      lock-2-object-1: MD-2_M-5_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-6
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-5_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-5_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-42
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-43
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-44
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-45
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-46
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-15
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-5_MI-1_CH-1
+      lock-2-object-1: MD-2_M-5_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-6
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-6_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-6_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-6
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-6_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-6_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-47
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-6
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-6_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-6_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-6
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-6_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-6_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-48
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-49
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-6
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-6_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-6_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-50
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-16
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-6_MI-1_CH-1
+      lock-2-object-1: MD-2_M-6_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-17
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-6_MI-1_CH-1
+      lock-2-object-1: MD-2_M-6_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-7
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-6_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-6_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-51
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-52
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-53
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-54
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-55
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-18
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-6_MI-1_CH-1
+      lock-2-object-1: MD-2_M-6_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-7
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-7_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-7_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-7
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-7_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-7_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-56
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-7
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-7_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-7_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-7
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-7_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-7_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-57
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-58
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-7
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-7_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-7_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-59
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-19
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-7_MI-1_CH-1
+      lock-2-object-1: MD-2_M-7_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-20
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-7_MI-1_CH-1
+      lock-2-object-1: MD-2_M-7_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-8
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-7_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-7_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-60
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-61
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-62
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-63
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-64
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-21
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-7_MI-1_CH-1
+      lock-2-object-1: MD-2_M-7_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm-8
+    blocks: [low-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-2-channel: MD-2_M-8_MI-1_CH-1
+      low-temperature-alarm-2-object-1: MD-2_M-8_MI-1_O-2-24_R-45
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm-8
+    blocks: [high-temperature-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-2-channel: MD-2_M-8_MI-1_CH-1
+      high-temperature-alarm-2-object-1: MD-2_M-8_MI-1_O-2-25_R-46
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-65
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-50
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input-8
+    blocks: [priority-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      priority-input-2-channel: MD-2_M-8_MI-1_CH-1
+      priority-input-2-object-1: MD-2_M-8_MI-1_O-2-32_R-51
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point-8
+    blocks: [dew-point-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dew-point-2-channel: MD-2_M-8_MI-1_CH-1
+      dew-point-2-object-1: MD-2_M-8_MI-1_O-2-32_R-52
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-66
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-12_R-55
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-67
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-13_R-56
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text-8
+    blocks: [diagnostic-text-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-2-channel: MD-2_M-8_MI-1_CH-1
+      diagnostic-text-2-object-1: MD-2_M-8_MI-1_O-2-28_R-61
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-68
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-14_R-62
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-22
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-8_MI-1_CH-1
+      lock-2-object-1: MD-2_M-8_MI-1_O-2-30_R-63
+  - module: mdt/heating-actuator
+    alias: mdt/lock-23
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-8_MI-1_CH-1
+      lock-2-object-1: MD-2_M-8_MI-1_O-2-31_R-64
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status-9
+    blocks: [fault-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-channel: MD-2_M-8_MI-1_CH-1
+      fault-status-2-object-1: MD-2_M-8_MI-1_O-2-35_R-65
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-69
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-12_R-66
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-70
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-68
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-71
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-71
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-72
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-14_R-67
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-73
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-54
+    versions: ["32"]
+  - module: mdt/heating-actuator
+    alias: mdt/lock-24
+    blocks: [lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      lock-2-channel: MD-2_M-8_MI-1_CH-1
+      lock-2-object-1: MD-2_M-8_MI-1_O-2-38_R-73
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-11
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-1_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-1_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-12
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-13
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-14
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-15
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-16
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-17
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-18
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-19
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-20
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-21
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-2_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-2_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-22
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-23
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-24
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-25
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-26
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-27
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-28
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-29
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-30
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-31
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-3_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-3_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-32
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-33
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-34
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-35
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-36
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-37
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-38
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-39
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-40
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-41
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-4_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-4_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-42
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-43
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-44
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-45
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-46
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-47
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-48
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-49
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-50
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-51
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-5_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-5_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-52
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-53
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-54
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-55
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-56
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-57
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-58
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-59
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-60
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-61
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-6_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-6_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-62
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-63
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-64
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-65
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-66
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-67
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-68
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-69
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-70
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-71
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-7_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-7_MI-1_O-2-15_R-76
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-72
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-50
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-73
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-12_R-55
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-74
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-13_R-56
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-75
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-14_R-62
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-76
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-12_R-66
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-77
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-68
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-78
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-71
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-79
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-14_R-67
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-80
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-54
+    versions: ["34"]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status-81
+    blocks: [valve-status-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      valve-status-2-channel: MD-2_M-8_MI-1_CH-1
+      valve-status-2-object-1: MD-2_M-8_MI-1_O-2-15_R-76
+    versions: ["34"]

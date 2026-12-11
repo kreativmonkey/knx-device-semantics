@@ -4,84 +4,213 @@ name: Eight-zone heating actuator
 variant: heating-8f
 versions:
   - "24"
+family: heating-actuator
+derived_activation: true
+coverage:
+  "24":
+    switching: covered
+    continuous: covered
+    thermostat: covered
+    valve-status: covered
+    hvac-mode: covered
+    heating-cooling: covered
+    season: covered
+    thermal-demand: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    dew-point: covered
+    temperature-alarm: covered
+    diagnostics: covered
 includes:
-  - module: mdt/heating-valve-flat
+  - module: mdt/heating-actuator
+    alias: mdt/heating-valve-flat
+    blocks: [switching-demand, continuous-demand]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      switching-demand: [O-0_R-1, O-20_R-21, O-40_R-125, O-60_R-186, O-80_R-238, O-100_R-437,
-            O-120_R-519, O-140_R-601]
-      demand-mode: [P-264_R-606, P-12_R-66, P-53_R-219, P-94_R-343, P-40_R-13, P-523_R-1198,
-            P-588_R-1531, P-653_R-1420]
-      continuous-demand: [O-0_R-2, O-20_R-23, O-40_R-126, O-60_R-187, O-80_R-364, O-100_R-446,
-            O-120_R-528, O-140_R-610]
-  - module: mdt/heating-controller-flat
+      switching-demand-object-1: [O-0_R-1, O-20_R-21, O-40_R-125, O-60_R-186, O-80_R-238,
+            O-100_R-437, O-120_R-519, O-140_R-601]
+      continuous-demand-object-1: [O-0_R-2, O-20_R-23, O-40_R-126, O-60_R-187, O-80_R-364,
+            O-100_R-446, O-120_R-528, O-140_R-610]
+      preset-switching-demand-write-1: [P-264_R-606, P-12_R-66, P-53_R-219, P-94_R-343, P-40_R-13,
+            P-523_R-1198, P-588_R-1531, P-653_R-1420]
+      preset-continuous-demand-write-1: [P-264_R-606, P-12_R-66, P-53_R-219, P-94_R-343, P-40_R-13,
+            P-523_R-1198, P-588_R-1531, P-653_R-1420]
+  - module: mdt/heating-actuator
+    alias: mdt/heating-controller-flat
+    blocks: [temperature, comfort-setpoint, comfort-setpoint-2, comfort-setpoint-3,
+          comfort-setpoint-4, comfort-setpoint-5, comfort-setpoint-6, mode-command, mode-command-2,
+          mode-command-3, mode-command-4, mode-command-5, mode-command-6, mode-status, mode-status-2,
+      mode-status-3, setpoint-status, setpoint-status-2, setpoint-status-3]
     instances: "1..8"
     addressing: name_template
     instance_bindings:
-      temperature: [O-0_R-3, O-20_R-25, O-40_R-127, O-60_R-188, O-80_R-374, O-100_R-456, O-120_R-538,
-        O-140_R-620]
-      demand-mode: [P-264_R-606, P-12_R-66, P-53_R-219, P-94_R-343, P-40_R-13, P-523_R-1198,
-            P-588_R-1531, P-653_R-1420]
-      comfort-setpoint: [O-7_R-39, O-27_R-93, O-47_R-154, O-67_R-215, O-87_R-395, O-107_R-477,
-            O-127_R-559, O-147_R-641]
-      thermal-mode: [P-276_R-81, P-29_R-165, P-70_R-290, P-111_R-413, P-478_R-1129, P-543_R-1351,
-            P-608_R-1574, P-673_R-1795]
-      heating-setpoint-interval: [P-178_R-672, P-411_R-948, P-415_R-959, P-419_R-979, P-501_R-1213, P-566_R-1435,
-            P-631_R-1658, P-696_R-1879]
-      comfort-setpoint-2: [O-7_R-65, O-27_R-69, O-47_R-119, O-67_R-178, O-87_R-396, O-107_R-478,
-            O-127_R-560, O-147_R-642]
-      comfort-setpoint-3: [O-7_R-37, O-27_R-91, O-47_R-152, O-67_R-213, O-87_R-410, O-107_R-492,
-            O-127_R-574, O-147_R-656]
-      cooling-setpoint-interval: [P-178_R-687, P-411_R-949, P-415_R-960, P-419_R-980, P-501_R-1248, P-566_R-1470,
-            P-631_R-1693, P-696_R-1914]
-      comfort-setpoint-4: [O-7_R-66, O-27_R-116, O-47_R-120, O-67_R-180, O-87_R-411, O-107_R-493,
-            O-127_R-575, O-147_R-657]
-      comfort-setpoint-5: [O-7_R-38, O-27_R-92, O-47_R-153, O-67_R-214, O-87_R-426, O-107_R-508,
-            O-127_R-590, O-147_R-672]
-      combined-setpoint-interval: [P-178_R-688, P-411_R-950, P-415_R-961, P-419_R-981, P-501_R-1287, P-566_R-1509,
-            P-631_R-1732, P-696_R-1953]
-      comfort-setpoint-6: [O-7_R-68, O-27_R-117, O-47_R-177, O-67_R-181, O-87_R-427, O-107_R-509,
-            O-127_R-591, O-147_R-673]
-      mode-command: [O-10_R-48, O-30_R-99, O-50_R-160, O-70_R-221, O-90_R-402, O-110_R-484,
+      temperature-object-1: [O-0_R-3, O-20_R-25, O-40_R-127, O-60_R-188, O-80_R-374, O-100_R-456,
+            O-120_R-538, O-140_R-620]
+      comfort-setpoint-object-1: [O-7_R-39, O-27_R-93, O-47_R-154, O-67_R-215, O-87_R-395,
+            O-107_R-477, O-127_R-559, O-147_R-641]
+      comfort-setpoint-2-object-1: [O-7_R-65, O-27_R-69, O-47_R-119, O-67_R-178, O-87_R-396,
+            O-107_R-478, O-127_R-560, O-147_R-642]
+      comfort-setpoint-3-object-1: [O-7_R-37, O-27_R-91, O-47_R-152, O-67_R-213, O-87_R-410,
+            O-107_R-492, O-127_R-574, O-147_R-656]
+      comfort-setpoint-4-object-1: [O-7_R-66, O-27_R-116, O-47_R-120, O-67_R-180, O-87_R-411,
+            O-107_R-493, O-127_R-575, O-147_R-657]
+      comfort-setpoint-5-object-1: [O-7_R-38, O-27_R-92, O-47_R-153, O-67_R-214, O-87_R-426,
+            O-107_R-508, O-127_R-590, O-147_R-672]
+      comfort-setpoint-6-object-1: [O-7_R-68, O-27_R-117, O-47_R-177, O-67_R-181, O-87_R-427,
+            O-107_R-509, O-127_R-591, O-147_R-673]
+      mode-command-object-1: [O-10_R-48, O-30_R-99, O-50_R-160, O-70_R-221, O-90_R-402, O-110_R-484,
             O-130_R-566, O-150_R-648]
-      selector-6: [P-163_R-189, P-165_R-659, P-166_R-660, P-167_R-661, P-511_R-1231, P-576_R-1453,
-            P-641_R-1676, P-706_R-1897]
-      mode-command-2: [O-10_R-46, O-30_R-97, O-50_R-158, O-70_R-219, O-90_R-403, O-110_R-485,
-            O-130_R-567, O-150_R-649]
-      mode-command-3: [O-10_R-273, O-30_R-47, O-50_R-98, O-70_R-282, O-90_R-417, O-110_R-499,
-            O-130_R-581, O-150_R-663]
-      selector-7: [P-163_R-436, P-165_R-664, P-166_R-669, P-167_R-674, P-511_R-1266, P-576_R-1488,
-            P-641_R-1711, P-706_R-1932]
-      mode-command-4: [O-10_R-274, O-30_R-277, O-50_R-159, O-70_R-283, O-90_R-418, O-110_R-500,
-            O-130_R-582, O-150_R-664]
-      mode-command-5: [O-10_R-275, O-30_R-278, O-50_R-280, O-70_R-220, O-90_R-433, O-110_R-515,
-            O-130_R-597, O-150_R-679]
-      selector-8: [P-163_R-658, P-165_R-666, P-166_R-671, P-167_R-676, P-511_R-1305, P-576_R-1527,
-            P-641_R-1750, P-706_R-1971]
-      mode-command-6: [O-10_R-276, O-30_R-279, O-50_R-281, O-70_R-284, O-90_R-434, O-110_R-516,
-            O-130_R-598, O-150_R-680]
-      mode-status: [O-11_R-329, O-31_R-257, O-51_R-342, O-71_R-345, O-91_R-405, O-111_R-487,
-            O-131_R-569, O-151_R-651]
-      selector-9: [P-186_R-702, P-440_R-1038, P-442_R-1044, P-444_R-1048, P-513_R-1233, P-578_R-1455,
-        P-643_R-1678, P-708_R-1899]
-      mode-status-2: [O-11_R-330, O-31_R-340, O-51_R-343, O-71_R-346, O-91_R-420, O-111_R-502,
-            O-131_R-584, O-151_R-666]
-      selector-10: [P-186_R-703, P-440_R-1039, P-442_R-1045, P-444_R-1051, P-513_R-1268,
-            P-578_R-1490, P-643_R-1713, P-708_R-1934]
-      mode-status-3: [O-11_R-331, O-31_R-341, O-51_R-344, O-71_R-347, O-91_R-436, O-111_R-518,
-            O-131_R-600, O-151_R-682]
-      selector-11: [P-186_R-704, P-440_R-1040, P-442_R-1046, P-444_R-1052, P-513_R-1307,
-            P-578_R-1529, P-643_R-1752, P-708_R-1973]
-      setpoint-status: [O-9_R-43, O-29_R-121, O-49_R-182, O-69_R-243, O-89_R-397, O-109_R-479,
-            O-129_R-561, O-149_R-643]
-      selector-12: [P-288_R-646, P-39_R-190, P-80_R-314, P-121_R-437, P-502_R-1214, P-567_R-1436,
-            P-632_R-1659, P-697_R-1880]
-      setpoint-status-2: [O-9_R-44, O-29_R-122, O-49_R-183, O-69_R-244, O-89_R-412, O-109_R-494,
-            O-129_R-576, O-149_R-658]
-      selector-13: [P-288_R-648, P-39_R-192, P-80_R-316, P-121_R-439, P-502_R-1249, P-567_R-1471,
-            P-632_R-1694, P-697_R-1915]
-      setpoint-status-3: [O-9_R-45, O-29_R-123, O-49_R-184, O-69_R-245, O-89_R-428, O-109_R-510,
-            O-129_R-592, O-149_R-674]
-      selector-14: [P-288_R-647, P-39_R-191, P-80_R-315, P-121_R-438, P-502_R-1288, P-567_R-1510,
-            P-632_R-1733, P-697_R-1954]
+      mode-command-2-object-1: [O-10_R-46, O-30_R-97, O-50_R-158, O-70_R-219, O-90_R-403,
+            O-110_R-485, O-130_R-567, O-150_R-649]
+      mode-command-3-object-1: [O-10_R-273, O-30_R-47, O-50_R-98, O-70_R-282, O-90_R-417,
+            O-110_R-499, O-130_R-581, O-150_R-663]
+      mode-command-4-object-1: [O-10_R-274, O-30_R-277, O-50_R-159, O-70_R-283, O-90_R-418,
+            O-110_R-500, O-130_R-582, O-150_R-664]
+      mode-command-5-object-1: [O-10_R-275, O-30_R-278, O-50_R-280, O-70_R-220, O-90_R-433,
+            O-110_R-515, O-130_R-597, O-150_R-679]
+      mode-command-6-object-1: [O-10_R-276, O-30_R-279, O-50_R-281, O-70_R-284, O-90_R-434,
+            O-110_R-516, O-130_R-598, O-150_R-680]
+      mode-status-object-1: [O-11_R-329, O-31_R-257, O-51_R-342, O-71_R-345, O-91_R-405, O-111_R-487,
+        O-131_R-569, O-151_R-651]
+      mode-status-2-object-1: [O-11_R-330, O-31_R-340, O-51_R-343, O-71_R-346, O-91_R-420,
+            O-111_R-502, O-131_R-584, O-151_R-666]
+      mode-status-3-object-1: [O-11_R-331, O-31_R-341, O-51_R-344, O-71_R-347, O-91_R-436,
+            O-111_R-518, O-131_R-600, O-151_R-682]
+      setpoint-status-object-1: [O-9_R-43, O-29_R-121, O-49_R-182, O-69_R-243, O-89_R-397,
+            O-109_R-479, O-129_R-561, O-149_R-643]
+      setpoint-status-2-object-1: [O-9_R-44, O-29_R-122, O-49_R-183, O-69_R-244, O-89_R-412,
+            O-109_R-494, O-129_R-576, O-149_R-658]
+      setpoint-status-3-object-1: [O-9_R-45, O-29_R-123, O-49_R-184, O-69_R-245, O-89_R-428,
+            O-109_R-510, O-129_R-592, O-149_R-674]
+      preset-thermostat-write-1: [P-264_R-606, P-12_R-66, P-53_R-219, P-94_R-343, P-40_R-13,
+            P-523_R-1198, P-588_R-1531, P-653_R-1420]
+      preset-thermostat-write-2: [P-276_R-81, P-29_R-165, P-70_R-290, P-111_R-413, P-478_R-1129,
+            P-543_R-1351, P-608_R-1574, P-673_R-1795]
+      preset-thermostat-write-3: [P-178_R-672, P-411_R-948, P-415_R-959, P-419_R-979, P-501_R-1213,
+            P-566_R-1435, P-631_R-1658, P-696_R-1879]
+  - module: mdt/heating-actuator
+    alias: mdt/lock
+    blocks: [lock]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      lock-object-1: [O-2_R-6, O-2_R-7, O-2_R-8, O-22_R-28, O-22_R-29, O-22_R-30, O-42_R-128,
+            O-42_R-129, O-42_R-130, O-62_R-189, O-62_R-190, O-62_R-191, O-82_R-239, O-82_R-365,
+            O-82_R-377, O-102_R-438, O-102_R-447, O-102_R-459, O-122_R-520, O-122_R-529, O-122_R-541,
+        O-142_R-602, O-142_R-611, O-142_R-623]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status
+    blocks: [valve-status]
+    instances: "1..56"
+    addressing: name_template
+    instance_bindings:
+      valve-status-object-1: [O-3_R-9, O-3_R-11, O-3_R-12, O-3_R-13, O-3_R-14, O-23_R-81, O-23_R-83,
+            O-23_R-84, O-23_R-85, O-23_R-86, O-43_R-142, O-43_R-144, O-43_R-145, O-43_R-146,
+            O-43_R-147, O-63_R-203, O-63_R-205, O-63_R-206, O-63_R-207, O-63_R-208, O-3_R-36,
+            O-3_R-124, O-23_R-185, O-23_R-246, O-43_R-324, O-43_R-325, O-63_R-326, O-63_R-327,
+            O-83_R-359, O-83_R-360, O-83_R-361, O-83_R-366, O-83_R-367, O-83_R-368, O-83_R-383,
+            O-103_R-441, O-103_R-442, O-103_R-443, O-103_R-448, O-103_R-449, O-103_R-450,
+            O-103_R-465, O-123_R-523, O-123_R-524, O-123_R-525, O-123_R-530, O-123_R-531,
+            O-123_R-532, O-123_R-547, O-143_R-605, O-143_R-606, O-143_R-607, O-143_R-612,
+            O-143_R-613, O-143_R-614, O-143_R-629]
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point
+    blocks: [dew-point]
+    instances: "1..31"
+    addressing: name_template
+    instance_bindings:
+      dew-point-object-1: [O-5_R-24, O-5_R-27, O-5_R-31, O-25_R-75, O-25_R-77, O-25_R-78, O-45_R-136,
+        O-45_R-138, O-45_R-139, O-65_R-197, O-65_R-199, O-65_R-200, O-25_R-351, O-45_R-354,
+            O-65_R-355, O-85_R-242, O-85_R-370, O-85_R-380, O-85_R-382, O-105_R-440, O-105_R-452,
+            O-105_R-462, O-105_R-464, O-125_R-522, O-125_R-534, O-125_R-544, O-125_R-546,
+            O-145_R-604, O-145_R-616, O-145_R-626, O-145_R-628]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input
+    blocks: [priority-input]
+    instances: "1..40"
+    addressing: name_template
+    instance_bindings:
+      priority-input-object-1: [O-5_R-26, O-5_R-34, O-5_R-35, O-25_R-76, O-25_R-79, O-25_R-80,
+            O-45_R-137, O-45_R-140, O-45_R-141, O-65_R-198, O-65_R-201, O-65_R-202, O-5_R-348,
+            O-5_R-349, O-25_R-350, O-25_R-352, O-45_R-353, O-65_R-356, O-45_R-357, O-65_R-358,
+            O-85_R-241, O-85_R-369, O-85_R-378, O-85_R-379, O-85_R-381, O-105_R-439, O-105_R-451,
+            O-105_R-460, O-105_R-461, O-105_R-463, O-125_R-521, O-125_R-533, O-125_R-542,
+            O-125_R-543, O-125_R-545, O-145_R-603, O-145_R-615, O-145_R-624, O-145_R-625,
+            O-145_R-627]
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm
+    blocks: [low-temperature-alarm]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-object-1: [O-16_R-64, O-36_R-118, O-56_R-179, O-76_R-240, O-96_R-375,
+            O-116_R-457, O-136_R-539, O-156_R-621]
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm
+    blocks: [high-temperature-alarm]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-object-1: [O-17_R-67, O-37_R-115, O-57_R-176, O-77_R-237, O-97_R-376,
+            O-117_R-458, O-137_R-540, O-157_R-622]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text
+    blocks: [diagnostic-text]
+    instances: "1..48"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-object-1: [O-19_R-71, O-39_R-248, O-59_R-250, O-79_R-252, O-19_R-288,
+            O-39_R-18, O-59_R-20, O-79_R-293, O-19_R-135, O-19_R-192, O-19_R-193, O-19_R-194,
+            O-39_R-195, O-39_R-196, O-39_R-306, O-39_R-307, O-59_R-308, O-59_R-309, O-59_R-310,
+            O-59_R-311, O-79_R-312, O-79_R-313, O-79_R-314, O-79_R-315, O-99_R-362, O-99_R-363,
+            O-99_R-371, O-99_R-372, O-99_R-386, O-99_R-387, O-119_R-444, O-119_R-445, O-119_R-453,
+            O-119_R-454, O-119_R-468, O-119_R-469, O-139_R-526, O-139_R-527, O-139_R-535,
+            O-139_R-536, O-139_R-550, O-139_R-551, O-159_R-608, O-159_R-609, O-159_R-617,
+            O-159_R-618, O-159_R-632, O-159_R-633]
+  - module: mdt/heating-actuator
+    alias: mdt/season
+    blocks: [season]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      season-object-1: O-160_R-1024
+  - module: mdt/heating-actuator
+    alias: mdt/heating-cooling
+    blocks: [heating-cooling]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      heating-cooling-object-1: [O-161_R-1025, O-161_R-328]
+  - module: mdt/heating-actuator
+    alias: mdt/heating-demand
+    blocks: [heating-demand]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      heating-demand-object-1: [O-162_R-1026, O-162_R-1027, O-162_R-316, O-162_R-318, O-162_R-332,
+            O-162_R-333, O-162_R-334, O-162_R-335, O-162_R-684, O-162_R-708, O-162_R-685,
+            O-162_R-711]
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status
+    blocks: [fault-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      fault-status-object-1: [O-164_R-1028, O-164_R-258]
+  - module: mdt/heating-actuator
+    alias: mdt/cooling-demand
+    blocks: [heating-demand]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      heating-demand-object-1: [O-163_R-253, O-163_R-285, O-163_R-317, O-163_R-319, O-162_R-707,
+            O-162_R-709, O-162_R-710, O-162_R-712]
+  - module: mdt/heating-actuator
+    alias: mdt/scenes
+    blocks: [scenes]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      scenes-object-1: O-167_R-254
