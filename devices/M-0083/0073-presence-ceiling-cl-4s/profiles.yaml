@@ -1,1 +1,116 @@
-profiles: []
+profiles:
+  - id: presence-occupancy-9-1-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy 1
+    scope: {channel: CH-7}
+    prerequisites:
+      - {param: P-15_R-4, in: [0]}
+    set:
+      - {param: P-15_R-4, value: 0}
+      - {param: P-140_R-1472, value: 1}
+      - {param: P-1014_R-1489, value: 0}
+      - {param: UP-174_R-1491, value: 1}
+      - {param: UP-177_R-1492, value: 0}
+      - {param: P-158_R-1475, value: 0}
+      - {param: UP-681_R-1517, value: 3}
+    provides: [mdt/occupancy-4#1/occupancy-4]
+    verification: inferred
+  - id: presence-illuminance-2-1-illuminance
+    implements: sensor.illuminance
+    title: Report illuminance 1
+    scope: {module: mdt/illuminance-2, instance: 1}
+    set: []
+    provides: [mdt/illuminance-2#1/illuminance-2]
+    verification: inferred
+  - id: presence-temperature-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature 1
+    scope: {module: mdt/room-temperature, instance: 1}
+    set:
+      - {param: P-500_R-1920, value: 1}
+    provides: [mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: presence-light-channel-9-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {channel: CH-1}
+    set:
+      - {param: P-138_R-256, value: 1}
+      - {param: P-1010_R-477, value: 0}
+      - {param: P-15_R-4, value: 0}
+    provides: [mdt/switch-3#1/switch-3]
+    verification: inferred
+  - id: presence-light-channel-9-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {channel: CH-1}
+    set:
+      - {param: P-138_R-256, value: 1}
+      - {param: P-1010_R-477, value: 1}
+    provides: [mdt/light-level#1/light-level]
+    verification: inferred
+  - id: presence-light-channel-9-2-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 2
+    scope: {channel: CH-2}
+    set:
+      - {param: P-139_R-560, value: 1}
+      - {param: P-690_R-781, value: 0}
+      - {param: P-15_R-4, value: 0}
+    provides: [mdt/switch-3#2/switch-3]
+    verification: inferred
+  - id: presence-light-channel-9-2-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 2
+    scope: {channel: CH-2}
+    set:
+      - {param: P-139_R-560, value: 1}
+      - {param: P-690_R-781, value: 1}
+    provides: [mdt/light-level#2/light-level]
+    verification: inferred
+  - id: presence-light-channel-9-3-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 3
+    scope: {channel: CH-3}
+    set:
+      - {param: P-49_R-864, value: 1}
+      - {param: P-691_R-1085, value: 0}
+      - {param: P-15_R-4, value: 0}
+    provides: [mdt/switch-3#3/switch-3]
+    verification: inferred
+  - id: presence-light-channel-9-3-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 3
+    scope: {channel: CH-3}
+    set:
+      - {param: P-49_R-864, value: 1}
+      - {param: P-691_R-1085, value: 1}
+    provides: [mdt/light-level#3/light-level]
+    verification: inferred
+  - id: presence-light-channel-10-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {channel: CH-4}
+    set:
+      - {param: P-790_R-1168, value: 1}
+      - {param: P-846_R-1389, value: 0}
+      - {param: P-15_R-4, value: 0}
+    provides: [mdt/switch-3#4/switch-3]
+    verification: inferred
+  - id: presence-light-channel-10-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {channel: CH-4}
+    set:
+      - {param: P-790_R-1168, value: 1}
+      - {param: P-846_R-1389, value: 1}
+    provides: [mdt/light-level#4/light-level]
+    verification: inferred
+  - id: presence-constant-light-3-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {channel: CH-5}
+    set:
+      - {param: P-719_R-1936, value: 1}
+    provides: [mdt/light-level#5/light-level]
+    verification: inferred
