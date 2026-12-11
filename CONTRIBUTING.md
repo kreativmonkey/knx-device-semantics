@@ -35,14 +35,24 @@ uv run kds build
    vocabulary when the source `knx_master.xml` changes.
 2. Run `uv run kds scaffold <source> --app <full-id> --variant <variant>`. Add
    `--channel <relative-id>` to limit the local scaffold comments for a large device.
+   The command saves the full fingerprint under `local/devices/` and initializes the
+   repository fingerprint for a new version.
 3. Fill in the usable blocks and profiles. Check roles against the standard first, then reuse
    the existing extensions and generic profile types. Use the fingerprint to check relative
    IDs, DPTs and parameter domains. Use a channel or module scope for a specific instance,
    or `scope: {application: true}` for application-wide settings and devices without channels.
    Record the evidence with an appropriate verification level and source.
 4. Delete generated scaffold comments and inspect the diff for manufacturer material.
-5. Run `just validate`, `just build`, `just lint` and `just test` before opening a PR.
+5. Run `uv run kds validate --full <device-directory>` against the local full fingerprints.
+   Run `uv run kds fingerprint <source> --app <full-id> --variant <variant> --subset`
+   for each affected version. Run `just validate`, `just build`, `just lint` and
+   `just test` before opening a PR.
    Describe the application versions covered and the evidence for the semantics.
+
+The published subset keeps the refs that the expanded semantics and profiles use, the
+selectors their ETS activation depends on, and the channel and module identities needed
+for expansion. OpenKNX (`M-00FA`) publishes the full fingerprint. CI reads fingerprints
+from the repository and reports missing or unused subset records through R22.
 
 For applications using derived activation, select the exact ETS references for
 each block. The fingerprint supplies their visibility. Use an authored `when`
@@ -56,15 +66,17 @@ Apply the relevant `library/families.yaml` checklist to each covered version.
 Record `covered` after mapping the feature, `not_present` when the product lacks
 the feature, and `{open: <reason>}` for a known review gap.
 
-For a firmware update, fingerprint the new version and run `kds diff` against a covered
-version. Review the reported changes and provisionally add the new version to `application.yaml`.
+For a firmware update, generate the full fingerprint for each version with `kds fingerprint`
+and run `kds diff` against the application directory. Review the reported changes and
+provisionally add the new version to `application.yaml`.
 Check the shared mappings against ETS activation for both builds, then validate both versions
 in the combined entry. Use a separate product or layout variant if the shared mappings cannot
 apply. A fingerprint-only entry can retain that version's identity while its semantics are pending.
 Use `gzip -dc` to inspect a fingerprint.
-With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
+With the same product archive and arguments, add `--check` to regenerate the published
+fingerprint and compare its gzip bytes.
 Before declaring an alternate build, use `kds fingerprint --compare <canonical-source>`
-with the alternate source. The command checks the canonical fingerprint, compares the expanded
+with the alternate source. The command checks the canonical fingerprint, compares the full expanded
 records and normalized ETS activation facts, and prints the evidence for the version and build
 hash. Add that evidence to `compatible_build_hashes`. Check each source with `--check` and repeat
 the comparison after replacing the canonical fingerprint. [Firmware instructions](AGENTS.md#extend-firmware-coverage)

@@ -50,7 +50,11 @@ facts derived from manufacturer product data. Those files are provided for match
 only and carry no CC0 grant. [Data licence](LICENSE-DATA)
 
 Fingerprints are reproducible gzip files. Module templates, regular flat sequences and
-shared enum lists are stored once. Use `kds fingerprint --check` with the matching
+shared enum lists are stored once. Published fingerprints cover the references
+used by the catalog and their activation dependencies. OpenKNX publishes full
+fingerprints. Run `kds fingerprint` to generate a full fingerprint under `local/devices/`
+and `kds fingerprint --subset` to regenerate the published fingerprint.
+Use `kds fingerprint --check` with the matching
 product archive to verify the canonical file or a declared compatible build. Alternate builds
 carry evidence that binds their ETS activation facts to the reviewed canonical fingerprint.
 Whole-application profiles use

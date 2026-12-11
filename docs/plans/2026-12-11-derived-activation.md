@@ -93,7 +93,8 @@ room setpoint, position feedback and metering roles. The seven new profile types
 are `control.lock`, `display.presence`, `display.message`, `display.status-text`,
 `display.day-night`, `display.brightness` and `indicator.show-status`.
 
-The 328 device fingerprints occupy 24,355,066 gzip bytes, up from 5,799,019.
+Before limiting publication to the referenced records, the 328 full device
+fingerprints occupied 24,355,066 gzip bytes, up from 5,799,019 before derived activation.
 The fingerprint CLI reproduced all 379 public MDT source occurrences and all 23
 catalogued occurrences in the owner archive. Two owner archive applications are
 outside the catalog.
@@ -102,6 +103,19 @@ outside the catalog.
 `test_reference_chain`. Validation reported 272 DPT warnings and 16 vocabulary
 similarity warnings. The gate produced a byte-identical bundle to the one used
 for the semantic comparison.
+
+### Published fingerprint scope
+
+| Published fingerprints | Count | Full activation snapshots (bytes) | Scoped snapshots (bytes) |
+|---|---:|---:|---:|
+| MDT | 317 | 18,149,688 | 2,701,227 |
+| All manufacturers other than OpenKNX | 323 | 19,631,344 | 2,801,865 |
+| OpenKNX | 5 | 4,723,722 | 4,723,722 |
+| All devices | 328 | 24,355,066 | 7,525,587 |
+
+The fictional example shrank from 681 to 612 bytes. Figures cover the current
+checked-out files. Prior snapshots remain in the existing Git history. The
+scoped fingerprints produced a byte-identical release bundle.
 
 ## Remaining MDT migration
 

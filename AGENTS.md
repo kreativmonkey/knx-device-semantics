@@ -17,6 +17,8 @@ contributions, and builds the release bundle.
 - Place device entries in `devices/<manufacturer>/<number>-<variant>/`. Use a short product
   variant slug and put it in `application.yaml`. Keep one fingerprint per covered version under
   `fingerprints/<version>.json.gz`. A number can have several product variants with disjoint versions.
+- Commit the referenced subset for each version. Keep full fingerprints under the mirrored
+  `local/devices/` tree. OpenKNX (`M-00FA`) publishes full fingerprints.
 - Keep tooling standalone and MIT-licensed. Production code has no xknxeditor dependency. Data
   under `vocab/`, `library/`, `devices/`, `modules/` and the fictional worked example is CC0-1.0,
   except for the matching fingerprints under `devices/*/*/fingerprints/`.
@@ -42,7 +44,7 @@ contributions, and builds the release bundle.
 
    The command uses the fictional ID for illustration. Substitute the actual application ID and
    variant. For a large application, add `--channel CH-BTN` or list several channel IDs. The
-   fingerprint still covers the full application and lists its parameters and domains.
+   local fingerprint still covers the full application and lists its parameters and domains.
 
 3. Check the identity and versions in `application.yaml`. Fill `semantics.yaml` and
    `profiles.yaml` using [the fictional example](examples/M-FFFF/0001-example) and the
@@ -51,9 +53,12 @@ contributions, and builds the release bundle.
    KO by relative ID, number, short name and DPT. Read full `Text` and `FunctionText` from the
    ignored `local/scaffold/<app-id>.txt` help file. Inspect the staged diff against the
    redistribution rules below.
-5. Run the validation and build gates from the repository root.
+5. Validate against your local full fingerprint and regenerate the published subset. Run the
+   validation and build gates from the repository root.
 
    ```sh
+   uv run kds validate --full devices/M-FFFF/0001-example
+   uv run kds fingerprint local/catalog.knxprod --app M-FFFF_A-0001-10-ABCD --variant example --subset
    uv run kds validate
    uv run kds build
    just lint
@@ -110,7 +115,8 @@ specified scope. Whole-application scope can provide any block in the applicatio
 
 ## Extend firmware coverage
 
-Write the new fingerprint, compare it with a covered version, then update the YAML.
+Generate both full local fingerprints before comparing versions. Update the YAML and generate
+the new version's published subset once its mappings are ready.
 
 ```sh
 uv run kds fingerprint local/new-version.knxprod --app M-FFFF_A-0001-11-EEEE --variant example
@@ -124,7 +130,7 @@ Keep the version listed only if validation passes and its ETS activation agrees 
 mappings. A version with a different layout can have its own product variant and fingerprint.
 
 Keep one canonical fingerprint per version. Compare a same-version alternate with both local ETS
-sources before adding it. The comparison requires matching expanded fingerprint records and
+sources before adding it. The comparison requires matching full expanded fingerprint records and
 normalized activation facts. The facts cover dynamic reference paths, guards, repeats, assignments,
 parameter defaults, and the size of untyped communication objects.
 
@@ -136,10 +142,11 @@ uv run kds fingerprint local/alternate.knxprod --app M-FFFF_A-0001-10-BEEF \
 Copy the reported version/build mapping into `compatible_build_hashes` in `application.yaml`.
 Each build's evidence contains the SHA-256 of the reviewed canonical fingerprint and the shared
 activation digest. Run `kds fingerprint --check` for both builds. The canonical build compares
-gzip bytes. An alternate checks the recorded evidence and the expanded records. Reapprove all
+gzip bytes of the regenerated subset. An alternate checks the recorded evidence and the expanded
+subset records. OpenKNX runs these checks over its full fingerprint. Reapprove all
 alternates after changing the canonical fingerprint. For a build that fails comparison, write its
 fingerprint in a separate catalog root for review. Review both builds before deliberately replacing
-the published canonical with `kds fingerprint --force`. Then re-run validation and build.
+the published canonical with `kds fingerprint --subset --force`. Then re-run validation and build.
 
 ## Reuse a module
 
@@ -283,6 +290,9 @@ leave the fingerprint's DPT empty.
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
 | R18 | Each datapoint of an extension block uses a role listed by that block. |
 | R19 | Documentation verification has an HTTP(S) source URL. |
+| R20 | Derived activation blocks reject authored guards implied by ETS visibility. |
+| R21 | Family reviews cover every checklist feature for each published firmware. |
+| R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names
@@ -293,7 +303,8 @@ from the catalog. Review the contribution for aliases and model names.
 Never commit manufacturer `.knxprod`, `.knxproj`, application XML, or `knx_master.xml`.
 Keep raw files in `local/`. Never commit manufacturer descriptions, help text, parameter
 value labels, images, or scaffold comments containing them. Write original English application
-names. Fingerprints retain only short KO names of at most 60 characters and use `null` for
-longer names. Treat a function text as a name only when the KO itself uses it as its name.
+names. A committed subset retains a KO name only when a selector uses it. Full fingerprints
+retain short KO names of at most 60 characters and use `null` for longer names. Treat a function
+text as a name only when the KO itself uses it as its name.
 Channel, module and parameter names stay local. Tests and worked examples use hand-written
 fictional manufacturer `M-FFFF` data.

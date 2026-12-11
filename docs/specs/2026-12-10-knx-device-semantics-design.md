@@ -68,7 +68,8 @@ devices/<manufacturer-id>/<app-number>-<variant>/   # e.g. devices/M-00FA/A012-r
   application.yaml     # identity, names, covered version range(s), module includes
   semantics.yaml
   profiles.yaml
-  fingerprints/<version>.json.gz  # GENERATED matching data (see §7)
+  fingerprints/<version>.json.gz  # GENERATED published subset, or full OpenKNX fingerprint
+local/devices/<manufacturer-id>/<app-number>-<variant>/fingerprints/   # ignored full fingerprints
 tools/kds/             # the Python CLI (src layout), tests in tools/kds/tests
 examples/              # one fully worked device (mirrors a real entry) used in docs and tests
 docs/specs/            # this design
@@ -229,10 +230,26 @@ for coverage. Shared extensions record the rationale and closest standard candid
 
 Standalone parser (lxml + zipfile), **not** depending on xknxeditor packages (GPL-2.0-only), so the tooling can stay MIT and neutral.
 
-- `kds fingerprint <source>` writes `devices/<m>/<app>/fingerprints/<version>.json.gz`. Format 2 keeps identifiers, known KO numbers, DPTs, flags, parameter domains and short KO names of up to 60 characters. Channel, module and parameter labels are omitted. Gzip uses mtime zero, compression level 6 and an empty header filename. `--check` compares the bytes for the canonical build. For a declared compatible build, it checks the canonical fingerprint digest, verifies the source's activation digest and compares expanded records after removing build-specific identity fields. `--compare <canonical-source>` compares both ETS sources and prints the evidence. These checks are read-only.
-- `kds scaffold <source>` creates or extends application metadata, a commented semantics skeleton and an empty profiles file. Filled entries are preserved. KO comments carry the relative ID, number, short name and DPT. Full help text in English or the application's default language goes to ignored `local/scaffold/<app-id>.txt`. Application display names are authored English text.
-- `kds validate [paths]` → schema check; every referenced ID exists in the fingerprint of every covered version; roles/blocks/properties exist in `vocab`; DPT of a KO is compatible with its role; mapped values are within the parameter's allowed values; profile `set` satisfies `provides`; no duplicate local ids. Error messages name file, YAML path, and the rule (rules are numbered and documented in AGENTS.md).
-- `kds diff <app> <old> <new>` → IDs added/removed between two fingerprinted versions, to extend coverage to a new firmware.
+- `kds fingerprint <source>` writes the full format-2 fingerprint under
+  `local/devices/<m>/<app>/fingerprints/<version>.json.gz`. `--subset` writes the
+  publishable fingerprint under `devices/`. Gzip uses mtime zero, compression level 6
+  and an empty header filename.
+- `kds fingerprint --check` regenerates the publishable fingerprint from the source
+  and compares the bytes. A declared alternate checks the recorded canonical
+  fingerprint digest, the activation digest and equality of the published records
+  after removing build-specific identity fields. `--compare <canonical-source>`
+  checks the committed bytes against the canonical source and compares the full
+  expanded records and activation evidence of both ETS sources. Both checks are read-only.
+- `kds scaffold <source>` creates or extends application metadata, a commented
+  semantics skeleton and an empty profiles file. It writes the full local fingerprint
+  and initializes the published fingerprint for a new version. KO comments carry
+  the relative ID, number, short name and DPT. Full help text goes to ignored
+  `local/scaffold/<app-id>.txt`.
+- `kds validate [paths]` checks the schemas, vocabulary, profiles and repository
+  fingerprints. `--full` uses the full local fingerprints to review draft contributions.
+  Findings identify the file, YAML path and numbered rule.
+- `kds diff <app> <old> <new>` compares full fingerprints for both versions, using
+  published full fingerprints where available.
 - `kds build` → release bundle.
 - `kds vocab update <knx_master.xml>`.
 
@@ -243,7 +260,19 @@ Consumers check the prerequisites against current values before applying the pro
 
 ### 7.1 Fingerprint storage
 
-Each `module_defs` entry contains a definition's channels, KOs and parameters once, with
+The full fingerprint keeps all relative references, known KO numbers, DPTs, flags,
+parameter domains and KO names of at most 60 characters. It stays in the ignored
+`local/` tree. OpenKNX (`M-00FA`) publishes this form.
+
+A format-2 record with `scope: "subset"` keeps the KOs and parameter refs used by
+the expanded catalogue semantics and profiles, including the transitive parameter
+dependencies of their activation conditions. It retains the cited channels and
+module instances. KO names are retained when a name selector uses them. The subset
+stores selected module refs with their concrete instance prefixes and stores
+shared activation expressions and regular ref series once. R22 checks that the
+committed fingerprint covers the required refs and omits unused records.
+
+In the full form, each `module_defs` entry contains a definition's channels, KOs and parameters once, with
 IDs relative to the definition. Each `module_instances` row records its ETS instance ID, the
 definition, numeric arguments and an optional parent channel. A module KO's `base` references
 the numeric argument added to its declared number. An allocator-dependent argument and its
