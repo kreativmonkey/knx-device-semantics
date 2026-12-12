@@ -58,12 +58,13 @@ def referenced_records(expanded: ExpandedApplication, full: Fingerprint) -> Refe
       if record is not None:
         by_target.setdefault(record.parameter, []).append(assignment)
     visited_native: set[str] = set()
+    seen_nodes: set[int] = set()
     pending = list(objects | parameters)
     while pending:
       ref = pending.pop()
       condition = full.activation.for_ref(ref)
       conditions[ref] = condition
-      dependencies = set(activation_parameters(condition))
+      dependencies = set(activation_parameters(condition, seen_nodes=seen_nodes))
       if (
         record := full.param_by_id.get(ref)
       ) is not None and record.parameter not in visited_native:
@@ -73,7 +74,7 @@ def referenced_records(expanded: ExpandedApplication, full: Fingerprint) -> Refe
           dependencies.add(assignment.target)
           if assignment.source is not None:
             dependencies.add(assignment.source)
-          dependencies.update(activation_parameters(assignment.guard))
+          dependencies.update(activation_parameters(assignment.guard, seen_nodes=seen_nodes))
       dependencies -= parameters | objects
       parameters.update(dependencies)
       pending.extend(dependencies)
@@ -104,8 +105,8 @@ def record_ids(fingerprint: Fingerprint) -> dict[str, set[str]]:
   }
 
 
-def activation_manifest(conditions: dict[str, Activation], assignments: list[Assignment]) -> str:
-  payload = FingerprintActivation.from_facts(conditions, assignments).model_dump(mode="json")
+def activation_manifest(table: FingerprintActivation) -> str:
+  payload = table.model_dump(mode="json")
   return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -147,6 +148,11 @@ def catalog_subset(full: Fingerprint, expanded: ExpandedApplication) -> Row:
       if row.id in references.parameters
     ]
   )
+  table = (
+    FingerprintActivation.from_facts(references.activation, references.assignments)
+    if full.activation is not None
+    else None
+  )
   return {
     "format": 2,
     "scope": "subset",
@@ -171,12 +177,10 @@ def catalog_subset(full: Fingerprint, expanded: ExpandedApplication) -> Row:
     "parameter_series": parameter_series,
     **(
       {
-        "activation": FingerprintActivation.from_facts(
-          references.activation, references.assignments
-        ).model_dump(mode="json"),
-        "activation_manifest": activation_manifest(references.activation, references.assignments),
+        "activation": table.model_dump(mode="json"),
+        "activation_manifest": activation_manifest(table),
       }
-      if full.activation is not None
+      if table is not None
       else {}
     ),
   }

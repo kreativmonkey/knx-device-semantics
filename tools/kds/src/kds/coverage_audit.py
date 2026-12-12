@@ -94,12 +94,10 @@ def main() -> None:
       for feature in absent:
         reviewed += 1
         terms, dpts = target(feature, repo.families.families[family].features[feature], repo.vocab)
-        refs = list(reachable_candidates(fp, terms, dpts))
-        if refs:
+        ref = next(iter(reachable_candidates(fp, terms, dpts)), None)
+        if ref is not None:
           suspicious += 1
-          print(
-            f"{relative}:{version} {family}/{feature} ({len(refs)} refs): {', '.join(refs[:8])}"
-          )
+          print(f"{relative}:{version} {family}/{feature} candidate {ref}")
   print(
     f"{reviewed} absence claims checked, {suspicious} with reachable candidates, {missing} missing"
   )

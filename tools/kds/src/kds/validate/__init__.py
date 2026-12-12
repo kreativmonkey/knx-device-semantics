@@ -198,9 +198,7 @@ def _fingerprint_scope(
     if missing := refs - table.refs.keys():
       yield Finding("R22", "error", file, "activation", f"Missing activation for {min(missing)}")
       return
-    if table.refs.keys() - refs or fp.activation_manifest != activation_manifest(
-      {ref: table.for_ref(ref) for ref in refs}, table.assignments
-    ):
+    if table.refs.keys() - refs or fp.activation_manifest != activation_manifest(table):
       yield Finding("R22", "error", file, "activation_manifest", "Activation manifest differs")
   required = referenced_records(expanded, fp)
   for field, selectors in required.records():

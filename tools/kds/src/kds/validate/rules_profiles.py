@@ -220,22 +220,32 @@ def activation_proven(
 
   if settings:
     evaluated: dict[int, bool | None] = {}
-    pending = [(condition, False)]
+    pending: list[tuple[Activation, Iterator[Activation] | None, Activation | None, bool]] = [
+      (condition, None, None, False)
+    ]
     while pending:
-      term, children_processed = pending.pop()
+      term, children, child, unknown = pending.pop()
       identity = id(term)
       if identity in evaluated:
         continue
       if isinstance(term, bool):
         result = term
       elif len(term) == 2:
-        if not children_processed:
-          pending.append((term, True))
-          pending.extend((child, False) for child in reversed(term[1]))
-          continue
-        answers = {evaluated[id(child)] for child in term[1]}
         neutral = term[0] == "all"
-        result = (not neutral) if (not neutral) in answers else None if None in answers else neutral
+        if child is not None:
+          answer = evaluated[id(child)]
+          if answer is not None and answer is not neutral:
+            evaluated[identity] = answer
+            continue
+          unknown |= answer is None
+        if children is None:
+          children = iter(term[1])
+        following = next(children, None)
+        if following is not None:
+          pending.append((term, children, following, unknown))
+          pending.append((following, None, None, False))
+          continue
+        result = None if unknown else neutral
       else:
         record = fp.param_by_id.get(term[1])
         value = settings.get(record.parameter) if record is not None else None
@@ -357,9 +367,7 @@ def _settled_settings(
     record = fp.param_by_id.get(ref)
     return ref if record is None else record.parameter
 
-  by_target: dict[str, list[Assignment]] = defaultdict(list)
-  for assignment in fp.activation.assignments:
-    by_target[native(assignment.target)].append(assignment)
+  by_target = fp.assignments_by_parameter
   pending = list(selectors)
   relevant: dict[str, list[Assignment]] = {}
   while pending:
@@ -497,11 +505,11 @@ def profile_settings(
   for block in provided:
     visibility = block_activation(block, fp)
     authored = authored_activation(block.when) if block.when is not None else True
+    refs = set(activation_parameters(authored))
+    for point in block.datapoints:
+      refs.update(fp.visibility_parameters(point.com_object))
     selectors = {
-      record.parameter
-      for condition in (authored, visibility if visibility is not None else True)
-      for ref in activation_parameters(condition)
-      if (record := fp.param_by_id.get(ref)) is not None
+      record.parameter for ref in refs if (record := fp.param_by_id.get(ref)) is not None
     }
     checks.append((block, visibility, authored, selectors))
   values, prerequisite_groups, unsettled, affected = _settled_settings(

@@ -16,7 +16,14 @@ from typing import IO, Any, Literal, Self, cast
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-from kds.activation import Activation, ActivationTable, Assignment, bind_activation, combine
+from kds.activation import (
+  Activation,
+  ActivationTable,
+  Assignment,
+  activation_parameters,
+  bind_activation,
+  combine,
+)
 from kds.appdata import (
   ActivationPlacement,
   AppId,
@@ -172,6 +179,26 @@ class Fingerprint(BaseModel):
   @cached_property
   def param_by_id(self) -> dict[str, ParameterFingerprint]:
     return {param.id: param for param in self.parameters}
+
+  @cached_property
+  def assignments_by_parameter(self) -> dict[str, list[Assignment]]:
+    indexed: dict[str, list[Assignment]] = defaultdict(list)
+    if self.activation is not None:
+      for assignment in self.activation.assignments:
+        record = self.param_by_id.get(assignment.target)
+        indexed[record.parameter if record is not None else assignment.target].append(assignment)
+    return indexed
+
+  def visibility_parameters(self, ref: str) -> set[str]:
+    if self.activation is None:
+      return set()
+    if ref not in self._visibility_parameters:
+      self._visibility_parameters[ref] = set(activation_parameters(self.activation.for_ref(ref)))
+    return self._visibility_parameters[ref]
+
+  @cached_property
+  def _visibility_parameters(self) -> dict[str, set[str]]:
+    return {}
 
   @cached_property
   def channel_ids(self) -> set[str]:
