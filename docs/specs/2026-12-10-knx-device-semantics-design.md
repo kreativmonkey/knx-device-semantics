@@ -264,9 +264,10 @@ validation, and then remove the legacy validation path.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`
 can further constrain the meaning of visible refs. In migrated applications, R20
-rejects authored conditions already implied by the refs' visibility. Include selectors
-bind layout-specific refs to a shared module. Profile conditions that govern when
-users may apply a preset stay in `prerequisites`.
+flags an authored guard or individual conjunct implied by the refs' visibility.
+Remove a shared guard only when the implication holds for all its uses. Include
+selectors bind layout-specific refs to a shared module. Profile conditions that
+govern when users may apply a preset stay in `prerequisites`.
 
 R08 proves ref visibility after applying the preset, under every combination of
 parameter values consistent with its settings, prerequisites and native domains.
@@ -275,9 +276,9 @@ evaluate it without the ETS source. Existing fingerprints and authored guards re
 usable during the family-by-family migration.
 
 Expressions use effective ETS values. Compatibility evidence captures assignments
-and defaults. The validator uses the profile's writes and prerequisites and does
-not simulate ETS assignment execution. The importer continues to report module
-instances in repeat layouts it cannot bound.
+and defaults. R08 conservatively proves the effect of applicable assignments and
+withholds a preset when uncertainty prevents a visibility proof. The importer
+continues to report module instances in repeat layouts it cannot bound.
 
 ### 6.7 Family feature checklists
 

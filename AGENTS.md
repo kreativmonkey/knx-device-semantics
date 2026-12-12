@@ -305,7 +305,7 @@ leave the fingerprint's DPT empty.
 | R05 | A standard role must occur in a declared FunctionType if any are declared. A KO must match the role's DPT main number. Missing DPTs and subtypes outside the role and its documented equivalences warn. |
 | R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
 | R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
-| R08 | Profile prerequisites have a common value in each native parameter domain. Profile settings and prerequisites activate every provided block. |
+| R08 | Profile prerequisites have a common value in each native parameter domain. Profile settings and prerequisites must activate every provided block after ETS assignments. The release withholds presets whose physical visibility cannot be proved. |
 | R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
 | R10 | Each extension and profile type is used by a real device or module. |
 | R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |
@@ -317,7 +317,7 @@ leave the fingerprint's DPT empty.
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
 | R18 | Each datapoint of an extension block uses a role listed by that block. |
 | R19 | Documentation verification has an HTTP(S) source URL. |
-| R20 | Derived activation rejects repeated guards and reports redundant conjuncts. |
+| R20 | Derived activation requires fingerprint activation facts and reports guards or individual conjuncts already implied by ETS visibility. |
 | R21 | Family reviews cover every checklist feature for each published firmware. |
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 | R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
