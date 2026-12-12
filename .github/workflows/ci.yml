@@ -1,0 +1,30 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
+      - run: nix develop -c uv sync --locked
+      - run: nix develop -c just lint
+      - run: nix develop -c just test
+      - run: nix develop -c uv run kds schema export --check
+      - run: nix develop -c just validate
+      - run: nix develop -c just build
+      - name: Check release bundle schema
+        run: |
+          nix develop -c uv run python -c '
+          import gzip
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema = json.loads(Path("schema/bundle.schema.json").read_bytes())
+          document = json.loads(gzip.decompress(Path("dist/knx-device-semantics.json.gz").read_bytes()))
+          Draft202012Validator(schema).validate(document)
+          '

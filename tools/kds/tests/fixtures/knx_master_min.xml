@@ -1,0 +1,35 @@
+<KNX xmlns="http://knx.org/xml/project/23">
+  <MasterData>
+    <DatapointRoles>
+      <DatapointRole Id="DR-1" Number="1" Name="Switch"/>
+      <DatapointRole Id="DR-2" Number="2" Name="Status"/>
+      <DatapointRole Id="DR-3" Number="3" Name="Scene"/>
+    </DatapointRoles>
+    <FunctionTypes>
+      <FunctionType Id="FT-1" Number="1" Text="Example light" Status="Released">
+        <FunctionPoints>
+          <FunctionPoint Id="FT-1_FP-1" Text="Command" Role="DR-1"
+                         DatapointType="DPST-1-1" Characteristics="Command"/>
+          <FunctionPoint Id="FT-1_FP-2" Text="Feedback" Role="DR-2"
+                         DatapointType="DPST-1-8" Characteristics="Feedback"/>
+        </FunctionPoints>
+      </FunctionType>
+    </FunctionTypes>
+    <FunctionalBlocks>
+      <FunctionalBlock Id="FB-Example" Name="Example block">
+        <Parameters ObjectType="OT-999">
+          <Parameter Property="PID-999-1" Description="Unused detail"/>
+          <Parameter Property="PID-999-2" Description="Another unused detail"/>
+        </Parameters>
+      </FunctionalBlock>
+    </FunctionalBlocks>
+    <DatapointTypes>
+      <DatapointType Id="DPT-1" Number="1" Name="Binary">
+        <DatapointSubtypes>
+          <DatapointSubtype Id="DPST-1-1" Number="1" Name="Switch"/>
+          <DatapointSubtype Id="DPST-1-8" Number="8" Name="Priority"/>
+        </DatapointSubtypes>
+      </DatapointType>
+    </DatapointTypes>
+  </MasterData>
+</KNX>
