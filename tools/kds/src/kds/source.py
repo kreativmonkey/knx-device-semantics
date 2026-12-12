@@ -522,19 +522,21 @@ def _with_module_instances(
       guard = combine("all", (inherited_guard, placement, repeat_guard))
       active_paths[prefix].append(guard)
       activation_placements[prefix] = ActivationPlacement(module, ancestors)
+      bound: dict[int, tuple[Activation, Activation]] = {}
+      qualify_local = cache(partial(qualify, prefixes=prefixes))
       for assignment in layout_guards.get(module, ({}, {}, ()))[2]:
         assignments.append(
           Assignment(
             target=qualify(assignment.target, prefixes),
             guard=combine(
-              "all", (guard, bind_activation(assignment.guard, partial(qualify, prefixes=prefixes)))
+              "all", (guard, bind_activation(assignment.guard, qualify_local, memo=bound))
             ),
             value=assignment.value,
             source=qualify(assignment.source, prefixes) if assignment.source else None,
           )
         )
       for identifier, condition in external_refs[module].items():
-        local_guard = bind_activation(condition, partial(qualify, prefixes=prefixes))
+        local_guard = bind_activation(condition, qualify_local, memo=bound)
         active_paths[qualify(identifier, prefixes)].append(combine("all", (guard, local_guard)))
       for obj, number in instance_objects:
         channel = obj.channel

@@ -217,76 +217,91 @@ def activation_proven(
   settings = values or {}
   required = prerequisites or {}
 
-  def possible(
-    remaining: tuple[tuple[Activation, bool], ...], constraints: dict[str, _Constraints]
-  ) -> bool:
-    while remaining:
-      (current, desired), remaining = remaining[0], remaining[1:]
-      if isinstance(current, bool):
-        if current is not desired:
-          return False
+  def possible(initial: Activation) -> bool:
+    pending: list[
+      tuple[
+        Iterator[tuple[Activation, bool]],
+        tuple[tuple[Activation, bool], ...],
+        dict[str, _Constraints],
+      ]
+    ] = [(iter(((initial, False),)), (), {})]
+    while pending:
+      alternatives, suffix, constraints = pending[-1]
+      choice = next(alternatives, None)
+      if choice is None:
+        pending.pop()
         continue
-      if len(current) == 2:
-        tests = tuple((term, desired) for term in current[1])
-        if (current[0] == "all") is desired:
-          remaining = tests + remaining
+      remaining = (choice, *suffix)
+      while remaining:
+        (current, desired), remaining = remaining[0], remaining[1:]
+        if isinstance(current, bool):
+          if current is not desired:
+            break
           continue
-        # Apply the remaining conjunctive constraints before branching on
-        # visibility alternatives. Preset writes and authored guards can
-        # eliminate whole paths without visiting each alternative.
-        direct = []
-        branches = []
-        for term, expected in remaining:
-          if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
-            branches.append((term, expected))
-          else:
-            direct.append((term, expected))
-        if direct:
-          remaining = (*direct, (current, desired), *branches)
+        if len(current) == 2:
+          tests = tuple((term, desired) for term in current[1])
+          if (current[0] == "all") is desired:
+            remaining = tests + remaining
+            continue
+          # Apply the remaining conjunctive constraints before branching on
+          # visibility alternatives. Preset writes and authored guards can
+          # eliminate whole paths without visiting each alternative.
+          direct = []
+          branches = []
+          for term, expected in remaining:
+            if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
+              branches.append((term, expected))
+            else:
+              direct.append((term, expected))
+          if direct:
+            remaining = (*direct, (current, desired), *branches)
+            continue
+          pending.append((iter(tests), remaining, constraints))
+          break
+        if not desired:
+          current = negate(current)
+        assert isinstance(current, tuple) and len(current) == 3
+        ref = current[1]
+        record = fp.param_by_id.get(ref)
+        if record is None or record.kind not in {"number", "enum"}:
           continue
-        return any(possible((test, *remaining), constraints) for test in tests)
-      if not desired:
-        current = negate(current)
-      assert isinstance(current, tuple) and len(current) == 3
-      ref = current[1]
-      record = fp.param_by_id.get(ref)
-      if record is None or record.kind not in {"number", "enum"}:
-        continue
-      native = record.parameter
-      if native in settings:
-        value = settings[native]
+        native = record.parameter
+        if native in settings:
+          value = settings[native]
+          match current:
+            case ("in", _, choices):
+              valid = value in choices
+            case ("not_in", _, choices):
+              valid = value not in choices
+            case ("at_least", _, lower):
+              valid = value >= lower
+            case ("below", _, upper):
+              valid = value < upper
+          if not valid:
+            break
+          continue
+        clauses = required.get(native, [])
+        domains, clauses, ceiling = constraints.get(
+          native, ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
+        )
+        domains = [*domains, record]
         match current:
+          case ("below", _, bound):
+            ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
+          case ("at_least", _, bound):
+            clauses = [*clauses, Condition(param=ref, at_least=bound)]
           case ("in", _, choices):
-            valid = value in choices
+            clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
           case ("not_in", _, choices):
-            valid = value not in choices
-          case ("at_least", _, lower):
-            valid = value >= lower
-          case ("below", _, upper):
-            valid = value < upper
-        if not valid:
-          return False
-        continue
-      clauses = required.get(native, [])
-      domains, clauses, ceiling = constraints.get(
-        native, ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
-      )
-      domains = [*domains, record]
-      match current:
-        case ("below", _, bound):
-          ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
-        case ("at_least", _, bound):
-          clauses = [*clauses, Condition(param=ref, at_least=bound)]
-        case ("in", _, choices):
-          clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
-        case ("not_in", _, choices):
-          clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
-      if not _possible(domains, clauses, ceiling):
-        return False
-      constraints = constraints | {native: (domains, clauses, ceiling)}
-    return True
+            clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
+        if not _possible(domains, clauses, ceiling):
+          break
+        constraints = constraints | {native: (domains, clauses, ceiling)}
+      else:
+        return True
+    return False
 
-  return not possible(((condition, False),), {})
+  return not possible(condition)
 
 
 def _settled_settings(

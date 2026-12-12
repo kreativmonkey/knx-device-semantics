@@ -72,28 +72,33 @@ def _map_condition(
   condition: Activation,
   transform: Callable[[_Predicate], _Predicate],
   invert: bool = False,
+  memo: dict[int, tuple[Activation, Activation]] | None = None,
 ) -> Activation:
-  mapped: dict[int, Activation] = {}
+  mapped = {} if memo is None else memo
 
-  def walk(node: Activation) -> Activation:
+  pending = [(condition, False)]
+  while pending:
+    node, children_mapped = pending.pop()
     identity = id(node)
     if identity in mapped:
-      return mapped[identity]
+      continue
     if isinstance(node, tuple) and len(node) == 2:
+      if not children_mapped:
+        pending.append((node, True))
+        pending.extend((child, False) for child in reversed(node[1]) if id(child) not in mapped)
+        continue
       operator = node[0]
       if invert:
         operator = "any" if operator == "all" else "all"
-      terms = tuple(map(walk, node[1]))
+      terms = tuple(mapped[id(child)][1] for child in node[1])
       if all(isinstance(term, bool) or len(term) == 3 for term in terms):
         result = combine(operator, terms)
       else:
         result = operator, terms
     else:
       result = transform(node)
-    mapped[identity] = result
-    return result
-
-  return walk(condition)
+    mapped[identity] = node, result
+  return mapped[id(condition)][1]
 
 
 def negate(condition: Activation) -> Activation:
@@ -113,7 +118,12 @@ def negate(condition: Activation) -> Activation:
   return _map_condition(condition, invert, invert=True)
 
 
-def bind_activation(condition: Activation, qualify: Callable[[str], str]) -> Activation:
+def bind_activation(
+  condition: Activation,
+  qualify: Callable[[str], str],
+  *,
+  memo: dict[int, tuple[Activation, Activation]] | None = None,
+) -> Activation:
   def bind(test: _Predicate) -> _Predicate:
     match test:
       case bool():
@@ -123,7 +133,7 @@ def bind_activation(condition: Activation, qualify: Callable[[str], str]) -> Act
       case ("at_least" | "below" as op, ref, value):
         return op, qualify(ref), value
 
-  return _map_condition(condition, bind)
+  return _map_condition(condition, bind, memo=memo)
 
 
 class ActivationTable(BaseModel):
@@ -166,18 +176,27 @@ class ActivationTable(BaseModel):
     decoded: dict[int, int] = {}
 
     def intern(condition: Activation) -> int:
-      if (known := decoded.get(id(condition))) is not None:
-        return known
-      node: _Node = (
-        (condition[0], tuple(intern(term) for term in condition[1]))
-        if isinstance(condition, tuple) and len(condition) == 2
-        else condition
-      )
-      index = indexes.setdefault(node, len(expressions))
-      if index == len(expressions):
-        expressions.append(node)
-      decoded[id(condition)] = index
-      return index
+      pending = [(condition, False)]
+      while pending:
+        item, children_indexed = pending.pop()
+        identity = id(item)
+        if identity in decoded:
+          continue
+        if isinstance(item, tuple) and len(item) == 2:
+          if not children_indexed:
+            pending.append((item, True))
+            pending.extend(
+              (child, False) for child in reversed(item[1]) if id(child) not in decoded
+            )
+            continue
+          node: _Node = (item[0], tuple(decoded[id(term)] for term in item[1]))
+        else:
+          node = item
+        index = indexes.setdefault(node, len(expressions))
+        if index == len(expressions):
+          expressions.append(node)
+        decoded[identity] = index
+      return decoded[id(condition)]
 
     return cls(
       expressions=expressions,
