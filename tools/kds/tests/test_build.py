@@ -127,3 +127,37 @@ def test_bundle_deterministic(tmp_path: Path, application_xml: Path) -> None:
   assert main(args) == 0
   assert path.read_bytes() == first
   assert gzip.decompress(first).endswith(b"\n")
+
+
+@pytest.mark.parametrize(
+  ("index", "bindings", "slot", "message"),
+  [
+    (1, [0], "@0", "template index"),
+    (0, [0], "x0", "slot"),
+    (0, [0], "@1", "slot"),
+    (0, [1], "@0", "binding index"),
+    (0, [-1], "@0", "binding index"),
+  ],
+)
+def test_reader_rejects_invalid_rows(
+  index: int, bindings: list[int], slot: str, message: str
+) -> None:
+  from kds.bundle import CompactApplication, CompactBundle, expand
+
+  application = CompactApplication.model_construct(
+    manufacturer="M-FFFF",
+    application_number="0001",
+    version="10",
+    bindings=["value"],
+    blocks=[(index, bindings)],
+    profiles=[],
+    has_activation=False,
+  )
+  template: dict[str, object] = {"block": {"id": slot, "block": "FB-Example", "datapoints": []}}
+  from kds.bundle import BlockTemplate
+
+  bundle = CompactBundle.model_construct(
+    applications=[application], block_templates=[BlockTemplate.model_validate(template)]
+  )
+  with pytest.raises(ValueError, match=rf"M-FFFF/0001/10 blocks\[0\].*{message}"):
+    expand(bundle)

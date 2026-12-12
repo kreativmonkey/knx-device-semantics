@@ -2,11 +2,12 @@
 
 import gzip
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import Field
+from pydantic import Field, ValidationError
 
 from kds.activation import Activation, ActivationTable, bind_activation
 from kds.build import Bundle, BundleApplication, BundleIdentity, BundleMetadata, BundleModel
@@ -163,8 +164,30 @@ def pack(bundle: Bundle) -> CompactBundle:
   )
 
 
-def _read_slot(bindings: list[str], indexes: list[int]) -> _Bind:
-  return lambda slot: bindings[indexes[int(slot[1:])]]
+def _instance_row[T](
+  app: CompactApplication,
+  section: str,
+  row: int,
+  templates: list[T],
+  index: int,
+  slots: list[int],
+) -> tuple[T, _Bind, str]:
+  context = f"{app.manufacturer}/{app.application_number}/{app.version} {section}[{row}]"
+  if not 0 <= index < len(templates):
+    raise ValueError(f"{context}: template index {index} is out of range")
+  for binding in slots:
+    if not 0 <= binding < len(app.bindings):
+      raise ValueError(f"{context}: binding index {binding} is out of range")
+
+  def bind(slot: str) -> str:
+    if re.fullmatch(r"@(?:0|[1-9][0-9]*)", slot) is None:
+      raise ValueError(f"{context}: invalid slot {slot!r}")
+    index = int(slot[1:])
+    if index >= len(slots):
+      raise ValueError(f"{context}: slot {slot} is out of range")
+    return app.bindings[slots[index]]
+
+  return templates[index], bind, context
 
 
 def expand(bundle: CompactBundle) -> Bundle:
@@ -174,20 +197,23 @@ def expand(bundle: CompactBundle) -> Bundle:
     blocks: list[Block] = []
     profiles: list[Profile] = []
     conditions: dict[str, Activation] = {}
-    for index, slots in app.blocks:
-      template = bundle.block_templates[index]
-      bind = _read_slot(app.bindings, slots)
+    for row, (index, slots) in enumerate(app.blocks):
+      template, bind, _ = _instance_row(app, "blocks", row, bundle.block_templates, index, slots)
       block = _block(template.block, bind)
       blocks.append(block)
       if template.activation is not None:
         conditions[block.id] = bind_activation(template.activation.for_ref(""), bind)
-    for index, slots in app.profiles:
-      profile = bundle.profile_templates[index]
-      bind = _read_slot(app.bindings, slots)
-      instance = profile.scope.instance
-      profiles.append(
-        _profile(profile, bind, int(bind(f"@{instance - 1}")) if instance is not None else None)
+    for row, (index, slots) in enumerate(app.profiles):
+      profile, bind, context = _instance_row(
+        app, "profiles", row, bundle.profile_templates, index, slots
       )
+      instance = profile.scope.instance
+      if instance is not None:
+        value = bind(f"@{instance - 1}")
+        if re.fullmatch(r"[1-9][0-9]*", value) is None:
+          raise ValueError(f"{context}: invalid module instance {value!r}")
+        instance = int(value)
+      profiles.append(_profile(profile, bind, instance))
     applications.append(
       BundleApplication(
         manufacturer=app.manufacturer,
@@ -225,7 +251,21 @@ def load(path: Path | str) -> dict[str, Any]:
       content = stream.read()
   document: dict[str, Any] = json.loads(content)
   if document.get("bundle_version") == "2.0.0":
-    return expand(CompactBundle.model_validate_json(content)).model_dump(mode="json", by_alias=True)
+    try:
+      compact = CompactBundle.model_validate_json(content)
+    except ValidationError as error:
+      first = error.errors(include_url=False)[0]
+      match first["loc"]:
+        case ("applications", int() as app, ("blocks" | "profiles") as section, int() as row, *_):
+          identity = document["applications"][app]
+          key = "/".join(
+            identity[field] for field in ("manufacturer", "application_number", "version")
+          )
+          raise ValueError(f"{key} {section}[{row}]: invalid template or binding index") from error
+        case _:
+          pass
+      raise
+    return expand(compact).model_dump(mode="json", by_alias=True)
   if str(document.get("bundle_version")).startswith("1."):
     return document
   raise ValueError(f"Unsupported bundle version {document.get('bundle_version')!r}")
