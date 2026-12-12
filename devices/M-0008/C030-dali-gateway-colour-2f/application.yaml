@@ -1,0 +1,49 @@
+manufacturer: M-0008
+application_number: "C030"
+name: Two-line DALI lighting gateway
+variant: dali-gateway-colour-2f
+versions:
+  - "21"
+includes:
+  - module: gira/dali-output
+    alias: gira/dali-1-groups
+    instances: "1..32"
+    addressing: module_def
+    module_def: "MD-1_M-4_MI-{n}"
+    parameter_bindings:
+      dt8-enable: P-25_R-114
+  - module: gira/dali-output
+    alias: gira/dali-1-devices
+    instances: "1..64"
+    addressing: module_def
+    module_def: "MD-1_M-6_MI-{n}"
+    parameter_bindings:
+      dt8-enable: P-25_R-114
+  - module: gira/dali-output
+    alias: gira/dali-1-central
+    instances: "1..1"
+    addressing: module_def
+    module_def: "MD-1_M-5_MI-{n}"
+    parameter_bindings:
+      dt8-enable: P-25_R-114
+  - module: gira/dali-output
+    alias: gira/dali-2-groups
+    instances: "1..32"
+    addressing: module_def
+    module_def: "MD-2_M-7_MI-{n}"
+    parameter_bindings:
+      dt8-enable: P-965_R-1937
+  - module: gira/dali-output
+    alias: gira/dali-2-devices
+    instances: "1..64"
+    addressing: module_def
+    module_def: "MD-2_M-3_MI-{n}"
+    parameter_bindings:
+      dt8-enable: P-965_R-1937
+  - module: gira/dali-output
+    alias: gira/dali-2-central
+    instances: "1..1"
+    addressing: module_def
+    module_def: "MD-2_M-1_MI-{n}"
+    parameter_bindings:
+      dt8-enable: P-965_R-1937

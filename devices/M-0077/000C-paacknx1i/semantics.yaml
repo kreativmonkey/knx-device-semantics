@@ -1,0 +1,67 @@
+verification: documentation
+source: https://www.hms-networks.com/docs/default-source/products/intesis/manuals-and-guides---manuals/user-manual-inknxpan001i000.pdf#page=45
+blocks:
+  - id: input-1
+    block: XFB-RawButtonInput
+    channel: CH-0
+    when:
+      all:
+        - param: P-171_R-196
+          in: [1]
+        - param: P-37_R-39
+          in: [0]
+        - param: UP-40_R-15
+          in: [0]
+        - param: UP-41_R-43
+          in: [1]
+    datapoints:
+      - com_object: O-120_R-14  # ETS exposes this ref in switching mode.
+        role: XDR-RawButton
+  - id: input-2
+    block: XFB-RawButtonInput
+    channel: CH-0
+    when:
+      all:
+        - param: P-33_R-36
+          in: [1]
+        - param: P-61_R-84
+          in: [0]
+        - param: UP-84_R-101
+          in: [0]
+        - param: UP-91_R-102
+          in: [1]
+    datapoints:
+      - com_object: O-122_R-25  # ETS exposes this ref in switching mode.
+        role: XDR-RawButton
+  - id: input-3
+    block: XFB-RawButtonInput
+    channel: CH-0
+    when:
+      all:
+        - param: P-45_R-61
+          in: [1]
+        - param: P-116_R-134
+          in: [0]
+        - param: UP-119_R-142
+          in: [0]
+        - param: UP-120_R-145
+          in: [1]
+    datapoints:
+      - com_object: O-124_R-33  # ETS exposes this ref in switching mode.
+        role: XDR-RawButton
+  - id: input-4
+    block: XFB-RawButtonInput
+    channel: CH-0
+    when:
+      all:
+        - param: P-102_R-123
+          in: [1]
+        - param: P-139_R-182
+          in: [0]
+        - param: UP-142_R-194
+          in: [0]
+        - param: UP-145_R-197
+          in: [1]
+    datapoints:
+      - com_object: O-126_R-36  # ETS exposes this ref in switching mode.
+        role: XDR-RawButton

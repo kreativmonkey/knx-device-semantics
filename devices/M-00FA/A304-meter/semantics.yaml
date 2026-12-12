@@ -1,0 +1,69 @@
+verification: documentation
+source: https://github.com/OpenKNX/OFM-SML
+blocks:
+  - id: meter-1
+    block: XFB-ElectricalMeter
+    channel: CH-SML
+    when:
+      all:
+        - param: UP-2101010_R-210101001
+          not_in: [0]
+        - param: P-2101001_R-210100101
+          in: [1]
+        - param: UP-2101100_R-210110001
+          in: [1]
+        - param: P-2101002_R-210100201
+          in: [1]
+        - param: UP-2101110_R-210111001
+          in: [1]
+        - param: UP-0099821_R-009982101
+          in: [1]
+    datapoints:
+      - com_object: O-501_R-210100101
+        role: XDR-ImportedEnergy
+      - com_object: O-513_R-210101301
+        role: XDR-ActivePower
+  - id: meter-2
+    block: XFB-ElectricalMeter
+    channel: CH-SML
+    when:
+      all:
+        - param: UP-2102010_R-210201001
+          not_in: [0]
+        - param: P-2102001_R-210200101
+          in: [1]
+        - param: UP-2102100_R-210210001
+          in: [1]
+        - param: P-2102002_R-210200201
+          in: [1]
+        - param: UP-2102110_R-210211001
+          in: [1]
+        - param: UP-0099821_R-009982101
+          in: [1]
+    datapoints:
+      - com_object: O-526_R-210200101
+        role: XDR-ImportedEnergy
+      - com_object: O-538_R-210201301
+        role: XDR-ActivePower
+  - id: meter-3
+    block: XFB-ElectricalMeter
+    channel: CH-SML
+    when:
+      all:
+        - param: UP-2103010_R-210301001
+          not_in: [0]
+        - param: P-2103001_R-210300101
+          in: [1]
+        - param: UP-2103100_R-210310001
+          in: [1]
+        - param: P-2103002_R-210300201
+          in: [1]
+        - param: UP-2103110_R-210311001
+          in: [1]
+        - param: UP-0099821_R-009982101
+          in: [1]
+    datapoints:
+      - com_object: O-551_R-210300101
+        role: XDR-ImportedEnergy
+      - com_object: O-563_R-210301301
+        role: XDR-ActivePower
