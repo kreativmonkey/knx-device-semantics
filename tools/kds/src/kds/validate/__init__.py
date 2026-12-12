@@ -4,7 +4,7 @@ from pathlib import Path
 from kds.activation import combine
 from kds.expand import ExpandedApplication, expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
-from kds.model import Block, LibraryProfileType, ModuleSlots, Profile
+from kds.model import Block, LibraryProfileType, ModuleSlots, Profile, When
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
 from kds.subset import OPENKNX, activation_manifest, record_ids, referenced_records
 from kds.validate.rules_library import library_findings
@@ -71,27 +71,75 @@ def _expanded_duplicates(
       seen[item.id] = (file, path)
 
 
+def _check_authored_guard(
+  block: Block,
+  source: When,
+  fp: Fingerprint,
+  origin: tuple[Path, str],
+  checks: dict[tuple[Path, str], bool],
+  *,
+  derived: bool,
+) -> None:
+  if block.when is None:
+    return
+  file, path = origin
+  visible = block_activation(block, fp) if derived else None
+  inherited = 0
+  if source.all is not None and block.when.all is not None:
+    inherited = len(block.when.all) - len(source.all)
+    if visible is not None:
+      prefix = block.when.model_copy(update={"all": block.when.all[:inherited]})
+      visible = combine("all", (visible, authored_activation(prefix)))
+  own = (
+    block.when.model_copy(update={"all": block.when.all[inherited:]})
+    if inherited and block.when.all is not None
+    else block.when
+  )
+  whole = (file, f"{path}.when")
+  if checks.get(whole, True):
+    checks[whole] = visible is not None and activation_proven(
+      authored_activation(own), fp, when=visible
+    )
+  if own.all is not None:
+    for index, term in enumerate(own.all):
+      key = (file, f"{path}.when.all[{index}]")
+      if checks.get(key, True):
+        rest = authored_activation(
+          own.model_copy(update={"all": own.all[:index] + own.all[index + 1 :]})
+        )
+        predicate = authored_activation(own.model_copy(update={"all": [term]}))
+        checks[key] = visible is not None and activation_proven(
+          predicate, fp, when=combine("all", (visible, rest))
+        )
+
+
 def _device_findings(
-  repo: Repo, entry: AppEntry, types: dict[str, LibraryProfileType], *, full: bool
+  repo: Repo,
+  entry: AppEntry,
+  types: dict[str, LibraryProfileType],
+  *,
+  full: bool,
+  source_guards: dict[tuple[Path, str], When] | None = None,
+  guard_checks: dict[tuple[Path, str], bool] | None = None,
 ) -> Iterator[Finding]:
   yield from version_findings(entry)
   yield from _family_findings(repo, entry)
-  exceptions = 0
-  for include in entry.application.includes:
+  for index, include in enumerate(entry.application.includes):
+    exceptions = 0
     for binding in include.instance_bindings.values():
       parts = binding if isinstance(binding, list) else []
       exceptions += sum(isinstance(part, str) for part in parts)
       for part in parts if parts else [binding]:
         if isinstance(part, ModuleSlots) and isinstance(part.slots, list):
           exceptions += sum(isinstance(slot, str) for slot in part.slots)
-  if exceptions:
-    yield Finding(
-      "R23",
-      "warning",
-      entry.dir / "application.yaml",
-      "includes",
-      f"{exceptions} explicit instance selectors remain",
-    )
+    if exceptions and include.irregular_bindings is None:
+      yield Finding(
+        "R23",
+        "warning",
+        entry.dir / "application.yaml",
+        f"includes[{index}].instance_bindings",
+        f"{exceptions} explicit instance selectors need an irregular_bindings reason",
+      )
   for key, fingerprint in entry.fingerprints.items():
     yield from fingerprint_names(
       fingerprint, entry.dir / "fingerprints" / f"{key}{FINGERPRINT_SUFFIX}"
@@ -125,33 +173,10 @@ def _device_findings(
       yield from block_fingerprint(
         block, fp, repo.vocab, file, path, application_semantics=entry.dir / "semantics.yaml"
       )
-      if (
-        derived and block.when is not None and (visible := block_activation(block, fp)) is not None
-      ):
-        authored = authored_activation(block.when)
-        if activation_proven(authored, fp, when=visible):
-          yield Finding(
-            "R20",
-            "warning",
-            file,
-            f"{path}.when",
-            f"{block.id} repeats ETS visibility in version {version}",
-          )
-        elif (terms := block.when.all) is not None:
-          for index, term in enumerate(terms):
-            rest = authored_activation(
-              block.when.model_copy(update={"all": terms[:index] + terms[index + 1 :]})
-            )
-            predicate = authored_activation(block.when.model_copy(update={"all": [term]}))
-            if activation_proven(predicate, fp, when=combine("all", (visible, rest))):
-              yield Finding(
-                "R20",
-                "warning",
-                file,
-                f"{path}.when.all[{index}]",
-                f"{block.id} conjunct is implied by ETS visibility and the remaining terms "
-                f"in version {version}",
-              )
+      if source_guards is not None and guard_checks is not None:
+        origin = (file, path)
+        if (source := source_guards.get(origin)) is not None:
+          _check_authored_guard(block, source, fp, origin, guard_checks, derived=derived)
     for profile, (file, path) in zip(expanded.profiles, expanded.profile_origins, strict=True):
       yield from profile_scope(profile, entry, fp, file, path)
       yield from provided_scope(profile, blocks, file, path)
@@ -218,6 +243,15 @@ def _family_findings(repo: Repo, entry: AppEntry) -> Iterator[Finding]:
         f"profiles[{index}].versions",
         f"Unknown version {version}",
       )
+  for index, adjustment in enumerate(entry.profiles.adjustments):
+    for version in sorted(set(adjustment.versions or []) - versions):
+      yield Finding(
+        "R03",
+        "error",
+        entry.dir / "profiles.yaml",
+        f"adjustments[{index}].versions",
+        f"Unknown version {version}",
+      )
   if app.family is None and not app.coverage:
     return
   family = repo.families.families.get(app.family or "")
@@ -240,6 +274,10 @@ def _module_profiles(
   module: ModuleEntry, types: dict[str, LibraryProfileType]
 ) -> Iterator[Finding]:
   file = module.dir / "profiles.yaml"
+  if module.profiles.adjustments:
+    yield Finding(
+      "R07", "error", file, "adjustments", "Profile adjustments belong to an application"
+    )
   blocks = {block.id: block for block in module.semantics.blocks}
   for i, profile in enumerate(module.profiles.profiles):
     path = f"profiles[{i}]"
@@ -272,10 +310,25 @@ def _release_keys(repo: Repo) -> Iterator[Finding]:
 
 def validate_repo(repo: Repo, root: Path, *, full: bool = False) -> list[Finding]:
   types = {kind.id: kind for kind in repo.library.profile_types}
+  source_guards = {
+    (entry.dir / "semantics.yaml", f"blocks[{index}]"): block.when
+    for entry in [*repo.applications.values(), *repo.modules.values()]
+    for index, block in enumerate(entry.semantics.blocks)
+    if block.when is not None
+  }
+  guard_checks: dict[tuple[Path, str], bool] = {}
   findings = [*repo.findings, *schema_text_findings(repo.schema_failures)]
   for entry in repo.applications.values():
     findings.extend(_source_findings(entry, repo))
-    findings.extend(_device_findings(repo, entry, types, full=full))
+    findings.extend(
+      _device_findings(
+        repo, entry, types, full=full, source_guards=source_guards, guard_checks=guard_checks
+      )
+    )
+  for (file, path), redundant in guard_checks.items():
+    entire_guard = path.split(".all[", 1)[0]
+    if redundant and (entire_guard == path or not guard_checks.get((file, entire_guard), False)):
+      findings.append(Finding("R20", "warning", file, path, "Redundant in every expansion"))
   for module in repo.modules.values():
     findings.extend(_source_findings(module, repo))
     findings.extend(_module_profiles(module, types))

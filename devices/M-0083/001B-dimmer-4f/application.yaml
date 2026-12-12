@@ -57,6 +57,7 @@ includes:
       switch-2-object-3: [O-7_R-19, O-39_R-67, O-71_R-163, O-103_R-211]
       preset-dimming-write-1: [P-1006_R-1024, P-1037_R-1536, P-1068_R-2560, P-1099_R-3072]
       preset-dimming-write-2: [P-1014_R-1034, P-4_R-1546, P-15_R-2570, P-43_R-3082]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/dimmer-paired
     blocks: [absolute-3, absolute-2, switch-3]
@@ -73,6 +74,7 @@ includes:
       switch-3-object-3: [O-7_R-115, O-71_R-259]
       preset-dimming-2-write-1: [P-915_R-2048, P-1347_R-3584]
       preset-dimming-2-write-2: [P-1014_R-2059, P-15_R-3595]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/dimmer-central
     blocks: [absolute-4]
@@ -90,6 +92,7 @@ includes:
     instance_bindings:
       staircase-2-object-1: [O-1_R-27, O-33_R-75, O-34_R-76, O-65_R-171, O-66_R-172, O-97_R-219, O-98_R-220,
             O-1_R-123, O-65_R-267, O-2_R-124, O-66_R-268, O-2_R-63]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock-2]
@@ -100,6 +103,7 @@ includes:
             O-105_R-228, O-8_R-128, O-9_R-132, O-72_R-272, O-73_R-276, O-8_R-33, O-9_R-37, O-8_R-129,
             O-9_R-133, O-72_R-177, O-73_R-181, O-104_R-225, O-105_R-229, O-72_R-273, O-73_R-277, O-40_R-81,
             O-41_R-85]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/scenes
     blocks: [scenes]
@@ -108,6 +112,7 @@ includes:
     instance_bindings:
       scenes-object-1: [O-131_R-4, O-11_R-40, O-11_R-41, O-43_R-88, O-75_R-184, O-75_R-185, O-107_R-232,
             O-107_R-233, O-11_R-136, O-11_R-137, O-75_R-280, O-75_R-281, O-43_R-89]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/day-night
     blocks: [day-night]
@@ -115,6 +120,7 @@ includes:
     addressing: name_template
     instance_bindings:
       day-night-object-1: [O-136_R-9, O-136_R-10]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/forced-switch
     blocks: [forced-switch]
@@ -123,6 +129,7 @@ includes:
     instance_bindings:
       forced-switch-object-1: [O-8_R-34, O-9_R-38, O-72_R-178, O-73_R-182, O-104_R-226, O-105_R-230,
             O-8_R-130, O-9_R-134, O-72_R-274, O-73_R-278, O-40_R-82, O-41_R-86]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/priority-brightness
     blocks: [priority-brightness]
@@ -131,6 +138,7 @@ includes:
     instance_bindings:
       priority-brightness-object-1: [O-8_R-35, O-9_R-39, O-72_R-179, O-73_R-183, O-104_R-227, O-105_R-231,
             O-8_R-131, O-9_R-135, O-72_R-275, O-73_R-279, O-40_R-83, O-41_R-87]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/active-power
     blocks: [active-power]
@@ -138,15 +146,17 @@ includes:
     addressing: name_template
     instance_bindings:
       active-power-object-1: [O-20_R-49, O-52_R-97, O-20_R-145, O-84_R-193, O-116_R-242, O-84_R-290]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/fault-status
     blocks: [fault-status]
     instances: "1..18"
     addressing: name_template
     instance_bindings:
-      fault-status-object-1: [O-24_R-21, O-26_R-53, O-56_R-69, O-57_R-70, O-58_R-71, O-25_R-22, O-88_R-165,
-            O-89_R-166, O-90_R-167, O-121_R-214, O-120_R-213, O-122_R-215, O-24_R-117, O-25_R-118,
-            O-26_R-119, O-88_R-261, O-89_R-262, O-90_R-263]
+      fault-status-object-1: [O-24_R-21, O-26_R-53, {first: O-56_R-69, count: 3, stride: [1, 1]}, O-25_R-22, {
+            first: O-88_R-165, count: 3, stride: [1, 1]}, O-121_R-214, O-120_R-213, O-122_R-215, {first:
+              O-24_R-117, count: 3, stride: [1, 1]}, {first: O-88_R-261, count: 3, stride: [1, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dimmer-actuator
     alias: mdt/diagnostic-text
     blocks: [diagnostic-text]
@@ -154,3 +164,4 @@ includes:
     addressing: name_template
     instance_bindings:
       diagnostic-text-object-1: [O-28_R-54, O-60_R-102, O-124_R-246, O-92_R-198, O-28_R-150, O-92_R-294]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

@@ -37,16 +37,18 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: {first: CH-1, count: 24, stride: [1], repeat: 3}
-      object-1: [O-5_R-60, O-5_R-69, O-5_R-78, O-17_R-80, O-17_R-89, O-17_R-98, O-29_R-100, O-29_R-109,
-            O-29_R-118, O-41_R-120, O-41_R-129, O-41_R-138, O-53_R-140, O-53_R-149, O-53_R-158, O-65_R-160,
-            O-65_R-169, O-65_R-178, O-77_R-180, O-77_R-189, O-77_R-198, O-89_R-200, O-89_R-209, O-89_R-218,
-            O-101_R-220, O-101_R-229, O-101_R-238, O-113_R-240, O-113_R-249, O-113_R-258, O-125_R-260,
-            O-125_R-269, O-125_R-278, O-137_R-280, O-137_R-289, O-137_R-298, O-149_R-300, O-149_R-309,
-            O-149_R-318, O-161_R-320, O-161_R-329, O-161_R-338, O-173_R-340, O-173_R-349, O-173_R-358,
-            O-185_R-360, O-185_R-369, O-185_R-378, O-197_R-380, O-197_R-389, O-197_R-398, O-209_R-400,
-            O-209_R-409, O-209_R-418, O-221_R-420, O-221_R-429, O-221_R-438, O-233_R-449, O-233_R-458,
-            O-233_R-467, O-245_R-469, O-245_R-478, O-245_R-487, O-257_R-489, O-257_R-498, O-257_R-507,
-            O-269_R-509, O-269_R-518, O-269_R-527, O-281_R-529, O-281_R-538, O-281_R-547]
+      object-1: [{first: O-5_R-60, count: 3, stride: [0, 9]}, {first: O-17_R-80, count: 3, stride: [0, 9]}, {
+            first: O-29_R-100, count: 3, stride: [0, 9]}, {first: O-41_R-120, count: 3, stride: [0, 9]}, {
+              first: O-53_R-140, count: 3, stride: [0, 9]}, {first: O-65_R-160, count: 3, stride: [0, 9]}, {
+              first: O-77_R-180, count: 3, stride: [0, 9]}, {first: O-89_R-200, count: 3, stride: [0, 9]}, {
+              first: O-101_R-220, count: 3, stride: [0, 9]}, {first: O-113_R-240, count: 3, stride: [0, 9]}, {
+            first: O-125_R-260, count: 3, stride: [0, 9]}, {first: O-137_R-280, count: 3, stride: [0, 9]}, {
+              first: O-149_R-300, count: 3, stride: [0, 9]}, {first: O-161_R-320, count: 3, stride: [0, 9]}, {
+            first: O-173_R-340, count: 3, stride: [0, 9]}, {first: O-185_R-360, count: 3, stride: [0, 9]}, {
+              first: O-197_R-380, count: 3, stride: [0, 9]}, {first: O-209_R-400, count: 3, stride: [0, 9]}, {
+            first: O-221_R-420, count: 3, stride: [0, 9]}, {first: O-233_R-449, count: 3, stride: [0, 9]}, {
+              first: O-245_R-469, count: 3, stride: [0, 9]}, {first: O-257_R-489, count: 3, stride: [0, 9]}, {
+            first: O-269_R-509, count: 3, stride: [0, 9]}, {first: O-281_R-529, count: 3, stride: [0, 9]}]
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
@@ -68,6 +70,7 @@ includes:
             O-247_R-476, O-247_R-484, O-247_R-485, O-259_R-495, O-259_R-496, O-259_R-504, O-259_R-505,
             O-271_R-515, O-271_R-516, O-271_R-524, O-271_R-525, O-283_R-535, O-283_R-536, O-283_R-544,
             O-283_R-545]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/staircase-timer
     blocks: [staircase-timer]
@@ -77,8 +80,4 @@ includes:
       channel: {first: CH-1, count: 24, stride: [1]}
       object-1:
         - {first: O-2_R-68, count: 19, stride: [12, 20]}
-        - O-230_R-457
-        - O-242_R-477
-        - O-254_R-497
-        - O-266_R-517
-        - O-278_R-537
+        - {first: O-230_R-457, count: 5, stride: [12, 20]}

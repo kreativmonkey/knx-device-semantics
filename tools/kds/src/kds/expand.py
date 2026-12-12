@@ -406,4 +406,33 @@ def expand_entry(
         Finding("R16", "warning", file, path, f"{context}: {message}")
         for message in resolver.warnings
       )
+  if entry.profiles.adjustments:
+    file = entry.dir / "profiles.yaml"
+    positions = {profile.id: index for index, profile in enumerate(result.profiles)}
+    omitted: set[int] = set()
+    for row, adjustment in enumerate(entry.profiles.adjustments):
+      if adjustment.versions is not None and version not in adjustment.versions:
+        continue
+      for ref in adjustment.profiles:
+        position = positions.get(ref)
+        if position is None:
+          result.findings.append(
+            Finding(
+              "R07",
+              "error",
+              file,
+              f"adjustments[{row}].profiles",
+              f"Unknown profile {ref} in version {version}",
+            )
+          )
+        elif adjustment.omit is not None:
+          omitted.add(position)
+        else:
+          profile = result.profiles[position]
+          result.profiles[position] = profile.model_copy(
+            update={"prerequisites": profile.prerequisites + adjustment.prerequisites}
+          )
+    for position in sorted(omitted, reverse=True):
+      del result.profiles[position]
+      del result.profile_origins[position]
   return result

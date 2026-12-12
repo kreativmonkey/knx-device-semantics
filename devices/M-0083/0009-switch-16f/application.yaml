@@ -31,6 +31,7 @@ includes:
       object-2:
         - O-7_R-18
         - {first: MD-1_M-1_MI-1_O-2-7_R-3, count: 15, stride: [0, 3, 0, 0, 0, 0]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/staircase-timer
     blocks: [staircase-timer]
@@ -55,16 +56,9 @@ includes:
       object-1:
         - O-1_R-38
         - O-2_R-39
-        - O-13_R-86
-        - O-25_R-134
-        - O-37_R-182
-        - O-49_R-230
-        - O-61_R-278
+        - {first: O-13_R-86, count: 5, stride: [12, 48]}
         - O-62_R-279
-        - O-14_R-87
-        - O-26_R-135
-        - O-38_R-183
-        - O-50_R-231
+        - {first: O-14_R-87, count: 4, stride: [12, 48]}
         - O-73_R-326
         - O-74_R-329
         - O-85_R-374
@@ -86,6 +80,7 @@ includes:
         - O-181_R-758
         - O-182_R-759
         - {slots: {first: MD-2_M-2_MI-1, count: 15, stride: [0, 3, 0]}, refs: [O-2-1_R-1, O-2-2_R-2]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -93,67 +88,27 @@ includes:
     addressing: name_template
     instance_bindings:
       channel:
-        - CH-1
-        - CH-2
-        - CH-3
-        - CH-7
-        - CH-7
-        - CH-7
-        - CH-9
-        - CH-9
-        - CH-9
-        - CH-10
-        - CH-10
-        - CH-10
-        - CH-5
-        - CH-5
-        - CH-5
+        - {first: CH-1, count: 3, stride: [1]}
+        - {first: CH-7, count: 3, stride: [0]}
+        - {first: CH-9, count: 3, stride: [0]}
+        - {first: CH-10, count: 3, stride: [0]}
+        - {first: CH-5, count: 3, stride: [0]}
         - {first: CH-11, count: 18, stride: [1], repeat: 3, skip: [1, 4, 6, 9, 10, 14, 16]}
-        - MD-1_M-1_MI-1_CH-4
-        - MD-2_M-2_MI-1_CH-5
-        - MD-3_M-3_MI-1_CH-6
-        - MD-1_M-4_MI-1_CH-4
-        - MD-2_M-5_MI-1_CH-5
-        - MD-3_M-6_MI-1_CH-6
-        - MD-1_M-7_MI-1_CH-4
-        - MD-2_M-8_MI-1_CH-5
-        - MD-3_M-9_MI-1_CH-6
-        - MD-1_M-10_MI-1_CH-4
-        - MD-2_M-11_MI-1_CH-5
-        - MD-3_M-12_MI-1_CH-6
-        - MD-1_M-13_MI-1_CH-4
-        - MD-2_M-14_MI-1_CH-5
-        - MD-3_M-15_MI-1_CH-6
-        - MD-1_M-16_MI-1_CH-4
-        - MD-2_M-17_MI-1_CH-5
-        - MD-3_M-18_MI-1_CH-6
-        - MD-1_M-19_MI-1_CH-4
-        - MD-2_M-20_MI-1_CH-5
-        - MD-3_M-21_MI-1_CH-6
-        - MD-1_M-22_MI-1_CH-4
-        - MD-2_M-23_MI-1_CH-5
-        - MD-3_M-24_MI-1_CH-6
-        - MD-1_M-25_MI-1_CH-4
-        - MD-2_M-26_MI-1_CH-5
-        - MD-3_M-27_MI-1_CH-6
-        - MD-1_M-28_MI-1_CH-4
-        - MD-2_M-29_MI-1_CH-5
-        - MD-3_M-30_MI-1_CH-6
-        - MD-1_M-31_MI-1_CH-4
-        - MD-2_M-32_MI-1_CH-5
-        - MD-3_M-33_MI-1_CH-6
-        - MD-1_M-34_MI-1_CH-4
-        - MD-2_M-35_MI-1_CH-5
-        - MD-3_M-36_MI-1_CH-6
-        - MD-1_M-37_MI-1_CH-4
-        - MD-2_M-38_MI-1_CH-5
-        - MD-3_M-39_MI-1_CH-6
-        - MD-1_M-40_MI-1_CH-4
-        - MD-2_M-41_MI-1_CH-5
-        - MD-3_M-42_MI-1_CH-6
-        - MD-1_M-43_MI-1_CH-4
-        - MD-2_M-44_MI-1_CH-5
-        - MD-3_M-45_MI-1_CH-6
+        - {first: MD-1_M-1_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-4_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-7_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-10_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-13_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-16_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-19_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-22_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-25_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-28_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-31_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-34_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-37_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-40_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
+        - {first: MD-1_M-43_MI-1_CH-4, count: 3, stride: [1, 1, 0, 1]}
       object-1: [O-4_R-17, O-4_R-40, O-4_R-50, O-16_R-65, O-16_R-88, O-16_R-98, O-28_R-136, O-28_R-113,
             O-28_R-146, O-40_R-194, O-40_R-161, O-40_R-184, O-52_R-232, O-52_R-209, O-52_R-242, O-64_R-257,
             O-64_R-280, O-64_R-290, O-76_R-305, O-76_R-327, O-76_R-338, O-88_R-353, O-88_R-376, O-88_R-386,
@@ -176,6 +131,7 @@ includes:
             MD-3_M-39_MI-1_O-2-4_R-2, MD-1_M-40_MI-1_O-2-4_R-2, MD-2_M-41_MI-1_O-2-4_R-3,
             MD-3_M-42_MI-1_O-2-4_R-2, MD-1_M-43_MI-1_O-2-4_R-2, MD-2_M-44_MI-1_O-2-4_R-3,
             MD-3_M-45_MI-1_O-2-4_R-2]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
@@ -190,13 +146,9 @@ includes:
         - CH-5
         - CH-11
         - CH-13
-        - CH-14
-        - CH-16
-        - CH-18
+        - {first: CH-14, count: 3, stride: [2]}
         - CH-19
-        - CH-22
-        - CH-23
-        - CH-24
+        - {first: CH-22, count: 3, stride: [1]}
         - CH-26
         - CH-28
         - CH-2
@@ -205,15 +157,9 @@ includes:
         - CH-1
         - CH-7
         - CH-7
-        - CH-9
-        - CH-9
-        - CH-9
-        - CH-10
-        - CH-10
-        - CH-10
-        - CH-5
-        - CH-5
-        - CH-5
+        - {first: CH-9, count: 3, stride: [0]}
+        - {first: CH-10, count: 3, stride: [0]}
+        - {first: CH-5, count: 3, stride: [0]}
         - {first: CH-11, count: 18, stride: [1], repeat: 3, skip: [1, 4, 6, 9, 10, 14, 16]}
         - MD-1_M-1_MI-1_CH-4
         - MD-1_M-1_MI-1_CH-4
@@ -385,6 +331,7 @@ includes:
         - MD-1_M-43_MI-1_O-2-6_R-12
         - MD-2_M-44_MI-1_O-2-6_R-12
         - MD-2_M-44_MI-1_O-2-6_R-13
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/relay-2
     blocks: [relay-2]

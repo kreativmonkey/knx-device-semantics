@@ -95,6 +95,7 @@ includes:
         - P-181_R-191
         - {first: P-234_R-247, count: 12, stride: [48, 51]}
       preset-dimming-2-precondition-1: P-175_R-184
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/dali-line-1-group-features
     blocks: [rgb-command-2, rgbw-command-2, colour-temperature-command]
@@ -130,6 +131,7 @@ includes:
         - O-86_R-130
         - O-114_R-187
         - {first: O-142_R-247, count: 13, stride: [28, 57]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/lock
     blocks: [lock]
@@ -137,13 +139,15 @@ includes:
     addressing: name_template
     instance_bindings:
       lock-channel: {first: CH-1, count: 16, stride: [1], repeat: 3}
-      lock-object-1: [O-43_R-23, O-43_R-77, O-43_R-80, O-71_R-2, O-71_R-106, O-71_R-108, O-99_R-161,
-            O-99_R-163, O-99_R-165, O-127_R-221, O-127_R-223, O-127_R-225, O-155_R-278, O-155_R-280,
-            O-155_R-282, O-183_R-335, O-183_R-337, O-183_R-339, O-211_R-392, O-211_R-394, O-211_R-396,
-            O-239_R-449, O-239_R-451, O-239_R-453, O-267_R-506, O-267_R-508, O-267_R-510, O-295_R-563,
-            O-295_R-565, O-295_R-567, O-323_R-620, O-323_R-622, O-323_R-624, O-351_R-677, O-351_R-679,
-            O-351_R-681, O-379_R-734, O-379_R-736, O-379_R-738, O-407_R-791, O-407_R-793, O-407_R-795,
-            O-435_R-848, O-435_R-850, O-435_R-852, O-463_R-905, O-463_R-907, O-463_R-909]
+      lock-object-1: [O-43_R-23, O-43_R-77, O-43_R-80, O-71_R-2, O-71_R-106, O-71_R-108, {first: O-99_R-161,
+              count: 3, stride: [0, 2]}, {first: O-127_R-221, count: 3, stride: [0, 2]}, {first: O-155_R-278,
+            count: 3, stride: [0, 2]}, {first: O-183_R-335, count: 3, stride: [0, 2]}, {first: O-211_R-392,
+              count: 3, stride: [0, 2]}, {first: O-239_R-449, count: 3, stride: [0, 2]}, {first: O-267_R-506,
+            count: 3, stride: [0, 2]}, {first: O-295_R-563, count: 3, stride: [0, 2]}, {first: O-323_R-620,
+              count: 3, stride: [0, 2]}, {first: O-351_R-677, count: 3, stride: [0, 2]}, {first: O-379_R-734,
+            count: 3, stride: [0, 2]}, {first: O-407_R-791, count: 3, stride: [0, 2]}, {first: O-435_R-848,
+              count: 3, stride: [0, 2]}, {first: O-463_R-905, count: 3, stride: [0, 2]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/fault-status
     blocks: [fault-status]
@@ -153,9 +157,7 @@ includes:
       fault-status-channel:
         - CH-1
         - CH-1
-        - CH-0
-        - CH-0
-        - CH-0
+        - {first: CH-0, count: 3, stride: [0]}
         - {first: CH-0, count: 17, stride: [1], repeat: 2, skip: [1]}
         - {first: CH-0, count: 61, stride: [0]}
       fault-status-object-1:
@@ -197,6 +199,7 @@ includes:
         - O-466_R-921
         - O-468_R-923
         - {first: O-490_R-962, count: 61, stride: [1, 1]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/lamp-failure
     blocks: [fault-status]
@@ -205,6 +208,7 @@ includes:
     instance_bindings:
       fault-status-channel: CH-0
       fault-status-object-1: [O-14_R-35, O-16_R-36, O-11_R-49]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/hue-command
     blocks: [hue-command]
@@ -219,6 +223,7 @@ includes:
         - O-3_R-32
         - O-78_R-155
         - {first: O-106_R-215, count: 14, stride: [28, 57]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/saturation-command
     blocks: [saturation-command]
@@ -231,6 +236,7 @@ includes:
         - O-4_R-46
         - O-79_R-156
         - {first: O-107_R-216, count: 14, stride: [28, 57]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/hue-status
     blocks: [hue-command]
@@ -242,6 +248,7 @@ includes:
         - O-59_R-90
         - O-87_R-159
         - {first: O-115_R-219, count: 14, stride: [28, 57]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/saturation-status
     blocks: [saturation-command]
@@ -253,6 +260,7 @@ includes:
         - O-60_R-91
         - O-88_R-160
         - {first: O-116_R-220, count: 14, stride: [28, 57]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/scenes
     blocks: [scenes]

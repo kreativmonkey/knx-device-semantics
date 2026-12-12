@@ -7,7 +7,7 @@ versions:
 compatible_build_hashes:
   "44":
     "494C":
-      fingerprint_sha256: "8be5f07fc223666d2bd8dd34b87b98a308c5c73729cb88936870db1b53ed120a"
+      fingerprint_sha256: "aa271bee6309e6df55ab7afb85a4d5f74549aed76b1cbd89413974001eae8fc5"
       activation_sha256: "83f95b9b9e556e7346aaa4dde97e174334508a101d34cdd75406d9e83a877fc5"
 derived_activation: true
 family: presence-detector
@@ -81,8 +81,8 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      channel: &id001 [CH-1, CH-2, CH-3]
-      object: &id002 [O-0_R-69, O-15_R-87, O-30_R-105]
+      channel: &id001 {first: CH-1, count: 3, stride: [1]}
+      object: &id002 {first: O-0_R-69, count: 3, stride: [15, 18]}
       mode-1: P-15_R-3
     verification: documentation
     source: https://www.mdt.de/download/MDT_TM_SCN_03_Presence_Detector_3_4_fold_MR16.pdf
@@ -96,6 +96,7 @@ includes:
       object: *id002
       mode-1: P-15_R-3
       mode-2: [P-50_R-461, P-386_R-733, P-459_R-989]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/light-level
     blocks: [light-level]
@@ -103,16 +104,18 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: *id001
-      object: [O-0_R-71, O-15_R-89, O-30_R-107]
+      object: {first: O-0_R-71, count: 3, stride: [15, 18]}
   - module: mdt/presence-detector
     alias: mdt/switch
     blocks: [switch]
     instances: "1..9"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-1, CH-1, CH-2, CH-2, CH-2, CH-3, CH-3, CH-3]
+      channel: [{first: CH-1, count: 3, stride: [0]}, {first: CH-2, count: 3, stride: [0]}, {first: CH-3,
+              count: 3, stride: [0]}]
       object: [O-0_R-176, O-1_R-70, O-2_R-74, O-15_R-177, O-16_R-88, O-17_R-92, O-30_R-178, O-31_R-106,
             O-32_R-110]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/switch-status
     blocks: [switch-status]
@@ -120,7 +123,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: *id001
-      object: [O-6_R-60, O-21_R-78, O-36_R-96]
+      object: {first: O-6_R-60, count: 3, stride: [15, 18]}
   - module: mdt/presence-detector
     alias: mdt/scene-trigger-2
     blocks: [scene-trigger-2]
@@ -128,15 +131,16 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: *id001
-      object: [O-0_R-73, O-15_R-91, O-30_R-109]
+      object: {first: O-0_R-73, count: 3, stride: [15, 18]}
   - module: mdt/presence-detector
     alias: mdt/external-motion-2
     blocks: [external-motion-2]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      channel: &id003 [CH-1, CH-2, CH-3, CH-4]
-      object: [O-5_R-59, O-20_R-77, O-35_R-95, O-65_R-113]
+      channel: &id003 {first: CH-1, count: 4, stride: [1]}
+      object: [{first: O-5_R-59, count: 3, stride: [15, 18]}, O-65_R-113]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -148,6 +152,7 @@ includes:
         - CH-5
       object: [O-7_R-61, O-8_R-67, O-9_R-68, O-22_R-79, O-23_R-85, O-24_R-86, O-37_R-97, O-38_R-103,
             O-39_R-104, O-67_R-115, O-68_R-121, O-69_R-122, O-83_R-130]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/forced-switch-2
     blocks: [forced-switch-2]
@@ -155,7 +160,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: *id003
-      object: [O-8_R-66, O-23_R-84, O-38_R-102, O-68_R-120]
+      object: [{first: O-8_R-66, count: 3, stride: [15, 18]}, O-68_R-120]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/detection-alarm-2
     blocks: [detection-alarm-2]
@@ -164,6 +170,7 @@ includes:
     instance_bindings:
       channel: CH-5
       object: [O-75_R-129, O-76_R-132, O-75_R-179]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/day-night-state-2
     blocks: [day-night-state-2]
@@ -171,3 +178,4 @@ includes:
     addressing: name_template
     instance_bindings:
       object: [O-90_R-3, O-90_R-4]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

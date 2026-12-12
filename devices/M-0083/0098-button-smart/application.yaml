@@ -13,6 +13,7 @@ includes:
       channel: CH-3
       object-1: [O-42_R-97, O-42_R-101, O-45_R-105, O-45_R-109, O-48_R-113, O-48_R-117, O-51_R-121,
             O-51_R-125]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
@@ -22,6 +23,7 @@ includes:
       channel: CH-3
       object-1: [O-42_R-98, O-42_R-102, O-45_R-106, O-45_R-110, O-48_R-114, O-48_R-118, O-51_R-122,
             O-51_R-126]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key
     blocks: [switch-key]
@@ -31,6 +33,7 @@ includes:
       channel: CH-3
       object-1: [O-42_R-96, O-42_R-100, O-45_R-104, O-45_R-108, O-48_R-112, O-48_R-116, O-51_R-120,
             O-51_R-124]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/indoor-climate-sensor
     blocks: [indoor-climate-sensor]
@@ -56,12 +59,13 @@ includes:
     instance_bindings:
       object-1: O-2-0_R-1
       preset-set-1: &id003 [P-8_R-291, P-8_R-291, P-2_R-292, P-2_R-292]
-      slot: &id004 [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1]
+      slot: &id004 {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}
     local_parameter_bindings:
       mode-1: P-2_R-2
       mode-2: P-4_R-4
       preset-set-2: P-2_R-2
       preset-set-3: P-4_R-4
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-3
     blocks: [switch-key-3]
@@ -69,20 +73,21 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1:
-        - {slots: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1], refs: [O-2-0_R-4,
-                O-2-0_R-113, O-2-0_R-114, O-2-0_R-115, O-2-2_R-127, O-2-2_R-2, O-2-2_R-6, O-2-4_R-3,
-                O-2-4_R-7, O-2-2_R-38, O-2-0_R-48, O-2-0_R-58, O-2-1_R-68, O-2-3_R-88, O-2-2_R-18,
-                O-2-2_R-78, O-2-4_R-28]}
+        - {slots: {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}, refs: [O-2-0_R-4, O-2-0_R-113,
+                O-2-0_R-114, O-2-0_R-115, O-2-2_R-127, O-2-2_R-2, O-2-2_R-6, O-2-4_R-3, O-2-4_R-7,
+                O-2-2_R-38, O-2-0_R-48, O-2-0_R-58, O-2-1_R-68, O-2-3_R-88, O-2-2_R-18, O-2-2_R-78,
+                O-2-4_R-28]}
         - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-0_R-1, O-2-2_R-2, O-2-0_R-63, O-2-2_R-75,
                 O-2-0_R-64, O-2-2_R-76, O-2-4_R-3, O-2-2_R-34, O-2-2_R-14, O-2-4_R-24]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-4
     blocks: [switch-key-4]
     instances: "1..12"
     addressing: name_template
     instance_bindings:
-      object-1: {slots: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1], refs: [O-2-2_R-150,
-              O-2-3_R-128, O-2-1_R-169]}
+      object-1: {slots: {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}, refs: [O-2-2_R-150, O-2-3_R-128,
+          O-2-1_R-169]}
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode
     blocks: [switch-key-mode]
@@ -190,6 +195,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       preset-set-2: P-2_R-2
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/blind-key-2-preset-1
     blocks: [blind-key-2-preset]
@@ -203,6 +209,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       preset-set-2: P-2_R-2
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/blind-key-2
     blocks: [blind-key-2]
@@ -229,6 +236,7 @@ includes:
     local_parameter_bindings:
       preset-set-2: P-2_R-2
       preset-set-3: P-4_R-4
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-2-preset-1
     blocks: [scene-sender-2-preset]
@@ -242,6 +250,7 @@ includes:
     local_parameter_bindings:
       preset-set-2: P-2_R-2
       preset-set-3: P-95_R-401
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-2
     blocks: [scene-sender-2]
@@ -249,11 +258,12 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1:
-        - {slots: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1], refs: [O-2-2_R-140,
-                O-2-0_R-103, O-2-0_R-120, O-2-2_R-132, O-2-2_R-42, O-2-0_R-52, O-2-0_R-62, O-2-1_R-72,
-                O-2-3_R-92, O-2-2_R-22, O-2-2_R-82, O-2-4_R-32]}
+        - {slots: {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}, refs: [O-2-2_R-140, O-2-0_R-103,
+                O-2-0_R-120, O-2-2_R-132, O-2-2_R-42, O-2-0_R-52, O-2-0_R-62, O-2-1_R-72, O-2-3_R-92,
+                O-2-2_R-22, O-2-2_R-82, O-2-4_R-32]}
         - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-0_R-8, O-2-0_R-49, O-2-0_R-69, O-2-2_R-81,
                 O-2-2_R-38, O-2-2_R-18, O-2-4_R-28]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-mode-slots-1
     blocks: [scene-sender-mode]
@@ -289,6 +299,7 @@ includes:
       preset-set-2: P-2_R-2
       preset-set-3: P-19_R-38
       preset-set-4: P-20_R-40
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-mode-2
     blocks: [preset-value-sender-mode-2]
@@ -377,16 +388,16 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1:
-        - {slots: [MD-2_M-3_MI-1, MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1], refs: [O-2-0_R-99,
-                O-2-0_R-101, O-2-0_R-104, O-2-0_R-106, O-2-0_R-108, O-2-0_R-118, O-2-2_R-130, O-2-0_R-119,
-                O-2-2_R-131, O-2-0_R-121, O-2-2_R-133, O-2-0_R-122, O-2-2_R-134, O-2-0_R-123, O-2-2_R-135,
-                O-2-2_R-40, O-2-2_R-41, O-2-2_R-43, O-2-2_R-44, O-2-2_R-45, O-2-0_R-110, O-2-0_R-50,
-                O-2-0_R-51, O-2-0_R-53, O-2-0_R-54, O-2-0_R-55, O-2-0_R-60, O-2-1_R-70, O-2-3_R-90,
-                O-2-0_R-61, O-2-1_R-71, O-2-3_R-91, O-2-0_R-63, O-2-1_R-73, O-2-3_R-93, O-2-0_R-64,
-                O-2-1_R-74, O-2-3_R-94, O-2-0_R-65, O-2-1_R-75, O-2-3_R-95, O-2-0_R-124, O-2-2_R-136,
-                O-2-2_R-20, O-2-2_R-21, O-2-2_R-23, O-2-2_R-24, O-2-2_R-25, O-2-2_R-46, O-2-0_R-56,
-                O-2-2_R-80, O-2-2_R-81, O-2-2_R-83, O-2-0_R-66, O-2-1_R-76, O-2-3_R-96, O-2-4_R-30,
-                O-2-4_R-31, O-2-4_R-33, O-2-4_R-34, O-2-4_R-35, O-2-2_R-26, O-2-4_R-36]}
+        - {slots: {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}, refs: [O-2-0_R-99, O-2-0_R-101,
+                O-2-0_R-104, O-2-0_R-106, O-2-0_R-108, O-2-0_R-118, O-2-2_R-130, O-2-0_R-119, O-2-2_R-131,
+                O-2-0_R-121, O-2-2_R-133, O-2-0_R-122, O-2-2_R-134, O-2-0_R-123, O-2-2_R-135, O-2-2_R-40,
+                O-2-2_R-41, O-2-2_R-43, O-2-2_R-44, O-2-2_R-45, O-2-0_R-110, O-2-0_R-50, O-2-0_R-51,
+                O-2-0_R-53, O-2-0_R-54, O-2-0_R-55, O-2-0_R-60, O-2-1_R-70, O-2-3_R-90, O-2-0_R-61,
+                O-2-1_R-71, O-2-3_R-91, O-2-0_R-63, O-2-1_R-73, O-2-3_R-93, O-2-0_R-64, O-2-1_R-74,
+                O-2-3_R-94, O-2-0_R-65, O-2-1_R-75, O-2-3_R-95, O-2-0_R-124, O-2-2_R-136, O-2-2_R-20,
+                O-2-2_R-21, O-2-2_R-23, O-2-2_R-24, O-2-2_R-25, O-2-2_R-46, O-2-0_R-56, O-2-2_R-80,
+                O-2-2_R-81, O-2-2_R-83, O-2-0_R-66, O-2-1_R-76, O-2-3_R-96, O-2-4_R-30, O-2-4_R-31,
+                O-2-4_R-33, O-2-4_R-34, O-2-4_R-35, O-2-2_R-26, O-2-4_R-36]}
         - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-0_R-6, O-2-0_R-7, O-2-0_R-9, O-2-0_R-10,
                 O-2-0_R-11, O-2-0_R-45, O-2-0_R-47, O-2-0_R-50, O-2-0_R-52, O-2-0_R-54, O-2-0_R-59,
                 O-2-0_R-61, O-2-0_R-67, O-2-2_R-79, O-2-0_R-68, O-2-2_R-80, O-2-0_R-70, O-2-2_R-82,
@@ -394,6 +405,7 @@ includes:
                 O-2-2_R-40, O-2-2_R-41, O-2-0_R-12, O-2-0_R-56, O-2-0_R-73, O-2-2_R-85, O-2-2_R-16,
                 O-2-2_R-17, O-2-2_R-19, O-2-2_R-20, O-2-2_R-21, O-2-2_R-42, O-2-4_R-26, O-2-4_R-27,
                 O-2-4_R-29, O-2-4_R-30, O-2-4_R-31, O-2-2_R-22, O-2-4_R-32]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-mode-11
     blocks: [preset-value-sender-mode-11]
@@ -764,6 +776,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-2_R-88, O-2-0_R-94]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/day-night-state
     blocks: [day-night-state]
@@ -771,6 +784,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-72_R-10, O-72_R-11]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -800,8 +814,9 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-2
-      object-1: [O-52_R-67, O-52_R-68, O-53_R-71, O-53_R-72, O-54_R-75, O-54_R-76, O-55_R-79, O-55_R-80,
-            O-52_R-69, O-53_R-73, O-54_R-77, O-55_R-81]
+      object-1: [O-52_R-67, O-52_R-68, O-53_R-71, O-53_R-72, O-54_R-75, O-54_R-76, O-55_R-79, O-55_R-80, {
+              first: O-52_R-69, count: 4, stride: [1, 4]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/status-indicator-2
     blocks: [status-indicator-2]
@@ -809,7 +824,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-2
-      object-1: [O-56_R-70, O-57_R-74, O-58_R-78, O-59_R-82]
+      object-1: {first: O-56_R-70, count: 4, stride: [1, 4]}
   - module: mdt/wired-push-button
     alias: mdt/display-presence
     blocks: [display-presence]
@@ -823,14 +838,14 @@ includes:
     instances: "1..3"
     addressing: name_template
     instance_bindings:
-      object-1: [O-65_R-15, O-66_R-16, O-67_R-17]
+      object-1: {first: O-65_R-15, count: 3, stride: [1, 1]}
   - module: mdt/wired-push-button
     alias: mdt/display-alarm
     blocks: [display-alarm]
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      object-1: [O-61_R-51, O-62_R-52, O-63_R-53, O-64_R-54]
+      object-1: {first: O-61_R-51, count: 4, stride: [1, 1]}
   - module: mdt/wired-push-button
     alias: mdt/function-lock-2
     blocks: [function-lock-2]
@@ -839,6 +854,7 @@ includes:
     instance_bindings:
       object-1: [MD-2_M-3_MI-1_O-2-9_R-200, MD-2_M-4_MI-1_O-2-9_R-200, MD-1_M-1_MI-1_O-2-9_R-123,
             MD-2_M-5_MI-1_O-2-9_R-200, MD-2_M-6_MI-1_O-2-9_R-200, MD-1_M-2_MI-1_O-2-9_R-123]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
 family: wired-push-button
 derived_activation: true
 coverage:

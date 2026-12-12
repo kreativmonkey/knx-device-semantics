@@ -126,6 +126,7 @@ includes:
       switch-key-9-object-1: [O-1_R-11013, O-6_R-11041]
       switch-key-channel: CH-0
       switch-key-object-1: [O-0_R-11001, O-5_R-11029]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-wall-indicator
     blocks: [rf-wall-indicator-status-indicator]
@@ -135,6 +136,7 @@ includes:
       rf-wall-indicator-status-indicator-channel: CH-0
       rf-wall-indicator-status-indicator-object-1: [O-16_R-3, O-17_R-4]
       rf-wall-indicator-status-set-1: [P-56_R-245, P-55_R-244]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-wall-orientation
     blocks: [status-indicator, status-indicator-2]
@@ -161,6 +163,7 @@ includes:
       rf-button-relay-staircase-set-2: &id003 [P-410_R-1353, P-409_R-1355]
       rf-button-relay-switch-set-1: P-406_R-1347
       rf-button-relay-switch-set-2: *id003
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-button-shading
     blocks: [blind-output, blind-output-2, blind-output-3, blind-output-4, blind-output-5, blind-output-6,
@@ -206,10 +209,11 @@ includes:
     addressing: name_template
     instance_bindings:
       function-lock-channel: CH-0
-      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023,
-            O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-47_R-363, O-47_R-364,
-            O-42_R-365, O-42_R-366, O-43_R-367, O-43_R-368, O-30_R-370, O-30_R-377, O-40_R-380, O-40_R-388,
-            O-19_R-26]
+      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, {first: O-4_R-11021, count: 3, stride: [
+              0, 1]}, O-9_R-11046, O-9_R-11047, {first: O-9_R-11049, count: 3, stride: [0, 1]}, O-47_R-363,
+            O-47_R-364, O-42_R-365, O-42_R-366, O-43_R-367, O-43_R-368, O-30_R-370, O-30_R-377, O-40_R-380,
+            O-40_R-388, O-19_R-26]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-forced-switching-output-channel
     blocks: [forced-switching]
@@ -217,7 +221,8 @@ includes:
     addressing: name_template
     instance_bindings:
       forced-switching-channel: CH-0
-      forced-switching-object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19]
+      forced-switching-object-1: [{first: O-0_R-14, count: 3, stride: [0, 1]}, {first: O-5_R-17, count: 3,
+              stride: [0, 1]}]
   - module: mdt/rf-devices
     alias: mdt/rf-devices-staircase-channel
     blocks: [staircase-timer]
@@ -226,6 +231,7 @@ includes:
     instance_bindings:
       staircase-timer-channel: CH-0
       staircase-timer-object-1: *id004
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-recall-scene-channel
     blocks: [actuator-scene]
@@ -234,6 +240,7 @@ includes:
     instance_bindings:
       actuator-scene-channel: CH-0
       actuator-scene-object-1: [O-31_R-355, O-31_R-356, O-31_R-374, O-41_R-381]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-1-channel
     blocks: [status-indicator-10]
@@ -258,3 +265,4 @@ includes:
     instance_bindings:
       blind-position-channel: CH-0
       blind-position-object-1: [O-33_R-35, O-34_R-36, O-33_R-42]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
