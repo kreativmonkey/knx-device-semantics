@@ -272,6 +272,23 @@ def activation_proven(
       if definite or when is True:
         return definite
 
+  if when is True and required:
+    # A finite selector left open by a prerequisite can gate many repeated
+    # branches. Check its allowed values once instead of branching at every use.
+    selectors = {
+      ref
+      for ref in activation_parameters(condition)
+      if ref in fp.param_by_id and fp.param_by_id[ref].parameter not in settings
+    }
+    if len(selectors) == 1:
+      record = fp.param_by_id[next(iter(selectors))]
+      if record.values is not None and 0 < len(record.values) <= 16:
+        return all(
+          activation_proven(condition, fp, values=settings | {record.parameter: value})
+          for value in record.values
+          if all(_condition(clause, value) for clause in required.get(record.parameter, []))
+        )
+
   def possible(initial: Activation) -> bool:
     pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
       (iter(((initial, False),)), ((when, True),), {})
@@ -386,7 +403,9 @@ def _settled_settings(
     target = pending.pop()
     if target in relevant or target not in by_target:
       continue
-    assignments = by_target[target]
+    assignments = [
+      item for item in by_target[target] if item.source is None or native(item.source) != target
+    ]
     relevant[target] = assignments
     for assignment in assignments:
       pending.extend(native(ref) for ref in activation_parameters(assignment.guard))
@@ -395,26 +414,38 @@ def _settled_settings(
   if not relevant:
     return values, prerequisites, set(), set()
 
-  # An assignment may run while other assignments are settling. Widen their
-  # targets before deciding whether a guard can ever run in this configuration.
-  broad_values = {key: value for key, value in values.items() if key not in relevant}
-  broad_required = {key: clauses for key, clauses in prerequisites.items() if key not in relevant}
-  applicable = {
-    key: running
-    for key, assignments in relevant.items()
-    if (
-      running := [
-        item
+  # Begin with the prescribed settings. A guard may become reachable after a
+  # write on its path, so widen the changed target and recheck excluded guards.
+  effective = values.copy()
+  required = prerequisites.copy()
+  applicable: dict[str, list[Assignment]] = defaultdict(list)
+  while True:
+    for key, assignments in relevant.items():
+      excluded: list[Assignment] = []
+      for item in assignments:
+        if activation_proven(False, fp, values=effective, prerequisites=required, when=item.guard):
+          excluded.append(item)
+        else:
+          applicable[key].append(item)
+      relevant[key] = excluded
+    changes = {
+      key
+      for key, assignments in applicable.items()
+      if (key in effective or key in required)
+      and any(
+        key not in effective
+        or (effective.get(native(item.source)) if item.source is not None else item.value)
+        != effective[key]
         for item in assignments
-        if not activation_proven(
-          False, fp, values=broad_values, prerequisites=broad_required, when=item.guard
-        )
-      ]
-    )
-  }
-  effective = {key: value for key, value in values.items() if key not in applicable}
-  required = {key: clauses for key, clauses in prerequisites.items() if key not in applicable}
-  unsettled = set(applicable)
+      )
+    }
+    if not changes:
+      break
+    for key in changes:
+      effective.pop(key, None)
+      required.pop(key, None)
+    relevant = {key: items for key, items in relevant.items() if items}
+  unsettled = set(applicable) - effective.keys()
   while unsettled:
     proven: dict[str, int] = {}
     for key in unsettled:
