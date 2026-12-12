@@ -1,0 +1,142 @@
+manufacturer: M-0083
+application_number: '0028'
+name: 8-output blind actuator
+variant: blind-8f
+versions:
+  - '38'
+family: blind-actuator
+derived_activation: true
+coverage:
+  "38":
+    movement: covered
+    slats: covered
+    position: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    weather-alarm: covered
+includes:
+  - module: mdt/blind-actuator
+    alias: mdt/blind
+    blocks: [blind]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-23_R-113, O-52_R-13, O-81_R-97, O-110_R-55, O-139_R-483, O-168_R-428, O-197_R-738,
+            O-226_R-866]
+      object-2: [O-24_R-114, O-53_R-14, O-82_R-128, O-111_R-99, O-140_R-484, O-169_R-611, O-198_R-739,
+            O-227_R-867]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-2
+    blocks: [blind-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-0_R-1
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position
+    blocks: [blind-position]
+    instances: "1..47"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-3_R-4, O-4_R-5, O-30_R-103, O-30_R-116, O-31_R-117, O-59_R-16, O-60_R-17, O-59_R-39,
+            O-59_R-53, O-60_R-54, O-59_R-81, O-88_R-132, O-89_R-133, O-88_R-237, O-88_R-275, O-89_R-277,
+            O-88_R-323, O-117_R-166, O-118_R-168, O-117_R-394, O-117_R-425, O-118_R-426, O-117_R-457,
+            O-146_R-486, O-147_R-487, O-146_R-522, O-146_R-553, O-147_R-554, O-146_R-585, O-175_R-613,
+            O-176_R-614, O-175_R-649, O-175_R-680, O-176_R-681, O-175_R-712, O-204_R-741, O-205_R-742,
+            O-204_R-777, O-204_R-808, O-205_R-809, O-204_R-840, O-233_R-869, O-234_R-870, O-233_R-905,
+            O-233_R-936, O-234_R-937, O-233_R-968]
+  - module: mdt/blind-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..60"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-26_R-108, O-26_R-123, O-55_R-147, O-55_R-148, O-55_R-154, O-55_R-155, O-84_R-220,
+            O-84_R-262, O-84_R-307, O-84_R-381, O-113_R-259, O-113_R-412, O-113_R-445, O-113_R-475,
+            O-142_R-506, O-142_R-540, O-142_R-573, O-142_R-603, O-171_R-633, O-171_R-667, O-171_R-700,
+            O-171_R-730, O-200_R-761, O-200_R-795, O-200_R-828, O-200_R-858, O-229_R-889, O-229_R-923,
+            O-229_R-956, O-229_R-986, O-26_R-1027, O-26_R-1028, O-55_R-1029, O-55_R-1030, O-55_R-1032,
+            O-55_R-1033, O-84_R-1034, O-84_R-1035, O-84_R-1036, O-84_R-1037, O-113_R-1038, O-113_R-1039,
+            O-113_R-1040, O-113_R-1041, O-142_R-1042, O-142_R-1043, O-142_R-1044, O-142_R-1045, O-171_R-1046,
+        O-171_R-1047, O-171_R-1048, O-171_R-1049, O-200_R-1050, O-200_R-1051, O-200_R-1052, O-200_R-1053,
+            O-229_R-1054, O-229_R-1055, O-229_R-1056, O-229_R-1057]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position-2
+    blocks: [blind-position-2]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-32_R-104, O-32_R-118, O-61_R-19, O-61_R-41, O-61_R-57, O-61_R-83, O-90_R-192, O-90_R-239,
+            O-90_R-279, O-90_R-325, O-119_R-171, O-119_R-396, O-119_R-459, O-148_R-489, O-148_R-524,
+            O-148_R-556, O-148_R-587, O-177_R-616, O-177_R-651, O-177_R-683, O-177_R-714, O-206_R-744,
+            O-206_R-779, O-206_R-811, O-206_R-842, O-235_R-872, O-235_R-907, O-235_R-939, O-235_R-970,
+            O-119_R-1026]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position-3
+    blocks: [blind-position-3]
+    instances: "1..15"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-33_R-119, O-62_R-20, O-62_R-60, O-91_R-193, O-91_R-280, O-120_R-173, O-120_R-429,
+            O-149_R-490, O-149_R-557, O-178_R-617, O-178_R-684, O-207_R-745, O-207_R-812, O-236_R-873,
+            O-236_R-940]
+  - module: mdt/blind-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..214"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-40_R-124, O-41_R-110, O-41_R-125, O-6_R-343, O-13_R-348, O-39_R-352, O-39_R-378,
+            O-40_R-365, O-74_R-72, O-74_R-98, O-69_R-135, O-70_R-136, O-69_R-138, O-70_R-139, O-69_R-140,
+            O-70_R-141, O-68_R-142, O-68_R-150, O-69_R-151, O-70_R-152, O-68_R-153, O-98_R-212, O-99_R-215,
+            O-97_R-217, O-98_R-256, O-99_R-258, O-97_R-261, O-103_R-289, O-98_R-297, O-99_R-299, O-97_R-306,
+            O-103_R-334, O-98_R-338, O-99_R-339, O-68_R-137, O-97_R-340, O-127_R-254, O-128_R-255,
+            O-126_R-257, O-127_R-409, O-128_R-410, O-126_R-411, O-132_R-438, O-127_R-442, O-128_R-443,
+            O-126_R-444, O-132_R-468, O-127_R-472, O-128_R-473, O-126_R-474, O-156_R-503, O-157_R-504,
+            O-155_R-505, O-156_R-537, O-157_R-538, O-155_R-539, O-161_R-566, O-156_R-570, O-157_R-571,
+            O-155_R-572, O-161_R-596, O-156_R-600, O-157_R-601, O-155_R-602, O-185_R-630, O-186_R-631,
+            O-184_R-632, O-190_R-660, O-185_R-664, O-186_R-665, O-184_R-666, O-190_R-693, O-185_R-697,
+            O-186_R-698, O-184_R-699, O-190_R-723, O-185_R-727, O-186_R-728, O-184_R-729, O-219_R-754,
+            O-214_R-758, O-215_R-759, O-213_R-760, O-219_R-788, O-214_R-792, O-215_R-793, O-213_R-794,
+            O-219_R-821, O-214_R-825, O-215_R-826, O-213_R-827, O-219_R-851, O-214_R-855, O-215_R-856,
+            O-213_R-857, O-248_R-882, O-243_R-886, O-244_R-887, O-242_R-888, O-248_R-916, O-243_R-920,
+            O-244_R-921, O-242_R-922, O-248_R-949, O-243_R-953, O-244_R-954, O-242_R-955, O-248_R-979,
+            O-243_R-983, O-244_R-984, O-242_R-985, O-40_R-1011, O-40_R-1031, O-41_R-1058, O-41_R-1059,
+            O-39_R-1060, O-39_R-1061, O-69_R-1062, O-69_R-1063, O-70_R-1064, O-70_R-1065, O-68_R-1066,
+            O-68_R-1067, O-98_R-1068, O-98_R-1069, O-99_R-1070, O-99_R-1071, O-97_R-1072, O-97_R-1073,
+            O-127_R-1074, O-127_R-1075, O-128_R-1076, O-128_R-1077, O-126_R-1078, O-126_R-1079, O-156_R-1080,
+        O-156_R-1081, O-157_R-1082, O-157_R-1083, O-155_R-1084, O-155_R-1085, O-185_R-1086, O-185_R-1087,
+            O-186_R-1088, O-186_R-1089, O-184_R-1090, O-184_R-1091, O-214_R-1092, O-214_R-1093, O-215_R-1094,
+        O-215_R-1095, O-213_R-1096, O-213_R-1097, O-243_R-1098, O-243_R-1099, O-244_R-1100, O-244_R-1101,
+            O-242_R-1102, O-242_R-1103, O-45_R-1178, O-45_R-1179, O-49_R-1180, O-49_R-1182, O-49_R-1184,
+            O-74_R-1186, O-74_R-1187, O-78_R-1188, O-78_R-1190, O-78_R-1192, O-78_R-1195, O-78_R-1197,
+            O-78_R-1200, O-103_R-1202, O-103_R-1203, O-107_R-1204, O-107_R-1206, O-107_R-1208, O-107_R-1211,
+            O-107_R-1213, O-107_R-1216, O-132_R-1218, O-132_R-1219, O-136_R-1220, O-136_R-1222, O-136_R-1224,
+        O-136_R-1227, O-136_R-1229, O-136_R-1232, O-161_R-1234, O-161_R-1235, O-165_R-1236, O-165_R-1238,
+            O-165_R-1240, O-165_R-1243, O-165_R-1245, O-165_R-1248, O-190_R-1250, O-194_R-1252, O-194_R-1254,
+        O-194_R-1256, O-194_R-1259, O-194_R-1263, O-223_R-1267, O-223_R-1269, O-223_R-1271, O-223_R-1274,
+            O-223_R-1276, O-223_R-1280, O-252_R-1284, O-252_R-1286, O-252_R-1288, O-252_R-1291, O-252_R-1293,
+        O-252_R-1296]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-3
+    blocks: [blind-3]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-42_R-300, O-42_R-310, O-71_R-32, O-71_R-73, O-71_R-93, O-71_R-129, O-100_R-207,
+            O-100_R-249, O-100_R-290, O-100_R-335, O-129_R-235, O-129_R-406, O-129_R-439, O-129_R-469,
+            O-158_R-500, O-158_R-534, O-158_R-567, O-158_R-597, O-187_R-627, O-187_R-661, O-187_R-694,
+            O-187_R-724, O-216_R-755, O-216_R-789, O-216_R-822, O-216_R-852, O-245_R-883, O-245_R-917,
+            O-245_R-950, O-245_R-980]
+  - module: mdt/blind-actuator
+    alias: mdt/blind-4
+    blocks: [blind-4]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-43_R-301, O-43_R-311, O-72_R-33, O-72_R-74, O-72_R-94, O-72_R-131, O-101_R-208,
+            O-101_R-250, O-101_R-291, O-101_R-336, O-130_R-251, O-130_R-407, O-130_R-440, O-130_R-470,
+            O-159_R-501, O-159_R-535, O-159_R-568, O-159_R-598, O-188_R-628, O-188_R-695, O-188_R-725,
+            O-217_R-756, O-217_R-823, O-217_R-853, O-246_R-884, O-246_R-951, O-246_R-981, O-188_R-1125,
+            O-217_R-1129, O-246_R-1133]

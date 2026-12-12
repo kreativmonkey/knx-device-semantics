@@ -1,0 +1,227 @@
+manufacturer: M-0083
+application_number: '0056'
+name: Bus power supply with diagnostics
+variant: bus-power-supply-diagnostics
+versions:
+  - '11'
+  - '12'
+family: power-and-energy
+derived_activation: true
+coverage:
+  "11":
+    electrical-values: covered
+    active-power: not_present
+    energy: not_present
+    tariff: not_present
+    costs: not_present
+    power-quality: not_present
+    supply-fault: not_present
+    redundant-supply: not_present
+    bus-load: covered
+    bus-reset: covered
+    supervision: covered
+  "12":
+    electrical-values: covered
+    active-power: not_present
+    energy: not_present
+    tariff: not_present
+    costs: not_present
+    power-quality: not_present
+    supply-fault: not_present
+    redundant-supply: not_present
+    bus-load: covered
+    bus-reset: covered
+    supervision: covered
+includes:
+  - module: mdt/power-and-energy
+    alias: mdt/bus-power-supply-diagnostics
+    blocks: [bus-device-monitor, bus-device-monitor-2, bus-device-monitor-3, bus-device-monitor-4,
+          bus-device-monitor-5, bus-device-monitor-6, bus-device-monitor-7, bus-device-monitor-8,
+          bus-diagnostics, bus-diagnostics-10, bus-diagnostics-11, bus-diagnostics-2, bus-diagnostics-3,
+          bus-diagnostics-4, bus-diagnostics-5, bus-diagnostics-6, bus-diagnostics-7, bus-diagnostics-8,
+          bus-diagnostics-9, bus-power-supply-diagnostics-bus-diagnostics,
+          bus-power-supply-diagnostics-electrical-meter, bus-power-supply-diagnostics-electrical-meter-2,
+          clock-input, clock-input-2, clock-input-3, device-diagnostics, device-diagnostics-10,
+          device-diagnostics-11, device-diagnostics-2, device-diagnostics-3, device-diagnostics-4,
+          device-diagnostics-5, device-diagnostics-6, device-diagnostics-7, device-diagnostics-8,
+          device-diagnostics-9, electrical-meter, electrical-meter-10, electrical-meter-11,
+          electrical-meter-12, electrical-meter-13, electrical-meter-2, electrical-meter-3,
+          electrical-meter-4, electrical-meter-5, electrical-meter-6, electrical-meter-7, electrical-meter-8,
+      electrical-meter-9, switch-key, switch-key-2, switch-key-3, switch-key-4, switch-key-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      bus-device-monitor-2-channel: CH-2
+      bus-device-monitor-2-object-1: O-223_R-36
+      bus-device-monitor-3-channel: CH-2
+      bus-device-monitor-3-object-1: O-224_R-37
+      bus-device-monitor-4-channel: CH-2
+      bus-device-monitor-4-object-1: O-225_R-38
+      bus-device-monitor-5-channel: CH-2
+      bus-device-monitor-5-object-1: O-226_R-39
+      bus-device-monitor-6-channel: CH-2
+      bus-device-monitor-6-object-1: O-232_R-45
+      bus-device-monitor-7-channel: CH-2
+      bus-device-monitor-7-object-1: O-233_R-46
+      bus-device-monitor-8-channel: CH-2
+      bus-device-monitor-8-object-1: O-234_R-47
+      bus-device-monitor-channel: CH-2
+      bus-device-monitor-object-1: O-222_R-35
+      bus-diagnostics-10-channel: CH-1
+      bus-diagnostics-10-object-1: O-20_R-33
+      bus-diagnostics-11-channel: CH-1
+      bus-diagnostics-11-object-1: O-21_R-34
+      bus-diagnostics-2-channel: CH-1
+      bus-diagnostics-2-object-1: O-8_R-9
+      bus-diagnostics-3-channel: CH-1
+      bus-diagnostics-3-object-1: O-9_R-10
+      bus-diagnostics-4-channel: CH-1
+      bus-diagnostics-4-object-1: O-10_R-25
+      bus-diagnostics-5-channel: CH-1
+      bus-diagnostics-5-object-1: O-11_R-15
+      bus-diagnostics-6-channel: CH-1
+      bus-diagnostics-6-object-1: O-12_R-14
+      bus-diagnostics-7-channel: CH-1
+      bus-diagnostics-7-object-1: O-13_R-30
+      bus-diagnostics-8-channel: CH-1
+      bus-diagnostics-8-object-1: O-18_R-31
+      bus-diagnostics-9-channel: CH-1
+      bus-diagnostics-9-object-1: O-19_R-32
+      bus-diagnostics-channel: CH-1
+      bus-diagnostics-object-1: O-1_R-2
+      bus-power-supply-diagnostics-bus-diagnostics-channel: CH-1
+      bus-power-supply-diagnostics-bus-diagnostics-object-1: O-7_R-8
+      bus-power-supply-diagnostics-bus-overview-channel: CH-1
+      bus-power-supply-diagnostics-bus-overview-set-1: P-17_R-16
+      bus-power-supply-diagnostics-bus-overview-set-2: P-29_R-29
+      bus-power-supply-diagnostics-electrical-meter-2-channel: CH-1
+      bus-power-supply-diagnostics-electrical-meter-2-object-1: O-6_R-7
+      bus-power-supply-diagnostics-electrical-meter-channel: CH-1
+      bus-power-supply-diagnostics-electrical-meter-object-1: O-5_R-17
+      clock-input-2-channel: CH-1
+      clock-input-2-object-1: O-3_R-4
+      clock-input-3-channel: CH-1
+      clock-input-3-object-1: O-4_R-5
+      clock-input-channel: CH-1
+      clock-input-object-1: O-2_R-3
+      device-diagnostics-10-channel: CH-1
+      device-diagnostics-10-object-1: O-243_R-1153
+      device-diagnostics-11-channel: CH-1
+      device-diagnostics-11-object-1: O-244_R-1154
+      device-diagnostics-2-channel: CH-1
+      device-diagnostics-2-object-1: O-235_R-61
+      device-diagnostics-3-channel: CH-1
+      device-diagnostics-3-object-1: O-236_R-62
+      device-diagnostics-4-channel: CH-1
+      device-diagnostics-4-object-1: O-237_R-63
+      device-diagnostics-5-channel: CH-1
+      device-diagnostics-5-object-1: O-238_R-64
+      device-diagnostics-6-channel: CH-1
+      device-diagnostics-6-object-1: O-239_R-65
+      device-diagnostics-7-channel: CH-1
+      device-diagnostics-7-object-1: O-240_R-11
+      device-diagnostics-8-channel: CH-1
+      device-diagnostics-8-object-1: O-241_R-12
+      device-diagnostics-9-channel: CH-1
+      device-diagnostics-9-object-1: O-242_R-13
+      device-diagnostics-channel: CH-1
+      device-diagnostics-object-1: O-0_R-1
+      electrical-meter-10-channel: CH-1
+      electrical-meter-10-object-1: O-16_R-26
+      electrical-meter-11-channel: CH-1
+      electrical-meter-11-object-1: O-16_R-28
+      electrical-meter-12-channel: CH-1
+      electrical-meter-12-object-1: O-17_R-27
+      electrical-meter-13-channel: CH-1
+      electrical-meter-13-object-1: O-17_R-29
+      electrical-meter-2-channel: CH-1
+      electrical-meter-2-object-1: O-5_R-6
+      electrical-meter-3-channel: CH-1
+      electrical-meter-3-object-1: O-6_R-24
+      electrical-meter-4-channel: CH-1
+      electrical-meter-4-object-1: O-14_R-18
+      electrical-meter-5-channel: CH-1
+      electrical-meter-5-object-1: O-14_R-20
+      electrical-meter-6-channel: CH-1
+      electrical-meter-6-object-1: O-14_R-22
+      electrical-meter-7-channel: CH-1
+      electrical-meter-7-object-1: O-15_R-19
+      electrical-meter-8-channel: CH-1
+      electrical-meter-8-object-1: O-15_R-21
+      electrical-meter-9-channel: CH-1
+      electrical-meter-9-object-1: O-15_R-23
+      electrical-meter-channel: CH-1
+      electrical-meter-object-1: O-5_R-16
+      switch-key-2-channel: CH-2
+      switch-key-2-object-1: O-228_R-41
+      switch-key-3-channel: CH-2
+      switch-key-3-object-1: O-229_R-42
+      switch-key-4-channel: CH-2
+      switch-key-4-object-1: O-230_R-43
+      switch-key-5-channel: CH-2
+      switch-key-5-object-1: O-231_R-44
+      switch-key-channel: CH-2
+      switch-key-object-1: O-227_R-40
+  - module: mdt/power-and-energy
+    alias: mdt/bus-device-monitor-flat
+    blocks: [bus-device-monitor-10, bus-device-monitor-11, bus-device-monitor-12, bus-device-monitor-13,
+          bus-device-monitor-14, bus-device-monitor-15, bus-device-monitor-16, bus-device-monitor-17,
+          bus-device-monitor-9, bus-device-monitor-flat-bus-device-monitor,
+          bus-device-monitor-flat-bus-device-monitor-2]
+    instances: "1..100"
+    addressing: name_template
+    instance_bindings:
+      bus-device-monitor-10-channel: CH-2
+      bus-device-monitor-10-object-1:
+        - O-122_R-48
+        - O-123_R-55
+        - {first: O-124_R-75, count: 98, stride: [1, 11]}
+      bus-device-monitor-11-channel: CH-2
+      bus-device-monitor-11-object-1:
+        - O-122_R-50
+        - O-123_R-56
+        - {first: O-124_R-76, count: 98, stride: [1, 11]}
+      bus-device-monitor-12-channel: CH-2
+      bus-device-monitor-12-object-1:
+        - O-22_R-53
+        - {first: O-23_R-69, count: 99, stride: [1, 11]}
+      bus-device-monitor-13-channel: CH-2
+      bus-device-monitor-13-object-1:
+        - O-22_R-54
+        - {first: O-23_R-70, count: 99, stride: [1, 11]}
+      bus-device-monitor-14-channel: CH-2
+      bus-device-monitor-14-object-1:
+        - O-22_R-57
+        - {first: O-23_R-71, count: 99, stride: [1, 11]}
+      bus-device-monitor-15-channel: CH-2
+      bus-device-monitor-15-object-1:
+        - O-22_R-58
+        - {first: O-23_R-72, count: 99, stride: [1, 11]}
+      bus-device-monitor-16-channel: CH-2
+      bus-device-monitor-16-object-1:
+        - O-22_R-59
+        - {first: O-23_R-73, count: 99, stride: [1, 11]}
+      bus-device-monitor-17-channel: CH-2
+      bus-device-monitor-17-object-1:
+        - O-22_R-60
+        - {first: O-23_R-74, count: 99, stride: [1, 11]}
+      bus-device-monitor-9-channel: CH-2
+      bus-device-monitor-9-object-1:
+        - O-22_R-49
+        - {first: O-23_R-67, count: 99, stride: [1, 11]}
+      bus-device-monitor-flat-bus-device-monitor-2-channel: CH-2
+      bus-device-monitor-flat-bus-device-monitor-2-object-1:
+        - O-22_R-52
+        - {first: O-23_R-68, count: 99, stride: [1, 11]}
+      bus-device-monitor-flat-bus-device-monitor-channel: CH-2
+      bus-device-monitor-flat-bus-device-monitor-object-1:
+        - O-122_R-51
+        - {first: O-123_R-66, count: 99, stride: [1, 11]}
+      bus-device-monitor-flat-monitor-binary-set-1: P-48_R-48
+      bus-device-monitor-flat-monitor-binary-set-2:
+        - P-49_R-49
+        - P-66_R-71
+        - {first: P-90_R-102, count: 98, stride: [11, 17]}
+      bus-device-monitor-flat-monitor-binary-set-3:
+        - P-55_R-60
+        - {first: P-88_R-99, count: 99, stride: [11, 17]}

@@ -1,0 +1,1537 @@
+profiles:
+  - id: dali-pro-device-1-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 1
+    scope: {channel: MD-1_M-1_MI-1_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-1_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-1_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 1}
+    set:
+      - {param: MD-1_M-1_MI-1_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#1/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-1-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 1
+    scope: {channel: MD-1_M-1_MI-1_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-1_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-1_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 1}
+    set:
+      - {param: MD-1_M-1_MI-1_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#1/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-2-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 2
+    scope: {channel: MD-1_M-1_MI-2_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-2_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-2_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 2}
+    set:
+      - {param: MD-1_M-1_MI-2_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#2/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-2-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 2
+    scope: {channel: MD-1_M-1_MI-2_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-2_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-2_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 2}
+    set:
+      - {param: MD-1_M-1_MI-2_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#2/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-3-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 3
+    scope: {channel: MD-1_M-1_MI-3_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-3_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-3_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 3}
+    set:
+      - {param: MD-1_M-1_MI-3_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#3/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-3-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 3
+    scope: {channel: MD-1_M-1_MI-3_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-3_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-3_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 3}
+    set:
+      - {param: MD-1_M-1_MI-3_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#3/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-4-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 4
+    scope: {channel: MD-1_M-1_MI-4_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-4_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-4_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 4}
+    set:
+      - {param: MD-1_M-1_MI-4_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#4/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-4-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 4
+    scope: {channel: MD-1_M-1_MI-4_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-4_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-4_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 4}
+    set:
+      - {param: MD-1_M-1_MI-4_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#4/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-5-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 5
+    scope: {channel: MD-1_M-1_MI-5_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-5_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-5_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 5}
+    set:
+      - {param: MD-1_M-1_MI-5_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#5/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-5-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 5
+    scope: {channel: MD-1_M-1_MI-5_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-5_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-5_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 5}
+    set:
+      - {param: MD-1_M-1_MI-5_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#5/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-6-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 6
+    scope: {channel: MD-1_M-1_MI-6_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-6_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-6_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 6}
+    set:
+      - {param: MD-1_M-1_MI-6_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#6/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-6-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 6
+    scope: {channel: MD-1_M-1_MI-6_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-6_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-6_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 6}
+    set:
+      - {param: MD-1_M-1_MI-6_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#6/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-7-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 7
+    scope: {channel: MD-1_M-1_MI-7_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-7_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-7_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 7}
+    set:
+      - {param: MD-1_M-1_MI-7_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#7/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-7-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 7
+    scope: {channel: MD-1_M-1_MI-7_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-7_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-7_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 7}
+    set:
+      - {param: MD-1_M-1_MI-7_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#7/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-8-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 8
+    scope: {channel: MD-1_M-1_MI-8_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-8_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-8_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 8}
+    set:
+      - {param: MD-1_M-1_MI-8_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#8/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-8-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 8
+    scope: {channel: MD-1_M-1_MI-8_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-8_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-8_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 8}
+    set:
+      - {param: MD-1_M-1_MI-8_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#8/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-9-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 9
+    scope: {channel: MD-1_M-1_MI-9_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-9_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-9_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 9}
+    set:
+      - {param: MD-1_M-1_MI-9_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#9/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-9-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 9
+    scope: {channel: MD-1_M-1_MI-9_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-9_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-9_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 9}
+    set:
+      - {param: MD-1_M-1_MI-9_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#9/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-10-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 10
+    scope: {channel: MD-1_M-1_MI-10_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-10_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-10_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 10}
+    set:
+      - {param: MD-1_M-1_MI-10_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#10/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-10-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 10
+    scope: {channel: MD-1_M-1_MI-10_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-10_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-10_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 10}
+    set:
+      - {param: MD-1_M-1_MI-10_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#10/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-11-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 11
+    scope: {channel: MD-1_M-1_MI-11_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-11_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-11_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 11}
+    set:
+      - {param: MD-1_M-1_MI-11_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#11/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-11-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 11
+    scope: {channel: MD-1_M-1_MI-11_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-11_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-11_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 11}
+    set:
+      - {param: MD-1_M-1_MI-11_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#11/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-12-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 12
+    scope: {channel: MD-1_M-1_MI-12_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-12_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-12_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 12}
+    set:
+      - {param: MD-1_M-1_MI-12_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#12/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-12-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 12
+    scope: {channel: MD-1_M-1_MI-12_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-12_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-12_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 12}
+    set:
+      - {param: MD-1_M-1_MI-12_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#12/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-13-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 13
+    scope: {channel: MD-1_M-1_MI-13_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-13_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-13_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 13}
+    set:
+      - {param: MD-1_M-1_MI-13_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#13/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-13-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 13
+    scope: {channel: MD-1_M-1_MI-13_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-13_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-13_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 13}
+    set:
+      - {param: MD-1_M-1_MI-13_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#13/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-14-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 14
+    scope: {channel: MD-1_M-1_MI-14_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-14_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-14_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 14}
+    set:
+      - {param: MD-1_M-1_MI-14_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#14/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-14-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 14
+    scope: {channel: MD-1_M-1_MI-14_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-14_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-14_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 14}
+    set:
+      - {param: MD-1_M-1_MI-14_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#14/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-15-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 15
+    scope: {channel: MD-1_M-1_MI-15_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-15_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-15_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 15}
+    set:
+      - {param: MD-1_M-1_MI-15_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#15/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-15-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 15
+    scope: {channel: MD-1_M-1_MI-15_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-15_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-15_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 15}
+    set:
+      - {param: MD-1_M-1_MI-15_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#15/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-16-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 16
+    scope: {channel: MD-1_M-1_MI-16_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-16_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-16_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 16}
+    set:
+      - {param: MD-1_M-1_MI-16_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#16/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-16-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 16
+    scope: {channel: MD-1_M-1_MI-16_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-16_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-16_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 16}
+    set:
+      - {param: MD-1_M-1_MI-16_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#16/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-17-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 17
+    scope: {channel: MD-1_M-1_MI-17_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-17_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-17_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 17}
+    set:
+      - {param: MD-1_M-1_MI-17_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#17/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-17-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 17
+    scope: {channel: MD-1_M-1_MI-17_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-17_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-17_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 17}
+    set:
+      - {param: MD-1_M-1_MI-17_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#17/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-18-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 18
+    scope: {channel: MD-1_M-1_MI-18_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-18_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-18_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 18}
+    set:
+      - {param: MD-1_M-1_MI-18_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#18/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-18-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 18
+    scope: {channel: MD-1_M-1_MI-18_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-18_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-18_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 18}
+    set:
+      - {param: MD-1_M-1_MI-18_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#18/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-19-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 19
+    scope: {channel: MD-1_M-1_MI-19_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-19_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-19_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 19}
+    set:
+      - {param: MD-1_M-1_MI-19_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#19/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-19-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 19
+    scope: {channel: MD-1_M-1_MI-19_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-19_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-19_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 19}
+    set:
+      - {param: MD-1_M-1_MI-19_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#19/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-20-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 20
+    scope: {channel: MD-1_M-1_MI-20_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-20_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-20_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 20}
+    set:
+      - {param: MD-1_M-1_MI-20_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#20/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-20-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 20
+    scope: {channel: MD-1_M-1_MI-20_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-20_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-20_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 20}
+    set:
+      - {param: MD-1_M-1_MI-20_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#20/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-21-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 21
+    scope: {channel: MD-1_M-1_MI-21_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-21_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-21_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 21}
+    set:
+      - {param: MD-1_M-1_MI-21_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#21/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-21-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 21
+    scope: {channel: MD-1_M-1_MI-21_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-21_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-21_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 21}
+    set:
+      - {param: MD-1_M-1_MI-21_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#21/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-22-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 22
+    scope: {channel: MD-1_M-1_MI-22_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-22_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-22_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 22}
+    set:
+      - {param: MD-1_M-1_MI-22_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#22/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-22-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 22
+    scope: {channel: MD-1_M-1_MI-22_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-22_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-22_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 22}
+    set:
+      - {param: MD-1_M-1_MI-22_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#22/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-23-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 23
+    scope: {channel: MD-1_M-1_MI-23_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-23_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-23_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 23}
+    set:
+      - {param: MD-1_M-1_MI-23_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#23/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-23-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 23
+    scope: {channel: MD-1_M-1_MI-23_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-23_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-23_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 23}
+    set:
+      - {param: MD-1_M-1_MI-23_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#23/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-24-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 24
+    scope: {channel: MD-1_M-1_MI-24_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-24_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-24_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 24}
+    set:
+      - {param: MD-1_M-1_MI-24_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#24/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-24-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 24
+    scope: {channel: MD-1_M-1_MI-24_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-24_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-24_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 24}
+    set:
+      - {param: MD-1_M-1_MI-24_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#24/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-25-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 25
+    scope: {channel: MD-1_M-1_MI-25_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-25_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-25_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 25}
+    set:
+      - {param: MD-1_M-1_MI-25_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#25/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-25-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 25
+    scope: {channel: MD-1_M-1_MI-25_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-25_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-25_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 25}
+    set:
+      - {param: MD-1_M-1_MI-25_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#25/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-26-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 26
+    scope: {channel: MD-1_M-1_MI-26_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-26_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-26_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 26}
+    set:
+      - {param: MD-1_M-1_MI-26_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#26/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-26-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 26
+    scope: {channel: MD-1_M-1_MI-26_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-26_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-26_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 26}
+    set:
+      - {param: MD-1_M-1_MI-26_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#26/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-27-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 27
+    scope: {channel: MD-1_M-1_MI-27_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-27_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-27_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 27}
+    set:
+      - {param: MD-1_M-1_MI-27_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#27/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-27-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 27
+    scope: {channel: MD-1_M-1_MI-27_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-27_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-27_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 27}
+    set:
+      - {param: MD-1_M-1_MI-27_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#27/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-28-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 28
+    scope: {channel: MD-1_M-1_MI-28_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-28_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-28_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 28}
+    set:
+      - {param: MD-1_M-1_MI-28_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#28/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-28-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 28
+    scope: {channel: MD-1_M-1_MI-28_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-28_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-28_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 28}
+    set:
+      - {param: MD-1_M-1_MI-28_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#28/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-29-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 29
+    scope: {channel: MD-1_M-1_MI-29_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-29_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-29_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 29}
+    set:
+      - {param: MD-1_M-1_MI-29_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#29/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-29-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 29
+    scope: {channel: MD-1_M-1_MI-29_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-29_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-29_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 29}
+    set:
+      - {param: MD-1_M-1_MI-29_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#29/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-30-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 30
+    scope: {channel: MD-1_M-1_MI-30_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-30_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-30_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 30}
+    set:
+      - {param: MD-1_M-1_MI-30_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#30/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-30-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 30
+    scope: {channel: MD-1_M-1_MI-30_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-30_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-30_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 30}
+    set:
+      - {param: MD-1_M-1_MI-30_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#30/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-31-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 31
+    scope: {channel: MD-1_M-1_MI-31_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-31_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-31_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 31}
+    set:
+      - {param: MD-1_M-1_MI-31_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#31/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-31-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 31
+    scope: {channel: MD-1_M-1_MI-31_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-31_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-31_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 31}
+    set:
+      - {param: MD-1_M-1_MI-31_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#31/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-32-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 32
+    scope: {channel: MD-1_M-1_MI-32_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-32_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-32_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 32}
+    set:
+      - {param: MD-1_M-1_MI-32_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#32/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-32-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 32
+    scope: {channel: MD-1_M-1_MI-32_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-32_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-32_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 32}
+    set:
+      - {param: MD-1_M-1_MI-32_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#32/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-33-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 33
+    scope: {channel: MD-1_M-1_MI-33_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-33_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-33_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 33}
+    set:
+      - {param: MD-1_M-1_MI-33_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#33/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-33-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 33
+    scope: {channel: MD-1_M-1_MI-33_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-33_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-33_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 33}
+    set:
+      - {param: MD-1_M-1_MI-33_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#33/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-34-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 34
+    scope: {channel: MD-1_M-1_MI-34_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-34_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-34_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 34}
+    set:
+      - {param: MD-1_M-1_MI-34_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#34/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-34-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 34
+    scope: {channel: MD-1_M-1_MI-34_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-34_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-34_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 34}
+    set:
+      - {param: MD-1_M-1_MI-34_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#34/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-35-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 35
+    scope: {channel: MD-1_M-1_MI-35_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-35_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-35_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 35}
+    set:
+      - {param: MD-1_M-1_MI-35_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#35/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-35-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 35
+    scope: {channel: MD-1_M-1_MI-35_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-35_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-35_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 35}
+    set:
+      - {param: MD-1_M-1_MI-35_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#35/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-36-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 36
+    scope: {channel: MD-1_M-1_MI-36_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-36_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-36_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 36}
+    set:
+      - {param: MD-1_M-1_MI-36_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#36/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-36-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 36
+    scope: {channel: MD-1_M-1_MI-36_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-36_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-36_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 36}
+    set:
+      - {param: MD-1_M-1_MI-36_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#36/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-37-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 37
+    scope: {channel: MD-1_M-1_MI-37_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-37_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-37_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 37}
+    set:
+      - {param: MD-1_M-1_MI-37_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#37/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-37-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 37
+    scope: {channel: MD-1_M-1_MI-37_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-37_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-37_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 37}
+    set:
+      - {param: MD-1_M-1_MI-37_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#37/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-38-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 38
+    scope: {channel: MD-1_M-1_MI-38_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-38_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-38_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 38}
+    set:
+      - {param: MD-1_M-1_MI-38_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#38/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-38-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 38
+    scope: {channel: MD-1_M-1_MI-38_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-38_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-38_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 38}
+    set:
+      - {param: MD-1_M-1_MI-38_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#38/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-39-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 39
+    scope: {channel: MD-1_M-1_MI-39_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-39_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-39_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 39}
+    set:
+      - {param: MD-1_M-1_MI-39_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#39/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-39-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 39
+    scope: {channel: MD-1_M-1_MI-39_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-39_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-39_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 39}
+    set:
+      - {param: MD-1_M-1_MI-39_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#39/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-40-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 40
+    scope: {channel: MD-1_M-1_MI-40_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-40_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-40_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 40}
+    set:
+      - {param: MD-1_M-1_MI-40_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#40/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-40-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 40
+    scope: {channel: MD-1_M-1_MI-40_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-40_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-40_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 40}
+    set:
+      - {param: MD-1_M-1_MI-40_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#40/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-41-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 41
+    scope: {channel: MD-1_M-1_MI-41_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-41_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-41_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 41}
+    set:
+      - {param: MD-1_M-1_MI-41_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#41/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-41-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 41
+    scope: {channel: MD-1_M-1_MI-41_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-41_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-41_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 41}
+    set:
+      - {param: MD-1_M-1_MI-41_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#41/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-42-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 42
+    scope: {channel: MD-1_M-1_MI-42_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-42_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-42_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 42}
+    set:
+      - {param: MD-1_M-1_MI-42_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#42/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-42-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 42
+    scope: {channel: MD-1_M-1_MI-42_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-42_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-42_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 42}
+    set:
+      - {param: MD-1_M-1_MI-42_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#42/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-43-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 43
+    scope: {channel: MD-1_M-1_MI-43_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-43_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-43_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 43}
+    set:
+      - {param: MD-1_M-1_MI-43_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#43/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-43-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 43
+    scope: {channel: MD-1_M-1_MI-43_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-43_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-43_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 43}
+    set:
+      - {param: MD-1_M-1_MI-43_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#43/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-44-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 44
+    scope: {channel: MD-1_M-1_MI-44_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-44_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-44_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 44}
+    set:
+      - {param: MD-1_M-1_MI-44_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#44/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-44-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 44
+    scope: {channel: MD-1_M-1_MI-44_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-44_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-44_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 44}
+    set:
+      - {param: MD-1_M-1_MI-44_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#44/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-45-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 45
+    scope: {channel: MD-1_M-1_MI-45_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-45_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-45_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 45}
+    set:
+      - {param: MD-1_M-1_MI-45_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#45/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-45-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 45
+    scope: {channel: MD-1_M-1_MI-45_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-45_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-45_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 45}
+    set:
+      - {param: MD-1_M-1_MI-45_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#45/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-46-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 46
+    scope: {channel: MD-1_M-1_MI-46_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-46_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-46_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 46}
+    set:
+      - {param: MD-1_M-1_MI-46_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#46/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-46-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 46
+    scope: {channel: MD-1_M-1_MI-46_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-46_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-46_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 46}
+    set:
+      - {param: MD-1_M-1_MI-46_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#46/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-47-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 47
+    scope: {channel: MD-1_M-1_MI-47_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-47_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-47_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 47}
+    set:
+      - {param: MD-1_M-1_MI-47_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#47/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-47-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 47
+    scope: {channel: MD-1_M-1_MI-47_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-47_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-47_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 47}
+    set:
+      - {param: MD-1_M-1_MI-47_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#47/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-48-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 48
+    scope: {channel: MD-1_M-1_MI-48_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-48_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-48_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 48}
+    set:
+      - {param: MD-1_M-1_MI-48_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#48/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-48-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 48
+    scope: {channel: MD-1_M-1_MI-48_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-48_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-48_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 48}
+    set:
+      - {param: MD-1_M-1_MI-48_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#48/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-49-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 49
+    scope: {channel: MD-1_M-1_MI-49_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-49_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-49_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 49}
+    set:
+      - {param: MD-1_M-1_MI-49_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#49/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-49-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 49
+    scope: {channel: MD-1_M-1_MI-49_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-49_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-49_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 49}
+    set:
+      - {param: MD-1_M-1_MI-49_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#49/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-50-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 50
+    scope: {channel: MD-1_M-1_MI-50_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-50_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-50_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 50}
+    set:
+      - {param: MD-1_M-1_MI-50_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#50/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-50-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 50
+    scope: {channel: MD-1_M-1_MI-50_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-50_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-50_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 50}
+    set:
+      - {param: MD-1_M-1_MI-50_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#50/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-51-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 51
+    scope: {channel: MD-1_M-1_MI-51_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-51_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-51_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 51}
+    set:
+      - {param: MD-1_M-1_MI-51_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#51/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-51-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 51
+    scope: {channel: MD-1_M-1_MI-51_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-51_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-51_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 51}
+    set:
+      - {param: MD-1_M-1_MI-51_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#51/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-52-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 52
+    scope: {channel: MD-1_M-1_MI-52_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-52_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-52_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 52}
+    set:
+      - {param: MD-1_M-1_MI-52_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#52/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-52-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 52
+    scope: {channel: MD-1_M-1_MI-52_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-52_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-52_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 52}
+    set:
+      - {param: MD-1_M-1_MI-52_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#52/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-53-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 53
+    scope: {channel: MD-1_M-1_MI-53_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-53_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-53_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 53}
+    set:
+      - {param: MD-1_M-1_MI-53_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#53/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-53-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 53
+    scope: {channel: MD-1_M-1_MI-53_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-53_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-53_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 53}
+    set:
+      - {param: MD-1_M-1_MI-53_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#53/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-54-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 54
+    scope: {channel: MD-1_M-1_MI-54_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-54_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-54_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 54}
+    set:
+      - {param: MD-1_M-1_MI-54_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#54/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-54-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 54
+    scope: {channel: MD-1_M-1_MI-54_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-54_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-54_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 54}
+    set:
+      - {param: MD-1_M-1_MI-54_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#54/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-55-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 55
+    scope: {channel: MD-1_M-1_MI-55_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-55_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-55_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 55}
+    set:
+      - {param: MD-1_M-1_MI-55_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#55/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-55-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 55
+    scope: {channel: MD-1_M-1_MI-55_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-55_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-55_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 55}
+    set:
+      - {param: MD-1_M-1_MI-55_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#55/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-56-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 56
+    scope: {channel: MD-1_M-1_MI-56_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-56_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-56_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 56}
+    set:
+      - {param: MD-1_M-1_MI-56_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#56/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-56-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 56
+    scope: {channel: MD-1_M-1_MI-56_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-56_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-56_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 56}
+    set:
+      - {param: MD-1_M-1_MI-56_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#56/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-57-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 57
+    scope: {channel: MD-1_M-1_MI-57_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-57_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-57_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 57}
+    set:
+      - {param: MD-1_M-1_MI-57_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#57/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-57-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 57
+    scope: {channel: MD-1_M-1_MI-57_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-57_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-57_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 57}
+    set:
+      - {param: MD-1_M-1_MI-57_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#57/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-58-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 58
+    scope: {channel: MD-1_M-1_MI-58_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-58_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-58_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 58}
+    set:
+      - {param: MD-1_M-1_MI-58_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#58/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-58-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 58
+    scope: {channel: MD-1_M-1_MI-58_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-58_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-58_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 58}
+    set:
+      - {param: MD-1_M-1_MI-58_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#58/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-59-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 59
+    scope: {channel: MD-1_M-1_MI-59_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-59_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-59_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 59}
+    set:
+      - {param: MD-1_M-1_MI-59_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#59/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-59-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 59
+    scope: {channel: MD-1_M-1_MI-59_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-59_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-59_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 59}
+    set:
+      - {param: MD-1_M-1_MI-59_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#59/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-60-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 60
+    scope: {channel: MD-1_M-1_MI-60_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-60_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-60_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 60}
+    set:
+      - {param: MD-1_M-1_MI-60_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#60/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-60-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 60
+    scope: {channel: MD-1_M-1_MI-60_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-60_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-60_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 60}
+    set:
+      - {param: MD-1_M-1_MI-60_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#60/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-61-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 61
+    scope: {channel: MD-1_M-1_MI-61_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-61_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-61_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 61}
+    set:
+      - {param: MD-1_M-1_MI-61_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#61/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-61-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 61
+    scope: {channel: MD-1_M-1_MI-61_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-61_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-61_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 61}
+    set:
+      - {param: MD-1_M-1_MI-61_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#61/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-62-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 62
+    scope: {channel: MD-1_M-1_MI-62_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-62_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-62_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 62}
+    set:
+      - {param: MD-1_M-1_MI-62_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#62/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-62-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 62
+    scope: {channel: MD-1_M-1_MI-62_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-62_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-62_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 62}
+    set:
+      - {param: MD-1_M-1_MI-62_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#62/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-63-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 63
+    scope: {channel: MD-1_M-1_MI-63_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-63_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-63_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 63}
+    set:
+      - {param: MD-1_M-1_MI-63_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#63/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-63-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 63
+    scope: {channel: MD-1_M-1_MI-63_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-63_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-63_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 63}
+    set:
+      - {param: MD-1_M-1_MI-63_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#63/relay-switch-2]
+    verification: inferred
+  - id: dali-pro-device-64-dimming
+    implements: actuator.dim
+    title: Configure single LED DALI device 64
+    scope: {channel: MD-1_M-1_MI-64_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-64_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-64_P-29_R-29, in: [6]}
+      - {param: P-6_R-6, at_least: 64}
+    set:
+      - {param: MD-1_M-1_MI-64_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#64/absolute-10]
+    verification: inferred
+  - id: dali-pro-device-64-switch
+    implements: actuator.switch
+    title: Configure single DALI relay device 64
+    scope: {channel: MD-1_M-1_MI-64_CH-1}
+    prerequisites:
+      - {param: MD-1_M-1_MI-64_P-28_R-28, in: [16]}
+      - {param: MD-1_M-1_MI-64_P-29_R-29, in: [7]}
+      - {param: P-6_R-6, at_least: 64}
+    set:
+      - {param: MD-1_M-1_MI-64_P-31_R-31, value: 0}
+    provides: [mdt/dali-pro-device#64/relay-switch-2]
+    verification: inferred

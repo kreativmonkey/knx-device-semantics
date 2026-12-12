@@ -1,0 +1,125 @@
+manufacturer: M-0083
+application_number: 00D9
+name: Two-channel RF mains input interface
+variant: rf-be2230
+versions:
+  - '10'
+family: rf-devices
+derived_activation: true
+coverage:
+  "10":
+    keys: covered
+    switching: not_present
+    dimming: not_present
+    shading: not_present
+    position: not_present
+    heating: not_present
+    window: not_present
+    measurement: not_present
+    indicator: not_present
+    day-night: not_present
+    lock: covered
+    priority: covered
+    scenes: covered
+    staircase: not_present
+    battery: not_present
+    contact-alarm: not_present
+includes:
+  - module: mdt/rf-devices
+    alias: mdt/rf-binary-input-rocker
+    blocks: [rf-binary-input-rocker-blind-key, rf-binary-input-rocker-dim-key,
+          rf-binary-input-rocker-switch-key]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      rf-binary-input-rocker-blind-key-object-1: O-0_R-10000
+      rf-binary-input-rocker-blind-key-object-2: O-1_R-10001
+      rf-binary-input-rocker-blind-set-1: P-1007_R-1007
+      rf-binary-input-rocker-blind-set-2: P-1014_R-1014
+      rf-binary-input-rocker-dim-key-object-1: O-0_R-10004
+      rf-binary-input-rocker-dim-key-object-2: O-1_R-10003
+      rf-binary-input-rocker-dimming-set-1: P-1007_R-1007
+      rf-binary-input-rocker-dimming-set-2: P-1014_R-1014
+      rf-binary-input-rocker-switch-key-object-1: O-0_R-13
+      rf-binary-input-rocker-switch-set-1: P-1007_R-1007
+      rf-binary-input-rocker-switch-set-2: P-1014_R-1014
+  - module: mdt/rf-devices
+    alias: mdt/rf-binary-input-key
+    blocks: [dim-key-2, preset-value-sender-5, preset-value-sender-6, preset-value-sender-7,
+          preset-value-sender-8, rf-binary-input-key-blind-key, rf-binary-input-key-dim-key,
+          rf-binary-input-key-preset-value-sender, rf-binary-input-key-pulse-counter,
+          rf-binary-input-key-raw-button-input, rf-binary-input-key-scene-sender,
+          rf-binary-input-key-switch-key, scene-sender-3, scene-sender-4, switch-key-14, switch-key-15,
+          switch-key-16, switch-key-17, switch-key-18, switch-key-19, switch-key-20, switch-key-21,
+          switch-key-22, switch-key-23, switch-key-24, switch-key-25, switch-key-26, switch-key-27,
+          switch-key-28]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      dim-key-2-object-1: [O-2_R-11010, O-7_R-11038]
+      preset-value-sender-5-object-1: [O-0_R-11026, O-5_R-11054]
+      preset-value-sender-6-object-1: [O-0_R-11027, O-5_R-11055]
+      preset-value-sender-7-object-1: [O-0_R-14, O-5_R-18]
+      preset-value-sender-8-object-1: [O-2_R-16, O-7_R-21]
+      rf-binary-input-key-blind-key-object-1: [O-0_R-11006, O-5_R-11034]
+      rf-binary-input-key-blind-key-object-2: [O-1_R-11007, O-6_R-11035]
+      rf-binary-input-key-blind-set-1: P-1007_R-1007
+      rf-binary-input-key-blind-set-2: &id001 [UP-5500_R-5500, UP-5559_R-5559]
+      rf-binary-input-key-dim-key-object-1: [O-0_R-11009, O-5_R-11037]
+      rf-binary-input-key-dim-key-object-2: [O-1_R-11008, O-6_R-11036]
+      rf-binary-input-key-dimming-set-1: P-1007_R-1007
+      rf-binary-input-key-dimming-set-2: *id001
+      rf-binary-input-key-preset-switch-1-set-1: P-1007_R-1007
+      rf-binary-input-key-preset-switch-1-set-2: *id001
+      rf-binary-input-key-preset-switch-1-set-3: &id002 [UP-5501_R-5501, UP-5560_R-5560]
+      rf-binary-input-key-preset-switch-1-set-4: [P-7_R-7, P-14_R-14]
+      rf-binary-input-key-preset-value-sender-object-1: [O-0_R-11025, O-5_R-11053]
+      rf-binary-input-key-pulse-count-set-1: P-1007_R-1007
+      rf-binary-input-key-pulse-count-set-2: *id001
+      rf-binary-input-key-pulse-counter-object-1: [O-3_R-11016, O-8_R-11044]
+      rf-binary-input-key-pulse-counter-object-2: [O-0_R-11017, O-5_R-11045]
+      rf-binary-input-key-raw-button-input-object-1: [O-0_R-11004, O-5_R-11032]
+      rf-binary-input-key-raw-state-set-1: P-1007_R-1007
+      rf-binary-input-key-raw-state-set-2: *id001
+      rf-binary-input-key-raw-state-set-3: *id002
+      rf-binary-input-key-scene-sender-object-1: [O-2_R-11015, O-7_R-11043]
+      rf-binary-input-key-scene-set-1: P-1007_R-1007
+      rf-binary-input-key-scene-set-2: *id001
+      rf-binary-input-key-switch-key-object-1: [O-0_R-11000, O-5_R-11028]
+      rf-binary-input-key-switch-set-1: P-1007_R-1007
+      rf-binary-input-key-switch-set-2: *id001
+      rf-binary-input-key-switch-set-3: *id002
+      scene-sender-3-object-1: [O-0_R-15, O-5_R-19]
+      scene-sender-4-object-1: [O-2_R-17, O-7_R-22]
+      switch-key-14-object-1: [O-0_R-11001, O-5_R-11029]
+      switch-key-15-object-1: [O-0_R-11002, O-5_R-11030]
+      switch-key-16-object-1: [O-0_R-11003, O-5_R-11031]
+      switch-key-17-object-1: [O-1_R-11011, O-6_R-11039]
+      switch-key-18-object-1: [O-1_R-11012, O-6_R-11040]
+      switch-key-19-object-1: [O-0_R-33, O-5_R-35]
+      switch-key-20-object-1: [O-1_R-32, O-6_R-34]
+      switch-key-21-object-1: [O-0_R-10020, O-5_R-10026]
+      switch-key-22-object-1: [O-0_R-10021, O-5_R-10027]
+      switch-key-23-object-1: [O-0_R-10022, O-5_R-10028]
+      switch-key-24-object-1: [O-1_R-11013, O-6_R-11041]
+      switch-key-25-object-1: [O-2_R-10023, O-7_R-10029]
+      switch-key-26-object-1: [O-2_R-10024, O-7_R-10030]
+      switch-key-27-object-1: [O-2_R-10025, O-7_R-10031]
+      switch-key-28-object-1: [O-3_R-11024, O-8_R-11052]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-forced-switching-output
+    blocks: [forced-switching-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      forced-switching-2-object-1: [O-0_R-7, O-0_R-8, O-0_R-9, O-5_R-10, O-5_R-11, O-5_R-12]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-function-lock
+    blocks: [function-lock-2]
+    instances: "1..13"
+    addressing: name_template
+    instance_bindings:
+      function-lock-2-object-1:
+        - O-4_R-10002
+        - {first: O-4_R-11018, count: 6, stride: [0, 1]}
+        - {first: O-9_R-11046, count: 6, stride: [0, 1]}

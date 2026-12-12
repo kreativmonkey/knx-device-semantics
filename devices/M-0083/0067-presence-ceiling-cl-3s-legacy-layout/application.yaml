@@ -1,0 +1,85 @@
+manufacturer: M-0083
+application_number: "0067"
+name: 3-PIR ceiling presence and light sensor, legacy layout
+variant: presence-ceiling-cl-3s-legacy-layout
+versions:
+  - "24"
+derived_activation: true
+family: presence-detector
+coverage:
+  "24":
+    occupancy: covered
+    brightness: covered
+    constant-light: covered
+    hvac-presence: not_present
+    test-lock: covered
+    light-switching: covered
+    day-night: covered
+    external-motion: not_present
+    forced-operation: covered
+    room-temperature: not_present
+    integrated-keys: not_present
+    occupancy-alarm: not_present
+    scenes: {open: Confirm whether the untyped scene output sends a scene number or scene control.}
+includes:
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-3
+    blocks: [occupancy-3]
+    instances: "1..7"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-15_R-3, O-15_R-17, O-15_R-18, O-15_R-116, O-15_R-126, O-15_R-134, O-15_R-146]
+  - module: mdt/presence-detector
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-0_R-32, O-0_R-64, O-0_R-90, O-0_R-107, O-0_R-133, O-0_R-10001, O-1_R-35, O-1_R-65,
+            O-1_R-91, O-1_R-10017]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-4_R-19, O-4_R-29, O-4_R-30, O-4_R-61, O-4_R-62, O-4_R-87, O-4_R-88, O-4_R-104,
+            O-4_R-105, O-4_R-130, O-4_R-131, O-4_R-10006, O-5_R-31, O-5_R-63, O-5_R-89, O-5_R-106,
+            O-5_R-132, O-5_R-10018, O-11_R-39, O-11_R-40, O-11_R-97, O-11_R-98, O-11_R-140,
+            O-11_R-141, O-12_R-41, O-12_R-99, O-12_R-142, O-24_R-5, O-24_R-156, O-24_R-167]
+  - module: mdt/presence-detector
+    alias: mdt/forced-switch-2
+    blocks: [forced-switch-2]
+    instances: "1..9"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-4_R-28, O-4_R-60, O-4_R-86, O-4_R-103, O-4_R-129, O-4_R-10005, O-11_R-38, O-11_R-96,
+        O-11_R-139]
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-14_R-2, O-14_R-49]
+  - module: mdt/presence-detector
+    alias: mdt/illuminance
+    blocks: [illuminance]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-17_R-10015
+  - module: mdt/presence-detector
+    alias: mdt/light-level-3
+    blocks: [light-level-3]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-26_R-149, O-26_R-160, O-26_R-10027, O-27_R-8, O-28_R-11]

@@ -1,0 +1,1076 @@
+presets:
+  scene-sender:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender
+    block: scene-sender
+  colour-control-sensor:
+    implements: button.colour
+    title: Send a light colour command
+    verification: inferred
+    module: mdt/colour-control-sensor
+    block: colour-control-sensor
+  preset-value-sender:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender
+    block: preset-value-sender
+  switch-key:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key
+    block: switch-key
+  blind-key-10:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key-10
+    block: blind-key-10
+  colour-control-sensor-2:
+    implements: button.colour
+    title: Send a light colour command
+    verification: inferred
+    module: mdt/colour-control-sensor-2
+    block: colour-control-sensor-2
+  dim-key-3:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key-3
+    block: dim-key-3
+  preset-value-sender-2:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender-2
+    block: preset-value-sender-2
+  scene-sender-2:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender-2
+    block: scene-sender-2
+  switch-key-5:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key-5
+    block: switch-key-5
+  blind-key-7:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key-7
+    block: blind-key-7
+profiles:
+  - id: key-1-switch
+    implements: input.light-switch
+    title: Send a switch command from key 1
+    scope: {channel: CH-1}
+    set:
+      - {param: P-1007_R-512, value: 2}
+      - {param: MD-1_M-1_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-1_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#1/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-2-switch
+    implements: input.light-switch
+    title: Send a switch command from key 2
+    scope: {channel: CH-1}
+    set:
+      - {param: P-1007_R-512, value: 2}
+      - {param: MD-1_M-2_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-2_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#2/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-3-switch
+    implements: input.light-switch
+    title: Send a switch command from key 3
+    scope: {channel: CH-1}
+    set:
+      - {param: P-1021_R-513, value: 2}
+      - {param: MD-1_M-3_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-3_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#3/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-4-switch
+    implements: input.light-switch
+    title: Send a switch command from key 4
+    scope: {channel: CH-1}
+    set:
+      - {param: P-1021_R-513, value: 2}
+      - {param: MD-1_M-4_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-4_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#4/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-5-switch
+    implements: input.light-switch
+    title: Send a switch command from key 5
+    scope: {channel: CH-1}
+    set:
+      - {param: P-121_R-514, value: 2}
+      - {param: MD-1_M-5_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-5_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#5/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-6-switch
+    implements: input.light-switch
+    title: Send a switch command from key 6
+    scope: {channel: CH-1}
+    set:
+      - {param: P-121_R-514, value: 2}
+      - {param: MD-1_M-6_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-6_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#6/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-7-switch
+    implements: input.light-switch
+    title: Send a switch command from key 7
+    scope: {channel: CH-1}
+    set:
+      - {param: P-364_R-515, value: 2}
+      - {param: MD-1_M-7_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-7_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#7/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-8-switch
+    implements: input.light-switch
+    title: Send a switch command from key 8
+    scope: {channel: CH-1}
+    set:
+      - {param: P-364_R-515, value: 2}
+      - {param: MD-1_M-8_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-8_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#8/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-9-switch
+    implements: input.light-switch
+    title: Send a switch command from key 9
+    scope: {channel: CH-1}
+    set:
+      - {param: P-365_R-516, value: 2}
+      - {param: MD-1_M-9_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-9_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#9/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-10-switch
+    implements: input.light-switch
+    title: Send a switch command from key 10
+    scope: {channel: CH-1}
+    set:
+      - {param: P-365_R-516, value: 2}
+      - {param: MD-1_M-10_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-10_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#10/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-11-switch
+    implements: input.light-switch
+    title: Send a switch command from key 11
+    scope: {channel: CH-1}
+    set:
+      - {param: P-366_R-517, value: 2}
+      - {param: MD-1_M-11_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-11_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#11/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: key-12-switch
+    implements: input.light-switch
+    title: Send a switch command from key 12
+    scope: {channel: CH-1}
+    set:
+      - {param: P-366_R-517, value: 2}
+      - {param: MD-1_M-12_MI-1_P-2_R-2, value: 0}
+      - {param: MD-1_M-12_MI-1_P-4_R-4, value: 0}
+    provides: [mdt/switch-key-documented#12/switch-key]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ['30']
+  - id: control-lock
+    implements: control.lock
+    title: Enable the indicator lock
+    scope: {channel: CH-2}
+    set:
+      - {param: P-110_R-3409, value: 1}
+    provides: [mdt/function-lock-documented#2/function-lock]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - id: display-presence
+    implements: display.presence
+    title: Receive presence for the display
+    scope: {channel: CH-1}
+    set: []
+    provides: [mdt/display-panel-3-documented#1/display-panel-3]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - id: display-message
+    implements: display.message
+    title: Enable the first display message
+    scope: {channel: CH-1}
+    set:
+      - {param: P-305_R-434, value: 1}
+    provides: [mdt/display-panel-4-documented#1/display-panel-4]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - id: display-status-text
+    implements: display.status-text
+    title: Receive display status text
+    scope: {channel: CH-1}
+    set: []
+    provides: [mdt/display-panel-5-documented#2/display-panel-5]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - id: display-day-night
+    implements: display.day-night
+    title: Enable the standard day and night polarity
+    scope: {channel: CH-1}
+    set:
+      - {param: P-111_R-31, value: 2}
+    provides: [mdt/display-panel-documented#2/display-panel]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - id: display-brightness
+    implements: display.brightness
+    title: Receive a display brightness value
+    scope: {channel: CH-1}
+    set:
+      - {param: P-737_R-89, value: 0}
+    provides: [mdt/display-panel-2-documented#2/display-panel-2]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+  - id: glass-button-smart-1-scene
+    preset: scene-sender
+    scope: 1
+    set: {P-1601_R-4097: 0, P-1605_R-4103: 2}
+    versions: ['31']
+  - id: glass-button-smart-2-scene
+    preset: scene-sender
+    scope: 2
+    set: {P-1614_R-4117: 0, P-1618_R-4123: 2}
+    versions: ['31']
+  - id: glass-button-smart-3-scene
+    preset: scene-sender
+    scope: 3
+    set: {P-1627_R-4137: 0, P-1630_R-4143: 2}
+    versions: ['31']
+  - id: glass-button-smart-4-scene
+    preset: scene-sender
+    scope: 4
+    set: {P-1640_R-4157: 0, P-1643_R-4163: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-2-1-colour
+    preset: colour-control-sensor
+    scope: 1
+    set: {P-6_R-552: 1, P-112_R-2980: 2, P-2188_R-3341: 3, P-78_R-3348: 9, P-675_R-3363: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-2-1-preset
+    preset: preset-value-sender
+    scope: 1
+    set: {P-6_R-552: 1, P-112_R-2980: 2, P-2188_R-3341: 3, P-78_R-3348: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-2-1-scene
+    preset: scene-sender
+    scope: 5
+    set: {P-6_R-552: 1, P-112_R-2980: 2, P-2188_R-3341: 3, P-78_R-3348: 4}
+    versions: ['31']
+  - id: glass-button-smart-layout-2-1-switch
+    preset: switch-key
+    scope: 1
+    set: {P-6_R-552: 1, P-112_R-2980: 2, P-2188_R-3341: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-3-1-colour
+    preset: colour-control-sensor
+    scope: 2
+    set: {P-6_R-552: 1, P-112_R-2980: 1, P-146_R-3314: 3, P-78_R-3321: 9, P-50_R-3337: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-3-1-preset
+    preset: preset-value-sender
+    scope: 5
+    set: {P-6_R-552: 1, P-112_R-2980: 1, P-146_R-3314: 3, P-78_R-3321: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-3-1-scene
+    preset: scene-sender
+    scope: 6
+    set: {P-6_R-552: 1, P-112_R-2980: 1, P-146_R-3314: 3, P-78_R-3321: 4}
+    versions: ['31']
+  - id: glass-button-smart-layout-3-1-switch
+    preset: switch-key
+    scope: 2
+    set: {P-6_R-552: 1, P-112_R-2980: 1, P-146_R-3314: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-4-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor, instance: 1}
+    set:
+      - {param: P-2010_R-4304, value: 1}
+      - {param: P-2011_R-4307, value: 10}
+    provides: [mdt/indoor-climate-sensor#1/indoor-climate-sensor]
+    verification: inferred
+    versions: ['31']
+  - id: glass-button-smart-layout-5-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 1}
+    set:
+      - {param: P-6_R-552, value: 1}
+      - {param: P-112_R-2980, value: 0}
+      - {param: P-124_R-2981, value: 2}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+    versions: ['31']
+  - id: glass-button-smart-layout-5-1-colour
+    preset: colour-control-sensor
+    scope: 3
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-454_R-3019: 9, P-459_R-3037: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-5-1-dimmer
+    implements: input.light-dim
+    title: Switch and dim a light
+    scope: {module: mdt/dim-key, instance: 1}
+    set:
+      - {param: P-6_R-552, value: 1}
+      - {param: P-112_R-2980, value: 0}
+      - {param: P-124_R-2981, value: 1}
+    provides: [mdt/dim-key#1/dim-key]
+    verification: inferred
+    versions: ['31']
+  - id: glass-button-smart-layout-5-1-preset
+    preset: preset-value-sender
+    scope: 9
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-454_R-3019: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-5-1-scene
+    preset: scene-sender
+    scope: 7
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 3, P-773_R-3265: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-5-1-switch
+    preset: switch-key
+    scope: 3
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 0, P-152_R-2983: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-6-1-colour
+    preset: colour-control-sensor
+    scope: 4
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 0, P-412_R-3041: 1,
+        P-454_R-3019: 9, P-459_R-3037: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-6-1-preset
+    preset: preset-value-sender
+    scope: 13
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 0, P-412_R-3041: 1,
+        P-454_R-3019: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-6-1-scene
+    preset: scene-sender
+    scope: 9
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 0, P-412_R-3041: 1,
+        P-454_R-3019: 4}
+    versions: ['31']
+  - id: glass-button-smart-layout-6-1-switch
+    preset: switch-key
+    scope: 4
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 0, P-152_R-2983: 0, P-412_R-2988: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-7-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-9, instance: 1}
+    set:
+      - {param: P-6_R-552, value: 1}
+      - {param: P-112_R-2980, value: 0}
+      - {param: P-124_R-2981, value: 2}
+      - {param: P-774_R-3271, value: 0}
+      - {param: P-776_R-3274, value: 1}
+    provides: [mdt/blind-key-9#1/blind-key-9]
+    verification: inferred
+    versions: ['31']
+  - id: glass-button-smart-layout-7-1-colour
+    preset: colour-control-sensor
+    scope: 5
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 0, P-412_R-3041: 1,
+        P-413_R-3044: 1, P-454_R-3019: 9, P-459_R-3037: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-7-1-preset
+    preset: preset-value-sender
+    scope: 17
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 0, P-412_R-3041: 1,
+        P-413_R-3044: 1, P-454_R-3019: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-7-1-scene
+    preset: scene-sender
+    scope: 10
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 0, P-412_R-3041: 1,
+        P-413_R-3044: 1, P-454_R-3019: 4}
+    versions: ['31']
+  - id: glass-button-smart-layout-7-1-switch
+    preset: switch-key
+    scope: 5
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 0, P-152_R-2983: 0, P-412_R-2988: 1, P-413_R-2991: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-8-1-colour
+    preset: colour-control-sensor
+    scope: 6
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 1, P-621_R-3050: 9,
+        P-675_R-3068: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-8-1-preset
+    preset: preset-value-sender
+    scope: 21
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 1, P-621_R-3050: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-8-1-scene
+    preset: scene-sender
+    scope: 11
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 1, P-621_R-3050: 4}
+    versions: ['31']
+  - id: glass-button-smart-layout-8-1-switch
+    preset: switch-key
+    scope: 6
+    set: {P-6_R-552: 1, P-112_R-2980: 0, P-124_R-2981: 4, P-453_R-3017: 0, P-618_R-3040: 1, P-621_R-3050: 10}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-1-blind
+    preset: blind-key-10
+    scope: 1
+    set: {P-1007_R-512: 2, MD-1_M-1_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-1-colour
+    preset: colour-control-sensor-2
+    scope: 1
+    set: {P-1007_R-512: 2, MD-1_M-1_MI-1_P-2_R-2: 4, MD-1_M-1_MI-1_P-19_R-38: 0, MD-1_M-1_MI-1_P-20_R-40: 9,
+        MD-1_M-1_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-1-dimmer
+    preset: dim-key-3
+    scope: 1
+    set: {P-1007_R-512: 2, MD-1_M-1_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-1-preset
+    preset: preset-value-sender-2
+    scope: 1
+    set: {P-1007_R-512: 2, MD-1_M-1_MI-1_P-2_R-2: 4, MD-1_M-1_MI-1_P-19_R-38: 0, MD-1_M-1_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-1-scene
+    preset: scene-sender-2
+    scope: 1
+    set: {P-1007_R-512: 2, MD-1_M-1_MI-1_P-2_R-2: 3, MD-1_M-1_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-1-switch
+    preset: switch-key-5
+    scope: 1
+    set: {P-1007_R-512: 2, MD-1_M-1_MI-1_P-2_R-2: 0, MD-1_M-1_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-2-blind
+    preset: blind-key-10
+    scope: 2
+    set: {P-1007_R-512: 2, MD-1_M-2_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-2-colour
+    preset: colour-control-sensor-2
+    scope: 2
+    set: {P-1007_R-512: 2, MD-1_M-2_MI-1_P-2_R-2: 4, MD-1_M-2_MI-1_P-19_R-38: 0, MD-1_M-2_MI-1_P-20_R-40: 9,
+        MD-1_M-2_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-2-dimmer
+    preset: dim-key-3
+    scope: 2
+    set: {P-1007_R-512: 2, MD-1_M-2_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-2-preset
+    preset: preset-value-sender-2
+    scope: 5
+    set: {P-1007_R-512: 2, MD-1_M-2_MI-1_P-2_R-2: 4, MD-1_M-2_MI-1_P-19_R-38: 0, MD-1_M-2_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-2-scene
+    preset: scene-sender-2
+    scope: 3
+    set: {P-1007_R-512: 2, MD-1_M-2_MI-1_P-2_R-2: 3, MD-1_M-2_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-2-switch
+    preset: switch-key-5
+    scope: 4
+    set: {P-1007_R-512: 2, MD-1_M-2_MI-1_P-2_R-2: 0, MD-1_M-2_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-3-blind
+    preset: blind-key-10
+    scope: 3
+    set: {P-1021_R-513: 2, MD-1_M-3_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-3-colour
+    preset: colour-control-sensor-2
+    scope: 3
+    set: {P-1021_R-513: 2, MD-1_M-3_MI-1_P-2_R-2: 4, MD-1_M-3_MI-1_P-19_R-38: 0, MD-1_M-3_MI-1_P-20_R-40: 9,
+        MD-1_M-3_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-3-dimmer
+    preset: dim-key-3
+    scope: 3
+    set: {P-1021_R-513: 2, MD-1_M-3_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-3-preset
+    preset: preset-value-sender-2
+    scope: 9
+    set: {P-1021_R-513: 2, MD-1_M-3_MI-1_P-2_R-2: 4, MD-1_M-3_MI-1_P-19_R-38: 0, MD-1_M-3_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-3-scene
+    preset: scene-sender-2
+    scope: 5
+    set: {P-1021_R-513: 2, MD-1_M-3_MI-1_P-2_R-2: 3, MD-1_M-3_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-3-switch
+    preset: switch-key-5
+    scope: 7
+    set: {P-1021_R-513: 2, MD-1_M-3_MI-1_P-2_R-2: 0, MD-1_M-3_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-4-blind
+    preset: blind-key-10
+    scope: 4
+    set: {P-1021_R-513: 2, MD-1_M-4_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-4-colour
+    preset: colour-control-sensor-2
+    scope: 4
+    set: {P-1021_R-513: 2, MD-1_M-4_MI-1_P-2_R-2: 4, MD-1_M-4_MI-1_P-19_R-38: 0, MD-1_M-4_MI-1_P-20_R-40: 9,
+        MD-1_M-4_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-4-dimmer
+    preset: dim-key-3
+    scope: 4
+    set: {P-1021_R-513: 2, MD-1_M-4_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-4-preset
+    preset: preset-value-sender-2
+    scope: 13
+    set: {P-1021_R-513: 2, MD-1_M-4_MI-1_P-2_R-2: 4, MD-1_M-4_MI-1_P-19_R-38: 0, MD-1_M-4_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-4-scene
+    preset: scene-sender-2
+    scope: 7
+    set: {P-1021_R-513: 2, MD-1_M-4_MI-1_P-2_R-2: 3, MD-1_M-4_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-4-switch
+    preset: switch-key-5
+    scope: 10
+    set: {P-1021_R-513: 2, MD-1_M-4_MI-1_P-2_R-2: 0, MD-1_M-4_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-5-blind
+    preset: blind-key-10
+    scope: 5
+    set: {P-121_R-514: 2, MD-1_M-5_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-5-colour
+    preset: colour-control-sensor-2
+    scope: 5
+    set: {P-121_R-514: 2, MD-1_M-5_MI-1_P-2_R-2: 4, MD-1_M-5_MI-1_P-19_R-38: 0, MD-1_M-5_MI-1_P-20_R-40: 9,
+        MD-1_M-5_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-5-dimmer
+    preset: dim-key-3
+    scope: 5
+    set: {P-121_R-514: 2, MD-1_M-5_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-5-preset
+    preset: preset-value-sender-2
+    scope: 17
+    set: {P-121_R-514: 2, MD-1_M-5_MI-1_P-2_R-2: 4, MD-1_M-5_MI-1_P-19_R-38: 0, MD-1_M-5_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-5-scene
+    preset: scene-sender-2
+    scope: 9
+    set: {P-121_R-514: 2, MD-1_M-5_MI-1_P-2_R-2: 3, MD-1_M-5_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-5-switch
+    preset: switch-key-5
+    scope: 13
+    set: {P-121_R-514: 2, MD-1_M-5_MI-1_P-2_R-2: 0, MD-1_M-5_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-6-blind
+    preset: blind-key-10
+    scope: 6
+    set: {P-121_R-514: 2, MD-1_M-6_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-6-colour
+    preset: colour-control-sensor-2
+    scope: 6
+    set: {P-121_R-514: 2, MD-1_M-6_MI-1_P-2_R-2: 4, MD-1_M-6_MI-1_P-19_R-38: 0, MD-1_M-6_MI-1_P-20_R-40: 9,
+        MD-1_M-6_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-6-dimmer
+    preset: dim-key-3
+    scope: 6
+    set: {P-121_R-514: 2, MD-1_M-6_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-6-preset
+    preset: preset-value-sender-2
+    scope: 21
+    set: {P-121_R-514: 2, MD-1_M-6_MI-1_P-2_R-2: 4, MD-1_M-6_MI-1_P-19_R-38: 0, MD-1_M-6_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-6-scene
+    preset: scene-sender-2
+    scope: 11
+    set: {P-121_R-514: 2, MD-1_M-6_MI-1_P-2_R-2: 3, MD-1_M-6_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-6-switch
+    preset: switch-key-5
+    scope: 16
+    set: {P-121_R-514: 2, MD-1_M-6_MI-1_P-2_R-2: 0, MD-1_M-6_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-7-blind
+    preset: blind-key-10
+    scope: 7
+    set: {P-364_R-515: 2, MD-1_M-7_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-7-colour
+    preset: colour-control-sensor-2
+    scope: 7
+    set: {P-364_R-515: 2, MD-1_M-7_MI-1_P-2_R-2: 4, MD-1_M-7_MI-1_P-19_R-38: 0, MD-1_M-7_MI-1_P-20_R-40: 9,
+        MD-1_M-7_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-7-dimmer
+    preset: dim-key-3
+    scope: 7
+    set: {P-364_R-515: 2, MD-1_M-7_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-7-preset
+    preset: preset-value-sender-2
+    scope: 25
+    set: {P-364_R-515: 2, MD-1_M-7_MI-1_P-2_R-2: 4, MD-1_M-7_MI-1_P-19_R-38: 0, MD-1_M-7_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-7-scene
+    preset: scene-sender-2
+    scope: 13
+    set: {P-364_R-515: 2, MD-1_M-7_MI-1_P-2_R-2: 3, MD-1_M-7_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-7-switch
+    preset: switch-key-5
+    scope: 19
+    set: {P-364_R-515: 2, MD-1_M-7_MI-1_P-2_R-2: 0, MD-1_M-7_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-8-blind
+    preset: blind-key-10
+    scope: 8
+    set: {P-364_R-515: 2, MD-1_M-8_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-8-colour
+    preset: colour-control-sensor-2
+    scope: 8
+    set: {P-364_R-515: 2, MD-1_M-8_MI-1_P-2_R-2: 4, MD-1_M-8_MI-1_P-19_R-38: 0, MD-1_M-8_MI-1_P-20_R-40: 9,
+        MD-1_M-8_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-8-dimmer
+    preset: dim-key-3
+    scope: 8
+    set: {P-364_R-515: 2, MD-1_M-8_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-8-preset
+    preset: preset-value-sender-2
+    scope: 29
+    set: {P-364_R-515: 2, MD-1_M-8_MI-1_P-2_R-2: 4, MD-1_M-8_MI-1_P-19_R-38: 0, MD-1_M-8_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-8-scene
+    preset: scene-sender-2
+    scope: 15
+    set: {P-364_R-515: 2, MD-1_M-8_MI-1_P-2_R-2: 3, MD-1_M-8_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-8-switch
+    preset: switch-key-5
+    scope: 22
+    set: {P-364_R-515: 2, MD-1_M-8_MI-1_P-2_R-2: 0, MD-1_M-8_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-9-blind
+    preset: blind-key-10
+    scope: 9
+    set: {P-365_R-516: 2, MD-1_M-9_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-9-colour
+    preset: colour-control-sensor-2
+    scope: 9
+    set: {P-365_R-516: 2, MD-1_M-9_MI-1_P-2_R-2: 4, MD-1_M-9_MI-1_P-19_R-38: 0, MD-1_M-9_MI-1_P-20_R-40: 9,
+        MD-1_M-9_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-9-dimmer
+    preset: dim-key-3
+    scope: 9
+    set: {P-365_R-516: 2, MD-1_M-9_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-9-preset
+    preset: preset-value-sender-2
+    scope: 33
+    set: {P-365_R-516: 2, MD-1_M-9_MI-1_P-2_R-2: 4, MD-1_M-9_MI-1_P-19_R-38: 0, MD-1_M-9_MI-1_P-20_R-40: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-9-scene
+    preset: scene-sender-2
+    scope: 17
+    set: {P-365_R-516: 2, MD-1_M-9_MI-1_P-2_R-2: 3, MD-1_M-9_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-9-switch
+    preset: switch-key-5
+    scope: 25
+    set: {P-365_R-516: 2, MD-1_M-9_MI-1_P-2_R-2: 0, MD-1_M-9_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-10-blind
+    preset: blind-key-10
+    scope: 10
+    set: {P-365_R-516: 2, MD-1_M-10_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-10-colour
+    preset: colour-control-sensor-2
+    scope: 10
+    set: {P-365_R-516: 2, MD-1_M-10_MI-1_P-2_R-2: 4, MD-1_M-10_MI-1_P-19_R-38: 0, MD-1_M-10_MI-1_P-20_R-40:
+        9, MD-1_M-10_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-10-dimmer
+    preset: dim-key-3
+    scope: 10
+    set: {P-365_R-516: 2, MD-1_M-10_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-10-preset
+    preset: preset-value-sender-2
+    scope: 37
+    set: {P-365_R-516: 2, MD-1_M-10_MI-1_P-2_R-2: 4, MD-1_M-10_MI-1_P-19_R-38: 0, MD-1_M-10_MI-1_P-20_R-40:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-10-scene
+    preset: scene-sender-2
+    scope: 19
+    set: {P-365_R-516: 2, MD-1_M-10_MI-1_P-2_R-2: 3, MD-1_M-10_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-10-switch
+    preset: switch-key-5
+    scope: 28
+    set: {P-365_R-516: 2, MD-1_M-10_MI-1_P-2_R-2: 0, MD-1_M-10_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-11-blind
+    preset: blind-key-10
+    scope: 11
+    set: {P-366_R-517: 2, MD-1_M-11_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-11-colour
+    preset: colour-control-sensor-2
+    scope: 11
+    set: {P-366_R-517: 2, MD-1_M-11_MI-1_P-2_R-2: 4, MD-1_M-11_MI-1_P-19_R-38: 0, MD-1_M-11_MI-1_P-20_R-40:
+        9, MD-1_M-11_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-11-dimmer
+    preset: dim-key-3
+    scope: 11
+    set: {P-366_R-517: 2, MD-1_M-11_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-11-preset
+    preset: preset-value-sender-2
+    scope: 41
+    set: {P-366_R-517: 2, MD-1_M-11_MI-1_P-2_R-2: 4, MD-1_M-11_MI-1_P-19_R-38: 0, MD-1_M-11_MI-1_P-20_R-40:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-11-scene
+    preset: scene-sender-2
+    scope: 21
+    set: {P-366_R-517: 2, MD-1_M-11_MI-1_P-2_R-2: 3, MD-1_M-11_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-11-switch
+    preset: switch-key-5
+    scope: 31
+    set: {P-366_R-517: 2, MD-1_M-11_MI-1_P-2_R-2: 0, MD-1_M-11_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-12-blind
+    preset: blind-key-10
+    scope: 12
+    set: {P-366_R-517: 2, MD-1_M-12_MI-1_P-2_R-2: 2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-12-colour
+    preset: colour-control-sensor-2
+    scope: 12
+    set: {P-366_R-517: 2, MD-1_M-12_MI-1_P-2_R-2: 4, MD-1_M-12_MI-1_P-19_R-38: 0, MD-1_M-12_MI-1_P-20_R-40:
+        9, MD-1_M-12_MI-1_P-28_R-58: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-12-dimmer
+    preset: dim-key-3
+    scope: 12
+    set: {P-366_R-517: 2, MD-1_M-12_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-12-preset
+    preset: preset-value-sender-2
+    scope: 45
+    set: {P-366_R-517: 2, MD-1_M-12_MI-1_P-2_R-2: 4, MD-1_M-12_MI-1_P-19_R-38: 0, MD-1_M-12_MI-1_P-20_R-40:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-12-scene
+    preset: scene-sender-2
+    scope: 23
+    set: {P-366_R-517: 2, MD-1_M-12_MI-1_P-2_R-2: 3, MD-1_M-12_MI-1_P-95_R-402: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-9-12-switch
+    preset: switch-key-5
+    scope: 34
+    set: {P-366_R-517: 2, MD-1_M-12_MI-1_P-2_R-2: 0, MD-1_M-12_MI-1_P-4_R-4: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-1-blind
+    preset: blind-key-7
+    scope: 14
+    set: {P-1007_R-512: 1, MD-2_M-13_MI-1_P-2_R-2: 2, MD-2_M-13_MI-1_P-127_R-459: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-1-colour
+    preset: colour-control-sensor-2
+    scope: 13
+    set: {P-1007_R-512: 1, MD-2_M-13_MI-1_P-2_R-2: 3, MD-2_M-13_MI-1_P-20_R-42: 1, MD-2_M-13_MI-1_P-21_R-47:
+        9, MD-2_M-13_MI-1_P-38_R-82: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-1-dimmer
+    preset: dim-key-3
+    scope: 13
+    set: {P-1007_R-512: 1, MD-2_M-13_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-1-preset
+    preset: preset-value-sender-2
+    scope: 49
+    set: {P-1007_R-512: 1, MD-2_M-13_MI-1_P-2_R-2: 3, MD-2_M-13_MI-1_P-20_R-42: 1, MD-2_M-13_MI-1_P-21_R-47:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-1-scene
+    preset: scene-sender-2
+    scope: 25
+    set: {P-1007_R-512: 1, MD-2_M-13_MI-1_P-2_R-2: 3, MD-2_M-13_MI-1_P-20_R-42: 1, MD-2_M-13_MI-1_P-21_R-47:
+        4}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-1-switch
+    preset: switch-key-5
+    scope: 37
+    set: {P-1007_R-512: 1, MD-2_M-13_MI-1_P-2_R-2: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-2-blind
+    preset: blind-key-7
+    scope: 16
+    set: {P-1021_R-513: 1, MD-2_M-14_MI-1_P-2_R-2: 2, MD-2_M-14_MI-1_P-127_R-459: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-2-colour
+    preset: colour-control-sensor-2
+    scope: 14
+    set: {P-1021_R-513: 1, MD-2_M-14_MI-1_P-2_R-2: 3, MD-2_M-14_MI-1_P-20_R-42: 1, MD-2_M-14_MI-1_P-21_R-47:
+        9, MD-2_M-14_MI-1_P-38_R-82: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-2-dimmer
+    preset: dim-key-3
+    scope: 14
+    set: {P-1021_R-513: 1, MD-2_M-14_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-2-preset
+    preset: preset-value-sender-2
+    scope: 53
+    set: {P-1021_R-513: 1, MD-2_M-14_MI-1_P-2_R-2: 3, MD-2_M-14_MI-1_P-20_R-42: 1, MD-2_M-14_MI-1_P-21_R-47:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-2-scene
+    preset: scene-sender-2
+    scope: 26
+    set: {P-1021_R-513: 1, MD-2_M-14_MI-1_P-2_R-2: 3, MD-2_M-14_MI-1_P-20_R-42: 1, MD-2_M-14_MI-1_P-21_R-47:
+        4}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-2-switch
+    preset: switch-key-5
+    scope: 40
+    set: {P-1021_R-513: 1, MD-2_M-14_MI-1_P-2_R-2: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-3-blind
+    preset: blind-key-7
+    scope: 18
+    set: {P-121_R-514: 1, MD-2_M-15_MI-1_P-2_R-2: 2, MD-2_M-15_MI-1_P-127_R-459: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-3-colour
+    preset: colour-control-sensor-2
+    scope: 15
+    set: {P-121_R-514: 1, MD-2_M-15_MI-1_P-2_R-2: 3, MD-2_M-15_MI-1_P-20_R-42: 1, MD-2_M-15_MI-1_P-21_R-47:
+        9, MD-2_M-15_MI-1_P-38_R-82: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-3-dimmer
+    preset: dim-key-3
+    scope: 15
+    set: {P-121_R-514: 1, MD-2_M-15_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-3-preset
+    preset: preset-value-sender-2
+    scope: 57
+    set: {P-121_R-514: 1, MD-2_M-15_MI-1_P-2_R-2: 3, MD-2_M-15_MI-1_P-20_R-42: 1, MD-2_M-15_MI-1_P-21_R-47:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-3-scene
+    preset: scene-sender-2
+    scope: 27
+    set: {P-121_R-514: 1, MD-2_M-15_MI-1_P-2_R-2: 3, MD-2_M-15_MI-1_P-20_R-42: 1, MD-2_M-15_MI-1_P-21_R-47:
+        4}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-3-switch
+    preset: switch-key-5
+    scope: 43
+    set: {P-121_R-514: 1, MD-2_M-15_MI-1_P-2_R-2: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-4-blind
+    preset: blind-key-7
+    scope: 20
+    set: {P-364_R-515: 1, MD-2_M-16_MI-1_P-2_R-2: 2, MD-2_M-16_MI-1_P-127_R-459: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-4-colour
+    preset: colour-control-sensor-2
+    scope: 16
+    set: {P-364_R-515: 1, MD-2_M-16_MI-1_P-2_R-2: 3, MD-2_M-16_MI-1_P-20_R-42: 1, MD-2_M-16_MI-1_P-21_R-47:
+        9, MD-2_M-16_MI-1_P-38_R-82: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-4-dimmer
+    preset: dim-key-3
+    scope: 16
+    set: {P-364_R-515: 1, MD-2_M-16_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-4-preset
+    preset: preset-value-sender-2
+    scope: 61
+    set: {P-364_R-515: 1, MD-2_M-16_MI-1_P-2_R-2: 3, MD-2_M-16_MI-1_P-20_R-42: 1, MD-2_M-16_MI-1_P-21_R-47:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-4-scene
+    preset: scene-sender-2
+    scope: 28
+    set: {P-364_R-515: 1, MD-2_M-16_MI-1_P-2_R-2: 3, MD-2_M-16_MI-1_P-20_R-42: 1, MD-2_M-16_MI-1_P-21_R-47:
+        4}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-4-switch
+    preset: switch-key-5
+    scope: 46
+    set: {P-364_R-515: 1, MD-2_M-16_MI-1_P-2_R-2: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-5-blind
+    preset: blind-key-7
+    scope: 22
+    set: {P-365_R-516: 1, MD-2_M-17_MI-1_P-2_R-2: 2, MD-2_M-17_MI-1_P-127_R-459: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-5-colour
+    preset: colour-control-sensor-2
+    scope: 17
+    set: {P-365_R-516: 1, MD-2_M-17_MI-1_P-2_R-2: 3, MD-2_M-17_MI-1_P-20_R-42: 1, MD-2_M-17_MI-1_P-21_R-47:
+        9, MD-2_M-17_MI-1_P-38_R-82: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-5-dimmer
+    preset: dim-key-3
+    scope: 17
+    set: {P-365_R-516: 1, MD-2_M-17_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-5-preset
+    preset: preset-value-sender-2
+    scope: 65
+    set: {P-365_R-516: 1, MD-2_M-17_MI-1_P-2_R-2: 3, MD-2_M-17_MI-1_P-20_R-42: 1, MD-2_M-17_MI-1_P-21_R-47:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-5-scene
+    preset: scene-sender-2
+    scope: 29
+    set: {P-365_R-516: 1, MD-2_M-17_MI-1_P-2_R-2: 3, MD-2_M-17_MI-1_P-20_R-42: 1, MD-2_M-17_MI-1_P-21_R-47:
+        4}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-5-switch
+    preset: switch-key-5
+    scope: 49
+    set: {P-365_R-516: 1, MD-2_M-17_MI-1_P-2_R-2: 0}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-6-blind
+    preset: blind-key-7
+    scope: 24
+    set: {P-366_R-517: 1, MD-2_M-18_MI-1_P-2_R-2: 2, MD-2_M-18_MI-1_P-127_R-459: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-6-colour
+    preset: colour-control-sensor-2
+    scope: 18
+    set: {P-366_R-517: 1, MD-2_M-18_MI-1_P-2_R-2: 3, MD-2_M-18_MI-1_P-20_R-42: 1, MD-2_M-18_MI-1_P-21_R-47:
+        9, MD-2_M-18_MI-1_P-38_R-82: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-6-dimmer
+    preset: dim-key-3
+    scope: 18
+    set: {P-366_R-517: 1, MD-2_M-18_MI-1_P-2_R-2: 1}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-6-preset
+    preset: preset-value-sender-2
+    scope: 69
+    set: {P-366_R-517: 1, MD-2_M-18_MI-1_P-2_R-2: 3, MD-2_M-18_MI-1_P-20_R-42: 1, MD-2_M-18_MI-1_P-21_R-47:
+        2}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-6-scene
+    preset: scene-sender-2
+    scope: 30
+    set: {P-366_R-517: 1, MD-2_M-18_MI-1_P-2_R-2: 3, MD-2_M-18_MI-1_P-20_R-42: 1, MD-2_M-18_MI-1_P-21_R-47:
+        4}
+    versions: ['31']
+  - id: glass-button-smart-layout-10-6-switch
+    preset: switch-key-5
+    scope: 52
+    set: {P-366_R-517: 1, MD-2_M-18_MI-1_P-2_R-2: 0}
+    versions: ['31']
+  - id: display-key-indicator-30
+    implements: indicator.show-status
+    title: Show bus status on the first key indicator
+    scope: {channel: CH-2}
+    prerequisites:
+      - {param: UP-3_R-3445, in: [1, 9]}
+    set:
+      - {param: P-129_R-3443, value: 1}
+      - {param: P-872_R-3447, value: 0}
+    provides: [mdt/status-indicator-documented#13/status-indicator]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ["30"]
+  - id: display-key-indicator-31
+    implements: indicator.show-status
+    title: Show bus status on the first key indicator
+    scope: {channel: CH-2}
+    prerequisites:
+      - {param: P-1007_R-512, in: [1, 2]}
+      - {param: UP-3_R-3445, in: [1, 9]}
+    set:
+      - {param: P-129_R-3443, value: 1}
+      - {param: P-872_R-3447, value: 0}
+    provides: [mdt/status-indicator-documented#10/status-indicator]
+    verification: documentation
+    source:
+      https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    versions: ["31"]

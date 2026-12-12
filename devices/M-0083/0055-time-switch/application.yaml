@@ -1,0 +1,259 @@
+manufacturer: M-0083
+application_number: "0055"
+name: Twenty-channel schedule controller
+variant: time-switch
+versions:
+  - "14"
+includes:
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-2-preset-1
+    blocks: [switch-key-2-preset]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-227, O-6_R-148, O-9_R-601, O-12_R-28, O-15_R-46, O-18_R-64, O-21_R-82, O-24_R-100,
+            O-27_R-120, O-30_R-144, O-33_R-164, O-36_R-184, O-39_R-202, O-42_R-220, O-45_R-242, O-48_R-261,
+            O-51_R-285, O-54_R-490, O-57_R-628, O-60_R-646]
+      preset-set-1: &id001
+        - P-228_R-228
+        - P-885_R-885
+        - P-886_R-886
+        - {first: P-1168_R-1168, count: 17, stride: [1, 1], skip: [6]}
+        - P-1174_R-1174
+      preset-set-2: &id002
+        - P-231_R-231
+        - P-138_R-138
+        - P-1192_R-1192
+        - P-62_R-62
+        - P-507_R-507
+        - P-1814_R-1814
+        - P-117_R-117
+        - P-348_R-348
+        - P-668_R-668
+        - {first: P-2098_R-2098, count: 8, stride: [193, 193]}
+        - P-4666_R-4666
+        - P-389_R-389
+        - P-4898_R-4898
+      preset-set-3:
+        - P-604_R-604
+        - P-1316_R-1316
+        - P-1377_R-1377
+        - P-68_R-68
+        - P-1574_R-1574
+        - P-1819_R-1819
+        - P-122_R-122
+        - P-353_R-353
+        - P-673_R-673
+        - {first: P-2103_R-2103, count: 8, stride: [193, 193]}
+        - P-4671_R-4671
+        - P-394_R-394
+        - P-4903_R-4903
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key-2
+    blocks: [switch-key-2]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-69_R-313, O-69_R-310, O-69_R-502, O-74_R-335, O-74_R-334, O-74_R-513, O-79_R-357,
+            O-79_R-356, O-79_R-524, O-84_R-379, O-84_R-378, O-84_R-535, O-89_R-423, O-89_R-422, O-89_R-546,
+            O-94_R-402, O-94_R-401, O-94_R-567, O-99_R-447, O-99_R-446, O-99_R-578, O-104_R-472, O-104_R-471,
+        O-104_R-589]
+  - module: mdt/logic-and-timing
+    alias: mdt/dim-key-preset-1
+    blocks: [dim-key-preset]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-277, O-6_R-594, O-9_R-607, O-12_R-34, O-15_R-52, O-18_R-70, O-21_R-88, O-24_R-106,
+            O-27_R-126, O-30_R-151, O-33_R-172, O-36_R-190, O-39_R-208, O-42_R-226, O-45_R-248, O-48_R-267,
+            O-51_R-297, O-54_R-616, O-57_R-634, O-60_R-652]
+      object-2: [O-4_R-278, O-7_R-596, O-10_R-609, O-13_R-44, O-16_R-62, O-19_R-80, O-22_R-98, O-25_R-118,
+            O-28_R-142, O-31_R-162, O-34_R-182, O-37_R-200, O-40_R-218, O-43_R-240, O-46_R-259, O-49_R-283,
+            O-52_R-316, O-55_R-626, O-58_R-644, O-61_R-662]
+      object-3: [O-5_R-279, O-8_R-598, O-11_R-611, O-14_R-38, O-17_R-56, O-20_R-74, O-23_R-92, O-26_R-112,
+            O-29_R-130, O-32_R-156, O-35_R-176, O-38_R-194, O-41_R-212, O-44_R-234, O-47_R-252, O-50_R-271,
+            O-53_R-301, O-56_R-620, O-59_R-638, O-62_R-656]
+      preset-set-1: *id001
+      preset-set-2: *id002
+  - module: mdt/logic-and-timing
+    alias: mdt/blind-key-preset-1
+    blocks: [blind-key-preset]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-286, O-6_R-595, O-9_R-608, O-12_R-35, O-15_R-53, O-18_R-71, O-21_R-89, O-24_R-107,
+            O-27_R-127, O-30_R-153, O-33_R-173, O-36_R-191, O-39_R-209, O-42_R-231, O-45_R-249, O-48_R-268,
+            O-51_R-298, O-54_R-617, O-57_R-635, O-60_R-653]
+      object-2: [O-4_R-281, O-7_R-597, O-10_R-610, O-13_R-45, O-16_R-63, O-19_R-81, O-22_R-99, O-25_R-119,
+            O-28_R-143, O-31_R-163, O-34_R-183, O-37_R-201, O-40_R-219, O-43_R-241, O-46_R-260, O-49_R-284,
+            O-52_R-400, O-55_R-627, O-58_R-645, O-61_R-663]
+      object-3: [O-5_R-280, O-8_R-599, O-11_R-612, O-14_R-39, O-17_R-57, O-20_R-75, O-23_R-93, O-26_R-113,
+            O-29_R-131, O-32_R-157, O-35_R-177, O-38_R-195, O-41_R-213, O-44_R-235, O-47_R-254, O-50_R-272,
+            O-53_R-302, O-56_R-621, O-59_R-639, O-62_R-657]
+      preset-set-1: *id001
+      preset-set-2: *id002
+  - module: mdt/logic-and-timing
+    alias: mdt/scene-sender-2-preset-1
+    blocks: [scene-sender-2-preset]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-5_R-489, O-8_R-600, O-11_R-613, O-14_R-40, O-17_R-58, O-20_R-76, O-23_R-94, O-26_R-114,
+            O-29_R-132, O-32_R-158, O-35_R-178, O-38_R-196, O-41_R-214, O-44_R-236, O-47_R-255, O-50_R-273,
+            O-53_R-303, O-56_R-622, O-59_R-640, O-62_R-658]
+      preset-set-1: *id001
+      preset-set-2: *id002
+  - module: mdt/logic-and-timing
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-69_R-314, O-69_R-311, O-69_R-503, O-74_R-337, O-74_R-336, O-74_R-514, O-79_R-359,
+            O-79_R-358, O-79_R-525, O-84_R-381, O-84_R-380, O-84_R-536, O-89_R-425, O-89_R-424, O-89_R-547,
+            O-94_R-405, O-94_R-404, O-94_R-568, O-99_R-449, O-99_R-448, O-99_R-579, O-104_R-470, O-104_R-469,
+        O-104_R-590]
+  - module: mdt/logic-and-timing
+    alias: mdt/thermostat-control
+    blocks: [thermostat-control]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-253, O-6_R-592, O-9_R-605, O-12_R-32, O-15_R-50, O-18_R-68, O-21_R-86, O-24_R-104,
+            O-27_R-124, O-30_R-149, O-33_R-169, O-36_R-188, O-39_R-206, O-42_R-224, O-45_R-246, O-48_R-265,
+            O-51_R-295, O-54_R-614, O-57_R-632, O-60_R-650]
+  - module: mdt/logic-and-timing
+    alias: mdt/thermostat-control-2
+    blocks: [thermostat-control-2]
+    instances: "1..80"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-276, O-5_R-13, O-5_R-15, O-5_R-17, O-6_R-593, O-8_R-18, O-8_R-20, O-8_R-22, O-9_R-606,
+        O-11_R-23, O-11_R-24, O-11_R-27, O-12_R-33, O-14_R-41, O-14_R-42, O-14_R-43, O-15_R-51, O-17_R-59,
+            O-17_R-60, O-17_R-61, O-18_R-69, O-20_R-77, O-20_R-78, O-20_R-79, O-21_R-87, O-23_R-95,
+            O-23_R-96, O-23_R-97, O-24_R-105, O-26_R-115, O-26_R-116, O-26_R-117, O-27_R-125, O-29_R-133,
+            O-29_R-134, O-29_R-141, O-30_R-150, O-32_R-159, O-32_R-160, O-32_R-161, O-33_R-171, O-35_R-179,
+            O-35_R-180, O-35_R-181, O-36_R-189, O-38_R-197, O-38_R-198, O-38_R-199, O-39_R-207, O-41_R-215,
+            O-41_R-216, O-41_R-217, O-42_R-225, O-44_R-237, O-44_R-238, O-44_R-239, O-45_R-247, O-47_R-256,
+            O-47_R-257, O-47_R-258, O-48_R-266, O-50_R-274, O-50_R-275, O-50_R-282, O-51_R-296, O-53_R-304,
+            O-53_R-305, O-53_R-315, O-54_R-615, O-56_R-623, O-56_R-624, O-56_R-625, O-57_R-633, O-59_R-641,
+            O-59_R-642, O-59_R-643, O-60_R-651, O-62_R-659, O-62_R-660, O-62_R-661]
+  - module: mdt/logic-and-timing
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: "1..64"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-3_R-230, O-3_R-229, O-6_R-170, O-6_R-166, O-9_R-604, O-9_R-603, O-12_R-31, O-12_R-30,
+            O-15_R-49, O-15_R-48, O-18_R-67, O-18_R-66, O-21_R-85, O-21_R-84, O-24_R-103, O-24_R-102,
+            O-27_R-123, O-27_R-122, O-30_R-147, O-30_R-146, O-33_R-168, O-33_R-167, O-36_R-187, O-36_R-186,
+            O-39_R-205, O-39_R-204, O-42_R-223, O-42_R-222, O-45_R-245, O-45_R-244, O-48_R-264, O-48_R-263,
+            O-51_R-294, O-51_R-293, O-54_R-493, O-54_R-492, O-57_R-631, O-57_R-630, O-60_R-649, O-60_R-648,
+            O-69_R-317, O-69_R-312, O-69_R-504, O-74_R-339, O-74_R-338, O-74_R-515, O-79_R-361, O-79_R-360,
+            O-79_R-526, O-84_R-383, O-84_R-382, O-84_R-537, O-89_R-427, O-89_R-426, O-89_R-548, O-94_R-403,
+            O-94_R-8, O-94_R-569, O-99_R-445, O-99_R-444, O-99_R-580, O-104_R-467, O-104_R-466, O-104_R-591]
+  - module: mdt/logic-and-timing
+    alias: mdt/time-input-2
+    blocks: [time-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-0_R-108
+  - module: mdt/logic-and-timing
+    alias: mdt/date-input-2
+    blocks: [date-input-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-1_R-109
+  - module: mdt/logic-and-timing
+    alias: mdt/time-output
+    blocks: [time-output]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-0_R-306
+  - module: mdt/logic-and-timing
+    alias: mdt/date-output
+    blocks: [date-output]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-1_R-307
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-63_R-11, O-63_R-136, O-64_R-10, O-64_R-309]
+  - module: mdt/logic-and-timing
+    alias: mdt/extra-boolean-logic-3
+    blocks: [boolean-logic-3]
+    instances: "1..192"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-65_R-318, O-65_R-322, O-65_R-332, O-65_R-333, O-65_R-500, O-65_R-501, O-66_R-319,
+            O-66_R-323, O-66_R-330, O-66_R-331, O-66_R-498, O-66_R-499, O-67_R-320, O-67_R-324, O-67_R-328,
+            O-67_R-329, O-67_R-496, O-67_R-497, O-68_R-321, O-68_R-325, O-68_R-326, O-68_R-327, O-68_R-494,
+            O-68_R-495, O-70_R-340, O-70_R-341, O-70_R-354, O-70_R-355, O-70_R-511, O-70_R-512, O-71_R-342,
+            O-71_R-343, O-71_R-352, O-71_R-353, O-71_R-509, O-71_R-510, O-72_R-344, O-72_R-345, O-72_R-350,
+            O-72_R-351, O-72_R-507, O-72_R-508, O-73_R-346, O-73_R-347, O-73_R-348, O-73_R-349, O-73_R-505,
+            O-73_R-506, O-75_R-362, O-75_R-363, O-75_R-376, O-75_R-377, O-75_R-522, O-75_R-523, O-76_R-364,
+            O-76_R-365, O-76_R-374, O-76_R-375, O-76_R-520, O-76_R-521, O-77_R-366, O-77_R-367, O-77_R-372,
+            O-77_R-373, O-77_R-518, O-77_R-519, O-78_R-368, O-78_R-369, O-78_R-370, O-78_R-371, O-78_R-516,
+            O-78_R-517, O-80_R-384, O-80_R-385, O-80_R-398, O-80_R-399, O-80_R-533, O-80_R-534, O-81_R-386,
+            O-81_R-387, O-81_R-396, O-81_R-397, O-81_R-531, O-81_R-532, O-82_R-388, O-82_R-389, O-82_R-394,
+            O-82_R-395, O-82_R-529, O-82_R-530, O-83_R-390, O-83_R-391, O-83_R-392, O-83_R-393, O-83_R-527,
+            O-83_R-528, O-85_R-406, O-85_R-407, O-85_R-420, O-85_R-421, O-85_R-544, O-85_R-545, O-86_R-408,
+            O-86_R-409, O-86_R-418, O-86_R-419, O-86_R-542, O-86_R-543, O-87_R-410, O-87_R-411, O-87_R-416,
+            O-87_R-417, O-87_R-540, O-87_R-541, O-88_R-412, O-88_R-413, O-88_R-414, O-88_R-415, O-88_R-538,
+            O-88_R-539, O-90_R-428, O-90_R-429, O-90_R-442, O-90_R-443, O-90_R-555, O-90_R-566, O-91_R-430,
+            O-91_R-431, O-91_R-440, O-91_R-441, O-91_R-553, O-91_R-554, O-92_R-432, O-92_R-433, O-92_R-438,
+            O-92_R-439, O-92_R-551, O-92_R-552, O-93_R-434, O-93_R-435, O-93_R-436, O-93_R-437, O-93_R-549,
+            O-93_R-550, O-95_R-450, O-95_R-451, O-95_R-464, O-95_R-465, O-95_R-576, O-95_R-577, O-96_R-452,
+            O-96_R-453, O-96_R-462, O-96_R-463, O-96_R-574, O-96_R-575, O-97_R-454, O-97_R-455, O-97_R-460,
+            O-97_R-461, O-97_R-572, O-97_R-573, O-98_R-456, O-98_R-457, O-98_R-458, O-98_R-459, O-98_R-570,
+            O-98_R-571, O-100_R-473, O-100_R-474, O-100_R-487, O-100_R-488, O-100_R-587, O-100_R-588,
+            O-101_R-475, O-101_R-476, O-101_R-485, O-101_R-486, O-101_R-585, O-101_R-586, O-102_R-477,
+            O-102_R-478, O-102_R-483, O-102_R-484, O-102_R-583, O-102_R-584, O-103_R-479, O-103_R-480,
+            O-103_R-481, O-103_R-482, O-103_R-581, O-103_R-582]
+  - module: mdt/logic-and-timing
+    alias: mdt/extra-boolean-logic-4
+    blocks: [boolean-logic-4]
+    instances: "1..21"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-69_R-310, O-69_R-313, O-69_R-502, O-74_R-334, O-74_R-335, O-74_R-513, O-79_R-356,
+            O-79_R-357, O-79_R-524, O-84_R-378, O-84_R-379, O-84_R-535, O-89_R-422, O-89_R-423, O-89_R-546,
+            O-94_R-401, O-94_R-402, O-94_R-567, O-99_R-446, O-99_R-447, O-99_R-578]
+family: logic-and-timing
+derived_activation: true
+coverage:
+  "14":
+    logic: covered
+    timer: covered
+    clock: covered
+    solar: not_present
+    monitor: not_present
+    protection: not_present
+    notification: not_present
+    gateway-data: not_present
+    diagnostics: not_present
+    lock: covered

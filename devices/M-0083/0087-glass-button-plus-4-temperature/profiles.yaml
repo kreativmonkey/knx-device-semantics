@@ -1,0 +1,140 @@
+presets:
+  dim-key:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key
+    block: dim-key
+  switch-key:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key
+    block: switch-key
+  preset-value-sender:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender
+    block: preset-value-sender
+  scene-sender:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender
+    block: scene-sender
+profiles:
+  - id: glass-button-plus-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 1}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 2}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+  - id: glass-button-plus-1-dimmer
+    preset: dim-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 1}
+  - id: glass-button-plus-1-switch
+    preset: switch-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 0}
+  - id: glass-button-plus-2-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key, instance: 2}
+    set:
+      - {param: P-1021_R-1021, value: 1}
+      - {param: P-1028_R-1028, value: 2}
+    provides: [mdt/blind-key#2/blind-key]
+    verification: inferred
+  - id: glass-button-plus-2-dimmer
+    preset: dim-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 1}
+  - id: glass-button-plus-2-switch
+    preset: switch-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 0}
+  - id: glass-button-plus-layout-2-1-dimmer
+    preset: dim-key
+    scope: 3
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 1}
+  - id: glass-button-plus-layout-2-1-preset
+    preset: preset-value-sender
+    scope: 1
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 256, P-96_R-96: 0}
+  - id: glass-button-plus-layout-2-1-scene
+    preset: scene-sender
+    scope: 1
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 3}
+  - id: glass-button-plus-layout-2-1-switch
+    preset: switch-key
+    scope: 3
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 0}
+  - id: glass-button-plus-layout-2-2-dimmer
+    preset: dim-key
+    scope: 4
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 1}
+  - id: glass-button-plus-layout-2-2-preset
+    preset: preset-value-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 256, P-115_R-115: 0}
+  - id: glass-button-plus-layout-2-2-scene
+    preset: scene-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 3}
+  - id: glass-button-plus-layout-2-2-switch
+    preset: switch-key
+    scope: 4
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 0}
+  - id: glass-button-plus-layout-2-3-dimmer
+    preset: dim-key
+    scope: 5
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 1}
+  - id: glass-button-plus-layout-2-3-preset
+    preset: preset-value-sender
+    scope: 3
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 256, P-134_R-134: 0}
+  - id: glass-button-plus-layout-2-3-scene
+    preset: scene-sender
+    scope: 3
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 3}
+  - id: glass-button-plus-layout-2-3-switch
+    preset: switch-key
+    scope: 5
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 0}
+  - id: glass-button-plus-layout-2-4-dimmer
+    preset: dim-key
+    scope: 6
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 1}
+  - id: glass-button-plus-layout-2-4-preset
+    preset: preset-value-sender
+    scope: 4
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 256, P-153_R-153: 0}
+  - id: glass-button-plus-layout-2-4-scene
+    preset: scene-sender
+    scope: 4
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 3}
+  - id: glass-button-plus-layout-2-4-switch
+    preset: switch-key
+    scope: 6
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 0}
+  - id: glass-button-plus-layout-5-1-preset
+    preset: preset-value-sender
+    scope: 5
+    set: {P-21_R-21: 1, P-23_R-23: 0, P-83_R-83: 258, P-214_R-214: 0}
+  - id: glass-button-plus-layout-5-1-switch
+    preset: switch-key
+    scope: 7
+    set: {P-21_R-21: 1, P-23_R-23: 0, P-83_R-83: 2}
+  - id: glass-button-plus-layout-6-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor, instance: 1}
+    set:
+      - {param: P-265_R-265, value: 1}
+    provides: [mdt/indoor-climate-sensor#1/indoor-climate-sensor]
+    verification: inferred

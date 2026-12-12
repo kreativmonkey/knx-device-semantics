@@ -1,0 +1,65 @@
+manufacturer: M-0083
+application_number: "004C"
+name: Indoor light sensor and controller
+variant: brightness-sensor
+versions:
+  - "11"
+derived_activation: true
+family: presence-detector
+coverage:
+  "11":
+    occupancy: not_present
+    brightness: covered
+    constant-light: covered
+    hvac-presence: not_present
+    test-lock: covered
+    light-switching: not_present
+    day-night: covered
+    external-motion: not_present
+    forced-operation: not_present
+    room-temperature: not_present
+    integrated-keys: not_present
+    occupancy-alarm: not_present
+    scenes: covered
+includes:
+  - module: mdt/presence-detector
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-1_R-10014
+  - module: mdt/presence-detector
+    alias: mdt/illuminance
+    blocks: [illuminance]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-2_R-10015
+  - module: mdt/presence-detector
+    alias: mdt/light-level
+    blocks: [light-level]
+    instances: "1..15"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-12_R-149, O-12_R-160, O-12_R-10027, O-13_R-7, O-13_R-45, O-13_R-150, O-13_R-152, O-13_R-161,
+        O-13_R-163, O-14_R-8, O-14_R-46, O-14_R-151, O-14_R-153, O-14_R-162, O-14_R-164]
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-0_R-2, O-0_R-49]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-10_R-5, O-10_R-156, O-10_R-167]

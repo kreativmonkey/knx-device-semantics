@@ -1,0 +1,70 @@
+profiles:
+  - id: presence-occupancy-1-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy 1
+    scope: {module: mdt/occupancy, instance: 1}
+    prerequisites:
+      - {param: P-15_R-4, in: [0]}
+    set:
+      - {param: P-15_R-4, value: 0}
+      - {param: P-140_R-672, value: 1}
+      - {param: P-1014_R-692, value: 0}
+      - {param: UP-174_R-693, value: 1}
+      - {param: UP-177_R-744, value: 0}
+      - {param: P-158_R-677, value: 0}
+      - {param: UP-681_R-719, value: 3}
+    provides: [mdt/occupancy#1/occupancy]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf
+  - id: presence-illuminance-2-1-illuminance
+    implements: sensor.illuminance
+    title: Report illuminance 1
+    scope: {module: mdt/illuminance-2, instance: 1}
+    set: []
+    provides: [mdt/illuminance-2#1/illuminance-2]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf
+  - id: presence-light-channel-6-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {module: mdt/light-level-2, instance: 1}
+    set:
+      - {param: P-138_R-256, value: 1}
+      - {param: P-1010_R-376, value: 1}
+    provides: [mdt/light-level-2#1/light-level-2]
+    verification: inferred
+  - id: presence-light-channel-6-2-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 2
+    scope: {module: mdt/light-level-2, instance: 2}
+    set:
+      - {param: P-139_R-464, value: 1}
+      - {param: P-690_R-584, value: 1}
+    provides: [mdt/light-level-2#2/light-level-2]
+    verification: inferred
+  - id: presence-light-channel-7-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {module: mdt/switch-6, instance: 1}
+    set:
+      - {param: P-138_R-256, value: 1}
+      - {param: P-1010_R-376, value: 0}
+      - {param: P-15_R-4, value: 0}
+    provides: [mdt/switch-6#1/switch-6]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf
+  - id: presence-light-channel-7-2-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 2
+    scope: {module: mdt/switch-6, instance: 2}
+    set:
+      - {param: P-139_R-464, value: 1}
+      - {param: P-690_R-584, value: 0}
+      - {param: P-15_R-4, value: 0}
+    provides: [mdt/switch-6#2/switch-6]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_TM_SCN_02_Motion_Detector_Automatic_Switch_55_63.pdf

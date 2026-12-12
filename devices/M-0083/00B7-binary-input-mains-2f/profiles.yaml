@@ -1,0 +1,141 @@
+profiles:
+  - id: binary-input-contact-module-1-switch
+    implements: input.light-switch
+    title: Switch a light from the input 1
+    scope: {module: mdt/switch-key-4, instance: 1}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-2_MI-1_P-24_R-2, value: 0}
+      - {param: MD-2_M-2_MI-1_P-22_R-4, value: 0}
+    provides: [mdt/switch-key-4#1/switch-key-4]
+    verification: inferred
+  - id: binary-input-contact-module-1-contact-state-2
+    implements: input.push-button-raw
+    title: Forward contact state 1
+    scope: {module: mdt/raw-button-input-mode-3, instance: 1}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-2_MI-1_P-24_R-2, value: 5}
+    provides: [mdt/raw-button-input-mode-3#1/raw-button-input-mode-3]
+    verification: inferred
+  - id: binary-input-contact-module-1-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 1
+    scope: {module: mdt/blind-key-3, instance: 1}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-2_MI-1_P-24_R-2, value: 2}
+    provides: [mdt/blind-key-3#1/blind-key-3]
+    verification: inferred
+  - id: binary-input-contact-module-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 1
+    scope: {module: mdt/dim-key-3, instance: 1}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-2_MI-1_P-24_R-2, value: 1}
+    provides: [mdt/dim-key-3#1/dim-key-3]
+    verification: inferred
+  - id: binary-input-contact-module-1-electricity-3
+    implements: meter.pulse-electricity
+    title: Report energy and power from the pulse counter 1
+    scope: {module: mdt/pulse-electricity-meter, instance: 3}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-2_MI-1_P-24_R-2, value: 6}
+      - {param: MD-2_M-2_MI-1_P-104_R-518, value: 2}
+      - {param: MD-2_M-2_MI-1_P-106_R-526, value: 0}
+      - {param: MD-2_M-2_MI-1_P-109_R-528, value: 1}
+      - {param: MD-2_M-2_MI-1_P-108_R-535, value: 0}
+    provides: [mdt/pulse-electricity-meter#3/pulse-electricity-meter]
+    verification: inferred
+  - id: binary-input-contact-module-2-switch
+    implements: input.light-switch
+    title: Switch a light from the input 2
+    scope: {module: mdt/switch-key-4, instance: 21}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-3_MI-1_P-24_R-2, value: 0}
+      - {param: MD-2_M-3_MI-1_P-22_R-4, value: 0}
+    provides: [mdt/switch-key-4#21/switch-key-4]
+    verification: inferred
+  - id: binary-input-contact-module-2-contact-state-2
+    implements: input.push-button-raw
+    title: Forward contact state 2
+    scope: {module: mdt/raw-button-input-mode-3, instance: 4}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-3_MI-1_P-24_R-2, value: 5}
+    provides: [mdt/raw-button-input-mode-3#4/raw-button-input-mode-3]
+    verification: inferred
+  - id: binary-input-contact-module-2-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 2
+    scope: {module: mdt/blind-key-3, instance: 3}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-3_MI-1_P-24_R-2, value: 2}
+    provides: [mdt/blind-key-3#3/blind-key-3]
+    verification: inferred
+  - id: binary-input-contact-module-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 2
+    scope: {module: mdt/dim-key-3, instance: 2}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-3_MI-1_P-24_R-2, value: 1}
+    provides: [mdt/dim-key-3#2/dim-key-3]
+    verification: inferred
+  - id: binary-input-contact-module-2-electricity-3
+    implements: meter.pulse-electricity
+    title: Report energy and power from the pulse counter 2
+    scope: {module: mdt/pulse-electricity-meter, instance: 7}
+    set:
+      - {param: P-5_R-8, value: 2}
+      - {param: MD-2_M-3_MI-1_P-24_R-2, value: 6}
+      - {param: MD-2_M-3_MI-1_P-104_R-518, value: 2}
+      - {param: MD-2_M-3_MI-1_P-106_R-526, value: 0}
+      - {param: MD-2_M-3_MI-1_P-109_R-528, value: 1}
+      - {param: MD-2_M-3_MI-1_P-108_R-535, value: 0}
+    provides: [mdt/pulse-electricity-meter#7/pulse-electricity-meter]
+    verification: inferred
+  - id: binary-input-paired-module-1-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 1
+    scope: {module: mdt/blind-key-mode, instance: 1}
+    set:
+      - {param: P-5_R-8, value: 1}
+      - {param: MD-1_M-1_MI-1_P-4_R-2, value: 3}
+      - {param: MD-1_M-1_MI-1_P-40_R-450, value: 0}
+      - {param: MD-1_M-1_MI-1_P-41_R-451, value: 4}
+    provides: [mdt/blind-key-mode#1/blind-key-mode]
+    verification: inferred
+  - id: binary-input-paired-module-1-blind-3
+    implements: input.blind
+    title: Move and stop a blind from the input 1
+    scope: {module: mdt/blind-key-mode, instance: 2}
+    set:
+      - {param: P-5_R-8, value: 1}
+      - {param: MD-1_M-1_MI-1_P-4_R-2, value: 3}
+      - {param: MD-1_M-1_MI-1_P-40_R-450, value: 0}
+      - {param: MD-1_M-1_MI-1_P-41_R-451, value: 0}
+    provides: [mdt/blind-key-mode#2/blind-key-mode]
+    verification: inferred
+  - id: binary-input-paired-module-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 1
+    scope: {module: mdt/dim-key-3, instance: 3}
+    set:
+      - {param: P-5_R-8, value: 1}
+      - {param: MD-1_M-1_MI-1_P-4_R-2, value: 4}
+    provides: [mdt/dim-key-3#3/dim-key-3]
+    verification: inferred
+  - id: binary-input-paired-module-1-switch-4
+    implements: input.light-switch
+    title: Switch a light from the input 1
+    scope: {module: mdt/switch-key-4, instance: 44}
+    set:
+      - {param: P-5_R-8, value: 1}
+      - {param: MD-1_M-1_MI-1_P-4_R-2, value: 0}
+    provides: [mdt/switch-key-4#44/switch-key-4]
+    verification: inferred

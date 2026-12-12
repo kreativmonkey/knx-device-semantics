@@ -1,0 +1,285 @@
+manufacturer: M-0083
+application_number: "003E"
+name: Three-output RGB LED controller
+variant: led-rgb-3f
+versions:
+  - "25"
+  - "26"
+  - "28"
+family: dimmer-actuator
+derived_activation: true
+coverage:
+  '25':
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: covered
+    colour-temperature: covered
+    colour-components: covered
+    staircase: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    day-night: covered
+    diagnostics: covered
+    metering: not_present
+  '26':
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: covered
+    colour-temperature: covered
+    colour-components: covered
+    staircase: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    day-night: covered
+    diagnostics: covered
+    metering: not_present
+  '28':
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: covered
+    colour-temperature: covered
+    colour-components: covered
+    staircase: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    day-night: covered
+    diagnostics: covered
+    metering: not_present
+includes:
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-dimmer-with-white-mode
+    blocks: [absolute-11, absolute-2-2, absolute-2, switch-status-2, brightness-status-2]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      absolute-11-object-1: [O-3_R-10003, O-19_R-6]
+      absolute-11-object-2: [O-2_R-10002, O-18_R-4]
+      absolute-11-object-3: [O-0_R-10000, O-16_R-17]
+      absolute-2-2-object-1: [O-3_R-191, O-19_R-193]
+      absolute-2-2-object-2: [O-2_R-190, O-18_R-192]
+      absolute-2-2-object-3: [O-0_R-208, O-16_R-210]
+      absolute-2-2-object-4: [O-4_R-209, O-20_R-211]
+      absolute-2-object-1: [O-3_R-476, O-19_R-480]
+      absolute-2-object-2: [O-2_R-475, O-18_R-479]
+      absolute-2-object-3: [O-1_R-10001, O-17_R-33]
+      switch-status-2-object-1: [O-4_R-10004, O-20_R-1]
+      switch-status-2-object-2: [O-5_R-10005, O-21_R-5]
+      brightness-status-2-object-1: [O-5_R-216, O-21_R-217]
+      preset-dimming-10-write-1: [P-1006_R-1006, P-1037_R-1037]
+      preset-dimming-10-write-2: [P-1014_R-1014, P-4_R-5]
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-parallel-output
+    blocks: [absolute-12, absolute-2, switch-status-3]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-12-object-1: O-3_R-149
+      absolute-12-object-2: O-2_R-153
+      absolute-12-object-3: O-0_R-152
+      absolute-2-object-1: O-3_R-478
+      absolute-2-object-2: O-2_R-477
+      absolute-2-object-3: O-1_R-154
+      switch-status-3-object-1: O-4_R-150
+      switch-status-3-object-2: O-5_R-151
+      preset-dimming-11-write-1: P-915_R-777
+      preset-dimming-11-write-2: P-1014_R-4257
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-individual-dimmer
+    blocks: [absolute-11, absolute-2, switch-status-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-11-object-1: O-35_R-11
+      absolute-11-object-2: O-34_R-10
+      absolute-11-object-3: O-32_R-14
+      absolute-2-object-1: O-35_R-482
+      absolute-2-object-2: O-34_R-481
+      absolute-2-object-3: O-33_R-15
+      switch-status-2-object-1: O-36_R-12
+      switch-status-2-object-2: O-37_R-13
+      preset-dimming-10-write-1: P-1068_R-3
+      preset-dimming-10-write-2: P-15_R-42
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-central-dimming
+    blocks: [absolute-19]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-19-object-1: O-137_R-10061
+      absolute-19-object-2: O-136_R-20
+      absolute-19-object-3: O-135_R-10060
+      preset-dimming-18-precondition-1: P-1_R-1
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-rgb-brightness
+    blocks: [absolute-14, switch-4, brightness-status-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-14-object-1: O-70_R-202
+      absolute-14-object-2: O-73_R-205
+      absolute-14-object-3: O-64_R-278
+      absolute-14-object-4: O-80_R-223
+      switch-4-object-1: O-65_R-284
+      brightness-status-2-object-1: O-85_R-222
+      preset-dimming-13-precondition-1: P-1_R-1
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-rgb-subchannel
+    blocks: [absolute-15, brightness-status-2]
+    instances: 1..3
+    addressing: name_template
+    instance_bindings:
+      absolute-15-object-1: [O-35_R-195, O-19_R-277, O-3_R-275]
+      absolute-15-object-2: [O-34_R-194, O-18_R-276, O-2_R-274]
+      absolute-15-object-3: [O-32_R-212, O-16_R-282, O-0_R-280]
+      absolute-15-object-4: [O-36_R-213, O-20_R-283, O-4_R-281]
+      brightness-status-2-object-1: [O-37_R-218, O-21_R-286, O-5_R-285]
+      preset-dimming-14-write-1: P-891_R-4459
+      preset-dimming-14-precondition-1: P-1_R-1
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-auxiliary-relay
+    blocks: [switch-5, switch-status-4]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      switch-5-object-1: O-141_R-19
+      switch-5-object-2: O-142_R-61
+      switch-status-4-object-1: O-142_R-290
+      preset-switch-write-1: P-63_R-5184
+      preset-switch-write-2: P-909_R-2767
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-tunable-white-rgb-controller
+    blocks: [absolute-17, absolute-branch-2-2, absolute-2-3, absolute-3-branch-2, absolute-4-2,
+          relative-4, relative-3, switch-7, switch-4, brightness-status-2, brightness-status-3-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-17-object-1: O-76_R-296
+      absolute-17-object-2: O-79_R-219
+      absolute-17-mode-1: P-2192_R-10284
+      absolute-branch-2-2-object-1: O-76_R-296
+      absolute-branch-2-2-mode-1: P-2192_R-10284
+      absolute-2-3-object-1: O-76_R-375
+      absolute-2-3-object-2: O-79_R-381
+      absolute-2-3-mode-1: P-2192_R-10284
+      absolute-3-branch-2-object-1: O-76_R-375
+      absolute-3-branch-2-object-2: O-79_R-381
+      absolute-3-branch-2-mode-1: P-2192_R-10284
+      absolute-4-2-object-1: O-76_R-206
+      absolute-4-2-object-2: O-79_R-207
+      relative-4-object-1: O-79_R-219
+      relative-4-mode-1: P-2192_R-10284
+      relative-3-object-1: O-79_R-299
+      switch-7-object-1: O-64_R-367
+      switch-7-object-2: O-80_R-383
+      switch-4-object-1: O-65_R-197
+      brightness-status-2-object-1: O-88_R-289
+      brightness-status-3-2-object-1: O-88_R-227
+      preset-dimming-16-write-1: P-1300_R-3938
+      preset-dimming-16-write-2: P-2192_R-10284
+      preset-dimming-16-precondition-1: P-1_R-1
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-rgb-and-colour-temperature
+    blocks: [colour-temperature-command, colour-temperature-command-branch-2,
+          colour-temperature-command-2, colour-temperature-command-2-branch-2, colour-temperature,
+          colour-temperature-command-5, colour-temperature-2, colour-temperature-status-2,
+          rgb-command, rgb-status, rgb-command-2, rgb-status-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      colour-temperature-command-object-1: O-75_R-295
+      colour-temperature-command-mode-1: P-2192_R-10284
+      colour-temperature-command-branch-2-object-1: O-75_R-295
+      colour-temperature-command-branch-2-mode-1: P-2192_R-10284
+      colour-temperature-command-2-object-1: O-75_R-373
+      colour-temperature-command-2-mode-1: P-2192_R-10284
+      colour-temperature-command-2-branch-2-object-1: O-75_R-373
+      colour-temperature-command-2-branch-2-mode-1: P-2192_R-10284
+      colour-temperature-object-1: O-94_R-343
+      colour-temperature-command-5-object-1: O-95_R-345
+      colour-temperature-2-object-1: O-87_R-226
+      colour-temperature-status-2-object-1: O-87_R-288
+      rgb-command-object-1: O-66_R-321
+      rgb-status-object-1: O-81_R-322
+      rgb-command-2-object-1: O-66_R-470
+      rgb-status-2-object-1: O-81_R-471
+  - module: mdt/dimmer-actuator
+    alias: mdt/staircase
+    blocks: [staircase-2]
+    instances: 1..6
+    addressing: name_template
+    instance_bindings:
+      staircase-2-object-1: [O-1_R-10001, O-17_R-33, O-33_R-15, O-1_R-154, O-65_R-284, O-65_R-197]
+  - module: mdt/dimmer-actuator
+    alias: mdt/lock
+    blocks: [lock-2]
+    instances: 1..24
+    addressing: name_template
+    instance_bindings:
+      lock-2-object-1: [O-6_R-10006, O-7_R-93, O-22_R-43, O-23_R-49, O-38_R-22, O-39_R-25, O-6_R-156,
+        O-7_R-159, O-94_R-204, O-95_R-232, O-94_R-301, O-95_R-304, O-94_R-255, O-95_R-268,
+            O-94_R-453, O-95_R-455, O-6_R-458, O-7_R-459, O-22_R-460, O-23_R-461, O-6_R-462,
+            O-7_R-463, O-38_R-464, O-39_R-465]
+  - module: mdt/dimmer-actuator
+    alias: mdt/load-current-alarm
+    blocks: [fault-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      fault-status-object-1: [O-139_R-10062, O-140_R-59]
+  - module: mdt/dimmer-actuator
+    alias: mdt/scenes
+    blocks: [scenes]
+    instances: 1..13
+    addressing: name_template
+    instance_bindings:
+      scenes-object-1: [O-138_R-21, O-9_R-58, O-9_R-60, O-25_R-75, O-25_R-82, O-41_R-29, O-41_R-30,
+            O-9_R-162, O-9_R-163, O-89_R-241, O-89_R-242, O-89_R-311, O-89_R-312]
+  - module: mdt/dimmer-actuator
+    alias: mdt/day-night
+    blocks: [day-night]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      day-night-object-1: [O-148_R-67, O-148_R-117]
+  - module: mdt/dimmer-actuator
+    alias: mdt/forced-switch
+    blocks: [forced-switch]
+    instances: 1..12
+    addressing: name_template
+    instance_bindings:
+      forced-switch-object-1: [O-6_R-91, O-7_R-94, O-22_R-44, O-23_R-50, O-38_R-23, O-39_R-26,
+            O-6_R-157, O-7_R-160, O-94_R-230, O-95_R-235, O-94_R-302, O-95_R-305]
+  - module: mdt/dimmer-actuator
+    alias: mdt/priority-brightness
+    blocks: [priority-brightness]
+    instances: 1..12
+    addressing: name_template
+    instance_bindings:
+      priority-brightness-object-1: [O-6_R-92, O-7_R-95, O-22_R-45, O-23_R-74, O-38_R-24, O-39_R-28,
+            O-6_R-158, O-7_R-161, O-94_R-231, O-95_R-236, O-94_R-303, O-95_R-306]
+  - module: mdt/dimmer-actuator
+    alias: mdt/hue-command
+    blocks: [hue-command]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      hue-command-object-1: [O-68_R-200, O-83_R-220]
+  - module: mdt/dimmer-actuator
+    alias: mdt/saturation-command
+    blocks: [saturation-command]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      saturation-command-object-1: [O-69_R-201, O-84_R-221]

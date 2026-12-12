@@ -1,0 +1,46 @@
+manufacturer: M-0083
+application_number: 000D
+name: 2-output relay actuator, legacy layout
+variant: switch-2f-legacy-layout
+versions:
+  - '21'
+family: switch-actuator
+derived_activation: true
+coverage:
+  '21':
+    switching: covered
+    status: {open: This firmware has no reviewed mapping for its relay feedback reference.}
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer-2
+    blocks: [staircase-timer-2]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-1_R-10009, O-13_R-47]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: 1..7
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-4_R-10002, O-4_R-10010, O-25_R-212, O-4_R-22, O-16_R-25, O-16_R-48, O-16_R-55]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene-2
+    blocks: [actuator-scene-2]
+    instances: 1..8
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-6_R-10004, O-18_R-34, O-6_R-1267, O-18_R-1268, O-6_R-10, O-6_R-11, O-18_R-12, O-18_R-13]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      object-1: O-24_R-10256
