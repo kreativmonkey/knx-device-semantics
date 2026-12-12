@@ -215,6 +215,7 @@ def activation_proven(
   *,
   values: dict[str, int] | None = None,
   prerequisites: dict[str, list[Condition]] | None = None,
+  when: Activation = True,
 ) -> bool:
   settings = values or {}
   required = prerequisites or {}
@@ -263,15 +264,16 @@ def activation_proven(
             case ("below", _, upper):
               result = value < upper
       evaluated[identity] = result
-    if (definite := evaluated[id(condition)]) is not None:
+    if (definite := evaluated[id(condition)]) is not None and (definite or when is True):
       return definite
 
   def possible(initial: Activation) -> bool:
     pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
-      (iter(((initial, False),)), (), {})
+      (iter(((initial, False),)), ((when, True),), {})
     ]
     remaining: tuple[_Test, ...]
-    remaining_steps = 8_000
+    constraints: dict[str, _Constraints]
+    remaining_steps = 2_000
     while pending:
       alternatives, suffix, constraints = pending[-1]
       choice = next(alternatives, None)
@@ -337,9 +339,8 @@ def activation_proven(
             break
           continue
         clauses = required.get(native, [])
-        domains, clauses, ceiling = constraints.get(
-          native, ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
-        )
+        seed: _Constraints = ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
+        domains, clauses, ceiling = constraints.get(native, seed)
         domains = [*domains, record]
         match current:
           case ("below", _, bound):

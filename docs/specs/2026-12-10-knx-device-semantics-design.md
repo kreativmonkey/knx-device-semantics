@@ -248,8 +248,10 @@ instance's visibility guard. A fingerprint `refs` entry addresses a flat ref or 
 placement guard. The expanded bundle view projects module refs into application-relative
 selectors and indexes them by expanded block ID.
 
-A choose branch inherits the availability of its selector, including on the default
-branch. An ETS assignment records its target, guard and literal or source reference
+A value-dependent choose inherits the availability of its selector, including on
+its default branch. A default-only choose acts as a layout container. For mutually
+dependent placements, the concrete value tests determine the branch inside the
+group and independent placements constrain it from outside. An ETS assignment records its target, guard and literal or source reference
 in the fingerprint. Module placements bind those identifiers to concrete refs. R08
 compares native parameter IDs, retains settings that cannot be overridden, and
 proves definite settled values when the guards and writes allow it. It reports a

@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from kds.activation import combine, negate
+from kds.activation import combine
 from kds.expand import ExpandedApplication, expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
 from kds.model import Block, LibraryProfileType, ModuleSlots, Profile
@@ -129,7 +129,7 @@ def _device_findings(
         derived and block.when is not None and (visible := block_activation(block, fp)) is not None
       ):
         authored = authored_activation(block.when)
-        if activation_proven(combine("any", (negate(visible), authored)), fp):
+        if activation_proven(authored, fp, when=visible):
           yield Finding(
             "R20",
             "error",
@@ -142,17 +142,8 @@ def _device_findings(
             rest = authored_activation(
               block.when.model_copy(update={"all": terms[:index] + terms[index + 1 :]})
             )
-            implied = negate(
-              combine(
-                "all",
-                (
-                  visible,
-                  rest,
-                  negate(authored_activation(block.when.model_copy(update={"all": [term]}))),
-                ),
-              )
-            )
-            if activation_proven(implied, fp):
+            predicate = authored_activation(block.when.model_copy(update={"all": [term]}))
+            if activation_proven(predicate, fp, when=combine("all", (visible, rest))):
               yield Finding(
                 "R20",
                 "warning",
