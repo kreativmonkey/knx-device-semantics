@@ -1,6 +1,88 @@
 manufacturer: M-0083
-application_number: "0011"
+application_number: '0011'
 name: Six-output relay with power metering
 variant: switch-6f-power
 versions:
-  - "12"
+  - '12'
+compatible_build_hashes:
+  '12':
+    C950:
+      fingerprint_sha256: 1d5d3bf6a62403b85af1642e1679563938d8b7d1d033e463875ae37eb1b178ef
+      activation_sha256: 203bfb018fe85300087eabfe1117f5dd89f0029efa8fca8730c258188c2bbc2f
+family: switch-actuator
+derived_activation: true
+coverage:
+  "12":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: covered
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/relay-documented
+    blocks: [relay]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: &id001 [CH-1, CH-2, CH-3, CH-4, CH-5, CH-6]
+      object-1: [O-0_R-10000, O-36_R-85, O-72_R-176, O-108_R-5, O-144_R-116, O-180_R-311]
+      object-2: [O-4_R-10005, O-40_R-119, O-76_R-179, O-112_R-56, O-148_R-246, O-184_R-314]
+    verification: documentation
+    source: https://www.mdt.de/download/MDT_TM_AZI_01_Switch_Actuator_active_power_measurement.pdf
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: *id001
+      object-1: [O-1_R-10009, O-37_R-125, O-73_R-185, O-109_R-115, O-145_R-302, O-181_R-370]
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..13"
+    addressing: name_template
+    instance_bindings:
+      channel:
+        - {first: CH-1, count: 6, stride: [1], repeat: 2}
+        - CH-0
+      object-1: [O-2_R-10002, O-2_R-10010, O-38_R-117, O-38_R-118, O-74_R-177, O-74_R-178, O-110_R-48,
+            O-110_R-55, O-146_R-244, O-146_R-245, O-182_R-312, O-182_R-313, O-217_R-376]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: *id001
+      object-1: [O-3_R-10004, O-39_R-124, O-75_R-184, O-111_R-61, O-147_R-251, O-183_R-319]
+  - module: mdt/switch-actuator
+    alias: mdt/electrical-meter
+    blocks: [electrical-meter]
+    instances: "1..18"
+    addressing: name_template
+    instance_bindings:
+      channel: {first: CH-1, count: 6, stride: [1], repeat: 3}
+      object-1: [O-8_R-9, O-8_R-10, O-8_R-11, O-44_R-135, O-44_R-136, O-44_R-137, O-80_R-222, O-80_R-223,
+            O-80_R-224, O-116_R-71, O-116_R-72, O-116_R-73, O-152_R-261, O-152_R-262, O-152_R-263,
+            O-188_R-329, O-188_R-330, O-188_R-331]
+  - module: mdt/switch-actuator
+    alias: mdt/electrical-meter-2
+    blocks: [electrical-meter-2]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: {first: CH-1, count: 6, stride: [1], repeat: 2}
+      object-1: [O-7_R-6, O-7_R-7, O-43_R-126, O-43_R-127, O-79_R-227, O-79_R-228, O-115_R-62, O-115_R-63,
+            O-151_R-252, O-151_R-253, O-187_R-320, O-187_R-321]
+  - module: mdt/switch-actuator
+    alias: mdt/relay-3
+    blocks: [relay-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-216_R-375

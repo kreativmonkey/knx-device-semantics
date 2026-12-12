@@ -11,7 +11,9 @@ if TYPE_CHECKING:
 
 
 def _run(args: Namespace) -> int:
-  findings = validate(cast(Path, args.root), cast(list[Path], args.paths) or None)
+  findings = validate(
+    cast(Path, args.root), cast(list[Path], args.paths) or None, full=bool(args.full)
+  )
   for item in findings:
     print(item)
   if not findings:
@@ -23,4 +25,5 @@ def register(subparsers: Subparsers) -> None:
   parser = subparsers.add_parser("validate", help="validate repository source data")
   parser.add_argument("paths", type=Path, nargs="*")
   parser.add_argument("--root", type=Path, default=Path("."))
+  parser.add_argument("--full", action="store_true", help="use full local fingerprints")
   parser.set_defaults(handler=_run)

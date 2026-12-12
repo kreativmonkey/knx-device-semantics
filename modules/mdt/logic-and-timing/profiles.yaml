@@ -1,0 +1,103 @@
+profiles:
+  - implements: logic.timed-switch
+    provides:
+      - switch-key-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 12}
+      - {param: $preset-set-2, value: 0}
+    title: Configure timed switching on logic slot {n}
+    verification: inferred
+    id: switch-key-preset
+  - implements: logic.timed-switch
+    provides:
+      - switch-key-2-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 0}
+    title: Switch on a schedule for channel {n}
+    verification: inferred
+    id: switch-key-2-preset
+  - implements: input.light-dim
+    provides:
+      - dim-key-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim on a schedule for channel {n}
+    verification: inferred
+    id: dim-key-preset
+  - implements: input.blind
+    provides:
+      - blind-key-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a shutter on a schedule for channel {n}
+    verification: inferred
+    id: blind-key-preset
+  - implements: scene.trigger
+    provides:
+      - scene-sender-2-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 3}
+    title: Send a scene on a schedule for channel {n}
+    verification: inferred
+    id: scene-sender-2-preset
+  - implements: logic.timed-switch
+    provides:
+      - switch-key-3-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 0}
+    title: Switch on a schedule for channel {n}
+    verification: inferred
+    id: switch-key-3-preset
+  - implements: schedule.shade
+    provides:
+      - blind-key-2-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 4}
+    title: Move a blind on a schedule for channel {n}
+    verification: inferred
+    id: blind-key-2-preset
+  - implements: schedule.shade
+    provides:
+      - blind-key-3-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 5}
+    title: Move a shutter on a schedule for channel {n}
+    verification: inferred
+    id: blind-key-3-preset
+  - implements: input.light-level
+    provides:
+      - dim-key-2-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 6}
+    title: Set a dimming level on a schedule for channel {n}
+    verification: inferred
+    id: dim-key-2-preset
+  - implements: scene.trigger
+    provides:
+      - scene-sender-preset
+    scope: {instance: 1, module: mdt/logic-and-timing}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 1}
+      - {param: $preset-set-3, value: 4}
+    title: Send a scene on a schedule for channel {n}
+    verification: inferred
+    id: scene-sender-preset

@@ -1,0 +1,73 @@
+manufacturer: M-0083
+application_number: "014D"
+name: Outdoor light and temperature sensor
+variant: twilight-temperature-sensor
+versions:
+  - "11"
+derived_activation: true
+family: weather-sensor
+coverage:
+  "11":
+    wind: not_present
+    rain: not_present
+    temperature: covered
+    brightness: covered
+    twilight: covered
+    alarms: not_present
+    water-leak: not_present
+    leak-reset: not_present
+    day-night: covered
+    shading: covered
+    lock: covered
+    scenes: covered
+    surface-heating: not_present
+includes:
+  - module: mdt/weather-sensor
+    alias: mdt/daylight-illuminance
+    blocks: [daylight-illuminance]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-1_R-3
+  - module: mdt/weather-sensor
+    alias: mdt/twilight-illuminance-2
+    blocks: [twilight-illuminance-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-5_R-14
+  - module: mdt/weather-sensor
+    alias: mdt/blind-travel-2
+    blocks: [blind-travel-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-7_R-16
+  - module: mdt/weather-sensor
+    alias: mdt/outdoor-temperature-2
+    blocks: [outdoor-temperature-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-9_R-21
+  - module: mdt/weather-sensor
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-4_R-7, O-8_R-17]
+  - module: mdt/weather-sensor
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-6_R-15
+  - module: mdt/weather-sensor
+    alias: mdt/scene-trigger
+    blocks: [scene-trigger]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-2_R-11, O-3_R-13, O-10_R-23, O-11_R-25]

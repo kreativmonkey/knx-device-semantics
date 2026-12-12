@@ -4,16 +4,37 @@ import os
 import re
 import zlib
 from collections import defaultdict
+from collections.abc import Mapping
+from dataclasses import replace
 from functools import cached_property
+from hashlib import sha256
 from io import BytesIO, TextIOWrapper
 from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import IO, Any, Literal, cast
+from typing import IO, Any, Literal, Self, cast
 
-from pydantic import BaseModel, ConfigDict, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-from kds.appdata import AppId, ApplicationData, ComObjectInfo, ParameterInfo, module_element_id
+from kds.activation import (
+  Activation,
+  ActivationTable,
+  Assignment,
+  activation_parameters,
+  bind_activation,
+  combine,
+)
+from kds.appdata import (
+  ActivationPlacement,
+  AppId,
+  ApplicationData,
+  ComObjectInfo,
+  ParameterInfo,
+  module_element_id,
+  parse_app_id,
+  qualified_module_ref,
+)
+from kds.model import BuildCompatibility
 from kds.series import Row, compact_series, expand_series
 
 _VARIANT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -47,10 +68,87 @@ class ParameterFingerprint(_Record):
   maximum: float | None
 
 
+class IndexedAssignment(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True)
+
+  target: str
+  guard: int
+  value: int | None
+  source: str | None
+
+
+class FingerprintActivation(ActivationTable):
+  writes: list[IndexedAssignment] = Field(default_factory=list[IndexedAssignment])
+  definitions: dict[str, ActivationTable] = Field(default_factory=dict)
+  placements: dict[str, ActivationPlacement] = Field(default_factory=dict)
+
+  @cached_property
+  def assignments(self) -> list[Assignment]:
+    return [
+      Assignment(write.target, self._decoded[write.guard], write.value, write.source)
+      for write in self.writes
+    ]
+
+  @classmethod
+  def from_facts(
+    cls, refs: dict[str, Activation], assignments: tuple[Assignment, ...] | list[Assignment]
+  ) -> Self:
+    guards = {f"@assign/{index}": assignment.guard for index, assignment in enumerate(assignments)}
+    table = cls.from_refs(refs | guards, include_false=True)
+    table.writes = [
+      IndexedAssignment(
+        target=assignment.target,
+        guard=table.refs.pop(f"@assign/{index}"),
+        value=assignment.value,
+        source=assignment.source,
+      )
+      for index, assignment in enumerate(assignments)
+    ]
+    return table
+
+  @model_validator(mode="after")
+  def check_placements(self) -> Self:
+    if any(item.definition not in self.definitions for item in self.placements.values()):
+      raise ValueError("Unknown module activation definition")
+    if any(not 0 <= write.guard < len(self.expressions) for write in self.writes):
+      raise ValueError("Invalid assignment guard index")
+    return self
+
+  def for_ref(self, ref: str) -> Activation:
+    flat = super().for_ref(ref)
+    if flat is True or "_MI-" not in ref:
+      return flat
+    prefix = ref
+    while "_" in prefix:
+      prefix = prefix.rsplit("_", 1)[0]
+      placement = self.placements.get(prefix)
+      if placement is None:
+        continue
+      definition = placement.definition
+      identifier = ref[len(prefix) + 1 :]
+      local = self.definitions[definition].for_ref(identifier)
+      if local is False:
+        return flat
+      bindings = placement.bindings | {definition: prefix}
+
+      def qualify(selector: str, bindings: dict[str, str] = bindings) -> str:
+        stem = selector
+        while "_" in stem:
+          stem = stem.rsplit("_", 1)[0]
+          if stem in bindings:
+            return qualified_module_ref(selector, bindings[stem], stem)
+        return selector
+
+      visibility = combine("all", (super().for_ref(prefix), bind_activation(local, qualify)))
+      return combine("any", (flat, visibility))
+    return flat
+
+
 class Fingerprint(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
   format: Literal[2]
+  scope: Literal["full", "subset"] = "full"
   application_id: str
   manufacturer: str
   application_number: str
@@ -60,7 +158,15 @@ class Fingerprint(BaseModel):
   module_defs: list[_Record]
   com_objects: list[ComObjectFingerprint]
   parameters: list[ParameterFingerprint]
+  activation: FingerprintActivation | None = None
+  activation_manifest: str | None = None
+  memberships: dict[str, list[str]] = Field(default_factory=dict[str, list[str]])
+  _sha256: str | None = PrivateAttr(default=None)
   _templates: dict[str, dict[str, tuple[str, ...]]] = PrivateAttr(default_factory=dict)
+
+  @property
+  def sha256(self) -> str | None:
+    return self._sha256
 
   @property
   def templates(self) -> dict[str, dict[str, tuple[str, ...]]]:
@@ -73,6 +179,26 @@ class Fingerprint(BaseModel):
   @cached_property
   def param_by_id(self) -> dict[str, ParameterFingerprint]:
     return {param.id: param for param in self.parameters}
+
+  @cached_property
+  def assignments_by_parameter(self) -> dict[str, list[Assignment]]:
+    indexed: dict[str, list[Assignment]] = defaultdict(list)
+    if self.activation is not None:
+      for assignment in self.activation.assignments:
+        record = self.param_by_id.get(assignment.target)
+        indexed[record.parameter if record is not None else assignment.target].append(assignment)
+    return indexed
+
+  def visibility_parameters(self, ref: str) -> set[str]:
+    if self.activation is None:
+      return set()
+    if ref not in self._visibility_parameters:
+      self._visibility_parameters[ref] = set(activation_parameters(self.activation.for_ref(ref)))
+    return self._visibility_parameters[ref]
+
+  @cached_property
+  def _visibility_parameters(self) -> dict[str, set[str]]:
+    return {}
 
   @cached_property
   def channel_ids(self) -> set[str]:
@@ -103,9 +229,11 @@ def _ko(ko: ComObjectInfo) -> Row:
   }
 
 
-def _instance_prefix(identifier: str) -> str:
-  before, marker, after = identifier.partition("_MI-")
-  return before + marker + after.partition("_")[0]
+def _instance_prefix(identifier: str, instances: set[str]) -> str | None:
+  for match in re.finditer(r"_MI-[^_]+", identifier):
+    if (prefix := identifier[: match.end()]) in instances:
+      return prefix
+  return None
 
 
 def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
@@ -125,14 +253,24 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     }
 
   def plain(identifier: str) -> bool:
-    return _instance_prefix(identifier) not in instance_ids and not any(
+    return _instance_prefix(identifier, instance_ids) is None and not any(
       identifier.startswith(f"{definition}_") for definition in unused
     )
 
+  by_id = {item.id: item for item in app.com_objects}
+  by_definition: dict[str, list[str]] = defaultdict(list)
+  for item in app.module_instances:
+    by_definition[item.definition].append(item.id)
+  inherited: dict[str, dict[str, str]] = defaultdict(dict[str, str])
   modules: list[Row] = []
   for definition in sorted(unused | app.module_templates.keys()):
     prefix = f"{definition}_"
     template = app.module_templates.get(definition)
+    nested = tuple(f"{child}_" for child in unused if child.startswith(prefix))
+
+    def belongs(identifier: str, prefix: str = prefix, nested: tuple[str, ...] = nested) -> bool:
+      return identifier.startswith(prefix) and not identifier.startswith(nested)
+
     channels, objects, parameters = (
       (template.channels, template.com_objects, template.parameters)
       if template is not None
@@ -140,12 +278,16 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     )
     ko_rows: list[Row] = []
 
-    def local(value: str, prefix: str = prefix, normalize: bool = template is not None) -> str:
+    element_prefix = f"{definition.partition('_')[0]}_" if template is not None else prefix
+
+    def local(
+      value: str, prefix: str = element_prefix, normalize: bool = template is not None
+    ) -> str:
       relative = value.removeprefix(prefix)
       return module_element_id(relative) if normalize else relative
 
     for obj in objects:
-      if not obj.id.startswith(prefix):
+      if not belongs(obj.id):
         continue
       row = _ko(obj)
       row.update(id=local(obj.id), object=local(obj.object_id))
@@ -155,19 +297,23 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
         else:
           row["channel"] = None
           row["external_channel"] = obj.channel
+          for instance_id in by_definition[definition]:
+            concrete = by_id[f"{instance_id}_{row['id']}"].channel
+            if concrete is not None and concrete != obj.channel:
+              inherited[instance_id][row["id"]] = concrete
       if template is not None and obj.base_number is not None:
-        row["base"] = local(obj.base_number.removeprefix(f"{app.app_id.full}_"))
+        row["base"] = local(obj.base_number.removeprefix(f"{app.app_id.full}_"), prefix=prefix)
       ko_rows.append(row)
     modules.append(
       {
         "id": definition,
-        "channels": sorted(local(item.id) for item in channels if item.id.startswith(prefix)),
+        "channels": sorted(local(item.id) for item in channels if belongs(item.id)),
         "com_objects": sorted(ko_rows, key=lambda row: row["id"]),
         "parameters": sorted(
           (
             parameter(item) | {"id": local(item.id), "parameter": local(item.parameter_id)}
             for item in parameters
-            if item.id.startswith(prefix)
+            if belongs(item.id)
           ),
           key=lambda row: row["id"],
         ),
@@ -185,6 +331,11 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
   )
   return {
     "format": 2,
+    "memberships": {
+      ko.id: list(ko.placement_channels)
+      for ko in sorted(app.com_objects, key=lambda item: item.id)
+      if ko.placement_channels is not None
+    },
     "application_id": app.app_id.full,
     "manufacturer": app.app_id.manufacturer,
     "application_number": app.app_id.number,
@@ -201,6 +352,7 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
         "args": item.arguments,
         "channel": item.channel,
       }
+      | ({"external_channels": inherited[item.id]} if item.id in inherited else {})
       for item in sorted(app.module_instances, key=lambda item: item.id)
     ],
     "enum_values": [list(values) for values in enum_values],
@@ -208,6 +360,23 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     "com_object_series": object_series,
     "parameters": parameters,
     "parameter_series": parameter_series,
+    **(
+      {
+        "activation": FingerprintActivation.from_facts(app.activation, app.assignments)
+        .model_copy(
+          update={
+            "definitions": {
+              name: ActivationTable.from_refs(refs)
+              for name, refs in sorted(app.activation_definitions.items())
+            },
+            "placements": app.activation_placements,
+          }
+        )
+        .model_dump(mode="json")
+      }
+      if app.activation is not None
+      else {}
+    ),
   }
 
 
@@ -222,6 +391,13 @@ def fingerprint_path(root: Path, app: AppId, variant: str) -> Path:
     / "fingerprints"
     / f"{app.version}{FINGERPRINT_SUFFIX}"
   )
+
+
+def local_fingerprint_directory(directory: Path) -> Path:
+  if directory.parent.parent.name not in {"devices", "examples"}:
+    return directory
+  root = directory.parents[2]
+  return root / "local" / directory.relative_to(root)
 
 
 def _write_compact(stream: IO[str], data: dict[str, Any]) -> None:
@@ -245,7 +421,7 @@ def _write_compact(stream: IO[str], data: dict[str, Any]) -> None:
 
 
 def write_fingerprint(
-  app: ApplicationData, root: Path, variant: str, *, force: bool = False
+  app: ApplicationData, root: Path, variant: str, *, force: bool = False, data: Row | None = None
 ) -> Path:
   path = fingerprint_path(root, app.app_id, variant)
   path.parent.mkdir(parents=True, exist_ok=True)
@@ -253,7 +429,7 @@ def write_fingerprint(
   try:
     with NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as stream:
       temp = Path(stream.name)
-      _write_gzip(stream, make_fingerprint(app))
+      _write_gzip(stream, make_fingerprint(app) if data is None else data)
     if force:
       temp.replace(path)
     else:
@@ -281,17 +457,80 @@ def _write_gzip(stream: IO[bytes], data: dict[str, Any]) -> None:
     _write_compact(text, data)
 
 
-def check_fingerprint(app: ApplicationData, root: Path, variant: str) -> Path:
-  path = fingerprint_path(root, app.app_id, variant)
+def _matching_build_records(alternate: Fingerprint, canonical: Fingerprint) -> bool:
+  canonical_id = parse_app_id(canonical.application_id)
+  alternate_id = parse_app_id(alternate.application_id)
+  if canonical.hash == alternate.hash or canonical_id != replace(
+    alternate_id, hash=canonical.hash, suffix=canonical_id.suffix
+  ):
+    return False
+  ignore = {"application_id", "hash"}
+  return canonical.model_dump(exclude=ignore) == alternate.model_dump(exclude=ignore)
+
+
+def _fingerprint_bytes(data: Row) -> bytes:
   buffer = BytesIO()
-  _write_gzip(buffer, make_fingerprint(app))
-  if path.read_bytes() != buffer.getvalue():
-    raise ValueError(f"{path} differs from the generated fingerprint")
-  return path
+  _write_gzip(buffer, data)
+  return buffer.getvalue()
+
+
+def check_fingerprint(
+  app: ApplicationData,
+  root: Path,
+  variant: str,
+  *,
+  compatible_builds: Mapping[str, BuildCompatibility] | None = None,
+  activation_sha256: str | None = None,
+  data: Row | None = None,
+) -> Path:
+  path = fingerprint_path(root, app.app_id, variant)
+  stored = path.read_bytes()
+  generated = make_fingerprint(app) if data is None else data
+  if stored == _fingerprint_bytes(generated):
+    return path
+  proof = compatible_builds.get(app.app_id.hash) if compatible_builds else None
+  if proof is not None:
+    if proof.fingerprint_sha256 != sha256(stored).hexdigest():
+      raise ValueError(f"{path} has changed since the compatibility review")
+    if proof.activation_sha256 != activation_sha256:
+      raise ValueError(f"{path} alternate build has different activation facts")
+    if _matching_build_records(_expand_fingerprint(generated), _read_fingerprint(path, stored)):
+      return path
+  raise ValueError(f"{path} differs from the generated fingerprint")
+
+
+def compare_builds(
+  canonical: ApplicationData,
+  canonical_activation: str | None,
+  alternate: ApplicationData,
+  alternate_activation: str | None,
+  root: Path,
+  variant: str,
+  *,
+  data: Row | None = None,
+) -> BuildCompatibility:
+  path = fingerprint_path(root, canonical.app_id, variant)
+  stored = path.read_bytes()
+  original = make_fingerprint(canonical)
+  if stored != _fingerprint_bytes(original if data is None else data):
+    raise ValueError(f"{path} differs from the canonical ETS source")
+  if canonical_activation is None or canonical_activation != alternate_activation:
+    raise ValueError("The normalized activation facts differ between builds")
+  if not _matching_build_records(application_fingerprint(alternate), _expand_fingerprint(original)):
+    raise ValueError("The expanded fingerprint records differ between builds")
+  return BuildCompatibility(
+    fingerprint_sha256=sha256(stored).hexdigest(), activation_sha256=canonical_activation
+  )
+
+
+def application_fingerprint(app: ApplicationData) -> Fingerprint:
+  return _expand_fingerprint(make_fingerprint(app))
 
 
 def _expand_fingerprint(data: Row) -> Fingerprint:
   metadata = data.copy()
+  if (activation := metadata.get("activation")) is not None:
+    metadata["activation"] = FingerprintActivation.model_validate_json(json.dumps(activation))
   modules = metadata.pop("module_defs")
   instances = metadata.pop("module_instances")
   enums = metadata.pop("enum_values")
@@ -331,7 +570,11 @@ def _expand_fingerprint(data: Row) -> Fingerprint:
           if section == "com_objects":
             channel = row["channel"]
             external = row.pop("external_channel", member["channel"])
-            row["channel"] = f"{prefix}_{channel}" if channel is not None else external
+            row["channel"] = (
+              f"{prefix}_{channel}"
+              if channel is not None
+              else member.get("external_channels", {}).get(record["id"], external)
+            )
             if (base := row.pop("base", None)) is not None:
               number = member["args"][base]
               row["number"] = None if number is None else row["number"] + number
@@ -361,10 +604,16 @@ def _expand_fingerprint(data: Row) -> Fingerprint:
 def load_fingerprint(path: Path) -> Fingerprint:
   if not path.name.endswith(FINGERPRINT_SUFFIX):
     raise ValueError(f"Expected a compressed fingerprint: {path}")
+  return _read_fingerprint(path, path.read_bytes())
+
+
+def _read_fingerprint(path: Path, raw: bytes) -> Fingerprint:
   try:
-    data = json.loads(gzip.decompress(path.read_bytes()))
+    data = json.loads(gzip.decompress(raw))
     if not isinstance(data, dict):
       raise TypeError("expected an object")
-    return _expand_fingerprint(cast(Row, data))
+    fingerprint = _expand_fingerprint(cast(Row, data))
+    fingerprint._sha256 = sha256(raw).hexdigest()  # pyright: ignore[reportPrivateUsage]
+    return fingerprint
   except (EOFError, zlib.error, KeyError, TypeError, IndexError, json.JSONDecodeError) as error:
     raise OSError(f"Invalid fingerprint {path}: {error}") from error

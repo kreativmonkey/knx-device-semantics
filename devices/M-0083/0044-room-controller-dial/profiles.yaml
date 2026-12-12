@@ -1,0 +1,41 @@
+profiles:
+  - id: room-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {application: true}
+    set: []
+    provides: [mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: heating-continuous
+    implements: climate.heating-continuous
+    title: Room heating with continuous output
+    scope: {application: true}
+    set:
+      - {param: P-27_R-27, value: 1}
+      - {param: P-86_R-86, value: 0}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/valve-position-2#1/valve-position-2, mdt/comfort-setpoint#1/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: heating-pwm
+    implements: climate.heating-switching
+    title: Room heating with PWM output
+    scope: {application: true}
+    set:
+      - {param: P-27_R-27, value: 1}
+      - {param: P-86_R-86, value: 1}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/valve-switch-2#3/valve-switch-2, mdt/comfort-setpoint#1/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: cooling-continuous
+    implements: climate.cooling-continuous
+    title: Room cooling with continuous output
+    scope: {application: true}
+    set:
+      - {param: P-27_R-27, value: 2}
+      - {param: P-104_R-104, value: 0}
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/valve-position#1/valve-position, mdt/comfort-setpoint#2/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
+    verification: inferred

@@ -1,0 +1,1581 @@
+presets:
+  blind-key:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key
+    block: blind-key
+  colour-control-sensor-3:
+    implements: button.colour
+    title: Send a light colour command
+    verification: inferred
+    module: mdt/colour-control-sensor-3
+    block: colour-control-sensor-3
+  dim-key-5:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key-5
+    block: dim-key-5
+  preset-value-sender:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender
+    block: preset-value-sender
+  raw-button-input:
+    implements: input.push-button-raw
+    title: Forward the pressed and released state
+    verification: inferred
+    module: mdt/raw-button-input
+    block: raw-button-input
+  scene-sender:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender
+    block: scene-sender
+  switch-key:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key
+    block: switch-key
+  colour-control-sensor:
+    implements: button.colour
+    title: Send a light colour command
+    verification: inferred
+    module: mdt/colour-control-sensor
+    block: colour-control-sensor
+  dim-key:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key
+    block: dim-key
+profiles:
+  - id: glass-touch-layout-2-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor, instance: 2}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-119_R-4352, value: 1}
+      - {param: P-327_R-4358, value: 1}
+    provides: [mdt/indoor-climate-sensor#2/indoor-climate-sensor]
+    verification: inferred
+  - id: glass-touch-layout-3-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor-2, instance: 3}
+    set:
+      - {param: P-646_R-1, value: 3}
+      - {param: P-129_R-4384, value: 255}
+      - {param: P-333_R-4390, value: 1}
+    provides: [mdt/indoor-climate-sensor-2#3/indoor-climate-sensor-2]
+    verification: inferred
+  - id: glass-touch-layout-7-1-blind
+    preset: blind-key
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 3, MD-2_M-2_MI-1_UP-254_R-112: 1}
+    prerequisites: &id001 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 1}]
+  - id: glass-touch-layout-7-1-colour
+    preset: colour-control-sensor-3
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 11, MD-2_M-2_MI-1_UP-407_R-1295: 23}
+    prerequisites: *id001
+  - id: glass-touch-layout-7-1-dimmer
+    preset: dim-key-5
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 2}
+    prerequisites: *id001
+  - id: glass-touch-layout-7-1-preset
+    preset: preset-value-sender
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 4, MD-2_M-2_MI-1_UP-127_R-208: 4, MD-2_M-2_MI-1_P-129_R-211:
+        3}
+    prerequisites: *id001
+  - id: glass-touch-layout-7-1-raw
+    preset: raw-button-input
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 50, MD-2_M-2_MI-1_UP-420_R-2145: 1,
+        MD-2_M-2_MI-1_UP-422_R-2146: 0}
+    prerequisites: *id001
+  - id: glass-touch-layout-7-1-scene
+    preset: scene-sender
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 10, MD-2_M-2_MI-1_UP-406_R-1235: 0}
+    prerequisites: *id001
+  - id: glass-touch-layout-7-1-switch
+    preset: switch-key
+    scope: 1
+    set: {P-646_R-1: 2, MD-2_M-2_MI-1_P-107_R-5: 1, MD-2_M-2_MI-1_UP-110_R-6: 1}
+    prerequisites: *id001
+  - id: glass-touch-layout-7-2-blind
+    preset: blind-key
+    scope: 3
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 3, MD-2_M-2_MI-2_UP-254_R-112: 1}
+    prerequisites: &id002 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 2}]
+  - id: glass-touch-layout-7-2-colour
+    preset: colour-control-sensor-3
+    scope: 3
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 11, MD-2_M-2_MI-2_UP-407_R-1295: 23}
+    prerequisites: *id002
+  - id: glass-touch-layout-7-2-dimmer
+    preset: dim-key-5
+    scope: 2
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 2}
+    prerequisites: *id002
+  - id: glass-touch-layout-7-2-preset
+    preset: preset-value-sender
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 4, MD-2_M-2_MI-2_UP-127_R-208: 4, MD-2_M-2_MI-2_P-129_R-211:
+        3}
+    prerequisites: *id002
+  - id: glass-touch-layout-7-2-raw
+    preset: raw-button-input
+    scope: 2
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 50, MD-2_M-2_MI-2_UP-420_R-2145: 1,
+        MD-2_M-2_MI-2_UP-422_R-2146: 0}
+    prerequisites: *id002
+  - id: glass-touch-layout-7-2-scene
+    preset: scene-sender
+    scope: 3
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 10, MD-2_M-2_MI-2_UP-406_R-1235: 0}
+    prerequisites: *id002
+  - id: glass-touch-layout-7-2-switch
+    preset: switch-key
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-2_P-107_R-5: 1, MD-2_M-2_MI-2_UP-110_R-6: 1}
+    prerequisites: *id002
+  - id: glass-touch-layout-7-3-blind
+    preset: blind-key
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 3, MD-2_M-2_MI-3_UP-254_R-112: 1}
+    prerequisites: &id003 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 3}]
+  - id: glass-touch-layout-7-3-colour
+    preset: colour-control-sensor-3
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 11, MD-2_M-2_MI-3_UP-407_R-1295: 23}
+    prerequisites: *id003
+  - id: glass-touch-layout-7-3-dimmer
+    preset: dim-key-5
+    scope: 3
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 2}
+    prerequisites: *id003
+  - id: glass-touch-layout-7-3-preset
+    preset: preset-value-sender
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 4, MD-2_M-2_MI-3_UP-127_R-208: 4, MD-2_M-2_MI-3_P-129_R-211:
+        3}
+    prerequisites: *id003
+  - id: glass-touch-layout-7-3-raw
+    preset: raw-button-input
+    scope: 3
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 50, MD-2_M-2_MI-3_UP-420_R-2145: 1,
+        MD-2_M-2_MI-3_UP-422_R-2146: 0}
+    prerequisites: *id003
+  - id: glass-touch-layout-7-3-scene
+    preset: scene-sender
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 10, MD-2_M-2_MI-3_UP-406_R-1235: 0}
+    prerequisites: *id003
+  - id: glass-touch-layout-7-3-switch
+    preset: switch-key
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-2_MI-3_P-107_R-5: 1, MD-2_M-2_MI-3_UP-110_R-6: 1}
+    prerequisites: *id003
+  - id: glass-touch-layout-7-4-blind
+    preset: blind-key
+    scope: 7
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 3, MD-2_M-2_MI-4_UP-254_R-112: 1}
+    prerequisites: &id004 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 4}]
+  - id: glass-touch-layout-7-4-colour
+    preset: colour-control-sensor-3
+    scope: 7
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 11, MD-2_M-2_MI-4_UP-407_R-1295: 23}
+    prerequisites: *id004
+  - id: glass-touch-layout-7-4-dimmer
+    preset: dim-key-5
+    scope: 4
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 2}
+    prerequisites: *id004
+  - id: glass-touch-layout-7-4-preset
+    preset: preset-value-sender
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 4, MD-2_M-2_MI-4_UP-127_R-208: 4, MD-2_M-2_MI-4_P-129_R-211:
+        3}
+    prerequisites: *id004
+  - id: glass-touch-layout-7-4-raw
+    preset: raw-button-input
+    scope: 4
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 50, MD-2_M-2_MI-4_UP-420_R-2145: 1,
+        MD-2_M-2_MI-4_UP-422_R-2146: 0}
+    prerequisites: *id004
+  - id: glass-touch-layout-7-4-scene
+    preset: scene-sender
+    scope: 7
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 10, MD-2_M-2_MI-4_UP-406_R-1235: 0}
+    prerequisites: *id004
+  - id: glass-touch-layout-7-4-switch
+    preset: switch-key
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-2_MI-4_P-107_R-5: 1, MD-2_M-2_MI-4_UP-110_R-6: 1}
+    prerequisites: *id004
+  - id: glass-touch-layout-7-5-blind
+    preset: blind-key
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 3, MD-2_M-2_MI-5_UP-254_R-112: 1}
+    prerequisites: &id005 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 5}]
+  - id: glass-touch-layout-7-5-colour
+    preset: colour-control-sensor-3
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 11, MD-2_M-2_MI-5_UP-407_R-1295: 23}
+    prerequisites: *id005
+  - id: glass-touch-layout-7-5-dimmer
+    preset: dim-key-5
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 2}
+    prerequisites: *id005
+  - id: glass-touch-layout-7-5-preset
+    preset: preset-value-sender
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 4, MD-2_M-2_MI-5_UP-127_R-208: 4, MD-2_M-2_MI-5_P-129_R-211:
+        3}
+    prerequisites: *id005
+  - id: glass-touch-layout-7-5-raw
+    preset: raw-button-input
+    scope: 5
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 50, MD-2_M-2_MI-5_UP-420_R-2145: 1,
+        MD-2_M-2_MI-5_UP-422_R-2146: 0}
+    prerequisites: *id005
+  - id: glass-touch-layout-7-5-scene
+    preset: scene-sender
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 10, MD-2_M-2_MI-5_UP-406_R-1235: 0}
+    prerequisites: *id005
+  - id: glass-touch-layout-7-5-switch
+    preset: switch-key
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-2_MI-5_P-107_R-5: 1, MD-2_M-2_MI-5_UP-110_R-6: 1}
+    prerequisites: *id005
+  - id: glass-touch-layout-7-6-blind
+    preset: blind-key
+    scope: 11
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 3, MD-2_M-2_MI-6_UP-254_R-112: 1}
+    prerequisites: &id006 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 6}]
+  - id: glass-touch-layout-7-6-colour
+    preset: colour-control-sensor-3
+    scope: 11
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 11, MD-2_M-2_MI-6_UP-407_R-1295: 23}
+    prerequisites: *id006
+  - id: glass-touch-layout-7-6-dimmer
+    preset: dim-key-5
+    scope: 6
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 2}
+    prerequisites: *id006
+  - id: glass-touch-layout-7-6-preset
+    preset: preset-value-sender
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 4, MD-2_M-2_MI-6_UP-127_R-208: 4, MD-2_M-2_MI-6_P-129_R-211:
+        3}
+    prerequisites: *id006
+  - id: glass-touch-layout-7-6-raw
+    preset: raw-button-input
+    scope: 6
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 50, MD-2_M-2_MI-6_UP-420_R-2145: 1,
+        MD-2_M-2_MI-6_UP-422_R-2146: 0}
+    prerequisites: *id006
+  - id: glass-touch-layout-7-6-scene
+    preset: scene-sender
+    scope: 11
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 10, MD-2_M-2_MI-6_UP-406_R-1235: 0}
+    prerequisites: *id006
+  - id: glass-touch-layout-7-6-switch
+    preset: switch-key
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-2_MI-6_P-107_R-5: 1, MD-2_M-2_MI-6_UP-110_R-6: 1}
+    prerequisites: *id006
+  - id: glass-touch-layout-7-7-blind
+    preset: blind-key
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 3, MD-2_M-2_MI-7_UP-254_R-112: 1}
+    prerequisites: &id007 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 7}]
+  - id: glass-touch-layout-7-7-colour
+    preset: colour-control-sensor-3
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 11, MD-2_M-2_MI-7_UP-407_R-1295: 23}
+    prerequisites: *id007
+  - id: glass-touch-layout-7-7-dimmer
+    preset: dim-key-5
+    scope: 7
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 2}
+    prerequisites: *id007
+  - id: glass-touch-layout-7-7-preset
+    preset: preset-value-sender
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 4, MD-2_M-2_MI-7_UP-127_R-208: 4, MD-2_M-2_MI-7_P-129_R-211:
+        3}
+    prerequisites: *id007
+  - id: glass-touch-layout-7-7-raw
+    preset: raw-button-input
+    scope: 7
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 50, MD-2_M-2_MI-7_UP-420_R-2145: 1,
+        MD-2_M-2_MI-7_UP-422_R-2146: 0}
+    prerequisites: *id007
+  - id: glass-touch-layout-7-7-scene
+    preset: scene-sender
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 10, MD-2_M-2_MI-7_UP-406_R-1235: 0}
+    prerequisites: *id007
+  - id: glass-touch-layout-7-7-switch
+    preset: switch-key
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-2_MI-7_P-107_R-5: 1, MD-2_M-2_MI-7_UP-110_R-6: 1}
+    prerequisites: *id007
+  - id: glass-touch-layout-7-8-blind
+    preset: blind-key
+    scope: 15
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 3, MD-2_M-2_MI-8_UP-254_R-112: 1}
+    prerequisites: &id008 [{param: P-646_R-1, in: [2]}, {param: P-5_R-310, at_least: 8}]
+  - id: glass-touch-layout-7-8-colour
+    preset: colour-control-sensor-3
+    scope: 15
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 11, MD-2_M-2_MI-8_UP-407_R-1295: 23}
+    prerequisites: *id008
+  - id: glass-touch-layout-7-8-dimmer
+    preset: dim-key-5
+    scope: 8
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 2}
+    prerequisites: *id008
+  - id: glass-touch-layout-7-8-preset
+    preset: preset-value-sender
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 4, MD-2_M-2_MI-8_UP-127_R-208: 4, MD-2_M-2_MI-8_P-129_R-211:
+        3}
+    prerequisites: *id008
+  - id: glass-touch-layout-7-8-raw
+    preset: raw-button-input
+    scope: 8
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 50, MD-2_M-2_MI-8_UP-420_R-2145: 1,
+        MD-2_M-2_MI-8_UP-422_R-2146: 0}
+    prerequisites: *id008
+  - id: glass-touch-layout-7-8-scene
+    preset: scene-sender
+    scope: 15
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 10, MD-2_M-2_MI-8_UP-406_R-1235: 0}
+    prerequisites: *id008
+  - id: glass-touch-layout-7-8-switch
+    preset: switch-key
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-2_MI-8_P-107_R-5: 1, MD-2_M-2_MI-8_UP-110_R-6: 1}
+    prerequisites: *id008
+  - id: glass-touch-layout-7-set-2-1-blind
+    preset: blind-key
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 3, MD-2_M-6_MI-1_UP-254_R-112: 1}
+    prerequisites: &id009 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 1}]
+  - id: glass-touch-layout-7-set-2-1-colour
+    preset: colour-control-sensor-3
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 11, MD-2_M-6_MI-1_UP-407_R-1295: 23}
+    prerequisites: *id009
+  - id: glass-touch-layout-7-set-2-1-dimmer
+    preset: dim-key-5
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 2}
+    prerequisites: *id009
+  - id: glass-touch-layout-7-set-2-1-preset
+    preset: preset-value-sender
+    scope: 33
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 4, MD-2_M-6_MI-1_UP-127_R-208: 4, MD-2_M-6_MI-1_P-129_R-211:
+        3}
+    prerequisites: *id009
+  - id: glass-touch-layout-7-set-2-1-raw
+    preset: raw-button-input
+    scope: 9
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 50, MD-2_M-6_MI-1_UP-420_R-2145: 1,
+        MD-2_M-6_MI-1_UP-422_R-2146: 0}
+    prerequisites: *id009
+  - id: glass-touch-layout-7-set-2-1-scene
+    preset: scene-sender
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 10, MD-2_M-6_MI-1_UP-406_R-1235: 0}
+    prerequisites: *id009
+  - id: glass-touch-layout-7-set-2-1-switch
+    preset: switch-key
+    scope: 33
+    set: {P-646_R-1: 2, MD-2_M-6_MI-1_P-107_R-5: 1, MD-2_M-6_MI-1_UP-110_R-6: 1}
+    prerequisites: *id009
+  - id: glass-touch-layout-7-set-2-2-blind
+    preset: blind-key
+    scope: 19
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 3, MD-2_M-6_MI-2_UP-254_R-112: 1}
+    prerequisites: &id010 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 2}]
+  - id: glass-touch-layout-7-set-2-2-colour
+    preset: colour-control-sensor-3
+    scope: 19
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 11, MD-2_M-6_MI-2_UP-407_R-1295: 23}
+    prerequisites: *id010
+  - id: glass-touch-layout-7-set-2-2-dimmer
+    preset: dim-key-5
+    scope: 10
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 2}
+    prerequisites: *id010
+  - id: glass-touch-layout-7-set-2-2-preset
+    preset: preset-value-sender
+    scope: 37
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 4, MD-2_M-6_MI-2_UP-127_R-208: 4, MD-2_M-6_MI-2_P-129_R-211:
+        3}
+    prerequisites: *id010
+  - id: glass-touch-layout-7-set-2-2-raw
+    preset: raw-button-input
+    scope: 10
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 50, MD-2_M-6_MI-2_UP-420_R-2145: 1,
+        MD-2_M-6_MI-2_UP-422_R-2146: 0}
+    prerequisites: *id010
+  - id: glass-touch-layout-7-set-2-2-scene
+    preset: scene-sender
+    scope: 19
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 10, MD-2_M-6_MI-2_UP-406_R-1235: 0}
+    prerequisites: *id010
+  - id: glass-touch-layout-7-set-2-2-switch
+    preset: switch-key
+    scope: 37
+    set: {P-646_R-1: 2, MD-2_M-6_MI-2_P-107_R-5: 1, MD-2_M-6_MI-2_UP-110_R-6: 1}
+    prerequisites: *id010
+  - id: glass-touch-layout-7-set-2-3-blind
+    preset: blind-key
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 3, MD-2_M-6_MI-3_UP-254_R-112: 1}
+    prerequisites: &id011 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 3}]
+  - id: glass-touch-layout-7-set-2-3-colour
+    preset: colour-control-sensor-3
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 11, MD-2_M-6_MI-3_UP-407_R-1295: 23}
+    prerequisites: *id011
+  - id: glass-touch-layout-7-set-2-3-dimmer
+    preset: dim-key-5
+    scope: 11
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 2}
+    prerequisites: *id011
+  - id: glass-touch-layout-7-set-2-3-preset
+    preset: preset-value-sender
+    scope: 41
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 4, MD-2_M-6_MI-3_UP-127_R-208: 4, MD-2_M-6_MI-3_P-129_R-211:
+        3}
+    prerequisites: *id011
+  - id: glass-touch-layout-7-set-2-3-raw
+    preset: raw-button-input
+    scope: 11
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 50, MD-2_M-6_MI-3_UP-420_R-2145: 1,
+        MD-2_M-6_MI-3_UP-422_R-2146: 0}
+    prerequisites: *id011
+  - id: glass-touch-layout-7-set-2-3-scene
+    preset: scene-sender
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 10, MD-2_M-6_MI-3_UP-406_R-1235: 0}
+    prerequisites: *id011
+  - id: glass-touch-layout-7-set-2-3-switch
+    preset: switch-key
+    scope: 41
+    set: {P-646_R-1: 2, MD-2_M-6_MI-3_P-107_R-5: 1, MD-2_M-6_MI-3_UP-110_R-6: 1}
+    prerequisites: *id011
+  - id: glass-touch-layout-7-set-2-4-blind
+    preset: blind-key
+    scope: 23
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 3, MD-2_M-6_MI-4_UP-254_R-112: 1}
+    prerequisites: &id012 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 4}]
+  - id: glass-touch-layout-7-set-2-4-colour
+    preset: colour-control-sensor-3
+    scope: 23
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 11, MD-2_M-6_MI-4_UP-407_R-1295: 23}
+    prerequisites: *id012
+  - id: glass-touch-layout-7-set-2-4-dimmer
+    preset: dim-key-5
+    scope: 12
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 2}
+    prerequisites: *id012
+  - id: glass-touch-layout-7-set-2-4-preset
+    preset: preset-value-sender
+    scope: 45
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 4, MD-2_M-6_MI-4_UP-127_R-208: 4, MD-2_M-6_MI-4_P-129_R-211:
+        3}
+    prerequisites: *id012
+  - id: glass-touch-layout-7-set-2-4-raw
+    preset: raw-button-input
+    scope: 12
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 50, MD-2_M-6_MI-4_UP-420_R-2145: 1,
+        MD-2_M-6_MI-4_UP-422_R-2146: 0}
+    prerequisites: *id012
+  - id: glass-touch-layout-7-set-2-4-scene
+    preset: scene-sender
+    scope: 23
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 10, MD-2_M-6_MI-4_UP-406_R-1235: 0}
+    prerequisites: *id012
+  - id: glass-touch-layout-7-set-2-4-switch
+    preset: switch-key
+    scope: 45
+    set: {P-646_R-1: 2, MD-2_M-6_MI-4_P-107_R-5: 1, MD-2_M-6_MI-4_UP-110_R-6: 1}
+    prerequisites: *id012
+  - id: glass-touch-layout-7-set-2-5-blind
+    preset: blind-key
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 3, MD-2_M-6_MI-5_UP-254_R-112: 1}
+    prerequisites: &id013 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 5}]
+  - id: glass-touch-layout-7-set-2-5-colour
+    preset: colour-control-sensor-3
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 11, MD-2_M-6_MI-5_UP-407_R-1295: 23}
+    prerequisites: *id013
+  - id: glass-touch-layout-7-set-2-5-dimmer
+    preset: dim-key-5
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 2}
+    prerequisites: *id013
+  - id: glass-touch-layout-7-set-2-5-preset
+    preset: preset-value-sender
+    scope: 49
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 4, MD-2_M-6_MI-5_UP-127_R-208: 4, MD-2_M-6_MI-5_P-129_R-211:
+        3}
+    prerequisites: *id013
+  - id: glass-touch-layout-7-set-2-5-raw
+    preset: raw-button-input
+    scope: 13
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 50, MD-2_M-6_MI-5_UP-420_R-2145: 1,
+        MD-2_M-6_MI-5_UP-422_R-2146: 0}
+    prerequisites: *id013
+  - id: glass-touch-layout-7-set-2-5-scene
+    preset: scene-sender
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 10, MD-2_M-6_MI-5_UP-406_R-1235: 0}
+    prerequisites: *id013
+  - id: glass-touch-layout-7-set-2-5-switch
+    preset: switch-key
+    scope: 49
+    set: {P-646_R-1: 2, MD-2_M-6_MI-5_P-107_R-5: 1, MD-2_M-6_MI-5_UP-110_R-6: 1}
+    prerequisites: *id013
+  - id: glass-touch-layout-7-set-2-6-blind
+    preset: blind-key
+    scope: 27
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 3, MD-2_M-6_MI-6_UP-254_R-112: 1}
+    prerequisites: &id014 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 6}]
+  - id: glass-touch-layout-7-set-2-6-colour
+    preset: colour-control-sensor-3
+    scope: 27
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 11, MD-2_M-6_MI-6_UP-407_R-1295: 23}
+    prerequisites: *id014
+  - id: glass-touch-layout-7-set-2-6-dimmer
+    preset: dim-key-5
+    scope: 14
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 2}
+    prerequisites: *id014
+  - id: glass-touch-layout-7-set-2-6-preset
+    preset: preset-value-sender
+    scope: 53
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 4, MD-2_M-6_MI-6_UP-127_R-208: 4, MD-2_M-6_MI-6_P-129_R-211:
+        3}
+    prerequisites: *id014
+  - id: glass-touch-layout-7-set-2-6-raw
+    preset: raw-button-input
+    scope: 14
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 50, MD-2_M-6_MI-6_UP-420_R-2145: 1,
+        MD-2_M-6_MI-6_UP-422_R-2146: 0}
+    prerequisites: *id014
+  - id: glass-touch-layout-7-set-2-6-scene
+    preset: scene-sender
+    scope: 27
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 10, MD-2_M-6_MI-6_UP-406_R-1235: 0}
+    prerequisites: *id014
+  - id: glass-touch-layout-7-set-2-6-switch
+    preset: switch-key
+    scope: 53
+    set: {P-646_R-1: 2, MD-2_M-6_MI-6_P-107_R-5: 1, MD-2_M-6_MI-6_UP-110_R-6: 1}
+    prerequisites: *id014
+  - id: glass-touch-layout-7-set-2-7-blind
+    preset: blind-key
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 3, MD-2_M-6_MI-7_UP-254_R-112: 1}
+    prerequisites: &id015 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 7}]
+  - id: glass-touch-layout-7-set-2-7-colour
+    preset: colour-control-sensor-3
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 11, MD-2_M-6_MI-7_UP-407_R-1295: 23}
+    prerequisites: *id015
+  - id: glass-touch-layout-7-set-2-7-dimmer
+    preset: dim-key-5
+    scope: 15
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 2}
+    prerequisites: *id015
+  - id: glass-touch-layout-7-set-2-7-preset
+    preset: preset-value-sender
+    scope: 57
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 4, MD-2_M-6_MI-7_UP-127_R-208: 4, MD-2_M-6_MI-7_P-129_R-211:
+        3}
+    prerequisites: *id015
+  - id: glass-touch-layout-7-set-2-7-raw
+    preset: raw-button-input
+    scope: 15
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 50, MD-2_M-6_MI-7_UP-420_R-2145: 1,
+        MD-2_M-6_MI-7_UP-422_R-2146: 0}
+    prerequisites: *id015
+  - id: glass-touch-layout-7-set-2-7-scene
+    preset: scene-sender
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 10, MD-2_M-6_MI-7_UP-406_R-1235: 0}
+    prerequisites: *id015
+  - id: glass-touch-layout-7-set-2-7-switch
+    preset: switch-key
+    scope: 57
+    set: {P-646_R-1: 2, MD-2_M-6_MI-7_P-107_R-5: 1, MD-2_M-6_MI-7_UP-110_R-6: 1}
+    prerequisites: *id015
+  - id: glass-touch-layout-7-set-2-8-blind
+    preset: blind-key
+    scope: 31
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 3, MD-2_M-6_MI-8_UP-254_R-112: 1}
+    prerequisites: &id016 [{param: P-646_R-1, in: [2]}, {param: P-5_R-312, at_least: 8}]
+  - id: glass-touch-layout-7-set-2-8-colour
+    preset: colour-control-sensor-3
+    scope: 31
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 11, MD-2_M-6_MI-8_UP-407_R-1295: 23}
+    prerequisites: *id016
+  - id: glass-touch-layout-7-set-2-8-dimmer
+    preset: dim-key-5
+    scope: 16
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 2}
+    prerequisites: *id016
+  - id: glass-touch-layout-7-set-2-8-preset
+    preset: preset-value-sender
+    scope: 61
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 4, MD-2_M-6_MI-8_UP-127_R-208: 4, MD-2_M-6_MI-8_P-129_R-211:
+        3}
+    prerequisites: *id016
+  - id: glass-touch-layout-7-set-2-8-raw
+    preset: raw-button-input
+    scope: 16
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 50, MD-2_M-6_MI-8_UP-420_R-2145: 1,
+        MD-2_M-6_MI-8_UP-422_R-2146: 0}
+    prerequisites: *id016
+  - id: glass-touch-layout-7-set-2-8-scene
+    preset: scene-sender
+    scope: 31
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 10, MD-2_M-6_MI-8_UP-406_R-1235: 0}
+    prerequisites: *id016
+  - id: glass-touch-layout-7-set-2-8-switch
+    preset: switch-key
+    scope: 61
+    set: {P-646_R-1: 2, MD-2_M-6_MI-8_P-107_R-5: 1, MD-2_M-6_MI-8_UP-110_R-6: 1}
+    prerequisites: *id016
+  - id: glass-touch-layout-7-set-3-1-blind
+    preset: blind-key
+    scope: 33
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 3, MD-2_M-7_MI-1_UP-254_R-112: 1}
+    prerequisites: &id017 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 1}]
+  - id: glass-touch-layout-7-set-3-1-colour
+    preset: colour-control-sensor-3
+    scope: 33
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 11, MD-2_M-7_MI-1_UP-407_R-1295: 23}
+    prerequisites: *id017
+  - id: glass-touch-layout-7-set-3-1-dimmer
+    preset: dim-key-5
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 2}
+    prerequisites: *id017
+  - id: glass-touch-layout-7-set-3-1-preset
+    preset: preset-value-sender
+    scope: 65
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 4, MD-2_M-7_MI-1_UP-127_R-208: 4, MD-2_M-7_MI-1_P-129_R-211:
+        3}
+    prerequisites: *id017
+  - id: glass-touch-layout-7-set-3-1-raw
+    preset: raw-button-input
+    scope: 17
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 50, MD-2_M-7_MI-1_UP-420_R-2145: 1,
+        MD-2_M-7_MI-1_UP-422_R-2146: 0}
+    prerequisites: *id017
+  - id: glass-touch-layout-7-set-3-1-scene
+    preset: scene-sender
+    scope: 33
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 10, MD-2_M-7_MI-1_UP-406_R-1235: 0}
+    prerequisites: *id017
+  - id: glass-touch-layout-7-set-3-1-switch
+    preset: switch-key
+    scope: 65
+    set: {P-646_R-1: 2, MD-2_M-7_MI-1_P-107_R-5: 1, MD-2_M-7_MI-1_UP-110_R-6: 1}
+    prerequisites: *id017
+  - id: glass-touch-layout-7-set-3-2-blind
+    preset: blind-key
+    scope: 35
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 3, MD-2_M-7_MI-2_UP-254_R-112: 1}
+    prerequisites: &id018 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 2}]
+  - id: glass-touch-layout-7-set-3-2-colour
+    preset: colour-control-sensor-3
+    scope: 35
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 11, MD-2_M-7_MI-2_UP-407_R-1295: 23}
+    prerequisites: *id018
+  - id: glass-touch-layout-7-set-3-2-dimmer
+    preset: dim-key-5
+    scope: 18
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 2}
+    prerequisites: *id018
+  - id: glass-touch-layout-7-set-3-2-preset
+    preset: preset-value-sender
+    scope: 69
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 4, MD-2_M-7_MI-2_UP-127_R-208: 4, MD-2_M-7_MI-2_P-129_R-211:
+        3}
+    prerequisites: *id018
+  - id: glass-touch-layout-7-set-3-2-raw
+    preset: raw-button-input
+    scope: 18
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 50, MD-2_M-7_MI-2_UP-420_R-2145: 1,
+        MD-2_M-7_MI-2_UP-422_R-2146: 0}
+    prerequisites: *id018
+  - id: glass-touch-layout-7-set-3-2-scene
+    preset: scene-sender
+    scope: 35
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 10, MD-2_M-7_MI-2_UP-406_R-1235: 0}
+    prerequisites: *id018
+  - id: glass-touch-layout-7-set-3-2-switch
+    preset: switch-key
+    scope: 69
+    set: {P-646_R-1: 2, MD-2_M-7_MI-2_P-107_R-5: 1, MD-2_M-7_MI-2_UP-110_R-6: 1}
+    prerequisites: *id018
+  - id: glass-touch-layout-7-set-3-3-blind
+    preset: blind-key
+    scope: 37
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 3, MD-2_M-7_MI-3_UP-254_R-112: 1}
+    prerequisites: &id019 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 3}]
+  - id: glass-touch-layout-7-set-3-3-colour
+    preset: colour-control-sensor-3
+    scope: 37
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 11, MD-2_M-7_MI-3_UP-407_R-1295: 23}
+    prerequisites: *id019
+  - id: glass-touch-layout-7-set-3-3-dimmer
+    preset: dim-key-5
+    scope: 19
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 2}
+    prerequisites: *id019
+  - id: glass-touch-layout-7-set-3-3-preset
+    preset: preset-value-sender
+    scope: 73
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 4, MD-2_M-7_MI-3_UP-127_R-208: 4, MD-2_M-7_MI-3_P-129_R-211:
+        3}
+    prerequisites: *id019
+  - id: glass-touch-layout-7-set-3-3-raw
+    preset: raw-button-input
+    scope: 19
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 50, MD-2_M-7_MI-3_UP-420_R-2145: 1,
+        MD-2_M-7_MI-3_UP-422_R-2146: 0}
+    prerequisites: *id019
+  - id: glass-touch-layout-7-set-3-3-scene
+    preset: scene-sender
+    scope: 37
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 10, MD-2_M-7_MI-3_UP-406_R-1235: 0}
+    prerequisites: *id019
+  - id: glass-touch-layout-7-set-3-3-switch
+    preset: switch-key
+    scope: 73
+    set: {P-646_R-1: 2, MD-2_M-7_MI-3_P-107_R-5: 1, MD-2_M-7_MI-3_UP-110_R-6: 1}
+    prerequisites: *id019
+  - id: glass-touch-layout-7-set-3-4-blind
+    preset: blind-key
+    scope: 39
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 3, MD-2_M-7_MI-4_UP-254_R-112: 1}
+    prerequisites: &id020 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 4}]
+  - id: glass-touch-layout-7-set-3-4-colour
+    preset: colour-control-sensor-3
+    scope: 39
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 11, MD-2_M-7_MI-4_UP-407_R-1295: 23}
+    prerequisites: *id020
+  - id: glass-touch-layout-7-set-3-4-dimmer
+    preset: dim-key-5
+    scope: 20
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 2}
+    prerequisites: *id020
+  - id: glass-touch-layout-7-set-3-4-preset
+    preset: preset-value-sender
+    scope: 77
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 4, MD-2_M-7_MI-4_UP-127_R-208: 4, MD-2_M-7_MI-4_P-129_R-211:
+        3}
+    prerequisites: *id020
+  - id: glass-touch-layout-7-set-3-4-raw
+    preset: raw-button-input
+    scope: 20
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 50, MD-2_M-7_MI-4_UP-420_R-2145: 1,
+        MD-2_M-7_MI-4_UP-422_R-2146: 0}
+    prerequisites: *id020
+  - id: glass-touch-layout-7-set-3-4-scene
+    preset: scene-sender
+    scope: 39
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 10, MD-2_M-7_MI-4_UP-406_R-1235: 0}
+    prerequisites: *id020
+  - id: glass-touch-layout-7-set-3-4-switch
+    preset: switch-key
+    scope: 77
+    set: {P-646_R-1: 2, MD-2_M-7_MI-4_P-107_R-5: 1, MD-2_M-7_MI-4_UP-110_R-6: 1}
+    prerequisites: *id020
+  - id: glass-touch-layout-7-set-3-5-blind
+    preset: blind-key
+    scope: 41
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 3, MD-2_M-7_MI-5_UP-254_R-112: 1}
+    prerequisites: &id021 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 5}]
+  - id: glass-touch-layout-7-set-3-5-colour
+    preset: colour-control-sensor-3
+    scope: 41
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 11, MD-2_M-7_MI-5_UP-407_R-1295: 23}
+    prerequisites: *id021
+  - id: glass-touch-layout-7-set-3-5-dimmer
+    preset: dim-key-5
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 2}
+    prerequisites: *id021
+  - id: glass-touch-layout-7-set-3-5-preset
+    preset: preset-value-sender
+    scope: 81
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 4, MD-2_M-7_MI-5_UP-127_R-208: 4, MD-2_M-7_MI-5_P-129_R-211:
+        3}
+    prerequisites: *id021
+  - id: glass-touch-layout-7-set-3-5-raw
+    preset: raw-button-input
+    scope: 21
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 50, MD-2_M-7_MI-5_UP-420_R-2145: 1,
+        MD-2_M-7_MI-5_UP-422_R-2146: 0}
+    prerequisites: *id021
+  - id: glass-touch-layout-7-set-3-5-scene
+    preset: scene-sender
+    scope: 41
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 10, MD-2_M-7_MI-5_UP-406_R-1235: 0}
+    prerequisites: *id021
+  - id: glass-touch-layout-7-set-3-5-switch
+    preset: switch-key
+    scope: 81
+    set: {P-646_R-1: 2, MD-2_M-7_MI-5_P-107_R-5: 1, MD-2_M-7_MI-5_UP-110_R-6: 1}
+    prerequisites: *id021
+  - id: glass-touch-layout-7-set-3-6-blind
+    preset: blind-key
+    scope: 43
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 3, MD-2_M-7_MI-6_UP-254_R-112: 1}
+    prerequisites: &id022 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 6}]
+  - id: glass-touch-layout-7-set-3-6-colour
+    preset: colour-control-sensor-3
+    scope: 43
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 11, MD-2_M-7_MI-6_UP-407_R-1295: 23}
+    prerequisites: *id022
+  - id: glass-touch-layout-7-set-3-6-dimmer
+    preset: dim-key-5
+    scope: 22
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 2}
+    prerequisites: *id022
+  - id: glass-touch-layout-7-set-3-6-preset
+    preset: preset-value-sender
+    scope: 85
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 4, MD-2_M-7_MI-6_UP-127_R-208: 4, MD-2_M-7_MI-6_P-129_R-211:
+        3}
+    prerequisites: *id022
+  - id: glass-touch-layout-7-set-3-6-raw
+    preset: raw-button-input
+    scope: 22
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 50, MD-2_M-7_MI-6_UP-420_R-2145: 1,
+        MD-2_M-7_MI-6_UP-422_R-2146: 0}
+    prerequisites: *id022
+  - id: glass-touch-layout-7-set-3-6-scene
+    preset: scene-sender
+    scope: 43
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 10, MD-2_M-7_MI-6_UP-406_R-1235: 0}
+    prerequisites: *id022
+  - id: glass-touch-layout-7-set-3-6-switch
+    preset: switch-key
+    scope: 85
+    set: {P-646_R-1: 2, MD-2_M-7_MI-6_P-107_R-5: 1, MD-2_M-7_MI-6_UP-110_R-6: 1}
+    prerequisites: *id022
+  - id: glass-touch-layout-7-set-3-7-blind
+    preset: blind-key
+    scope: 45
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 3, MD-2_M-7_MI-7_UP-254_R-112: 1}
+    prerequisites: &id023 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 7}]
+  - id: glass-touch-layout-7-set-3-7-colour
+    preset: colour-control-sensor-3
+    scope: 45
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 11, MD-2_M-7_MI-7_UP-407_R-1295: 23}
+    prerequisites: *id023
+  - id: glass-touch-layout-7-set-3-7-dimmer
+    preset: dim-key-5
+    scope: 23
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 2}
+    prerequisites: *id023
+  - id: glass-touch-layout-7-set-3-7-preset
+    preset: preset-value-sender
+    scope: 89
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 4, MD-2_M-7_MI-7_UP-127_R-208: 4, MD-2_M-7_MI-7_P-129_R-211:
+        3}
+    prerequisites: *id023
+  - id: glass-touch-layout-7-set-3-7-raw
+    preset: raw-button-input
+    scope: 23
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 50, MD-2_M-7_MI-7_UP-420_R-2145: 1,
+        MD-2_M-7_MI-7_UP-422_R-2146: 0}
+    prerequisites: *id023
+  - id: glass-touch-layout-7-set-3-7-scene
+    preset: scene-sender
+    scope: 45
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 10, MD-2_M-7_MI-7_UP-406_R-1235: 0}
+    prerequisites: *id023
+  - id: glass-touch-layout-7-set-3-7-switch
+    preset: switch-key
+    scope: 89
+    set: {P-646_R-1: 2, MD-2_M-7_MI-7_P-107_R-5: 1, MD-2_M-7_MI-7_UP-110_R-6: 1}
+    prerequisites: *id023
+  - id: glass-touch-layout-7-set-3-8-blind
+    preset: blind-key
+    scope: 47
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 3, MD-2_M-7_MI-8_UP-254_R-112: 1}
+    prerequisites: &id024 [{param: P-646_R-1, in: [2]}, {param: P-5_R-314, at_least: 8}]
+  - id: glass-touch-layout-7-set-3-8-colour
+    preset: colour-control-sensor-3
+    scope: 47
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 11, MD-2_M-7_MI-8_UP-407_R-1295: 23}
+    prerequisites: *id024
+  - id: glass-touch-layout-7-set-3-8-dimmer
+    preset: dim-key-5
+    scope: 24
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 2}
+    prerequisites: *id024
+  - id: glass-touch-layout-7-set-3-8-preset
+    preset: preset-value-sender
+    scope: 93
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 4, MD-2_M-7_MI-8_UP-127_R-208: 4, MD-2_M-7_MI-8_P-129_R-211:
+        3}
+    prerequisites: *id024
+  - id: glass-touch-layout-7-set-3-8-raw
+    preset: raw-button-input
+    scope: 24
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 50, MD-2_M-7_MI-8_UP-420_R-2145: 1,
+        MD-2_M-7_MI-8_UP-422_R-2146: 0}
+    prerequisites: *id024
+  - id: glass-touch-layout-7-set-3-8-scene
+    preset: scene-sender
+    scope: 47
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 10, MD-2_M-7_MI-8_UP-406_R-1235: 0}
+    prerequisites: *id024
+  - id: glass-touch-layout-7-set-3-8-switch
+    preset: switch-key
+    scope: 93
+    set: {P-646_R-1: 2, MD-2_M-7_MI-8_P-107_R-5: 1, MD-2_M-7_MI-8_UP-110_R-6: 1}
+    prerequisites: *id024
+  - id: glass-touch-layout-7-set-4-1-blind
+    preset: blind-key
+    scope: 49
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 3, MD-2_M-8_MI-1_UP-254_R-112: 1}
+    prerequisites: &id025 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 1}]
+  - id: glass-touch-layout-7-set-4-1-colour
+    preset: colour-control-sensor-3
+    scope: 49
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 11, MD-2_M-8_MI-1_UP-407_R-1295: 23}
+    prerequisites: *id025
+  - id: glass-touch-layout-7-set-4-1-dimmer
+    preset: dim-key-5
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 2}
+    prerequisites: *id025
+  - id: glass-touch-layout-7-set-4-1-preset
+    preset: preset-value-sender
+    scope: 97
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 4, MD-2_M-8_MI-1_UP-127_R-208: 4, MD-2_M-8_MI-1_P-129_R-211:
+        3}
+    prerequisites: *id025
+  - id: glass-touch-layout-7-set-4-1-raw
+    preset: raw-button-input
+    scope: 25
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 50, MD-2_M-8_MI-1_UP-420_R-2145: 1,
+        MD-2_M-8_MI-1_UP-422_R-2146: 0}
+    prerequisites: *id025
+  - id: glass-touch-layout-7-set-4-1-scene
+    preset: scene-sender
+    scope: 49
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 10, MD-2_M-8_MI-1_UP-406_R-1235: 0}
+    prerequisites: *id025
+  - id: glass-touch-layout-7-set-4-1-switch
+    preset: switch-key
+    scope: 97
+    set: {P-646_R-1: 2, MD-2_M-8_MI-1_P-107_R-5: 1, MD-2_M-8_MI-1_UP-110_R-6: 1}
+    prerequisites: *id025
+  - id: glass-touch-layout-7-set-4-2-blind
+    preset: blind-key
+    scope: 51
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 3, MD-2_M-8_MI-2_UP-254_R-112: 1}
+    prerequisites: &id026 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 2}]
+  - id: glass-touch-layout-7-set-4-2-colour
+    preset: colour-control-sensor-3
+    scope: 51
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 11, MD-2_M-8_MI-2_UP-407_R-1295: 23}
+    prerequisites: *id026
+  - id: glass-touch-layout-7-set-4-2-dimmer
+    preset: dim-key-5
+    scope: 26
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 2}
+    prerequisites: *id026
+  - id: glass-touch-layout-7-set-4-2-preset
+    preset: preset-value-sender
+    scope: 101
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 4, MD-2_M-8_MI-2_UP-127_R-208: 4, MD-2_M-8_MI-2_P-129_R-211:
+        3}
+    prerequisites: *id026
+  - id: glass-touch-layout-7-set-4-2-raw
+    preset: raw-button-input
+    scope: 26
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 50, MD-2_M-8_MI-2_UP-420_R-2145: 1,
+        MD-2_M-8_MI-2_UP-422_R-2146: 0}
+    prerequisites: *id026
+  - id: glass-touch-layout-7-set-4-2-scene
+    preset: scene-sender
+    scope: 51
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 10, MD-2_M-8_MI-2_UP-406_R-1235: 0}
+    prerequisites: *id026
+  - id: glass-touch-layout-7-set-4-2-switch
+    preset: switch-key
+    scope: 101
+    set: {P-646_R-1: 2, MD-2_M-8_MI-2_P-107_R-5: 1, MD-2_M-8_MI-2_UP-110_R-6: 1}
+    prerequisites: *id026
+  - id: glass-touch-layout-7-set-4-3-blind
+    preset: blind-key
+    scope: 53
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 3, MD-2_M-8_MI-3_UP-254_R-112: 1}
+    prerequisites: &id027 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 3}]
+  - id: glass-touch-layout-7-set-4-3-colour
+    preset: colour-control-sensor-3
+    scope: 53
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 11, MD-2_M-8_MI-3_UP-407_R-1295: 23}
+    prerequisites: *id027
+  - id: glass-touch-layout-7-set-4-3-dimmer
+    preset: dim-key-5
+    scope: 27
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 2}
+    prerequisites: *id027
+  - id: glass-touch-layout-7-set-4-3-preset
+    preset: preset-value-sender
+    scope: 105
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 4, MD-2_M-8_MI-3_UP-127_R-208: 4, MD-2_M-8_MI-3_P-129_R-211:
+        3}
+    prerequisites: *id027
+  - id: glass-touch-layout-7-set-4-3-raw
+    preset: raw-button-input
+    scope: 27
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 50, MD-2_M-8_MI-3_UP-420_R-2145: 1,
+        MD-2_M-8_MI-3_UP-422_R-2146: 0}
+    prerequisites: *id027
+  - id: glass-touch-layout-7-set-4-3-scene
+    preset: scene-sender
+    scope: 53
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 10, MD-2_M-8_MI-3_UP-406_R-1235: 0}
+    prerequisites: *id027
+  - id: glass-touch-layout-7-set-4-3-switch
+    preset: switch-key
+    scope: 105
+    set: {P-646_R-1: 2, MD-2_M-8_MI-3_P-107_R-5: 1, MD-2_M-8_MI-3_UP-110_R-6: 1}
+    prerequisites: *id027
+  - id: glass-touch-layout-7-set-4-4-blind
+    preset: blind-key
+    scope: 55
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 3, MD-2_M-8_MI-4_UP-254_R-112: 1}
+    prerequisites: &id028 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 4}]
+  - id: glass-touch-layout-7-set-4-4-colour
+    preset: colour-control-sensor-3
+    scope: 55
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 11, MD-2_M-8_MI-4_UP-407_R-1295: 23}
+    prerequisites: *id028
+  - id: glass-touch-layout-7-set-4-4-dimmer
+    preset: dim-key-5
+    scope: 28
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 2}
+    prerequisites: *id028
+  - id: glass-touch-layout-7-set-4-4-preset
+    preset: preset-value-sender
+    scope: 109
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 4, MD-2_M-8_MI-4_UP-127_R-208: 4, MD-2_M-8_MI-4_P-129_R-211:
+        3}
+    prerequisites: *id028
+  - id: glass-touch-layout-7-set-4-4-raw
+    preset: raw-button-input
+    scope: 28
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 50, MD-2_M-8_MI-4_UP-420_R-2145: 1,
+        MD-2_M-8_MI-4_UP-422_R-2146: 0}
+    prerequisites: *id028
+  - id: glass-touch-layout-7-set-4-4-scene
+    preset: scene-sender
+    scope: 55
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 10, MD-2_M-8_MI-4_UP-406_R-1235: 0}
+    prerequisites: *id028
+  - id: glass-touch-layout-7-set-4-4-switch
+    preset: switch-key
+    scope: 109
+    set: {P-646_R-1: 2, MD-2_M-8_MI-4_P-107_R-5: 1, MD-2_M-8_MI-4_UP-110_R-6: 1}
+    prerequisites: *id028
+  - id: glass-touch-layout-7-set-4-5-blind
+    preset: blind-key
+    scope: 57
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 3, MD-2_M-8_MI-5_UP-254_R-112: 1}
+    prerequisites: &id029 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 5}]
+  - id: glass-touch-layout-7-set-4-5-colour
+    preset: colour-control-sensor-3
+    scope: 57
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 11, MD-2_M-8_MI-5_UP-407_R-1295: 23}
+    prerequisites: *id029
+  - id: glass-touch-layout-7-set-4-5-dimmer
+    preset: dim-key-5
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 2}
+    prerequisites: *id029
+  - id: glass-touch-layout-7-set-4-5-preset
+    preset: preset-value-sender
+    scope: 113
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 4, MD-2_M-8_MI-5_UP-127_R-208: 4, MD-2_M-8_MI-5_P-129_R-211:
+        3}
+    prerequisites: *id029
+  - id: glass-touch-layout-7-set-4-5-raw
+    preset: raw-button-input
+    scope: 29
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 50, MD-2_M-8_MI-5_UP-420_R-2145: 1,
+        MD-2_M-8_MI-5_UP-422_R-2146: 0}
+    prerequisites: *id029
+  - id: glass-touch-layout-7-set-4-5-scene
+    preset: scene-sender
+    scope: 57
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 10, MD-2_M-8_MI-5_UP-406_R-1235: 0}
+    prerequisites: *id029
+  - id: glass-touch-layout-7-set-4-5-switch
+    preset: switch-key
+    scope: 113
+    set: {P-646_R-1: 2, MD-2_M-8_MI-5_P-107_R-5: 1, MD-2_M-8_MI-5_UP-110_R-6: 1}
+    prerequisites: *id029
+  - id: glass-touch-layout-7-set-4-6-blind
+    preset: blind-key
+    scope: 59
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 3, MD-2_M-8_MI-6_UP-254_R-112: 1}
+    prerequisites: &id030 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 6}]
+  - id: glass-touch-layout-7-set-4-6-colour
+    preset: colour-control-sensor-3
+    scope: 59
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 11, MD-2_M-8_MI-6_UP-407_R-1295: 23}
+    prerequisites: *id030
+  - id: glass-touch-layout-7-set-4-6-dimmer
+    preset: dim-key-5
+    scope: 30
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 2}
+    prerequisites: *id030
+  - id: glass-touch-layout-7-set-4-6-preset
+    preset: preset-value-sender
+    scope: 117
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 4, MD-2_M-8_MI-6_UP-127_R-208: 4, MD-2_M-8_MI-6_P-129_R-211:
+        3}
+    prerequisites: *id030
+  - id: glass-touch-layout-7-set-4-6-raw
+    preset: raw-button-input
+    scope: 30
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 50, MD-2_M-8_MI-6_UP-420_R-2145: 1,
+        MD-2_M-8_MI-6_UP-422_R-2146: 0}
+    prerequisites: *id030
+  - id: glass-touch-layout-7-set-4-6-scene
+    preset: scene-sender
+    scope: 59
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 10, MD-2_M-8_MI-6_UP-406_R-1235: 0}
+    prerequisites: *id030
+  - id: glass-touch-layout-7-set-4-6-switch
+    preset: switch-key
+    scope: 117
+    set: {P-646_R-1: 2, MD-2_M-8_MI-6_P-107_R-5: 1, MD-2_M-8_MI-6_UP-110_R-6: 1}
+    prerequisites: *id030
+  - id: glass-touch-layout-7-set-4-7-blind
+    preset: blind-key
+    scope: 61
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 3, MD-2_M-8_MI-7_UP-254_R-112: 1}
+    prerequisites: &id031 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 7}]
+  - id: glass-touch-layout-7-set-4-7-colour
+    preset: colour-control-sensor-3
+    scope: 61
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 11, MD-2_M-8_MI-7_UP-407_R-1295: 23}
+    prerequisites: *id031
+  - id: glass-touch-layout-7-set-4-7-dimmer
+    preset: dim-key-5
+    scope: 31
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 2}
+    prerequisites: *id031
+  - id: glass-touch-layout-7-set-4-7-preset
+    preset: preset-value-sender
+    scope: 121
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 4, MD-2_M-8_MI-7_UP-127_R-208: 4, MD-2_M-8_MI-7_P-129_R-211:
+        3}
+    prerequisites: *id031
+  - id: glass-touch-layout-7-set-4-7-raw
+    preset: raw-button-input
+    scope: 31
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 50, MD-2_M-8_MI-7_UP-420_R-2145: 1,
+        MD-2_M-8_MI-7_UP-422_R-2146: 0}
+    prerequisites: *id031
+  - id: glass-touch-layout-7-set-4-7-scene
+    preset: scene-sender
+    scope: 61
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 10, MD-2_M-8_MI-7_UP-406_R-1235: 0}
+    prerequisites: *id031
+  - id: glass-touch-layout-7-set-4-7-switch
+    preset: switch-key
+    scope: 121
+    set: {P-646_R-1: 2, MD-2_M-8_MI-7_P-107_R-5: 1, MD-2_M-8_MI-7_UP-110_R-6: 1}
+    prerequisites: *id031
+  - id: glass-touch-layout-7-set-4-8-blind
+    preset: blind-key
+    scope: 63
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 3, MD-2_M-8_MI-8_UP-254_R-112: 1}
+    prerequisites: &id032 [{param: P-646_R-1, in: [2]}, {param: P-5_R-316, at_least: 8}]
+  - id: glass-touch-layout-7-set-4-8-colour
+    preset: colour-control-sensor-3
+    scope: 63
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 11, MD-2_M-8_MI-8_UP-407_R-1295: 23}
+    prerequisites: *id032
+  - id: glass-touch-layout-7-set-4-8-dimmer
+    preset: dim-key-5
+    scope: 32
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 2}
+    prerequisites: *id032
+  - id: glass-touch-layout-7-set-4-8-preset
+    preset: preset-value-sender
+    scope: 125
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 4, MD-2_M-8_MI-8_UP-127_R-208: 4, MD-2_M-8_MI-8_P-129_R-211:
+        3}
+    prerequisites: *id032
+  - id: glass-touch-layout-7-set-4-8-raw
+    preset: raw-button-input
+    scope: 32
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 50, MD-2_M-8_MI-8_UP-420_R-2145: 1,
+        MD-2_M-8_MI-8_UP-422_R-2146: 0}
+    prerequisites: *id032
+  - id: glass-touch-layout-7-set-4-8-scene
+    preset: scene-sender
+    scope: 63
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 10, MD-2_M-8_MI-8_UP-406_R-1235: 0}
+    prerequisites: *id032
+  - id: glass-touch-layout-7-set-4-8-switch
+    preset: switch-key
+    scope: 125
+    set: {P-646_R-1: 2, MD-2_M-8_MI-8_P-107_R-5: 1, MD-2_M-8_MI-8_UP-110_R-6: 1}
+    prerequisites: *id032
+  - id: glass-touch-layout-8-1-colour
+    implements: button.colour
+    title: Send a light colour command
+    scope: {module: mdt/colour-control-sensor-2, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 4}
+      - {param: MD-6_M-13_MI-1_P-129_R-6, value: 9}
+    provides: [mdt/colour-control-sensor-2#1/colour-control-sensor-2]
+    verification: inferred
+  - id: glass-touch-layout-8-1-preset
+    implements: button.value-send
+    title: Send a preset value from a button
+    scope: {module: mdt/preset-value-sender-2, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 4}
+      - {param: MD-6_M-13_MI-1_P-129_R-6, value: 3}
+    provides: [mdt/preset-value-sender-2#1/preset-value-sender-2]
+    verification: inferred
+  - id: glass-touch-layout-8-1-scene
+    implements: scene.trigger
+    title: Send a scene from a button
+    scope: {module: mdt/scene-sender-2, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 10}
+    provides: [mdt/scene-sender-2#1/scene-sender-2]
+    verification: inferred
+  - id: glass-touch-layout-8-1-switch
+    implements: input.light-switch
+    title: Send a switch command
+    scope: {module: mdt/switch-key-5, instance: 1}
+    prerequisites:
+      - {param: P-646_R-1, in: [2]}
+    set:
+      - {param: P-646_R-1, value: 2}
+      - {param: P-566_R-4229, value: 1}
+      - {param: MD-6_M-13_MI-1_P-107_R-2, value: 1}
+    provides: [mdt/switch-key-5#1/switch-key-5]
+    verification: inferred
+  - id: glass-touch-layout-9-1-scene
+    preset: scene-sender
+    scope: 65
+    set: {P-646_R-1: 2, MD-8_M-14_MI-1_P-2_R-3: 2, MD-8_M-14_MI-1_P-140_R-199: 1, MD-8_M-14_MI-1_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [2]}, {param: P-565_R-4323, at_least: 1}]
+  - id: glass-touch-layout-9-2-scene
+    preset: scene-sender
+    scope: 66
+    set: {P-646_R-1: 2, MD-8_M-14_MI-2_P-2_R-3: 2, MD-8_M-14_MI-2_P-140_R-199: 1, MD-8_M-14_MI-2_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [2]}, {param: P-565_R-4323, at_least: 2}]
+  - id: glass-touch-layout-9-3-scene
+    preset: scene-sender
+    scope: 67
+    set: {P-646_R-1: 2, MD-8_M-14_MI-3_P-2_R-3: 2, MD-8_M-14_MI-3_P-140_R-199: 1, MD-8_M-14_MI-3_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [2]}, {param: P-565_R-4323, at_least: 3}]
+  - id: glass-touch-layout-9-4-scene
+    preset: scene-sender
+    scope: 68
+    set: {P-646_R-1: 2, MD-8_M-14_MI-4_P-2_R-3: 2, MD-8_M-14_MI-4_P-140_R-199: 1, MD-8_M-14_MI-4_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [2]}, {param: P-565_R-4323, at_least: 4}]
+  - id: glass-touch-layout-10-1-scene
+    preset: scene-sender
+    scope: 69
+    set: {P-646_R-1: 3, MD-8_M-16_MI-1_P-2_R-3: 2, MD-8_M-16_MI-1_P-140_R-199: 1, MD-8_M-16_MI-1_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 1}]
+  - id: glass-touch-layout-10-2-scene
+    preset: scene-sender
+    scope: 70
+    set: {P-646_R-1: 3, MD-8_M-16_MI-2_P-2_R-3: 2, MD-8_M-16_MI-2_P-140_R-199: 1, MD-8_M-16_MI-2_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 2}]
+  - id: glass-touch-layout-10-3-scene
+    preset: scene-sender
+    scope: 71
+    set: {P-646_R-1: 3, MD-8_M-16_MI-3_P-2_R-3: 2, MD-8_M-16_MI-3_P-140_R-199: 1, MD-8_M-16_MI-3_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 3}]
+  - id: glass-touch-layout-10-4-scene
+    preset: scene-sender
+    scope: 72
+    set: {P-646_R-1: 3, MD-8_M-16_MI-4_P-2_R-3: 2, MD-8_M-16_MI-4_P-140_R-199: 1, MD-8_M-16_MI-4_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 4}]
+  - id: glass-touch-layout-10-5-scene
+    preset: scene-sender
+    scope: 73
+    set: {P-646_R-1: 3, MD-8_M-16_MI-5_P-2_R-3: 2, MD-8_M-16_MI-5_P-140_R-199: 1, MD-8_M-16_MI-5_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 5}]
+  - id: glass-touch-layout-10-6-scene
+    preset: scene-sender
+    scope: 74
+    set: {P-646_R-1: 3, MD-8_M-16_MI-6_P-2_R-3: 2, MD-8_M-16_MI-6_P-140_R-199: 1, MD-8_M-16_MI-6_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 6}]
+  - id: glass-touch-layout-10-7-scene
+    preset: scene-sender
+    scope: 75
+    set: {P-646_R-1: 3, MD-8_M-16_MI-7_P-2_R-3: 2, MD-8_M-16_MI-7_P-140_R-199: 1, MD-8_M-16_MI-7_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 7}]
+  - id: glass-touch-layout-10-8-scene
+    preset: scene-sender
+    scope: 76
+    set: {P-646_R-1: 3, MD-8_M-16_MI-8_P-2_R-3: 2, MD-8_M-16_MI-8_P-140_R-199: 1, MD-8_M-16_MI-8_P-156_R-222:
+        2}
+    prerequisites: [{param: P-646_R-1, in: [3]}, {param: P-677_R-4324, at_least: 8}]
+  - id: glass-touch-layout-11-1-preset
+    preset: preset-value-sender
+    scope: 129
+    set: {P-646_R-1: 3, MD-9_M-23_MI-1_P-394_R-1: 1, MD-9_M-23_MI-1_P-3_R-12: 1, MD-9_M-23_MI-1_P-6_R-15: 2}
+    prerequisites: &id033 [{param: P-646_R-1, in: [3]}, {param: P-1211_R-8307, at_least: 1}]
+  - id: glass-touch-layout-11-1-scene
+    preset: scene-sender
+    scope: 77
+    set: {P-646_R-1: 3, MD-9_M-23_MI-1_P-394_R-1: 1, MD-9_M-23_MI-1_P-3_R-12: 1, MD-9_M-23_MI-1_P-6_R-15: 4}
+    prerequisites: *id033
+  - id: glass-touch-layout-11-1-switch
+    preset: switch-key
+    scope: 129
+    set: {P-646_R-1: 3, MD-9_M-23_MI-1_P-394_R-1: 1, MD-9_M-23_MI-1_P-3_R-12: 0}
+    prerequisites: *id033
+  - id: glass-touch-layout-11-2-preset
+    preset: preset-value-sender
+    scope: 133
+    set: {P-646_R-1: 3, MD-9_M-23_MI-2_P-394_R-1: 1, MD-9_M-23_MI-2_P-3_R-12: 1, MD-9_M-23_MI-2_P-6_R-15: 2}
+    prerequisites: &id034 [{param: P-646_R-1, in: [3]}, {param: P-1211_R-8307, at_least: 2}]
+  - id: glass-touch-layout-11-2-scene
+    preset: scene-sender
+    scope: 78
+    set: {P-646_R-1: 3, MD-9_M-23_MI-2_P-394_R-1: 1, MD-9_M-23_MI-2_P-3_R-12: 1, MD-9_M-23_MI-2_P-6_R-15: 4}
+    prerequisites: *id034
+  - id: glass-touch-layout-11-2-switch
+    preset: switch-key
+    scope: 130
+    set: {P-646_R-1: 3, MD-9_M-23_MI-2_P-394_R-1: 1, MD-9_M-23_MI-2_P-3_R-12: 0}
+    prerequisites: *id034
+  - id: glass-touch-layout-11-3-preset
+    preset: preset-value-sender
+    scope: 137
+    set: {P-646_R-1: 3, MD-9_M-23_MI-3_P-394_R-1: 1, MD-9_M-23_MI-3_P-3_R-12: 1, MD-9_M-23_MI-3_P-6_R-15: 2}
+    prerequisites: &id035 [{param: P-646_R-1, in: [3]}, {param: P-1211_R-8307, at_least: 3}]
+  - id: glass-touch-layout-11-3-scene
+    preset: scene-sender
+    scope: 79
+    set: {P-646_R-1: 3, MD-9_M-23_MI-3_P-394_R-1: 1, MD-9_M-23_MI-3_P-3_R-12: 1, MD-9_M-23_MI-3_P-6_R-15: 4}
+    prerequisites: *id035
+  - id: glass-touch-layout-11-3-switch
+    preset: switch-key
+    scope: 131
+    set: {P-646_R-1: 3, MD-9_M-23_MI-3_P-394_R-1: 1, MD-9_M-23_MI-3_P-3_R-12: 0}
+    prerequisites: *id035
+  - id: glass-touch-layout-11-4-preset
+    preset: preset-value-sender
+    scope: 141
+    set: {P-646_R-1: 3, MD-9_M-23_MI-4_P-394_R-1: 1, MD-9_M-23_MI-4_P-3_R-12: 1, MD-9_M-23_MI-4_P-6_R-15: 2}
+    prerequisites: &id036 [{param: P-646_R-1, in: [3]}, {param: P-1211_R-8307, at_least: 4}]
+  - id: glass-touch-layout-11-4-scene
+    preset: scene-sender
+    scope: 80
+    set: {P-646_R-1: 3, MD-9_M-23_MI-4_P-394_R-1: 1, MD-9_M-23_MI-4_P-3_R-12: 1, MD-9_M-23_MI-4_P-6_R-15: 4}
+    prerequisites: *id036
+  - id: glass-touch-layout-11-4-switch
+    preset: switch-key
+    scope: 132
+    set: {P-646_R-1: 3, MD-9_M-23_MI-4_P-394_R-1: 1, MD-9_M-23_MI-4_P-3_R-12: 0}
+    prerequisites: *id036
+  - id: glass-touch-layout-11-5-preset
+    preset: preset-value-sender
+    scope: 145
+    set: {P-646_R-1: 3, MD-9_M-23_MI-5_P-394_R-1: 1, MD-9_M-23_MI-5_P-3_R-12: 1, MD-9_M-23_MI-5_P-6_R-15: 2}
+    prerequisites: &id037 [{param: P-646_R-1, in: [3]}, {param: P-1211_R-8307, at_least: 5}]
+  - id: glass-touch-layout-11-5-scene
+    preset: scene-sender
+    scope: 81
+    set: {P-646_R-1: 3, MD-9_M-23_MI-5_P-394_R-1: 1, MD-9_M-23_MI-5_P-3_R-12: 1, MD-9_M-23_MI-5_P-6_R-15: 4}
+    prerequisites: *id037
+  - id: glass-touch-layout-11-5-switch
+    preset: switch-key
+    scope: 133
+    set: {P-646_R-1: 3, MD-9_M-23_MI-5_P-394_R-1: 1, MD-9_M-23_MI-5_P-3_R-12: 0}
+    prerequisites: *id037
+  - id: glass-touch-layout-11-6-preset
+    preset: preset-value-sender
+    scope: 149
+    set: {P-646_R-1: 3, MD-9_M-23_MI-6_P-394_R-1: 1, MD-9_M-23_MI-6_P-3_R-12: 1, MD-9_M-23_MI-6_P-6_R-15: 2}
+    prerequisites: &id038 [{param: P-646_R-1, in: [3]}, {param: P-1211_R-8307, at_least: 6}]
+  - id: glass-touch-layout-11-6-scene
+    preset: scene-sender
+    scope: 82
+    set: {P-646_R-1: 3, MD-9_M-23_MI-6_P-394_R-1: 1, MD-9_M-23_MI-6_P-3_R-12: 1, MD-9_M-23_MI-6_P-6_R-15: 4}
+    prerequisites: *id038
+  - id: glass-touch-layout-11-6-switch
+    preset: switch-key
+    scope: 134
+    set: {P-646_R-1: 3, MD-9_M-23_MI-6_P-394_R-1: 1, MD-9_M-23_MI-6_P-3_R-12: 0}
+    prerequisites: *id038
+  - id: glass-touch-layout-12-1-blind
+    preset: blind-key
+    scope: 65
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 3}
+    prerequisites: &id039 [{param: P-646_R-1, in: [3]}]
+  - id: glass-touch-layout-12-1-colour
+    preset: colour-control-sensor
+    scope: 65
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 4, MD-10_M-18_MI-1_UP-127_R-31: 4,
+        MD-10_M-18_MI-1_P-129_R-32: 9}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-1-dimmer
+    preset: dim-key
+    scope: 1
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 2}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-1-preset
+    preset: preset-value-sender
+    scope: 153
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 4, MD-10_M-18_MI-1_UP-127_R-31: 4,
+        MD-10_M-18_MI-1_P-129_R-32: 3}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-1-raw
+    preset: raw-button-input
+    scope: 33
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 7, MD-10_M-18_MI-1_UP-3_R-11: 1,
+        MD-10_M-18_MI-1_UP-4_R-13: 0}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-1-scene
+    preset: scene-sender
+    scope: 83
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 10, MD-10_M-18_MI-1_UP-406_R-193: 0}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-1-switch
+    preset: switch-key
+    scope: 135
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-18_MI-1_P-107_R-2: 1}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-blind
+    preset: blind-key
+    scope: 67
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 3}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-colour
+    preset: colour-control-sensor
+    scope: 67
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 4, MD-10_M-19_MI-1_UP-127_R-31: 4,
+        MD-10_M-19_MI-1_P-129_R-32: 9}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-dimmer
+    preset: dim-key
+    scope: 2
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 2}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-preset
+    preset: preset-value-sender
+    scope: 157
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 4, MD-10_M-19_MI-1_UP-127_R-31: 4,
+        MD-10_M-19_MI-1_P-129_R-32: 3}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-raw
+    preset: raw-button-input
+    scope: 34
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 7, MD-10_M-19_MI-1_UP-3_R-11: 1,
+        MD-10_M-19_MI-1_UP-4_R-13: 0}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-scene
+    preset: scene-sender
+    scope: 85
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 10, MD-10_M-19_MI-1_UP-406_R-193: 0}
+    prerequisites: *id039
+  - id: glass-touch-layout-12-2-switch
+    preset: switch-key
+    scope: 139
+    set: {P-646_R-1: 3, P-1048_R-8305: 2, MD-10_M-19_MI-1_P-107_R-2: 1}
+    prerequisites: *id039
+  - id: glass-touch-layout-13-1-blind
+    preset: blind-key
+    scope: 69
+    set: {P-646_R-1: 3, P-1048_R-8305: 1, MD-11_M-20_MI-1_P-107_R-4: 3, MD-11_M-20_MI-1_UP-105_R-25: 0}
+    prerequisites: *id039
+  - id: glass-touch-layout-13-1-colour
+    preset: colour-control-sensor
+    scope: 69
+    set: {P-646_R-1: 3, P-1048_R-8305: 1, MD-11_M-20_MI-1_P-107_R-4: 4, MD-11_M-20_MI-1_UP-127_R-34: 7,
+        MD-11_M-20_MI-1_P-129_R-35: 9}
+    prerequisites: *id039
+  - id: glass-touch-layout-13-1-dimmer
+    preset: dim-key
+    scope: 3
+    set: {P-646_R-1: 3, P-1048_R-8305: 1, MD-11_M-20_MI-1_P-107_R-4: 2}
+    prerequisites: *id039
+  - id: glass-touch-layout-13-1-preset
+    preset: preset-value-sender
+    scope: 161
+    set: {P-646_R-1: 3, P-1048_R-8305: 1, MD-11_M-20_MI-1_P-107_R-4: 4, MD-11_M-20_MI-1_UP-127_R-34: 7,
+        MD-11_M-20_MI-1_P-129_R-35: 3}
+    prerequisites: *id039
+  - id: glass-touch-layout-13-1-scene
+    preset: scene-sender
+    scope: 87
+    set: {P-646_R-1: 3, P-1048_R-8305: 1, MD-11_M-20_MI-1_P-107_R-4: 4, MD-11_M-20_MI-1_UP-127_R-34: 7,
+        MD-11_M-20_MI-1_P-129_R-35: 5}
+    prerequisites: *id039
+  - id: glass-touch-layout-13-1-switch
+    preset: switch-key
+    scope: 143
+    set: {P-646_R-1: 3, P-1048_R-8305: 1, MD-11_M-20_MI-1_P-107_R-4: 1}
+    prerequisites: *id039

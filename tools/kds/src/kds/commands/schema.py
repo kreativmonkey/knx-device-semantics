@@ -8,10 +8,12 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
 
-from kds.build import Bundle
+from kds.bundle import CompactBundle
 from kds.model import (
   ApplicationFile,
+  DptEquivalencesFile,
   ExtensionsFile,
+  FamiliesFile,
   LibraryProfilesFile,
   ModuleFile,
   ProfilesFile,
@@ -23,9 +25,11 @@ if TYPE_CHECKING:
 
 _MODELS: dict[str, type[BaseModel]] = {
   "application": ApplicationFile,
-  "bundle": Bundle,
+  "bundle": CompactBundle,
+  "dpt-equivalences": DptEquivalencesFile,
   "extensions": ExtensionsFile,
   "library-profiles": LibraryProfilesFile,
+  "library-families": FamiliesFile,
   "module": ModuleFile,
   "profiles": ProfilesFile,
   "semantics": SemanticsFile,

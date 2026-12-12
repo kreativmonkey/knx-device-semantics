@@ -170,7 +170,9 @@ def test_schema_export_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
   assert [path.name for path in paths] == [
     "application.schema.json",
     "bundle.schema.json",
+    "dpt-equivalences.schema.json",
     "extensions.schema.json",
+    "library-families.schema.json",
     "library-profiles.schema.json",
     "module.schema.json",
     "profiles.schema.json",

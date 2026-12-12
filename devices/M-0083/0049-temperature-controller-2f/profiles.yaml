@@ -1,0 +1,91 @@
+profiles:
+  - id: room-temperature-1
+    implements: sensor.room-temperature
+    title: Report zone 1 temperature
+    scope: {application: true}
+    set:
+      - {param: P-175_R-175, value: 1}
+      - {param: P-843_R-843, value: 0}
+    provides: [mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: zone-1-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 1 heating with continuous output
+    scope: {application: true}
+    set:
+      - {param: P-175_R-175, value: 1}
+      - {param: P-66_R-66, value: 1}
+      - {param: P-67_R-67, value: 0}
+      - {param: P-843_R-843, value: 0}
+    provides: [mdt/valve-position-2#1/valve-position-2, mdt/comfort-setpoint#1/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: zone-1-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 1 heating with PWM output
+    scope: {application: true}
+    set:
+      - {param: P-175_R-175, value: 1}
+      - {param: P-66_R-66, value: 1}
+      - {param: P-67_R-67, value: 1}
+      - {param: P-843_R-843, value: 0}
+    provides: [mdt/valve-switch-2#3/valve-switch-2, mdt/comfort-setpoint#1/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: zone-1-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 1 cooling with continuous output
+    scope: {application: true}
+    set:
+      - {param: P-175_R-175, value: 1}
+      - {param: P-66_R-66, value: 2}
+      - {param: P-97_R-97, value: 0}
+      - {param: P-843_R-843, value: 0}
+    provides: [mdt/valve-position#1/valve-position, mdt/comfort-setpoint#2/comfort-setpoint,
+          mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: room-temperature-2
+    implements: sensor.room-temperature
+    title: Report zone 2 temperature
+    scope: {application: true}
+    set:
+      - {param: P-5_R-5, value: 1}
+      - {param: P-1715_R-1715, value: 0}
+    provides: [mdt/room-temperature#11/room-temperature]
+    verification: inferred
+  - id: zone-2-heating-continuous
+    implements: climate.heating-continuous
+    title: Zone 2 heating with continuous output
+    scope: {application: true}
+    set:
+      - {param: P-5_R-5, value: 1}
+      - {param: P-129_R-129, value: 1}
+      - {param: P-208_R-208, value: 0}
+      - {param: P-1715_R-1715, value: 0}
+    provides: [mdt/valve-position-2#3/valve-position-2, mdt/comfort-setpoint#4/comfort-setpoint,
+          mdt/room-temperature#11/room-temperature]
+    verification: inferred
+  - id: zone-2-heating-pwm
+    implements: climate.heating-switching
+    title: Zone 2 heating with PWM output
+    scope: {application: true}
+    set:
+      - {param: P-5_R-5, value: 1}
+      - {param: P-129_R-129, value: 1}
+      - {param: P-208_R-208, value: 1}
+      - {param: P-1715_R-1715, value: 0}
+    provides: [mdt/valve-switch-2#7/valve-switch-2, mdt/comfort-setpoint#4/comfort-setpoint,
+          mdt/room-temperature#11/room-temperature]
+    verification: inferred
+  - id: zone-2-cooling-continuous
+    implements: climate.cooling-continuous
+    title: Zone 2 cooling with continuous output
+    scope: {application: true}
+    set:
+      - {param: P-5_R-5, value: 1}
+      - {param: P-129_R-129, value: 2}
+      - {param: P-244_R-244, value: 0}
+      - {param: P-1715_R-1715, value: 0}
+    provides: [mdt/valve-position#4/valve-position, mdt/comfort-setpoint#5/comfort-setpoint,
+          mdt/room-temperature#11/room-temperature]
+    verification: inferred

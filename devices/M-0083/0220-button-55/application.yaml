@@ -1,0 +1,745 @@
+manufacturer: M-0083
+application_number: "0220"
+name: 8-key 55 mm push button
+variant: button-55
+versions:
+  - "20"
+  - "21"
+includes:
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3-preset-1
+    blocks: [switch-key-3-preset]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-1
+      preset-set-1: &id008 [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21, P-5_R-26, P-5_R-26, P-26_R-31, P-26_R-31]
+      slot: &id001 {first: MD-2_M-3_MI-1, count: 9, stride: [0, 1, 0], skip: [6]}
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+      preset-set-3: P-4_R-4
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3-preset-2
+    blocks: [switch-key-3-preset-2]
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-1
+      preset-set-1: &id009 [P-8_R-16, P-9_R-21, P-5_R-26, P-26_R-31]
+      slot: &id010 [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1]
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
+    instances: "1..112"
+    addressing: name_template
+    instance_bindings:
+      object-1:
+        - {slots: {first: MD-2_M-3_MI-1, count: 9, stride: [0, 1, 0], skip: [6]}, refs: [O-2-0_R-123,
+                O-2-0_R-124, O-2-2_R-2, O-2-2_R-6, O-2-0_R-9, O-2-4_R-3, O-2-4_R-7, O-2-2_R-39, O-2-2_R-19,
+                O-2-4_R-29]}
+        - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1], refs: [O-2-2_R-2,
+                O-2-0_R-63, O-2-2_R-75, O-2-4_R-3, O-2-0_R-4, O-2-2_R-34, O-2-2_R-14, O-2-4_R-24]}
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5-slots-1
+    blocks: &id002 [switch-key-5]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-4
+      object-2: O-2-1_R-5
+      slot: *id001
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5-slots-2
+    blocks: *id002
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-125
+      object-2: O-2-1_R-126
+      slot: *id001
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5-slots-3
+    blocks: *id002
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-2_R-137
+      object-2: O-2-3_R-138
+      slot: *id001
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5
+    blocks: *id002
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1], refs: [O-2-0_R-64,
+              O-2-2_R-76]}
+      object-2: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1], refs: [O-2-1_R-65,
+              O-2-3_R-77]}
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode
+    blocks: [switch-key-mode]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: &id003 {first: MD-2_M-3_MI-1_P-86_R-346, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: &id004 {first: MD-2_M-3_MI-1_O-2-2_R-136, count: 9, stride: [0, 1, 0, 0, 0, 0], skip: [6]}
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-2
+    blocks: [switch-key-mode-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id003
+      object-1: *id004
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-3
+    blocks: [switch-key-mode-3]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: &id005 {first: MD-2_M-3_MI-1_UP-71_R-256, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      mode-2: &id006 {first: MD-2_M-3_MI-1_P-46_R-255, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      mode-3: {first: MD-2_M-3_MI-1_UP-74_R-307, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: &id007 {first: MD-2_M-3_MI-1_O-2-2_R-122, count: 9, stride: [0, 1, 0, 0, 0, 0], skip: [6]}
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-4
+    blocks: [switch-key-mode-4]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id005
+      mode-2: *id006
+      mode-3: {first: MD-2_M-3_MI-1_UP-75_R-308, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: *id007
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-10
+    blocks: [switch-key-mode-10]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id005
+      mode-2: *id006
+      mode-3: {first: MD-2_M-3_MI-1_UP-76_R-309, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: *id007
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-7
+    blocks: [switch-key-mode-7]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id005
+      mode-2: *id006
+      mode-3: {first: MD-2_M-3_MI-1_UP-77_R-310, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: *id007
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-8
+    blocks: [switch-key-mode-8]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id005
+      mode-2: *id006
+      mode-3: {first: MD-2_M-3_MI-1_UP-78_R-311, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: *id007
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-9
+    blocks: [switch-key-mode-9]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id005
+      mode-2: *id006
+      mode-3: {first: MD-2_M-3_MI-1_UP-79_R-312, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: *id007
+  - module: mdt/wired-push-button
+    alias: mdt/dim-key-3-preset-1
+    blocks: [dim-key-3-preset]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-155
+      object-2: O-2-2_R-157
+      object-3: O-2-1_R-156
+      preset-set-1: *id008
+      slot: *id001
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2-preset-1
+    blocks: [blind-key-2-preset]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-150
+      object-2: O-2-1_R-151
+      preset-set-1: *id008
+      slot: *id001
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2-preset-2
+    blocks: [blind-key-2-preset-2]
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-3_R-91
+      object-2: O-2-4_R-92
+      preset-set-1: *id009
+      slot: *id010
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+      preset-set-3: P-108_R-392
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2-slots-3
+    blocks: [blind-key-2]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-3_R-153
+      object-2: O-2-4_R-154
+      slot: *id001
+  - module: mdt/wired-push-button
+    alias: mdt/raw-button-input-mode-2-preset-1
+    blocks: [raw-button-input-mode-2-preset]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      mode-1: &id011 {first: MD-2_M-3_MI-1_UP-15_R-28, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      mode-2: &id012 {first: MD-2_M-3_MI-1_UP-8_R-29, count: 9, stride: [0, 1, 0, 0, 0], skip: [6]}
+      object-1: O-2-0_R-8
+      preset-set-1: *id008
+      preset-set-4: *id011
+      preset-set-5: *id012
+      slot: *id001
+    local_parameter_bindings:
+      mode-3: P-16_R-30
+      preset-set-2: P-2_R-2
+      preset-set-3: P-4_R-4
+      preset-set-6: P-16_R-30
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2-preset-1
+    blocks: [scene-sender-2-preset]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-2_R-148
+      preset-set-1: *id008
+      slot: *id001
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+      preset-set-3: P-88_R-374
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2-preset-2
+    blocks: [scene-sender-2-preset-2]
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-8
+      preset-set-1: *id009
+      slot: *id010
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+      preset-set-3: P-20_R-45
+      preset-set-4: P-21_R-50
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: "1..96"
+    addressing: name_template
+    instance_bindings:
+      object-1:
+        - {slots: {first: MD-2_M-3_MI-1, count: 9, stride: [0, 1, 0], skip: [6]}, refs: [O-2-2_R-149,
+                O-2-0_R-13, O-2-0_R-52, O-2-0_R-113, O-2-0_R-130, O-2-2_R-142, O-2-2_R-43, O-2-2_R-23,
+                O-2-4_R-33]}
+        - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1], refs: [O-2-0_R-49,
+                O-2-0_R-69, O-2-2_R-81, O-2-2_R-38, O-2-2_R-18, O-2-4_R-28]}
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2-preset-1
+    blocks: [preset-value-sender-2-preset]
+    instances: "1..8"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-11
+      preset-set-1: *id008
+      slot: *id001
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+      preset-set-3: P-19_R-38
+      preset-set-4: P-20_R-40
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2-preset-2
+    blocks: [preset-value-sender-2-preset-2]
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-6
+      preset-set-1: *id009
+      slot: *id010
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+      preset-set-3: P-20_R-45
+      preset-set-4: P-21_R-50
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: "1..540"
+    addressing: name_template
+    instance_bindings:
+      object-1:
+        - {slots: {first: MD-2_M-3_MI-1, count: 9, stride: [0, 1, 0], skip: [6]}, refs: [O-2-0_R-12,
+                O-2-0_R-14, O-2-0_R-15, O-2-0_R-16, O-2-0_R-50, O-2-0_R-51, O-2-0_R-53, O-2-0_R-54,
+                O-2-0_R-55, O-2-0_R-109, O-2-0_R-111, O-2-0_R-114, O-2-0_R-116, O-2-0_R-118, O-2-0_R-128,
+                O-2-2_R-140, O-2-0_R-129, O-2-2_R-141, O-2-0_R-131, O-2-2_R-143, O-2-0_R-132, O-2-2_R-144,
+                O-2-0_R-133, O-2-2_R-145, O-2-2_R-41, O-2-2_R-42, O-2-2_R-44, O-2-2_R-45, O-2-2_R-46,
+                O-2-0_R-17, O-2-0_R-56, O-2-0_R-120, O-2-0_R-134, O-2-2_R-146, O-2-2_R-21, O-2-2_R-22,
+                O-2-2_R-24, O-2-2_R-25, O-2-2_R-26, O-2-2_R-47, O-2-4_R-31, O-2-4_R-32, O-2-4_R-34,
+                O-2-4_R-35, O-2-4_R-36, O-2-2_R-27, O-2-4_R-37]}
+        - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1, MD-1_M-9_MI-1, MD-1_M-12_MI-1], refs: [O-2-0_R-7, O-2-0_R-9,
+            O-2-0_R-10, O-2-0_R-11, O-2-0_R-45, O-2-0_R-47, O-2-0_R-50, O-2-0_R-52, O-2-0_R-54, O-2-0_R-67,
+                O-2-2_R-79, O-2-0_R-68, O-2-2_R-80, O-2-0_R-70, O-2-2_R-82, O-2-0_R-71, O-2-2_R-83,
+                O-2-0_R-72, O-2-2_R-84, O-2-2_R-36, O-2-2_R-37, O-2-2_R-39, O-2-2_R-40, O-2-2_R-41,
+                O-2-0_R-12, O-2-0_R-56, O-2-0_R-73, O-2-2_R-85, O-2-2_R-16, O-2-2_R-17, O-2-2_R-19,
+                O-2-2_R-20, O-2-2_R-21, O-2-2_R-42, O-2-4_R-26, O-2-4_R-27, O-2-4_R-29, O-2-4_R-30,
+                O-2-4_R-31, O-2-2_R-22, O-2-4_R-32]}
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-11
+    blocks: [switch-key-mode-11]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: &id013 [MD-1_M-1_MI-1_P-69_R-155, MD-1_M-2_MI-1_P-69_R-155, MD-1_M-9_MI-1_P-69_R-155,
+            MD-1_M-12_MI-1_P-69_R-155]
+      mode-2: &id014 [MD-1_M-1_MI-1_P-70_R-157, MD-1_M-2_MI-1_P-70_R-157, MD-1_M-9_MI-1_P-70_R-157,
+            MD-1_M-12_MI-1_P-70_R-157]
+      mode-3: &id015 [MD-1_M-1_MI-1_P-71_R-158, MD-1_M-2_MI-1_P-71_R-158, MD-1_M-9_MI-1_P-71_R-158,
+            MD-1_M-12_MI-1_P-71_R-158]
+      mode-4: &id017 [MD-1_M-1_MI-1_UP-75_R-213, MD-1_M-2_MI-1_UP-75_R-213, MD-1_M-9_MI-1_UP-75_R-213,
+            MD-1_M-12_MI-1_UP-75_R-213]
+      object-1: &id016 [MD-1_M-1_MI-1_O-2-2_R-58, MD-1_M-2_MI-1_O-2-2_R-58, MD-1_M-9_MI-1_O-2-2_R-58,
+            MD-1_M-12_MI-1_O-2-2_R-58]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-35
+    blocks: [switch-key-mode-35]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id018 [MD-1_M-1_MI-1_UP-77_R-215, MD-1_M-2_MI-1_UP-77_R-215, MD-1_M-9_MI-1_UP-77_R-215,
+            MD-1_M-12_MI-1_UP-77_R-215]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-13
+    blocks: [switch-key-mode-13]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id019 [MD-1_M-1_MI-1_UP-79_R-217, MD-1_M-2_MI-1_UP-79_R-217, MD-1_M-9_MI-1_UP-79_R-217,
+            MD-1_M-12_MI-1_UP-79_R-217]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-36
+    blocks: [switch-key-mode-36]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id020 [MD-1_M-1_MI-1_UP-81_R-219, MD-1_M-2_MI-1_UP-81_R-219, MD-1_M-9_MI-1_UP-81_R-219,
+            MD-1_M-12_MI-1_UP-81_R-219]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-15
+    blocks: [switch-key-mode-15]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id021 [MD-1_M-1_MI-1_UP-83_R-221, MD-1_M-2_MI-1_UP-83_R-221, MD-1_M-9_MI-1_UP-83_R-221,
+            MD-1_M-12_MI-1_UP-83_R-221]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-16
+    blocks: [switch-key-mode-16]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id022 [MD-1_M-1_MI-1_UP-85_R-223, MD-1_M-2_MI-1_UP-85_R-223, MD-1_M-9_MI-1_UP-85_R-223,
+            MD-1_M-12_MI-1_UP-85_R-223]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-17
+    blocks: [switch-key-mode-17]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id023 [MD-1_M-1_MI-1_UP-76_R-227, MD-1_M-2_MI-1_UP-76_R-227, MD-1_M-9_MI-1_UP-76_R-227,
+            MD-1_M-12_MI-1_UP-76_R-227]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-18
+    blocks: [switch-key-mode-18]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id024 [MD-1_M-1_MI-1_UP-78_R-229, MD-1_M-2_MI-1_UP-78_R-229, MD-1_M-9_MI-1_UP-78_R-229,
+            MD-1_M-12_MI-1_UP-78_R-229]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-19
+    blocks: [switch-key-mode-19]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id025 [MD-1_M-1_MI-1_UP-80_R-231, MD-1_M-2_MI-1_UP-80_R-231, MD-1_M-9_MI-1_UP-80_R-231,
+            MD-1_M-12_MI-1_UP-80_R-231]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-20
+    blocks: [switch-key-mode-20]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id026 [MD-1_M-1_MI-1_UP-82_R-233, MD-1_M-2_MI-1_UP-82_R-233, MD-1_M-9_MI-1_UP-82_R-233,
+            MD-1_M-12_MI-1_UP-82_R-233]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-21
+    blocks: [switch-key-mode-21]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id027 [MD-1_M-1_MI-1_UP-84_R-235, MD-1_M-2_MI-1_UP-84_R-235, MD-1_M-9_MI-1_UP-84_R-235,
+            MD-1_M-12_MI-1_UP-84_R-235]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-22
+    blocks: [switch-key-mode-22]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: &id028 [MD-1_M-1_MI-1_UP-86_R-237, MD-1_M-2_MI-1_UP-86_R-237, MD-1_M-9_MI-1_UP-86_R-237,
+            MD-1_M-12_MI-1_UP-86_R-237]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-23
+    blocks: [switch-key-mode-23]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id017
+      mode-5: [MD-1_M-1_MI-1_UP-76_R-214, MD-1_M-2_MI-1_UP-76_R-214, MD-1_M-9_MI-1_UP-76_R-214,
+            MD-1_M-12_MI-1_UP-76_R-214]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-37
+    blocks: [switch-key-mode-37]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id018
+      mode-5: [MD-1_M-1_MI-1_UP-78_R-216, MD-1_M-2_MI-1_UP-78_R-216, MD-1_M-9_MI-1_UP-78_R-216,
+            MD-1_M-12_MI-1_UP-78_R-216]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-25
+    blocks: [switch-key-mode-25]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id019
+      mode-5: [MD-1_M-1_MI-1_UP-80_R-218, MD-1_M-2_MI-1_UP-80_R-218, MD-1_M-9_MI-1_UP-80_R-218,
+            MD-1_M-12_MI-1_UP-80_R-218]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-38
+    blocks: [switch-key-mode-38]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id020
+      mode-5: [MD-1_M-1_MI-1_UP-82_R-220, MD-1_M-2_MI-1_UP-82_R-220, MD-1_M-9_MI-1_UP-82_R-220,
+            MD-1_M-12_MI-1_UP-82_R-220]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-27
+    blocks: [switch-key-mode-27]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id021
+      mode-5: [MD-1_M-1_MI-1_UP-84_R-222, MD-1_M-2_MI-1_UP-84_R-222, MD-1_M-9_MI-1_UP-84_R-222,
+            MD-1_M-12_MI-1_UP-84_R-222]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-28
+    blocks: [switch-key-mode-28]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id022
+      mode-5: [MD-1_M-1_MI-1_UP-86_R-224, MD-1_M-2_MI-1_UP-86_R-224, MD-1_M-9_MI-1_UP-86_R-224,
+            MD-1_M-12_MI-1_UP-86_R-224]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-29
+    blocks: [switch-key-mode-29]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id023
+      mode-5: [MD-1_M-1_MI-1_UP-75_R-228, MD-1_M-2_MI-1_UP-75_R-228, MD-1_M-9_MI-1_UP-75_R-228,
+            MD-1_M-12_MI-1_UP-75_R-228]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-30
+    blocks: [switch-key-mode-30]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id024
+      mode-5: [MD-1_M-1_MI-1_UP-77_R-230, MD-1_M-2_MI-1_UP-77_R-230, MD-1_M-9_MI-1_UP-77_R-230,
+            MD-1_M-12_MI-1_UP-77_R-230]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-31
+    blocks: [switch-key-mode-31]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id025
+      mode-5: [MD-1_M-1_MI-1_UP-79_R-232, MD-1_M-2_MI-1_UP-79_R-232, MD-1_M-9_MI-1_UP-79_R-232,
+            MD-1_M-12_MI-1_UP-79_R-232]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-32
+    blocks: [switch-key-mode-32]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id026
+      mode-5: [MD-1_M-1_MI-1_UP-81_R-234, MD-1_M-2_MI-1_UP-81_R-234, MD-1_M-9_MI-1_UP-81_R-234,
+            MD-1_M-12_MI-1_UP-81_R-234]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-33
+    blocks: [switch-key-mode-33]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id027
+      mode-5: [MD-1_M-1_MI-1_UP-83_R-236, MD-1_M-2_MI-1_UP-83_R-236, MD-1_M-9_MI-1_UP-83_R-236,
+            MD-1_M-12_MI-1_UP-83_R-236]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-34
+    blocks: [switch-key-mode-34]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id013
+      mode-2: *id014
+      mode-3: *id015
+      mode-4: *id028
+      mode-5: [MD-1_M-1_MI-1_UP-85_R-238, MD-1_M-2_MI-1_UP-85_R-238, MD-1_M-9_MI-1_UP-85_R-238,
+            MD-1_M-12_MI-1_UP-85_R-238]
+      object-1: *id016
+  - module: mdt/wired-push-button
+    alias: mdt/dim-key-4-preset-1
+    blocks: [dim-key-4-preset]
+    instances: "1..4"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      object-1: O-2-0_R-93
+      object-2: O-2-1_R-94
+      preset-set-1: *id009
+      slot: *id010
+    local_parameter_bindings:
+      preset-set-2: P-2_R-2
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode
+    blocks: [blind-key-mode]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: &id029 [MD-1_M-1_MI-1_P-106_R-382, MD-1_M-2_MI-1_P-106_R-382, MD-1_M-9_MI-1_P-106_R-382,
+            MD-1_M-12_MI-1_P-106_R-382]
+      object-1: &id031 [MD-1_M-1_MI-1_O-2-0_R-89, MD-1_M-2_MI-1_O-2-0_R-89, MD-1_M-9_MI-1_O-2-0_R-89,
+            MD-1_M-12_MI-1_O-2-0_R-89]
+      object-2: &id032 [MD-1_M-1_MI-1_O-2-1_R-90, MD-1_M-2_MI-1_O-2-1_R-90, MD-1_M-9_MI-1_O-2-1_R-90,
+            MD-1_M-12_MI-1_O-2-1_R-90]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-2
+    blocks: [blind-key-mode-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id029
+      mode-2: [MD-1_M-1_MI-1_P-107_R-383, MD-1_M-2_MI-1_P-107_R-383, MD-1_M-9_MI-1_P-107_R-383,
+            MD-1_M-12_MI-1_P-107_R-383]
+      object-1: &id030 [MD-1_M-1_MI-1_O-2-0_R-87, MD-1_M-2_MI-1_O-2-0_R-87, MD-1_M-9_MI-1_O-2-0_R-87,
+            MD-1_M-12_MI-1_O-2-0_R-87]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-3
+    blocks: [blind-key-mode-3]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id029
+      object-1: *id030
+      object-2: &id033 [MD-1_M-1_MI-1_O-2-1_R-88, MD-1_M-2_MI-1_O-2-1_R-88, MD-1_M-9_MI-1_O-2-1_R-88,
+            MD-1_M-12_MI-1_O-2-1_R-88]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-4
+    blocks: [blind-key-mode-4]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id029
+      object-1: *id031
+      object-2: *id032
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-5
+    blocks: [blind-key-mode-5]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id029
+      mode-2: [MD-1_M-1_MI-1_P-107_R-393, MD-1_M-2_MI-1_P-107_R-393, MD-1_M-9_MI-1_P-107_R-393,
+            MD-1_M-12_MI-1_P-107_R-393]
+      object-1: *id030
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-mode-6
+    blocks: [blind-key-mode-6]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id029
+      object-1: *id030
+      object-2: *id033
+  - module: mdt/wired-push-button
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-2_M-3_MI-1_O-2-9_R-158, MD-2_M-4_MI-1_O-2-9_R-158, MD-1_M-1_MI-1_O-2-9_R-95,
+            MD-2_M-5_MI-1_O-2-9_R-158, MD-2_M-6_MI-1_O-2-9_R-158, MD-1_M-2_MI-1_O-2-9_R-95,
+            MD-2_M-7_MI-1_O-2-9_R-158, MD-2_M-8_MI-1_O-2-9_R-158, MD-1_M-9_MI-1_O-2-9_R-95,
+            MD-2_M-10_MI-1_O-2-9_R-158, MD-2_M-11_MI-1_O-2-9_R-158, MD-1_M-12_MI-1_O-2-9_R-95]
+family: wired-push-button
+derived_activation: true
+coverage:
+  "20":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: not_present
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: not_present
+    thermostat: not_present
+    display-presence: not_present
+    day-night: not_present
+    brightness: not_present
+    lock: covered
+    raw-key: covered
+    forced-operation: not_present
+  "21":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: not_present
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: not_present
+    thermostat: not_present
+    display-presence: not_present
+    day-night: not_present
+    brightness: not_present
+    lock: covered
+    raw-key: covered
+    forced-operation: not_present

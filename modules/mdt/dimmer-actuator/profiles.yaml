@@ -1,0 +1,235 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-dimming-write-1, value: 1}
+      - {param: $preset-dimming-write-2, value: 0}
+    provides: [absolute, switch-2]
+    verification: inferred
+  - id: dimming-2
+    implements: actuator.dim
+    title: Configure paired dimming {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-dimming-2-write-1, value: 1}
+      - {param: $preset-dimming-2-write-2, value: 0}
+    provides: [absolute-3, switch-3]
+    verification: inferred
+  - id: dimming-3
+    implements: actuator.dim
+    title: Configure central dimming {n}
+    scope: {application: true}
+    provides: [absolute-4]
+    verification: inferred
+    set: []
+  - id: dimming-4
+    implements: actuator.dim
+    title: Configure central dimming {n}
+    scope: {channel: $preset-dimming-4-channel}
+    provides: [absolute-5]
+    verification: inferred
+    set: []
+  - id: dimming-5
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {channel: $preset-dimming-5-channel}
+    set:
+      - {param: $preset-dimming-5-write-1, value: 2}
+    provides: [absolute-6]
+    verification: inferred
+  - id: dimming-6
+    implements: actuator.dim
+    title: Configure central dimming {n}
+    scope: {channel: $preset-dimming-6-channel}
+    set:
+      - {param: $preset-dimming-6-write-1, value: 0}
+    provides: [absolute-7]
+    verification: inferred
+  - id: dimming-7
+    implements: actuator.dim
+    title: Configure central dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-7-precondition-1, in: [0]}
+    provides: [absolute-8]
+    verification: inferred
+    set: []
+  - id: dimming-8
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-dimming-8-write-1, value: 2}
+      - {param: $preset-dimming-8-write-2, value: 0}
+    provides: [absolute-9, switch-status]
+    verification: inferred
+  - id: dimming-9
+    implements: actuator.dim
+    title: Configure colour brightness dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-9-precondition-1, in: [1, 2]}
+    provides: [absolute-10]
+    verification: inferred
+    set: []
+  - id: dimming-10
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-dimming-10-write-1, value: 1}
+      - {param: $preset-dimming-10-write-2, value: 0}
+    provides: [absolute-11, switch-status-2]
+    verification: inferred
+  - id: dimming-11
+    implements: actuator.dim
+    title: Configure paired dimming {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-dimming-11-write-1, value: 1}
+      - {param: $preset-dimming-11-write-2, value: 0}
+    provides: [absolute-12, switch-status-3]
+    verification: inferred
+  - id: dimming-12
+    implements: actuator.dim
+    title: Configure central dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-12-precondition-1, in: [0]}
+    provides: [absolute-13]
+    verification: inferred
+    set: []
+  - id: dimming-13
+    implements: actuator.dim
+    title: Configure colour brightness dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-13-precondition-1, in: [1]}
+    provides: [absolute-14]
+    verification: inferred
+    set: []
+  - id: dimming-14
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-14-precondition-1, in: [1]}
+    set:
+      - {param: $preset-dimming-14-write-1, value: 1}
+    provides: [absolute-15]
+    verification: inferred
+  - id: dimming-15
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-15-precondition-1, in: [2]}
+    set:
+      - {param: $preset-dimming-15-write-1, value: 1}
+    provides: [absolute-16]
+    verification: inferred
+  - id: switch
+    implements: actuator.switch
+    title: Configure relay output {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-switch-write-1, value: 0}
+      - {param: $preset-switch-write-2, value: 0}
+    provides: [switch-5]
+    verification: inferred
+  - id: dimming-16
+    implements: actuator.dim
+    title: Configure tunable white dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-16-precondition-1, in: [1]}
+    set:
+      - {param: $preset-dimming-16-write-1, value: 1}
+      - {param: $preset-dimming-16-write-2, value: 0}
+    provides: [absolute-17]
+    verification: inferred
+  - id: dimming-17
+    implements: actuator.dim
+    title: Configure tunable white dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-17-precondition-1, in: [3]}
+    set:
+      - {param: $preset-dimming-17-write-1, value: 0}
+      - {param: $preset-dimming-17-write-2, value: 0}
+    provides: [absolute-18, switch-6]
+    verification: inferred
+  - id: dimming-18
+    implements: actuator.dim
+    title: Configure central dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-18-precondition-1, in: [0]}
+    provides: [absolute-19]
+    verification: inferred
+    set: []
+  - id: dimming-19
+    implements: actuator.dim
+    title: Configure tunable white dimming {n}
+    scope: {application: true}
+    prerequisites:
+      - {param: $preset-dimming-19-precondition-1, in: [3]}
+    set:
+      - {param: $preset-dimming-19-write-1, value: 0}
+    provides: [absolute-20, switch-8]
+    verification: inferred
+  - id: switch-2
+    implements: actuator.switch
+    title: Configure relay output {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-switch-2-write-1, value: 0}
+      - {param: $preset-switch-2-write-2, value: 0}
+      - {param: $preset-switch-2-write-3, value: 0}
+    provides: [switch-9]
+    verification: inferred
+  - id: dimming-20
+    implements: actuator.dim
+    title: Configure tunable white dimming {n}
+    scope: {channel: $preset-dimming-20-channel}
+    prerequisites:
+      - {param: $preset-dimming-20-precondition-1, in: [3]}
+    set:
+      - {param: $preset-dimming-20-write-1, value: 0}
+    provides: [absolute-21, switch-10]
+    verification: inferred
+  - id: dimming-21
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {channel: $preset-dimming-21-channel}
+    prerequisites:
+      - {param: $preset-dimming-21-precondition-1, in: [3]}
+    set:
+      - {param: $preset-dimming-21-write-1, value: 1}
+    provides: [absolute-22]
+    verification: inferred
+  - id: dimming-22
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {channel: $preset-dimming-22-channel}
+    prerequisites:
+      - {param: $preset-dimming-22-precondition-1, in: [0]}
+    set:
+      - {param: $preset-dimming-22-write-1, value: 1}
+      - {param: $preset-dimming-22-write-2, value: 0}
+    provides: [absolute-23, switch-status-6]
+    verification: inferred
+  - id: dimming-23
+    implements: actuator.dim
+    title: Configure independent dimming {n}
+    scope: {channel: $preset-dimming-23-channel}
+    prerequisites:
+      - {param: $preset-dimming-23-precondition-1, in: [0]}
+      - {param: $preset-dimming-23-precondition-2, in: [0, 1]}
+    set:
+      - {param: $preset-dimming-23-write-1, value: 1}
+      - {param: $preset-dimming-23-write-2, value: 0}
+    provides: [absolute-24, switch-status-7]
+    verification: inferred

@@ -2,6 +2,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
+from kds.activation import Activation, Assignment
+
 _APP_ID = re.compile(
   r"(M-[0-9A-F]{4})_A-([0-9A-F]{4})-([0-9A-F]{2})-([0-9A-F]{4})(?:-([A-Z0-9]+))?"
 )
@@ -36,6 +38,11 @@ def module_element_id(identifier: str) -> str:
   return re.sub(r"(^|_)([A-Z]+-)0+(?=[0-9A-F]+(?:_|$))", r"\1\2", identifier)
 
 
+def qualified_module_ref(identifier: str, prefix: str, definition: str) -> str:
+  head = definition.partition("_")[0] + "_"
+  return f"{prefix}_{module_element_id(identifier.removeprefix(head))}"
+
+
 @dataclass(frozen=True)
 class ChannelInfo:
   id: str
@@ -63,6 +70,7 @@ class ComObjectInfo:
   flags: str
   channel: str | None
   base_number: str | None = None
+  placement_channels: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -93,6 +101,12 @@ class ModuleTemplate:
 
 
 @dataclass(frozen=True)
+class ActivationPlacement:
+  definition: str
+  bindings: dict[str, str]
+
+
+@dataclass(frozen=True)
 class ApplicationData:
   app_id: AppId
   name: str
@@ -104,3 +118,12 @@ class ApplicationData:
   warnings: tuple[str, ...] = ()
   module_instances: tuple[ModuleInstanceInfo, ...] = ()
   module_templates: dict[str, ModuleTemplate] = field(default_factory=dict[str, ModuleTemplate])
+  activation: dict[str, Activation] | None = None
+  activation_sha256: str | None = None
+  assignments: tuple[Assignment, ...] = ()
+  activation_definitions: dict[str, dict[str, Activation]] = field(
+    default_factory=dict[str, dict[str, Activation]]
+  )
+  activation_placements: dict[str, ActivationPlacement] = field(
+    default_factory=dict[str, ActivationPlacement]
+  )

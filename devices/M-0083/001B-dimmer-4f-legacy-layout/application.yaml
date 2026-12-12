@@ -1,0 +1,75 @@
+manufacturer: M-0083
+application_number: "001B"
+name: Four-output mains dimmer, legacy layout
+variant: dimmer-4f-legacy-layout
+versions:
+  - "13"
+family: dimmer-actuator
+derived_activation: true
+coverage:
+  "13":
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: not_present
+    colour-temperature: not_present
+    colour-components: not_present
+    staircase: covered
+    lock: covered
+    priority: not_present
+    scenes: covered
+    day-night: not_present
+    diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on hardware.}
+    metering: not_present
+includes:
+  - module: mdt/dimmer-actuator
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      switch-channel: CH-0
+      switch-object-1: {first: O-0_R-10000, count: 5, stride: [15, 15]}
+  - module: mdt/dimmer-actuator
+    alias: mdt/staircase
+    blocks: [staircase]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      staircase-channel: CH-0
+      staircase-object-1: [O-1_R-10001, O-16_R-10016, O-31_R-10031, O-46_R-10046]
+  - module: mdt/dimmer-actuator
+    alias: mdt/relative
+    blocks: [relative]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      relative-channel: CH-0
+      relative-object-1: [O-2_R-10002, O-17_R-10017, O-32_R-10032, O-47_R-10047]
+  - module: mdt/dimmer-actuator
+    alias: mdt/brightness
+    blocks: [brightness]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      brightness-channel: CH-0
+      brightness-object-1: [O-3_R-10003, O-18_R-10018, O-33_R-10033, O-48_R-10048, O-61_R-10061]
+  - module: mdt/dimmer-actuator
+    alias: mdt/brightness-status
+    blocks: [brightness-status]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      brightness-status-channel: CH-0
+      brightness-status-object-1: [O-5_R-10005, O-20_R-10020, O-35_R-10035, O-50_R-10050]
+  - module: mdt/dimmer-actuator
+    alias: mdt/lock
+    blocks: [lock]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      lock-channel: CH-0
+      lock-object-1: [O-6_R-10006, O-7_R-10007, O-21_R-10021, O-22_R-10022, O-36_R-10036, O-37_R-10037,
+            O-51_R-10051, O-52_R-10052]

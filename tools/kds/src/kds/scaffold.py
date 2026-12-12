@@ -9,8 +9,14 @@ from ruamel.yaml.scalarstring import DoubleQuotedScalarString
 
 from kds.appdata import ApplicationData, ComObjectInfo
 from kds.files import write_text
-from kds.fingerprint import fingerprint_path, write_fingerprint
+from kds.fingerprint import (
+  FingerprintConflict,
+  fingerprint_path,
+  load_fingerprint,
+  write_fingerprint,
+)
 from kds.model import ApplicationFile
+from kds.subset import catalog_fingerprint
 
 _COMMENTED_OBJECT = re.compile(r"^\s*#\s*-\s*com_object:\s+(\S+)", re.MULTILINE)
 _EMPTY_SEMANTICS = "verification: inferred\nblocks: []\n"
@@ -42,6 +48,7 @@ def _application_update(path: Path, app: ApplicationData, variant: str) -> str |
       "name": f"Application {app.app_id.number}",
       "variant": variant,
       "versions": [DoubleQuotedScalarString(version)],
+      "derived_activation": app.activation is not None,
     }
     ApplicationFile.model_validate(data)
   output = StringIO()
@@ -130,13 +137,19 @@ def _write_local_help(app: ApplicationData, root: Path) -> None:
 def scaffold(
   app: ApplicationData, root: Path, variant: str, channels: list[str] | None = None
 ) -> Path:
-  directory = fingerprint_path(root, app.app_id, variant).parent.parent
+  fingerprint = fingerprint_path(root, app.app_id, variant)
+  directory = fingerprint.parent.parent
   application = directory / "application.yaml"
   semantics = directory / "semantics.yaml"
   profiles = directory / "profiles.yaml"
   application_text = _application_update(application, app, variant)
   semantics_text = _append_stubs(app, semantics, channels)
-  write_fingerprint(app, root, variant)
+  if fingerprint.is_file() and (previous := load_fingerprint(fingerprint)).hash != app.app_id.hash:
+    raise FingerprintConflict(
+      f"R15: {fingerprint} already has hash {previous.hash}; new hash is {app.app_id.hash}"
+    )
+  write_fingerprint(app, root / "local", variant)
+  directory.mkdir(parents=True, exist_ok=True)
   _write_local_help(app, root)
   if application_text is not None:
     write_text(application, application_text)
@@ -147,4 +160,6 @@ def scaffold(
       stream.write("profiles: []\n")
   except FileExistsError:
     pass
+  if not fingerprint.exists():
+    write_fingerprint(app, root, variant, data=catalog_fingerprint(app, root, directory))
   return directory

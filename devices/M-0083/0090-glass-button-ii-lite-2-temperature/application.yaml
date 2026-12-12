@@ -1,0 +1,218 @@
+manufacturer: M-0083
+application_number: '0090'
+name: Glass push button with two rockers and temperature sensor
+variant: glass-button-ii-lite-2-temperature
+versions:
+  - '13'
+family: glass-control
+derived_activation: true
+coverage:
+  "13":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: covered
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: covered
+    thermostat: not_present
+    proximity: not_present
+    display-presence: not_present
+    day-night: covered
+    brightness: covered
+    lock: covered
+includes:
+  - module: mdt/glass-control
+    alias: mdt/blind-key-7
+    blocks: [blind-key-7]
+    instances: 1..12
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-0_R-197, O-20_R-661, O-3_R-200, O-23_R-664, O-10_R-373, O-30_R-853, O-13_R-376,
+            O-33_R-856, O-0_R-488, O-20_R-968, O-3_R-490, O-23_R-970]
+      object-2: [O-1_R-198, O-21_R-662, O-4_R-201, O-24_R-665, O-11_R-374, O-31_R-854, O-14_R-377,
+            O-34_R-857, O-1_R-489, O-21_R-969, O-4_R-491, O-24_R-971]
+  - module: mdt/glass-control
+    alias: mdt/colour-control-sensor-2
+    blocks: [colour-control-sensor-2]
+    instances: 1..50
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-0_R-64, O-20_R-528, O-2_R-74, O-22_R-538, O-4_R-84, O-24_R-548, O-0_R-113, O-20_R-577,
+            O-0_R-123, O-1_R-133, O-20_R-587, O-21_R-597, O-3_R-153, O-2_R-193, O-23_R-617, O-22_R-657,
+            O-0_R-181, O-20_R-645, O-10_R-240, O-30_R-720, O-12_R-250, O-32_R-730, O-14_R-260, O-34_R-740,
+            O-10_R-289, O-30_R-769, O-10_R-299, O-11_R-309, O-30_R-779, O-31_R-789, O-12_R-319, O-32_R-799,
+            O-13_R-329, O-12_R-369, O-33_R-809, O-32_R-849, O-10_R-357, O-30_R-837, O-0_R-411, O-20_R-891,
+            O-2_R-421, O-22_R-901, O-4_R-431, O-24_R-911, O-2_R-484, O-22_R-964, O-0_R-472, O-20_R-952,
+            O-40_R-1018, O-42_R-1030]
+  - module: mdt/glass-control
+    alias: mdt/dim-key-3
+    blocks: [dim-key-3]
+    instances: 1..6
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-0_R-202, O-20_R-666, O-10_R-378, O-30_R-858, O-0_R-492, O-20_R-972]
+      object-2: [O-1_R-203, O-21_R-667, O-11_R-379, O-31_R-859, O-1_R-493, O-21_R-973]
+  - module: mdt/glass-control
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: 1..188
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-0_R-58, O-0_R-59, O-0_R-62, O-0_R-63, O-20_R-522, O-20_R-523, O-20_R-526, O-20_R-527,
+            O-2_R-68, O-2_R-69, O-2_R-72, O-2_R-73, O-22_R-532, O-22_R-533, O-22_R-536, O-22_R-537, O-4_R-78,
+        O-4_R-79, O-4_R-82, O-4_R-83, O-24_R-542, O-24_R-543, O-24_R-546, O-24_R-547, O-0_R-107, O-0_R-108,
+            O-0_R-111, O-0_R-112, O-20_R-571, O-20_R-572, O-20_R-575, O-20_R-576, O-0_R-117, O-0_R-118,
+            O-0_R-121, O-0_R-122, O-1_R-127, O-1_R-128, O-1_R-131, O-1_R-132, O-20_R-581, O-20_R-582,
+            O-20_R-585, O-20_R-586, O-21_R-591, O-21_R-592, O-21_R-595, O-21_R-596, O-2_R-137, O-2_R-138,
+            O-22_R-601, O-22_R-602, O-2_R-187, O-2_R-188, O-2_R-191, O-2_R-192, O-22_R-651, O-22_R-652,
+            O-22_R-655, O-22_R-656, O-0_R-175, O-0_R-176, O-0_R-179, O-0_R-180, O-20_R-639, O-20_R-640,
+            O-20_R-643, O-20_R-644, O-10_R-234, O-10_R-235, O-10_R-238, O-10_R-239, O-30_R-714, O-30_R-715,
+            O-30_R-718, O-30_R-719, O-12_R-244, O-12_R-245, O-12_R-248, O-12_R-249, O-32_R-724, O-32_R-725,
+            O-32_R-728, O-32_R-729, O-14_R-254, O-14_R-255, O-14_R-258, O-14_R-259, O-34_R-734, O-34_R-735,
+            O-34_R-738, O-34_R-739, O-10_R-283, O-10_R-284, O-10_R-287, O-10_R-288, O-30_R-763, O-30_R-764,
+            O-30_R-767, O-30_R-768, O-10_R-293, O-10_R-294, O-10_R-297, O-10_R-298, O-11_R-303, O-11_R-304,
+            O-11_R-307, O-11_R-308, O-30_R-773, O-30_R-774, O-30_R-777, O-30_R-778, O-31_R-783, O-31_R-784,
+            O-31_R-787, O-31_R-788, O-12_R-313, O-12_R-314, O-12_R-317, O-12_R-318, O-32_R-793, O-32_R-794,
+            O-32_R-797, O-32_R-798, O-12_R-363, O-12_R-364, O-12_R-367, O-12_R-368, O-32_R-843, O-32_R-844,
+            O-32_R-847, O-32_R-848, O-10_R-351, O-10_R-352, O-10_R-355, O-10_R-356, O-30_R-831, O-30_R-832,
+            O-30_R-835, O-30_R-836, O-0_R-405, O-0_R-406, O-0_R-409, O-0_R-410, O-20_R-885, O-20_R-886,
+            O-20_R-889, O-20_R-890, O-2_R-415, O-2_R-416, O-2_R-419, O-2_R-420, O-22_R-895, O-22_R-896,
+            O-22_R-899, O-22_R-900, O-4_R-425, O-4_R-426, O-4_R-429, O-4_R-430, O-24_R-905, O-24_R-906,
+            O-24_R-909, O-24_R-910, O-2_R-478, O-2_R-479, O-2_R-482, O-2_R-483, O-22_R-958, O-22_R-959,
+            O-22_R-962, O-22_R-963, O-0_R-466, O-0_R-467, O-0_R-470, O-0_R-471, O-20_R-946, O-20_R-947,
+            O-20_R-950, O-20_R-951, O-40_R-1013, O-40_R-1014, O-40_R-1016, O-40_R-1017, O-42_R-1025,
+            O-42_R-1026, O-42_R-1028, O-42_R-1029]
+  - module: mdt/glass-control
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: 1..52
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-2_R-195, O-2_R-196, O-22_R-659, O-22_R-660, O-2_R-70, O-22_R-534, O-4_R-80, O-24_R-544,
+            O-0_R-109, O-20_R-573, O-0_R-119, O-1_R-129, O-20_R-583, O-21_R-593, O-2_R-139, O-22_R-603,
+            O-2_R-189, O-22_R-653, O-0_R-177, O-20_R-641, O-12_R-371, O-12_R-372, O-32_R-851, O-32_R-852,
+            O-12_R-246, O-32_R-726, O-14_R-256, O-34_R-736, O-10_R-285, O-30_R-765, O-10_R-295, O-11_R-305,
+            O-30_R-775, O-31_R-785, O-12_R-315, O-32_R-795, O-12_R-365, O-32_R-845, O-10_R-353, O-30_R-833,
+            O-0_R-407, O-20_R-887, O-2_R-417, O-22_R-897, O-4_R-427, O-24_R-907, O-2_R-480, O-22_R-960,
+            O-0_R-468, O-20_R-948, O-40_R-1015, O-42_R-1027]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-5
+    blocks: [switch-key-5]
+    instances: 1..58
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-0_R-48, O-2_R-86, O-20_R-512, O-22_R-550, O-2_R-49, O-22_R-513, O-4_R-50, O-24_R-514,
+            O-0_R-105, O-20_R-569, O-0_R-115, O-1_R-125, O-20_R-579, O-21_R-589, O-2_R-135, O-22_R-599,
+            O-3_R-145, O-2_R-183, O-23_R-609, O-22_R-647, O-0_R-170, O-20_R-634, O-10_R-224, O-12_R-262,
+            O-30_R-704, O-32_R-742, O-12_R-225, O-32_R-705, O-14_R-226, O-34_R-706, O-10_R-281, O-30_R-761,
+            O-10_R-291, O-11_R-301, O-30_R-771, O-31_R-781, O-12_R-311, O-32_R-791, O-13_R-321, O-12_R-359,
+            O-33_R-801, O-32_R-839, O-10_R-346, O-30_R-826, O-0_R-400, O-2_R-433, O-20_R-880, O-22_R-913,
+            O-2_R-401, O-22_R-881, O-4_R-402, O-24_R-882, O-2_R-474, O-22_R-954, O-0_R-462, O-20_R-942,
+            O-40_R-1008, O-42_R-1020]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-6
+    blocks: [switch-key-6]
+    instances: 1..18
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-0_R-51, O-20_R-515, O-2_R-184, O-22_R-648, O-0_R-172, O-20_R-636, O-10_R-227, O-30_R-707,
+            O-12_R-360, O-32_R-840, O-10_R-348, O-30_R-828, O-2_R-475, O-22_R-955, O-0_R-463, O-20_R-943,
+            O-40_R-1010, O-42_R-1022]
+      object-2: [O-1_R-52, O-21_R-516, O-3_R-185, O-23_R-649, O-1_R-173, O-21_R-637, O-11_R-228, O-31_R-708,
+            O-13_R-361, O-33_R-841, O-11_R-349, O-31_R-829, O-3_R-476, O-23_R-956, O-1_R-464, O-21_R-944,
+            O-41_R-1011, O-43_R-1023]
+  - module: mdt/glass-control
+    alias: mdt/switch-key-7
+    blocks: [switch-key-7]
+    instances: 1..4
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-2_R-204, O-22_R-668, O-12_R-380, O-32_R-860]
+  - module: mdt/glass-control
+    alias: mdt/blind-key-8
+    blocks: [blind-key-8]
+    instances: 1..4
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-1_R-487, O-21_R-967, O-0_R-486, O-20_R-966]
+  - module: mdt/glass-control
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: 1..4
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1: [O-52_R-1121, O-55_R-1129, O-58_R-1137, O-61_R-1145]
+  - module: mdt/glass-control
+    alias: mdt/indoor-climate-sensor
+    blocks: [indoor-climate-sensor]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      channel: CH-4
+      object-1: O-73_R-1160
+  - module: mdt/glass-control
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: 1..6
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-9_R-205, O-19_R-381, O-9_R-494, O-29_R-669, O-39_R-861, O-29_R-974]
+  - module: mdt/glass-control
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: O-70_R-1088
+  - module: mdt/glass-control
+    alias: mdt/review-day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-71_R-32, O-71_R-33]
+  - module: mdt/glass-control
+    alias: mdt/review-function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-49_R-1058
+  - module: mdt/glass-control
+    alias: mdt/review-display-ambient-light
+    blocks: [display-ambient-light]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: O-79_R-1091
+  - module: mdt/glass-control
+    alias: mdt/review-display-panel-2
+    blocks: [display-panel-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: O-79_R-1092
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator
+    blocks: [status-indicator]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-62_R-1093, O-62_R-1094, O-63_R-1096, O-63_R-1097, O-64_R-1099, O-64_R-1100, O-65_R-1102,
+            O-65_R-1103, O-62_R-1105, O-63_R-1106, O-64_R-1107, O-65_R-1108]
+  - module: mdt/glass-control
+    alias: mdt/review-status-indicator-2
+    blocks: [status-indicator-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-66_R-1095, O-67_R-1098, O-68_R-1101, O-69_R-1104]

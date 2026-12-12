@@ -1,0 +1,1824 @@
+manufacturer: M-0083
+application_number: 00F2
+name: Secure RF wall button with configurable outputs
+variant: rf-tal55
+versions:
+  - '12'
+family: rf-devices
+derived_activation: true
+coverage:
+  "12":
+    keys: covered
+    switching: covered
+    dimming: not_present
+    shading: covered
+    position: not_present
+    heating: covered
+    window: not_present
+    measurement: covered
+    indicator: not_present
+    day-night: not_present
+    lock: covered
+    priority: not_present
+    scenes: covered
+    staircase: not_present
+    battery: not_present
+    contact-alarm: not_present
+includes:
+  - module: mdt/rf-devices
+    alias: mdt/rf-temperature-secure-button
+    blocks: [rf-temperature-secure-button-indoor-climate-sensor]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      rf-temperature-secure-button-indoor-climate-sensor-channel: CH-4
+      rf-temperature-secure-button-indoor-climate-sensor-object-1: O-62_R-62
+      rf-temperature-secure-button-temperature-hardware-0-prerequisites-1: P-10_R-0
+      rf-temperature-secure-button-temperature-hardware-0-set-1: P-10_R-0
+      rf-temperature-secure-button-temperature-hardware-0-set-2: P-215_R-1099
+      rf-temperature-secure-button-temperature-hardware-0-set-3: P-216_R-1100
+      rf-temperature-secure-button-temperature-hardware-1-prerequisites-1: P-10_R-0
+      rf-temperature-secure-button-temperature-hardware-1-set-1: P-10_R-0
+      rf-temperature-secure-button-temperature-hardware-1-set-2: P-215_R-1099
+      rf-temperature-secure-button-temperature-hardware-1-set-3: P-216_R-1100
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-relay
+    blocks: [rf-secure-button-relay-relay]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-button-relay-relay-channel: CH-2
+      rf-secure-button-relay-relay-object-1: O-2-0_R-1
+      rf-secure-button-relay-relay-object-2: O-2-7_R-3
+      rf-secure-button-relay-switch-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-relay-switch-hardware-0-set-1: P-10_R-0
+      rf-secure-button-relay-switch-hardware-0-set-2: P-128_R-1078
+      rf-secure-button-relay-switch-hardware-0-set-3: &id001 [P-147_R-1097, P-148_R-1098]
+      rf-secure-button-relay-switch-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-relay-switch-hardware-1-set-1: P-10_R-0
+      rf-secure-button-relay-switch-hardware-1-set-2: P-128_R-1078
+      rf-secure-button-relay-switch-hardware-1-set-3: *id001
+      slot: [MD-1_M-3_MI-1, MD-1_M-7_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-staircase
+    blocks: [relay-3, rf-secure-button-staircase-relay]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      relay-3-channel: CH-3
+      relay-3-object-1: O-2-0_R-5
+      rf-secure-button-staircase-relay-channel: CH-3
+      rf-secure-button-staircase-relay-object-1: O-2-1_R-1
+      rf-secure-button-staircase-relay-object-2: O-2-7_R-4
+      rf-secure-button-staircase-staircase-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-staircase-staircase-hardware-0-set-1: P-10_R-0
+      rf-secure-button-staircase-staircase-hardware-0-set-2: P-128_R-1078
+      rf-secure-button-staircase-staircase-hardware-0-set-3: *id001
+      rf-secure-button-staircase-staircase-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-staircase-staircase-hardware-1-set-1: P-10_R-0
+      rf-secure-button-staircase-staircase-hardware-1-set-2: P-128_R-1078
+      rf-secure-button-staircase-staircase-hardware-1-set-3: *id001
+      slot: [MD-2_M-4_MI-1, MD-2_M-8_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-pulse
+    blocks: [relay-3]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      relay-3-channel: CH-4
+      relay-3-object-1: O-2-1_R-1
+      slot: [MD-3_M-5_MI-1, MD-3_M-9_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-heating
+    blocks: [rf-secure-button-heating-heating-zone]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-button-heating-heating-zone-channel: CH-5
+      rf-secure-button-heating-heating-zone-object-1: O-2-11_R-2
+      rf-secure-button-heating-valve-command-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-heating-valve-command-hardware-0-set-1: P-10_R-0
+      rf-secure-button-heating-valve-command-hardware-0-set-2: P-128_R-1078
+      rf-secure-button-heating-valve-command-hardware-0-set-3: *id001
+      rf-secure-button-heating-valve-command-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-heating-valve-command-hardware-1-set-1: P-10_R-0
+      rf-secure-button-heating-valve-command-hardware-1-set-2: P-128_R-1078
+      rf-secure-button-heating-valve-command-hardware-1-set-3: *id001
+      slot: [MD-4_M-6_MI-1, MD-4_M-10_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-blind
+    blocks: [blind-output, blind-output-3, blind-output-5, rf-secure-button-blind-blind-output]
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-output-3-channel: CH-2
+      blind-output-3-object-1: O-2-19_R-18
+      blind-output-5-channel: CH-2
+      blind-output-5-object-1: O-2-20_R-19
+      blind-output-channel: CH-2
+      blind-output-object-1: O-2-9_R-7
+      blind-output-object-2: O-2-10_R-8
+      rf-secure-button-blind-blind-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-blind-blind-hardware-0-set-1: P-10_R-0
+      rf-secure-button-blind-blind-hardware-0-set-2: P-128_R-1078
+      rf-secure-button-blind-blind-hardware-0-set-3: P-140_R-1090
+      rf-secure-button-blind-blind-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-blind-blind-hardware-1-set-1: P-10_R-0
+      rf-secure-button-blind-blind-hardware-1-set-2: P-128_R-1078
+      rf-secure-button-blind-blind-hardware-1-set-3: P-140_R-1090
+      rf-secure-button-blind-blind-output-channel: CH-2
+      rf-secure-button-blind-blind-output-object-1: O-2-0_R-1
+      rf-secure-button-blind-blind-output-object-2: O-2-1_R-2
+      slot: MD-5_M-1_MI-1
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-shutter
+    blocks: [blind-output-2, blind-output-3, blind-output-5, blind-output-7,
+          rf-secure-button-shutter-blind-output]
+    instances: "1..1"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-output-2-channel: CH-4
+      blind-output-2-object-1: O-2-9_R-9
+      blind-output-3-channel: CH-4
+      blind-output-3-object-1: O-2-19_R-19
+      blind-output-5-channel: CH-4
+      blind-output-5-object-1: O-2-20_R-20
+      blind-output-7-channel: CH-4
+      blind-output-7-object-1: O-2-0_R-3
+      blind-output-7-object-2: O-2-1_R-2
+      rf-secure-button-shutter-blind-output-channel: CH-4
+      rf-secure-button-shutter-blind-output-object-1: O-2-0_R-3
+      rf-secure-button-shutter-blind-output-object-2: O-2-2_R-1
+      rf-secure-button-shutter-shutter-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-shutter-shutter-hardware-0-set-1: P-10_R-0
+      rf-secure-button-shutter-shutter-hardware-0-set-2: P-128_R-1078
+      rf-secure-button-shutter-shutter-hardware-0-set-3: P-140_R-1090
+      rf-secure-button-shutter-shutter-hardware-0-set-4: MD-6_M-2_MI-1_P-10_R-13
+      rf-secure-button-shutter-shutter-hardware-0-set-5: MD-6_M-2_MI-1_P-8_R-11
+      rf-secure-button-shutter-shutter-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-shutter-shutter-hardware-1-set-1: P-10_R-0
+      rf-secure-button-shutter-shutter-hardware-1-set-2: P-128_R-1078
+      rf-secure-button-shutter-shutter-hardware-1-set-3: P-140_R-1090
+      rf-secure-button-shutter-shutter-hardware-1-set-4: MD-6_M-2_MI-1_P-10_R-13
+      rf-secure-button-shutter-shutter-hardware-1-set-5: MD-6_M-2_MI-1_P-8_R-11
+      slot: MD-6_M-2_MI-1
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-central
+    blocks: [relay-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      relay-5-object-1: O-83_R-25
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-button-gesture
+    blocks: [preset-value-sender-10, preset-value-sender-11, preset-value-sender-12, preset-value-sender-13,
+          preset-value-sender-14, preset-value-sender-15, preset-value-sender-16, preset-value-sender-17,
+          preset-value-sender-18, preset-value-sender-19, preset-value-sender-20, preset-value-sender-21,
+          preset-value-sender-22, preset-value-sender-23, preset-value-sender-24, preset-value-sender-25,
+          preset-value-sender-5, preset-value-sender-6, preset-value-sender-7, preset-value-sender-8,
+          preset-value-sender-9, rf-secure-button-gesture-preset-value-sender,
+          rf-secure-button-gesture-scene-sender, rf-secure-button-gesture-switch-key, scene-sender-3,
+          scene-sender-4, scene-sender-5, switch-key-14, switch-key-15, switch-key-16, switch-key-17,
+          switch-key-18, switch-key-19, switch-key-20, switch-key-21, switch-key-22, switch-key-23,
+          switch-key-24, switch-key-25, switch-key-26, switch-key-27, switch-key-29]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      preset-value-sender-10-object-1: O-43_R-939
+      preset-value-sender-11-object-1: O-43_R-941
+      preset-value-sender-12-object-1: O-43_R-942
+      preset-value-sender-13-object-1: O-43_R-943
+      preset-value-sender-14-object-1: O-41_R-950
+      preset-value-sender-15-object-1: O-41_R-951
+      preset-value-sender-16-object-1: O-41_R-953
+      preset-value-sender-17-object-1: O-41_R-954
+      preset-value-sender-18-object-1: O-41_R-955
+      preset-value-sender-19-object-1: O-41_R-956
+      preset-value-sender-20-object-1: O-43_R-963
+      preset-value-sender-21-object-1: O-43_R-964
+      preset-value-sender-22-object-1: O-43_R-966
+      preset-value-sender-23-object-1: O-43_R-967
+      preset-value-sender-24-object-1: O-43_R-968
+      preset-value-sender-25-object-1: O-43_R-969
+      preset-value-sender-5-object-1: O-41_R-927
+      preset-value-sender-6-object-1: O-41_R-929
+      preset-value-sender-7-object-1: O-41_R-930
+      preset-value-sender-8-object-1: O-41_R-931
+      preset-value-sender-9-object-1: O-43_R-938
+      rf-secure-button-gesture-preset-short-926-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-gesture-preset-short-926-hardware-0-set-1: P-10_R-0
+      rf-secure-button-gesture-preset-short-926-hardware-0-set-2: P-234_R-921
+      rf-secure-button-gesture-preset-short-926-hardware-0-set-3: P-420_R-972
+      rf-secure-button-gesture-preset-short-926-hardware-0-set-4: P-421_R-973
+      rf-secure-button-gesture-preset-short-926-hardware-0-set-5: P-423_R-979
+      rf-secure-button-gesture-preset-short-926-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-gesture-preset-short-926-hardware-1-set-1: P-10_R-0
+      rf-secure-button-gesture-preset-short-926-hardware-1-set-2: P-234_R-921
+      rf-secure-button-gesture-preset-short-926-hardware-1-set-3: P-420_R-972
+      rf-secure-button-gesture-preset-short-926-hardware-1-set-4: P-421_R-973
+      rf-secure-button-gesture-preset-short-926-hardware-1-set-5: P-423_R-979
+      rf-secure-button-gesture-preset-value-sender-object-1: O-41_R-926
+      rf-secure-button-gesture-scene-sender-object-1: O-41_R-928
+      rf-secure-button-gesture-scene-short-928-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-gesture-scene-short-928-hardware-0-set-1: P-10_R-0
+      rf-secure-button-gesture-scene-short-928-hardware-0-set-2: P-234_R-921
+      rf-secure-button-gesture-scene-short-928-hardware-0-set-3: P-420_R-972
+      rf-secure-button-gesture-scene-short-928-hardware-0-set-4: P-421_R-973
+      rf-secure-button-gesture-scene-short-928-hardware-0-set-5: P-423_R-979
+      rf-secure-button-gesture-scene-short-928-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-gesture-scene-short-928-hardware-1-set-1: P-10_R-0
+      rf-secure-button-gesture-scene-short-928-hardware-1-set-2: P-234_R-921
+      rf-secure-button-gesture-scene-short-928-hardware-1-set-3: P-420_R-972
+      rf-secure-button-gesture-scene-short-928-hardware-1-set-4: P-421_R-973
+      rf-secure-button-gesture-scene-short-928-hardware-1-set-5: P-423_R-979
+      rf-secure-button-gesture-switch-key-object-1: O-41_R-922
+      rf-secure-button-gesture-switch-short-922-hardware-0-prerequisites-1: P-10_R-0
+      rf-secure-button-gesture-switch-short-922-hardware-0-set-1: P-10_R-0
+      rf-secure-button-gesture-switch-short-922-hardware-0-set-2: P-234_R-921
+      rf-secure-button-gesture-switch-short-922-hardware-0-set-3: P-420_R-972
+      rf-secure-button-gesture-switch-short-922-hardware-0-set-4: P-421_R-973
+      rf-secure-button-gesture-switch-short-922-hardware-1-prerequisites-1: P-10_R-0
+      rf-secure-button-gesture-switch-short-922-hardware-1-set-1: P-10_R-0
+      rf-secure-button-gesture-switch-short-922-hardware-1-set-2: P-234_R-921
+      rf-secure-button-gesture-switch-short-922-hardware-1-set-3: P-420_R-972
+      rf-secure-button-gesture-switch-short-922-hardware-1-set-4: P-421_R-973
+      scene-sender-3-object-1: O-43_R-940
+      scene-sender-4-object-1: O-41_R-952
+      scene-sender-5-object-1: O-43_R-965
+      switch-key-14-object-1: O-41_R-921
+      switch-key-15-object-1: O-41_R-923
+      switch-key-16-object-1: O-43_R-933
+      switch-key-17-object-1: O-42_R-924
+      switch-key-18-object-1: O-44_R-936
+      switch-key-19-object-1: O-43_R-934
+      switch-key-20-object-1: O-42_R-948
+      switch-key-21-object-1: O-43_R-935
+      switch-key-22-object-1: O-41_R-945
+      switch-key-23-object-1: O-41_R-946
+      switch-key-24-object-1: O-44_R-961
+      switch-key-25-object-1: O-41_R-947
+      switch-key-26-object-1: O-43_R-958
+      switch-key-27-object-1: O-43_R-959
+      switch-key-29-object-1: O-43_R-960
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-primary-key-switch
+    blocks: [rf-secure-primary-key-switch-raw-button-input, rf-secure-primary-key-switch-switch-key,
+          switch-key, switch-key-2, switch-key-3, switch-key-4, switch-key-6, switch-key-7]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-2: &id002 [P-228_R-912,
+            P-230_R-916]
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-3: &id003 [MD-7_M-13_MI-1_P-2_R-2,
+            MD-7_M-12_MI-1_P-2_R-2]
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-switch-raw-button-input-channel: SM-1_CH-2
+      rf-secure-primary-key-switch-raw-button-input-object-1: SM-1_O-2-0_R-13
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-switch-switch-key-channel: SM-1_CH-2
+      rf-secure-primary-key-switch-switch-key-object-1: SM-1_O-2-0_R-1
+      slot: [MD-7_M-13_MI-1_SM-1_M-7_MI-1, MD-7_M-12_MI-1_SM-1_M-7_MI-1]
+      switch-key-2-channel: SM-1_CH-2
+      switch-key-2-object-1: SM-1_O-2-4_R-3
+      switch-key-3-channel: SM-1_CH-2
+      switch-key-3-object-1: SM-1_O-2-0_R-9
+      switch-key-4-channel: SM-1_CH-2
+      switch-key-4-object-1: SM-1_O-2-1_R-10
+      switch-key-6-channel: SM-1_CH-2
+      switch-key-6-object-1: SM-1_O-2-2_R-11
+      switch-key-7-channel: SM-1_CH-2
+      switch-key-7-object-1: SM-1_O-2-4_R-12
+      switch-key-channel: SM-1_CH-2
+      switch-key-object-1: SM-1_O-2-2_R-2
+    local_parameter_bindings:
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-4: SM-1_P-4_R-4
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-primary-key-preset
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-26, preset-value-sender-27,
+          preset-value-sender-28, preset-value-sender-29, preset-value-sender-3, preset-value-sender-30,
+          preset-value-sender-31, preset-value-sender-32, preset-value-sender-33, preset-value-sender-34,
+          preset-value-sender-35, preset-value-sender-36, preset-value-sender-37, preset-value-sender-38,
+          preset-value-sender-39, preset-value-sender-4, preset-value-sender-40, preset-value-sender-41,
+          preset-value-sender-42, preset-value-sender-43, preset-value-sender-44, preset-value-sender-45,
+          preset-value-sender-46, preset-value-sender-47, preset-value-sender-48, preset-value-sender-49,
+          preset-value-sender-50, preset-value-sender-51, preset-value-sender-52, preset-value-sender-53,
+          preset-value-sender-54, preset-value-sender-55, preset-value-sender-56, preset-value-sender-57,
+          preset-value-sender-58, preset-value-sender-59, preset-value-sender-60, preset-value-sender-61,
+          preset-value-sender-62, preset-value-sender-63, preset-value-sender-64, preset-value-sender-65,
+          preset-value-sender-66, preset-value-sender-67, preset-value-sender-68, preset-value-sender-69,
+          preset-value-sender-70, preset-value-sender-71, preset-value-sender-72, preset-value-sender-73,
+          preset-value-sender-74, preset-value-sender-75, preset-value-sender-76, preset-value-sender-77,
+          preset-value-sender-78, preset-value-sender-79, preset-value-sender-80, preset-value-sender-81,
+          preset-value-sender-82, preset-value-sender-83, preset-value-sender-84, preset-value-sender-85,
+          preset-value-sender-86, preset-value-sender-87, preset-value-sender-88, preset-value-sender-89,
+          preset-value-sender-90, preset-value-sender-91, preset-value-sender-92, preset-value-sender-93,
+          preset-value-sender-94, preset-value-sender-95, preset-value-sender-96, preset-value-sender-97,
+          rf-secure-primary-key-preset-preset-value-sender, rf-secure-primary-key-preset-scene-sender,
+          scene-sender, scene-sender-10, scene-sender-11, scene-sender-12, scene-sender-13, scene-sender-14,
+          scene-sender-2, scene-sender-6, scene-sender-7, scene-sender-8, scene-sender-9, switch-key,
+          switch-key-10, switch-key-11, switch-key-2, switch-key-3, switch-key-30, switch-key-31,
+          switch-key-32, switch-key-33, switch-key-34, switch-key-35, switch-key-36, switch-key-37,
+          switch-key-6, switch-key-7, switch-key-8]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      preset-value-sender-2-channel: SM-2_CH-2
+      preset-value-sender-2-object-1: SM-2_O-2-0_R-6
+      preset-value-sender-26-channel: SM-2_CH-2
+      preset-value-sender-26-object-1: SM-2_O-2-0_R-9
+      preset-value-sender-27-channel: SM-2_CH-2
+      preset-value-sender-27-object-1: SM-2_O-2-2_R-13
+      preset-value-sender-28-channel: SM-2_CH-2
+      preset-value-sender-28-object-1: SM-2_O-2-2_R-14
+      preset-value-sender-29-channel: SM-2_CH-2
+      preset-value-sender-29-object-1: SM-2_O-2-2_R-16
+      preset-value-sender-3-channel: SM-2_CH-2
+      preset-value-sender-3-object-1: SM-2_O-2-0_R-7
+      preset-value-sender-30-channel: SM-2_CH-2
+      preset-value-sender-30-object-1: SM-2_O-2-2_R-17
+      preset-value-sender-31-channel: SM-2_CH-2
+      preset-value-sender-31-object-1: SM-2_O-2-2_R-18
+      preset-value-sender-32-channel: SM-2_CH-2
+      preset-value-sender-32-object-1: SM-2_O-2-2_R-19
+      preset-value-sender-33-channel: SM-2_CH-2
+      preset-value-sender-33-object-1: SM-2_O-2-4_R-23
+      preset-value-sender-34-channel: SM-2_CH-2
+      preset-value-sender-34-object-1: SM-2_O-2-4_R-24
+      preset-value-sender-35-channel: SM-2_CH-2
+      preset-value-sender-35-object-1: SM-2_O-2-4_R-26
+      preset-value-sender-36-channel: SM-2_CH-2
+      preset-value-sender-36-object-1: SM-2_O-2-4_R-27
+      preset-value-sender-37-channel: SM-2_CH-2
+      preset-value-sender-37-object-1: SM-2_O-2-4_R-28
+      preset-value-sender-38-channel: SM-2_CH-2
+      preset-value-sender-38-object-1: SM-2_O-2-4_R-29
+      preset-value-sender-39-channel: SM-2_CH-2
+      preset-value-sender-39-object-1: SM-2_O-2-2_R-33
+      preset-value-sender-4-channel: SM-2_CH-2
+      preset-value-sender-4-object-1: SM-2_O-2-0_R-8
+      preset-value-sender-40-channel: SM-2_CH-2
+      preset-value-sender-40-object-1: SM-2_O-2-2_R-34
+      preset-value-sender-41-channel: SM-2_CH-2
+      preset-value-sender-41-object-1: SM-2_O-2-2_R-36
+      preset-value-sender-42-channel: SM-2_CH-2
+      preset-value-sender-42-object-1: SM-2_O-2-2_R-37
+      preset-value-sender-43-channel: SM-2_CH-2
+      preset-value-sender-43-object-1: SM-2_O-2-2_R-38
+      preset-value-sender-44-channel: SM-2_CH-2
+      preset-value-sender-44-object-1: SM-2_O-2-2_R-39
+      preset-value-sender-45-channel: SM-2_CH-2
+      preset-value-sender-45-object-1: SM-2_O-2-0_R-42
+      preset-value-sender-46-channel: SM-2_CH-2
+      preset-value-sender-46-object-1: SM-2_O-2-0_R-43
+      preset-value-sender-47-channel: SM-2_CH-2
+      preset-value-sender-47-object-1: SM-2_O-2-0_R-45
+      preset-value-sender-48-channel: SM-2_CH-2
+      preset-value-sender-48-object-1: SM-2_O-2-0_R-46
+      preset-value-sender-49-channel: SM-2_CH-2
+      preset-value-sender-49-object-1: SM-2_O-2-0_R-47
+      preset-value-sender-50-channel: SM-2_CH-2
+      preset-value-sender-50-object-1: SM-2_O-2-0_R-48
+      preset-value-sender-51-channel: SM-2_CH-2
+      preset-value-sender-51-object-1: SM-2_O-2-0_R-52
+      preset-value-sender-52-channel: SM-2_CH-2
+      preset-value-sender-52-object-1: SM-2_O-2-0_R-53
+      preset-value-sender-53-channel: SM-2_CH-2
+      preset-value-sender-53-object-1: SM-2_O-2-0_R-55
+      preset-value-sender-54-channel: SM-2_CH-2
+      preset-value-sender-54-object-1: SM-2_O-2-0_R-56
+      preset-value-sender-55-channel: SM-2_CH-2
+      preset-value-sender-55-object-1: SM-2_O-2-0_R-57
+      preset-value-sender-56-channel: SM-2_CH-2
+      preset-value-sender-56-object-1: SM-2_O-2-0_R-58
+      preset-value-sender-57-channel: SM-2_CH-2
+      preset-value-sender-57-object-1: SM-2_O-2-0_R-62
+      preset-value-sender-58-channel: SM-2_CH-2
+      preset-value-sender-58-object-1: SM-2_O-2-0_R-63
+      preset-value-sender-59-channel: SM-2_CH-2
+      preset-value-sender-59-object-1: SM-2_O-2-0_R-65
+      preset-value-sender-60-channel: SM-2_CH-2
+      preset-value-sender-60-object-1: SM-2_O-2-0_R-66
+      preset-value-sender-61-channel: SM-2_CH-2
+      preset-value-sender-61-object-1: SM-2_O-2-0_R-67
+      preset-value-sender-62-channel: SM-2_CH-2
+      preset-value-sender-62-object-1: SM-2_O-2-0_R-68
+      preset-value-sender-63-channel: SM-2_CH-2
+      preset-value-sender-63-object-1: SM-2_O-2-1_R-72
+      preset-value-sender-64-channel: SM-2_CH-2
+      preset-value-sender-64-object-1: SM-2_O-2-1_R-73
+      preset-value-sender-65-channel: SM-2_CH-2
+      preset-value-sender-65-object-1: SM-2_O-2-1_R-75
+      preset-value-sender-66-channel: SM-2_CH-2
+      preset-value-sender-66-object-1: SM-2_O-2-1_R-76
+      preset-value-sender-67-channel: SM-2_CH-2
+      preset-value-sender-67-object-1: SM-2_O-2-1_R-77
+      preset-value-sender-68-channel: SM-2_CH-2
+      preset-value-sender-68-object-1: SM-2_O-2-1_R-78
+      preset-value-sender-69-channel: SM-2_CH-2
+      preset-value-sender-69-object-1: SM-2_O-2-2_R-82
+      preset-value-sender-70-channel: SM-2_CH-2
+      preset-value-sender-70-object-1: SM-2_O-2-2_R-83
+      preset-value-sender-71-channel: SM-2_CH-2
+      preset-value-sender-71-object-1: SM-2_O-2-2_R-85
+      preset-value-sender-72-channel: SM-2_CH-2
+      preset-value-sender-72-object-1: SM-2_O-2-2_R-86
+      preset-value-sender-73-channel: SM-2_CH-2
+      preset-value-sender-73-object-1: SM-2_O-2-2_R-87
+      preset-value-sender-74-channel: SM-2_CH-2
+      preset-value-sender-74-object-1: SM-2_O-2-2_R-88
+      preset-value-sender-75-channel: SM-2_CH-2
+      preset-value-sender-75-object-1: SM-2_O-2-3_R-92
+      preset-value-sender-76-channel: SM-2_CH-2
+      preset-value-sender-76-object-1: SM-2_O-2-3_R-92
+      preset-value-sender-77-channel: SM-2_CH-2
+      preset-value-sender-77-object-1: SM-2_O-2-3_R-93
+      preset-value-sender-78-channel: SM-2_CH-2
+      preset-value-sender-78-object-1: SM-2_O-2-3_R-93
+      preset-value-sender-79-channel: SM-2_CH-2
+      preset-value-sender-79-object-1: SM-2_O-2-3_R-95
+      preset-value-sender-80-channel: SM-2_CH-2
+      preset-value-sender-80-object-1: SM-2_O-2-3_R-95
+      preset-value-sender-81-channel: SM-2_CH-2
+      preset-value-sender-81-object-1: SM-2_O-2-3_R-96
+      preset-value-sender-82-channel: SM-2_CH-2
+      preset-value-sender-82-object-1: SM-2_O-2-3_R-96
+      preset-value-sender-83-channel: SM-2_CH-2
+      preset-value-sender-83-object-1: SM-2_O-2-3_R-97
+      preset-value-sender-84-channel: SM-2_CH-2
+      preset-value-sender-84-object-1: SM-2_O-2-3_R-97
+      preset-value-sender-85-channel: SM-2_CH-2
+      preset-value-sender-85-object-1: SM-2_O-2-3_R-98
+      preset-value-sender-86-channel: SM-2_CH-2
+      preset-value-sender-86-object-1: SM-2_O-2-3_R-98
+      preset-value-sender-87-channel: SM-2_CH-2
+      preset-value-sender-87-object-1: SM-2_O-2-0_R-101
+      preset-value-sender-88-channel: SM-2_CH-2
+      preset-value-sender-88-object-1: SM-2_O-2-1_R-102
+      preset-value-sender-89-channel: SM-2_CH-2
+      preset-value-sender-89-object-1: SM-2_O-2-0_R-103
+      preset-value-sender-90-channel: SM-2_CH-2
+      preset-value-sender-90-object-1: SM-2_O-2-1_R-104
+      preset-value-sender-91-channel: SM-2_CH-2
+      preset-value-sender-91-object-1: SM-2_O-2-0_R-106
+      preset-value-sender-92-channel: SM-2_CH-2
+      preset-value-sender-92-object-1: SM-2_O-2-1_R-107
+      preset-value-sender-93-channel: SM-2_CH-2
+      preset-value-sender-93-object-1: SM-2_O-2-0_R-108
+      preset-value-sender-94-channel: SM-2_CH-2
+      preset-value-sender-94-object-1: SM-2_O-2-1_R-109
+      preset-value-sender-95-channel: SM-2_CH-2
+      preset-value-sender-95-object-1: SM-2_O-2-0_R-110
+      preset-value-sender-96-channel: SM-2_CH-2
+      preset-value-sender-96-object-1: SM-2_O-2-1_R-111
+      preset-value-sender-97-channel: SM-2_CH-2
+      preset-value-sender-97-object-1: SM-2_O-2-0_R-112
+      preset-value-sender-channel: SM-2_CH-2
+      preset-value-sender-object-1: SM-2_O-2-0_R-4
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-preset-preset-value-sender-channel: SM-2_CH-2
+      rf-secure-primary-key-preset-preset-value-sender-object-1: SM-2_O-2-0_R-3
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-preset-scene-sender-channel: SM-2_CH-2
+      rf-secure-primary-key-preset-scene-sender-object-1: SM-2_O-2-0_R-5
+      scene-sender-10-channel: SM-2_CH-2
+      scene-sender-10-object-1: SM-2_O-2-1_R-74
+      scene-sender-11-channel: SM-2_CH-2
+      scene-sender-11-object-1: SM-2_O-2-2_R-84
+      scene-sender-12-channel: SM-2_CH-2
+      scene-sender-12-object-1: SM-2_O-2-3_R-94
+      scene-sender-13-channel: SM-2_CH-2
+      scene-sender-13-object-1: SM-2_O-2-3_R-94
+      scene-sender-14-channel: SM-2_CH-2
+      scene-sender-14-object-1: SM-2_O-2-0_R-105
+      scene-sender-2-channel: SM-2_CH-2
+      scene-sender-2-object-1: SM-2_O-2-4_R-25
+      scene-sender-6-channel: SM-2_CH-2
+      scene-sender-6-object-1: SM-2_O-2-2_R-35
+      scene-sender-7-channel: SM-2_CH-2
+      scene-sender-7-object-1: SM-2_O-2-0_R-44
+      scene-sender-8-channel: SM-2_CH-2
+      scene-sender-8-object-1: SM-2_O-2-0_R-54
+      scene-sender-9-channel: SM-2_CH-2
+      scene-sender-9-object-1: SM-2_O-2-0_R-64
+      scene-sender-channel: SM-2_CH-2
+      scene-sender-object-1: SM-2_O-2-2_R-15
+      slot: [MD-7_M-13_MI-1_SM-2_M-1_MI-1, MD-7_M-12_MI-1_SM-2_M-1_MI-1]
+      switch-key-10-channel: SM-2_CH-2
+      switch-key-10-object-1: SM-2_O-2-1_R-70
+      switch-key-11-channel: SM-2_CH-2
+      switch-key-11-object-1: SM-2_O-2-2_R-80
+      switch-key-2-channel: SM-2_CH-2
+      switch-key-2-object-1: SM-2_O-2-2_R-11
+      switch-key-3-channel: SM-2_CH-2
+      switch-key-3-object-1: SM-2_O-2-4_R-21
+      switch-key-30-channel: SM-2_CH-2
+      switch-key-30-object-1: SM-2_O-2-3_R-90
+      switch-key-31-channel: SM-2_CH-2
+      switch-key-31-object-1: SM-2_O-2-3_R-90
+      switch-key-32-channel: SM-2_CH-2
+      switch-key-32-mode-1: &id004 [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-52_R-29,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-52_R-29]
+      switch-key-32-mode-3: [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-22_R-30,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-22_R-30]
+      switch-key-32-object-1: SM-2_O-2-2_R-114
+      switch-key-33-channel: SM-2_CH-2
+      switch-key-33-mode-1: *id004
+      switch-key-33-mode-3: [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-23_R-31,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-23_R-31]
+      switch-key-33-object-1: SM-2_O-2-2_R-114
+      switch-key-34-channel: SM-2_CH-2
+      switch-key-34-mode-1: *id004
+      switch-key-34-mode-3: [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-24_R-32,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-24_R-32]
+      switch-key-34-object-1: SM-2_O-2-2_R-114
+      switch-key-35-channel: SM-2_CH-2
+      switch-key-35-mode-1: *id004
+      switch-key-35-mode-3: [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-25_R-33,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-25_R-33]
+      switch-key-35-object-1: SM-2_O-2-2_R-114
+      switch-key-36-channel: SM-2_CH-2
+      switch-key-36-mode-1: *id004
+      switch-key-36-mode-3: [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-26_R-34,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-26_R-34]
+      switch-key-36-object-1: SM-2_O-2-2_R-114
+      switch-key-37-channel: SM-2_CH-2
+      switch-key-37-mode-1: *id004
+      switch-key-37-mode-3: [MD-7_M-13_MI-1_SM-2_M-1_MI-1_SM-2_UP-27_R-35,
+            MD-7_M-12_MI-1_SM-2_M-1_MI-1_SM-2_UP-27_R-35]
+      switch-key-37-object-1: SM-2_O-2-2_R-114
+      switch-key-6-channel: SM-2_CH-2
+      switch-key-6-object-1: SM-2_O-2-2_R-31
+      switch-key-7-channel: SM-2_CH-2
+      switch-key-7-object-1: SM-2_O-2-0_R-50
+      switch-key-8-channel: SM-2_CH-2
+      switch-key-8-object-1: SM-2_O-2-0_R-60
+      switch-key-channel: SM-2_CH-2
+      switch-key-object-1: SM-2_O-2-0_R-1
+    local_parameter_bindings:
+      preset-value-sender-75-mode-1: SM-2_P-95_R-280
+      preset-value-sender-76-mode-1: SM-2_P-53_R-281
+      preset-value-sender-77-mode-1: SM-2_P-95_R-280
+      preset-value-sender-78-mode-1: SM-2_P-53_R-281
+      preset-value-sender-79-mode-1: SM-2_P-95_R-280
+      preset-value-sender-80-mode-1: SM-2_P-53_R-281
+      preset-value-sender-81-mode-1: SM-2_P-95_R-280
+      preset-value-sender-82-mode-1: SM-2_P-53_R-281
+      preset-value-sender-83-mode-1: SM-2_P-95_R-280
+      preset-value-sender-84-mode-1: SM-2_P-53_R-281
+      preset-value-sender-85-mode-1: SM-2_P-95_R-280
+      preset-value-sender-86-mode-1: SM-2_P-53_R-281
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-4: SM-2_P-4_R-3
+      rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-5: SM-2_P-6_R-4
+      scene-sender-12-mode-1: SM-2_P-95_R-280
+      scene-sender-13-mode-1: SM-2_P-53_R-281
+      switch-key-30-mode-1: SM-2_P-95_R-280
+      switch-key-31-mode-1: SM-2_P-53_R-281
+      switch-key-32-mode-2: SM-2_P-49_R-11
+      switch-key-33-mode-2: SM-2_P-49_R-11
+      switch-key-34-mode-2: SM-2_P-49_R-11
+      switch-key-35-mode-2: SM-2_P-49_R-11
+      switch-key-36-mode-2: SM-2_P-49_R-11
+      switch-key-37-mode-2: SM-2_P-49_R-11
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-primary-key-short-long
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-26, preset-value-sender-27,
+          preset-value-sender-28, preset-value-sender-29, preset-value-sender-3, preset-value-sender-30,
+          preset-value-sender-31, preset-value-sender-32, preset-value-sender-33, preset-value-sender-4,
+          rf-secure-primary-key-short-long-switch-key, scene-sender, scene-sender-2, switch-key,
+          switch-key-2, switch-key-3, switch-key-4, switch-key-5, switch-key-6]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      preset-value-sender-2-channel: SM-3_CH-2
+      preset-value-sender-2-object-1: SM-3_O-2-0_R-7
+      preset-value-sender-26-channel: SM-3_CH-2
+      preset-value-sender-26-object-1: SM-3_O-2-0_R-11
+      preset-value-sender-27-channel: SM-3_CH-2
+      preset-value-sender-27-object-1: SM-3_O-2-0_R-12
+      preset-value-sender-28-channel: SM-3_CH-2
+      preset-value-sender-28-object-1: SM-3_O-2-2_R-18
+      preset-value-sender-29-channel: SM-3_CH-2
+      preset-value-sender-29-object-1: SM-3_O-2-2_R-19
+      preset-value-sender-3-channel: SM-3_CH-2
+      preset-value-sender-3-object-1: SM-3_O-2-0_R-9
+      preset-value-sender-30-channel: SM-3_CH-2
+      preset-value-sender-30-object-1: SM-3_O-2-2_R-21
+      preset-value-sender-31-channel: SM-3_CH-2
+      preset-value-sender-31-object-1: SM-3_O-2-2_R-22
+      preset-value-sender-32-channel: SM-3_CH-2
+      preset-value-sender-32-object-1: SM-3_O-2-2_R-23
+      preset-value-sender-33-channel: SM-3_CH-2
+      preset-value-sender-33-object-1: SM-3_O-2-2_R-24
+      preset-value-sender-4-channel: SM-3_CH-2
+      preset-value-sender-4-object-1: SM-3_O-2-0_R-10
+      preset-value-sender-channel: SM-3_CH-2
+      preset-value-sender-object-1: SM-3_O-2-0_R-6
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-short-long-switch-key-channel: SM-3_CH-2
+      rf-secure-primary-key-short-long-switch-key-object-1: SM-3_O-2-0_R-1
+      scene-sender-2-channel: SM-3_CH-2
+      scene-sender-2-object-1: SM-3_O-2-2_R-20
+      scene-sender-channel: SM-3_CH-2
+      scene-sender-object-1: SM-3_O-2-0_R-8
+      slot: [MD-7_M-13_MI-1_SM-3_M-2_MI-1, MD-7_M-12_MI-1_SM-3_M-2_MI-1]
+      switch-key-2-channel: SM-3_CH-2
+      switch-key-2-object-1: SM-3_O-2-0_R-3
+      switch-key-3-channel: SM-3_CH-2
+      switch-key-3-object-1: SM-3_O-2-2_R-14
+      switch-key-4-channel: SM-3_CH-2
+      switch-key-4-object-1: SM-3_O-2-1_R-4
+      switch-key-5-channel: SM-3_CH-2
+      switch-key-5-object-1: SM-3_O-2-3_R-16
+      switch-key-6-channel: SM-3_CH-2
+      switch-key-6-object-1: SM-3_O-2-2_R-15
+      switch-key-channel: SM-3_CH-2
+      switch-key-object-1: SM-3_O-2-0_R-2
+    local_parameter_bindings:
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-4: SM-3_P-5_R-5
+      rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-4: SM-3_P-5_R-5
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-4: SM-3_P-5_R-5
+      rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-4: SM-3_P-5_R-5
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-primary-key-scene
+    blocks: [rf-secure-primary-key-scene-scene-sender, scene-sender]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-scene-scene-sender-channel: SM-4_CH-2
+      rf-secure-primary-key-scene-scene-sender-object-1: SM-4_O-3-2_R-1
+      scene-sender-channel: SM-4_CH-2
+      scene-sender-object-1: SM-4_O-3-2_R-2
+      slot: [MD-7_M-13_MI-1_SM-4_M-3_MI-1, MD-7_M-12_MI-1_SM-4_M-3_MI-1]
+    local_parameter_bindings:
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-4: SM-4_P-4_R-4
+      rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-4: SM-4_P-4_R-4
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-4: SM-4_P-4_R-4
+      rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-4: SM-4_P-4_R-4
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-primary-key-blind
+    blocks: [blind-key, rf-secure-primary-key-blind-blind-key]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-key-channel: SM-5_CH-2
+      blind-key-object-1: SM-5_O-2-3_R-4
+      blind-key-object-2: SM-5_O-2-4_R-5
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-blind-blind-hardware-1-assignment-3-set-3: *id003
+      rf-secure-primary-key-blind-blind-key-channel: SM-5_CH-2
+      rf-secure-primary-key-blind-blind-key-object-1: SM-5_O-2-0_R-1
+      rf-secure-primary-key-blind-blind-key-object-2: SM-5_O-2-1_R-2
+      slot: [MD-7_M-13_MI-1_SM-5_M-4_MI-1, MD-7_M-12_MI-1_SM-5_M-4_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-primary-key-dimming
+    blocks: [dim-key, rf-secure-primary-key-dimming-dim-key]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      dim-key-channel: SM-6_CH-2
+      dim-key-object-1: SM-6_O-2-2_R-3
+      rf-secure-primary-key-dimming-dim-key-channel: SM-6_CH-2
+      rf-secure-primary-key-dimming-dim-key-object-1: SM-6_O-2-0_R-1
+      rf-secure-primary-key-dimming-dim-key-object-2: SM-6_O-2-1_R-2
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-set-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-set-3: *id003
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-set-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-set-3: *id003
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-set-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-set-3: *id003
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-prerequisites-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-prerequisites-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-set-1: P-10_R-0
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-set-2: *id002
+      rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-set-3: *id003
+      slot: [MD-7_M-13_MI-1_SM-6_M-5_MI-1, MD-7_M-12_MI-1_SM-6_M-5_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-secondary-key-switch
+    blocks: [rf-secure-secondary-key-switch-raw-button-input, rf-secure-secondary-key-switch-switch-key,
+          switch-key, switch-key-2, switch-key-3, switch-key-4, switch-key-6, switch-key-7]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-3: &id005 [MD-7_M-11_MI-1_P-2_R-2,
+            MD-7_M-14_MI-1_P-2_R-2]
+      rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-switch-raw-button-input-channel: SM-1_CH-2
+      rf-secure-secondary-key-switch-raw-button-input-object-1: SM-1_O-2-0_R-13
+      rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-switch-switch-key-channel: SM-1_CH-2
+      rf-secure-secondary-key-switch-switch-key-object-1: SM-1_O-2-0_R-1
+      slot: [MD-7_M-11_MI-1_SM-1_M-7_MI-1, MD-7_M-14_MI-1_SM-1_M-7_MI-1]
+      switch-key-2-channel: SM-1_CH-2
+      switch-key-2-object-1: SM-1_O-2-4_R-3
+      switch-key-3-channel: SM-1_CH-2
+      switch-key-3-object-1: SM-1_O-2-0_R-9
+      switch-key-4-channel: SM-1_CH-2
+      switch-key-4-object-1: SM-1_O-2-1_R-10
+      switch-key-6-channel: SM-1_CH-2
+      switch-key-6-object-1: SM-1_O-2-2_R-11
+      switch-key-7-channel: SM-1_CH-2
+      switch-key-7-object-1: SM-1_O-2-4_R-12
+      switch-key-channel: SM-1_CH-2
+      switch-key-object-1: SM-1_O-2-2_R-2
+    local_parameter_bindings:
+      rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-4: SM-1_P-4_R-4
+      rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-4: SM-1_P-4_R-4
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-secondary-key-preset
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-26, preset-value-sender-27,
+          preset-value-sender-28, preset-value-sender-29, preset-value-sender-3, preset-value-sender-30,
+          preset-value-sender-31, preset-value-sender-32, preset-value-sender-33, preset-value-sender-34,
+          preset-value-sender-35, preset-value-sender-36, preset-value-sender-37, preset-value-sender-38,
+          preset-value-sender-39, preset-value-sender-4, preset-value-sender-40, preset-value-sender-41,
+          preset-value-sender-42, preset-value-sender-43, preset-value-sender-44, preset-value-sender-45,
+          preset-value-sender-46, preset-value-sender-47, preset-value-sender-48, preset-value-sender-49,
+          preset-value-sender-50, preset-value-sender-51, preset-value-sender-52, preset-value-sender-53,
+          preset-value-sender-54, preset-value-sender-55, preset-value-sender-56, preset-value-sender-57,
+          preset-value-sender-58, preset-value-sender-59, preset-value-sender-60, preset-value-sender-61,
+          preset-value-sender-62, preset-value-sender-63, preset-value-sender-64, preset-value-sender-65,
+          preset-value-sender-66, preset-value-sender-67, preset-value-sender-68, preset-value-sender-69,
+          preset-value-sender-70, preset-value-sender-71, preset-value-sender-72, preset-value-sender-73,
+          preset-value-sender-74, preset-value-sender-75, preset-value-sender-76, preset-value-sender-77,
+          preset-value-sender-78, preset-value-sender-79, preset-value-sender-80, preset-value-sender-81,
+          preset-value-sender-82, preset-value-sender-83, preset-value-sender-84, preset-value-sender-85,
+          preset-value-sender-86, preset-value-sender-87, preset-value-sender-88, preset-value-sender-89,
+          preset-value-sender-90, preset-value-sender-91, preset-value-sender-92, preset-value-sender-93,
+          preset-value-sender-94, preset-value-sender-95, preset-value-sender-96, preset-value-sender-97,
+          rf-secure-secondary-key-preset-preset-value-sender, rf-secure-secondary-key-preset-scene-sender,
+          scene-sender, scene-sender-10, scene-sender-11, scene-sender-12, scene-sender-13, scene-sender-14,
+          scene-sender-2, scene-sender-6, scene-sender-7, scene-sender-8, scene-sender-9, switch-key,
+          switch-key-10, switch-key-11, switch-key-2, switch-key-3, switch-key-30, switch-key-31,
+          switch-key-32, switch-key-33, switch-key-34, switch-key-35, switch-key-36, switch-key-37,
+          switch-key-6, switch-key-7, switch-key-8]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      preset-value-sender-2-channel: SM-2_CH-2
+      preset-value-sender-2-object-1: SM-2_O-2-0_R-6
+      preset-value-sender-26-channel: SM-2_CH-2
+      preset-value-sender-26-object-1: SM-2_O-2-0_R-9
+      preset-value-sender-27-channel: SM-2_CH-2
+      preset-value-sender-27-object-1: SM-2_O-2-2_R-13
+      preset-value-sender-28-channel: SM-2_CH-2
+      preset-value-sender-28-object-1: SM-2_O-2-2_R-14
+      preset-value-sender-29-channel: SM-2_CH-2
+      preset-value-sender-29-object-1: SM-2_O-2-2_R-16
+      preset-value-sender-3-channel: SM-2_CH-2
+      preset-value-sender-3-object-1: SM-2_O-2-0_R-7
+      preset-value-sender-30-channel: SM-2_CH-2
+      preset-value-sender-30-object-1: SM-2_O-2-2_R-17
+      preset-value-sender-31-channel: SM-2_CH-2
+      preset-value-sender-31-object-1: SM-2_O-2-2_R-18
+      preset-value-sender-32-channel: SM-2_CH-2
+      preset-value-sender-32-object-1: SM-2_O-2-2_R-19
+      preset-value-sender-33-channel: SM-2_CH-2
+      preset-value-sender-33-object-1: SM-2_O-2-4_R-23
+      preset-value-sender-34-channel: SM-2_CH-2
+      preset-value-sender-34-object-1: SM-2_O-2-4_R-24
+      preset-value-sender-35-channel: SM-2_CH-2
+      preset-value-sender-35-object-1: SM-2_O-2-4_R-26
+      preset-value-sender-36-channel: SM-2_CH-2
+      preset-value-sender-36-object-1: SM-2_O-2-4_R-27
+      preset-value-sender-37-channel: SM-2_CH-2
+      preset-value-sender-37-object-1: SM-2_O-2-4_R-28
+      preset-value-sender-38-channel: SM-2_CH-2
+      preset-value-sender-38-object-1: SM-2_O-2-4_R-29
+      preset-value-sender-39-channel: SM-2_CH-2
+      preset-value-sender-39-object-1: SM-2_O-2-2_R-33
+      preset-value-sender-4-channel: SM-2_CH-2
+      preset-value-sender-4-object-1: SM-2_O-2-0_R-8
+      preset-value-sender-40-channel: SM-2_CH-2
+      preset-value-sender-40-object-1: SM-2_O-2-2_R-34
+      preset-value-sender-41-channel: SM-2_CH-2
+      preset-value-sender-41-object-1: SM-2_O-2-2_R-36
+      preset-value-sender-42-channel: SM-2_CH-2
+      preset-value-sender-42-object-1: SM-2_O-2-2_R-37
+      preset-value-sender-43-channel: SM-2_CH-2
+      preset-value-sender-43-object-1: SM-2_O-2-2_R-38
+      preset-value-sender-44-channel: SM-2_CH-2
+      preset-value-sender-44-object-1: SM-2_O-2-2_R-39
+      preset-value-sender-45-channel: SM-2_CH-2
+      preset-value-sender-45-object-1: SM-2_O-2-0_R-42
+      preset-value-sender-46-channel: SM-2_CH-2
+      preset-value-sender-46-object-1: SM-2_O-2-0_R-43
+      preset-value-sender-47-channel: SM-2_CH-2
+      preset-value-sender-47-object-1: SM-2_O-2-0_R-45
+      preset-value-sender-48-channel: SM-2_CH-2
+      preset-value-sender-48-object-1: SM-2_O-2-0_R-46
+      preset-value-sender-49-channel: SM-2_CH-2
+      preset-value-sender-49-object-1: SM-2_O-2-0_R-47
+      preset-value-sender-50-channel: SM-2_CH-2
+      preset-value-sender-50-object-1: SM-2_O-2-0_R-48
+      preset-value-sender-51-channel: SM-2_CH-2
+      preset-value-sender-51-object-1: SM-2_O-2-0_R-52
+      preset-value-sender-52-channel: SM-2_CH-2
+      preset-value-sender-52-object-1: SM-2_O-2-0_R-53
+      preset-value-sender-53-channel: SM-2_CH-2
+      preset-value-sender-53-object-1: SM-2_O-2-0_R-55
+      preset-value-sender-54-channel: SM-2_CH-2
+      preset-value-sender-54-object-1: SM-2_O-2-0_R-56
+      preset-value-sender-55-channel: SM-2_CH-2
+      preset-value-sender-55-object-1: SM-2_O-2-0_R-57
+      preset-value-sender-56-channel: SM-2_CH-2
+      preset-value-sender-56-object-1: SM-2_O-2-0_R-58
+      preset-value-sender-57-channel: SM-2_CH-2
+      preset-value-sender-57-object-1: SM-2_O-2-0_R-62
+      preset-value-sender-58-channel: SM-2_CH-2
+      preset-value-sender-58-object-1: SM-2_O-2-0_R-63
+      preset-value-sender-59-channel: SM-2_CH-2
+      preset-value-sender-59-object-1: SM-2_O-2-0_R-65
+      preset-value-sender-60-channel: SM-2_CH-2
+      preset-value-sender-60-object-1: SM-2_O-2-0_R-66
+      preset-value-sender-61-channel: SM-2_CH-2
+      preset-value-sender-61-object-1: SM-2_O-2-0_R-67
+      preset-value-sender-62-channel: SM-2_CH-2
+      preset-value-sender-62-object-1: SM-2_O-2-0_R-68
+      preset-value-sender-63-channel: SM-2_CH-2
+      preset-value-sender-63-object-1: SM-2_O-2-1_R-72
+      preset-value-sender-64-channel: SM-2_CH-2
+      preset-value-sender-64-object-1: SM-2_O-2-1_R-73
+      preset-value-sender-65-channel: SM-2_CH-2
+      preset-value-sender-65-object-1: SM-2_O-2-1_R-75
+      preset-value-sender-66-channel: SM-2_CH-2
+      preset-value-sender-66-object-1: SM-2_O-2-1_R-76
+      preset-value-sender-67-channel: SM-2_CH-2
+      preset-value-sender-67-object-1: SM-2_O-2-1_R-77
+      preset-value-sender-68-channel: SM-2_CH-2
+      preset-value-sender-68-object-1: SM-2_O-2-1_R-78
+      preset-value-sender-69-channel: SM-2_CH-2
+      preset-value-sender-69-object-1: SM-2_O-2-2_R-82
+      preset-value-sender-70-channel: SM-2_CH-2
+      preset-value-sender-70-object-1: SM-2_O-2-2_R-83
+      preset-value-sender-71-channel: SM-2_CH-2
+      preset-value-sender-71-object-1: SM-2_O-2-2_R-85
+      preset-value-sender-72-channel: SM-2_CH-2
+      preset-value-sender-72-object-1: SM-2_O-2-2_R-86
+      preset-value-sender-73-channel: SM-2_CH-2
+      preset-value-sender-73-object-1: SM-2_O-2-2_R-87
+      preset-value-sender-74-channel: SM-2_CH-2
+      preset-value-sender-74-object-1: SM-2_O-2-2_R-88
+      preset-value-sender-75-channel: SM-2_CH-2
+      preset-value-sender-75-object-1: SM-2_O-2-3_R-92
+      preset-value-sender-76-channel: SM-2_CH-2
+      preset-value-sender-76-object-1: SM-2_O-2-3_R-92
+      preset-value-sender-77-channel: SM-2_CH-2
+      preset-value-sender-77-object-1: SM-2_O-2-3_R-93
+      preset-value-sender-78-channel: SM-2_CH-2
+      preset-value-sender-78-object-1: SM-2_O-2-3_R-93
+      preset-value-sender-79-channel: SM-2_CH-2
+      preset-value-sender-79-object-1: SM-2_O-2-3_R-95
+      preset-value-sender-80-channel: SM-2_CH-2
+      preset-value-sender-80-object-1: SM-2_O-2-3_R-95
+      preset-value-sender-81-channel: SM-2_CH-2
+      preset-value-sender-81-object-1: SM-2_O-2-3_R-96
+      preset-value-sender-82-channel: SM-2_CH-2
+      preset-value-sender-82-object-1: SM-2_O-2-3_R-96
+      preset-value-sender-83-channel: SM-2_CH-2
+      preset-value-sender-83-object-1: SM-2_O-2-3_R-97
+      preset-value-sender-84-channel: SM-2_CH-2
+      preset-value-sender-84-object-1: SM-2_O-2-3_R-97
+      preset-value-sender-85-channel: SM-2_CH-2
+      preset-value-sender-85-object-1: SM-2_O-2-3_R-98
+      preset-value-sender-86-channel: SM-2_CH-2
+      preset-value-sender-86-object-1: SM-2_O-2-3_R-98
+      preset-value-sender-87-channel: SM-2_CH-2
+      preset-value-sender-87-object-1: SM-2_O-2-0_R-101
+      preset-value-sender-88-channel: SM-2_CH-2
+      preset-value-sender-88-object-1: SM-2_O-2-1_R-102
+      preset-value-sender-89-channel: SM-2_CH-2
+      preset-value-sender-89-object-1: SM-2_O-2-0_R-103
+      preset-value-sender-90-channel: SM-2_CH-2
+      preset-value-sender-90-object-1: SM-2_O-2-1_R-104
+      preset-value-sender-91-channel: SM-2_CH-2
+      preset-value-sender-91-object-1: SM-2_O-2-0_R-106
+      preset-value-sender-92-channel: SM-2_CH-2
+      preset-value-sender-92-object-1: SM-2_O-2-1_R-107
+      preset-value-sender-93-channel: SM-2_CH-2
+      preset-value-sender-93-object-1: SM-2_O-2-0_R-108
+      preset-value-sender-94-channel: SM-2_CH-2
+      preset-value-sender-94-object-1: SM-2_O-2-1_R-109
+      preset-value-sender-95-channel: SM-2_CH-2
+      preset-value-sender-95-object-1: SM-2_O-2-0_R-110
+      preset-value-sender-96-channel: SM-2_CH-2
+      preset-value-sender-96-object-1: SM-2_O-2-1_R-111
+      preset-value-sender-97-channel: SM-2_CH-2
+      preset-value-sender-97-object-1: SM-2_O-2-0_R-112
+      preset-value-sender-channel: SM-2_CH-2
+      preset-value-sender-object-1: SM-2_O-2-0_R-4
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-preset-preset-value-sender-channel: SM-2_CH-2
+      rf-secure-secondary-key-preset-preset-value-sender-object-1: SM-2_O-2-0_R-3
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-preset-scene-sender-channel: SM-2_CH-2
+      rf-secure-secondary-key-preset-scene-sender-object-1: SM-2_O-2-0_R-5
+      scene-sender-10-channel: SM-2_CH-2
+      scene-sender-10-object-1: SM-2_O-2-1_R-74
+      scene-sender-11-channel: SM-2_CH-2
+      scene-sender-11-object-1: SM-2_O-2-2_R-84
+      scene-sender-12-channel: SM-2_CH-2
+      scene-sender-12-object-1: SM-2_O-2-3_R-94
+      scene-sender-13-channel: SM-2_CH-2
+      scene-sender-13-object-1: SM-2_O-2-3_R-94
+      scene-sender-14-channel: SM-2_CH-2
+      scene-sender-14-object-1: SM-2_O-2-0_R-105
+      scene-sender-2-channel: SM-2_CH-2
+      scene-sender-2-object-1: SM-2_O-2-4_R-25
+      scene-sender-6-channel: SM-2_CH-2
+      scene-sender-6-object-1: SM-2_O-2-2_R-35
+      scene-sender-7-channel: SM-2_CH-2
+      scene-sender-7-object-1: SM-2_O-2-0_R-44
+      scene-sender-8-channel: SM-2_CH-2
+      scene-sender-8-object-1: SM-2_O-2-0_R-54
+      scene-sender-9-channel: SM-2_CH-2
+      scene-sender-9-object-1: SM-2_O-2-0_R-64
+      scene-sender-channel: SM-2_CH-2
+      scene-sender-object-1: SM-2_O-2-2_R-15
+      slot: [MD-7_M-11_MI-1_SM-2_M-1_MI-1, MD-7_M-14_MI-1_SM-2_M-1_MI-1]
+      switch-key-10-channel: SM-2_CH-2
+      switch-key-10-object-1: SM-2_O-2-1_R-70
+      switch-key-11-channel: SM-2_CH-2
+      switch-key-11-object-1: SM-2_O-2-2_R-80
+      switch-key-2-channel: SM-2_CH-2
+      switch-key-2-object-1: SM-2_O-2-2_R-11
+      switch-key-3-channel: SM-2_CH-2
+      switch-key-3-object-1: SM-2_O-2-4_R-21
+      switch-key-30-channel: SM-2_CH-2
+      switch-key-30-object-1: SM-2_O-2-3_R-90
+      switch-key-31-channel: SM-2_CH-2
+      switch-key-31-object-1: SM-2_O-2-3_R-90
+      switch-key-32-channel: SM-2_CH-2
+      switch-key-32-mode-1: &id006 [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-52_R-29,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-52_R-29]
+      switch-key-32-mode-3: [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-22_R-30,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-22_R-30]
+      switch-key-32-object-1: SM-2_O-2-2_R-114
+      switch-key-33-channel: SM-2_CH-2
+      switch-key-33-mode-1: *id006
+      switch-key-33-mode-3: [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-23_R-31,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-23_R-31]
+      switch-key-33-object-1: SM-2_O-2-2_R-114
+      switch-key-34-channel: SM-2_CH-2
+      switch-key-34-mode-1: *id006
+      switch-key-34-mode-3: [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-24_R-32,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-24_R-32]
+      switch-key-34-object-1: SM-2_O-2-2_R-114
+      switch-key-35-channel: SM-2_CH-2
+      switch-key-35-mode-1: *id006
+      switch-key-35-mode-3: [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-25_R-33,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-25_R-33]
+      switch-key-35-object-1: SM-2_O-2-2_R-114
+      switch-key-36-channel: SM-2_CH-2
+      switch-key-36-mode-1: *id006
+      switch-key-36-mode-3: [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-26_R-34,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-26_R-34]
+      switch-key-36-object-1: SM-2_O-2-2_R-114
+      switch-key-37-channel: SM-2_CH-2
+      switch-key-37-mode-1: *id006
+      switch-key-37-mode-3: [MD-7_M-11_MI-1_SM-2_M-1_MI-1_SM-2_UP-27_R-35,
+            MD-7_M-14_MI-1_SM-2_M-1_MI-1_SM-2_UP-27_R-35]
+      switch-key-37-object-1: SM-2_O-2-2_R-114
+      switch-key-6-channel: SM-2_CH-2
+      switch-key-6-object-1: SM-2_O-2-2_R-31
+      switch-key-7-channel: SM-2_CH-2
+      switch-key-7-object-1: SM-2_O-2-0_R-50
+      switch-key-8-channel: SM-2_CH-2
+      switch-key-8-object-1: SM-2_O-2-0_R-60
+      switch-key-channel: SM-2_CH-2
+      switch-key-object-1: SM-2_O-2-0_R-1
+    local_parameter_bindings:
+      preset-value-sender-75-mode-1: SM-2_P-95_R-280
+      preset-value-sender-76-mode-1: SM-2_P-53_R-281
+      preset-value-sender-77-mode-1: SM-2_P-95_R-280
+      preset-value-sender-78-mode-1: SM-2_P-53_R-281
+      preset-value-sender-79-mode-1: SM-2_P-95_R-280
+      preset-value-sender-80-mode-1: SM-2_P-53_R-281
+      preset-value-sender-81-mode-1: SM-2_P-95_R-280
+      preset-value-sender-82-mode-1: SM-2_P-53_R-281
+      preset-value-sender-83-mode-1: SM-2_P-95_R-280
+      preset-value-sender-84-mode-1: SM-2_P-53_R-281
+      preset-value-sender-85-mode-1: SM-2_P-95_R-280
+      preset-value-sender-86-mode-1: SM-2_P-53_R-281
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-5: SM-2_P-6_R-4
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-4: SM-2_P-4_R-3
+      rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-5: SM-2_P-6_R-4
+      scene-sender-12-mode-1: SM-2_P-95_R-280
+      scene-sender-13-mode-1: SM-2_P-53_R-281
+      switch-key-30-mode-1: SM-2_P-95_R-280
+      switch-key-31-mode-1: SM-2_P-53_R-281
+      switch-key-32-mode-2: SM-2_P-49_R-11
+      switch-key-33-mode-2: SM-2_P-49_R-11
+      switch-key-34-mode-2: SM-2_P-49_R-11
+      switch-key-35-mode-2: SM-2_P-49_R-11
+      switch-key-36-mode-2: SM-2_P-49_R-11
+      switch-key-37-mode-2: SM-2_P-49_R-11
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-secondary-key-short-long
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-26, preset-value-sender-27,
+          preset-value-sender-28, preset-value-sender-29, preset-value-sender-3, preset-value-sender-30,
+          preset-value-sender-31, preset-value-sender-32, preset-value-sender-33, preset-value-sender-4,
+          rf-secure-secondary-key-short-long-switch-key, scene-sender, scene-sender-2, switch-key,
+          switch-key-2, switch-key-3, switch-key-4, switch-key-5, switch-key-6]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      preset-value-sender-2-channel: SM-3_CH-2
+      preset-value-sender-2-object-1: SM-3_O-2-0_R-7
+      preset-value-sender-26-channel: SM-3_CH-2
+      preset-value-sender-26-object-1: SM-3_O-2-0_R-11
+      preset-value-sender-27-channel: SM-3_CH-2
+      preset-value-sender-27-object-1: SM-3_O-2-0_R-12
+      preset-value-sender-28-channel: SM-3_CH-2
+      preset-value-sender-28-object-1: SM-3_O-2-2_R-18
+      preset-value-sender-29-channel: SM-3_CH-2
+      preset-value-sender-29-object-1: SM-3_O-2-2_R-19
+      preset-value-sender-3-channel: SM-3_CH-2
+      preset-value-sender-3-object-1: SM-3_O-2-0_R-9
+      preset-value-sender-30-channel: SM-3_CH-2
+      preset-value-sender-30-object-1: SM-3_O-2-2_R-21
+      preset-value-sender-31-channel: SM-3_CH-2
+      preset-value-sender-31-object-1: SM-3_O-2-2_R-22
+      preset-value-sender-32-channel: SM-3_CH-2
+      preset-value-sender-32-object-1: SM-3_O-2-2_R-23
+      preset-value-sender-33-channel: SM-3_CH-2
+      preset-value-sender-33-object-1: SM-3_O-2-2_R-24
+      preset-value-sender-4-channel: SM-3_CH-2
+      preset-value-sender-4-object-1: SM-3_O-2-0_R-10
+      preset-value-sender-channel: SM-3_CH-2
+      preset-value-sender-object-1: SM-3_O-2-0_R-6
+      rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-short-long-switch-key-channel: SM-3_CH-2
+      rf-secure-secondary-key-short-long-switch-key-object-1: SM-3_O-2-0_R-1
+      scene-sender-2-channel: SM-3_CH-2
+      scene-sender-2-object-1: SM-3_O-2-2_R-20
+      scene-sender-channel: SM-3_CH-2
+      scene-sender-object-1: SM-3_O-2-0_R-8
+      slot: [MD-7_M-11_MI-1_SM-3_M-2_MI-1, MD-7_M-14_MI-1_SM-3_M-2_MI-1]
+      switch-key-2-channel: SM-3_CH-2
+      switch-key-2-object-1: SM-3_O-2-0_R-3
+      switch-key-3-channel: SM-3_CH-2
+      switch-key-3-object-1: SM-3_O-2-2_R-14
+      switch-key-4-channel: SM-3_CH-2
+      switch-key-4-object-1: SM-3_O-2-1_R-4
+      switch-key-5-channel: SM-3_CH-2
+      switch-key-5-object-1: SM-3_O-2-3_R-16
+      switch-key-6-channel: SM-3_CH-2
+      switch-key-6-object-1: SM-3_O-2-2_R-15
+      switch-key-channel: SM-3_CH-2
+      switch-key-object-1: SM-3_O-2-0_R-2
+    local_parameter_bindings:
+      rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-4: SM-3_P-5_R-5
+      rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-4: SM-3_P-5_R-5
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-secondary-key-scene
+    blocks: [rf-secure-secondary-key-scene-scene-sender, scene-sender]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-scene-scene-sender-channel: SM-4_CH-2
+      rf-secure-secondary-key-scene-scene-sender-object-1: SM-4_O-3-2_R-1
+      scene-sender-channel: SM-4_CH-2
+      scene-sender-object-1: SM-4_O-3-2_R-2
+      slot: [MD-7_M-11_MI-1_SM-4_M-3_MI-1, MD-7_M-14_MI-1_SM-4_M-3_MI-1]
+    local_parameter_bindings:
+      rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-4: SM-4_P-4_R-4
+      rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-4: SM-4_P-4_R-4
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-secondary-key-blind
+    blocks: [blind-key, rf-secure-secondary-key-blind-blind-key]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-key-channel: SM-5_CH-2
+      blind-key-object-1: SM-5_O-2-3_R-4
+      blind-key-object-2: SM-5_O-2-4_R-5
+      rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-set-3: *id005
+      rf-secure-secondary-key-blind-blind-key-channel: SM-5_CH-2
+      rf-secure-secondary-key-blind-blind-key-object-1: SM-5_O-2-0_R-1
+      rf-secure-secondary-key-blind-blind-key-object-2: SM-5_O-2-1_R-2
+      slot: [MD-7_M-11_MI-1_SM-5_M-4_MI-1, MD-7_M-14_MI-1_SM-5_M-4_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-secondary-key-dimming
+    blocks: [dim-key, rf-secure-secondary-key-dimming-dim-key]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      dim-key-channel: SM-6_CH-2
+      dim-key-object-1: SM-6_O-2-2_R-3
+      rf-secure-secondary-key-dimming-dim-key-channel: SM-6_CH-2
+      rf-secure-secondary-key-dimming-dim-key-object-1: SM-6_O-2-0_R-1
+      rf-secure-secondary-key-dimming-dim-key-object-2: SM-6_O-2-1_R-2
+      rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-set-2: *id002
+      rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-set-3: *id005
+      rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-1: P-10_R-0
+      rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-2: *id002
+      rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-set-1: P-10_R-0
+      rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-set-2: *id002
+      rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-set-3: *id005
+      slot: [MD-7_M-11_MI-1_SM-6_M-5_MI-1, MD-7_M-14_MI-1_SM-6_M-5_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-rocker-switch
+    blocks: [rf-secure-rocker-switch-switch-key, switch-key, switch-key-2]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-set-2: *id002
+      rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-set-3: &id007 [MD-8_M-15_MI-1_P-2_R-2,
+            MD-8_M-16_MI-1_P-2_R-2]
+      rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-set-2: *id002
+      rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-set-3: *id007
+      rf-secure-rocker-switch-switch-key-channel: SM-1_CH-2
+      rf-secure-rocker-switch-switch-key-object-1: SM-1_O-2-0_R-1
+      slot: [MD-8_M-15_MI-1_SM-1_M-5_MI-1, MD-8_M-16_MI-1_SM-1_M-5_MI-1]
+      switch-key-2-channel: SM-1_CH-2
+      switch-key-2-object-1: SM-1_O-2-4_R-3
+      switch-key-channel: SM-1_CH-2
+      switch-key-object-1: SM-1_O-2-2_R-2
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-rocker-preset
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-26, preset-value-sender-27,
+          preset-value-sender-28, preset-value-sender-29, preset-value-sender-3, preset-value-sender-30,
+          preset-value-sender-31, preset-value-sender-32, preset-value-sender-33, preset-value-sender-34,
+          preset-value-sender-35, preset-value-sender-36, preset-value-sender-37, preset-value-sender-38,
+          preset-value-sender-39, preset-value-sender-4, preset-value-sender-40, preset-value-sender-41,
+          preset-value-sender-42, preset-value-sender-43, preset-value-sender-44, preset-value-sender-45,
+          preset-value-sender-46, preset-value-sender-47, preset-value-sender-48, preset-value-sender-49,
+          preset-value-sender-50, preset-value-sender-51, preset-value-sender-52, preset-value-sender-53,
+          preset-value-sender-54, preset-value-sender-55, preset-value-sender-56, preset-value-sender-57,
+          rf-secure-rocker-preset-preset-value-sender, rf-secure-rocker-preset-scene-sender, scene-sender,
+          scene-sender-2, scene-sender-6, scene-sender-7, switch-key, switch-key-2, switch-key-3,
+          switch-key-38, switch-key-39, switch-key-40, switch-key-41, switch-key-42, switch-key-43,
+          switch-key-44, switch-key-45, switch-key-46, switch-key-47, switch-key-48, switch-key-49,
+          switch-key-50, switch-key-51, switch-key-52, switch-key-53, switch-key-54, switch-key-55,
+          switch-key-56, switch-key-57, switch-key-6]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      preset-value-sender-2-channel: SM-2_CH-16
+      preset-value-sender-2-object-1: SM-2_O-2-0_R-6
+      preset-value-sender-26-channel: SM-2_CH-19
+      preset-value-sender-26-object-1: SM-2_O-2-0_R-9
+      preset-value-sender-27-channel: SM-2_CH-11
+      preset-value-sender-27-object-1: SM-2_O-2-2_R-13
+      preset-value-sender-28-channel: SM-2_CH-11
+      preset-value-sender-28-object-1: SM-2_O-2-2_R-14
+      preset-value-sender-29-channel: SM-2_CH-11
+      preset-value-sender-29-object-1: SM-2_O-2-2_R-16
+      preset-value-sender-3-channel: SM-2_CH-17
+      preset-value-sender-3-object-1: SM-2_O-2-0_R-7
+      preset-value-sender-30-channel: SM-2_CH-11
+      preset-value-sender-30-object-1: SM-2_O-2-2_R-17
+      preset-value-sender-31-channel: SM-2_CH-11
+      preset-value-sender-31-object-1: SM-2_O-2-2_R-18
+      preset-value-sender-32-channel: SM-2_CH-11
+      preset-value-sender-32-object-1: SM-2_O-2-2_R-19
+      preset-value-sender-33-channel: SM-2_CH-11
+      preset-value-sender-33-object-1: SM-2_O-2-4_R-23
+      preset-value-sender-34-channel: SM-2_CH-11
+      preset-value-sender-34-object-1: SM-2_O-2-4_R-24
+      preset-value-sender-35-channel: SM-2_CH-11
+      preset-value-sender-35-object-1: SM-2_O-2-4_R-26
+      preset-value-sender-36-channel: SM-2_CH-11
+      preset-value-sender-36-object-1: SM-2_O-2-4_R-27
+      preset-value-sender-37-channel: SM-2_CH-11
+      preset-value-sender-37-object-1: SM-2_O-2-4_R-28
+      preset-value-sender-38-channel: SM-2_CH-11
+      preset-value-sender-38-object-1: SM-2_O-2-4_R-29
+      preset-value-sender-39-channel: SM-2_CH-11
+      preset-value-sender-39-object-1: SM-2_O-2-2_R-33
+      preset-value-sender-4-channel: SM-2_CH-18
+      preset-value-sender-4-object-1: SM-2_O-2-0_R-8
+      preset-value-sender-40-channel: SM-2_CH-11
+      preset-value-sender-40-object-1: SM-2_O-2-2_R-34
+      preset-value-sender-41-channel: SM-2_CH-11
+      preset-value-sender-41-object-1: SM-2_O-2-2_R-36
+      preset-value-sender-42-channel: SM-2_CH-11
+      preset-value-sender-42-object-1: SM-2_O-2-2_R-37
+      preset-value-sender-43-channel: SM-2_CH-11
+      preset-value-sender-43-object-1: SM-2_O-2-2_R-38
+      preset-value-sender-44-channel: SM-2_CH-11
+      preset-value-sender-44-object-1: SM-2_O-2-2_R-39
+      preset-value-sender-45-channel: SM-2_CH-5
+      preset-value-sender-45-object-1: SM-2_O-2-0_R-42
+      preset-value-sender-46-channel: SM-2_CH-5
+      preset-value-sender-46-object-1: SM-2_O-2-1_R-43
+      preset-value-sender-47-channel: SM-2_CH-6
+      preset-value-sender-47-object-1: SM-2_O-2-0_R-44
+      preset-value-sender-48-channel: SM-2_CH-6
+      preset-value-sender-48-object-1: SM-2_O-2-1_R-45
+      preset-value-sender-49-channel: SM-2_CH-7
+      preset-value-sender-49-object-1: SM-2_O-2-0_R-47
+      preset-value-sender-50-channel: SM-2_CH-7
+      preset-value-sender-50-object-1: SM-2_O-2-1_R-48
+      preset-value-sender-51-channel: SM-2_CH-8
+      preset-value-sender-51-object-1: SM-2_O-2-0_R-49
+      preset-value-sender-52-channel: SM-2_CH-8
+      preset-value-sender-52-object-1: SM-2_O-2-1_R-50
+      preset-value-sender-53-channel: SM-2_CH-9
+      preset-value-sender-53-object-1: SM-2_O-2-0_R-51
+      preset-value-sender-54-channel: SM-2_CH-9
+      preset-value-sender-54-object-1: SM-2_O-2-1_R-52
+      preset-value-sender-55-channel: SM-2_CH-10
+      preset-value-sender-55-object-1: SM-2_O-2-0_R-53
+      preset-value-sender-56-channel: SM-2_CH-20
+      preset-value-sender-56-object-1: SM-2_O-2-0_R-56
+      preset-value-sender-57-channel: SM-2_CH-21
+      preset-value-sender-57-object-1: SM-2_O-2-0_R-58
+      preset-value-sender-channel: SM-2_CH-14
+      preset-value-sender-object-1: SM-2_O-2-0_R-4
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-2: *id002
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-3: *id007
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-2: *id002
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-3: *id007
+      rf-secure-rocker-preset-preset-value-sender-channel: SM-2_CH-13
+      rf-secure-rocker-preset-preset-value-sender-object-1: SM-2_O-2-0_R-3
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-2: *id002
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-3: *id007
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-2: *id002
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-3: *id007
+      rf-secure-rocker-preset-scene-sender-channel: SM-2_CH-15
+      rf-secure-rocker-preset-scene-sender-object-1: SM-2_O-2-0_R-5
+      scene-sender-2-channel: SM-2_CH-11
+      scene-sender-2-object-1: SM-2_O-2-4_R-25
+      scene-sender-6-channel: SM-2_CH-11
+      scene-sender-6-object-1: SM-2_O-2-2_R-35
+      scene-sender-7-channel: SM-2_CH-3
+      scene-sender-7-object-1: SM-2_O-2-0_R-46
+      scene-sender-channel: SM-2_CH-11
+      scene-sender-object-1: SM-2_O-2-2_R-15
+      slot: [MD-8_M-15_MI-1_SM-2_M-2_MI-1, MD-8_M-16_MI-1_SM-2_M-2_MI-1]
+      switch-key-2-channel: SM-2_CH-11
+      switch-key-2-object-1: SM-2_O-2-2_R-11
+      switch-key-3-channel: SM-2_CH-11
+      switch-key-3-object-1: SM-2_O-2-4_R-21
+      switch-key-38-channel: SM-2_CH-4
+      switch-key-38-mode-4: &id008 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-46_R-174,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-46_R-174]
+      switch-key-38-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-39_R-173,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-39_R-173]
+      switch-key-38-object-1: SM-2_O-2-2_R-55
+      switch-key-39-channel: SM-2_CH-4
+      switch-key-39-mode-4: *id008
+      switch-key-39-object-1: SM-2_O-2-2_R-55
+      switch-key-40-channel: SM-2_CH-4
+      switch-key-40-mode-4: &id009 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-48_R-178,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-48_R-178]
+      switch-key-40-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-41_R-177,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-41_R-177]
+      switch-key-40-object-1: SM-2_O-2-2_R-55
+      switch-key-41-channel: SM-2_CH-4
+      switch-key-41-mode-4: *id009
+      switch-key-41-object-1: SM-2_O-2-2_R-55
+      switch-key-42-channel: SM-2_CH-4
+      switch-key-42-mode-4: &id010 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-50_R-182,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-50_R-182]
+      switch-key-42-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-43_R-181,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-43_R-181]
+      switch-key-42-object-1: SM-2_O-2-2_R-55
+      switch-key-43-channel: SM-2_CH-4
+      switch-key-43-mode-4: *id010
+      switch-key-43-object-1: SM-2_O-2-2_R-55
+      switch-key-44-channel: SM-2_CH-4
+      switch-key-44-mode-4: &id011 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-39_R-188,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-39_R-188]
+      switch-key-44-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-46_R-187,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-46_R-187]
+      switch-key-44-object-1: SM-2_O-2-2_R-55
+      switch-key-45-channel: SM-2_CH-4
+      switch-key-45-mode-4: *id011
+      switch-key-45-object-1: SM-2_O-2-2_R-55
+      switch-key-46-channel: SM-2_CH-4
+      switch-key-46-mode-4: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-48_R-191,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-48_R-191]
+      switch-key-46-object-1: SM-2_O-2-2_R-55
+      switch-key-47-channel: SM-2_CH-4
+      switch-key-47-object-1: SM-2_O-2-2_R-55
+      switch-key-48-channel: SM-2_CH-4
+      switch-key-48-mode-4: &id012 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-43_R-196,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-43_R-196]
+      switch-key-48-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-50_R-195,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-50_R-195]
+      switch-key-48-object-1: SM-2_O-2-2_R-55
+      switch-key-49-channel: SM-2_CH-4
+      switch-key-49-mode-4: *id012
+      switch-key-49-object-1: SM-2_O-2-2_R-55
+      switch-key-50-channel: SM-2_CH-4
+      switch-key-50-mode-4: &id013 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-47_R-176,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-47_R-176]
+      switch-key-50-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-40_R-175,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-40_R-175]
+      switch-key-50-object-1: SM-2_O-2-2_R-55
+      switch-key-51-channel: SM-2_CH-4
+      switch-key-51-mode-4: *id013
+      switch-key-51-object-1: SM-2_O-2-2_R-55
+      switch-key-52-channel: SM-2_CH-4
+      switch-key-52-mode-4: &id014 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-40_R-190,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-40_R-190]
+      switch-key-52-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-47_R-189,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-47_R-189]
+      switch-key-52-object-1: SM-2_O-2-2_R-55
+      switch-key-53-channel: SM-2_CH-4
+      switch-key-53-mode-4: *id014
+      switch-key-53-object-1: SM-2_O-2-2_R-55
+      switch-key-54-channel: SM-2_CH-4
+      switch-key-54-mode-4: &id015 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-42_R-194,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-42_R-194]
+      switch-key-54-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-49_R-193,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-49_R-193]
+      switch-key-54-object-1: SM-2_O-2-2_R-55
+      switch-key-55-channel: SM-2_CH-4
+      switch-key-55-mode-4: *id015
+      switch-key-55-object-1: SM-2_O-2-2_R-55
+      switch-key-56-channel: SM-2_CH-4
+      switch-key-56-mode-4: &id016 [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-44_R-198,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-44_R-198]
+      switch-key-56-mode-5: [MD-8_M-15_MI-1_SM-2_M-2_MI-1_SM-2_UP-51_R-197,
+            MD-8_M-16_MI-1_SM-2_M-2_MI-1_SM-2_UP-51_R-197]
+      switch-key-56-object-1: SM-2_O-2-2_R-55
+      switch-key-57-channel: SM-2_CH-4
+      switch-key-57-mode-4: *id016
+      switch-key-57-object-1: SM-2_O-2-2_R-55
+      switch-key-6-channel: SM-2_CH-11
+      switch-key-6-object-1: SM-2_O-2-2_R-31
+      switch-key-channel: SM-2_CH-11
+      switch-key-object-1: SM-2_O-2-0_R-1
+    local_parameter_bindings:
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-4: SM-2_P-3_R-3
+      rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-5: SM-2_P-8_R-8
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-4: SM-2_P-3_R-3
+      rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-5: SM-2_P-8_R-8
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-4: SM-2_P-3_R-3
+      rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-5: SM-2_P-8_R-8
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-4: SM-2_P-3_R-3
+      rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-5: SM-2_P-8_R-8
+      switch-key-38-mode-1: SM-2_P-89_R-118
+      switch-key-38-mode-2: SM-2_P-87_R-69
+      switch-key-38-mode-3: SM-2_P-88_R-117
+      switch-key-39-mode-1: SM-2_P-89_R-118
+      switch-key-39-mode-2: SM-2_P-87_R-69
+      switch-key-39-mode-3: SM-2_P-88_R-117
+      switch-key-40-mode-1: SM-2_P-89_R-118
+      switch-key-40-mode-2: SM-2_P-87_R-69
+      switch-key-40-mode-3: SM-2_P-88_R-117
+      switch-key-41-mode-1: SM-2_P-89_R-118
+      switch-key-41-mode-2: SM-2_P-87_R-69
+      switch-key-41-mode-3: SM-2_P-88_R-117
+      switch-key-42-mode-1: SM-2_P-89_R-118
+      switch-key-42-mode-2: SM-2_P-87_R-69
+      switch-key-42-mode-3: SM-2_P-88_R-117
+      switch-key-43-mode-1: SM-2_P-89_R-118
+      switch-key-43-mode-2: SM-2_P-87_R-69
+      switch-key-43-mode-3: SM-2_P-88_R-117
+      switch-key-44-mode-1: SM-2_P-89_R-118
+      switch-key-44-mode-2: SM-2_P-87_R-69
+      switch-key-44-mode-3: SM-2_P-88_R-117
+      switch-key-45-mode-1: SM-2_P-89_R-118
+      switch-key-45-mode-2: SM-2_P-87_R-69
+      switch-key-45-mode-3: SM-2_P-88_R-117
+      switch-key-46-mode-1: SM-2_P-89_R-118
+      switch-key-46-mode-2: SM-2_P-87_R-69
+      switch-key-46-mode-3: SM-2_P-88_R-117
+      switch-key-47-mode-1: SM-2_P-89_R-118
+      switch-key-47-mode-2: SM-2_P-87_R-69
+      switch-key-47-mode-3: SM-2_P-88_R-117
+      switch-key-48-mode-1: SM-2_P-89_R-118
+      switch-key-48-mode-2: SM-2_P-87_R-69
+      switch-key-48-mode-3: SM-2_P-88_R-117
+      switch-key-49-mode-1: SM-2_P-89_R-118
+      switch-key-49-mode-2: SM-2_P-87_R-69
+      switch-key-49-mode-3: SM-2_P-88_R-117
+      switch-key-50-mode-1: SM-2_P-89_R-118
+      switch-key-50-mode-2: SM-2_P-87_R-69
+      switch-key-50-mode-3: SM-2_P-88_R-117
+      switch-key-51-mode-1: SM-2_P-89_R-118
+      switch-key-51-mode-2: SM-2_P-87_R-69
+      switch-key-51-mode-3: SM-2_P-88_R-117
+      switch-key-52-mode-1: SM-2_P-89_R-118
+      switch-key-52-mode-2: SM-2_P-87_R-69
+      switch-key-52-mode-3: SM-2_P-88_R-117
+      switch-key-53-mode-1: SM-2_P-89_R-118
+      switch-key-53-mode-2: SM-2_P-87_R-69
+      switch-key-53-mode-3: SM-2_P-88_R-117
+      switch-key-54-mode-1: SM-2_P-89_R-118
+      switch-key-54-mode-2: SM-2_P-87_R-69
+      switch-key-54-mode-3: SM-2_P-88_R-117
+      switch-key-55-mode-1: SM-2_P-89_R-118
+      switch-key-55-mode-2: SM-2_P-87_R-69
+      switch-key-55-mode-3: SM-2_P-88_R-117
+      switch-key-56-mode-1: SM-2_P-89_R-118
+      switch-key-56-mode-2: SM-2_P-87_R-69
+      switch-key-56-mode-3: SM-2_P-88_R-117
+      switch-key-57-mode-1: SM-2_P-89_R-118
+      switch-key-57-mode-2: SM-2_P-87_R-69
+      switch-key-57-mode-3: SM-2_P-88_R-117
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-rocker-short-long
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-26, preset-value-sender-27,
+          preset-value-sender-28, preset-value-sender-29, preset-value-sender-3, preset-value-sender-30,
+          preset-value-sender-31, preset-value-sender-32, preset-value-sender-33, preset-value-sender-4,
+          rf-secure-rocker-short-long-switch-key, scene-sender, scene-sender-2, switch-key, switch-key-2,
+          switch-key-3, switch-key-4, switch-key-5]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      preset-value-sender-2-channel: SM-3_CH-2
+      preset-value-sender-2-object-1: SM-3_O-2-0_R-6
+      preset-value-sender-26-channel: SM-3_CH-2
+      preset-value-sender-26-object-1: SM-3_O-2-0_R-10
+      preset-value-sender-27-channel: SM-3_CH-2
+      preset-value-sender-27-object-1: SM-3_O-2-0_R-11
+      preset-value-sender-28-channel: SM-3_CH-2
+      preset-value-sender-28-object-1: SM-3_O-2-2_R-17
+      preset-value-sender-29-channel: SM-3_CH-2
+      preset-value-sender-29-object-1: SM-3_O-2-2_R-18
+      preset-value-sender-3-channel: SM-3_CH-2
+      preset-value-sender-3-object-1: SM-3_O-2-0_R-8
+      preset-value-sender-30-channel: SM-3_CH-2
+      preset-value-sender-30-object-1: SM-3_O-2-2_R-20
+      preset-value-sender-31-channel: SM-3_CH-2
+      preset-value-sender-31-object-1: SM-3_O-2-2_R-21
+      preset-value-sender-32-channel: SM-3_CH-2
+      preset-value-sender-32-object-1: SM-3_O-2-2_R-22
+      preset-value-sender-33-channel: SM-3_CH-2
+      preset-value-sender-33-object-1: SM-3_O-2-2_R-23
+      preset-value-sender-4-channel: SM-3_CH-2
+      preset-value-sender-4-object-1: SM-3_O-2-0_R-9
+      preset-value-sender-channel: SM-3_CH-2
+      preset-value-sender-object-1: SM-3_O-2-0_R-5
+      rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-2: *id002
+      rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-3: *id007
+      rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-2: *id002
+      rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-3: *id007
+      rf-secure-rocker-short-long-switch-key-channel: SM-3_CH-2
+      rf-secure-rocker-short-long-switch-key-object-1: SM-3_O-2-0_R-1
+      scene-sender-2-channel: SM-3_CH-2
+      scene-sender-2-object-1: SM-3_O-2-2_R-19
+      scene-sender-channel: SM-3_CH-2
+      scene-sender-object-1: SM-3_O-2-0_R-7
+      slot: [MD-8_M-15_MI-1_SM-3_M-1_MI-1, MD-8_M-16_MI-1_SM-3_M-1_MI-1]
+      switch-key-2-channel: SM-3_CH-2
+      switch-key-2-object-1: SM-3_O-2-2_R-13
+      switch-key-3-channel: SM-3_CH-2
+      switch-key-3-object-1: SM-3_O-2-2_R-14
+      switch-key-4-channel: SM-3_CH-2
+      switch-key-4-object-1: SM-3_O-2-1_R-3
+      switch-key-5-channel: SM-3_CH-2
+      switch-key-5-object-1: SM-3_O-2-3_R-15
+      switch-key-channel: SM-3_CH-2
+      switch-key-object-1: SM-3_O-2-0_R-2
+    local_parameter_bindings:
+      rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-4: SM-3_P-6_R-6
+      rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-4: SM-3_P-6_R-6
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-rocker-blind
+    blocks: [blind-key, blind-key-2, blind-key-3, blind-key-4, blind-key-5, blind-key-6,
+          rf-secure-rocker-blind-blind-key]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      blind-key-2-channel: SM-4_CH-2
+      blind-key-2-object-1: SM-4_O-2-0_R-3
+      blind-key-2-object-2: SM-4_O-2-1_R-4
+      blind-key-3-channel: SM-4_CH-2
+      blind-key-3-object-1: SM-4_O-2-0_R-1
+      blind-key-4-channel: SM-4_CH-2
+      blind-key-4-object-1: SM-4_O-2-0_R-1
+      blind-key-5-channel: SM-4_CH-2
+      blind-key-5-object-1: SM-4_O-2-1_R-2
+      blind-key-6-channel: SM-4_CH-2
+      blind-key-6-object-1: SM-4_O-2-1_R-2
+      blind-key-channel: SM-4_CH-2
+      blind-key-object-1: SM-4_O-2-3_R-5
+      blind-key-object-2: SM-4_O-2-4_R-6
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-2: *id002
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-3: *id007
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-2: *id002
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-3: *id007
+      rf-secure-rocker-blind-blind-key-channel: SM-4_CH-2
+      rf-secure-rocker-blind-blind-key-object-1: SM-4_O-2-0_R-3
+      rf-secure-rocker-blind-blind-key-object-2: SM-4_O-2-1_R-4
+      slot: [MD-8_M-15_MI-1_SM-4_M-6_MI-1, MD-8_M-16_MI-1_SM-4_M-6_MI-1]
+    local_parameter_bindings:
+      blind-key-2-mode-1: SM-4_P-5_R-29
+      blind-key-3-mode-1: SM-4_P-5_R-29
+      blind-key-4-mode-1: SM-4_P-5_R-29
+      blind-key-5-mode-1: SM-4_P-5_R-29
+      blind-key-6-mode-1: SM-4_P-5_R-29
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-4: SM-4_P-5_R-29
+      rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-5: SM-4_P-6_R-7
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-4: SM-4_P-5_R-29
+      rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-5: SM-4_P-6_R-7
+      rf-secure-rocker-blind-blind-key-mode-1: SM-4_P-5_R-29
+  - module: mdt/rf-devices
+    alias: mdt/rf-secure-rocker-dimming
+    blocks: [rf-secure-rocker-dimming-dim-key]
+    instances: "1..2"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      rf-secure-rocker-dimming-dim-key-channel: SM-5_CH-2
+      rf-secure-rocker-dimming-dim-key-object-1: SM-5_O-2-0_R-1
+      rf-secure-rocker-dimming-dim-key-object-2: SM-5_O-2-1_R-2
+      rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-set-2: *id002
+      rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-set-3: *id007
+      rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-prerequisites-1: P-10_R-0
+      rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-prerequisites-2: *id002
+      rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-set-1: P-10_R-0
+      rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-set-2: *id002
+      rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-set-3: *id007
+      slot: [MD-8_M-15_MI-1_SM-5_M-3_MI-1, MD-8_M-16_MI-1_SM-5_M-3_MI-1]
+  - module: mdt/rf-devices
+    alias: mdt/rf-devices-function-lock
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      function-lock-2-object-1: O-91_R-26

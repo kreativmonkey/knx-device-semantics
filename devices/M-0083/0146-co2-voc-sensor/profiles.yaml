@@ -1,0 +1,74 @@
+profiles:
+  - id: room-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {application: true}
+    set:
+      - {param: P-8_R-18, value: 1}
+      - {param: P-44_R-92, value: 0}
+    provides: [mdt/room-temperature-3#1/room-temperature-3]
+    verification: inferred
+  - id: relative-humidity
+    implements: sensor.relative-humidity
+    title: Report indoor humidity
+    scope: {application: true}
+    set:
+      - {param: P-9_R-19, value: 1}
+      - {param: P-55_R-124, value: 0}
+    provides: [mdt/relative-humidity-2#1/relative-humidity-2]
+    verification: inferred
+  - id: carbon-dioxide
+    implements: sensor.carbon-dioxide
+    title: Report carbon dioxide and volatile organic compounds
+    scope: {application: true}
+    set:
+      - {param: P-6_R-16, value: 1}
+      - {param: P-21_R-32, value: 0}
+      - {param: P-7_R-17, value: 1}
+      - {param: P-28_R-66, value: 0}
+      - {param: P-22_R-48, value: 9}
+    provides: [mdt/carbon-dioxide-2#1/carbon-dioxide-2,
+          mdt/volatile-organic-compounds#1/volatile-organic-compounds]
+    verification: inferred
+  - id: heating-continuous
+    implements: climate.heating-continuous
+    title: Room heating with continuous output
+    scope: {application: true}
+    set:
+      - {param: UP-177_R-272, value: 1}
+      - {param: P-199_R-444, value: 0}
+      - {param: P-8_R-18, value: 1}
+      - {param: P-44_R-92, value: 0}
+      - {param: P-140_R-301, value: 1}
+    provides: [mdt/valve-position-4#1/valve-position-4, mdt/setpoint-3#1/setpoint-3,
+          mdt/operating-mode-4#1/operating-mode-4, mdt/room-temperature-3#1/room-temperature-3,
+          mdt/setpoint-3#2/setpoint-3]
+    verification: inferred
+  - id: heating-pwm
+    implements: climate.heating-switching
+    title: Room heating with PWM output
+    scope: {application: true}
+    set:
+      - {param: UP-177_R-272, value: 1}
+      - {param: P-199_R-444, value: 1}
+      - {param: P-8_R-18, value: 1}
+      - {param: P-44_R-92, value: 0}
+      - {param: P-140_R-301, value: 1}
+    provides: [mdt/valve-switch-4#3/valve-switch-4, mdt/setpoint-3#1/setpoint-3,
+          mdt/operating-mode-4#1/operating-mode-4, mdt/room-temperature-3#1/room-temperature-3,
+          mdt/setpoint-3#2/setpoint-3]
+    verification: inferred
+  - id: cooling-continuous
+    implements: climate.cooling-continuous
+    title: Room cooling with continuous output
+    scope: {application: true}
+    set:
+      - {param: UP-177_R-272, value: 2}
+      - {param: P-213_R-465, value: 0}
+      - {param: P-8_R-18, value: 1}
+      - {param: P-44_R-92, value: 0}
+      - {param: P-140_R-350, value: 1}
+    provides: [mdt/valve-position-3#1/valve-position-3, mdt/setpoint-3#1/setpoint-3,
+          mdt/operating-mode-4#1/operating-mode-4, mdt/room-temperature-3#1/room-temperature-3,
+          mdt/setpoint-3#3/setpoint-3]
+    verification: inferred

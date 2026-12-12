@@ -1,0 +1,306 @@
+manufacturer: M-0083
+application_number: "0155"
+name: Single-line DALI gateway
+variant: dali-64
+versions:
+  - "40"
+family: dali-gateway
+derived_activation: true
+coverage:
+  '40':
+    broadcast: covered
+    group: covered
+    individual: covered
+    relative: covered
+    status: covered
+    colour: covered
+    colour-temperature: covered
+    colour-components: covered
+    scenes: covered
+    lock: covered
+    diagnostics: covered
+    metering: covered
+    emergency: not_present
+    environment: not_present
+includes:
+  - module: mdt/dali-gateway
+    alias: mdt/dali-broadcast-root
+    blocks: [absolute-8]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-8-object-1: O-4_R-17
+      absolute-8-object-2: O-3_R-16
+      preset-dimming-8-write-1: P-16_R-17
+  - module: mdt/dali-gateway
+    alias: mdt/dali-broadcast-line-colour
+    blocks: [rgb-command-3, xy-colour-command, rgbw-command-3, colour-temperature-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      rgb-command-3-object-1: O-5_R-19
+      xy-colour-command-object-1: O-5_R-25
+      rgbw-command-3-object-1: O-5_R-26
+      colour-temperature-2-object-1: O-5_R-18
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-power
+    blocks: [active-power]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      active-power-object-1: O-21_R-79
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-group
+    blocks: [absolute-11, switch-status-2]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      absolute-11-channel: MD-1_M-2_MI-{n}_CH-1
+      absolute-11-object-1: MD-1_M-2_MI-{n}_O-2-2_R-15
+      absolute-11-object-2: MD-1_M-2_MI-{n}_O-2-1_R-12
+      absolute-11-object-3: MD-1_M-2_MI-{n}_O-2-0_R-11
+      absolute-11-object-4: MD-1_M-2_MI-{n}_O-2-5_R-13
+      absolute-11-object-5: MD-1_M-2_MI-{n}_O-2-6_R-14
+      switch-status-2-channel: MD-1_M-2_MI-{n}_CH-1
+      switch-status-2-object-1: MD-1_M-2_MI-{n}_O-2-5_R-8
+      switch-status-2-object-2: MD-1_M-2_MI-{n}_O-2-6_R-9
+      preset-dimming-10-channel: MD-1_M-2_MI-{n}_CH-1
+      preset-dimming-10-write-1: MD-1_M-2_MI-{n}_P-2_R-2
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-group-features
+    blocks: [rgb-command-2, rgbw-command-2, rgbw-command-4, colour-temperature-command, active-power-2]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      rgb-command-2-channel: MD-1_M-2_MI-{n}_CH-1
+      rgb-command-2-object-1: MD-1_M-2_MI-{n}_O-2-10_R-57
+      rgb-command-2-object-2: MD-1_M-2_MI-{n}_O-2-19_R-56
+      rgbw-command-2-channel: MD-1_M-2_MI-{n}_CH-1
+      rgbw-command-2-object-1: MD-1_M-2_MI-{n}_O-2-10_R-34
+      rgbw-command-2-object-2: MD-1_M-2_MI-{n}_O-2-19_R-35
+      rgbw-command-4-channel: MD-1_M-2_MI-{n}_CH-1
+      rgbw-command-4-object-1: MD-1_M-2_MI-{n}_O-2-10_R-36
+      rgbw-command-4-object-2: MD-1_M-2_MI-{n}_O-2-19_R-37
+      colour-temperature-command-channel: MD-1_M-2_MI-{n}_CH-1
+      colour-temperature-command-object-1: MD-1_M-2_MI-{n}_O-2-10_R-26
+      colour-temperature-command-object-2: MD-1_M-2_MI-{n}_O-2-19_R-27
+      active-power-2-channel: MD-1_M-2_MI-{n}_CH-1
+      active-power-2-object-1: MD-1_M-2_MI-{n}_O-2-27_R-58
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-device
+    blocks: [absolute-12, switch-status-2-2, relay-switch-3, relay-switch-status-2]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      absolute-12-channel: MD-4_M-3_MI-{n}_CH-17
+      absolute-12-object-1: MD-4_M-3_MI-{n}_O-2-2_R-12
+      absolute-12-object-2: MD-4_M-3_MI-{n}_O-2-1_R-11
+      absolute-12-object-3: MD-4_M-3_MI-{n}_O-2-0_R-10
+      absolute-12-object-4: MD-4_M-3_MI-{n}_O-2-4_R-13
+      absolute-12-object-5: MD-4_M-3_MI-{n}_O-2-5_R-14
+      absolute-12-mode-1: MD-4_M-3_MI-{n}_P-3_R-3
+      switch-status-2-2-channel: MD-4_M-3_MI-{n}_CH-17
+      switch-status-2-2-object-1: MD-4_M-3_MI-{n}_O-2-4_R-1
+      switch-status-2-2-object-2: MD-4_M-3_MI-{n}_O-2-5_R-2
+      switch-status-2-2-mode-1: MD-4_M-3_MI-{n}_P-3_R-3
+      relay-switch-3-channel: MD-4_M-3_MI-{n}_CH-17
+      relay-switch-3-object-1: MD-4_M-3_MI-{n}_O-2-0_R-10
+      relay-switch-3-object-2: MD-4_M-3_MI-{n}_O-2-4_R-13
+      relay-switch-3-mode-1: MD-4_M-3_MI-{n}_P-3_R-3
+      relay-switch-status-2-channel: MD-4_M-3_MI-{n}_CH-17
+      relay-switch-status-2-object-1: MD-4_M-3_MI-{n}_O-2-4_R-1
+      relay-switch-status-2-mode-1: MD-4_M-3_MI-{n}_P-3_R-3
+      preset-dimming-11-channel: MD-4_M-3_MI-{n}_CH-17
+      preset-dimming-11-write-1: MD-4_M-3_MI-{n}_P-6_R-6
+      preset-dimming-11-precondition-1: MD-4_M-3_MI-{n}_P-3_R-3
+      preset-dimming-11-precondition-2: MD-4_M-3_MI-{n}_P-2_R-2
+      preset-switch-2-channel: MD-4_M-3_MI-{n}_CH-17
+      preset-switch-2-write-1: MD-4_M-3_MI-{n}_P-6_R-6
+      preset-switch-2-precondition-1: MD-4_M-3_MI-{n}_P-3_R-3
+      preset-switch-2-precondition-2: MD-4_M-3_MI-{n}_P-2_R-2
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-device-features
+    blocks: [active-power-2]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      active-power-2-channel: MD-4_M-3_MI-{n}_CH-17
+      active-power-2-object-1: MD-4_M-3_MI-{n}_O-2-10_R-15
+  - module: mdt/dali-gateway
+    alias: mdt/fault-status
+    blocks: [fault-status-2]
+    instances: 1..3
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-object-1: [O-12_R-3, O-13_R-4, O-14_R-11]
+  - module: mdt/dali-gateway
+    alias: mdt/lamp-failure
+    blocks: [fault-status-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      fault-status-2-object-1: [O-16_R-12, O-18_R-13]
+  - module: mdt/dali-gateway
+    alias: mdt/hue-command
+    blocks: [hue-command-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      hue-command-2-object-1: O-5_R-23
+  - module: mdt/dali-gateway
+    alias: mdt/saturation-command
+    blocks: [saturation-command-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      saturation-command-2-object-1: O-6_R-24
+  - module: mdt/dali-gateway
+    alias: mdt/scenes
+    blocks: [scenes-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      scenes-2-object-1: O-11_R-46
+  - module: mdt/dali-gateway
+    alias: mdt/active-energy
+    blocks: [active-energy]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      active-energy-object-1: O-21_R-80
+  - module: mdt/dali-gateway
+    alias: mdt/lock
+    blocks: [lock]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-1_M-2_MI-{n}_CH-1
+      lock-object-1: MD-1_M-2_MI-{n}_O-2-4_R-1
+  - module: mdt/dali-gateway
+    alias: mdt/lock-2
+    blocks: [lock]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-1_M-2_MI-{n}_CH-1
+      lock-object-1: MD-1_M-2_MI-{n}_O-2-4_R-2
+  - module: mdt/dali-gateway
+    alias: mdt/lock-3
+    blocks: [lock]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-1_M-2_MI-{n}_CH-1
+      lock-object-1: MD-1_M-2_MI-{n}_O-2-4_R-3
+  - module: mdt/dali-gateway
+    alias: mdt/lock-4
+    blocks: [lock]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-1_M-2_MI-{n}_CH-1
+      lock-object-1: MD-1_M-2_MI-{n}_O-2-4_R-4
+  - module: mdt/dali-gateway
+    alias: mdt/lock-5
+    blocks: [lock]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-1_M-2_MI-{n}_CH-1
+      lock-object-1: MD-1_M-2_MI-{n}_O-2-4_R-5
+  - module: mdt/dali-gateway
+    alias: mdt/lock-6
+    blocks: [lock]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-1_M-2_MI-{n}_CH-1
+      lock-object-1: MD-1_M-2_MI-{n}_O-2-4_R-6
+  - module: mdt/dali-gateway
+    alias: mdt/fault-status-2
+    blocks: [fault-status]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      fault-status-channel: MD-1_M-2_MI-{n}_CH-1
+      fault-status-object-1: MD-1_M-2_MI-{n}_O-2-7_R-17
+  - module: mdt/dali-gateway
+    alias: mdt/fault-status-3
+    blocks: [fault-status]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      fault-status-channel: MD-1_M-2_MI-{n}_CH-1
+      fault-status-object-1: MD-1_M-2_MI-{n}_O-2-9_R-19
+  - module: mdt/dali-gateway
+    alias: mdt/hue-command-2
+    blocks: [hue-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      hue-command-channel: MD-1_M-2_MI-{n}_CH-1
+      hue-command-object-1: MD-1_M-2_MI-{n}_O-2-11_R-50
+  - module: mdt/dali-gateway
+    alias: mdt/saturation-command-2
+    blocks: [saturation-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      saturation-command-channel: MD-1_M-2_MI-{n}_CH-1
+      saturation-command-object-1: MD-1_M-2_MI-{n}_O-2-12_R-51
+  - module: mdt/dali-gateway
+    alias: mdt/hue-status
+    blocks: [hue-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      hue-command-channel: MD-1_M-2_MI-{n}_CH-1
+      hue-command-object-1: MD-1_M-2_MI-{n}_O-2-20_R-54
+  - module: mdt/dali-gateway
+    alias: mdt/saturation-status
+    blocks: [saturation-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      saturation-command-channel: MD-1_M-2_MI-{n}_CH-1
+      saturation-command-object-1: MD-1_M-2_MI-{n}_O-2-21_R-55
+  - module: mdt/dali-gateway
+    alias: mdt/active-energy-2
+    blocks: [active-energy-2]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      active-energy-2-channel: MD-1_M-2_MI-{n}_CH-1
+      active-energy-2-object-1: MD-1_M-2_MI-{n}_O-2-27_R-59
+  - module: mdt/dali-gateway
+    alias: mdt/lock-7
+    blocks: [lock]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-4_M-3_MI-{n}_CH-17
+      lock-object-1: MD-4_M-3_MI-{n}_O-2-3_R-3
+  - module: mdt/dali-gateway
+    alias: mdt/lock-8
+    blocks: [lock]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      lock-channel: MD-4_M-3_MI-{n}_CH-17
+      lock-object-1: MD-4_M-3_MI-{n}_O-2-3_R-4
+  - module: mdt/dali-gateway
+    alias: mdt/fault-status-4
+    blocks: [fault-status]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      fault-status-channel: MD-4_M-3_MI-{n}_CH-17
+      fault-status-object-1: MD-4_M-3_MI-{n}_O-2-6_R-8
+  - module: mdt/dali-gateway
+    alias: mdt/active-energy-3
+    blocks: [active-energy-2]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      active-energy-2-channel: MD-4_M-3_MI-{n}_CH-17
+      active-energy-2-object-1: MD-4_M-3_MI-{n}_O-2-10_R-16

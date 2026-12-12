@@ -13,6 +13,7 @@ from kds.fingerprint import (
   make_fingerprint,
   write_fingerprint,
 )
+from kds.series import compact_series
 from kds.source import read_application
 from kds.validate import validate
 
@@ -54,7 +55,7 @@ def test_duplicate_expanded_fingerprint_ids_are_r01(
 ) -> None:
   args = ["scaffold", str(application_xml), "--variant", "example", "--root", str(tmp_path)]
   assert main(args) == 0
-  path = tmp_path / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  path = write_fingerprint(read_application(application_xml), tmp_path, "example")
   raw = json.loads(gzip.decompress(path.read_bytes()))
   duplicate = dict(raw["com_objects"][0], dpt="DPST-5-1")
   if overlap == "explicit":
@@ -142,7 +143,9 @@ def test_fingerprint_refuses_other_hash(tmp_path: Path, application_xml: Path) -
   assert (
     main(["fingerprint", str(xml), "--variant", "example", "--root", str(tmp_path), "--force"]) == 0
   )
-  assert load_fingerprint(path).hash == "EEEE"
+  local = fingerprint_path(tmp_path / "local", app.app_id, "example")
+  assert load_fingerprint(local).hash == "EEEE"
+  assert path.read_bytes() == first
 
 
 def test_fingerprint_all_requires_a_repository_mapping(tmp_path: Path, knxprod: Path) -> None:
@@ -156,7 +159,9 @@ def test_fingerprint_all_requires_a_repository_mapping(tmp_path: Path, knxprod: 
     encoding="utf-8",
   )
   assert main(args) == 0
-  assert (directory / "fingerprints/10.json.gz").is_file()
+  local = tmp_path / "local" / directory.relative_to(tmp_path)
+  assert (local / "fingerprints/10.json.gz").is_file()
+  assert not (directory / "fingerprints/10.json.gz").exists()
 
 
 def test_fingerprint_check_is_read_only(tmp_path: Path, application_xml: Path) -> None:
@@ -165,13 +170,101 @@ def test_fingerprint_check_is_read_only(tmp_path: Path, application_xml: Path) -
   path = fingerprint_path(tmp_path, app.app_id, "example")
   assert main([*args, "--check"]) == 1
   assert not path.parent.exists()
-  assert main(args) == 0
+  assert main(["scaffold", *args[1:]]) == 0
   assert main([*args, "--check"]) == 0
   original = gzip.decompress(path.read_bytes())
   changed = gzip.compress(original, mtime=42)
   path.write_bytes(changed)
   assert main([*args, "--check"]) == 1
   assert path.read_bytes() == changed
+
+
+def test_fingerprint_check_accepts_only_declared_equivalent_builds(
+  tmp_path: Path, application_xml: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+  root = ["--root", str(tmp_path), "--variant", "example"]
+  assert main(["scaffold", str(application_xml), *root]) == 0
+  app = read_application(application_xml)
+  path = fingerprint_path(tmp_path, app.app_id, "example")
+  (path.parent.parent / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: output\n    block: FB-Example\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  assert main(["fingerprint", str(application_xml), *root, "--subset"]) == 0
+  original = path.read_bytes()
+  alternative = tmp_path / "other.xml"
+  xml = (
+    application_xml.read_text()
+    .replace("ABCD", "EEEE")
+    .replace("<Dynamic>", '<Dynamic><ParameterSeparator Id="PS-1" Text="Presentation only"/>')
+  )
+  alternative.write_text(xml, encoding="utf-8")
+  args = ["fingerprint", str(alternative), *root]
+  assert main([*args, "--check"]) == 1
+  capsys.readouterr()
+  assert main([*args, "--compare", str(application_xml)]) == 0
+  proof = capsys.readouterr().out
+  with (path.parent.parent / "application.yaml").open("a", encoding="utf-8") as file:
+    file.write(f"compatible_build_hashes: {proof}")
+  assert main([*args, "--check"]) == 0
+  path.write_bytes(gzip.compress(gzip.decompress(original), mtime=42))
+  assert main([*args, "--check"]) == 1
+  assert "changed since the compatibility review" in capsys.readouterr().err
+  path.write_bytes(original)
+  assert main(args) == 1
+  assert main([*args, "--force"]) == 0
+  assert not any(f.rule in {"R15", "R22"} for f in validate(tmp_path, full=True))
+  alternative.write_text(xml.replace('Number="10"', 'Number="13"'), encoding="utf-8")
+  assert main([*args, "--check"]) == 1
+  assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("change", ["test", "default", "untyped-size"])
+def test_declared_hash_does_not_certify_changed_activation(
+  tmp_path: Path, application_xml: Path, change: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+  original = application_xml.read_text()
+  full = "M-FFFF_A-0001-10-ABCD"
+  ref = f'<ComObjectRefRef RefId="{full}_O-10_R-1"/>'
+  original = (
+    original.replace(
+      ref, f'<choose ParamRefId="{full}_P-1_R-1"><when test="1">{ref}</when></choose>'
+    )
+    .replace(
+      f'<Parameter Id="{full}_P-1" Name="Mode"', f'<Parameter Id="{full}_P-1" Name="Mode" Value="1"'
+    )
+    .replace('DatapointType="DPST-1-1" ReadFlag', 'DatapointType="" ReadFlag', 1)
+  )
+  canonical = tmp_path / "canonical.xml"
+  canonical.write_text(original)
+  root = ["--root", str(tmp_path), "--variant", "example"]
+  assert main(["scaffold", str(canonical), *root]) == 0
+  path = fingerprint_path(tmp_path, read_application(canonical).app_id, "example")
+  metadata = path.parent.parent / "application.yaml"
+  document = metadata.read_text()
+  metadata.write_text(document + 'compatible_build_hashes: {"10": ["EEEE"]}\n')
+  changed = {
+    "test": ('test="1"', 'test="2"'),
+    "default": ('Name="Mode" Value="1"', 'Name="Mode" Value="3"'),
+    "untyped-size": ('ObjectSize="1 Bit"', 'ObjectSize="2 Bit"'),
+  }[change]
+  alternative = tmp_path / "other.xml"
+  xml = original.replace("ABCD", "EEEE")
+  alternative.write_text(xml.replace(*changed, 1))
+  args = ["fingerprint", str(alternative), *root]
+  assert main([*args, "--check"]) == 1
+  assert main([*args, "--compare", str(canonical)]) == 1
+
+  alternative.write_text(xml)
+  metadata.write_text(document)
+  capsys.readouterr()
+  assert main([*args, "--compare", str(canonical)]) == 0
+  metadata.write_text(document + f"compatible_build_hashes: {capsys.readouterr().out}")
+  assert main([*args, "--check"]) == 0
+  alternative.write_text(xml.replace(*changed, 1))
+  assert main([*args, "--check"]) == 1
+  assert "different activation facts" in capsys.readouterr().err
 
 
 def test_fingerprint_warns_about_unprojected_modules(
@@ -247,3 +340,10 @@ def test_fingerprint_templates_expand_losslessly(tmp_path: Path, module_xml: Pat
   }
   assert loaded.channel_ids == {channel.id for channel in app.channels}
   assert {item.id for item in loaded.module_defs} == {item.id for item in app.module_defs}
+
+
+def test_series_detection_discards_a_candidate_that_crosses_zero() -> None:
+  rows = [("KO1", {"id": "O-3_R-1"}), ("KO2", {"id": "O-1_R-1"}), ("KO3", {"id": "O-2_R-1"})]
+  explicit, patterns = compact_series(rows)
+  assert len(explicit) == len(rows)
+  assert patterns == []

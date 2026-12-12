@@ -110,6 +110,146 @@
       "pattern": "^[a-z]{2}-[A-Z]{2}$",
       "type": "string"
     },
+    "PresetDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "implements": {
+          "title": "Implements",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/_Text"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        },
+        "module": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_ModuleId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "block": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "implements",
+        "title",
+        "verification"
+      ],
+      "title": "PresetDefinition",
+      "type": "object"
+    },
+    "PresetInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "preset": {
+          "title": "Preset",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Scope"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/_Instance"
+            }
+          ],
+          "title": "Scope"
+        },
+        "set": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Set",
+          "type": "object"
+        },
+        "provides": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provides"
+        },
+        "prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
+        }
+      },
+      "required": [
+        "id",
+        "preset",
+        "scope",
+        "set"
+      ],
+      "title": "PresetInstance",
+      "type": "object"
+    },
     "Profile": {
       "additionalProperties": false,
       "properties": {
@@ -175,6 +315,22 @@
           ],
           "default": null,
           "title": "Source"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
         }
       },
       "required": [
@@ -431,6 +587,10 @@
     "_Text": {
       "pattern": "\\S",
       "type": "string"
+    },
+    "_Version": {
+      "pattern": "^[0-9A-F]{2}$",
+      "type": "string"
     }
   },
   "additionalProperties": false,
@@ -450,9 +610,23 @@
       "default": null,
       "title": "Source"
     },
+    "presets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PresetDefinition"
+      },
+      "title": "Presets",
+      "type": "object"
+    },
     "profiles": {
       "items": {
-        "$ref": "#/$defs/Profile"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Profile"
+          },
+          {
+            "$ref": "#/$defs/PresetInstance"
+          }
+        ]
       },
       "title": "Profiles",
       "type": "array"
