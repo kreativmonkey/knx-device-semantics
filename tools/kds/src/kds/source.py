@@ -897,14 +897,13 @@ def _layout_guards(tree: list[_DynamicNode]) -> _Layout:
         ]
         # ETS emits default-only chooses as layout containers. Only a
         # choose with value tests needs a selector value to pick a branch.
-        if tested:
-          guard = combine("all", (guard, ("in", f"@{selector}", (1,))))
+        branch_guard = combine("all", (guard, ("in", f"@{selector}", (1,)))) if tested else guard
         for condition, body in tested:
-          walk(body, combine("all", (guard, condition)), repeat)
+          walk(body, combine("all", (branch_guard, condition)), repeat)
         default = combine("all", (negate(condition) for condition, _ in tested))
         for name, branch, body in children:
           if name == "when" and "test" not in branch:
-            walk(body, combine("all", (guard, default)), repeat)
+            walk(body, combine("all", (branch_guard, default)), repeat)
       elif tag == "repeat":
         if ref := attrs.get("ParameterRefId"):
           count: Activation = ("at_least", ref, 1)

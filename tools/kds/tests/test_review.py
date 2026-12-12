@@ -24,6 +24,20 @@ def test_hidden_selector_guards_both_branches(ref: str, value: int) -> None:
   assert activation_proven(condition, fp, values={"P-1": 1, "P-2": value})
 
 
+def test_hidden_choose_does_not_gate_a_following_sibling(tmp_path: Path) -> None:
+  source = (FIXTURES / "hidden-selector.xml").read_text()
+  app = "M-FFFF_A-0001-10-ABCD"
+  source = source.replace(
+    '>\n  </ParameterBlock>',
+    f'>\n    <ComObjectRefRef RefId="{app}_O-11_R-1"/>\n  </ParameterBlock>',
+  )
+  fixture = tmp_path / "sibling.xml"
+  fixture.write_text(source)
+  fp = application_fingerprint(read_application(fixture))
+  assert fp.activation is not None
+  assert fp.activation.for_ref("O-11_R-1") is True
+
+
 @pytest.mark.parametrize(("ref", "valid"), [("O-10_R-1", False), ("O-10_R-2", True)])
 def test_profile_uses_settled_assignment_value(ref: str, valid: bool) -> None:
   fp = application_fingerprint(read_application(FIXTURES / "assignment.xml"))
