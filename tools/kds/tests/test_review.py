@@ -28,7 +28,7 @@ def test_hidden_choose_does_not_gate_a_following_sibling(tmp_path: Path) -> None
   source = (FIXTURES / "hidden-selector.xml").read_text()
   app = "M-FFFF_A-0001-10-ABCD"
   source = source.replace(
-    '>\n  </ParameterBlock>',
+    ">\n  </ParameterBlock>",
     f'>\n    <ComObjectRefRef RefId="{app}_O-11_R-1"/>\n  </ParameterBlock>',
   )
   fixture = tmp_path / "sibling.xml"
