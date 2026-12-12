@@ -1,23 +1,18 @@
 from collections.abc import Iterator
-from pathlib import Path
 from typing import Any
 
 import pytest
 
-from kds.build import build_bundle
-
-_ROOT = Path(__file__).parents[3]
 _SWITCH = "FB-Light.20Switching.20Actuator.20Basic"
 _BLIND = "FB-Sunblind.20Actuator.20Basic"
 _MOVEMENT_ROLES = {"DR-5", "DR-6"}
 
 
 @pytest.fixture(scope="module")
-def apps() -> dict[tuple[str, str, str], dict[str, Any]]:
-  bundle = build_bundle(_ROOT, "2026.12.10")
+def apps(catalog_bundle: dict[str, Any]) -> dict[tuple[str, str, str], dict[str, Any]]:
   return {
     (app["manufacturer"], app["application_number"], app["version"]): app
-    for app in bundle["applications"]
+    for app in catalog_bundle["applications"]
   }
 
 

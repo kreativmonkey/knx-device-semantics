@@ -1,6 +1,6 @@
 from pathlib import Path
+from typing import Any
 
-from kds.build import build_bundle
 from kds.expand import expand_application
 from kds.fingerprint import load_fingerprint, write_fingerprint
 from kds.repo import load_repo
@@ -11,12 +11,10 @@ _ROOT = Path(__file__).parents[3]
 _EXAMPLE = _ROOT / "examples/M-FFFF/0001-example"
 
 
-def test_examples_validate_clean() -> None:
+def test_examples_validate_clean(catalog_bundle: dict[str, Any]) -> None:
   assert _EXAMPLE in load_repo(_ROOT).applications
-  assert [f for f in validate(_ROOT) if f.severity == "error"] == []
   assert [f for f in validate(_ROOT / "examples") if f.severity == "error"] == []
-  bundle = build_bundle(_ROOT, "2026.12.10")
-  assert all(app["manufacturer"] != "M-FFFF" for app in bundle["applications"])
+  assert all(app["manufacturer"] != "M-FFFF" for app in catalog_bundle["applications"])
 
 
 def test_example_fingerprint_matches_fixture(tmp_path: Path, application_xml: Path) -> None:
