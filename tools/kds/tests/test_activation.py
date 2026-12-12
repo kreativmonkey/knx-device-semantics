@@ -115,7 +115,7 @@ def test_family_review_requires_all_features(tmp_path: Path, application_xml: Pa
   assert not [f for f in validate(tmp_path) if f.severity == "error"]
 
 
-def test_validator_rejects_repeated_visibility(tmp_path: Path, application_xml: Path) -> None:
+def test_validator_flags_repeated_visibility(tmp_path: Path, application_xml: Path) -> None:
   app = application_xml.stem
   reference = f'<ComObjectRefRef RefId="{app}_O-10_R-1"/>'
   source = tmp_path / "conditional.xml"

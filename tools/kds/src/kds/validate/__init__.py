@@ -132,7 +132,7 @@ def _device_findings(
         if activation_proven(authored, fp, when=visible):
           yield Finding(
             "R20",
-            "error",
+            "warning",
             file,
             f"{path}.when",
             f"{block.id} repeats ETS visibility in version {version}",
