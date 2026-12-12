@@ -16,7 +16,7 @@ from typing import IO, Any, Literal, Self, cast
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-from kds.activation import Activation, ActivationTable, bind_activation, combine
+from kds.activation import Activation, ActivationTable, Assignment, bind_activation, combine
 from kds.appdata import (
   ActivationPlacement,
   AppId,
@@ -61,14 +61,50 @@ class ParameterFingerprint(_Record):
   maximum: float | None
 
 
+class IndexedAssignment(BaseModel):
+  model_config = ConfigDict(extra="forbid", strict=True)
+
+  target: str
+  guard: int
+  value: int | None
+  source: str | None
+
+
 class FingerprintActivation(ActivationTable):
+  writes: list[IndexedAssignment] = Field(default_factory=list[IndexedAssignment])
   definitions: dict[str, ActivationTable] = Field(default_factory=dict)
   placements: dict[str, ActivationPlacement] = Field(default_factory=dict)
+
+  @cached_property
+  def assignments(self) -> list[Assignment]:
+    return [
+      Assignment(write.target, self._decoded[write.guard], write.value, write.source)
+      for write in self.writes
+    ]
+
+  @classmethod
+  def from_facts(
+    cls, refs: dict[str, Activation], assignments: tuple[Assignment, ...] | list[Assignment]
+  ) -> Self:
+    guards = {f"@assign/{index}": assignment.guard for index, assignment in enumerate(assignments)}
+    table = cls.from_refs(refs | guards, include_false=True)
+    table.writes = [
+      IndexedAssignment(
+        target=assignment.target,
+        guard=table.refs.pop(f"@assign/{index}"),
+        value=assignment.value,
+        source=assignment.source,
+      )
+      for index, assignment in enumerate(assignments)
+    ]
+    return table
 
   @model_validator(mode="after")
   def check_placements(self) -> Self:
     if any(item.definition not in self.definitions for item in self.placements.values()):
       raise ValueError("Unknown module activation definition")
+    if any(not 0 <= write.guard < len(self.expressions) for write in self.writes):
+      raise ValueError("Invalid assignment guard index")
     return self
 
   def for_ref(self, ref: str) -> Activation:
@@ -116,6 +152,8 @@ class Fingerprint(BaseModel):
   com_objects: list[ComObjectFingerprint]
   parameters: list[ParameterFingerprint]
   activation: FingerprintActivation | None = None
+  activation_manifest: str | None = None
+  memberships: dict[str, list[str]] = Field(default_factory=dict[str, list[str]])
   _sha256: str | None = PrivateAttr(default=None)
   _templates: dict[str, dict[str, tuple[str, ...]]] = PrivateAttr(default_factory=dict)
 
@@ -266,6 +304,11 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
   )
   return {
     "format": 2,
+    "memberships": {
+      ko.id: list(ko.placement_channels)
+      for ko in sorted(app.com_objects, key=lambda item: item.id)
+      if ko.placement_channels is not None
+    },
     "application_id": app.app_id.full,
     "manufacturer": app.app_id.manufacturer,
     "application_number": app.app_id.number,
@@ -292,7 +335,7 @@ def make_fingerprint(app: ApplicationData) -> dict[str, Any]:
     "parameter_series": parameter_series,
     **(
       {
-        "activation": FingerprintActivation.from_refs(app.activation)
+        "activation": FingerprintActivation.from_facts(app.activation, app.assignments)
         .model_copy(
           update={
             "definitions": {

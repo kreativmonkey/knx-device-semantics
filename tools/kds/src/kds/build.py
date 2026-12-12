@@ -66,10 +66,12 @@ class BundleValidationError(ValueError):
 
 def build_model(root: Path, data_version: str) -> Bundle:
   repo = load_repo(root)
-  errors = [item for item in validate_repo(repo, root) if item.severity == "error"]
+  findings = validate_repo(repo, root)
+  errors = [item for item in findings if item.severity == "error"]
   if errors:
     raise BundleValidationError(errors)
 
+  withheld = {item.withheld_profile for item in findings if item.withheld_profile is not None}
   applications: list[BundleApplication] = []
   for entry in repo.applications.values():
     if not entry.dir.is_relative_to(root / "devices"):
@@ -93,7 +95,11 @@ def build_model(root: Path, data_version: str) -> Bundle:
           ),
           name=entry.application.name,
           blocks=expanded.blocks,
-          profiles=expanded.profiles,
+          profiles=[
+            profile
+            for profile in expanded.profiles
+            if (entry.dir, version, profile.id) not in withheld
+          ],
           activation=ActivationTable.from_refs(conditions) if fp.activation is not None else None,
           family=entry.application.family,
           coverage=entry.application.coverage.get(version),

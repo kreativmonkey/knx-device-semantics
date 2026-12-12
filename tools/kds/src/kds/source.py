@@ -4,10 +4,10 @@ import json
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Generator, Iterator
+from collections.abc import Generator, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
-from functools import partial
+from functools import cache, partial
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from typing import IO, Literal, cast
@@ -15,7 +15,14 @@ from zipfile import ZipFile
 
 from lxml import etree
 
-from kds.activation import Activation, bind_activation, combine, negate
+from kds.activation import (
+  Activation,
+  Assignment,
+  activation_parameters,
+  bind_activation,
+  combine,
+  negate,
+)
 from kds.appdata import (
   ActivationPlacement,
   AppId,
@@ -214,7 +221,7 @@ class _Records:
     default_factory=lambda: {tag: {} for tag in _RECORDS}
   )
   parameter_types: dict[str, _ParameterType] = field(default_factory=dict[str, _ParameterType])
-  memberships: dict[str, str] = field(default_factory=dict[str, str])
+  memberships: dict[str, set[str | None]] = field(default_factory=dict[str, set[str | None]])
   instances: list[_ModuleInstance] = field(default_factory=list[_ModuleInstance])
 
 
@@ -237,8 +244,9 @@ def _collect(stream: IO[bytes], requested: str | None) -> _Records:
     if tag == "ComObjectRefRef":
       channel = _ancestor(element, "Channel")
       ref_id = element.get("RefId")
-      if channel is not None and ref_id is not None and (channel_id := channel.get("Id")):
-        records.memberships.setdefault(ref_id, channel_id)
+      if ref_id is not None:
+        channel_id = channel.get("Id") if channel is not None else None
+        records.memberships.setdefault(ref_id, set()).add(channel_id)
     elif (record_id := element.get("Id")) is not None:
       if tag in _RECORDS:
         records.by_tag[tag][record_id] = cast(Attributes, dict(element.attrib))
@@ -288,7 +296,12 @@ def _objects(records: _Records, app: AppId, labels: Labels) -> Iterator[ComObjec
     attrs = definition | reference
     if "Number" not in attrs:
       raise ValueError(f"Communication object reference {ref_id} has no object number")
-    channel = records.memberships.get(ref_id)
+    placement = records.memberships.get(ref_id)
+    channels = (
+      tuple(sorted(relative_id(item, app) for item in placement if item is not None))
+      if placement is not None
+      else ()
+    )
     yield ComObjectInfo(
       id=relative_id(ref_id, app),
       object_id=relative_id(object_id, app),
@@ -299,7 +312,10 @@ def _objects(records: _Records, app: AppId, labels: Labels) -> Iterator[ComObjec
       dpt=attrs.get("DatapointType") or None,
       size=attrs.get("ObjectSize"),
       flags="".join(letter for letter, attr in _FLAGS.items() if attrs.get(attr) == "Enabled"),
-      channel=relative_id(channel, app) if channel is not None else None,
+      channel=channels[0] if channels else None,
+      placement_channels=(channels if None not in placement else ())
+      if placement is not None
+      else None,
       base_number=attrs.get("BaseNumber"),
     )
 
@@ -349,14 +365,19 @@ def _with_module_instances(
   active_paths: dict[str, list[Activation]] = defaultdict(list)
 
   def activation() -> dict[str, Activation]:
-    return {ref: combine("any", paths) for ref, paths in active_paths.items()}
+    return {
+      ref: paths[0] if len(paths) == 1 else _ordered_group("any", paths)
+      for ref, paths in active_paths.items()
+    }
 
-  layout_guards = {owner: _layout_guards(tree) for owner, tree in layouts.items()}
-  root_refs, _ = layout_guards.get("", ({}, {}))
+  raw_layouts = {owner: _layout_guards(tree) for owner, tree in layouts.items()}
+  layout_guards = {owner: _resolve_layout(owner, raw_layouts) for owner in raw_layouts}
+  root_refs, _, root_assignments = layout_guards.get("", ({}, {}, ()))
+  assignments = list(root_assignments)
   for identifier, condition in root_refs.items():
     active_paths[identifier].append(condition)
   if not records.instances:
-    return replace(app, activation=activation())
+    return replace(app, activation=activation(), assignments=tuple(assignments))
   app_id = app.app_id
   instantiated = {
     relative_id(item.definition, app_id)
@@ -399,7 +420,7 @@ def _with_module_instances(
   activation_placements: dict[str, ActivationPlacement] = {}
   external_refs: dict[str, dict[str, Activation]] = {}
   for module in instantiated:
-    local_refs, _ = layout_guards.get(module, ({}, {}))
+    local_refs, _, _ = layout_guards.get(module, ({}, {}, ()))
     activation_definitions[module] = {
       qualified_module_ref(ref, "", module)[1:]: condition
       for ref, condition in local_refs.items()
@@ -431,7 +452,7 @@ def _with_module_instances(
       return
     ancestors = enclosing_prefixes or {}
     owner = relative_id(instance.owner, app_id) if instance.owner is not None else ""
-    _, parent_placements = layout_guards.get(owner, ({}, {}))
+    _, parent_placements, _ = layout_guards.get(owner, ({}, {}, ()))
     placement = parent_placements.get(relative_id(instance.id, app_id), False)
 
     def qualify(ref: str, prefixes: dict[str, str]) -> str:
@@ -440,7 +461,8 @@ def _with_module_instances(
         return qualified_module_ref(ref, prefixes[ref_owner], ref_owner)
       return ref
 
-    placement = bind_activation(placement, lambda ref: qualify(ref, ancestors))
+    if ancestors:
+      placement = bind_activation(placement, lambda ref: qualify(ref, ancestors))
     limit = _repeat_limit(instance.repeat, parameter_refs)
     if limit is None:
       warnings.append(f"Module {instance_id} omitted: Repeat has no supported count bound")
@@ -500,6 +522,17 @@ def _with_module_instances(
       guard = combine("all", (inherited_guard, placement, repeat_guard))
       active_paths[prefix].append(guard)
       activation_placements[prefix] = ActivationPlacement(module, ancestors)
+      for assignment in layout_guards.get(module, ({}, {}, ()))[2]:
+        assignments.append(
+          Assignment(
+            target=qualify(assignment.target, prefixes),
+            guard=combine(
+              "all", (guard, bind_activation(assignment.guard, partial(qualify, prefixes=prefixes)))
+            ),
+            value=assignment.value,
+            source=qualify(assignment.source, prefixes) if assignment.source else None,
+          )
+        )
       for identifier, condition in external_refs[module].items():
         local_guard = bind_activation(condition, partial(qualify, prefixes=prefixes))
         active_paths[qualify(identifier, prefixes)].append(combine("all", (guard, local_guard)))
@@ -514,6 +547,13 @@ def _with_module_instances(
             object_id=qualified_module_ref(obj.object_id, prefix, module),
             number=number,
             channel=channel or parent,
+            placement_channels=(
+              tuple(qualify(item, prefixes) for item in obj.placement_channels)
+              if obj.placement_channels
+              else (parent,)
+              if parent is not None
+              else obj.placement_channels
+            ),
           )
         )
       parameters.extend(
@@ -539,6 +579,7 @@ def _with_module_instances(
     module_instances=tuple(instances),
     module_templates=templates,
     activation=activation(),
+    assignments=tuple(assignments),
     activation_definitions=activation_definitions,
     activation_placements=activation_placements,
   )
@@ -704,11 +745,144 @@ def _branch_test(ref: str, test: str) -> Activation:
       return "at_least", ref, value
 
 
-def _layout_guards(
-  tree: list[_DynamicNode],
-) -> tuple[dict[str, Activation], dict[str, Activation]]:
+type _Layout = tuple[dict[str, Activation], dict[str, Activation], tuple[Assignment, ...]]
+
+
+def _ordered_group(operator: Literal["all", "any"], terms: Iterable[Activation]) -> Activation:
+  values: list[Activation] = []
+  identity = operator == "all"
+  for term in terms:
+    if isinstance(term, bool):
+      if term != identity:
+        return term
+    else:
+      values.append(term)
+  if not values:
+    return identity
+  return values[0] if len(values) == 1 else (operator, tuple(values))
+
+
+def _selector_components(graph: dict[str, set[str]]) -> dict[str, int]:
+  """Group mutually dependent ETS selector placements."""
+  reverse: dict[str, set[str]] = {node: set() for node in graph}
+  for node, neighbors in graph.items():
+    for neighbor in neighbors:
+      reverse[neighbor].add(node)
+  order: list[str] = []
+  visited: set[str] = set()
+  for root in sorted(graph):
+    pending = [(root, False)]
+    while pending:
+      node, finished = pending.pop()
+      if finished:
+        order.append(node)
+      elif node not in visited:
+        visited.add(node)
+        pending.append((node, True))
+        pending.extend((neighbor, False) for neighbor in sorted(graph[node]))
+  components: dict[str, int] = {}
+  for index, root in enumerate(reversed(order)):
+    pending = [root]
+    while pending:
+      node = pending.pop()
+      if node not in components:
+        components[node] = index
+        pending.extend(reverse[node])
+  return components
+
+
+def _resolve_layout(owner: str, layouts: dict[str, _Layout]) -> _Layout:
+  refs, modules, assignments = layouts[owner]
+  scope = [owner]
+  while "_" in scope[-1]:
+    scope.append(scope[-1].rsplit("_", 1)[0])
+  if owner:
+    scope.append("")
+  placements = dict(
+    (ref, condition)
+    for ancestor in reversed(scope)
+    for ref, condition in layouts.get(ancestor, ({}, {}, ()))[0].items()
+  )
+
+  def discard_self(condition: Activation, marker: str) -> Activation:
+    if isinstance(condition, bool):
+      return condition
+    if len(condition) == 2:
+      return _ordered_group(condition[0], (discard_self(term, marker) for term in condition[1]))
+    return False if condition[1] == marker else condition
+
+  @cache
+  def independent_placement(ref: str) -> Activation:
+    if ref not in placements:
+      return True
+    result = discard_self(placements[ref], f"@{ref}")
+    # Choosing by an internal or self-configuring parameter is the mechanism
+    # that exposes that parameter; it has no independent prerequisite.
+    return result if result is not False else True
+
+  selectors = {
+    ref[1:]
+    for condition in placements.values()
+    for ref in activation_parameters(condition)
+    if ref.startswith("@")
+  }
+  components = _selector_components(
+    {
+      ref: {
+        parent[1:]
+        for parent in activation_parameters(independent_placement(ref))
+        if parent.startswith("@") and parent[1:] in selectors
+      }
+      for ref in selectors
+    }
+  )
+
+  @cache
+  def selector_guard(ref: str) -> Activation:
+    # Inside a mutually dependent placement group, the value tests establish
+    # the local path. Reopen placement only across a group boundary.
+    def strip_internal(condition: Activation) -> Activation:
+      if isinstance(condition, bool):
+        return condition
+      if len(condition) == 2:
+        return _ordered_group(condition[0], map(strip_internal, condition[1]))
+      if condition[1].startswith("@") and components.get(condition[1][1:]) == components.get(ref):
+        return True
+      return condition
+
+    return strip_internal(independent_placement(ref))
+
+  @cache
+  def placed(ref: str) -> Activation:
+    return expand(selector_guard(ref))
+
+  def expand(condition: Activation) -> Activation:
+    if isinstance(condition, bool):
+      return condition
+    if len(condition) == 2:
+      result = _ordered_group(condition[0], map(expand, condition[1]))
+      if (
+        isinstance(result, tuple)
+        and len(result) == 2
+        and len(result[1]) < 8
+        and all(isinstance(term, bool) or len(term) == 3 for term in result[1])
+      ):
+        return combine(result[0], result[1])
+      return result
+    ref = condition[1]
+    return placed(ref[1:]) if ref.startswith("@") else condition
+
+  return (
+    {ref: expand(guard) for ref, guard in sorted(refs.items())},
+    {ref: expand(guard) for ref, guard in modules.items()},
+    tuple(replace(assignment, guard=expand(assignment.guard)) for assignment in assignments),
+  )
+
+
+def _layout_guards(tree: list[_DynamicNode]) -> _Layout:
   refs: dict[str, list[Activation]] = defaultdict(list)
   modules: dict[str, list[Activation]] = defaultdict(list)
+  assignments: list[Assignment] = []
 
   def walk(nodes: list[_DynamicNode], guard: Activation, repeat: Activation = True) -> None:
     for tag, attrs, children in nodes:
@@ -719,6 +893,10 @@ def _layout_guards(
           for name, branch, body in children
           if name == "when" and "test" in branch
         ]
+        # ETS emits default-only chooses as layout containers. Only a
+        # choose with value tests needs a selector value to pick a branch.
+        if tested:
+          guard = combine("all", (guard, ("in", f"@{selector}", (1,))))
         for condition, body in tested:
           walk(body, combine("all", (guard, condition)), repeat)
         default = combine("all", (negate(condition) for condition, _ in tested))
@@ -731,6 +909,17 @@ def _layout_guards(
         else:
           count = _number(attrs.get("Count", "0")) >= 1
         walk(children, guard, combine("all", (repeat, count)))
+      elif tag == "assign":
+        target = attrs.get("TargetParamRefRef") or attrs.get("TargetParamRefId")
+        if target:
+          active = combine("all", (guard, repeat))
+          source = attrs.get("SourceParamRefRef") or attrs.get("SourceParamRefId")
+          try:
+            value = _number(attrs["Value"]) if "Value" in attrs else None
+          except ValueError:
+            value = None
+          assignments.append(Assignment(target, active, value, source))
+          refs[target].append(active)
       elif tag == "module":
         if identifier := attrs.get("Id"):
           modules[identifier].append(guard)
@@ -744,4 +933,5 @@ def _layout_guards(
   return (
     {ref: combine("any", paths) for ref, paths in refs.items()},
     {module: combine("any", paths) for module, paths in modules.items()},
+    tuple(assignments),
   )

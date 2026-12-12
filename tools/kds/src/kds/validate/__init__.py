@@ -6,7 +6,7 @@ from kds.expand import ExpandedApplication, expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
 from kds.model import Block, LibraryProfileType, ModuleSlots, Profile
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
-from kds.subset import OPENKNX, record_ids, referenced_records
+from kds.subset import OPENKNX, activation_manifest, record_ids, referenced_records
 from kds.validate.rules_library import library_findings
 from kds.validate.rules_profiles import (
   activation_proven,
@@ -126,20 +126,41 @@ def _device_findings(
         block, fp, repo.vocab, file, path, application_semantics=entry.dir / "semantics.yaml"
       )
       if (
-        derived
-        and block.when is not None
-        and (visible := block_activation(block, fp)) is not None
-        and activation_proven(
-          combine("any", (negate(visible), authored_activation(block.when))), fp
-        )
+        derived and block.when is not None and (visible := block_activation(block, fp)) is not None
       ):
-        yield Finding(
-          "R20",
-          "error",
-          file,
-          f"{path}.when",
-          f"{block.id} repeats ETS visibility in version {version}",
-        )
+        authored = authored_activation(block.when)
+        if activation_proven(combine("any", (negate(visible), authored)), fp):
+          yield Finding(
+            "R20",
+            "error",
+            file,
+            f"{path}.when",
+            f"{block.id} repeats ETS visibility in version {version}",
+          )
+        elif (terms := block.when.all) is not None:
+          for index, term in enumerate(terms):
+            rest = authored_activation(
+              block.when.model_copy(update={"all": terms[:index] + terms[index + 1 :]})
+            )
+            implied = negate(
+              combine(
+                "all",
+                (
+                  visible,
+                  rest,
+                  negate(authored_activation(block.when.model_copy(update={"all": [term]}))),
+                ),
+              )
+            )
+            if activation_proven(implied, fp):
+              yield Finding(
+                "R20",
+                "warning",
+                file,
+                f"{path}.when.all[{index}]",
+                f"{block.id} conjunct is implied by ETS visibility and the remaining terms "
+                f"in version {version}",
+              )
     for profile, (file, path) in zip(expanded.profiles, expanded.profile_origins, strict=True):
       yield from profile_scope(profile, entry, fp, file, path)
       yield from provided_scope(profile, blocks, file, path)
@@ -147,7 +168,14 @@ def _device_findings(
       yield from findings
       yield from profile_type(profile, provided, types, file, path)
       yield from profile_settings(
-        profile, provided, expanded.blocks, fp, file, path, derived=derived
+        profile,
+        provided,
+        expanded.blocks,
+        fp,
+        file,
+        path,
+        derived=derived,
+        application=entry.dir,
       )
 
 
@@ -163,8 +191,18 @@ def _fingerprint_scope(
     return
   if fp.manufacturer == OPENKNX:
     yield Finding("R22", "error", file, "scope", "OpenKNX requires a full fingerprint")
-  required = referenced_records(expanded, fp)
   present = record_ids(fp)
+  if entry.application.derived_activation and fp.activation is not None:
+    refs = present["com_objects"] | present["parameters"]
+    table = fp.activation
+    if missing := refs - table.refs.keys():
+      yield Finding("R22", "error", file, "activation", f"Missing activation for {min(missing)}")
+      return
+    if table.refs.keys() - refs or fp.activation_manifest != activation_manifest(
+      {ref: table.for_ref(ref) for ref in refs}, table.assignments
+    ):
+      yield Finding("R22", "error", file, "activation_manifest", "Activation manifest differs")
+  required = referenced_records(expanded, fp)
   for field, selectors in required.records():
     for ref in sorted(selectors - present[field]):
       yield Finding("R22", "error", file, field, f"{ref} is absent from the committed subset")

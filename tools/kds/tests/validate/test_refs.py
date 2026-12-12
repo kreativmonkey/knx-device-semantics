@@ -260,9 +260,14 @@ def test_equivalence_leaves_other_refs_in_the_same_block_visible(
     "    source: https://example.com/fixture\n"
   )
   semantics = fp.parent.parent / "semantics.yaml"
+  # O-11_R-1 is placed under CH-BTN; this test isolates DPT equivalence.
   semantics.write_text(
-    semantics.read_text().replace("com_object: O-10_R-1", "com_object: O-11_R-1")
+    semantics.read_text()
+    .replace("com_object: O-10_R-1", "com_object: O-11_R-1")
+    .replace("channel: CH-1", "channel: CH-BTN")
   )
+  profiles = fp.parent.parent / "profiles.yaml"
+  profiles.write_text(profiles.read_text().replace("channel: CH-1", "channel: CH-BTN"))
   assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
 
 

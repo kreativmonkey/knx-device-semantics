@@ -208,7 +208,10 @@ def _run(args: Namespace) -> int:
     old = _full_version(directory, cast(str, args.old))
     new = _full_version(directory, cast(str, args.new))
     changes = diff_fingerprints(old, new)
-    removed = {key: set(items) for key, items in changes.removed.items()}
+    visibility = changes.visibility or {}
+    removed = {
+      key: set(items) | set(visibility.get(key, ())) for key, items in changes.removed.items()
+    }
     if any(removed.values()):
       yaml = YAML(typ="safe")
       for file in (directory / "semantics.yaml", directory / "profiles.yaml"):
@@ -226,6 +229,13 @@ def _run(args: Namespace) -> int:
     print(f"  added: {', '.join(added) or '-'}")
     print(f"  removed: {', '.join(changes.removed[section]) or '-'}")
     print(f"  changed: {', '.join(changes.changed[section]) or '-'}")
+  if changes.visibility is None:
+    print("Visibility comparison unavailable without activation in both fingerprints.")
+  elif any(changes.visibility.values()):
+    print("Visibility changed:")
+    for section, refs in changes.visibility.items():
+      if refs:
+        print(f"  {section}: {', '.join(refs)}")
   if affected:
     print("Affected entries:")
     for file, path, value in sorted(set(affected)):

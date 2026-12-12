@@ -32,6 +32,7 @@ class Finding:
   file: Path
   yaml_path: str
   message: str
+  withheld_profile: tuple[Path, str, str] | None = None
 
   def __str__(self) -> str:
     return f"{self.file}:{self.yaml_path}: {self.rule} {self.severity}: {self.message}"

@@ -3,7 +3,7 @@ from collections.abc import Iterator
 from math import ceil, floor
 from pathlib import Path
 
-from kds.activation import Activation, combine, negate
+from kds.activation import Activation, Assignment, activation_parameters, combine, negate
 from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
@@ -217,21 +217,38 @@ def activation_proven(
   settings = values or {}
   required = prerequisites or {}
 
-  def possible(remaining: tuple[Activation, ...], constraints: dict[str, _Constraints]) -> bool:
+  def possible(
+    remaining: tuple[tuple[Activation, bool], ...], constraints: dict[str, _Constraints]
+  ) -> bool:
     while remaining:
-      current, remaining = remaining[0], remaining[1:]
-      match current:
-        case True:
-          continue
-        case False:
+      (current, desired), remaining = remaining[0], remaining[1:]
+      if isinstance(current, bool):
+        if current is not desired:
           return False
-        case ("all", terms):
-          remaining = terms + remaining
+        continue
+      if len(current) == 2:
+        tests = tuple((term, desired) for term in current[1])
+        if (current[0] == "all") is desired:
+          remaining = tests + remaining
           continue
-        case ("any", terms):
-          return any(possible((term, *remaining), constraints) for term in terms)
-        case (_, ref, _):
-          pass
+        # Apply the remaining conjunctive constraints before branching on
+        # visibility alternatives. Preset writes and authored guards can
+        # eliminate whole paths without visiting each alternative.
+        direct = []
+        branches = []
+        for term, expected in remaining:
+          if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
+            branches.append((term, expected))
+          else:
+            direct.append((term, expected))
+        if direct:
+          remaining = (*direct, (current, desired), *branches)
+          continue
+        return any(possible((test, *remaining), constraints) for test in tests)
+      if not desired:
+        current = negate(current)
+      assert isinstance(current, tuple) and len(current) == 3
+      ref = current[1]
       record = fp.param_by_id.get(ref)
       if record is None or record.kind not in {"number", "enum"}:
         continue
@@ -269,7 +286,82 @@ def activation_proven(
       constraints = constraints | {native: (domains, clauses, ceiling)}
     return True
 
-  return not possible((negate(condition),), {})
+  return not possible(((condition, False),), {})
+
+
+def _settled_settings(
+  fp: Fingerprint,
+  values: dict[str, int],
+  prerequisites: dict[str, list[Condition]],
+  selectors: set[str],
+) -> tuple[dict[str, int], dict[str, list[Condition]], set[str], set[str]]:
+  if fp.activation is None or not fp.activation.assignments:
+    return values, prerequisites, set(), set()
+
+  def native(ref: str) -> str:
+    record = fp.param_by_id.get(ref)
+    return ref if record is None else record.parameter
+
+  by_target: dict[str, list[Assignment]] = defaultdict(list)
+  for assignment in fp.activation.assignments:
+    by_target[native(assignment.target)].append(assignment)
+  pending = list(selectors)
+  relevant: dict[str, list[Assignment]] = {}
+  while pending:
+    target = pending.pop()
+    if target in relevant or target not in by_target:
+      continue
+    assignments = by_target[target]
+    relevant[target] = assignments
+    for assignment in assignments:
+      pending.extend(native(ref) for ref in activation_parameters(assignment.guard))
+      if assignment.source is not None:
+        pending.append(native(assignment.source))
+  if not relevant:
+    return values, prerequisites, set(), set()
+
+  # An assignment may run while other assignments are settling. Widen their
+  # targets before deciding whether a guard can ever run in this configuration.
+  broad_values = {key: value for key, value in values.items() if key not in relevant}
+  broad_required = {key: clauses for key, clauses in prerequisites.items() if key not in relevant}
+  applicable = {
+    key: running
+    for key, assignments in relevant.items()
+    if (
+      running := [
+        item
+        for item in assignments
+        if not activation_proven(
+          negate(item.guard), fp, values=broad_values, prerequisites=broad_required
+        )
+      ]
+    )
+  }
+  effective = {key: value for key, value in values.items() if key not in applicable}
+  required = {key: clauses for key, clauses in prerequisites.items() if key not in applicable}
+  unsettled = set(applicable)
+  while unsettled:
+    proven: dict[str, int] = {}
+    for key in unsettled:
+      governing = applicable[key]
+      candidates = {
+        effective.get(native(item.source)) if item.source is not None else item.value
+        for item in governing
+      }
+      if len(candidates) != 1 or None in candidates:
+        continue
+      value = next(iter(candidates))
+      assert value is not None
+      if values.get(key) == value or any(
+        activation_proven(item.guard, fp, values=effective, prerequisites=required)
+        for item in governing
+      ):
+        proven[key] = value
+    if not proven:
+      break
+    effective.update(proven)
+    unsettled.difference_update(proven)
+  return effective, required, unsettled, set(applicable)
 
 
 def profile_settings(
@@ -281,6 +373,7 @@ def profile_settings(
   path: str,
   *,
   derived: bool = False,
+  application: Path | None = None,
 ) -> Iterator[Finding]:
   values: dict[str, int] = {}
   scoped = (
@@ -345,24 +438,49 @@ def profile_settings(
       )
       return
 
+  checks: list[tuple[Block, Activation | None, Activation, set[str]]] = []
   for block in provided:
-    visible = block_activation(block, fp) if derived else None
+    visibility = block_activation(block, fp)
+    authored = authored_activation(block.when) if block.when is not None else True
+    selectors = {
+      record.parameter
+      for condition in (authored, visibility if visibility is not None else True)
+      for ref in activation_parameters(condition)
+      if (record := fp.param_by_id.get(ref)) is not None
+    }
+    checks.append((block, visibility, authored, selectors))
+  values, prerequisite_groups, unsettled, affected = _settled_settings(
+    fp,
+    values,
+    prerequisite_groups,
+    {selector for _, _, _, selectors in checks for selector in selectors},
+  )
+  for block, visibility, authored, selectors in checks:
+    assigned = bool(selectors & affected)
+    visible = visibility if derived or assigned else None
     active = visible is None or activation_proven(
       visible, fp, values=values, prerequisites=prerequisite_groups
     )
     if block.when is not None:
       active &= (
-        activation_proven(
-          authored_activation(block.when), fp, values=values, prerequisites=prerequisite_groups
-        )
+        activation_proven(authored, fp, values=values, prerequisites=prerequisite_groups)
         if derived
         else _satisfied(block.when, values, prerequisite_groups, fp)
       )
     if not active:
+      withheld = (
+        (application, fp.version, profile.id) if assigned and application is not None else None
+      )
+      uncertain = selectors & unsettled
+      detail = (
+        f"; ETS assignments leave {', '.join(sorted(uncertain))} unsettled" if uncertain else ""
+      )
       yield Finding(
         "R08",
-        "error",
+        "warning" if withheld else "error",
         file,
         f"{path}.provides",
-        f"Settings and prerequisites do not activate {block.id} in version {fp.version}",
+        f"Settings and prerequisites do not activate {block.id} in version {fp.version}{detail}"
+        + (f". ETS assignment withheld preset {profile.id} in {application}" if withheld else ""),
+        withheld,
       )

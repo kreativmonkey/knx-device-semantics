@@ -48,6 +48,7 @@ def _application_update(path: Path, app: ApplicationData, variant: str) -> str |
       "name": f"Application {app.app_id.number}",
       "variant": variant,
       "versions": [DoubleQuotedScalarString(version)],
+      "derived_activation": app.activation is not None,
     }
     ApplicationFile.model_validate(data)
   output = StringIO()

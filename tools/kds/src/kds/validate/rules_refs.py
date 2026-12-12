@@ -239,6 +239,20 @@ def block_fingerprint(
       )
       continue
     ko = fp.ko_by_id.get(datapoint.com_object)
+    if (
+      ko is not None
+      and (channels := fp.memberships.get(ko.id))
+      and block.channel is not None
+      and block.channel not in channels
+    ):
+      yield Finding(
+        "R24",
+        "error",
+        file,
+        key,
+        f"{block.id} uses {ko.id} in {block.channel}, placed in {', '.join(channels)} "
+        f"in version {version}",
+      )
     if ko is None:
       yield _missing(file, key, "communication object", datapoint.com_object, version)
     elif ko.dpt is None:

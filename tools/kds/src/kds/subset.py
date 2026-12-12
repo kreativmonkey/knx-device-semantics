@@ -1,24 +1,22 @@
+import json
 from collections.abc import Iterator
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 
-from kds.activation import Activation, ActivationTable
+from kds.activation import Activation, Assignment, activation_parameters
 from kds.appdata import ApplicationData
 from kds.expand import ExpandedApplication, expand_entry
-from kds.fingerprint import Fingerprint, application_fingerprint, make_fingerprint
+from kds.fingerprint import (
+  Fingerprint,
+  FingerprintActivation,
+  application_fingerprint,
+  make_fingerprint,
+)
 from kds.repo import load_contribution
 from kds.series import Row, compact_series
 
 OPENKNX = "M-00FA"
-
-
-def _parameters(condition: Activation) -> Iterator[str]:
-  if isinstance(condition, tuple):
-    if len(condition) == 2:
-      for term in condition[1]:
-        yield from _parameters(term)
-    else:
-      yield condition[1]
 
 
 @dataclass(frozen=True)
@@ -28,6 +26,7 @@ class ReferencedRecords:
   com_objects: set[str]
   parameters: set[str]
   activation: dict[str, Activation]
+  assignments: list[Assignment]
 
   def records(self) -> Iterator[tuple[str, set[str]]]:
     yield "channels", self.channels
@@ -40,6 +39,7 @@ def referenced_records(expanded: ExpandedApplication, full: Fingerprint) -> Refe
   channels = {block.channel for block in expanded.blocks if block.channel is not None}
   channels.update(p.scope.channel for p in expanded.profiles if p.scope.channel is not None)
   objects = {point.com_object for block in expanded.blocks for point in block.datapoints}
+  channels.update(channel for ref in objects for channel in full.memberships.get(ref, []))
   parameters = set(expanded.include_parameters)
   for block in expanded.blocks:
     parameters.update(mapping.param for mapping in block.parameters)
@@ -50,13 +50,31 @@ def referenced_records(expanded: ExpandedApplication, full: Fingerprint) -> Refe
     parameters.update(condition.param for condition in profile.prerequisites)
 
   conditions: dict[str, Activation] = {}
+  assignments: set[int] = set()
   if full.activation is not None:
+    by_target: dict[str, list[Assignment]] = {}
+    for assignment in full.activation.assignments:
+      record = full.param_by_id.get(assignment.target)
+      if record is not None:
+        by_target.setdefault(record.parameter, []).append(assignment)
+    visited_native: set[str] = set()
     pending = list(objects | parameters)
     while pending:
       ref = pending.pop()
       condition = full.activation.for_ref(ref)
       conditions[ref] = condition
-      dependencies = set(_parameters(condition)) - parameters
+      dependencies = set(activation_parameters(condition))
+      if (
+        record := full.param_by_id.get(ref)
+      ) is not None and record.parameter not in visited_native:
+        visited_native.add(record.parameter)
+        for assignment in by_target.get(record.parameter, []):
+          assignments.add(id(assignment))
+          dependencies.add(assignment.target)
+          if assignment.source is not None:
+            dependencies.add(assignment.source)
+          dependencies.update(activation_parameters(assignment.guard))
+      dependencies -= parameters | objects
       parameters.update(dependencies)
       pending.extend(dependencies)
 
@@ -69,7 +87,12 @@ def referenced_records(expanded: ExpandedApplication, full: Fingerprint) -> Refe
       element = element.rsplit("_", 1)[0]
       if element in known_instances:
         instances.add(element)
-  return ReferencedRecords(channels, instances, objects, parameters, conditions)
+  kept = (
+    [item for item in full.activation.assignments if id(item) in assignments]
+    if full.activation
+    else []
+  )
+  return ReferencedRecords(channels, instances, objects, parameters, conditions, kept)
 
 
 def record_ids(fingerprint: Fingerprint) -> dict[str, set[str]]:
@@ -79,6 +102,11 @@ def record_ids(fingerprint: Fingerprint) -> dict[str, set[str]]:
     "com_objects": set(fingerprint.ko_by_id),
     "parameters": set(fingerprint.param_by_id),
   }
+
+
+def activation_manifest(conditions: dict[str, Activation], assignments: list[Assignment]) -> str:
+  payload = FingerprintActivation.from_facts(conditions, assignments).model_dump(mode="json")
+  return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def catalog_subset(full: Fingerprint, expanded: ExpandedApplication) -> Row:
@@ -128,6 +156,9 @@ def catalog_subset(full: Fingerprint, expanded: ExpandedApplication) -> Row:
     "version": full.version,
     "hash": full.hash,
     "channels": [{"id": ref} for ref in sorted(references.channels)],
+    "memberships": {
+      ref: full.memberships[ref] for ref in sorted(references.com_objects & full.memberships.keys())
+    },
     "module_defs": [
       {"id": ref, "channels": [], "com_objects": [], "parameters": []}
       for ref in sorted(references.module_defs)
@@ -139,7 +170,12 @@ def catalog_subset(full: Fingerprint, expanded: ExpandedApplication) -> Row:
     "parameters": parameters,
     "parameter_series": parameter_series,
     **(
-      {"activation": ActivationTable.from_refs(references.activation).model_dump(mode="json")}
+      {
+        "activation": FingerprintActivation.from_facts(
+          references.activation, references.assignments
+        ).model_dump(mode="json"),
+        "activation_manifest": activation_manifest(references.activation, references.assignments),
+      }
       if full.activation is not None
       else {}
     ),

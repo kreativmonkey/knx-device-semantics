@@ -2,7 +2,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
-from kds.activation import Activation
+from kds.activation import Activation, Assignment
 
 _APP_ID = re.compile(
   r"(M-[0-9A-F]{4})_A-([0-9A-F]{4})-([0-9A-F]{2})-([0-9A-F]{4})(?:-([A-Z0-9]+))?"
@@ -70,6 +70,7 @@ class ComObjectInfo:
   flags: str
   channel: str | None
   base_number: str | None = None
+  placement_channels: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -119,6 +120,7 @@ class ApplicationData:
   module_templates: dict[str, ModuleTemplate] = field(default_factory=dict[str, ModuleTemplate])
   activation: dict[str, Activation] | None = None
   activation_sha256: str | None = None
+  assignments: tuple[Assignment, ...] = ()
   activation_definitions: dict[str, dict[str, Activation]] = field(
     default_factory=dict[str, dict[str, Activation]]
   )
