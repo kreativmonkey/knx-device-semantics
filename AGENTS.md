@@ -292,9 +292,9 @@ pattern to the specific function ref, such as a distinctive `R-` suffix.
 Add an equivalence only for a documented function with the same DPT main type. Check in
 ETS that the selected ref belongs to the configured mode, especially when switch, dimming
 and blind modes share an object number. Keep a reference-selection comment where the
-active ref still needs explanation. Missing DPTs have their own R05 warning because the
-checker cannot verify the wire format. Keep any local evidence for an untyped ref and
-leave the fingerprint's DPT empty.
+active ref still needs explanation. If ETS omits the DPT, leave it empty in the fingerprint and keep the
+local evidence for the role assignment. The bundle records the selected role alongside
+`dpt: null`. R05 checks the wire type when ETS supplies one.
 
 | Rule | Check |
 |---|---|
@@ -302,14 +302,14 @@ leave the fingerprint's DPT empty.
 | R02 | Every referenced channel, KO, parameter and module instance exists in the fingerprint for each covered version. |
 | R03 | Versions match the fingerprints and the application path matches its manufacturer, application number and variant. |
 | R04 | Every referenced block, role, FunctionType and property exists in the vocabulary. |
-| R05 | A standard role must occur in a declared FunctionType if any are declared. A KO must match the role's DPT main number. Missing DPTs and subtypes outside the role and its documented equivalences warn. |
+| R05 | A standard role must occur in a declared FunctionType if any are declared. A declared KO DPT must match the role's DPT main number. Subtypes outside the role and its documented equivalences warn. |
 | R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
 | R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
 | R08 | Profile prerequisites have a common value in each native parameter domain. Profile settings and prerequisites must activate every provided block after ETS assignments. The release withholds presets whose physical visibility cannot be proved. |
 | R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
 | R10 | Each extension and profile type is used by a real device or module. |
 | R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |
-| R12 | An extension with the same normalized name and equivalent DPTs as a standard role is an error. Similar roles with overlapping DPTs and blocks with identical role sets warn. |
+| R12 | An extension with the same normalized name and equivalent DPTs as a standard role is an error. Similar roles with overlapping DPTs and blocks with identical role sets warn unless a `distinct_from` entry names the other ID and explains the difference. |
 | R13 | Required English text fields are populated and translation keys use KNX language codes. |
 | R14 | Short names have at most 60 characters and text fields follow the source schemas. |
 | R15 | Each version has one canonical fingerprint, and any compatible hashes are uniquely listed for that version. |
