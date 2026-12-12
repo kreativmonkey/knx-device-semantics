@@ -67,3 +67,9 @@ carry evidence that binds their ETS activation facts to the reviewed canonical f
 Whole-application profiles use
 `scope: {application: true}`. For applications with configurable module repeats, match the
 bundle's relative instance IDs against active objects in the local project.
+
+
+To review feature absence claims locally, generate full fingerprints and run
+`uv run python -m kds.coverage_audit`. It reports reachable candidates selected
+by role vocabulary, DPT or object names. A match calls for review because a DPT
+can serve several unrelated functions.

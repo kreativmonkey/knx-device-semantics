@@ -36,7 +36,7 @@ uv run kds build
 2. Run `uv run kds scaffold <source> --app <full-id> --variant <variant>`. Add
    `--channel <relative-id>` to limit the local scaffold comments for a large device.
    The command saves the full fingerprint under `local/devices/` and initializes the
-   repository fingerprint for a new version.
+   repository fingerprint for a new version with `derived_activation: true`.
 3. Fill in the usable blocks and profiles. Check roles against the standard first, then reuse
    the existing extensions and generic profile types. Use the fingerprint to check relative
    IDs, DPTs and parameter domains. Use a channel or module scope for a specific instance,
@@ -56,7 +56,8 @@ from the repository and reports missing or unused subset records through R22.
 
 For applications using derived activation, select the exact ETS references for
 each block. The fingerprint supplies their visibility. Use an authored `when`
-where a visible reference changes its meaning with a parameter value. Bind the
+where a visible reference changes its meaning with a parameter value. R08 uses
+settled parameter values after ETS assignments and withholds a failing preset. Bind the
 concrete selectors in the module include. An include can select named `blocks`
 from a shared module and specify the firmware `versions` that use its selectors.
 Use profile prerequisites to preserve existing shared settings and prove that

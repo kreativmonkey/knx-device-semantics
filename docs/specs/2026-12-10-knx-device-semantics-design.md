@@ -219,6 +219,11 @@ It also reads plain 1.x JSON. Consumers implementing their own reader can resolv
 the ordered templates and rows directly using the published schema. Release tags
 pin the format and the catalog data, so the editable YAML can evolve independently.
 
+The JSON Schema checks record shape and numeric types. The reference reader also checks
+that each template, slot and binding index addresses its table, every local slot has the
+`@<index>` spelling, and a module instance binds to a positive decimal integer.
+Reader errors identify the application and its block or profile row.
+
 ### 6.6 Derived activation
 
 The importer walks ETS Dynamic and records where every communication-object reference
@@ -242,6 +247,18 @@ The placement records bind those selectors to each concrete instance and give th
 instance's visibility guard. A fingerprint `refs` entry addresses a flat ref or a
 placement guard. The expanded bundle view projects module refs into application-relative
 selectors and indexes them by expanded block ID.
+
+A choose branch inherits the availability of its selector, including on the default
+branch. An ETS assignment records its target, guard and literal or source reference
+in the fingerprint. Module placements bind those identifiers to concrete refs. R08
+compares native parameter IDs, retains settings that cannot be overridden, and
+proves definite settled values when the guards and writes allow it. It reports a
+preset whose provided blocks cannot be proved under the remaining uncertainty.
+
+New entries scaffold with derived activation enabled. The existing legacy entries
+remain explicit migration work. Migrate their authored guards and presets against
+their full fingerprints, change the default when every entry passes derived
+validation, and then remove the legacy validation path.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`
 can further constrain the meaning of visible refs. In migrated applications, R20
@@ -313,7 +330,11 @@ dependencies of their activation conditions. It retains the cited channels and
 module instances. KO names are retained when a name selector uses them. The subset
 stores selected module refs with their concrete instance prefixes and stores
 shared activation expressions and regular ref series once. R22 checks that the
-committed fingerprint covers the required refs and omits unused records.
+committed fingerprint covers the required refs and omits unused records. Each derived
+subset keeps an explicit expression for every retained KO and parameter, including
+`false`. Its source-generated activation manifest covers the expression index and
+assignment closure. The validator also checks authored channel membership against
+the known ETS placements. A channel-independent placement can serve multiple channels.
 
 In the full form, each `module_defs` entry contains a definition's channels, KOs and parameters once, with
 IDs relative to the definition. Each `module_instances` row records its ETS instance ID, the

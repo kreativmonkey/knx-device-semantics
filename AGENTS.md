@@ -46,7 +46,8 @@ contributions, and builds the release bundle.
    variant. For a large application, add `--channel CH-BTN` or list several channel IDs. The
    local fingerprint still covers the full application and lists its parameters and domains.
 
-3. Check the identity and versions in `application.yaml`. Fill `semantics.yaml` and
+3. Keep the scaffolded `derived_activation: true` so R08 proves presets using ETS
+   visibility and settled assignments. Check the identity and versions in `application.yaml`. Fill `semantics.yaml` and
    `profiles.yaml` using [the fictional example](examples/M-FFFF/0001-example) and the
    [source schemas](schema/). Fingerprint-only devices may keep empty semantics and profiles.
 4. Delete generated stub comments once you select the entries to keep. The comments identify the
@@ -316,10 +317,11 @@ leave the fingerprint's DPT empty.
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
 | R18 | Each datapoint of an extension block uses a role listed by that block. |
 | R19 | Documentation verification has an HTTP(S) source URL. |
-| R20 | Derived activation blocks reject authored guards implied by ETS visibility. |
+| R20 | Derived activation rejects repeated guards and reports redundant conjuncts. |
 | R21 | Family reviews cover every checklist feature for each published firmware. |
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 | R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
+| R24 | An authored block channel must match a known ETS placement unless the KO has a channel-independent placement. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names
