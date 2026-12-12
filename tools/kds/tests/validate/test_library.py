@@ -80,3 +80,26 @@ def test_standard_duplicate_and_manufacturer_extension_id(
   with standard.open("a") as stream:
     stream.write("manufacturers: [{id: M-FFFE, name: MDT technologies GmbH}]\n")
   assert {(f.rule, f.severity) for f in validate(root)} >= {("R11", "error"), ("R12", "error")}
+
+
+def test_role_distinction_suppresses_only_the_documented_similarity(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(
+    tmp_path,
+    extensions={
+      "roles": [
+        {
+          "id": "XDR-Switching",
+          "name": "Switching",
+          "dpt": ["DPST-1-1"],
+          "description": "Reports a switching event.",
+          "rationale": "Separate event semantics.",
+          "distinct_from": {"DR-1": "Reports an event rather than commanding the output."},
+        }
+      ],
+      "blocks": [],
+      "properties": [],
+    },
+  )
+  assert not any(f.rule in {"R01", "R12"} for f in validate(root))
