@@ -25,7 +25,35 @@
       "title": "ActivationTable",
       "type": "object"
     },
-    "Block": {
+    "BlockTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/BundleBlock"
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivationTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "block"
+      ],
+      "title": "BlockTemplate",
+      "type": "object"
+    },
+    "BuildHash": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "BundleBlock": {
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -66,13 +94,6 @@
           ],
           "default": null
         },
-        "datapoints": {
-          "items": {
-            "$ref": "#/$defs/Datapoint"
-          },
-          "title": "Datapoints",
-          "type": "array"
-        },
         "parameters": {
           "items": {
             "$ref": "#/$defs/ParamMapping"
@@ -105,6 +126,13 @@
           ],
           "default": null,
           "title": "Source"
+        },
+        "datapoints": {
+          "items": {
+            "$ref": "#/$defs/BundleDatapoint"
+          },
+          "title": "Datapoints",
+          "type": "array"
         }
       },
       "required": [
@@ -112,36 +140,73 @@
         "block",
         "datapoints"
       ],
-      "title": "Block",
+      "title": "BundleBlock",
       "type": "object"
     },
-    "BlockTemplate": {
+    "BundleDatapoint": {
       "additionalProperties": false,
       "properties": {
-        "block": {
-          "$ref": "#/$defs/Block"
+        "com_object": {
+          "title": "Com Object",
+          "type": "string"
         },
-        "activation": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "name": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ActivationTable"
+              "$ref": "#/$defs/_Name"
             },
             {
               "type": "null"
             }
           ],
           "default": null
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "dpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dpt"
         }
       },
       "required": [
-        "block"
+        "com_object",
+        "role"
       ],
-      "title": "BlockTemplate",
+      "title": "BundleDatapoint",
       "type": "object"
-    },
-    "BuildHash": {
-      "pattern": "^[0-9A-F]{4}$",
-      "type": "string"
     },
     "BundleVocabulary": {
       "additionalProperties": false,
@@ -365,59 +430,6 @@
       "title": "Condition",
       "type": "object"
     },
-    "Datapoint": {
-      "additionalProperties": false,
-      "properties": {
-        "com_object": {
-          "title": "Com Object",
-          "type": "string"
-        },
-        "role": {
-          "title": "Role",
-          "type": "string"
-        },
-        "name": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/_Name"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "verification": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Verification"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Ref"
-        }
-      },
-      "required": [
-        "com_object",
-        "role"
-      ],
-      "title": "Datapoint",
-      "type": "object"
-    },
     "ExtensionBlock": {
       "additionalProperties": false,
       "properties": {
@@ -462,6 +474,13 @@
           },
           "title": "Roles",
           "type": "array"
+        },
+        "distinct_from": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Text"
+          },
+          "title": "Distinct From",
+          "type": "object"
         }
       },
       "required": [
@@ -566,6 +585,13 @@
           },
           "title": "Dpt",
           "type": "array"
+        },
+        "distinct_from": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Text"
+          },
+          "title": "Distinct From",
+          "type": "object"
         }
       },
       "required": [

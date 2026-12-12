@@ -255,11 +255,7 @@ def block_fingerprint(
       )
     if ko is None:
       yield _missing(file, key, "communication object", datapoint.com_object, version)
-    elif ko.dpt is None:
-      yield Finding(
-        "R05", "warning", file, key, f"{ko.id} has no DPT for {datapoint.role} in version {version}"
-      )
-    elif vocab.role(datapoint.role) is not None:
+    elif ko.dpt is not None and vocab.role(datapoint.role) is not None:
       actual, expected = set(ko.dpt.split()), vocab.dpts_for_role(datapoint.role, function_types)
       if not main_dpts(actual) & main_dpts(expected):
         yield Finding(

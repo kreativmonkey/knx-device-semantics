@@ -6,8 +6,9 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from kds.activation import ActivationTable
 from kds.expand import expand_application
 from kds.model import (
-  Block,
+  BlockFields,
   BuildHash,
+  Datapoint,
   ExtensionsFile,
   FamiliesFile,
   FeatureStatus,
@@ -40,8 +41,16 @@ class BundleIdentity(BundleModel):
   coverage: dict[str, FeatureStatus] | None = None
 
 
+class BundleDatapoint(Datapoint):
+  dpt: str | None = None
+
+
+class BundleBlock(BlockFields):
+  datapoints: list[BundleDatapoint]
+
+
 class BundleApplication(BundleIdentity):
-  blocks: list[Block]
+  blocks: list[BundleBlock]
   profiles: list[Profile]
   activation: ActivationTable | None = None
 
@@ -94,7 +103,20 @@ def build_model(root: Path, data_version: str) -> Bundle:
             entry.application.compatible_build_hashes.get(version, {})
           ),
           name=entry.application.name,
-          blocks=expanded.blocks,
+          blocks=[
+            BundleBlock.model_validate(
+              block.model_dump(by_alias=True, exclude={"datapoints"})
+              | {
+                "datapoints": [
+                  BundleDatapoint.model_validate(
+                    point.model_dump() | {"dpt": fp.ko_by_id[point.com_object].dpt}
+                  )
+                  for point in block.datapoints
+                ]
+              }
+            )
+            for block in expanded.blocks
+          ],
           profiles=[
             profile
             for profile in expanded.profiles

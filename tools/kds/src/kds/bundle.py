@@ -10,8 +10,15 @@ from typing import Annotated, Any, Literal
 from pydantic import Field, ValidationError
 
 from kds.activation import Activation, ActivationTable, bind_activation
-from kds.build import Bundle, BundleApplication, BundleIdentity, BundleMetadata, BundleModel
-from kds.model import Block, Condition, Profile
+from kds.build import (
+  Bundle,
+  BundleApplication,
+  BundleBlock,
+  BundleIdentity,
+  BundleMetadata,
+  BundleModel,
+)
+from kds.model import Condition, Profile
 
 type _Bind = Callable[[str], str]
 type _Index = Annotated[int, Field(ge=0)]
@@ -19,7 +26,7 @@ type _Instance = tuple[_Index, list[_Index]]
 
 
 class BlockTemplate(BundleModel):
-  block: Block
+  block: BundleBlock
   activation: ActivationTable | None = None
 
 
@@ -41,7 +48,7 @@ def _condition(condition: Condition, bind: _Bind) -> Condition:
   return condition.model_copy(update={"param": bind(condition.param)})
 
 
-def _block(block: Block, bind: _Bind) -> Block:
+def _block(block: BundleBlock, bind: _Bind) -> BundleBlock:
   when = block.when
   if when is not None:
     clauses = when.all if when.all is not None else when.any
@@ -194,7 +201,7 @@ def expand(bundle: CompactBundle) -> Bundle:
   """Reconstruct the 1.2 application view, including its canonical activation tables."""
   applications: list[BundleApplication] = []
   for app in bundle.applications:
-    blocks: list[Block] = []
+    blocks: list[BundleBlock] = []
     profiles: list[Profile] = []
     conditions: dict[str, Activation] = {}
     for row, (index, slots) in enumerate(app.blocks):
