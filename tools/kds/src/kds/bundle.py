@@ -122,7 +122,7 @@ def pack(bundle: Bundle) -> CompactBundle:
       relative = _block(block, slots.slot)
       activation = None
       if app.activation is not None:
-        condition = bind_activation(app.activation.for_ref(block.id), slots.slot)
+        condition = bind_activation(app.activation.for_ref(block.id), slots.slot, normalize=False)
         activation = ActivationTable.from_refs({"": condition})
       template = _intern(
         BlockTemplate(block=relative, activation=activation), block_templates, block_indexes
@@ -202,7 +202,9 @@ def expand(bundle: CompactBundle) -> Bundle:
       block = _block(template.block, bind)
       blocks.append(block)
       if template.activation is not None:
-        conditions[block.id] = bind_activation(template.activation.for_ref(""), bind)
+        conditions[block.id] = bind_activation(
+          template.activation.for_ref(""), bind, normalize=False
+        )
     for row, (index, slots) in enumerate(app.profiles):
       profile, bind, context = _instance_row(
         app, "profiles", row, bundle.profile_templates, index, slots

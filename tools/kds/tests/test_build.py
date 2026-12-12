@@ -87,6 +87,41 @@ def test_bundle_matches_schema(
   assert activation["expressions"][activation["refs"][first["id"]]] is True
 
 
+def test_bundle_roundtrip_preserves_the_activation_expression_order() -> None:
+  from kds.activation import ActivationTable
+  from kds.build import Bundle
+  from kds.bundle import expand, pack
+
+  document: dict[str, object] = {
+    "bundle_version": "1.2.0",
+    "data_version": "2026.12.12",
+    "vocabulary": {
+      "standard": {},
+      "extensions": {"roles": [], "blocks": [], "properties": []},
+    },
+    "library": {"profile_types": []},
+    "families": {"families": {}},
+    "applications": [
+      {
+        "manufacturer": "M-FFFF",
+        "application_number": "0001",
+        "version": "10",
+        "hash": "ABCD",
+        "name": "Relay",
+        "blocks": [
+          {"id": "relay", "block": "FB-Example", "datapoints": []},
+        ],
+        "profiles": [],
+        "activation": ActivationTable.from_refs(
+          {"relay": ("all", (("in", "P-2_R-2", (1,)), ("in", "P-1_R-1", (1,))))}
+        ),
+      }
+    ],
+  }
+  original = Bundle.model_validate(document)
+  assert expand(pack(original)).model_dump() == original.model_dump()
+
+
 @pytest.mark.parametrize(
   ("version", "build", "rule"),
   [

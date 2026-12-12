@@ -75,6 +75,8 @@ def _map_condition(
   transform: Callable[[_Predicate], _Predicate],
   invert: bool = False,
   memo: dict[int, tuple[Activation, Activation]] | None = None,
+  *,
+  normalize: bool = True,
 ) -> Activation:
   mapped = {} if memo is None else memo
 
@@ -93,7 +95,7 @@ def _map_condition(
       if invert:
         operator = "any" if operator == "all" else "all"
       terms = tuple(mapped[id(child)][1] for child in node[1])
-      if all(isinstance(term, bool) or len(term) == 3 for term in terms):
+      if normalize and all(isinstance(term, bool) or len(term) == 3 for term in terms):
         result = combine(operator, terms)
       else:
         result = operator, terms
@@ -125,6 +127,7 @@ def bind_activation(
   qualify: Callable[[str], str],
   *,
   memo: dict[int, tuple[Activation, Activation]] | None = None,
+  normalize: bool = True,
 ) -> Activation:
   def bind(test: _Predicate) -> _Predicate:
     match test:
@@ -135,7 +138,7 @@ def bind_activation(
       case ("at_least" | "below" as op, ref, value):
         return op, qualify(ref), value
 
-  return _map_condition(condition, bind, memo=memo)
+  return _map_condition(condition, bind, memo=memo, normalize=normalize)
 
 
 class ActivationTable(BaseModel):
