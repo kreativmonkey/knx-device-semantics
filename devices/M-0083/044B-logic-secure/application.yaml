@@ -47,6 +47,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-26_R-3, O-27_R-4, O-28_R-18, O-29_R-19]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/logic-and-timing
     alias: mdt/day-night-state
     blocks: [day-night-state]
@@ -54,6 +55,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-30_R-27, O-30_R-26]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/logic-and-timing
     alias: mdt/daylight-saving-state
     blocks: [daylight-saving-state]
@@ -190,21 +192,23 @@ includes:
     instances: "1..6"
     addressing: name_template
     instance_bindings:
-      object-1: [O-536_R-37, O-537_R-38, O-538_R-39, O-539_R-40, O-540_R-41, O-547_R-42]
+      object-1: [{first: O-536_R-37, count: 5, stride: [1, 1]}, O-547_R-42]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/logic-and-timing
     alias: mdt/bus-device-monitor-6
     blocks: [bus-device-monitor-6]
     instances: "1..6"
     addressing: name_template
     instance_bindings:
-      object-1: [O-536_R-31, O-537_R-32, O-538_R-33, O-539_R-34, O-540_R-35, O-547_R-36]
+      object-1: [{first: O-536_R-31, count: 5, stride: [1, 1]}, O-547_R-36]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/logic-and-timing
     alias: mdt/switch-key
     blocks: [switch-key]
     instances: "1..5"
     addressing: name_template
     instance_bindings:
-      object-1: [O-541_R-43, O-542_R-44, O-543_R-45, O-544_R-46, O-545_R-47]
+      object-1: {first: O-541_R-43, count: 5, stride: [1, 1]}
   - module: mdt/logic-and-timing
     alias: mdt/switch-key-2-slots-1
     blocks: &id005 [switch-key-2]

@@ -106,13 +106,15 @@ includes:
       switch-key-26-object-1: [O-2_R-10024, O-7_R-10030]
       switch-key-27-object-1: [O-2_R-10025, O-7_R-10031]
       switch-key-28-object-1: [O-3_R-11024, O-8_R-11052]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-forced-switching-output
     blocks: [forced-switching-2]
     instances: "1..6"
     addressing: name_template
     instance_bindings:
-      forced-switching-2-object-1: [O-0_R-7, O-0_R-8, O-0_R-9, O-5_R-10, O-5_R-11, O-5_R-12]
+      forced-switching-2-object-1: [{first: O-0_R-7, count: 3, stride: [0, 1]}, {first: O-5_R-10, count: 3,
+              stride: [0, 1]}]
   - module: mdt/rf-devices
     alias: mdt/rf-devices-function-lock
     blocks: [function-lock-2]
@@ -123,3 +125,4 @@ includes:
         - O-4_R-10002
         - {first: O-4_R-11018, count: 6, stride: [0, 1]}
         - {first: O-9_R-11046, count: 6, stride: [0, 1]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

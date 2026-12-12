@@ -36,6 +36,7 @@ includes:
       object: [O-9_R-10, O-9_R-78, O-8_R-72, O-42_R-153, O-42_R-156, O-41_R-147, O-75_R-233, O-75_R-236,
             O-74_R-227, O-108_R-313, O-108_R-316, O-107_R-307, O-141_R-393, O-141_R-396, O-140_R-387,
             O-174_R-473, O-174_R-476, O-173_R-467]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/valve-switch
     blocks: [valve-switch]
@@ -48,6 +49,7 @@ includes:
             O-74_R-228, O-74_R-229, O-108_R-317, O-108_R-318, O-108_R-314, O-108_R-315, O-107_R-308,
             O-107_R-309, O-141_R-397, O-141_R-398, O-141_R-394, O-141_R-395, O-140_R-388, O-140_R-389,
             O-174_R-477, O-174_R-478, O-174_R-474, O-174_R-475, O-173_R-468, O-173_R-469]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/valve-position-2
     blocks: [valve-position-2]
@@ -57,6 +59,7 @@ includes:
       channel: CH-0
       object: [O-8_R-9, O-8_R-75, O-41_R-144, O-41_R-150, O-74_R-224, O-74_R-230, O-107_R-304, O-107_R-310,
             O-140_R-384, O-140_R-390, O-173_R-464, O-173_R-470]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/valve-switch-2
     blocks: [valve-switch-2]
@@ -68,6 +71,7 @@ includes:
             O-74_R-231, O-74_R-232, O-74_R-225, O-74_R-226, O-107_R-311, O-107_R-312, O-107_R-305,
             O-107_R-306, O-140_R-391, O-140_R-392, O-140_R-385, O-140_R-386, O-173_R-471, O-173_R-472,
             O-173_R-465, O-173_R-466]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/comfort-setpoint
     blocks: [comfort-setpoint]
@@ -75,12 +79,13 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-6_R-7, O-6_R-46, O-6_R-55, O-39_R-109, O-39_R-110, O-39_R-111, O-72_R-189, O-72_R-190,
-            O-72_R-191, O-105_R-269, O-105_R-270, O-105_R-271, O-138_R-349, O-138_R-350, O-138_R-351,
-            O-171_R-429, O-171_R-430, O-171_R-431]
-      object-2: [O-24_R-25, O-24_R-47, O-24_R-56, O-57_R-112, O-57_R-113, O-57_R-114, O-90_R-192, O-90_R-193,
-        O-90_R-194, O-123_R-272, O-123_R-273, O-123_R-274, O-156_R-352, O-156_R-353, O-156_R-354,
-            O-189_R-432, O-189_R-433, O-189_R-434]
+      object-1: [O-6_R-7, O-6_R-46, O-6_R-55, {first: O-39_R-109, count: 3, stride: [0, 1]}, {first:
+              O-72_R-189, count: 3, stride: [0, 1]}, {first: O-105_R-269, count: 3, stride: [0, 1]}, {first:
+              O-138_R-349, count: 3, stride: [0, 1]}, {first: O-171_R-429, count: 3, stride: [0, 1]}]
+      object-2: [O-24_R-25, O-24_R-47, O-24_R-56, {first: O-57_R-112, count: 3, stride: [0, 1]}, {first:
+              O-90_R-192, count: 3, stride: [0, 1]}, {first: O-123_R-272, count: 3, stride: [0, 1]}, {first:
+              O-156_R-352, count: 3, stride: [0, 1]}, {first: O-189_R-432, count: 3, stride: [0, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/room-temperature-2
     blocks: [room-temperature-2]
@@ -88,7 +93,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-5_R-522, O-38_R-261, O-71_R-164, O-104_R-244, O-137_R-324, O-170_R-404]
+      object: [O-5_R-522, O-38_R-261, {first: O-71_R-164, count: 4, stride: [33, 80]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/comfort-mode-input
     blocks: [comfort-mode-input]
@@ -96,9 +102,10 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-10_R-11, O-10_R-49, O-10_R-58, O-43_R-118, O-43_R-119, O-43_R-120, O-76_R-198, O-76_R-199,
-            O-76_R-200, O-109_R-278, O-109_R-279, O-109_R-280, O-142_R-358, O-142_R-359, O-142_R-360,
-            O-175_R-438, O-175_R-439, O-175_R-440]
+      object: [O-10_R-11, O-10_R-49, O-10_R-58, {first: O-43_R-118, count: 3, stride: [0, 1]}, {first:
+              O-76_R-198, count: 3, stride: [0, 1]}, {first: O-109_R-278, count: 3, stride: [0, 1]}, {first:
+              O-142_R-358, count: 3, stride: [0, 1]}, {first: O-175_R-438, count: 3, stride: [0, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/night-mode-input
     blocks: [night-mode-input]
@@ -106,9 +113,10 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-11_R-12, O-11_R-50, O-11_R-59, O-44_R-121, O-44_R-122, O-44_R-123, O-77_R-201, O-77_R-202,
-            O-77_R-203, O-110_R-281, O-110_R-282, O-110_R-283, O-143_R-361, O-143_R-362, O-143_R-363,
-            O-176_R-441, O-176_R-442, O-176_R-443]
+      object: [O-11_R-12, O-11_R-50, O-11_R-59, {first: O-44_R-121, count: 3, stride: [0, 1]}, {first:
+              O-77_R-201, count: 3, stride: [0, 1]}, {first: O-110_R-281, count: 3, stride: [0, 1]}, {first:
+              O-143_R-361, count: 3, stride: [0, 1]}, {first: O-176_R-441, count: 3, stride: [0, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/frost-protection-mode-input
     blocks: [frost-protection-mode-input]
@@ -116,7 +124,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-12_R-13, O-45_R-124, O-78_R-204, O-111_R-284, O-144_R-364, O-177_R-444]
+      object: [O-12_R-13, {first: O-45_R-124, count: 5, stride: [33, 80]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/heat-protection-mode-input
     blocks: [heat-protection-mode-input]
@@ -124,7 +133,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-12_R-51, O-45_R-125, O-78_R-205, O-111_R-285, O-144_R-365, O-177_R-445]
+      object: [O-12_R-51, {first: O-45_R-125, count: 5, stride: [33, 80]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/frost-heat-protection-mode-input
     blocks: [frost-heat-protection-mode-input]
@@ -132,7 +142,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-12_R-60, O-45_R-126, O-78_R-206, O-111_R-286, O-144_R-366, O-177_R-446]
+      object: [O-12_R-60, {first: O-45_R-126, count: 5, stride: [33, 80]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -144,3 +155,4 @@ includes:
             O-79_R-216, O-79_R-217, O-80_R-220, O-80_R-221, O-112_R-296, O-112_R-297, O-113_R-300,
             O-113_R-301, O-145_R-376, O-145_R-377, O-146_R-380, O-146_R-381, O-178_R-456, O-178_R-457,
             O-179_R-460, O-179_R-461]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

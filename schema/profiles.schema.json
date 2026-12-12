@@ -345,6 +345,58 @@
       "title": "Profile",
       "type": "object"
     },
+    "ProfileAdjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "profiles": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Profiles",
+          "type": "array"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
+        },
+        "prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "omit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "profiles"
+      ],
+      "title": "ProfileAdjustment",
+      "type": "object"
+    },
     "ProfileSetting": {
       "additionalProperties": false,
       "oneOf": [
@@ -616,6 +668,13 @@
       },
       "title": "Presets",
       "type": "object"
+    },
+    "adjustments": {
+      "items": {
+        "$ref": "#/$defs/ProfileAdjustment"
+      },
+      "title": "Adjustments",
+      "type": "array"
     },
     "profiles": {
       "items": {

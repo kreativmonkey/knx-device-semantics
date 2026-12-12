@@ -526,7 +526,10 @@ def test_native_slot_series_can_list_an_irregular_ref(tmp_path: Path, module_xml
   ]
   warnings = [f for f in validate_repo(repo, tmp_path, full=True) if f.rule == "R23"]
   assert len(warnings) == 1
-  assert warnings[0].message == "1 explicit instance selectors remain"
+  assert warnings[0].yaml_path == "includes[0].instance_bindings"
+  assert "irregular_bindings" in warnings[0].message
+  entry.application.includes[0].irregular_bindings = "The native slot order varies by instance."
+  assert not any(f.rule == "R23" for f in validate_repo(repo, tmp_path, full=True))
 
 
 def test_invalid_series_ref_fails_validation(tmp_path: Path, application_xml: Path) -> None:
