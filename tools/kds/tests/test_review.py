@@ -47,6 +47,26 @@ def test_profile_uses_settled_assignment_value(ref: str, valid: bool) -> None:
   assert (not any(f.rule == "R08" for f in findings)) is valid
 
 
+def test_assignment_can_copy_before_its_source_settles() -> None:
+  from kds.activation import Assignment
+  from kds.fingerprint import FingerprintActivation
+  from kds.validate.rules_profiles import _settled_settings  # pyright: ignore[reportPrivateUsage]
+
+  fp = application_fingerprint(read_application(FIXTURES / "assignment.xml"))
+  assert fp.activation is not None
+  assignments = (
+    Assignment("P-2_R-2", ("in", "P-1_R-1", (0,)), source="P-1_R-1"),
+    Assignment("P-1_R-1", True, value=1),
+  )
+  activation = FingerprintActivation.from_facts(
+    {ref: fp.activation.for_ref(ref) for ref in fp.activation.refs}, assignments
+  )
+  fp = fp.model_copy(update={"activation": activation})
+  effective, _, unsettled, _ = _settled_settings(fp, {"P-1": 0, "P-2": 1}, {}, {"P-2"})
+  assert effective == {"P-1": 1}
+  assert unsettled == {"P-2"}
+
+
 def test_channel_membership_rejects_swapped_refs(tmp_path: Path) -> None:
   app = read_application(FIXTURES / "binding.xml")
   directory = scaffold(app, tmp_path, "example")

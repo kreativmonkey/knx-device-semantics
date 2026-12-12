@@ -222,8 +222,9 @@ def activation_proven(
 
   evaluated: dict[int, bool | None] = {}
   if settings:
+    quick_check = when if condition is False else condition
     pending: list[tuple[Activation, Iterator[Activation] | None, Activation | None, bool]] = [
-      (condition, None, None, False)
+      (quick_check, None, None, False)
     ]
     while pending:
       term, children, child, unknown = pending.pop()
@@ -264,8 +265,12 @@ def activation_proven(
             case ("below", _, upper):
               result = value < upper
       evaluated[identity] = result
-    if (definite := evaluated[id(condition)]) is not None and (definite or when is True):
-      return definite
+    definite = evaluated[id(quick_check)]
+    if definite is not None:
+      if condition is False:
+        return not definite
+      if definite or when is True:
+        return definite
 
   def possible(initial: Activation) -> bool:
     pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
@@ -402,7 +407,7 @@ def _settled_settings(
         item
         for item in assignments
         if not activation_proven(
-          negate(item.guard), fp, values=broad_values, prerequisites=broad_required
+          False, fp, values=broad_values, prerequisites=broad_required, when=item.guard
         )
       ]
     )
@@ -422,7 +427,13 @@ def _settled_settings(
         continue
       value = next(iter(candidates))
       assert value is not None
-      if values.get(key) == value or any(
+      # A conditional copy can fire before its source settles and leave its
+      # transient value behind. An identical initial target value is only
+      # sufficient when every possible write is invariant during settlement.
+      invariant = all(
+        item.source is None or native(item.source) not in applicable for item in governing
+      )
+      if (invariant and values.get(key) == value) or any(
         activation_proven(item.guard, fp, values=effective, prerequisites=required)
         for item in governing
       ):
