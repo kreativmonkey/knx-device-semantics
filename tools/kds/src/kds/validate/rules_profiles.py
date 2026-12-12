@@ -205,6 +205,7 @@ def block_activation(block: Block, fp: Fingerprint) -> Activation | None:
 
 
 type _Constraints = tuple[list[ParameterFingerprint], list[Condition], int | None]
+type _Test = tuple[Activation, bool]
 
 
 def activation_proven(
@@ -217,14 +218,49 @@ def activation_proven(
   settings = values or {}
   required = prerequisites or {}
 
+  if settings:
+    evaluated: dict[int, bool | None] = {}
+    pending = [(condition, False)]
+    while pending:
+      term, children_processed = pending.pop()
+      identity = id(term)
+      if identity in evaluated:
+        continue
+      if isinstance(term, bool):
+        result = term
+      elif len(term) == 2:
+        if not children_processed:
+          pending.append((term, True))
+          pending.extend((child, False) for child in reversed(term[1]))
+          continue
+        answers = {evaluated[id(child)] for child in term[1]}
+        neutral = term[0] == "all"
+        result = (not neutral) if (not neutral) in answers else None if None in answers else neutral
+      else:
+        record = fp.param_by_id.get(term[1])
+        value = settings.get(record.parameter) if record is not None else None
+        if value is None:
+          result = None
+        else:
+          match term:
+            case ("in", _, operands):
+              result = value in operands
+            case ("not_in", _, operands):
+              result = value not in operands
+            case ("at_least", _, lower):
+              result = value >= lower
+            case ("below", _, upper):
+              result = value < upper
+      evaluated[identity] = result
+    if (definite := evaluated[id(condition)]) is not None:
+      return definite
+
   def possible(initial: Activation) -> bool:
-    pending: list[
-      tuple[
-        Iterator[tuple[Activation, bool]],
-        tuple[tuple[Activation, bool], ...],
-        dict[str, _Constraints],
-      ]
-    ] = [(iter(((initial, False),)), (), {})]
+    pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
+      (iter(((initial, False),)), (), {})
+    ]
+    remaining: tuple[_Test, ...]
+    remaining_steps = 8_000
     while pending:
       alternatives, suffix, constraints = pending[-1]
       choice = next(alternatives, None)
@@ -233,21 +269,25 @@ def activation_proven(
         continue
       remaining = (choice, *suffix)
       while remaining:
+        remaining_steps -= 1
+        if not remaining_steps:
+          # Reaching the search limit supplies no proof of equivalence or activation.
+          return True
         (current, desired), remaining = remaining[0], remaining[1:]
         if isinstance(current, bool):
           if current is not desired:
             break
           continue
         if len(current) == 2:
-          tests = tuple((term, desired) for term in current[1])
+          tests: tuple[_Test, ...] = tuple((term, desired) for term in current[1])
           if (current[0] == "all") is desired:
             remaining = tests + remaining
             continue
           # Apply the remaining conjunctive constraints before branching on
           # visibility alternatives. Preset writes and authored guards can
           # eliminate whole paths without visiting each alternative.
-          direct = []
-          branches = []
+          direct: list[_Test] = []
+          branches: list[_Test] = []
           for term, expected in remaining:
             if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
               branches.append((term, expected))
@@ -473,29 +513,33 @@ def profile_settings(
   for block, visibility, authored, selectors in checks:
     assigned = bool(selectors & affected)
     visible = visibility if derived or assigned else None
-    active = visible is None or activation_proven(
+    visible_now = visible is None or activation_proven(
       visible, fp, values=values, prerequisites=prerequisite_groups
     )
-    if block.when is not None:
-      active &= (
-        activation_proven(authored, fp, values=values, prerequisites=prerequisite_groups)
-        if derived
-        else _satisfied(block.when, values, prerequisite_groups, fp)
-      )
-    if not active:
+    meaning_holds = block.when is None or (
+      activation_proven(authored, fp, values=values, prerequisites=prerequisite_groups)
+      if derived
+      else _satisfied(block.when, values, prerequisite_groups, fp)
+    )
+    if not (visible_now and meaning_holds):
+      unproved_visibility = derived and not visible_now and meaning_holds
       withheld = (
-        (application, fp.version, profile.id) if assigned and application is not None else None
+        (application, fp.version, profile.id)
+        if application is not None and (assigned or unproved_visibility)
+        else None
       )
       uncertain = selectors & unsettled
       detail = (
         f"; ETS assignments leave {', '.join(sorted(uncertain))} unsettled" if uncertain else ""
       )
+      if withheld:
+        reason = "assignment" if assigned else "visibility"
+        detail += f". ETS {reason} withheld preset {profile.id} in {application}"
       yield Finding(
         "R08",
         "warning" if withheld else "error",
         file,
         f"{path}.provides",
-        f"Settings and prerequisites do not activate {block.id} in version {fp.version}{detail}"
-        + (f". ETS assignment withheld preset {profile.id} in {application}" if withheld else ""),
+        f"Settings and prerequisites do not activate {block.id} in version {fp.version}{detail}",
         withheld,
       )
