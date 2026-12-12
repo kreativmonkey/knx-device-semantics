@@ -1,0 +1,401 @@
+{
+  "$defs": {
+    "Block": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "function_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Function Types",
+          "type": "array"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "datapoints": {
+          "items": {
+            "$ref": "#/$defs/Datapoint"
+          },
+          "title": "Datapoints",
+          "type": "array"
+        },
+        "parameters": {
+          "items": {
+            "$ref": "#/$defs/ParamMapping"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "id",
+        "block",
+        "datapoints"
+      ],
+      "title": "Block",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "array"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "not_in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "integer"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "at_least"
+          ]
+        }
+      ],
+      "properties": {
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "not_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not In"
+        },
+        "at_least": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Least"
+        }
+      },
+      "required": [
+        "param"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Datapoint": {
+      "additionalProperties": false,
+      "properties": {
+        "com_object": {
+          "title": "Com Object",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Name"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "required": [
+        "com_object",
+        "role"
+      ],
+      "title": "Datapoint",
+      "type": "object"
+    },
+    "ParamMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "property": {
+          "title": "Property",
+          "type": "string"
+        },
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "map": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map"
+        }
+      },
+      "required": [
+        "property",
+        "param"
+      ],
+      "title": "ParamMapping",
+      "type": "object"
+    },
+    "Verification": {
+      "enum": [
+        "device",
+        "documentation",
+        "inferred"
+      ],
+      "type": "string"
+    },
+    "When": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "all": {
+              "type": "array"
+            },
+            "any": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "all"
+          ]
+        },
+        {
+          "properties": {
+            "all": {
+              "type": "null"
+            },
+            "any": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "any"
+          ]
+        }
+      ],
+      "properties": {
+        "all": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All"
+        },
+        "any": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Any"
+        }
+      },
+      "title": "When",
+      "type": "object"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source"
+    },
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/Block"
+      },
+      "title": "Blocks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "verification",
+    "blocks"
+  ],
+  "title": "SemanticsFile",
+  "type": "object"
+}

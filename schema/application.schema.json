@@ -1,0 +1,587 @@
+{
+  "$defs": {
+    "BuildCompatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint_sha256": {
+          "$ref": "#/$defs/_Sha256"
+        },
+        "activation_sha256": {
+          "$ref": "#/$defs/_Sha256"
+        }
+      },
+      "required": [
+        "fingerprint_sha256",
+        "activation_sha256"
+      ],
+      "title": "BuildCompatibility",
+      "type": "object"
+    },
+    "BuildHash": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "array"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "null"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "not_in"
+          ]
+        },
+        {
+          "properties": {
+            "at_least": {
+              "type": "integer"
+            },
+            "in": {
+              "type": "null"
+            },
+            "not_in": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "at_least"
+          ]
+        }
+      ],
+      "properties": {
+        "param": {
+          "title": "Param",
+          "type": "string"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "not_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not In"
+        },
+        "at_least": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Least"
+        }
+      },
+      "required": [
+        "param"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "FeatureStatus": {
+      "anyOf": [
+        {
+          "enum": [
+            "covered",
+            "not_present"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/OpenFeature"
+        }
+      ]
+    },
+    "ModuleInclude": {
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "$ref": "#/$defs/_ModuleId"
+        },
+        "alias": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_ModuleId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "instances": {
+          "$ref": "#/$defs/_InstanceRange"
+        },
+        "addressing": {
+          "enum": [
+            "name_template",
+            "offset",
+            "module_def"
+          ],
+          "title": "Addressing",
+          "type": "string"
+        },
+        "module_def": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module Def"
+        },
+        "ko_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ko Offset"
+        },
+        "param_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Param Offset"
+        },
+        "stride": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stride"
+        },
+        "parameter_bindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Parameter Bindings",
+          "type": "object"
+        },
+        "instance_bindings": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SelectorBinding"
+          },
+          "title": "Instance Bindings",
+          "type": "object"
+        },
+        "local_parameter_bindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Local Parameter Bindings",
+          "type": "object"
+        },
+        "activation_conditions": {
+          "description": "Application parameter conditions for every block and profile in this include.",
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Activation Conditions",
+          "type": "array"
+        },
+        "profile_prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Profile Prerequisites",
+          "type": "array"
+        },
+        "instance_count_param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Count Param"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
+        },
+        "blocks": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocks"
+        }
+      },
+      "required": [
+        "module",
+        "instances",
+        "addressing"
+      ],
+      "title": "ModuleInclude",
+      "type": "object"
+    },
+    "ModuleSlots": {
+      "additionalProperties": false,
+      "properties": {
+        "slots": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SelectorSeries"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/SelectorSeries"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Slots"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "slots",
+        "refs"
+      ],
+      "title": "ModuleSlots",
+      "type": "object"
+    },
+    "OpenFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "minLength": 1,
+          "title": "Open",
+          "type": "string"
+        }
+      },
+      "required": [
+        "open"
+      ],
+      "title": "OpenFeature",
+      "type": "object"
+    },
+    "SelectorBinding": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SelectorPart"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/SelectorPart"
+          },
+          "type": "array"
+        }
+      ]
+    },
+    "SelectorPart": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/SelectorSeries"
+        },
+        {
+          "$ref": "#/$defs/ModuleSlots"
+        }
+      ]
+    },
+    "SelectorSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "title": "First",
+          "type": "string"
+        },
+        "count": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "stride": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Stride",
+          "type": "array"
+        },
+        "repeat": {
+          "default": 1,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Repeat",
+          "type": "integer"
+        },
+        "skip": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Skip",
+          "type": "array"
+        }
+      },
+      "required": [
+        "first",
+        "count",
+        "stride"
+      ],
+      "title": "SelectorSeries",
+      "type": "object"
+    },
+    "Verification": {
+      "enum": [
+        "device",
+        "documentation",
+        "inferred"
+      ],
+      "type": "string"
+    },
+    "_ApplicationNumber": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "_InstanceRange": {
+      "pattern": "^[1-9][0-9]*\\.\\.[1-9][0-9]*$",
+      "type": "string"
+    },
+    "_Manufacturer": {
+      "pattern": "^M-[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "_ModuleId": {
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "type": "string"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "_Variant": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "type": "string"
+    },
+    "_Version": {
+      "pattern": "^[0-9A-F]{2}$",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "manufacturer": {
+      "$ref": "#/$defs/_Manufacturer"
+    },
+    "application_number": {
+      "$ref": "#/$defs/_ApplicationNumber"
+    },
+    "name": {
+      "$ref": "#/$defs/_Name"
+    },
+    "variant": {
+      "$ref": "#/$defs/_Variant"
+    },
+    "versions": {
+      "items": {
+        "$ref": "#/$defs/_Version"
+      },
+      "minItems": 1,
+      "title": "Versions",
+      "type": "array"
+    },
+    "compatible_build_hashes": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/BuildCompatibility"
+        },
+        "propertyNames": {
+          "$ref": "#/$defs/BuildHash"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Compatible Build Hashes",
+      "type": "object"
+    },
+    "includes": {
+      "items": {
+        "$ref": "#/$defs/ModuleInclude"
+      },
+      "title": "Includes",
+      "type": "array"
+    },
+    "derived_activation": {
+      "default": false,
+      "title": "Derived Activation",
+      "type": "boolean"
+    },
+    "family": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Family"
+    },
+    "coverage": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/FeatureStatus"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Coverage",
+      "type": "object"
+    }
+  },
+  "required": [
+    "manufacturer",
+    "application_number",
+    "name",
+    "variant",
+    "versions"
+  ],
+  "title": "ApplicationFile",
+  "type": "object"
+}
