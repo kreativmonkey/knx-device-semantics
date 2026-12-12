@@ -27,7 +27,7 @@ def activation_parameters(
   condition: Activation, *, seen_nodes: set[int] | None = None
 ) -> Iterable[str]:
   pending = [condition]
-  seen = set() if seen_nodes is None else seen_nodes
+  seen: set[int] = set() if seen_nodes is None else seen_nodes
   while pending:
     term = pending.pop()
     identity = id(term)

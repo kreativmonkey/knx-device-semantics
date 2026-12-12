@@ -1,5 +1,6 @@
 from collections import defaultdict
 from collections.abc import Iterator
+from itertools import repeat
 from math import ceil, floor
 from pathlib import Path
 
@@ -218,8 +219,8 @@ def activation_proven(
   settings = values or {}
   required = prerequisites or {}
 
+  evaluated: dict[int, bool | None] = {}
   if settings:
-    evaluated: dict[int, bool | None] = {}
     pending: list[tuple[Activation, Iterator[Activation] | None, Activation | None, bool]] = [
       (condition, None, None, False)
     ]
@@ -284,14 +285,18 @@ def activation_proven(
           # Reaching the search limit supplies no proof of equivalence or activation.
           return True
         (current, desired), remaining = remaining[0], remaining[1:]
+        known = evaluated.get(id(current))
+        if known is not None:
+          if known is not desired:
+            break
+          continue
         if isinstance(current, bool):
           if current is not desired:
             break
           continue
         if len(current) == 2:
-          tests: tuple[_Test, ...] = tuple((term, desired) for term in current[1])
           if (current[0] == "all") is desired:
-            remaining = tests + remaining
+            remaining = tuple((term, desired) for term in current[1]) + remaining
             continue
           # Apply the remaining conjunctive constraints before branching on
           # visibility alternatives. Preset writes and authored guards can
@@ -306,7 +311,8 @@ def activation_proven(
           if direct:
             remaining = (*direct, (current, desired), *branches)
             continue
-          pending.append((iter(tests), remaining, constraints))
+          alternatives = zip(current[1], repeat(desired))
+          pending.append((alternatives, remaining, constraints))
           break
         if not desired:
           current = negate(current)
@@ -500,6 +506,11 @@ def profile_settings(
         f"Prerequisites have no possible value for {native} in version {fp.version}",
       )
       return
+
+  for native, clauses in prerequisite_groups.items():
+    exact = [clause.in_[0] for clause in clauses if clause.in_ is not None and len(clause.in_) == 1]
+    if exact:
+      values.setdefault(native, exact[0])
 
   checks: list[tuple[Block, Activation | None, Activation, set[str]]] = []
   for block in provided:
