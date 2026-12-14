@@ -176,9 +176,11 @@ before checking settings or scope.
 An application profile file can use `adjustments` for reviewed firmware differences.
 Each adjustment names expanded `profiles`, with optional `versions`. Add
 `prerequisites` for a reachable configuration that depends on the device's current
-settings. Use an `omit` reason when the named configuration cannot expose its
-objects. The application expands the adjustment before validating or exporting the
-preset.
+settings. Use `set` for additional native parameter writes owned by the preset,
+such as the operation mode of a rocker it configures. A preset can write a value
+that becomes available as its other writes activate the channel. Use an `omit`
+reason when the named configuration cannot expose its objects. The application
+expands the adjustment before validating or exporting the preset.
 
 Module includes select native ModuleDefs and slots and bind local ETS refs. Flat
 layouts use regular numeric series with the format-2 fingerprint's stride arithmetic.

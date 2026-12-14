@@ -403,12 +403,13 @@ class ProfileAdjustment(_SourceModel):
   profiles: Annotated[list[str], Field(min_length=1)]
   versions: list[_Version] | None = Field(default=None, min_length=1)
   prerequisites: list[Condition] = Field(default_factory=list[Condition])
+  set: dict[str, int] = Field(default_factory=dict[str, int])
   omit: _Text | None = None
 
   @model_validator(mode="after")
   def check_action(self) -> Self:
-    if bool(self.prerequisites) == (self.omit is not None):
-      raise ValueError("An adjustment needs prerequisites or an omission reason")
+    if bool(self.prerequisites or self.set) == (self.omit is not None):
+      raise ValueError("An adjustment needs settings, prerequisites, or an omission reason")
     return self
 
 

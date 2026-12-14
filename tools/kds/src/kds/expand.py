@@ -8,7 +8,16 @@ from pydantic import HttpUrl
 
 from kds.appdata import module_element_id
 from kds.fingerprint import ComObjectFingerprint, Fingerprint, ParameterFingerprint
-from kds.model import Block, Condition, Datapoint, ModuleInclude, Profile, Verification, When
+from kds.model import (
+  Block,
+  Condition,
+  Datapoint,
+  ModuleInclude,
+  Profile,
+  ProfileSetting,
+  Verification,
+  When,
+)
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo
 
 type ExpandedBlock = Block
@@ -430,7 +439,13 @@ def expand_entry(
         else:
           profile = result.profiles[position]
           result.profiles[position] = profile.model_copy(
-            update={"prerequisites": profile.prerequisites + adjustment.prerequisites}
+            update={
+              "prerequisites": profile.prerequisites + adjustment.prerequisites,
+              "set": profile.set
+              + [
+                ProfileSetting(param=param, value=value) for param, value in adjustment.set.items()
+              ],
+            }
           )
     for position in sorted(omitted, reverse=True):
       del result.profiles[position]
