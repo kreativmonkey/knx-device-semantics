@@ -6,6 +6,15 @@ versions:
   - "32"
 includes:
   - module: mdt/binary-input
+    alias: mdt/forced-operation
+    blocks: [forced-switch-sender]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object-1: [MD-1_M-1_MI-1_O-5-0_R-72, MD-1_M-4_MI-1_O-5-0_R-72, MD-1_M-9_MI-1_O-5-0_R-72]
+      channel: CH-4
+    irregular_bindings: The native key slots use several numbering sequences.
+  - module: mdt/binary-input
     alias: mdt/switch-key-4-preset-1
     blocks: [switch-key-4-preset]
     instances: "1..6"
@@ -413,4 +422,4 @@ coverage:
     metering: covered
     status-led: covered
     lock: covered
-    forced-operation: not_present
+    forced-operation: covered

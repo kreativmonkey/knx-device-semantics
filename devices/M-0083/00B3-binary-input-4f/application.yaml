@@ -6,6 +6,14 @@ versions:
   - "32"
 includes:
   - module: mdt/binary-input
+    alias: mdt/forced-operation
+    blocks: [forced-switch-sender]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: {first: MD-1_M-1_MI-1_O-5-0_R-72, count: 2, stride: [0, 3, 0, 0, 0, 0]}
+      channel: CH-4
+  - module: mdt/binary-input
     alias: mdt/switch-key-4-preset-1
     blocks: [switch-key-4-preset]
     instances: "1..4"
@@ -358,4 +366,4 @@ coverage:
     metering: covered
     status-led: not_present
     lock: covered
-    forced-operation: not_present
+    forced-operation: covered

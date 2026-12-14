@@ -6,6 +6,14 @@ versions:
   - "16"
 includes:
   - module: mdt/binary-input
+    alias: mdt/status-led
+    blocks: [status-indicator]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: {first: O-22_R-1, count: 2, stride: [1, 1]}
+      channel: CH-0
+  - module: mdt/binary-input
     alias: mdt/switch-output
     blocks: [switch-output]
     instances: "1..2"
@@ -133,6 +141,6 @@ coverage:
     value-key: covered
     pulse-counter: covered
     metering: not_present
-    status-led: not_present
+    status-led: covered
     lock: covered
     forced-operation: covered

@@ -7,6 +7,14 @@ versions:
   - "21"
 includes:
   - module: mdt/wired-push-button
+    alias: mdt/forced-operation
+    blocks: [forced-switch-sender]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: {first: MD-1_M-1_MI-1_O-2-0_R-44, count: 2, stride: [0, 1, 0, 0, 0, 0]}
+      channel: CH-4
+  - module: mdt/wired-push-button
     alias: mdt/switch-key-3-preset-1
     blocks: [switch-key-3-preset]
     instances: "1..4"
@@ -672,7 +680,7 @@ coverage:
     brightness: not_present
     lock: covered
     raw-key: covered
-    forced-operation: not_present
+    forced-operation: covered
   "21":
     switch-key: covered
     dim-key: covered
@@ -689,4 +697,4 @@ coverage:
     brightness: not_present
     lock: covered
     raw-key: covered
-    forced-operation: not_present
+    forced-operation: covered

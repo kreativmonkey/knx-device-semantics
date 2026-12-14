@@ -6,6 +6,15 @@ versions:
   - "16"
 includes:
   - module: mdt/binary-input
+    alias: mdt/status-led
+    blocks: [status-indicator]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-42_R-1, O-43_R-2, O-44_R-74, O-45_R-117, O-46_R-166, O-47_R-209]
+      channel: CH-0
+    irregular_bindings: The native key slots use several numbering sequences.
+  - module: mdt/binary-input
     alias: mdt/switch-output
     blocks: [switch-output]
     instances: "1..6"
@@ -202,6 +211,6 @@ coverage:
     value-key: covered
     pulse-counter: covered
     metering: not_present
-    status-led: not_present
+    status-led: covered
     lock: covered
     forced-operation: covered

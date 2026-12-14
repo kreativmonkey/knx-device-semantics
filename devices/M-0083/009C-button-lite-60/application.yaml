@@ -5,6 +5,13 @@ variant: button-lite-60
 versions: ["14"]
 includes:
   - module: mdt/wired-push-button
+    alias: mdt/forced-operation-application
+    blocks: [forced-switch-sender-application]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-0_R-106
+  - module: mdt/wired-push-button
     alias: mdt/scene-sender
     blocks: [scene-sender]
     instances: "1..8"
@@ -789,4 +796,4 @@ coverage:
     brightness: covered
     lock: covered
     raw-key: covered
-    forced-operation: not_present
+    forced-operation: covered

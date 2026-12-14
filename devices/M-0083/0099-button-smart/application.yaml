@@ -5,6 +5,13 @@ variant: button-smart
 versions: ["12"]
 includes:
   - module: mdt/wired-push-button
+    alias: mdt/forced-operation-application
+    blocks: [forced-switch-sender-application]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: {first: MD-1_M-1_MI-1_O-2-0_R-44, count: 2, stride: [0, 1, 0, 0, 0, 0]}
+  - module: mdt/wired-push-button
     alias: mdt/scene-sender
     blocks: [scene-sender]
     instances: "1..8"
@@ -850,4 +857,4 @@ coverage:
     brightness: covered
     lock: covered
     raw-key: covered
-    forced-operation: not_present
+    forced-operation: covered
