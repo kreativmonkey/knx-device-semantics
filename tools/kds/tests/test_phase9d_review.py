@@ -49,6 +49,31 @@ def test_rf_priority_modes_activate_one_block(
 
 
 @pytest.mark.parametrize(
+  ("variant", "version", "ref", "direction", "flags"),
+  [
+    ("0070-visualization-object-server", "32", "MD-1_M-1_MI-1_O-2-0_R-115", "output", "CT"),
+    ("0070-visualization-object-server", "32", "MD-1_M-1_MI-1_O-2-1_R-117", "status", "CWTU"),
+    ("0070-visualization-object-server-legacy-layout", "20", "O-21_R-19693", "input", "CW"),
+  ],
+)
+def test_visualization_maps_day_night_wire_directions(
+  variant: str, version: str, ref: str, direction: str, flags: str
+) -> None:
+  directory = _MDT / variant
+  fp = load_fingerprint(directory / "fingerprints" / f"{version}.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  assert entry.application.coverage[version]["day-night"] == "covered"
+  points = [
+    point
+    for block in expand_entry(entry, version, modules).blocks
+    for point in block.datapoints
+    if point.com_object == ref and point.role == "XDR-DayNightState"
+  ]
+  assert len(points) == 1 and direction in (points[0].name or "").lower()
+  assert fp.ko_by_id[ref].flags == flags
+
+
+@pytest.mark.parametrize(
   ("variant", "version", "profile_id", "selector"),
   [
     ("0222-button-55", "20", "button-55-rocker-1-blind", "MD-1_M-1_MI-1_P-107_R-383"),

@@ -23,13 +23,20 @@ coverage:
     alarm: not_present
     presence: not_present
     brightness: not_present
-    day-night: not_present
+    day-night: covered
     lock: covered
     project-objects: {open: Generic object slots acquire their building function from the visualization
         project and group-address links.}
     weather: covered
     notification: covered
 includes:
+  - module: mdt/display-visualization
+    alias: mdt/visualization-day-night
+    blocks: [day-night-input]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      day-night-input: {first: O-21_R-19693, count: 30, stride: [1, 19]}
   - module: mdt/display-visualization
     alias: mdt/display-visualization-function-lock-channel
     blocks: [function-lock-2]
@@ -462,13 +469,6 @@ absence_evidence:
       - refs:
           - O-718_R-446
         reason: "Carries an illuminance reading for visualization in lux."
-    day-night:
-      - refs:
-          - O-116_R-1
-        reason: "Carries a switching or status value for a user-defined visualization slot."
-      - refs:
-          - {first: O-21_R-19693, count: 30, stride: [1, 19]}
-        reason: "Exchanges a day and night state with a user-configured visualization tile."
     indicator:
       ref: O-116_R-1
       reason: "Carries a switching or status value for a user-defined visualization slot."

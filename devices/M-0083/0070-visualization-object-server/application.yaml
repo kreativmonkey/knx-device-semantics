@@ -18,7 +18,7 @@ coverage:
     alarm: covered
     presence: not_present
     brightness: not_present
-    day-night: not_present
+    day-night: covered
     lock: covered
     project-objects: {open: Generic object slots acquire their building function from the visualization
         project and group-address links.}
@@ -27,13 +27,19 @@ coverage:
 includes:
   - module: mdt/display-visualization
     alias: mdt/visualization-status
-    blocks: [display-panel-7, display-panel-6]
+    blocks: [display-panel-7, display-panel-6, day-night-output, day-night-output-alternate,
+          day-night-status-a, day-night-status-b, day-night-switch-status]
     instances: "1..200"
     addressing: module_def
     module_def: MD-1
     instance_bindings:
       display-panel-7-object-1: O-2-0_R-121
       display-panel-6-object-1: O-2-1_R-112
+      day-night-output: O-2-0_R-115
+      day-night-output-alternate: O-2-0_R-137
+      day-night-status-a: O-2-0_R-123
+      day-night-status-b: O-2-1_R-117
+      day-night-switch-status: O-2-1_R-138
   - module: mdt/display-visualization
     alias: mdt/visualization
     blocks: [weather-status-display]
@@ -136,13 +142,15 @@ includes:
     irregular_bindings: Native IDs outside the series remain explicit in visualization-layout-2-blind-set-1 (P-9155_R-1201, P-13_R-1202), visualization-layout-2-colour-set-1 (P-9155_R-1201, P-13_R-1202), visualization-layout-2-dimmer-set-1 (P-9155_R-1201, P-13_R-1202) and 2 further columns.
   - module: mdt/display-visualization
     alias: mdt/visualization-layout-3
-    blocks: [thermostat-control-8]
+    blocks: [thermostat-control-8, day-night-input, day-night-input-alternate]
     instances: "1..30"
     addressing: module_def
     module_def: $slot
     instance_bindings:
       slot: {first: MD-3_M-209_MI-1, count: 30, stride: [0, 1, 0]}
       thermostat-control-8-object-1: O-2-0_R-20
+      day-night-input: O-2-0_R-8
+      day-night-input-alternate: O-2-0_R-9
   - module: mdt/display-visualization
     alias: mdt/display-visualization-notification-trigger-channel
     blocks: [email-notification]
@@ -181,19 +189,6 @@ absence_evidence:
       - refs:
           - MD-1_M-100_MI-1_O-2-0_R-155
         reason: "Displays a lux reading from a group address."
-    day-night:
-      - refs:
-          - MD-1_M-100_MI-1_O-2-0_R-1
-        reason: "Carries a switching or status value for a user-defined visualization slot."
-      - refs:
-          - {first: MD-1_M-1_MI-1_O-2-0_R-115, count: 200, stride: [0, 1, 0, 0, 0, 0]}
-          - {first: MD-1_M-1_MI-1_O-2-0_R-123, count: 200, stride: [0, 1, 0, 0, 0, 0]}
-          - {first: MD-1_M-1_MI-1_O-2-0_R-137, count: 200, stride: [0, 1, 0, 0, 0, 0]}
-          - {first: MD-1_M-1_MI-1_O-2-1_R-117, count: 200, stride: [0, 1, 0, 0, 0, 0]}
-          - {first: MD-1_M-1_MI-1_O-2-1_R-138, count: 200, stride: [0, 1, 0, 0, 0, 0]}
-          - {first: MD-3_M-209_MI-1_O-2-0_R-8, count: 30, stride: [0, 1, 0, 0, 0, 0]}
-          - {first: MD-3_M-209_MI-1_O-2-0_R-9, count: 30, stride: [0, 1, 0, 0, 0, 0]}
-        reason: "Exchanges a day and night state with a user-configured visualization tile."
     indicator:
       ref: MD-1_M-100_MI-1_O-2-0_R-1
       reason: "Carries a switching or status value for a user-defined visualization slot."
