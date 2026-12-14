@@ -198,6 +198,18 @@ def _device_findings(
           yield Finding(
             "R25", "error", file, path, f"Reachability of {block.id} is inconclusive in {version}"
           )
+        elif (
+          block.channel is None
+          and (channel := fp.common_channel(point.com_object for point in block.datapoints))
+          is not None
+        ):
+          yield Finding(
+            "R24",
+            "error",
+            file,
+            f"{path}.channel",
+            f"{block.id} requires channel {channel}, the common ETS placement in version {version}",
+          )
       if source_guards is not None and guard_checks is not None:
         origin = (file, path)
         if (source := source_guards.get(origin)) is not None:

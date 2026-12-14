@@ -220,17 +220,6 @@ def block_fingerprint(
   )
   if block.channel is not None and block.channel not in fp.channel_ids:
     yield _missing(file, f"{path}.channel", "channel", block.channel, version)
-  if (
-    block.channel is None
-    and (channel := fp.common_channel(point.com_object for point in block.datapoints)) is not None
-  ):
-    yield Finding(
-      "R24",
-      "error",
-      file,
-      f"{path}.channel",
-      f"{block.id} requires channel {channel}, the common ETS placement in version {version}",
-    )
   for i, datapoint in enumerate(block.datapoints):
     key = f"{path}.datapoints[{i}].com_object"
     function_types = None if datapoint.role.startswith("XDR-") else block.function_types or None
