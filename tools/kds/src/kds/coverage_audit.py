@@ -5,7 +5,6 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from kds.activation import negate
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint, load_fingerprint
 from kds.repo import load_repo
 from kds.validate.rules_profiles import activation_proven
@@ -64,7 +63,7 @@ def reachable_candidates(fp: Fingerprint, terms: set[str], dpts: set[str]) -> It
     raise ValueError(f"{fp.application_id} lacks derived activation")
   for ko in fp.com_objects:
     matches = terms & _words(ko.name or "") or dpts & set((ko.dpt or "").split())
-    if matches and not activation_proven(negate(fp.activation.for_ref(ko.id)), fp):
+    if matches and not activation_proven(False, fp, when=fp.activation.for_ref(ko.id)):
       yield ko.id
 
 
@@ -78,26 +77,31 @@ def main() -> None:
   repo = load_repo(root)
   if errors := [str(finding) for finding in repo.findings if finding.severity == "error"]:
     raise SystemExit("\n".join(errors))
+  applications = [(entry.dir, entry.application) for entry in repo.applications.values()]
+  families, vocab = repo.families.families, repo.vocab
+  # Audit only one full snapshot at a time. The published fingerprints are unused here.
+  del repo
   checked = reviewed = suspicious = missing = stale = 0
-  for entry in repo.applications.values():
-    family = entry.application.family
+  for directory, application in applications:
+    family = application.family
     if family is None:
       continue
-    for version, features in entry.application.coverage.items():
+    for version, features in application.coverage.items():
       absent = sorted(feature for feature, status in features.items() if status == "not_present")
       if not absent:
         continue
-      relative = entry.dir.relative_to(root)
+      relative = directory.relative_to(root)
       path = full_root / relative / "fingerprints" / f"{version}{FINGERPRINT_SUFFIX}"
-      if not path.is_file() or (fp := load_fingerprint(path)).scope != "full":
+      fp = load_fingerprint(path) if path.is_file() else None
+      if fp is None or fp.scope != "full":
         print(f"Missing full fingerprint for {relative}:{version} ({len(absent)} claims)")
         missing += len(absent)
         continue
       for feature in absent:
         checked += 1
-        terms, dpts = target(feature, repo.families.families[family].features[feature], repo.vocab)
+        terms, dpts = target(feature, families[family].features[feature], vocab)
         ref = next(iter(reachable_candidates(fp, terms, dpts)), None)
-        evidence = entry.application.absence_evidence.get(version, {}).get(feature)
+        evidence = application.absence_evidence.get(version, {}).get(feature)
         if evidence is not None and evidence.ref == ref:
           reviewed += 1
         elif ref is not None:
@@ -106,6 +110,7 @@ def main() -> None:
         elif evidence is not None:
           stale += 1
           print(f"{relative}:{version} {family}/{feature} has stale evidence for {evidence.ref}")
+      del fp
   print(
     f"{checked} absence claims checked, {reviewed} with reviewed evidence, "
     f"{suspicious} with unreviewed candidates, {missing} missing, {stale} stale"
