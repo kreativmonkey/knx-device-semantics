@@ -21,7 +21,7 @@ coverage:
     binary-input: not_present
     contact: not_present
     valve: covered
-    room-control: not_present
+    room-control: covered
     diagnostics: covered
 includes:
   - module: mdt/universal-room-actuator
@@ -246,5 +246,20 @@ absence_evidence:
       ref: MD-1_M-10_MI-1_O-2-36_R-10
       reason: "Reports blind travel direction."
     contact:
-      ref: MD-1_M-10_MI-1_O-2-36_R-10
-      reason: "Reports blind travel direction."
+      - refs:
+          - MD-1_M-10_MI-1_O-2-54_R-30
+          - MD-1_M-10_MI-1_O-2-54_R-31
+          - MD-1_M-10_MI-1_O-2-55_R-32
+          - MD-1_M-11_MI-1_O-2-54_R-30
+          - MD-1_M-11_MI-1_O-2-54_R-31
+          - MD-1_M-11_MI-1_O-2-55_R-32
+          - MD-2_M-9_MI-1_O-2-54_R-31
+          - MD-2_M-9_MI-1_O-2-54_R-32
+          - MD-2_M-9_MI-1_O-2-55_R-33
+          - MD-2_M-12_MI-1_O-2-54_R-31
+          - MD-2_M-12_MI-1_O-2-54_R-32
+          - MD-2_M-12_MI-1_O-2-55_R-33
+        reason: "Receives external window contact state for channel or blind protection."
+      - refs:
+          - MD-1_M-10_MI-1_O-2-36_R-10
+        reason: "Reports blind travel direction."

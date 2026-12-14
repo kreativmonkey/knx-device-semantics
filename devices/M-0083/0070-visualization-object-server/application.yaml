@@ -14,8 +14,8 @@ coverage:
     scenes: covered
     room-climate: covered
     indicator: not_present
-    text: not_present
-    alarm: not_present
+    text: covered
+    alarm: covered
     presence: not_present
     brightness: not_present
     day-night: not_present
@@ -25,6 +25,15 @@ coverage:
     weather: covered
     notification: covered
 includes:
+  - module: mdt/display-visualization
+    alias: mdt/visualization-status
+    blocks: [display-panel-7, display-panel-6]
+    instances: "1..200"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      display-panel-7-object-1: O-2-0_R-121
+      display-panel-6-object-1: O-2-1_R-112
   - module: mdt/display-visualization
     alias: mdt/visualization
     blocks: [weather-status-display]
@@ -161,21 +170,33 @@ includes:
 
 absence_evidence:
   "32":
-    alarm:
-      ref: MD-1_M-100_MI-1_O-2-0_R-1
-      reason: "Carries a switching or status value for a user-defined visualization slot."
     brightness:
-      ref: MD-1_M-100_MI-1_O-2-0_R-155
-      reason: "Displays a lux reading from a group address."
+      - refs:
+          - {first: MD-1_M-1_MI-1_O-2-0_R-155, count: 200, stride: [0, 1, 0, 0, 0, 0], skip: [99]}
+          - {first: MD-1_M-1_MI-1_O-2-0_R-174, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-1_M-1_MI-1_O-2-0_R-177, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-1_M-1_MI-1_O-2-1_R-178, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - O-1318_R-7
+        reason: "Carries an illuminance reading for visualization in lux."
+      - refs:
+          - MD-1_M-100_MI-1_O-2-0_R-155
+        reason: "Displays a lux reading from a group address."
     day-night:
-      ref: MD-1_M-100_MI-1_O-2-0_R-1
-      reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - MD-1_M-100_MI-1_O-2-0_R-1
+        reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - {first: MD-1_M-1_MI-1_O-2-0_R-115, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-1_M-1_MI-1_O-2-0_R-123, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-1_M-1_MI-1_O-2-0_R-137, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-1_M-1_MI-1_O-2-1_R-117, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-1_M-1_MI-1_O-2-1_R-138, count: 200, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-3_M-209_MI-1_O-2-0_R-8, count: 30, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-3_M-209_MI-1_O-2-0_R-9, count: 30, stride: [0, 1, 0, 0, 0, 0]}
+        reason: "Exchanges a day and night state with a user-configured visualization tile."
     indicator:
       ref: MD-1_M-100_MI-1_O-2-0_R-1
       reason: "Carries a switching or status value for a user-defined visualization slot."
     presence:
       ref: MD-1_M-100_MI-1_O-2-0_R-1
       reason: "Carries a switching or status value for a user-defined visualization slot."
-    text:
-      ref: MD-1_M-100_MI-1_O-2-0_R-111
-      reason: "Carries text for a user-defined visualization slot on the object server."

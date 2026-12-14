@@ -1,0 +1,148 @@
+from pathlib import Path
+
+import pytest
+from ruamel.yaml import YAML
+
+from kds.expand import expand_entry
+from kds.fingerprint import load_fingerprint
+from kds.model import AbsenceEvidence, ApplicationFile, SelectorSeries
+from kds.repo import load_contribution
+from kds.validate.rules_profiles import profile_settings
+
+_ROOT = Path(__file__).parents[3]
+_MDT = _ROOT / "devices/M-0083"
+
+
+@pytest.mark.parametrize(
+  ("variant", "version", "profile_id", "selector"),
+  [
+    ("0222-button-55", "20", "button-55-rocker-1-blind", "MD-1_M-1_MI-1_P-107_R-383"),
+    (
+      "018B-glass-button-ii-smart",
+      "30",
+      "glass-button-smart-layout-12-4-blind",
+      "MD-2_M-16_MI-1_P-126_R-451",
+    ),
+  ],
+)
+def test_new_blind_profile_owns_the_initial_operation_selector(
+  variant: str, version: str, profile_id: str, selector: str
+) -> None:
+  directory = _MDT / variant
+  fp = load_fingerprint(directory / "fingerprints" / f"{version}.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  expanded = expand_entry(entry, version, modules)
+  profile = next(profile for profile in expanded.profiles if profile.id == profile_id)
+  # A factory rocker has no value for the inactive module's operation selector.
+  factory_values: dict[str, int] = {}
+  assert all(condition.param in factory_values for condition in profile.prerequisites)
+  assert {setting.param: setting.value for setting in profile.set}[selector] == 0
+  blocks = [block for block in expanded.blocks if block.id in profile.provides]
+  assert not list(
+    profile_settings(
+      profile,
+      blocks,
+      expanded.blocks,
+      fp,
+      directory,
+      profile.id,
+      derived=True,
+      application=directory,
+    )
+  )
+
+
+@pytest.mark.parametrize(
+  ("variant", "alias", "column", "first", "count", "repeat", "skip"),
+  [
+    ("0014-switch-12f", "mdt/staircase-timer", "channel", "CH-13", 7, 2, [2, 4]),
+    ("00A4-switch-12f", "mdt/staircase-timer", "channel", "CH-13", 7, 2, [2, 4]),
+    (
+      "0058-heating-6f",
+      "mdt/cooling-demand",
+      "heating-demand-object-1",
+      "O-162_R-707",
+      6,
+      1,
+      [1, 4],
+    ),
+    ("0032-binary-input-4f", "mdt/dim-key-2-preset-1", "preset-set-1", "P-1007_R-1007", 2, 2, []),
+  ],
+)
+def test_regular_ets_selector_runs_use_series(
+  variant: str, alias: str, column: str, first: str, count: int, repeat: int, skip: list[int]
+) -> None:
+  raw: object = YAML(typ="safe").load(_MDT / variant / "application.yaml")  # pyright: ignore[reportUnknownMemberType]
+  entry = ApplicationFile.model_validate(raw)
+  include = next(include for include in entry.includes if include.scope_id == alias)
+  binding = include.instance_bindings[column]
+  parts = binding if isinstance(binding, list) else [binding]
+  assert any(
+    isinstance(part, SelectorSeries)
+    and (part.first, part.count, part.repeat, part.skip) == (first, count, repeat, skip)
+    for part in parts
+  )
+
+
+def test_blind_push_button_wind_alarm_is_a_received_value() -> None:
+  raw: object = YAML(typ="safe").load(  # pyright: ignore[reportUnknownMemberType]
+    _MDT / "00A2-button-blind-smart/application.yaml"
+  )
+  entry = ApplicationFile.model_validate(raw)
+  fingerprint = load_fingerprint(_MDT / "00A2-button-blind-smart/fingerprints/10.json.gz")
+  flags = fingerprint.ko_by_id["O-11_R-142"].flags
+  assert "W" in flags and "T" not in flags
+  for feature in ("display-alarm", "display-text"):
+    evidence = entry.absence_evidence["10"][feature]
+    if isinstance(evidence, AbsenceEvidence):
+      assert evidence.ref == "O-11_R-142" and "receiv" in evidence.reason.lower()
+    else:
+      assert any("O-11_R-142" in row.references() and "receiv" in row.reason for row in evidence)
+
+
+@pytest.mark.parametrize(
+  ("variant", "version", "feature", "ref", "role"),
+  [
+    ("00F7-rf-fkw", "10", "contact-alarm", "O-3_R-10", "XDR-WindowOpenTimeout"),
+    ("0042-temperature-controller-6f-din", "13", "protection", "O-3_R-4", "XDR-ThresholdUnderrun"),
+    ("0043-temperature-controller-6f", "13", "protection", "O-3_R-4", "XDR-ThresholdUnderrun"),
+    ("0049-temperature-controller-2f", "13", "protection", "O-37_R-106", "XDR-ThresholdExceeded"),
+    ("004A-temperature-controller-4f", "13", "protection", "O-4_R-5", "XDR-ThresholdExceeded"),
+    (
+      "0056-bus-power-supply-diagnostics",
+      "11",
+      "supply-fault",
+      "O-10_R-25",
+      "XDR-ThresholdUnderrun",
+    ),
+    (
+      "0056-bus-power-supply-diagnostics",
+      "12",
+      "supply-fault",
+      "O-10_R-25",
+      "XDR-ThresholdUnderrun",
+    ),
+    ("0041-room-controller-up", "14", "protection", "O-3_R-4", "XDR-ThresholdUnderrun"),
+    ("00C9-rf-gta8", "11", "dimming", "O-1_R-10003", "DR-3"),
+    (
+      "0064-presence-ceiling-4s-legacy-layout",
+      "24",
+      "external-motion",
+      "O-10_R-10011",
+      "XDR-ExternalMotion",
+    ),
+  ],
+)
+def test_confirmed_ets_alarms_are_covered(
+  variant: str, version: str, feature: str, ref: str, role: str
+) -> None:
+  directory = _MDT / variant
+  fp = load_fingerprint(directory / "fingerprints" / f"{version}.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  assert entry.application.coverage[version][feature] == "covered"
+  expanded = expand_entry(entry, version, modules)
+  assert any(
+    (point.com_object, point.role) == (ref, role)
+    for block in expanded.blocks
+    for point in block.datapoints
+  )

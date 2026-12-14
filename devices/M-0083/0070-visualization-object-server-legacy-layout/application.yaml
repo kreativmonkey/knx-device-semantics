@@ -443,14 +443,32 @@ includes:
 absence_evidence:
   "20":
     alarm:
-      ref: O-10_R-20268
-      reason: "Supplies text for an email notification."
+      - refs:
+          - O-719_R-505
+          - O-720_R-566
+        reason: "Supplies a weather alarm status to the visualization weather display."
+      - refs:
+          - O-10_R-20268
+        reason: "Supplies text for an email notification."
+      - refs:
+          - O-8_R-20266
+          - O-9_R-20267
+          - {first: O-11_R-20256, count: 10, stride: [1, 1]}
+        reason: "Triggers an email notification or supplies its message text."
     brightness:
-      ref: O-116_R-11
-      reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - O-116_R-11
+        reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - O-718_R-446
+        reason: "Carries an illuminance reading for visualization in lux."
     day-night:
-      ref: O-116_R-1
-      reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - O-116_R-1
+        reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - {first: O-21_R-19693, count: 30, stride: [1, 19]}
+        reason: "Exchanges a day and night state with a user-configured visualization tile."
     indicator:
       ref: O-116_R-1
       reason: "Carries a switching or status value for a user-defined visualization slot."
@@ -458,5 +476,8 @@ absence_evidence:
       ref: O-116_R-1
       reason: "Carries a switching or status value for a user-defined visualization slot."
     text:
-      ref: O-10_R-20268
-      reason: "Supplies text for an email notification."
+      - refs:
+          - O-8_R-20266
+          - O-9_R-20267
+          - O-10_R-20268
+        reason: "Supplies text for an email notification."

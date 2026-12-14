@@ -223,8 +223,13 @@ absence_evidence:
       ref: MD-1_M-1_MI-1_O-2-13_R-20
       reason: "Triggers a configured binary scene."
     contact-alarm:
-      ref: MD-1_M-1_MI-1_O-2-13_R-20
-      reason: "Triggers a configured binary scene."
+      - refs:
+          - O-73_R-1
+          - O-74_R-2
+        reason: "Reports an electrical or thermal load fault."
+      - refs:
+          - MD-1_M-1_MI-1_O-2-13_R-20
+        reason: "Triggers a configured binary scene."
     indicator:
       ref: MD-1_M-1_MI-1_O-2-13_R-20
       reason: "Triggers a configured binary scene."

@@ -97,8 +97,15 @@ absence_evidence:
       ref: O-0_R-1
       reason: "Switches the HVAC unit on or off."
     room-temperature:
-      ref: O-10_R-11
-      reason: "Receives the target room temperature."
+      - refs:
+          - O-11_R-12
+          - O-11_R-52
+          - O-12_R-13
+          - O-13_R-14
+        reason: "Changes the requested room temperature setpoint."
+      - refs:
+          - O-10_R-11
+        reason: "Receives the target room temperature."
     thermostat-mode:
       ref: O-0_R-1
       reason: "Switches the HVAC unit on or off."

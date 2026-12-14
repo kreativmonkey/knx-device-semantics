@@ -12,16 +12,16 @@ coverage:
     switching: covered
     dimming: not_present
     shading: covered
-    position: not_present
+    position: covered
     heating: covered
     window: not_present
     measurement: covered
     indicator: not_present
     day-night: not_present
     lock: covered
-    priority: not_present
+    priority: covered
     scenes: covered
-    staircase: not_present
+    staircase: covered
     battery: not_present
     contact-alarm: not_present
 includes:
@@ -1850,23 +1850,43 @@ absence_evidence:
       ref: MD-1_M-3_MI-1_O-2-0_R-1
       reason: "Carries the channel's normal binary switch telegram."
     contact-alarm:
-      ref: MD-1_M-3_MI-1_O-2-0_R-1
-      reason: "Carries the channel's normal binary switch telegram."
+      - refs:
+          - MD-1_M-3_MI-1_O-2-0_R-1
+        reason: "Carries the channel's normal binary switch telegram."
+      - refs:
+          - MD-5_M-1_MI-1_O-2-19_R-18
+          - MD-5_M-1_MI-1_O-2-20_R-19
+          - MD-5_M-1_MI-1_O-2-20_R-20
+          - MD-5_M-1_MI-1_O-2-21_R-21
+          - MD-6_M-2_MI-1_O-2-19_R-19
+          - MD-6_M-2_MI-1_O-2-20_R-20
+          - MD-6_M-2_MI-1_O-2-20_R-21
+          - MD-6_M-2_MI-1_O-2-21_R-22
+          - O-90_R-2
+        reason: "Receives a safety alarm from an external system for the actuator interlock."
+      - refs:
+          - MD-5_M-1_MI-1_O-2-23_R-30
+          - MD-5_M-1_MI-1_O-2-23_R-31
+          - MD-5_M-1_MI-1_O-2-24_R-32
+          - MD-6_M-2_MI-1_O-2-23_R-31
+          - MD-6_M-2_MI-1_O-2-23_R-32
+          - MD-6_M-2_MI-1_O-2-24_R-33
+        reason: "Receives an external window state for the actuator interlock."
     day-night:
       ref: MD-1_M-3_MI-1_O-2-0_R-1
       reason: "Carries the channel's normal binary switch telegram."
     indicator:
       ref: MD-1_M-3_MI-1_O-2-0_R-1
       reason: "Carries the channel's normal binary switch telegram."
-    position:
-      ref: MD-1_M-3_MI-1_O-2-0_R-1
-      reason: "Carries the channel's normal binary switch telegram."
-    priority:
-      ref: MD-1_M-3_MI-1_O-2-0_R-1
-      reason: "Carries the channel's normal binary switch telegram."
-    staircase:
-      ref: MD-1_M-3_MI-1_O-2-0_R-1
-      reason: "Carries the channel's normal binary switch telegram."
     window:
-      ref: MD-1_M-3_MI-1_O-2-0_R-1
-      reason: "Carries the channel's normal binary switch telegram."
+      - refs:
+          - MD-1_M-3_MI-1_O-2-0_R-1
+        reason: "Carries the channel's normal binary switch telegram."
+      - refs:
+          - MD-5_M-1_MI-1_O-2-23_R-30
+          - MD-5_M-1_MI-1_O-2-23_R-31
+          - MD-5_M-1_MI-1_O-2-24_R-32
+          - MD-6_M-2_MI-1_O-2-23_R-31
+          - MD-6_M-2_MI-1_O-2-23_R-32
+          - MD-6_M-2_MI-1_O-2-24_R-33
+        reason: "Receives an external window state as an interlock."

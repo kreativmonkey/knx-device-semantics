@@ -116,8 +116,13 @@ absence_evidence:
       ref: O-1_R-1
       reason: "Reports that the device is operating."
     position:
-      ref: O-11_R-2
-      reason: "Reports remaining battery charge."
+      - refs:
+          - O-4_R-7
+          - O-5_R-6
+        reason: "Carries the valve opening percentage for room heating."
+      - refs:
+          - O-11_R-2
+        reason: "Reports remaining battery charge."
     priority:
       ref: O-11_R-2
       reason: "Reports remaining battery charge."
@@ -125,5 +130,9 @@ absence_evidence:
       ref: O-1_R-1
       reason: "Reports that the device is operating."
     window:
-      ref: O-12_R-3
-      reason: "Reports a low battery."
+      - refs:
+          - O-10_R-15
+        reason: "Receives an external window state as an interlock."
+      - refs:
+          - O-12_R-3
+        reason: "Reports a low battery."

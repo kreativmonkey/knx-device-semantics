@@ -73,8 +73,13 @@ absence_evidence:
       ref: O-2_R-2
       reason: "Reports whether the window is open or closed."
     position:
-      ref: O-1_R-1
-      reason: "Reports that the device is operating."
+      - refs:
+          - O-1_R-1
+        reason: "Reports that the device is operating."
+      - refs:
+          - O-2_R-2
+          - O-3_R-3
+        reason: "Reports the contact's window position or tilt."
     priority:
       ref: O-3_R-3
       reason: "Reports the tilt state of the window contact."

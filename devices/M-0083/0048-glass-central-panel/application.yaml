@@ -19,7 +19,7 @@ coverage:
     presence: not_present
     brightness: not_present
     day-night: covered
-    lock: not_present
+    lock: covered
     project-objects: not_present
     weather: not_present
     notification: not_present
@@ -294,9 +294,6 @@ absence_evidence:
     indicator:
       ref: O-100_R-771
       reason: "Receives feedback for the light output level."
-    lock:
-      ref: O-100_R-777
-      reason: "Receives feedback for the light output level."
     notification:
       ref: O-0_R-1
       reason: "Reports the measured temperature."
@@ -304,5 +301,11 @@ absence_evidence:
       ref: O-100_R-777
       reason: "Receives feedback for the light output level."
     project-objects:
-      ref: O-14_R-54
-      reason: "Receives a signal that inhibits heating."
+      - refs:
+          - O-14_R-55
+          - O-15_R-56
+          - O-15_R-57
+        reason: "Inhibits the panel's configured heating or cooling function."
+      - refs:
+          - O-14_R-54
+        reason: "Receives a signal that inhibits heating."

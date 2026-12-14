@@ -21,10 +21,10 @@ coverage:
     fan: not_present
     equipment: not_present
     lock: covered
-    protection: not_present
+    protection: covered
     faults: {open: Verify the relevant fault payload and distinguish sensor failure from equipment
         diagnostics.}
-    day-night: not_present
+    day-night: covered
 includes:
   - module: mdt/room-climate
     alias: mdt/valve-position
@@ -140,18 +140,12 @@ includes:
 
 absence_evidence:
   "14":
-    day-night:
-      ref: O-11_R-46
-      reason: "Selects comfort operating mode."
     equipment:
       ref: O-11_R-46
       reason: "Selects comfort operating mode."
     fan:
       ref: O-10_R-40
       reason: "Sends the controller's calculated demand."
-    protection:
-      ref: O-11_R-46
-      reason: "Selects comfort operating mode."
     window:
       ref: O-11_R-46
       reason: "Selects comfort operating mode."

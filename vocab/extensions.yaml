@@ -647,8 +647,9 @@ roles:
   - id: XDR-FunctionLock
     name: Function lock input
     description: Receives a command that enables or inhibits a device function.
-    dpt: [DPST-1-3, DPST-1-1]
-    rationale: A lock controls whether subsequent commands are processed.
+    dpt: [DPST-1-3, DPST-1-1, DPST-1-2]
+    rationale: A lock controls whether subsequent commands are processed. Some gateways use a
+      Boolean telegram with an explicit lock and unlock polarity.
     standard_candidate: DR-1
   - id: XDR-DisplayBrightness
     name: Display brightness level

@@ -565,5 +565,9 @@ absence_evidence:
       ref: MD-2_M-2_MI-10_O-2-1_R-10
       reason: "Reports the result of group-address supervision."
     protection:
-      ref: MD-1_M-1_MI-10_O-2-0_R-229
-      reason: "Sends a result from a generic logic channel."
+      - refs:
+          - {slots: {first: MD-1_M-1_MI-1, count: 36, stride: [0, 0, 1], repeat: 1, skip: []}, refs: [O-2-3_R-541, O-2-7_R-547]}
+        reason: "Converts a thermostat protection setpoint between telegram formats."
+      - refs:
+          - MD-1_M-1_MI-10_O-2-0_R-229
+        reason: "Sends a result from a generic logic channel."

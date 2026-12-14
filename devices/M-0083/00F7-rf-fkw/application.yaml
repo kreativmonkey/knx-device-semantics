@@ -23,7 +23,7 @@ coverage:
     scenes: not_present
     staircase: not_present
     battery: covered
-    contact-alarm: not_present
+    contact-alarm: covered
 includes:
   - module: mdt/rf-devices
     alias: mdt/rf-window-contact
@@ -63,9 +63,6 @@ includes:
 
 absence_evidence:
   "10":
-    contact-alarm:
-      ref: O-1_R-1
-      reason: "Reports that the device is operating."
     day-night:
       ref: O-6_R-9
       reason: "Reports a low battery."
@@ -76,8 +73,12 @@ absence_evidence:
       ref: O-6_R-9
       reason: "Reports a low battery."
     position:
-      ref: O-1_R-1
-      reason: "Reports that the device is operating."
+      - refs:
+          - O-1_R-1
+        reason: "Reports that the device is operating."
+      - refs:
+          - O-2_R-2
+        reason: "Reports the contact's window position or tilt."
     priority:
       ref: O-3_R-10
       reason: "Reports the window-open alarm."
