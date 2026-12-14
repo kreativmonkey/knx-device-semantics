@@ -100,3 +100,39 @@ includes:
     instance_bindings:
       battery-status-2-channel: CH-1
       battery-status-2-object-1: O-12_R-3
+
+absence_evidence:
+  "11":
+    contact-alarm:
+      ref: O-12_R-3
+      reason: "Reports a low battery."
+    day-night:
+      ref: O-1_R-1
+      reason: "Reports that the device is operating."
+    indicator:
+      ref: O-11_R-2
+      reason: "Reports remaining battery charge."
+    lock:
+      ref: O-1_R-1
+      reason: "Reports that the device is operating."
+    position:
+      - refs:
+          - O-4_R-7
+          - O-5_R-6
+        reason: "Carries the valve opening percentage for room heating."
+      - refs:
+          - O-11_R-2
+        reason: "Reports remaining battery charge."
+    priority:
+      ref: O-11_R-2
+      reason: "Reports remaining battery charge."
+    staircase:
+      ref: O-1_R-1
+      reason: "Reports that the device is operating."
+    window:
+      - refs:
+          - O-10_R-15
+        reason: "Receives an external window state as an interlock."
+      - refs:
+          - O-12_R-3
+        reason: "Reports a low battery."

@@ -23,6 +23,9 @@ coverage:
     day-night: not_present
     diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on hardware.}
     metering: not_present
+block_merges:
+  - command: {first: mdt/brightness#1/brightness, count: 4, stride: [1]}
+    feedback: {first: mdt/brightness-status#1/brightness-status, count: 4, stride: [1]}
 includes:
   - module: mdt/dimmer-actuator
     alias: mdt/switch
@@ -56,7 +59,7 @@ includes:
     instance_bindings:
       brightness-channel: CH-0
       brightness-object-1: [{first: O-3_R-10003, count: 4, stride: [15, 15]}, O-61_R-10061]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in brightness-object-1 (O-61_R-10061).
   - module: mdt/dimmer-actuator
     alias: mdt/brightness-status
     blocks: [brightness-status]
@@ -74,4 +77,13 @@ includes:
       lock-channel: CH-0
       lock-object-1: [O-6_R-10006, O-7_R-10007, O-21_R-10021, O-22_R-10022, O-36_R-10036, O-37_R-10037,
             O-51_R-10051, O-52_R-10052]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in lock-object-1 (O-6_R-10006, O-7_R-10007).
+
+absence_evidence:
+  "13":
+    day-night:
+      ref: O-0_R-10000
+      reason: "Carries the channel's normal binary switch telegram."
+    priority:
+      ref: O-0_R-10000
+      reason: "Carries the channel's normal binary switch telegram."

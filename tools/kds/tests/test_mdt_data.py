@@ -54,10 +54,12 @@ def test_legacy_temperature_humidity_version_reuses_current_variant(mdt_repo: Re
     } == {
       "O-53_R-133": "DR-9",
       "O-54_R-134": "DR-9",
+      "O-55_R-131": "XDR-ThresholdExceeded",
       "O-60_R-135": "XDR-EquipmentFault",
       "O-61_R-141": "XDR-RelativeHumidity",
       "O-68_R-143": "XDR-EquipmentFault",
       "O-69_R-144": "XDR-AbsoluteHumidity",
+      "O-72_R-147": "XDR-CondensationAlarm",
     }
   assert len(older.profiles) == len(current.profiles) == 2
   coupler = mdt_repo.applications[devices / "0035-line-coupler"]

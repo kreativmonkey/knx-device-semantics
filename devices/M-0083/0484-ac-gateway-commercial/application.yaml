@@ -20,10 +20,13 @@ coverage:
     window: covered
     fan: covered
     equipment: covered
-    lock: not_present
+    lock: covered
     protection: not_present
     faults: covered
     day-night: not_present
+block_merges:
+  - command: mdt/heating-cooling-selection-5#1/heating-cooling-selection-5
+    feedback: mdt/heating-cooling-selection-5#2/heating-cooling-selection-5
 includes:
   - module: mdt/room-climate
     alias: mdt/heating-cooling-selection-5
@@ -33,7 +36,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-2_R-5, O-49_R-105]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-2_R-5, O-49_R-105).
   - module: mdt/room-climate
     alias: mdt/power-command
     blocks: [power-command]
@@ -52,7 +55,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-25_R-49, O-70_R-201]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-25_R-49, O-70_R-201).
   - module: mdt/room-climate
     alias: mdt/setpoint-4
     blocks: [setpoint-4]
@@ -79,7 +82,7 @@ includes:
       channel: CH-0
       object-1: [O-11_R-14, O-11_R-300]
       object-2: [O-56_R-112, O-56_R-296]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-11_R-14, O-11_R-300), object-2 (O-56_R-112, O-56_R-296).
   - module: mdt/room-climate
     alias: mdt/fan-stage-command-2
     blocks: [fan-stage-command-2]
@@ -89,7 +92,7 @@ includes:
       channel: CH-0
       object-1: [O-11_R-125, O-11_R-302]
       object-2: [O-56_R-157, O-56_R-298]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-11_R-125, O-11_R-302), object-2 (O-56_R-157, O-56_R-298).
   - module: mdt/room-climate
     alias: mdt/window-closed-input
     blocks: [window-closed-input]
@@ -106,3 +109,15 @@ includes:
     instance_bindings:
       channel: CH-0
       object: O-71_R-202
+
+absence_evidence:
+  "15":
+    day-night:
+      ref: O-0_R-1
+      reason: "Switches the HVAC unit on or off."
+    protection:
+      ref: O-0_R-1
+      reason: "Switches the HVAC unit on or off."
+    thermostat-mode:
+      ref: O-0_R-1
+      reason: "Switches the HVAC unit on or off."

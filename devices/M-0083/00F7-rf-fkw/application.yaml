@@ -23,7 +23,7 @@ coverage:
     scenes: not_present
     staircase: not_present
     battery: covered
-    contact-alarm: not_present
+    contact-alarm: covered
 includes:
   - module: mdt/rf-devices
     alias: mdt/rf-window-contact
@@ -60,3 +60,28 @@ includes:
     instance_bindings:
       battery-status-2-channel: CH-3
       battery-status-2-object-1: O-6_R-9
+
+absence_evidence:
+  "10":
+    day-night:
+      ref: O-6_R-9
+      reason: "Reports a low battery."
+    indicator:
+      ref: O-5_R-8
+      reason: "Reports remaining battery charge."
+    lock:
+      ref: O-6_R-9
+      reason: "Reports a low battery."
+    position:
+      - refs:
+          - O-1_R-1
+        reason: "Reports that the device is operating."
+      - refs:
+          - O-2_R-2
+        reason: "Reports the contact's window position or tilt."
+    priority:
+      ref: O-3_R-10
+      reason: "Reports the window-open alarm."
+    staircase:
+      ref: O-6_R-9
+      reason: "Reports a low battery."

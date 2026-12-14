@@ -23,13 +23,21 @@ coverage:
     alarm: not_present
     presence: not_present
     brightness: not_present
-    day-night: not_present
+    day-night: covered
     lock: covered
     project-objects: {open: Generic object slots acquire their building function from the visualization
         project and group-address links.}
     weather: covered
     notification: covered
 includes:
+  - module: mdt/display-visualization
+    alias: mdt/visualization-day-night
+    blocks: [day-night-input]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      day-night-channel: CH-16
+      day-night-input: {first: O-21_R-19693, count: 30, stride: [1, 19]}
   - module: mdt/display-visualization
     alias: mdt/display-visualization-function-lock-channel
     blocks: [function-lock-2]
@@ -406,7 +414,7 @@ includes:
         - O-711_R-19523
         - {first: O-711_R-19566, count: 5, stride: [1, 20]}
         - O-711_R-19666
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in function-lock-2-object-1 (O-116_R-3, O-116_R-142).
   - module: mdt/display-visualization
     alias: mdt/display-visualization-weather-alarm-channel
     blocks: [weather-status-display-2]
@@ -439,3 +447,38 @@ includes:
     instance_bindings:
       email-notification-2-channel: CH-16
       email-notification-2-object-1: {first: O-8_R-20266, count: 3, stride: [1, 1]}
+
+absence_evidence:
+  "20":
+    alarm:
+      - refs:
+          - O-719_R-505
+          - O-720_R-566
+        reason: "Supplies a weather alarm status to the visualization weather display."
+      - refs:
+          - O-10_R-20268
+        reason: "Supplies text for an email notification."
+      - refs:
+          - O-8_R-20266
+          - O-9_R-20267
+          - {first: O-11_R-20256, count: 10, stride: [1, 1]}
+        reason: "Triggers an email notification or supplies its message text."
+    brightness:
+      - refs:
+          - O-116_R-11
+        reason: "Carries a switching or status value for a user-defined visualization slot."
+      - refs:
+          - O-718_R-446
+        reason: "Carries an illuminance reading for visualization in lux."
+    indicator:
+      ref: O-116_R-1
+      reason: "Carries a switching or status value for a user-defined visualization slot."
+    presence:
+      ref: O-116_R-1
+      reason: "Carries a switching or status value for a user-defined visualization slot."
+    text:
+      - refs:
+          - O-8_R-20266
+          - O-9_R-20267
+          - O-10_R-20268
+        reason: "Supplies text for an email notification."

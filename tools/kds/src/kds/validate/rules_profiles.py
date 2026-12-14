@@ -1,6 +1,6 @@
 from collections import defaultdict
 from collections.abc import Iterator
-from itertools import repeat
+from itertools import product, repeat
 from math import ceil, floor
 from pathlib import Path
 
@@ -8,6 +8,7 @@ from kds.activation import Activation, Assignment, activation_parameters, combin
 from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
+from kds.validate.reachability import Reachability, exact_reachability, interval_cuts
 from kds.validate.rules_refs import allowed_value
 from kds.vocab import Vocab
 
@@ -209,6 +210,60 @@ type _Constraints = tuple[list[ParameterFingerprint], list[Condition], int | Non
 type _Test = tuple[Activation, bool]
 
 
+def _evaluate_known(
+  guard: Activation, fp: Fingerprint, settings: dict[str, int]
+) -> dict[int, bool | None]:
+  evaluated: dict[int, bool | None] = {}
+  pending: list[tuple[Activation, Iterator[Activation] | None, Activation | None, bool]] = [
+    (guard, None, None, False)
+  ]
+  while pending:
+    term, children, child, unknown = pending.pop()
+    identity = id(term)
+    if identity in evaluated:
+      continue
+    if isinstance(term, bool):
+      result = term
+    elif len(term) == 2:
+      neutral = term[0] == "all"
+      if child is not None:
+        answer = evaluated[id(child)]
+        if answer is not None and answer is not neutral:
+          evaluated[identity] = answer
+          continue
+        unknown |= answer is None
+      if children is None:
+        children = iter(term[1])
+      following = next(children, None)
+      if following is not None:
+        pending.append((term, children, following, unknown))
+        pending.append((following, None, None, False))
+        continue
+      result = None if unknown else neutral
+    else:
+      record = fp.param_by_id.get(term[1])
+      value = settings.get(record.parameter) if record is not None else None
+      if (
+        record is None
+        or value is None
+        or not record.has_numeric_domain
+        or not allowed_value(record, value)
+      ):
+        result = None
+      else:
+        match term:
+          case ("in", _, operands):
+            result = value in operands
+          case ("not_in", _, operands):
+            result = value not in operands
+          case ("at_least", _, lower):
+            result = value >= lower
+          case ("below", _, upper):
+            result = value < upper
+    evaluated[identity] = result
+  return evaluated
+
+
 def activation_proven(
   condition: Activation,
   fp: Fingerprint,
@@ -220,57 +275,14 @@ def activation_proven(
   settings = values or {}
   required = prerequisites or {}
 
-  evaluated: dict[int, bool | None] = {}
-  if settings:
-    quick_check = when if condition is False else condition
-    pending: list[tuple[Activation, Iterator[Activation] | None, Activation | None, bool]] = [
-      (quick_check, None, None, False)
-    ]
-    while pending:
-      term, children, child, unknown = pending.pop()
-      identity = id(term)
-      if identity in evaluated:
-        continue
-      if isinstance(term, bool):
-        result = term
-      elif len(term) == 2:
-        neutral = term[0] == "all"
-        if child is not None:
-          answer = evaluated[id(child)]
-          if answer is not None and answer is not neutral:
-            evaluated[identity] = answer
-            continue
-          unknown |= answer is None
-        if children is None:
-          children = iter(term[1])
-        following = next(children, None)
-        if following is not None:
-          pending.append((term, children, following, unknown))
-          pending.append((following, None, None, False))
-          continue
-        result = None if unknown else neutral
-      else:
-        record = fp.param_by_id.get(term[1])
-        value = settings.get(record.parameter) if record is not None else None
-        if value is None:
-          result = None
-        else:
-          match term:
-            case ("in", _, operands):
-              result = value in operands
-            case ("not_in", _, operands):
-              result = value not in operands
-            case ("at_least", _, lower):
-              result = value >= lower
-            case ("below", _, upper):
-              result = value < upper
-      evaluated[identity] = result
-    definite = evaluated[id(quick_check)]
-    if definite is not None:
-      if condition is False:
-        return not definite
-      if definite or when is True:
-        return definite
+  quick_check = when if condition is False else condition
+  evaluated = _evaluate_known(quick_check, fp, settings) if settings else {}
+  definite = evaluated.get(id(quick_check))
+  if definite is not None:
+    if condition is False:
+      return not definite
+    if definite or when is True:
+      return definite
 
   if when is True and required:
     # A finite selector left open by a prerequisite can gate many repeated
@@ -289,113 +301,122 @@ def activation_proven(
           if all(_condition(clause, value) for clause in required.get(record.parameter, []))
         )
 
-  def possible(initial: Activation) -> bool:
-    pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
-      (iter(((initial, False),)), ((when, True),), {})
-    ]
-    remaining: tuple[_Test, ...]
-    constraints: dict[str, _Constraints]
-    remaining_steps = 2_000
-    while pending:
-      alternatives, suffix, constraints = pending[-1]
-      choice = next(alternatives, None)
-      if choice is None:
-        pending.pop()
-        continue
-      remaining = (choice, *suffix)
-      while remaining:
-        remaining_steps -= 1
-        if not remaining_steps:
-          # Reaching the search limit supplies no proof of equivalence or activation.
-          return True
-        (current, desired), remaining = remaining[0], remaining[1:]
-        known = evaluated.get(id(current))
-        if known is not None:
-          if known is not desired:
-            break
-          continue
-        if isinstance(current, bool):
-          if current is not desired:
-            break
-          continue
-        if len(current) == 2:
-          if (current[0] == "all") is desired:
-            remaining = tuple((term, desired) for term in current[1]) + remaining
-            continue
-          # Apply the remaining conjunctive constraints before branching on
-          # visibility alternatives. Preset writes and authored guards can
-          # eliminate whole paths without visiting each alternative.
-          direct: list[_Test] = []
-          branches: list[_Test] = []
-          for term, expected in remaining:
-            if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
-              branches.append((term, expected))
-            else:
-              direct.append((term, expected))
-          if direct:
-            remaining = (*direct, (current, desired), *branches)
-            continue
-          alternatives = zip(current[1], repeat(desired))
-          pending.append((alternatives, remaining, constraints))
-          break
-        if not desired:
-          current = negate(current)
-        assert isinstance(current, tuple) and len(current) == 3
-        ref = current[1]
-        record = fp.param_by_id.get(ref)
-        if record is None or record.kind not in {"number", "enum"}:
-          continue
-        native = record.parameter
-        if native in settings:
-          value = settings[native]
-          match current:
-            case ("in", _, choices):
-              valid = value in choices
-            case ("not_in", _, choices):
-              valid = value not in choices
-            case ("at_least", _, lower):
-              valid = value >= lower
-            case ("below", _, upper):
-              valid = value < upper
-          if not valid:
-            break
-          continue
-        clauses = required.get(native, [])
-        seed: _Constraints = ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
-        domains, clauses, ceiling = constraints.get(native, seed)
-        domains = [*domains, record]
-        match current:
-          case ("below", _, bound):
-            ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
-          case ("at_least", _, bound):
-            clauses = [*clauses, Condition(param=ref, at_least=bound)]
-          case ("in", _, choices):
-            clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
-          case ("not_in", _, choices):
-            clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
-        if not _possible(domains, clauses, ceiling):
-          break
-        constraints = constraints | {native: (domains, clauses, ceiling)}
-      else:
-        return True
-    return False
-
-  return not possible(condition)
+  return (
+    _search_activation(((condition, False), (when, True)), fp, settings, required, evaluated)
+    is Reachability.UNSATISFIABLE
+  )
 
 
-def _settled_settings(
+def _search_activation(
+  tests: tuple[_Test, ...],
   fp: Fingerprint,
-  values: dict[str, int],
-  prerequisites: dict[str, list[Condition]],
-  selectors: set[str],
-) -> tuple[dict[str, int], dict[str, list[Condition]], set[str], set[str]]:
-  if fp.activation is None or not fp.activation.assignments:
-    return values, prerequisites, set(), set()
+  settings: dict[str, int],
+  required: dict[str, list[Condition]],
+  evaluated: dict[int, bool | None],
+) -> Reachability:
+  pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints], bool]] = [
+    (iter(tests[:1]), tests[1:], {}, False)
+  ]
+  incomplete_branch = False
+  remaining: tuple[_Test, ...]
+  constraints: dict[str, _Constraints]
+  remaining_steps = 2_000
+  while pending:
+    alternatives, suffix, constraints, unknown = pending[-1]
+    choice = next(alternatives, None)
+    if choice is None:
+      pending.pop()
+      continue
+    remaining = (choice, *suffix)
+    while remaining:
+      remaining_steps -= 1
+      if not remaining_steps:
+        return Reachability.INCONCLUSIVE
+      (current, desired), remaining = remaining[0], remaining[1:]
+      known = evaluated.get(id(current))
+      if known is not None:
+        if known is not desired:
+          break
+        continue
+      if isinstance(current, bool):
+        if current is not desired:
+          break
+        continue
+      if len(current) == 2:
+        if (current[0] == "all") is desired:
+          remaining = tuple((term, desired) for term in current[1]) + remaining
+          continue
+        # Apply the remaining conjunctive constraints before branching on
+        # visibility alternatives. Preset writes and authored guards can
+        # eliminate whole paths without visiting each alternative.
+        direct: list[_Test] = []
+        branches: list[_Test] = []
+        for term, expected in remaining:
+          if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
+            branches.append((term, expected))
+          else:
+            direct.append((term, expected))
+        if direct:
+          remaining = (*direct, (current, desired), *branches)
+          continue
+        alternatives = zip(current[1], repeat(desired))
+        pending.append((alternatives, remaining, constraints, unknown))
+        break
+      if not desired:
+        current = negate(current)
+      assert isinstance(current, tuple) and len(current) == 3
+      ref = current[1]
+      record = fp.param_by_id.get(ref)
+      if record is None or not record.has_numeric_domain:
+        unknown = True
+        continue
+      native = record.parameter
+      if native in settings:
+        value = settings[native]
+        if not allowed_value(record, value):
+          unknown = True
+          continue
+        match current:
+          case ("in", _, choices):
+            valid = value in choices
+          case ("not_in", _, choices):
+            valid = value not in choices
+          case ("at_least", _, lower):
+            valid = value >= lower
+          case ("below", _, upper):
+            valid = value < upper
+        if not valid:
+          break
+        continue
+      clauses = required.get(native, [])
+      seed: _Constraints = ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
+      domains, clauses, ceiling = constraints.get(native, seed)
+      domains = [*domains, record]
+      match current:
+        case ("below", _, bound):
+          ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
+        case ("at_least", _, bound):
+          clauses = [*clauses, Condition(param=ref, at_least=bound)]
+        case ("in", _, choices):
+          clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
+        case ("not_in", _, choices):
+          clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
+      if not _possible(domains, clauses, ceiling):
+        break
+      constraints = constraints | {native: (domains, clauses, ceiling)}
+    else:
+      if not unknown:
+        return Reachability.SATISFIABLE
+      incomplete_branch = True
+  return Reachability.INCONCLUSIVE if incomplete_branch else Reachability.UNSATISFIABLE
 
-  def native(ref: str) -> str:
-    record = fp.param_by_id.get(ref)
-    return ref if record is None else record.parameter
 
+def _native(fp: Fingerprint, ref: str) -> str:
+  record = fp.param_by_id.get(ref)
+  return ref if record is None else record.parameter
+
+
+def _relevant_assignments(fp: Fingerprint, selectors: set[str]) -> dict[str, list[Assignment]]:
   by_target = fp.assignments_by_parameter
   pending = list(selectors)
   relevant: dict[str, list[Assignment]] = {}
@@ -404,15 +425,152 @@ def _settled_settings(
     if target in relevant or target not in by_target:
       continue
     assignments = [
-      item for item in by_target[target] if item.source is None or native(item.source) != target
+      item
+      for item in by_target[target]
+      if item.source is None or _native(fp, item.source) != target
     ]
     relevant[target] = assignments
     for assignment in assignments:
-      pending.extend(native(ref) for ref in activation_parameters(assignment.guard))
+      pending.extend(_native(fp, ref) for ref in activation_parameters(assignment.guard))
       if assignment.source is not None:
-        pending.append(native(assignment.source))
+        pending.append(_native(fp, assignment.source))
+  return relevant
+
+
+def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
+  refs = set(activation_parameters(guard))
+  relevant = _relevant_assignments(fp, {_native(fp, ref) for ref in refs})
+  if not any(relevant.values()):
+    result = _search_activation(((guard, True),), fp, {}, {}, {})
+    return exact_reachability(guard, fp) if result is Reachability.INCONCLUSIVE else result
+
+  # Fix the selectors first. Copy inputs on mutually exclusive ETS paths
+  # only need values when their assignment can actually run.
+  assignments = [item for group in relevant.values() for item in group]
+  selectors = {ref for item in assignments for ref in activation_parameters(item.guard)}
+  boundaries: dict[str, set[int]] = defaultdict(set)
+  for ref, cuts in interval_cuts((guard, *(item.guard for item in assignments))).items():
+    boundaries[_native(fp, ref)].update(cuts)
+  copy_keys: set[str] = set()
+  for item in assignments:
+    target = _native(fp, item.target)
+    if item.source is not None:
+      copy_keys.update((target, _native(fp, item.source)))
+    elif item.value is not None:
+      boundaries[target].update((item.value, item.value + 1))
+  input_domains, incomplete = _assignment_domains(fp, selectors, boundaries, copy_keys)
+  fixed = {key: domain for key, domain in input_domains.items() if not relevant.get(key)}
+  changing = {key: domain for key, domain in input_domains.items() if key not in fixed}
+  attempts = 0
+  states = _reachable_selector_states(guard, fp, list(fixed.items()))
+  for index, unchanged in enumerate(states):
+    if unchanged is None or index == 2_000:
+      return Reachability.INCONCLUSIVE
+    active = {
+      key: [
+        item
+        for item in assignments
+        if _evaluate_known(item.guard, fp, unchanged)[id(item.guard)] is not False
+      ]
+      for key, assignments in relevant.items()
+    }
+    sources = {
+      item.source
+      for assignments in active.values()
+      for item in assignments
+      if item.source is not None and _native(fp, item.source) not in input_domains
+    }
+    copy_domains, truncated = _assignment_domains(fp, sources, boundaries, copy_keys)
+    incomplete |= truncated
+    additional = changing | copy_domains
+    for selected in product(*additional.values()):
+      attempts += 1
+      if attempts > 2_000:
+        return Reachability.INCONCLUSIVE
+      initial_values = unchanged | dict(zip(additional, selected, strict=True))
+      effective, _, unsettled, _ = _settled_settings(
+        fp, initial_values, {}, set(relevant), possible_assignments=active
+      )
+      evaluated = _evaluate_known(guard, fp, effective)
+      possible = _search_activation(((guard, True),), fp, effective, {}, evaluated)
+      if possible is Reachability.INCONCLUSIVE:
+        possible = exact_reachability(guard, fp, effective)
+      if possible is Reachability.SATISFIABLE:
+        if not unsettled.intersection(_native(fp, ref) for ref in refs) or activation_proven(
+          guard, fp, values=effective
+        ):
+          return Reachability.SATISFIABLE
+        incomplete = True
+      elif possible is Reachability.INCONCLUSIVE:
+        incomplete = True
+
+  return Reachability.INCONCLUSIVE if incomplete else Reachability.UNSATISFIABLE
+
+
+def _reachable_selector_states(
+  guard: Activation, fp: Fingerprint, domains: list[tuple[str, list[int]]]
+) -> Iterator[dict[str, int] | None]:
+  pending: list[tuple[int, dict[str, int]]] = [(0, {})]
+  for _ in range(100_000):
+    if not pending:
+      return
+    depth, values = pending.pop()
+    if _evaluate_known(guard, fp, values)[id(guard)] is False:
+      continue
+    if depth == len(domains):
+      yield values
+    else:
+      key, domain = domains[depth]
+      pending.extend((depth + 1, values | {key: value}) for value in reversed(domain))
+  if pending:
+    yield None
+
+
+def _assignment_domains(
+  fp: Fingerprint, refs: set[str], boundaries: dict[str, set[int]], copy_keys: set[str]
+) -> tuple[dict[str, list[int]], bool]:
+  inputs: dict[str, list[ParameterFingerprint]] = defaultdict(list)
+  for ref in sorted(refs):
+    if (record := fp.param_by_id.get(ref)) is not None and record.has_numeric_domain:
+      inputs[record.parameter].append(record)
+  domains: dict[str, list[int]] = {}
+  incomplete = False
+  for key, records in inputs.items():
+    seed = records[0]
+    if seed.values is not None:
+      candidates = seed.values
+    else:
+      assert seed.minimum is not None and seed.maximum is not None
+      lower, upper = ceil(seed.minimum), floor(seed.maximum)
+      if key in copy_keys:
+        incomplete |= upper - lower >= 256
+        candidates = sorted(
+          set(range(lower, min(upper + 1, lower + 256))) | {upper} | boundaries.get(key, set())
+        )
+      else:
+        candidates = sorted({lower} | boundaries.get(key, set()))
+    domains[key] = [value for value in candidates if all(allowed_value(p, value) for p in records)]
+  return domains, incomplete
+
+
+def _settled_settings(
+  fp: Fingerprint,
+  values: dict[str, int],
+  prerequisites: dict[str, list[Condition]],
+  selectors: set[str],
+  *,
+  possible_assignments: dict[str, list[Assignment]] | None = None,
+) -> tuple[dict[str, int], dict[str, list[Condition]], set[str], set[str]]:
+  relevant = (
+    _relevant_assignments(fp, selectors)
+    if possible_assignments is None
+    else possible_assignments.copy()
+  )
   if not relevant:
     return values, prerequisites, set(), set()
+
+  def native(ref: str) -> str:
+    return _native(fp, ref)
 
   # Begin with the prescribed settings. A guard may become reachable after a
   # write on its path, so widen the changed target and recheck excluded guards.
@@ -458,6 +616,13 @@ def _settled_settings(
         continue
       value = next(iter(candidates))
       assert value is not None
+      if any(
+        (record := fp.param_by_id.get(item.target)) is None
+        or not record.has_numeric_domain
+        or not allowed_value(record, value)
+        for item in governing
+      ):
+        continue
       # A conditional copy can fire before its source settles and leave its
       # transient value behind. An identical initial target value is only
       # sufficient when every possible write is invariant during settlement.

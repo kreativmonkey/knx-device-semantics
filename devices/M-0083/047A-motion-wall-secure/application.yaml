@@ -21,6 +21,9 @@ coverage:
     integrated-keys: covered
     occupancy-alarm: covered
     scenes: covered
+block_merges:
+  - command: {first: mdt/switch#8/switch, count: 2, stride: [4]}
+    feedback: {first: mdt/switch-status#3/switch-status, count: 2, stride: [3]}
 includes:
   - module: mdt/presence-detector
     alias: mdt/occupancy-7
@@ -76,7 +79,7 @@ includes:
       channel: &id001 [CH-2, CH-3]
       object: &id002 [O-1_R-83, O-16_R-102]
       mode-1: P-4_R-13
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-2, CH-3), object (O-1_R-83, O-16_R-102).
   - module: mdt/presence-detector
     alias: mdt/switch-4
     blocks: [switch-4]
@@ -87,7 +90,7 @@ includes:
       object: *id002
       mode-1: P-4_R-13
       mode-2: [P-122_R-290, P-206_R-466]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-2, CH-3), object (O-1_R-83, O-16_R-102), mode-2 (P-122_R-290, P-206_R-466).
   - module: mdt/presence-detector
     alias: mdt/switch
     blocks: [switch]
@@ -98,7 +101,7 @@ includes:
               count: 4, stride: [0]}, {first: CH-9, count: 4, stride: [0]}]
       object: [O-1_R-84, O-2_R-85, O-3_R-89, O-16_R-104, O-17_R-103, O-18_R-108, O-132_R-60, O-132_R-61,
             O-132_R-65, O-134_R-21, O-137_R-33, O-137_R-34, O-137_R-39, O-139_R-44]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-1_R-84, O-2_R-85).
   - module: mdt/presence-detector
     alias: mdt/light-level
     blocks: [light-level]
@@ -107,7 +110,7 @@ includes:
     instance_bindings:
       channel: *id001
       object: [O-1_R-86, O-16_R-105]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-2, CH-3), object (O-1_R-86, O-16_R-105).
   - module: mdt/presence-detector
     alias: mdt/switch-status
     blocks: [switch-status]
@@ -116,7 +119,7 @@ includes:
     instance_bindings:
       channel: [CH-2, CH-3, {first: CH-7, count: 3, stride: [0]}, {first: CH-9, count: 3, stride: [0]}]
       object: [O-7_R-76, O-22_R-95, O-133_R-12, O-133_R-17, O-134_R-28, O-138_R-35, O-138_R-40, O-139_R-51]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-2, CH-3), object (O-7_R-76, O-22_R-95).
   - module: mdt/presence-detector
     alias: mdt/switch-9
     blocks: [switch-9]
@@ -126,7 +129,7 @@ includes:
       channel: &id003 [CH-7, CH-9]
       object-1: [O-132_R-69, O-137_R-49]
       object-2: [O-133_R-27, O-138_R-50]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-7, CH-9), object-1 (O-132_R-69, O-137_R-49), object-2 (O-133_R-27, O-138_R-50).
   - module: mdt/presence-detector
     alias: mdt/blind-travel-2
     blocks: [blind-travel-2]
@@ -136,7 +139,7 @@ includes:
       channel: *id003
       object-1: [O-132_R-70, O-137_R-52]
       object-2: [O-133_R-30, O-138_R-53]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-7, CH-9), object-1 (O-132_R-70, O-137_R-52), object-2 (O-133_R-30, O-138_R-53).
   - module: mdt/presence-detector
     alias: mdt/raw-button-2
     blocks: [raw-button-2]
@@ -145,7 +148,7 @@ includes:
     instance_bindings:
       channel: *id003
       object: [O-132_R-71, O-137_R-55]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-7, CH-9), object (O-132_R-71, O-137_R-55).
   - module: mdt/presence-detector
     alias: mdt/day-night-state-2
     blocks: [day-night-state-2]
@@ -153,7 +156,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object: [O-91_R-3, O-91_R-4]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-91_R-3, O-91_R-4).
   - module: mdt/presence-detector
     alias: mdt/external-motion-2
     blocks: [external-motion-2]
@@ -162,7 +165,7 @@ includes:
     instance_bindings:
       channel: &id004 {first: CH-2, count: 3, stride: [1]}
       object: [O-6_R-75, O-21_R-94, O-66_R-113]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-6_R-75, O-21_R-94).
   - module: mdt/presence-detector
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -173,7 +176,7 @@ includes:
               count: 3, stride: [0]}, CH-5]
       object: [O-8_R-77, O-9_R-81, O-10_R-82, O-23_R-96, O-24_R-100, O-25_R-101, O-68_R-115, O-69_R-119,
             O-70_R-120, O-84_R-127]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-5), object (O-8_R-77, O-9_R-81).
   - module: mdt/presence-detector
     alias: mdt/forced-switch-2
     blocks: [forced-switch-2]
@@ -182,7 +185,7 @@ includes:
     instance_bindings:
       channel: *id004
       object: [O-9_R-80, O-24_R-99, O-69_R-118]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-9_R-80, O-24_R-99).
   - module: mdt/presence-detector
     alias: mdt/scene-trigger-2
     blocks: [scene-trigger-2]
@@ -191,7 +194,7 @@ includes:
     instance_bindings:
       channel: *id001
       object: [O-1_R-88, O-16_R-107]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-2, CH-3), object (O-1_R-88, O-16_R-107).
   - module: mdt/presence-detector
     alias: mdt/detection-alarm-2
     blocks: [detection-alarm-2]
@@ -200,4 +203,10 @@ includes:
     instance_bindings:
       channel: CH-5
       object: [O-76_R-129, O-76_R-130, O-77_R-131]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-76_R-129, O-76_R-130).
+
+absence_evidence:
+  "11":
+    constant-light:
+      ref: O-115_R-143
+      reason: "Sends a result from a generic logic channel."

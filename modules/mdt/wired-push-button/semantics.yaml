@@ -79,6 +79,11 @@ blocks:
       - com_object: $object-1
         role: XDR-ForcedSwitch
     channel: $channel
+  - id: forced-switch-sender-application
+    block: XFB-ForcedSwitchSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-ForcedSwitch
   - id: function-lock
     block: XFB-FunctionLock
     datapoints:
@@ -99,16 +104,19 @@ blocks:
     channel: $channel
   - id: preset-value-sender-2
     block: XFB-PresetValueSender
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-PresetValue
   - id: scene-sender-2
     block: XFB-SceneSender
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-SceneTrigger
   - id: switch-key-3
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -129,6 +137,7 @@ blocks:
         role: DR-9
   - id: switch-key-5
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -138,6 +147,7 @@ blocks:
         role: DR-2
   - id: switch-key-mode
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -148,6 +158,7 @@ blocks:
         - {param: $mode-1, in: [0]}
   - id: switch-key-mode-2
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -158,6 +169,7 @@ blocks:
         - {param: $mode-1, in: [1]}
   - id: switch-key-mode-3
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -167,9 +179,9 @@ blocks:
       all:
         - {param: $mode-1, in: [1]}
         - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-4
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -179,7 +191,6 @@ blocks:
       all:
         - {param: $mode-1, in: [1]}
         - {param: $mode-2, in: [4]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-5
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -206,6 +217,7 @@ blocks:
         - {param: $mode-3, in: [25]}
   - id: switch-key-mode-7
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -215,9 +227,9 @@ blocks:
       all:
         - {param: $mode-1, in: [2]}
         - {param: $mode-2, in: [4]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-8
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -227,9 +239,9 @@ blocks:
       all:
         - {param: $mode-1, in: [3]}
         - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-9
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -239,9 +251,9 @@ blocks:
       all:
         - {param: $mode-1, in: [3]}
         - {param: $mode-2, in: [4]}
-        - {param: $mode-3, in: [24, 25]}
   - id: dim-key-3
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-6
     datapoints:
@@ -253,6 +265,7 @@ blocks:
         role: DR-3
   - id: blind-key-2
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -262,6 +275,7 @@ blocks:
         role: DR-6
   - id: raw-button-input-mode-2
     block: XFB-RawButtonInput
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-RawButton
@@ -272,6 +286,7 @@ blocks:
         - {param: $mode-3, in: [0]}
   - id: switch-key-mode-10
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -281,9 +296,9 @@ blocks:
       all:
         - {param: $mode-1, in: [2]}
         - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-11
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -310,6 +325,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-13
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -336,6 +352,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-15
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -349,6 +366,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-16
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -362,6 +380,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-17
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -375,6 +394,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-18
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -388,6 +408,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-19
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -401,6 +422,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-20
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -414,6 +436,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-21
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -427,6 +450,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-22
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -440,6 +464,7 @@ blocks:
         - {param: $mode-4, in: [24, 25]}
   - id: switch-key-mode-23
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -468,6 +493,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-25
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -496,6 +522,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-27
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -510,6 +537,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-28
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -524,6 +552,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-29
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -538,6 +567,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-30
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -552,6 +582,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-31
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -566,6 +597,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-32
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -580,6 +612,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-33
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -594,6 +627,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-34
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -608,6 +642,7 @@ blocks:
         - {param: $mode-5, in: [24, 25]}
   - id: dim-key-4
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-6
     datapoints:
@@ -617,6 +652,7 @@ blocks:
         role: DR-3
   - id: blind-key-mode
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -629,6 +665,7 @@ blocks:
         - {param: $mode-1, in: [0]}
   - id: blind-key-mode-2
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -640,6 +677,7 @@ blocks:
         - {param: $mode-2, in: [2]}
   - id: blind-key-mode-3
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -652,6 +690,7 @@ blocks:
         - {param: $mode-1, in: [0]}
   - id: blind-key-mode-4
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -664,6 +703,7 @@ blocks:
         - {param: $mode-1, in: [1]}
   - id: blind-key-mode-5
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -675,6 +715,7 @@ blocks:
         - {param: $mode-2, in: [2]}
   - id: blind-key-mode-6
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -687,6 +728,7 @@ blocks:
         - {param: $mode-1, in: [1]}
   - id: switch-key-mode-35
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -700,6 +742,7 @@ blocks:
         - {param: $mode-4, in: [24]}
   - id: switch-key-mode-36
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -713,6 +756,7 @@ blocks:
         - {param: $mode-4, in: [24]}
   - id: switch-key-mode-37
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -724,9 +768,9 @@ blocks:
         - {param: $mode-2, in: [1]}
         - {param: $mode-3, in: [4]}
         - {param: $mode-4, in: [0, 4, 5, 13, 25, 26]}
-        - {param: $mode-5, in: [24, 25]}
   - id: switch-key-mode-38
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -738,7 +782,6 @@ blocks:
         - {param: $mode-2, in: [2]}
         - {param: $mode-3, in: [4]}
         - {param: $mode-4, in: [0, 4, 5, 6, 13, 25, 26]}
-        - {param: $mode-5, in: [24, 25]}
   - id: day-night-state
     block: XFB-DisplayPanel
     datapoints:
@@ -788,8 +831,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [4]}
-        - {param: $mode-2, in: [0]}
-        - {param: $mode-3, in: [10]}
   - id: raw-button-input-mode-3
     block: XFB-RawButtonInput
     datapoints:
@@ -807,7 +848,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [4]}
   - id: scene-sender-mode-2
     block: XFB-SceneSender
     datapoints:
@@ -816,7 +856,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [4]}
   - id: preset-value-sender-mode
     block: XFB-PresetValueSender
     datapoints:
@@ -834,7 +873,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [3]}
   - id: preset-value-sender-mode-3
     block: XFB-PresetValueSender
     datapoints:
@@ -843,7 +881,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [6]}
   - id: preset-value-sender-mode-4
     block: XFB-PresetValueSender
     datapoints:
@@ -852,7 +889,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [7]}
   - id: preset-value-sender-mode-5
     block: XFB-PresetValueSender
     datapoints:
@@ -861,7 +897,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [8]}
   - id: preset-value-sender-mode-6
     block: XFB-PresetValueSender
     datapoints:
@@ -870,7 +905,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [2]}
   - id: preset-value-sender-mode-7
     block: XFB-PresetValueSender
     datapoints:
@@ -879,7 +913,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [3]}
   - id: preset-value-sender-mode-8
     block: XFB-PresetValueSender
     datapoints:
@@ -888,7 +921,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [6]}
   - id: preset-value-sender-mode-9
     block: XFB-PresetValueSender
     datapoints:
@@ -897,7 +929,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [7]}
   - id: preset-value-sender-mode-10
     block: XFB-PresetValueSender
     datapoints:
@@ -906,7 +937,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [8]}
   - id: preset-value-sender-mode-11
     block: XFB-PresetValueSender
     datapoints:
@@ -915,7 +945,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [9]}
   - id: preset-value-sender-mode-12
     block: XFB-PresetValueSender
     datapoints:
@@ -924,7 +953,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [9]}
   - id: switch-key-mode-41
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -951,7 +979,6 @@ blocks:
         - {param: $mode-2, in: [3]}
         - {param: $mode-3, in: [4]}
         - {param: $mode-4, in: [0, 4, 5, 6, 7, 13, 25, 26]}
-        - {param: $mode-5, in: [24, 25]}
   - id: blind-key-3
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
     function_types:
@@ -1072,7 +1099,6 @@ blocks:
       all:
         - {param: $mode-1, in: [1]}
         - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-46
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -1085,7 +1111,6 @@ blocks:
       all:
         - {param: $mode-1, in: [1]}
         - {param: $mode-2, in: [4]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-47
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -1098,7 +1123,6 @@ blocks:
       all:
         - {param: $mode-1, in: [2]}
         - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-48
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -1111,7 +1135,6 @@ blocks:
       all:
         - {param: $mode-1, in: [2]}
         - {param: $mode-2, in: [4]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-49
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -1124,7 +1147,6 @@ blocks:
       all:
         - {param: $mode-1, in: [3]}
         - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
-        - {param: $mode-3, in: [24, 25]}
   - id: switch-key-mode-50
     block: FB-Light.20Switching.20Sensor.20Basic
     function_types:
@@ -1137,7 +1159,6 @@ blocks:
       all:
         - {param: $mode-1, in: [3]}
         - {param: $mode-2, in: [4]}
-        - {param: $mode-3, in: [24, 25]}
   - id: dim-key-5
     block: FB-Dimming.20Sensor.20Basic
     function_types:
@@ -1650,7 +1671,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [4]}
   - id: scene-sender-mode-4
     block: XFB-SceneSender
     channel: $channel
@@ -1660,7 +1680,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [4]}
   - id: preset-value-sender-mode-13
     block: XFB-PresetValueSender
     channel: $channel
@@ -1670,7 +1689,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [2]}
   - id: preset-value-sender-mode-14
     block: XFB-PresetValueSender
     channel: $channel
@@ -1680,7 +1698,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [3]}
   - id: preset-value-sender-mode-15
     block: XFB-PresetValueSender
     channel: $channel
@@ -1690,7 +1707,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [6]}
   - id: preset-value-sender-mode-16
     block: XFB-PresetValueSender
     channel: $channel
@@ -1700,7 +1716,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [7]}
   - id: preset-value-sender-mode-17
     block: XFB-PresetValueSender
     channel: $channel
@@ -1710,7 +1725,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [8]}
   - id: preset-value-sender-mode-18
     block: XFB-PresetValueSender
     channel: $channel
@@ -1720,7 +1734,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [2]}
   - id: preset-value-sender-mode-19
     block: XFB-PresetValueSender
     channel: $channel
@@ -1730,7 +1743,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [3]}
   - id: preset-value-sender-mode-20
     block: XFB-PresetValueSender
     channel: $channel
@@ -1740,7 +1752,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [6]}
   - id: preset-value-sender-mode-21
     block: XFB-PresetValueSender
     channel: $channel
@@ -1750,7 +1761,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [7]}
   - id: preset-value-sender-mode-22
     block: XFB-PresetValueSender
     channel: $channel
@@ -1760,7 +1770,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [8]}
   - id: preset-value-sender-mode-23
     block: XFB-PresetValueSender
     channel: $channel
@@ -1770,7 +1779,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [9]}
   - id: preset-value-sender-mode-24
     block: XFB-PresetValueSender
     channel: $channel
@@ -1780,7 +1788,6 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [1]}
-        - {param: $mode-2, in: [9]}
   - id: display-presence-2
     block: XFB-DisplayPanel
     datapoints:
@@ -1879,9 +1886,9 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [0]}
   - id: dim-key-3-preset
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-6
     datapoints:
@@ -1893,6 +1900,7 @@ blocks:
         role: DR-3
   - id: blind-key-2-preset
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -1911,6 +1919,7 @@ blocks:
         - {param: $mode-2, in: [0]}
   - id: scene-sender-2-preset
     block: XFB-SceneSender
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-SceneTrigger
@@ -1922,9 +1931,9 @@ blocks:
     when:
       all:
         - {param: $mode-1, in: [0]}
-        - {param: $mode-2, in: [2]}
   - id: switch-key-3-preset
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -1932,6 +1941,7 @@ blocks:
         role: DR-1
   - id: switch-key-3-preset-2
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-1
     datapoints:
@@ -1939,6 +1949,7 @@ blocks:
         role: DR-1
   - id: blind-key-2-preset-2
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-7
     datapoints:
@@ -1948,6 +1959,7 @@ blocks:
         role: DR-6
   - id: raw-button-input-mode-2-preset
     block: XFB-RawButtonInput
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-RawButton
@@ -1958,21 +1970,25 @@ blocks:
         - {param: $mode-3, in: [0]}
   - id: scene-sender-2-preset-2
     block: XFB-SceneSender
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-SceneTrigger
   - id: preset-value-sender-2-preset
     block: XFB-PresetValueSender
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-PresetValue
   - id: preset-value-sender-2-preset-2
     block: XFB-PresetValueSender
+    channel: auto
     datapoints:
       - com_object: $object-1
         role: XDR-PresetValue
   - id: dim-key-4-preset
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types:
       - FT-6
     datapoints:

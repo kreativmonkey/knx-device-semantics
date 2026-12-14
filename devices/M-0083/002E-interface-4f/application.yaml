@@ -4,7 +4,18 @@ name: Four-contact interface with LED outputs
 variant: interface-4f
 versions:
   - "16"
+block_merges:
+  - command: [mdt/switch-key#1/switch-key, mdt/switch-key#4/switch-key, mdt/switch-key#5/switch-key, mdt/switch-key#7/switch-key, mdt/switch-key#10/switch-key, mdt/switch-key#11/switch-key, mdt/switch-key#14/switch-key, mdt/switch-key#15/switch-key, mdt/switch-key#17/switch-key, mdt/switch-key#20/switch-key, mdt/switch-key#21/switch-key, mdt/switch-key#24/switch-key, mdt/switch-key#25/switch-key, mdt/switch-key#27/switch-key, mdt/switch-key#30/switch-key, mdt/switch-key#31/switch-key, mdt/switch-key#34/switch-key, mdt/switch-key#35/switch-key, mdt/switch-key#37/switch-key, mdt/switch-key#40/switch-key]
+    feedback: [mdt/switch-key-3#1/switch-key-3, mdt/switch-key-3#4/switch-key-3, mdt/switch-key-3#2/switch-key-3, mdt/switch-key-3#3/switch-key-3, mdt/switch-key-3#6/switch-key-3, mdt/switch-key-3#7/switch-key-3, mdt/switch-key-3#10/switch-key-3, mdt/switch-key-3#8/switch-key-3, mdt/switch-key-3#9/switch-key-3, mdt/switch-key-3#12/switch-key-3, mdt/switch-key-3#13/switch-key-3, mdt/switch-key-3#16/switch-key-3, mdt/switch-key-3#14/switch-key-3, mdt/switch-key-3#15/switch-key-3, mdt/switch-key-3#18/switch-key-3, mdt/switch-key-3#19/switch-key-3, mdt/switch-key-3#22/switch-key-3, mdt/switch-key-3#20/switch-key-3, mdt/switch-key-3#21/switch-key-3, mdt/switch-key-3#24/switch-key-3]
 includes:
+  - module: mdt/binary-input
+    alias: mdt/status-led
+    blocks: [status-indicator]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object-1: {first: O-32_R-1, count: 4, stride: [1, 1]}
+      channel: CH-0
   - module: mdt/binary-input
     alias: mdt/switch-output
     blocks: [switch-output]
@@ -21,10 +32,9 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: {first: O-0_R-11000, count: 4, stride: [5, 28]}
-      preset-set-1: &id001 [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      preset-set-1: &id001 {first: P-1007_R-1007, count: 2, stride: [14, 14], repeat: 2}
       preset-set-2: &id002 {first: UP-5500_R-5500, count: 4, stride: [59, 59]}
       preset-set-3: &id003 {first: UP-5501_R-5501, count: 4, stride: [59, 59]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/switch-key
     blocks: [switch-key]
@@ -39,7 +49,7 @@ includes:
               O-10_R-11057, count: 3, stride: [0, 1]}, {first: O-12_R-10035, count: 3, stride: [0, 1]},
             O-15_R-52, {first: O-15_R-10038, count: 3, stride: [0, 1]}, {first: O-15_R-11085, count: 3,
               stride: [0, 1]}, {first: O-17_R-10041, count: 3, stride: [0, 1]}, O-0_R-23, O-10_R-24]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-46, O-5_R-48).
   - module: mdt/binary-input
     alias: mdt/raw-button-input-preset-1
     blocks: [raw-button-input-preset]
@@ -51,7 +61,6 @@ includes:
       preset-set-1: *id001
       preset-set-2: *id002
       preset-set-3: *id003
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/raw-button-input
     blocks: [raw-button-input]
@@ -61,7 +70,7 @@ includes:
       channel: CH-0
       object-1: [O-0_R-11005, O-0_R-11014, O-5_R-11033, O-5_R-11042, O-10_R-11061, O-10_R-11070,
             O-15_R-11089, O-15_R-11098]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-11005, O-0_R-11014).
   - module: mdt/binary-input
     alias: mdt/blind-key-preset-1
     blocks: [blind-key-preset-2]
@@ -73,7 +82,6 @@ includes:
       object-2: {first: O-1_R-11007, count: 4, stride: [5, 28]}
       preset-set-1: *id001
       preset-set-2: *id002
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/blind-key
     blocks: [blind-key]
@@ -83,7 +91,7 @@ includes:
       channel: CH-0
       object-1: [O-0_R-10000, O-10_R-10005]
       object-2: [O-1_R-10001, O-11_R-10006]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-10000, O-10_R-10005), object-2 (O-1_R-10001, O-11_R-10006).
   - module: mdt/binary-input
     alias: mdt/dim-key-2-preset-1
     blocks: [dim-key-2-preset-2]
@@ -95,7 +103,6 @@ includes:
       object-2: {first: O-1_R-11008, count: 4, stride: [5, 28]}
       preset-set-1: *id001
       preset-set-2: *id002
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/dim-key-2
     blocks: [dim-key-2]
@@ -105,7 +112,7 @@ includes:
       channel: CH-0
       object-1: [O-0_R-10004, O-10_R-10009]
       object-2: [O-1_R-10003, O-11_R-10008]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-10004, O-10_R-10009), object-2 (O-1_R-10003, O-11_R-10008).
   - module: mdt/binary-input
     alias: mdt/switch-key-3
     blocks: [switch-key-3]
@@ -117,7 +124,7 @@ includes:
             O-6_R-47, {first: O-6_R-11039, count: 3, stride: [0, 1]}, O-7_R-11038, O-8_R-11052, O-11_R-49, {
               first: O-11_R-11067, count: 3, stride: [0, 1]}, O-12_R-11066, O-13_R-11080, O-16_R-51, {first:
               O-16_R-11095, count: 3, stride: [0, 1]}, O-17_R-11094, O-18_R-11108]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-1_R-45, O-2_R-11010).
   - module: mdt/binary-input
     alias: mdt/forced-switch-sender
     blocks: [forced-switch-sender]
@@ -175,7 +182,7 @@ includes:
         - O-14_R-10007
         - {first: O-14_R-11074, count: 6, stride: [0, 1]}
         - {first: O-19_R-11102, count: 6, stride: [0, 1]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-4_R-10002, O-14_R-10007).
 family: binary-input
 derived_activation: true
 coverage:
@@ -188,6 +195,6 @@ coverage:
     value-key: covered
     pulse-counter: covered
     metering: not_present
-    status-led: not_present
+    status-led: covered
     lock: covered
     forced-operation: covered

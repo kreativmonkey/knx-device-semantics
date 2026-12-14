@@ -5,6 +5,7 @@ from kds.expand import expand_application
 from kds.fingerprint import load_fingerprint, write_fingerprint
 from kds.repo import load_repo
 from kds.source import read_application
+from kds.subset import catalog_fingerprint
 from kds.validate import validate
 
 _ROOT = Path(__file__).parents[3]
@@ -17,17 +18,17 @@ def test_examples_validate_clean(catalog_bundle: dict[str, Any]) -> None:
   assert all(app["manufacturer"] != "M-FFFF" for app in catalog_bundle["applications"])
 
 
-def test_example_fingerprint_matches_fixture(tmp_path: Path, application_xml: Path) -> None:
-  example = load_fingerprint(_EXAMPLE / "fingerprints/10.json.gz")
-  fixture = load_fingerprint(
-    write_fingerprint(read_application(application_xml), tmp_path, "example")
+def test_example_fingerprint_matches_fixture(tmp_path: Path) -> None:
+  app = read_application(Path(__file__).parent / "fixtures/worked-example.xml")
+  committed = _EXAMPLE / "fingerprints/10.json.gz"
+  generated = write_fingerprint(
+    app, tmp_path, "example", data=catalog_fingerprint(app, _ROOT, _EXAMPLE)
   )
-  assert fixture.application_id == example.application_id
+  assert generated.read_bytes() == committed.read_bytes()
+  example = load_fingerprint(committed)
   assert example.scope == "subset"
-  assert example.channel_ids <= fixture.channel_ids
   assert "O-10_R-2" not in example.ko_by_id
-  assert example.ko_by_id["O-10_R-1"].dpt == fixture.ko_by_id["O-10_R-1"].dpt
-  assert example.param_by_id["P-1_R-1"] == fixture.param_by_id["P-1_R-1"]
+  assert example.activation is not None
 
 
 def test_example_includes_a_module_and_selects_the_active_ref() -> None:

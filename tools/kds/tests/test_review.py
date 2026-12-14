@@ -1,16 +1,21 @@
 import gzip
 import json
+import sys
+from hashlib import sha256
+from itertools import product
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
-from kds.fingerprint import application_fingerprint, write_fingerprint
+from kds.fingerprint import application_fingerprint, load_fingerprint, write_fingerprint
 from kds.model import Block, Profile
 from kds.scaffold import scaffold
 from kds.source import read_application
 from kds.subset import catalog_fingerprint
 from kds.validate import validate
-from kds.validate.rules_profiles import activation_proven, profile_settings
+from kds.validate.reachability import Reachability, exact_reachability
+from kds.validate.rules_profiles import activation_proven, activation_reachability, profile_settings
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -98,6 +103,229 @@ def test_channel_membership_rejects_swapped_refs(tmp_path: Path) -> None:
   assert any("CH-2" in f.message and f.rule == "R24" for f in validate(tmp_path))
 
 
+def test_validator_rejects_a_block_with_mutually_exclusive_ets_refs(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "assignment.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\n"
+    "blocks:\n"
+    "  - id: relay\n"
+    "    block: FB-Example\n"
+    "    datapoints:\n"
+    "      - {com_object: O-10_R-1, role: DR-1}\n"
+    "      - {com_object: O-10_R-2, role: DR-1}\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  findings = validate(tmp_path)
+  assert not any(finding.rule == "R24" for finding in findings)
+  assert any(
+    finding.rule == "R25" and finding.severity == "error" and "relay" in finding.message
+    for finding in findings
+  )
+
+
+def test_build_rejects_an_impossible_block_after_independent_alternatives(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import BundleValidationError, build_bundle
+  from kds.cli import main
+
+  app_id = "M-FFFF_A-0001-10-ABCD"
+  clauses = [
+    *[((index, 1), (index + 1, 1)) for index in range(1, 21, 2)],
+    *[((21, left), (22, right)) for left, right in product((0, 1), repeat=2)],
+  ]
+  params = range(1, 23)
+  objects = range(1, 15)
+  xml = tmp_path / "alternatives.xml"
+  xml.write_text(
+    "\n".join(
+      [
+        f'<KNX><ApplicationProgram Id="{app_id}"><Static><ParameterTypes>',
+        f'<ParameterType Id="{app_id}_PT-1"><TypeNumber Type="unsignedInt" SizeInBit="1" '
+        'minInclusive="0" maxInclusive="1"/></ParameterType></ParameterTypes><Parameters>',
+        *(
+          f'<Parameter Id="{app_id}_P-{p}" Value="0" ParameterType="{app_id}_PT-1"/>'
+          for p in params
+        ),
+        "</Parameters><ParameterRefs>",
+        *(f'<ParameterRef Id="{app_id}_P-{p}_R-1" RefId="{app_id}_P-{p}"/>' for p in params),
+        "</ParameterRefs><ComObjectTable>",
+        *(
+          f'<ComObject Id="{app_id}_O-{n}" Number="{n}" Name="Output {n}" '
+          'DatapointType="DPST-1-1" ObjectSize="1 Bit"/>'
+          for n in objects
+        ),
+        "</ComObjectTable><ComObjectRefs>",
+        *(f'<ComObjectRef Id="{app_id}_O-{n}_R-1" RefId="{app_id}_O-{n}"/>' for n in objects),
+        f'</ComObjectRefs></Static><Dynamic><Channel Id="{app_id}_CH-1" Number="1">',
+        f'<ParameterBlock Id="{app_id}_PB-1">',
+        *(f'<ParameterRefRef RefId="{app_id}_P-{p}_R-1"/>' for p in params),
+        *(
+          f'<choose ParamRefId="{app_id}_P-{p}_R-1"><when test="{value}">'
+          f'<ComObjectRefRef RefId="{app_id}_O-{index}_R-1"/></when></choose>'
+          for index, clause in enumerate(clauses, 1)
+          for p, value in clause
+        ),
+        "</ParameterBlock></Channel></Dynamic></ApplicationProgram></KNX>",
+      ]
+    )
+  )
+  app = read_application(xml)
+  directory = scaffold(app, tmp_path, "example")
+  monkeypatch.chdir(tmp_path)
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  path = directory / "semantics.yaml"
+  source = (
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n    datapoints:\n"
+  )
+  points = [f"      - {{com_object: O-{n}_R-1, role: DR-1}}\n" for n in objects]
+  path.write_text(source + "".join(points))
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  with pytest.raises(BundleValidationError, match=r"R25 error: Block relay is unreachable"):
+    build_bundle(tmp_path, "2026.12.14")
+  path.write_text(source + "".join(points[:-1]))
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert build_bundle(tmp_path, "2026.12.14")["applications"][0]["blocks"][0]["id"] == "relay"
+
+
+def test_validator_rejects_inconclusive_reachability(tmp_path: Path) -> None:
+  xml = tmp_path / "unknown-domain.xml"
+  source = (FIXTURES / "hidden-selector.xml").read_text()
+  xml.write_text(
+    source.replace(
+      '<TypeNumber Type="unsignedInt" SizeInBit="8" minInclusive="0" maxInclusive="255"/>',
+      '<TypeText SizeInBit="8"/>',
+    )
+  )
+  app = read_application(xml)
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any(
+    finding.rule == "R25" and finding.severity == "error" and "inconclusive" in finding.message
+    for finding in validate(tmp_path)
+  )
+
+
+def test_build_checks_reachability_after_ets_assignments(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import BundleValidationError, build_bundle
+  from kds.cli import main
+
+  app = read_application(FIXTURES / "assignment.xml")
+  directory = scaffold(app, tmp_path, "example")
+  monkeypatch.chdir(tmp_path)
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  for mode in (0, 1):
+    (directory / "semantics.yaml").write_text(
+      "verification: inferred\nblocks:\n"
+      "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+      f"    when: {{all: [{{param: P-1_R-1, in: [{mode}]}}]}}\n"
+      "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    )
+    write_fingerprint(
+      app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+    )
+    if mode == 0:
+      assert build_bundle(tmp_path, "2026.12.14")["applications"][0]["blocks"][0]["id"] == "relay"
+    else:
+      with pytest.raises(BundleValidationError, match=r"R25 error: Block relay is unreachable"):
+        build_bundle(tmp_path, "2026.12.14")
+
+
+def test_build_rejects_out_of_range_ets_selector(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import BundleValidationError, build_bundle
+  from kds.cli import main
+
+  source = (FIXTURES / "hidden-selector.xml").read_text()
+  xml = tmp_path / "one-bit.xml"
+  xml.write_text(
+    source.replace('SizeInBit="8" minInclusive="0" maxInclusive="255"', 'SizeInBit="1"').replace(
+      'test="1"><ComObjectRefRef RefId="M-FFFF_A-0001-10-ABCD_O-10_R-1"',
+      'test="2"><ComObjectRefRef RefId="M-FFFF_A-0001-10-ABCD_O-10_R-1"',
+    )
+  )
+  app = read_application(xml)
+  directory = scaffold(app, tmp_path, "example")
+  monkeypatch.chdir(tmp_path)
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  fp = load_fingerprint(
+    write_fingerprint(
+      app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+    )
+  )
+  assert fp.activation is not None
+  assert exact_reachability(fp.activation.for_ref("O-10_R-1"), fp) is Reachability.UNSATISFIABLE
+  with pytest.raises(BundleValidationError, match=r"R25 error: Block relay is unreachable"):
+    build_bundle(tmp_path, "2026.12.14")
+
+
+def test_missing_numeric_bounds_cannot_supply_a_witness() -> None:
+  app = read_application(FIXTURES / "assignment.xml")
+  fp = application_fingerprint(app)
+  record = next(p for p in fp.parameters if p.id == "P-2_R-2")
+  fp = fp.model_copy(
+    update={"parameters": [record.model_copy(update={"maximum": None})], "activation": None}
+  )
+  guard = ("in", "P-2_R-2", (300,))
+  assert exact_reachability(guard, fp) is Reachability.INCONCLUSIVE
+  assert activation_reachability(guard, fp) is Reachability.INCONCLUSIVE
+
+
+def test_validator_does_not_infer_a_channel_across_exclusive_placements(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "channels-opposite-modes.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: split\n    block: FB-Example\n    datapoints:\n"
+    "      - {com_object: O-11_R-1, role: DR-1}\n"
+    "      - {com_object: O-12_R-1, role: DR-1}\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert not any(finding.rule in {"R24", "R25"} for finding in validate(tmp_path))
+
+
+def test_validator_requires_a_channel_when_all_refs_share_one_placement(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "binding.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: input\n    block: FB-Example\n"
+    "    datapoints: [{com_object: O-11_R-1, role: DR-1}]\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any(
+    finding.rule == "R24" and finding.severity == "error" and "CH-1" in finding.message
+    for finding in validate(tmp_path)
+  )
+
+
 def test_scaffold_enables_derived_activation(tmp_path: Path) -> None:
   directory = scaffold(read_application(FIXTURES / "assignment.xml"), tmp_path, "example")
   assert "derived_activation: true" in (directory / "application.yaml").read_text()
@@ -152,6 +380,133 @@ def test_reviewed_absence_claims_are_corrected() -> None:
     assert raw["coverage"][version][feature] != "not_present"
 
 
+def test_absence_audit_requires_current_evidence(
+  tmp_path: Path, application_xml: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.coverage_audit import main
+
+  directory = scaffold(read_application(application_xml), tmp_path, "example")
+  (tmp_path / "library").mkdir()
+  (tmp_path / "library/families.yaml").write_text(
+    "families: {test: {name: Test, features: {scenes: Scene recall}}}\n"
+  )
+  path = directory / "application.yaml"
+  source = path.read_text() + 'family: test\ncoverage: {"10": {scenes: not_present}}\n'
+  path.write_text(source)
+  monkeypatch.setattr(sys, "argv", ["coverage_audit", "--root", str(tmp_path)])
+  full_path = tmp_path / "local" / directory.relative_to(tmp_path) / "fingerprints/10.json.gz"
+  full = json.loads(gzip.decompress(full_path.read_bytes()))
+  matching = next(ko for ko in full["com_objects"] if ko["id"] == "O-10_R-1")
+  matching["name"] = "Scene trigger"
+  full_path.write_bytes(gzip.compress(json.dumps(full).encode()))
+  with pytest.raises(SystemExit) as missing:
+    main()
+  assert missing.value.code == 1
+  evidence = 'absence_evidence: {"10": {scenes: {ref: %s, reason: Sends a scene trigger only}}}\n'
+  path.write_text(source + evidence % "O-10_R-2")
+  with pytest.raises(SystemExit) as stale:
+    main()
+  assert stale.value.code == 1
+  path.write_text(source + evidence % "O-10_R-1")
+  main()
+
+
+def test_source_informed_audit_requires_the_exact_build_xml(
+  tmp_path: Path,
+  application_xml: Path,
+  knxprod: Path,
+  monkeypatch: pytest.MonkeyPatch,
+  capsys: pytest.CaptureFixture[str],
+) -> None:
+  from kds.coverage_audit import main
+
+  app = read_application(application_xml)
+  directory = scaffold(app, tmp_path, "example")
+  (tmp_path / "library").mkdir()
+  (tmp_path / "library/families.yaml").write_text(
+    "families: {test: {name: Test, features: {scenes: Scene recall}}}\n"
+  )
+  path = directory / "application.yaml"
+  path.write_text(
+    path.read_text() + 'family: test\ncoverage: {"10": {scenes: not_present}}\n'
+    'absence_evidence: {"10": {scenes: {ref: O-10_R-1, reason: Switches a relay}}}\n'
+  )
+  other = app.app_id.full.replace("ABCD", "DEAD")
+  archive = tmp_path / "other.knxprod"
+  with ZipFile(archive, "w") as package:
+    package.writestr(
+      f"M-FFFF/{other}.xml", application_xml.read_text().replace(app.app_id.full, other)
+    )
+  command = ["coverage_audit", "--root", str(tmp_path)]
+  monkeypatch.setattr(sys, "argv", command)
+  main()
+  monkeypatch.setattr(sys, "argv", [*command, "--source", str(knxprod)])
+  main()
+  capsys.readouterr()
+  monkeypatch.setattr(sys, "argv", [*command, "--source", str(archive)])
+  with pytest.raises(SystemExit) as incomplete:
+    main()
+  assert incomplete.value.code == 1
+  assert f"Missing ETS XML for {app.app_id.full} (1 claims)" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("extra_candidate", [True, False], ids=["second-candidate", "wrong-build"])
+def test_absence_audit_rejects_unreviewed_refs_or_builds(
+  tmp_path: Path,
+  application_xml: Path,
+  monkeypatch: pytest.MonkeyPatch,
+  capsys: pytest.CaptureFixture[str],
+  extra_candidate: bool,
+) -> None:
+  from kds.coverage_audit import main
+
+  directory = scaffold(read_application(application_xml), tmp_path, "example")
+  (tmp_path / "library").mkdir()
+  (tmp_path / "library/families.yaml").write_text(
+    "families: {test: {name: Test, features: {scenes: Scene recall}}}\n"
+  )
+  path = directory / "application.yaml"
+  path.write_text(
+    path.read_text() + 'family: test\ncoverage: {"10": {scenes: not_present}}\n'
+    'absence_evidence: {"10": {scenes: {ref: O-10_R-1, reason: Sends a scene trigger}}}\n'
+  )
+  full_path = tmp_path / "local" / directory.relative_to(tmp_path) / "fingerprints/10.json.gz"
+  full = json.loads(gzip.decompress(full_path.read_bytes()))
+  refs = {ko["id"]: ko for ko in full["com_objects"]}
+  refs["O-10_R-1"]["name"] = "Scene trigger"
+  if extra_candidate:
+    refs["O-10_R-2"]["name"] = "Scene recall"
+    full["activation"]["refs"]["O-10_R-2"] = len(full["activation"]["expressions"])
+    full["activation"]["expressions"].append(True)
+  else:
+    full["application_id"] = "M-FFFF_A-0001-10-DEAD"
+    full["hash"] = "DEAD"
+  full_path.write_bytes(gzip.compress(json.dumps(full).encode()))
+  monkeypatch.setattr(sys, "argv", ["coverage_audit", "--root", str(tmp_path)])
+  with pytest.raises(SystemExit) as failure:
+    main()
+  assert failure.value.code == 1
+  message = "candidate O-10_R-2" if extra_candidate else "unapproved full fingerprint"
+  assert message in capsys.readouterr().out
+  if extra_candidate:
+    path.write_text(
+      path.read_text().split("absence_evidence:")[0] + 'absence_evidence: {"10": {scenes: ['
+      "{refs: [O-10_R-1, O-10_R-2], reason: Carries a local scene selection}]}}\n"
+    )
+  else:
+    checksum = sha256((directory / "fingerprints/10.json.gz").read_bytes()).hexdigest()
+    approved = (
+      path.read_text() + 'compatible_build_hashes: {"10": {DEAD: '
+      f'{{fingerprint_sha256: "{checksum}", activation_sha256: "{"a" * 64}"}}}}}}\n'
+    )
+    path.write_text(approved.replace(checksum, "b" * 64))
+    with pytest.raises(SystemExit) as stale_approval:
+      main()
+    assert stale_approval.value.code == 1
+    path.write_text(approved)
+  main()
+
+
 def test_module_assignments_resolve_local_aliases(tmp_path: Path, module_xml: Path) -> None:
   original = module_xml.read_text()
   selector = "_MD-01_P-01_R-01"
@@ -196,7 +551,7 @@ def test_release_withholds_assignment_invalidated_preset(
   )
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
     "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
   )
   (directory / "profiles.yaml").write_text(

@@ -81,6 +81,17 @@ and `00C8`. These entries are outside the current inventory. The checklist and t
 archive show no MDT application or product row available solely in a legacy `.vd*` format.
 [Discontinued ETS data](https://www.mdt-group.com/static/produktarchiv/download-archiv.html)
 
+## Preset omissions after activation review
+
+| Application | Omitted presets | Reason |
+| --- | ---: | --- |
+| `00F2/12` | 30 | Hardware selection `P-10_R-0=1` hides the selected primary key slots for assignment values 2 and 3, the secondary key slots for assignment value 2, and the rocker slot for assignment value 1. |
+| `0476/10` | 4 | Hardware selection `P-190_R-190=1` hides the third paired input slot. The affected presets are the two blind variants, dimming and switching. |
+
+Each application records the expanded preset IDs and omission reason in its
+`profiles.yaml`. Both proofs isolate the hardware selection from the remaining
+preset writes. Configurations that expose the mapped slots retain their presets.
+
 ## Open checks on devices and in ETS projects
 
 | Family | What still needs confirmation |

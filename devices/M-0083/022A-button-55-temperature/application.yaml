@@ -7,6 +7,14 @@ versions:
   - "21"
 includes:
   - module: mdt/wired-push-button
+    alias: mdt/forced-operation
+    blocks: [forced-switch-sender]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: {first: MD-1_M-1_MI-1_O-2-0_R-44, count: 2, stride: [0, 1, 0, 0, 0, 0]}
+      channel: CH-4
+  - module: mdt/wired-push-button
     alias: mdt/switch-key-3-preset-1
     blocks: [switch-key-3-preset]
     instances: "1..4"
@@ -14,12 +22,11 @@ includes:
     module_def: $slot
     instance_bindings:
       object-1: O-2-0_R-1
-      preset-set-1: &id003 [P-8_R-16, P-8_R-16, P-9_R-21, P-9_R-21]
+      preset-set-1: &id003 {first: P-8_R-16, count: 2, stride: [1, 5], repeat: 2}
       slot: &id004 {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}
     local_parameter_bindings:
       preset-set-2: P-2_R-2
       preset-set-3: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-3
     blocks: [switch-key-3]
@@ -31,7 +38,7 @@ includes:
                 O-2-2_R-2, O-2-2_R-6, O-2-0_R-9, O-2-4_R-3, O-2-4_R-7, O-2-2_R-39, O-2-2_R-19, O-2-4_R-29]}
         - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-0_R-1, O-2-2_R-2, O-2-0_R-63, O-2-2_R-75,
                 O-2-4_R-3, O-2-0_R-4, O-2-2_R-34, O-2-2_R-14, O-2-4_R-24]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1, MD-1_M-2_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-5
     blocks: [switch-key-5]
@@ -46,7 +53,7 @@ includes:
         - {slots: {first: MD-2_M-3_MI-1, count: 4, stride: [0, 1, 0]}, refs: [O-2-1_R-5, O-2-1_R-126,
                 O-2-3_R-138]}
         - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-1_R-65, O-2-3_R-77]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1, MD-1_M-2_MI-1), object-2 (MD-1_M-1_MI-1, MD-1_M-2_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode
     blocks: [switch-key-mode]
@@ -143,7 +150,6 @@ includes:
       slot: *id004
     local_parameter_bindings:
       preset-set-2: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/blind-key-2-preset-1
     blocks: [blind-key-2-preset]
@@ -157,7 +163,6 @@ includes:
       slot: *id004
     local_parameter_bindings:
       preset-set-2: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/blind-key-2
     blocks: [blind-key-2]
@@ -172,7 +177,7 @@ includes:
         - {first: MD-2_M-3_MI-1_O-2-4_R-154, count: 4, stride: [0, 1, 0, 0, 0, 0]}
         - MD-1_M-1_MI-1_O-2-4_R-92
         - MD-1_M-2_MI-1_O-2-4_R-92
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1_O-2-3_R-91, MD-1_M-2_MI-1_O-2-3_R-91), object-2 (MD-1_M-1_MI-1_O-2-4_R-92, MD-1_M-2_MI-1_O-2-4_R-92).
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-2-preset-1
     blocks: [raw-button-input-mode-2-preset]
@@ -192,7 +197,6 @@ includes:
       preset-set-2: P-2_R-2
       preset-set-3: P-4_R-4
       preset-set-6: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-2-preset-1
     blocks: [scene-sender-2-preset]
@@ -206,7 +210,6 @@ includes:
     local_parameter_bindings:
       preset-set-2: P-2_R-2
       preset-set-3: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-2
     blocks: [scene-sender-2]
@@ -218,7 +221,7 @@ includes:
                 O-2-0_R-52, O-2-0_R-113, O-2-0_R-130, O-2-2_R-142, O-2-2_R-43, O-2-2_R-23, O-2-4_R-33]}
         - {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-0_R-8, O-2-0_R-49, O-2-0_R-69, O-2-2_R-81,
                 O-2-2_R-38, O-2-2_R-18, O-2-4_R-28]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1, MD-1_M-2_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-2-preset-1
     blocks: [preset-value-sender-2-preset]
@@ -233,7 +236,6 @@ includes:
       preset-set-2: P-2_R-2
       preset-set-3: P-19_R-38
       preset-set-4: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-2
     blocks: [preset-value-sender-2]
@@ -256,7 +258,7 @@ includes:
                 O-2-0_R-12, O-2-0_R-56, O-2-0_R-73, O-2-2_R-85, O-2-2_R-16, O-2-2_R-17, O-2-2_R-19,
                 O-2-2_R-20, O-2-2_R-21, O-2-2_R-42, O-2-4_R-26, O-2-4_R-27, O-2-4_R-29, O-2-4_R-30,
                 O-2-4_R-31, O-2-2_R-22, O-2-4_R-32]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1, MD-1_M-2_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-11
     blocks: [switch-key-mode-11]
@@ -604,7 +606,7 @@ includes:
       channel: CH-3
       object-1: [O-42_R-1121, O-42_R-1125, O-45_R-1129, O-45_R-1133, O-48_R-1137, O-48_R-1141, O-51_R-1145,
             O-51_R-1149]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-42_R-1121, O-42_R-1125).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
@@ -614,7 +616,7 @@ includes:
       channel: CH-3
       object-1: [O-42_R-1122, O-42_R-1126, O-45_R-1130, O-45_R-1134, O-48_R-1138, O-48_R-1142, O-51_R-1146,
             O-51_R-1150]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-42_R-1122, O-42_R-1126).
   - module: mdt/wired-push-button
     alias: mdt/indoor-climate-sensor
     blocks: [indoor-climate-sensor]
@@ -632,7 +634,7 @@ includes:
       channel: [CH-2, {first: CH-4, count: 6, stride: [0]}]
       object-1: [O-60_R-1088, MD-2_M-3_MI-1_O-2-9_R-158, MD-2_M-4_MI-1_O-2-9_R-158, MD-1_M-1_MI-1_O-2-9_R-95,
         MD-2_M-5_MI-1_O-2-9_R-158, MD-2_M-6_MI-1_O-2-9_R-158, MD-1_M-2_MI-1_O-2-9_R-95]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-2), object-1 (O-60_R-1088, MD-2_M-3_MI-1_O-2-9_R-158).
   - module: mdt/wired-push-button
     alias: mdt/status-indicator
     blocks: [status-indicator]
@@ -642,7 +644,7 @@ includes:
       channel: CH-2
       object-1: [MD-3_M-14_MI-1_O-2-0_R-1, MD-3_M-13_MI-1_O-2-0_R-1, MD-3_M-15_MI-1_O-2-0_R-1,
             MD-3_M-16_MI-1_O-2-0_R-1]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-3_M-14_MI-1_O-2-0_R-1, MD-3_M-13_MI-1_O-2-0_R-1).
   - module: mdt/wired-push-button
     alias: mdt/status-indicator-2
     blocks: [status-indicator-2]
@@ -652,7 +654,7 @@ includes:
       channel: CH-2
       object-1: [MD-3_M-14_MI-1_O-2-4_R-2, MD-3_M-13_MI-1_O-2-4_R-2, MD-3_M-15_MI-1_O-2-4_R-2,
             MD-3_M-16_MI-1_O-2-4_R-2]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-3_M-14_MI-1_O-2-4_R-2, MD-3_M-13_MI-1_O-2-4_R-2).
 family: wired-push-button
 derived_activation: true
 coverage:
@@ -672,7 +674,7 @@ coverage:
     brightness: not_present
     lock: covered
     raw-key: covered
-    forced-operation: not_present
+    forced-operation: covered
   "21":
     switch-key: covered
     dim-key: covered
@@ -689,4 +691,102 @@ coverage:
     brightness: not_present
     lock: covered
     raw-key: covered
-    forced-operation: not_present
+    forced-operation: covered
+
+absence_evidence:
+  "20":
+    brightness:
+      - refs:
+          - MD-1_M-1_MI-1_O-2-1_R-55
+          - MD-1_M-2_MI-1_O-2-1_R-55
+          - {first: MD-2_M-3_MI-1_O-2-1_R-119, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+        reason: "Receives feedback for the controlled light level."
+      - refs:
+          - MD-1_M-1_MI-1_O-2-0_R-11
+        reason: "Sends a key's configured illuminance value."
+      - refs:
+          - MD-1_M-1_MI-1_O-2-0_R-54
+          - MD-1_M-2_MI-1_O-2-0_R-54
+          - MD-1_M-1_MI-1_O-2-0_R-72
+          - MD-1_M-2_MI-1_O-2-0_R-72
+          - MD-1_M-1_MI-1_O-2-2_R-21
+          - MD-1_M-2_MI-1_O-2-2_R-21
+          - MD-1_M-1_MI-1_O-2-2_R-41
+          - MD-1_M-2_MI-1_O-2-2_R-41
+          - MD-1_M-1_MI-1_O-2-2_R-84
+          - MD-1_M-2_MI-1_O-2-2_R-84
+          - MD-1_M-1_MI-1_O-2-4_R-31
+          - MD-1_M-2_MI-1_O-2-4_R-31
+          - MD-1_M-2_MI-1_O-2-0_R-11
+          - {first: MD-2_M-3_MI-1_O-2-0_R-16, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-0_R-55, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-0_R-118, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-0_R-133, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-2_R-26, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-2_R-46, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-2_R-145, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-4_R-36, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+        reason: "Sends an illuminance value chosen for the key gesture."
+    day-night:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    display-alarm:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    display-presence:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    display-text:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    thermostat:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+  "21":
+    brightness:
+      - refs:
+          - MD-1_M-1_MI-1_O-2-1_R-55
+          - MD-1_M-2_MI-1_O-2-1_R-55
+          - {first: MD-2_M-3_MI-1_O-2-1_R-119, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+        reason: "Receives feedback for the controlled light level."
+      - refs:
+          - MD-1_M-1_MI-1_O-2-0_R-11
+        reason: "Sends a key's configured illuminance value."
+      - refs:
+          - MD-1_M-1_MI-1_O-2-0_R-54
+          - MD-1_M-2_MI-1_O-2-0_R-54
+          - MD-1_M-1_MI-1_O-2-0_R-72
+          - MD-1_M-2_MI-1_O-2-0_R-72
+          - MD-1_M-1_MI-1_O-2-2_R-21
+          - MD-1_M-2_MI-1_O-2-2_R-21
+          - MD-1_M-1_MI-1_O-2-2_R-41
+          - MD-1_M-2_MI-1_O-2-2_R-41
+          - MD-1_M-1_MI-1_O-2-2_R-84
+          - MD-1_M-2_MI-1_O-2-2_R-84
+          - MD-1_M-1_MI-1_O-2-4_R-31
+          - MD-1_M-2_MI-1_O-2-4_R-31
+          - MD-1_M-2_MI-1_O-2-0_R-11
+          - {first: MD-2_M-3_MI-1_O-2-0_R-16, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-0_R-55, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-0_R-118, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-0_R-133, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-2_R-26, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-2_R-46, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-2_R-145, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+          - {first: MD-2_M-3_MI-1_O-2-4_R-36, count: 4, stride: [0, 1, 0, 0, 0, 0]}
+        reason: "Sends an illuminance value chosen for the key gesture."
+    day-night:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    display-alarm:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    display-presence:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    display-text:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."
+    thermostat:
+      ref: MD-1_M-1_MI-1_O-2-0_R-1
+      reason: "Sends a key press switching telegram."

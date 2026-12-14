@@ -215,6 +215,14 @@ each slot. For a qualified KO selector emitted by such a segment use
 number of explicit entries per application. Every resolved ref must be in the fingerprint
 for the covered version.
 
+Bind a block's ETS channel whenever all its refs share one known placement. A
+reusable block can use a bound channel selector or opt into `channel: auto` when
+its placement varies with the fingerprint. Expansion resolves `auto` when every
+ref has the same singleton ETS membership. An application can place a ref in
+different channels in different modes. Aggregate membership cannot establish a
+joint placement for such a block. Application-level channel bindings such
+as `CH-2` also work in module slots that have no matching local channel.
+
 The fingerprint contains concrete instance IDs for fixed slots and possible instance IDs for
 bounded repeats. Nested submodules retain their ETS paths. For example, an include can select
 `MD-1_M-{n}_MI-1_SM-1_M-1_MI-1` and use the selector `SM-1_O-2_R-1` inside that instance.
@@ -226,6 +234,13 @@ Expansion qualifies module block IDs as `<module-id>#<instance>/<local-id>`. A d
 profile can set `scope: {module: openknx/virtual-button, instance: 3}` and provide an
 expanded block such as `openknx/virtual-button#3/input`. Verify every instance across all
 covered versions.
+
+Place a command and its feedback in the same block when both refs describe one
+function in the same ETS mode. For independently expanded blocks that only pair
+on specific applications, use `block_merges` in `application.yaml`. Each row pairs
+expanded `command` and `feedback` block IDs or equally sized series of IDs and can
+limit the pair to listed versions. Expansion retains the command block's ID and
+rewrites profile `provides` references to that ID.
 
 Use `activation_conditions` when an ETS selector determines the presence of the module or
 its refs. Expansion adds these conditions to each block's `when.all` and each profile's
@@ -321,7 +336,8 @@ local evidence for the role assignment. The bundle records the selected role alo
 | R21 | Family reviews cover every checklist feature for each published firmware. |
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 | R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
-| R24 | An authored block channel must match a known ETS placement unless the KO has a channel-independent placement. |
+| R24 | An authored channel must match ETS placement. A block whose refs share a unique known channel must export that channel. |
+| R25 | A block's ETS visibility and authored conditions must be proved reachable together with effective ETS values after assignments and within the native parameter domains. An inconclusive proof is an error. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names

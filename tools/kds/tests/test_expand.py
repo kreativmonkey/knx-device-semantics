@@ -15,6 +15,7 @@ from kds.model import (
   ModuleFile,
   ModuleInclude,
   Profile,
+  ProfileAdjustment,
   ProfileSetting,
   ProfilesFile,
   Scope,
@@ -100,6 +101,36 @@ def test_name_template_expands_all_instances(tmp_path: Path, application_xml: Pa
   assert expanded.profiles[1].provides == [f"{MODULE_ID}#2/button-2"]
 
 
+def test_profile_adjustments_target_expanded_firmware_presets(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1")
+  entry.application.versions.append("11")
+  entry.fingerprints["11"] = entry.fingerprints["10"].model_copy(update={"version": "11"})
+  prerequisite = Condition.model_validate({"param": "P-1_R-1", "in": [0]})
+  entry.profiles.adjustments = [
+    ProfileAdjustment(
+      profiles=[f"{MODULE_ID}#1/press-1"],
+      versions=["11"],
+      omit="The first button is unavailable in this hardware configuration.",
+    ),
+    ProfileAdjustment(
+      profiles=[f"{MODULE_ID}#2/press-2"], versions=["11"], prerequisites=[prerequisite]
+    ),
+  ]
+  first = expand_application(repo, entry, "10")
+  second = expand_application(repo, entry, "11")
+  assert not first.findings and not second.findings
+  assert [profile.id for profile in first.profiles] == [
+    f"{MODULE_ID}#1/press-1",
+    f"{MODULE_ID}#2/press-2",
+  ]
+  assert not any(profile.prerequisites for profile in first.profiles)
+  assert [profile.id for profile in second.profiles] == [f"{MODULE_ID}#2/press-2"]
+  assert second.profiles[0].prerequisites == [prerequisite]
+  assert second.profile_origins == first.profile_origins[1:]
+
+
 def test_module_scope_rejects_provides_from_another_instance(
   tmp_path: Path, application_xml: Path
 ) -> None:
@@ -174,11 +205,9 @@ def test_name_template_ref_suffix(tmp_path: Path, application_xml: Path) -> None
 
 
 def test_ref_template_renders_padded_instance(tmp_path: Path, application_xml: Path) -> None:
-  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", instances="1..1")
-  fingerprint = entry.fingerprints["10"]
-  index = next(i for i, ko in enumerate(fingerprint.com_objects) if ko.name == "BTN_1In1")
-  reference = fingerprint.com_objects[index]
-  fingerprint.com_objects[index] = reference.model_copy(update={"id": "O-11_R-01"})
+  padded = tmp_path / "padded-refs.xml"
+  padded.write_text(application_xml.read_text().replace("_O-11_R-1", "_O-11_R-01"))
+  repo, entry = _entries(tmp_path, padded, "name:BTN_{n}In1", instances="1..1")
   module = repo.modules[MODULE_ID]
   module.semantics.blocks[0].datapoints[0].ref = "R-{n:02d}"
   module.semantics.blocks[0].id = "button-{n:02d}"
