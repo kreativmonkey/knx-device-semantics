@@ -173,6 +173,13 @@ For a module preset, the row can name the instance ordinal and derive the provid
 block ID from the definition. The source loader expands each row to a full profile
 before checking settings or scope.
 
+An application profile file can use `adjustments` for reviewed firmware differences.
+Each adjustment names expanded `profiles`, with optional `versions`. Add
+`prerequisites` for a reachable configuration that depends on the device's current
+settings. Use an `omit` reason when the named configuration cannot expose its
+objects. The application expands the adjustment before validating or exporting the
+preset.
+
 Module includes select native ModuleDefs and slots and bind local ETS refs. Flat
 layouts use regular numeric series with the format-2 fingerprint's stride arithmetic.
 A series starts at `first` and advances each numeric token by the corresponding
@@ -180,7 +187,8 @@ A series starts at `first` and advances each numeric token by the corresponding
 values. Ordered slot groups combine native slot selectors and a short list of
 relative refs. A binding can mix regular series with literal exceptions. Expansion
 looks up all resulting identifiers in the full or subset fingerprint for the
-version. R23 displays the number of literal exceptions in each application.
+version. Use `irregular_bindings` on an include to explain its remaining explicit
+selectors. R23 reports the number of literals in an include that lacks a reason.
 
 ### 6.5 Release bundle
 
@@ -264,8 +272,8 @@ validation, and then remove the legacy validation path.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`
 can further constrain the meaning of visible refs. In migrated applications, R20
-flags an authored guard or individual conjunct implied by the refs' visibility.
-Remove a shared guard only when the implication holds for all its uses. Include
+flags an authored guard or conjunct when it is redundant in every expansion.
+Shared guards retain the mode distinction wherever the ETS visibility differs. Include
 selectors bind layout-specific refs to a shared module. Profile conditions that
 govern when users may apply a preset stay in `prerequisites`.
 
