@@ -11,9 +11,10 @@ includes:
     instances: "1..16"
     addressing: name_template
     instance_bindings:
-      object-1: [MD-1_M-1_MI-1_O-5-0_R-72, MD-1_M-4_MI-1_O-5-0_R-72, MD-1_M-9_MI-1_O-5-0_R-72, MD-1_M-12_MI-1_O-5-0_R-72, MD-1_M-15_MI-1_O-5-0_R-72, MD-1_M-18_MI-1_O-5-0_R-72, MD-1_M-21_MI-1_O-5-0_R-72, MD-1_M-24_MI-1_O-5-0_R-72, MD-1_M-27_MI-1_O-5-0_R-72, MD-1_M-30_MI-1_O-5-0_R-72, MD-1_M-33_MI-1_O-5-0_R-72, MD-1_M-36_MI-1_O-5-0_R-72, MD-1_M-39_MI-1_O-5-0_R-72, MD-1_M-42_MI-1_O-5-0_R-72, MD-1_M-45_MI-1_O-5-0_R-72, MD-1_M-48_MI-1_O-5-0_R-72]
-      channel: [CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-4, CH-5, CH-5, CH-5, CH-5, CH-5, CH-5, CH-5, CH-5]
-    irregular_bindings: The native key slots use several numbering sequences.
+      object-1: {slots: {first: MD-1_M-1_MI-1, count: 48, stride: [0, 1, 0], skip: [1, 2, 4, 5, 6, 7, 9,
+        10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37, 39, 40, 42, 43, 45,
+        46]}, refs: [O-5-0_R-72]}
+      channel: [{first: CH-4, count: 8, stride: [0]}, {first: CH-5, count: 8, stride: [0]}]
   - module: mdt/binary-input
     alias: mdt/switch-key-4-preset-1
     blocks: [switch-key-4-preset]

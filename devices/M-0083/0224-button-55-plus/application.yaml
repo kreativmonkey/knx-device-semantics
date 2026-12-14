@@ -12,8 +12,8 @@ includes:
     instances: "1..4"
     addressing: name_template
     instance_bindings:
-      object-1: [MD-1_M-1_MI-1_O-2-0_R-44, MD-1_M-2_MI-1_O-2-0_R-44, MD-1_M-9_MI-1_O-2-0_R-44, MD-1_M-12_MI-1_O-2-0_R-44]
-    irregular_bindings: The native key slots use several numbering sequences.
+      object-1: {slots: {first: MD-1_M-1_MI-1, count: 12, stride: [0, 1, 0], skip: [2, 3, 4, 5, 6, 7, 9,
+        10]}, refs: [O-2-0_R-44]}
   - module: mdt/wired-push-button
     alias: mdt/switch-key-3-preset-1
     blocks: [switch-key-3-preset]
