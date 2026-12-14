@@ -205,7 +205,7 @@ def test_dpt_must_match_function_points_of_declared_types(
 ) -> None:
   root = make_repo(
     tmp_path,
-    semantics="verification: inferred\nblocks: [{id: b, block: FB-Example, "
+    semantics="verification: inferred\nblocks: [{id: b, block: FB-Example, channel: CH-1, "
     "function_types: [FT-1], datapoints: [{com_object: O-10_R-1, role: DR-3}]}]\n",
     profiles="profiles: []\n",
     library="profile_types: []\n",
