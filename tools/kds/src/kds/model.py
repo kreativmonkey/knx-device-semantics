@@ -124,6 +124,33 @@ type SelectorPart = str | SelectorSeries | ModuleSlots
 type SelectorBinding = SelectorPart | list[SelectorPart]
 
 
+class BlockMerge(_SourceModel):
+  command: SelectorBinding
+  feedback: SelectorBinding
+  versions: list[_Version] | None = Field(default=None, min_length=1)
+
+  @model_validator(mode="after")
+  def check_lengths(self) -> Self:
+    def length(binding: SelectorBinding) -> int:
+      selectors = binding if isinstance(binding, list) else [binding]
+      return sum(1 if isinstance(selector, str) else selector.length for selector in selectors)
+
+    commands = length(self.command)
+    if not commands or commands != length(self.feedback):
+      raise ValueError("Block merge needs matching command and feedback selectors")
+    return self
+
+  def pairs(self) -> Iterator[tuple[str, str]]:
+    def expand(binding: SelectorBinding) -> Iterator[str]:
+      for selector in binding if isinstance(binding, list) else [binding]:
+        if isinstance(selector, str):
+          yield selector
+        else:
+          yield from selector.values()
+
+    return zip(expand(self.command), expand(self.feedback), strict=True)
+
+
 class ModuleInclude(_SourceModel):
   module: _ModuleId
   alias: _ModuleId | None = None
@@ -247,6 +274,7 @@ class ApplicationFile(_SourceModel):
     default_factory=dict[_Version, dict[BuildHash, BuildCompatibility]]
   )
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
+  block_merges: list[BlockMerge] = Field(default_factory=list[BlockMerge])
   derived_activation: bool = False
   family: str | None = None
   coverage: dict[_Version, dict[str, FeatureStatus]] = Field(
@@ -255,6 +283,13 @@ class ApplicationFile(_SourceModel):
   absence_evidence: dict[_Version, dict[str, AbsenceReviews]] = Field(
     default_factory=dict[_Version, dict[str, AbsenceReviews]]
   )
+
+  @model_validator(mode="after")
+  def check_merge_versions(self) -> Self:
+    for merge in self.block_merges:
+      if merge.versions is not None and not set(merge.versions).issubset(self.versions):
+        raise ValueError("Block merge versions must be covered by the application")
+    return self
 
   @model_validator(mode="after")
   def check_absence_evidence(self) -> Self:

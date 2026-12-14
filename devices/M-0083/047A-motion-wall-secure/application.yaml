@@ -21,6 +21,9 @@ coverage:
     integrated-keys: covered
     occupancy-alarm: covered
     scenes: covered
+block_merges:
+  - command: {first: mdt/switch#8/switch, count: 2, stride: [4]}
+    feedback: {first: mdt/switch-status#3/switch-status, count: 2, stride: [3]}
 includes:
   - module: mdt/presence-detector
     alias: mdt/occupancy-7

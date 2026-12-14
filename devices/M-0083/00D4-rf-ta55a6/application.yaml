@@ -24,6 +24,15 @@ coverage:
     staircase: covered
     battery: not_present
     contact-alarm: not_present
+block_merges:
+  - command: {first: mdt/rf-button-key#1/switch-key, count: 6, stride: [1]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-4, count: 6, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/switch-key-12, count: 6, stride: [1, 0]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-13, count: 6, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/switch-key-3, count: 6, stride: [1, 0]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-5, count: 6, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/switch-key-8, count: 6, stride: [1, 0]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-9, count: 6, stride: [1, 0]}
 includes:
   - module: mdt/rf-devices
     alias: mdt/rf-button-rocker

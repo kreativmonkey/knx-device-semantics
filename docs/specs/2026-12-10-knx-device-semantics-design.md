@@ -292,8 +292,20 @@ their full fingerprints, change the default when every entry passes derived
 validation, and then remove the legacy validation path.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`
-can further constrain the meaning of visible refs. R25 rejects a block if its
-authored and ETS conditions cannot hold together in a native parameter domain.
+can further constrain the meaning of visible refs. R25 requires a satisfying
+configuration for the authored and ETS conditions. When the initial proof reaches
+its search limit, the exact solver groups native values that agree on all visibility
+predicates and checks one representative of each group. R25 reports both an
+impossible configuration and an inconclusive proof as errors.
+
+R24 requires a block to export its channel when all its refs share one known ETS
+placement. Use a relative channel ID, a named include binding backed by a selector
+series, or `channel: auto` to resolve varying placements from the fingerprint.
+Command and feedback refs available together for one function belong in one
+block. For pairs specific to an application layout, `block_merges` joins expanded
+command and feedback IDs with matching scope and visibility. The command ID
+survives and profile `provides` entries follow that ID.
+
 In migrated applications, R20
 flags an authored guard or conjunct when it is redundant in every expansion.
 Shared guards retain the mode distinction wherever the ETS visibility differs. Include

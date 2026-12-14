@@ -1251,6 +1251,9 @@ blocks:
       - com_object: $day-night-output
         role: XDR-DayNightState
         name: Day and night state output
+      - com_object: $day-night-status-b
+        role: XDR-DayNightState
+        name: Day and night status input and feedback
   - id: day-night-output-alternate
     block: XFB-DayNightSignal
     channel: $day-night-channel
@@ -1258,25 +1261,14 @@ blocks:
       - com_object: $day-night-output-alternate
         role: XDR-DayNightState
         name: Day and night state output
+      - com_object: $day-night-switch-status
+        role: XDR-DayNightState
+        name: Day and night status input and feedback
   - id: day-night-status-a
     block: XFB-DayNightSignal
     channel: $day-night-channel
     datapoints:
       - com_object: $day-night-status-a
-        role: XDR-DayNightState
-        name: Day and night status input and feedback
-  - id: day-night-status-b
-    block: XFB-DayNightSignal
-    channel: $day-night-channel
-    datapoints:
-      - com_object: $day-night-status-b
-        role: XDR-DayNightState
-        name: Day and night status input and feedback
-  - id: day-night-switch-status
-    block: XFB-DayNightSignal
-    channel: $day-night-channel
-    datapoints:
-      - com_object: $day-night-switch-status
         role: XDR-DayNightState
         name: Day and night status input and feedback
   - id: day-night-input

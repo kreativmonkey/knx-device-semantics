@@ -4,6 +4,15 @@ name: Thirty-two-channel binary input
 variant: binary-input-32f
 versions:
   - "32"
+block_merges:
+  - command: {first: mdt/switch-key-4#3/switch-key-4, count: 32, stride: [0, 6, 0]}
+    feedback: {first: mdt/switch-key-5#1/switch-key-5, count: 32, stride: [0, 1, 0]}
+  - command: {first: mdt/switch-key-4-slots-17#1/switch-key-4, count: 32, stride: [0, 0, 1, 0]}
+    feedback: {first: mdt/switch-key-5-slots-4#1/switch-key-5, count: 32, stride: [0, 0, 1, 0]}
+  - command: {first: mdt/switch-key-4-slots-3#1/switch-key-4, count: 32, stride: [0, 0, 1, 0]}
+    feedback: {first: mdt/switch-key-5-slots-1#1/switch-key-5, count: 32, stride: [0, 0, 1, 0]}
+  - command: {first: mdt/switch-key-4-slots-7#1/switch-key-4, count: 32, stride: [0, 0, 1, 0]}
+    feedback: {first: mdt/switch-key-5-slots-2#1/switch-key-5, count: 32, stride: [0, 0, 1, 0]}
 includes:
   - module: mdt/binary-input
     alias: mdt/forced-operation

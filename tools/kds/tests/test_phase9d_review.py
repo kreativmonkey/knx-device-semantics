@@ -74,6 +74,36 @@ def test_visualization_maps_day_night_wire_directions(
   assert fp.ko_by_id[ref].flags == flags
 
 
+def test_visualization_groups_day_night_output_and_feedback_per_mode() -> None:
+  directory = _MDT / "0070-visualization-object-server"
+  fp = load_fingerprint(directory / "fingerprints/32.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  blocks = [
+    block
+    for block in expand_entry(entry, "32", modules).blocks
+    if block.id.startswith("mdt/visualization-status#1/") and block.block == "XFB-DayNightSignal"
+  ]
+  prefix = "MD-1_M-1_MI-1_"
+  assert {
+    tuple(point.com_object.removeprefix(prefix) for point in b.datapoints) for b in blocks
+  } == {
+    ("O-2-0_R-115", "O-2-1_R-117"),
+    ("O-2-0_R-137", "O-2-1_R-138"),
+    ("O-2-0_R-123",),
+  }
+
+
+def test_legacy_dimmer_groups_the_absolute_command_and_feedback() -> None:
+  directory = _MDT / "001B-dimmer-4f-legacy-layout"
+  fp = load_fingerprint(directory / "fingerprints/13.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  blocks = {block.id: block for block in expand_entry(entry, "13", modules).blocks}
+  assert "mdt/brightness-status#1/brightness-status" not in blocks
+  assert [
+    (point.com_object, point.role) for point in blocks["mdt/brightness#1/brightness"].datapoints
+  ] == [("O-3_R-10003", "DR-14"), ("O-5_R-10005", "DR-4")]
+
+
 @pytest.mark.parametrize(
   ("variant", "version", "ref", "channel"),
   [

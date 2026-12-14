@@ -55,6 +55,39 @@
         }
       ]
     },
+    "BlockMerge": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/SelectorBinding"
+        },
+        "feedback": {
+          "$ref": "#/$defs/SelectorBinding"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
+        }
+      },
+      "required": [
+        "command",
+        "feedback"
+      ],
+      "title": "BlockMerge",
+      "type": "object"
+    },
     "BuildCompatibility": {
       "additionalProperties": false,
       "properties": {
@@ -612,6 +645,13 @@
         "$ref": "#/$defs/ModuleInclude"
       },
       "title": "Includes",
+      "type": "array"
+    },
+    "block_merges": {
+      "items": {
+        "$ref": "#/$defs/BlockMerge"
+      },
+      "title": "Block Merges",
       "type": "array"
     },
     "derived_activation": {

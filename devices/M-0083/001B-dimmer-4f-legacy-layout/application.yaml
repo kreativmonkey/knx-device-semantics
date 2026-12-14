@@ -23,6 +23,9 @@ coverage:
     day-night: not_present
     diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on hardware.}
     metering: not_present
+block_merges:
+  - command: {first: mdt/brightness#1/brightness, count: 4, stride: [1]}
+    feedback: {first: mdt/brightness-status#1/brightness-status, count: 4, stride: [1]}
 includes:
   - module: mdt/dimmer-actuator
     alias: mdt/switch
