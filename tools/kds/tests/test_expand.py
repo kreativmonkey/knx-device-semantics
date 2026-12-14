@@ -205,11 +205,9 @@ def test_name_template_ref_suffix(tmp_path: Path, application_xml: Path) -> None
 
 
 def test_ref_template_renders_padded_instance(tmp_path: Path, application_xml: Path) -> None:
-  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", instances="1..1")
-  fingerprint = entry.fingerprints["10"]
-  index = next(i for i, ko in enumerate(fingerprint.com_objects) if ko.name == "BTN_1In1")
-  reference = fingerprint.com_objects[index]
-  fingerprint.com_objects[index] = reference.model_copy(update={"id": "O-11_R-01"})
+  padded = tmp_path / "padded-refs.xml"
+  padded.write_text(application_xml.read_text().replace("_O-11_R-1", "_O-11_R-01"))
+  repo, entry = _entries(tmp_path, padded, "name:BTN_{n}In1", instances="1..1")
   module = repo.modules[MODULE_ID]
   module.semantics.blocks[0].datapoints[0].ref = "R-{n:02d}"
   module.semantics.blocks[0].id = "button-{n:02d}"
