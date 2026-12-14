@@ -141,6 +141,33 @@ def test_rf_dimmer_groups_toggle_feedback_with_both_commands() -> None:
 
 
 @pytest.mark.parametrize(
+  ("directory", "version", "withheld", "retained"),
+  [
+    ("M-0085/0063-smart-touch-3g", "11", "page-1-icon-2-switch", "page-1-icon-1-switch"),
+    ("M-0085/007D-button-lcd-55", "11", "rocker-1-switch", "button-1-switch"),
+    (
+      "M-00FA/A012-sensor-wire-pm-logic-button-bi",
+      "42",
+      "occupancy",
+      "openknx/virtual-button#1/short-switch-long-blind",
+    ),
+  ],
+)
+def test_presets_missing_factory_layout_requirements_are_not_offered(
+  directory: str, version: str, withheld: str, retained: str
+) -> None:
+  device = _ROOT / "devices" / directory
+  fp = load_fingerprint(device / "fingerprints" / f"{version}.json.gz")
+  entry, modules = load_contribution(_ROOT, device, fp)
+  expanded = expand_entry(entry, version, modules)
+  assert not expanded.findings
+  profiles = {profile.id for profile in expanded.profiles}
+  assert withheld not in profiles
+  assert retained in profiles
+  assert any(block.id == withheld for block in expanded.blocks)
+
+
+@pytest.mark.parametrize(
   ("variant", "version", "ref", "channel"),
   [
     ("0070-visualization-object-server", "32", "MD-1_M-1_MI-1_O-2-0_R-115", "CH-2"),

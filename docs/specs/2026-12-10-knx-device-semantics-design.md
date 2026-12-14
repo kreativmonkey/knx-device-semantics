@@ -186,6 +186,8 @@ expands the adjustment before validating or exporting the preset.
 
 After checking the prerequisites, a consumer can merge the preset writes into
 the current parameter snapshot and re-evaluate the application from that snapshot.
+Use staged writes if the snapshot loader restores the initially active instances
+before applying selectors that change which instances exist.
 A live editor that applies writes incrementally must first apply the parent
 selectors and settle ETS activation so the dependent module exists. It can then
 write the instance parameters and re-evaluate the provided blocks. Repeat this
