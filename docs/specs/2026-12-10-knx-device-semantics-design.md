@@ -305,7 +305,9 @@ Run `uv run python -m kds.coverage_audit` with local full fingerprints to review
 each reachable ETS reference that might contradict `not_present`. The command
 accepts the published build identity or a compatible alternate with current
 evidence. Add `--source <path>` for each local archive or directory to include
-the ETS function labels in the review. Map verified features and mark them
+the ETS function labels in the review. A source-informed run reports and fails
+on each audited build whose exact application XML is missing. Run without
+`--source` for a fingerprint-only review. Map verified features and mark them
 `covered`. For candidates that implement a different function, add
 `absence_evidence` under the quoted firmware version and feature ID. Give a
 single relative `ref` and an original English `reason`, or list review rows with

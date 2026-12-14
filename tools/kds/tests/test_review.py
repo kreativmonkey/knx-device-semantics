@@ -3,6 +3,7 @@ import json
 import sys
 from hashlib import sha256
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
@@ -204,6 +205,45 @@ def test_absence_audit_requires_current_evidence(
   assert stale.value.code == 1
   path.write_text(source + evidence % "O-10_R-1")
   main()
+
+
+def test_source_informed_audit_requires_the_exact_build_xml(
+  tmp_path: Path,
+  application_xml: Path,
+  knxprod: Path,
+  monkeypatch: pytest.MonkeyPatch,
+  capsys: pytest.CaptureFixture[str],
+) -> None:
+  from kds.coverage_audit import main
+
+  app = read_application(application_xml)
+  directory = scaffold(app, tmp_path, "example")
+  (tmp_path / "library").mkdir()
+  (tmp_path / "library/families.yaml").write_text(
+    "families: {test: {name: Test, features: {scenes: Scene recall}}}\n"
+  )
+  path = directory / "application.yaml"
+  path.write_text(
+    path.read_text() + 'family: test\ncoverage: {"10": {scenes: not_present}}\n'
+    'absence_evidence: {"10": {scenes: {ref: O-10_R-1, reason: Switches a relay}}}\n'
+  )
+  other = app.app_id.full.replace("ABCD", "DEAD")
+  archive = tmp_path / "other.knxprod"
+  with ZipFile(archive, "w") as package:
+    package.writestr(
+      f"M-FFFF/{other}.xml", application_xml.read_text().replace(app.app_id.full, other)
+    )
+  command = ["coverage_audit", "--root", str(tmp_path)]
+  monkeypatch.setattr(sys, "argv", command)
+  main()
+  monkeypatch.setattr(sys, "argv", [*command, "--source", str(knxprod)])
+  main()
+  capsys.readouterr()
+  monkeypatch.setattr(sys, "argv", [*command, "--source", str(archive)])
+  with pytest.raises(SystemExit) as incomplete:
+    main()
+  assert incomplete.value.code == 1
+  assert f"Missing ETS XML for {app.app_id.full} (1 claims)" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("extra_candidate", [True, False], ids=["second-candidate", "wrong-build"])

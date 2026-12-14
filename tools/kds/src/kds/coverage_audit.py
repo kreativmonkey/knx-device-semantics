@@ -43,6 +43,7 @@ _FUNCTIONS = {
     "room-climate",
     "protection",
   ): r"(frost|heat|temperature|condensation|dew point).{0,30}(alarm|threshold)",
+  ("room-climate", "day-night"): r"day.{0,12}night|tag.{0,12}nacht|night\s+mode|mode\s+night",
 }
 _NATIVE_SLOT = re.compile(r"_M-\d+_MI-\d+")
 _STOP = {
@@ -137,8 +138,9 @@ def main() -> None:
   args = parser.parse_args()
   root = Path(args.root).resolve()
   full_root = root / args.full_root
+  source_paths = cast(list[Path], args.source)
   sources: dict[str, Path] = {}
-  for path in cast(list[Path], args.source):
+  for path in source_paths:
     archives = sorted(path.rglob("*.knxprod")) if path.is_dir() else [path]
     for archive in archives:
       for identity in list_applications(archive):
@@ -157,7 +159,7 @@ def main() -> None:
   families = repo.families.families
   # Retain the published identities and checksums without keeping their full data in memory.
   del repo
-  checked = reviewed = suspicious = missing = stale = 0
+  checked = reviewed = suspicious = missing = missing_xml = stale = 0
   for directory, application, fingerprints in applications:
     family = application.family
     if family is None:
@@ -181,6 +183,10 @@ def main() -> None:
         missing += len(absent)
         continue
       archive = sources.get(fp.application_id)
+      if source_paths and archive is None:
+        print(f"Missing ETS XML for {fp.application_id} ({len(absent)} claims)")
+        missing_xml += len(absent)
+        continue
       labels = read_object_labels(archive, fp.application_id) if archive is not None else {}
       mapped: dict[str, set[str]] = {}
       if any((family, feature) in _ROLES for feature in absent):
@@ -227,9 +233,10 @@ def main() -> None:
       del fp
   print(
     f"{checked} absence claims checked, {reviewed} with reviewed evidence, "
-    f"{suspicious} with unreviewed candidates, {missing} missing, {stale} stale"
+    f"{suspicious} with unreviewed candidates, {missing} missing fingerprints, "
+    f"{missing_xml} missing XML, {stale} stale"
   )
-  if suspicious or missing or stale:
+  if suspicious or missing or missing_xml or stale:
     raise SystemExit(1)
 
 
