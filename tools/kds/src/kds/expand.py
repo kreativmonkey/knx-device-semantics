@@ -6,6 +6,7 @@ from pathlib import Path
 
 from pydantic import HttpUrl
 
+from kds.activation import Activation, combine
 from kds.appdata import module_element_id
 from kds.fingerprint import ComObjectFingerprint, Fingerprint, ParameterFingerprint
 from kds.model import (
@@ -338,6 +339,11 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
 def _merge_feedback(
   result: ExpandedApplication, entry: AppEntry, version: str, fp: Fingerprint
 ) -> None:
+  def visibility(block: Block) -> Activation | None:
+    if (activation := fp.activation) is None:
+      return None
+    return combine("all", (activation.for_ref(point.com_object) for point in block.datapoints))
+
   positions = {block.id: index for index, block in enumerate(result.blocks)}
   used: set[str] = set()
   replacements: dict[str, str] = {}
@@ -361,14 +367,10 @@ def _merge_feedback(
           or primary.verification != companion.verification
           or primary.source != companion.source
           or companion.parameters
-          or len(primary.datapoints) != 1
-          or len(companion.datapoints) != 1
         ):
           error = "both blocks must describe one function in the same scope and mode"
-        elif fp.activation is None or fp.activation.for_ref(
-          primary.datapoints[0].com_object
-        ) != fp.activation.for_ref(companion.datapoints[0].com_object):
-          error = "both refs must have the same ETS visibility"
+        elif (guard := visibility(primary)) is None or guard != visibility(companion):
+          error = "both blocks must have the same ETS visibility"
         else:
           result.blocks[left] = primary.model_copy(
             update={"datapoints": primary.datapoints + companion.datapoints}

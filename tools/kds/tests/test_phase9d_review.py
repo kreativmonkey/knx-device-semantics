@@ -104,6 +104,17 @@ def test_legacy_dimmer_groups_the_absolute_command_and_feedback() -> None:
   ] == [("O-3_R-10003", "DR-14"), ("O-5_R-10005", "DR-4")]
 
 
+def test_rf_dimmer_groups_toggle_feedback_with_both_commands() -> None:
+  directory = _MDT / "00C9-rf-gta8"
+  fp = load_fingerprint(directory / "fingerprints/11.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  blocks = {block.id: block for block in expand_entry(entry, "11", modules).blocks}
+  assert "mdt/rf-button-key#1/dim-key" not in blocks
+  assert [
+    point.role for point in blocks["mdt/rf-button-key#1/rf-button-key-dim-key"].datapoints
+  ] == ["DR-1", "DR-3", "DR-2"]
+
+
 @pytest.mark.parametrize(
   ("variant", "version", "ref", "channel"),
   [

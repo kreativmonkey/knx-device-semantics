@@ -45,6 +45,8 @@ coverage:
 block_merges:
   - command: [mdt/switch#8/switch, mdt/switch#9/switch, mdt/switch#11/switch, mdt/switch#12/switch]
     feedback: {first: mdt/switch-status#1/switch-status, count: 4, stride: [1]}
+  - command: mdt/fan-stage-command#1/fan-stage-command
+    feedback: mdt/active-fan-stage#1/active-fan-stage
 includes:
   - module: mdt/room-climate
     alias: mdt/active-fan-stage
