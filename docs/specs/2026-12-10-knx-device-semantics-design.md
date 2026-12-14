@@ -273,7 +273,9 @@ their full fingerprints, change the default when every entry passes derived
 validation, and then remove the legacy validation path.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`
-can further constrain the meaning of visible refs. In migrated applications, R20
+can further constrain the meaning of visible refs. R25 rejects a block if its
+authored and ETS conditions cannot hold together in a native parameter domain.
+In migrated applications, R20
 flags an authored guard or conjunct when it is redundant in every expansion.
 Shared guards retain the mode distinction wherever the ETS visibility differs. Include
 selectors bind layout-specific refs to a shared module. Profile conditions that

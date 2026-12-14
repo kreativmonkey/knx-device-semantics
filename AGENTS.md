@@ -322,6 +322,7 @@ local evidence for the role assignment. The bundle records the selected role alo
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 | R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
 | R24 | An authored block channel must match a known ETS placement unless the KO has a channel-independent placement. |
+| R25 | A block's ETS visibility and authored conditions must admit a common configuration. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names

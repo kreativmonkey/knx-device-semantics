@@ -7,10 +7,45 @@ from kds.expand import expand_entry
 from kds.fingerprint import load_fingerprint
 from kds.model import AbsenceEvidence, ApplicationFile, SelectorSeries
 from kds.repo import load_contribution
-from kds.validate.rules_profiles import profile_settings
+from kds.validate.rules_profiles import activation_proven, block_activation, profile_settings
 
 _ROOT = Path(__file__).parents[3]
 _MDT = _ROOT / "devices/M-0083"
+
+
+@pytest.mark.parametrize(
+  ("module", "parent", "layout", "selector", "on_ref", "off_ref"),
+  [
+    ("MD-1_M-3_MI-1", "P-147_R-1097", 1, "P-12_R-14", "R-6", "R-7"),
+    ("MD-1_M-7_MI-1", "P-148_R-1098", 1, "P-12_R-14", "R-6", "R-7"),
+    ("MD-2_M-4_MI-1", "P-147_R-1097", 2, "P-18_R-26", "R-10", "R-11"),
+    ("MD-2_M-8_MI-1", "P-148_R-1098", 2, "P-18_R-26", "R-10", "R-11"),
+  ],
+)
+def test_rf_priority_modes_activate_one_block(
+  module: str, parent: str, layout: int, selector: str, on_ref: str, off_ref: str
+) -> None:
+  directory = _MDT / "00F2-rf-tal55"
+  fp = load_fingerprint(directory / "fingerprints/12.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  blocks = [
+    block
+    for block in expand_entry(entry, "12", modules).blocks
+    if block.block == "XFB-PriorityOverride" and (block.channel or "").startswith(module + "_")
+  ]
+  for mode, ref in [(1, on_ref), (2, off_ref)]:
+    writes = {"P-10_R-0": 0, "P-128_R-1078": 1, parent: layout, f"{module}_{selector}": mode}
+    values = {fp.param_by_id[key].parameter: value for key, value in writes.items()}
+    active = [
+      block
+      for block in blocks
+      if (guard := block_activation(block, fp)) is not None
+      and activation_proven(guard, fp, values=values)
+    ]
+    assert [[point.com_object for point in block.datapoints] for block in active] == [
+      [f"{module}_O-2-5_{ref}"]
+    ]
+    assert active[0].when is None
 
 
 @pytest.mark.parametrize(

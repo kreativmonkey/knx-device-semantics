@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from kds.activation import combine
+from kds.activation import Activation, combine
 from kds.expand import ExpandedApplication, expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
 from kds.model import Block, LibraryProfileType, ModuleSlots, Profile, When
@@ -169,10 +169,24 @@ def _device_findings(
       yield from duplicates
       continue
     blocks = {block.id: block for block in expanded.blocks}
+    impossible: dict[Activation, bool] = {}
     for block, (file, path) in zip(expanded.blocks, expanded.block_origins, strict=True):
       yield from block_fingerprint(
         block, fp, repo.vocab, file, path, application_semantics=entry.dir / "semantics.yaml"
       )
+      if all(point.com_object in fp.ko_by_id for point in block.datapoints):
+        visible = block_activation(block, fp)
+        if block.when is not None:
+          visible = combine(
+            "all", (True if visible is None else visible, authored_activation(block.when))
+          )
+        if visible is not None and visible is not True:
+          if visible not in impossible:
+            impossible[visible] = activation_proven(False, fp, when=visible)
+          if impossible[visible]:
+            yield Finding(
+              "R25", "error", file, path, f"Block {block.id} is unreachable in version {version}"
+            )
       if source_guards is not None and guard_checks is not None:
         origin = (file, path)
         if (source := source_guards.get(origin)) is not None:

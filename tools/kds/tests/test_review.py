@@ -100,6 +100,27 @@ def test_channel_membership_rejects_swapped_refs(tmp_path: Path) -> None:
   assert any("CH-2" in f.message and f.rule == "R24" for f in validate(tmp_path))
 
 
+def test_validator_rejects_a_block_with_mutually_exclusive_ets_refs(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "assignment.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\n"
+    "blocks:\n"
+    "  - id: relay\n"
+    "    block: FB-Example\n"
+    "    datapoints:\n"
+    "      - {com_object: O-10_R-1, role: DR-1}\n"
+    "      - {com_object: O-10_R-2, role: DR-1}\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any(
+    finding.rule == "R25" and finding.severity == "error" and "relay" in finding.message
+    for finding in validate(tmp_path)
+  )
+
+
 def test_scaffold_enables_derived_activation(tmp_path: Path) -> None:
   directory = scaffold(read_application(FIXTURES / "assignment.xml"), tmp_path, "example")
   assert "derived_activation: true" in (directory / "application.yaml").read_text()
