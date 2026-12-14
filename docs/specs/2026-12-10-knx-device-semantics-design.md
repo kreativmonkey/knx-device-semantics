@@ -182,6 +182,25 @@ that becomes available as its other writes activate the channel. Use an `omit`
 reason when the named configuration cannot expose its objects. The application
 expands the adjustment before validating or exporting the preset.
 
+#### Applying first-use module writes
+
+After checking the prerequisites, a consumer can merge the preset writes into
+the current parameter snapshot and re-evaluate the application from that snapshot.
+A live editor that applies writes incrementally must first apply the parent
+selectors and settle ETS activation so the dependent module exists. It can then
+write the instance parameters and re-evaluate the provided blocks. Repeat this
+order for nested instances. When an instance count is a prerequisite, establish
+it before offering the preset and preserve any higher count.
+
+The following example uses `settle()` to re-evaluate the live editor's ETS state.
+
+```pycon
+>>> editor.apply_parameter_values(parent_writes)
+>>> editor.settle()
+>>> editor.apply_parameter_values(instance_writes)
+>>> editor.settle()
+```
+
 Module includes select native ModuleDefs and slots and bind local ETS refs. Flat
 layouts use regular numeric series with the format-2 fingerprint's stride arithmetic.
 A series starts at `first` and advances each numeric token by the corresponding

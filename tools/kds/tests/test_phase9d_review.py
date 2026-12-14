@@ -1,3 +1,4 @@
+from doctest import DocTestParser, DocTestRunner
 from pathlib import Path
 
 import pytest
@@ -71,6 +72,65 @@ def test_visualization_maps_day_night_wire_directions(
   ]
   assert len(points) == 1 and direction in (points[0].name or "").lower()
   assert fp.ko_by_id[ref].flags == flags
+
+
+def test_documented_first_use_write_order_exposes_blind_objects() -> None:
+  directory = _MDT / "0222-button-55"
+  fp = load_fingerprint(directory / "fingerprints/20.json.gz")
+  table = fp.activation
+  assert table is not None
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  expanded = expand_entry(entry, "20", modules)
+  profile = next(preset for preset in expanded.profiles if preset.id == "button-55-rocker-1-blind")
+  assert not profile.prerequisites
+  writes = {setting.param: setting.value for setting in profile.set if setting.param is not None}
+  mode = table.for_ref("MD-1_M-1_MI-1_P-2_R-2")
+
+  class SettledEditor:
+    def __init__(self) -> None:
+      self.values = {fp.param_by_id["P-8_R-16"].parameter: 0}
+      self.instance_exists = False
+
+    def apply_parameter_values(self, batch: dict[str, int]) -> None:
+      self.values.update(
+        (fp.param_by_id[ref].parameter, value)
+        for ref, value in batch.items()
+        if self.instance_exists or not ref.startswith("MD-")
+      )
+
+    def settle(self) -> None:
+      self.instance_exists = activation_proven(mode, fp, values=self.values)
+
+  guards = [
+    guard
+    for block in expanded.blocks
+    if block.id in profile.provides and (guard := block_activation(block, fp)) is not None
+  ]
+  assert guards
+  editor = SettledEditor()
+  editor.apply_parameter_values(writes)
+  editor.settle()
+  assert editor.instance_exists
+  assert not all(activation_proven(guard, fp, values=editor.values) for guard in guards)
+
+  editor = SettledEditor()
+  path = _ROOT / "docs/specs/2026-12-10-knx-device-semantics-design.md"
+  section = (
+    path.read_text().partition("#### Applying first-use module writes")[2].split("### ", 1)[0]
+  )
+  example = DocTestParser().get_doctest(
+    section.replace("```", ""),
+    {
+      "editor": editor,
+      "parent_writes": {ref: value for ref, value in writes.items() if not ref.startswith("MD-")},
+      "instance_writes": {ref: value for ref, value in writes.items() if ref.startswith("MD-")},
+    },
+    "first-use module writes",
+    str(path),
+    0,
+  )
+  assert DocTestRunner().run(example).failed == 0
+  assert all(activation_proven(guard, fp, values=editor.values) for guard in guards)
 
 
 @pytest.mark.parametrize(
