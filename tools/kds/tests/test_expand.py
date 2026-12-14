@@ -15,6 +15,7 @@ from kds.model import (
   ModuleFile,
   ModuleInclude,
   Profile,
+  ProfileAdjustment,
   ProfileSetting,
   ProfilesFile,
   Scope,
@@ -98,6 +99,36 @@ def test_name_template_expands_all_instances(tmp_path: Path, application_xml: Pa
   assert [b.id for b in expanded.blocks] == [f"{MODULE_ID}#1/button-1", f"{MODULE_ID}#2/button-2"]
   assert [b.datapoints[0].com_object for b in expanded.blocks] == ["O-11_R-1", "O-12_R-1"]
   assert expanded.profiles[1].provides == [f"{MODULE_ID}#2/button-2"]
+
+
+def test_profile_adjustments_target_expanded_firmware_presets(
+  tmp_path: Path, application_xml: Path
+) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1")
+  entry.application.versions.append("11")
+  entry.fingerprints["11"] = entry.fingerprints["10"].model_copy(update={"version": "11"})
+  prerequisite = Condition.model_validate({"param": "P-1_R-1", "in": [0]})
+  entry.profiles.adjustments = [
+    ProfileAdjustment(
+      profiles=[f"{MODULE_ID}#1/press-1"],
+      versions=["11"],
+      omit="The first button is unavailable in this hardware configuration.",
+    ),
+    ProfileAdjustment(
+      profiles=[f"{MODULE_ID}#2/press-2"], versions=["11"], prerequisites=[prerequisite]
+    ),
+  ]
+  first = expand_application(repo, entry, "10")
+  second = expand_application(repo, entry, "11")
+  assert not first.findings and not second.findings
+  assert [profile.id for profile in first.profiles] == [
+    f"{MODULE_ID}#1/press-1",
+    f"{MODULE_ID}#2/press-2",
+  ]
+  assert not any(profile.prerequisites for profile in first.profiles)
+  assert [profile.id for profile in second.profiles] == [f"{MODULE_ID}#2/press-2"]
+  assert second.profiles[0].prerequisites == [prerequisite]
+  assert second.profile_origins == first.profile_origins[1:]
 
 
 def test_module_scope_rejects_provides_from_another_instance(

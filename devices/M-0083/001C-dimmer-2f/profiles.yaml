@@ -1,1 +1,14 @@
 profiles: []
+
+adjustments:
+  - versions: ["20", "23"]
+    profiles:
+      - mdt/dimmer-output#1/dimming
+      - mdt/dimmer-output#2/dimming
+    prerequisites:
+      - {param: P-906_R-846, in: [0]}
+  - versions: ["20", "23"]
+    profiles:
+      - mdt/dimmer-paired#1/dimming-2
+    prerequisites:
+      - {param: P-906_R-846, in: [1]}

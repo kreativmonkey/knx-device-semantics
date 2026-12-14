@@ -1,1 +1,24 @@
 profiles: []
+
+adjustments:
+  - versions: ["26", "28"]
+    profiles:
+      - mdt/led-dimmer-first-output-pair#1/dimming-10
+      - mdt/led-dimmer-first-output-pair#2/dimming-10
+    prerequisites:
+      - {param: P-1_R-1, in: [0]}
+      - {param: P-906_R-2762, in: [0]}
+  - versions: ["26", "28"]
+    profiles:
+      - mdt/led-paired-output#1/dimming-11
+      - mdt/led-paired-output#2/dimming-11
+    prerequisites:
+      - {param: P-1_R-1, in: [0]}
+      - {param: P-906_R-2762, in: [1]}
+  - versions: ["26", "28"]
+    profiles:
+      - mdt/led-dimmer-second-output-pair#1/dimming-10
+      - mdt/led-dimmer-second-output-pair#2/dimming-10
+    prerequisites:
+      - {param: P-1_R-1, in: [3]}
+      - {param: P-38_R-2758, in: [1]}
