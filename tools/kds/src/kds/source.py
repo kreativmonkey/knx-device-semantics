@@ -132,12 +132,23 @@ def _application_stream(path: Path, app_id: str | None) -> Generator[IO[bytes]]:
 class _ParameterType:
   kind: Literal["enum", "number", "text", "other"] = "other"
   values: tuple[int, ...] | None = None
-  minimum: float | None = None
-  maximum: float | None = None
+  minimum: int | float | None = None
+  maximum: int | float | None = None
 
 
 def _number(value: str) -> int:
   return int(value, 16 if value.lower().lstrip("+-").startswith("0x") else 10)
+
+
+def _integer_bound(value: str | None) -> int | float | None:
+  if value is None:
+    return None
+  try:
+    exact = _number(value)
+  except ValueError:
+    return float(value)
+  # Retain exact wide integer limits while preserving existing compact rows.
+  return float(exact) if abs(exact) <= 1 << 53 else exact
 
 
 def _parameter_type(element: Element) -> _ParameterType:
@@ -150,7 +161,22 @@ def _parameter_type(element: Element) -> _ParameterType:
           if _tag(item) == "Enumeration" and (value := item.get("Value")) is not None
         )
         return _ParameterType("enum", tuple(sorted(set(values))))
-      case "TypeNumber" | "TypeFloat":
+      case "TypeNumber":
+        minimum = _integer_bound(child.get("minInclusive"))
+        maximum = _integer_bound(child.get("maxInclusive"))
+        encoding = child.get("Type")
+        if (width := child.get("SizeInBit")) and encoding in {"signedInt", "unsignedInt"}:
+          bits = _number(width)
+          if bits > 0:
+            low, high = (
+              (-(1 << (bits - 1)), (1 << (bits - 1)) - 1)
+              if encoding == "signedInt"
+              else (0, (1 << bits) - 1)
+            )
+            minimum = low if minimum is None or minimum < low else minimum
+            maximum = high if maximum is None or maximum > high else maximum
+        return _ParameterType("number", minimum=minimum, maximum=maximum)
+      case "TypeFloat":
         minimum, maximum = child.get("minInclusive"), child.get("maxInclusive")
         return _ParameterType(
           "number",

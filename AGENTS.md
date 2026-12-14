@@ -217,8 +217,10 @@ for the covered version.
 
 Bind a block's ETS channel whenever all its refs share one known placement. A
 reusable block can use a bound channel selector or opt into `channel: auto` when
-its placement varies with the fingerprint. Expansion resolves `auto` to the
-unique channel shared by all its refs. Application-level channel bindings such
+its placement varies with the fingerprint. Expansion resolves `auto` when every
+ref has the same singleton ETS membership. An application can place a ref in
+different channels in different modes. Aggregate membership cannot establish a
+joint placement for such a block. Application-level channel bindings such
 as `CH-2` also work in module slots that have no matching local channel.
 
 The fingerprint contains concrete instance IDs for fixed slots and possible instance IDs for
@@ -335,7 +337,7 @@ local evidence for the role assignment. The bundle records the selected role alo
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 | R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
 | R24 | An authored channel must match ETS placement. A block whose refs share a unique known channel must export that channel. |
-| R25 | A block's ETS visibility and authored conditions must be proved reachable together in the native parameter domains. An inconclusive proof is an error. |
+| R25 | A block's ETS visibility and authored conditions must be proved reachable together with effective ETS values after assignments and within the native parameter domains. An inconclusive proof is an error. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names

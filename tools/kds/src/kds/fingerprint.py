@@ -64,8 +64,14 @@ class ParameterFingerprint(_Record):
   parameter: str
   kind: Literal["enum", "number", "text", "other"]
   values: list[int] | None
-  minimum: float | None
-  maximum: float | None
+  minimum: int | float | None
+  maximum: int | float | None
+
+  @property
+  def has_numeric_domain(self) -> bool:
+    if self.kind == "enum":
+      return self.values is not None
+    return self.kind == "number" and self.minimum is not None and self.maximum is not None
 
 
 class IndexedAssignment(BaseModel):

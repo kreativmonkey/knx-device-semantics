@@ -8,13 +8,14 @@ from zipfile import ZipFile
 
 import pytest
 
-from kds.fingerprint import application_fingerprint, write_fingerprint
+from kds.fingerprint import application_fingerprint, load_fingerprint, write_fingerprint
 from kds.model import Block, Profile
 from kds.scaffold import scaffold
 from kds.source import read_application
 from kds.subset import catalog_fingerprint
 from kds.validate import validate
-from kds.validate.rules_profiles import activation_proven, profile_settings
+from kds.validate.reachability import Reachability, exact_reachability
+from kds.validate.rules_profiles import activation_proven, activation_reachability, profile_settings
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -218,6 +219,79 @@ def test_validator_rejects_inconclusive_reachability(tmp_path: Path) -> None:
     finding.rule == "R25" and finding.severity == "error" and "inconclusive" in finding.message
     for finding in validate(tmp_path)
   )
+
+
+def test_build_checks_reachability_after_ets_assignments(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import BundleValidationError, build_bundle
+  from kds.cli import main
+
+  app = read_application(FIXTURES / "assignment.xml")
+  directory = scaffold(app, tmp_path, "example")
+  monkeypatch.chdir(tmp_path)
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  for mode in (0, 1):
+    (directory / "semantics.yaml").write_text(
+      "verification: inferred\nblocks:\n"
+      "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+      f"    when: {{all: [{{param: P-1_R-1, in: [{mode}]}}]}}\n"
+      "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    )
+    write_fingerprint(
+      app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+    )
+    if mode == 0:
+      assert build_bundle(tmp_path, "2026.12.14")["applications"][0]["blocks"][0]["id"] == "relay"
+    else:
+      with pytest.raises(BundleValidationError, match=r"R25 error: Block relay is unreachable"):
+        build_bundle(tmp_path, "2026.12.14")
+
+
+def test_build_rejects_out_of_range_ets_selector(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import BundleValidationError, build_bundle
+  from kds.cli import main
+
+  source = (FIXTURES / "hidden-selector.xml").read_text()
+  xml = tmp_path / "one-bit.xml"
+  xml.write_text(
+    source.replace('SizeInBit="8" minInclusive="0" maxInclusive="255"', 'SizeInBit="1"').replace(
+      'test="1"><ComObjectRefRef RefId="M-FFFF_A-0001-10-ABCD_O-10_R-1"',
+      'test="2"><ComObjectRefRef RefId="M-FFFF_A-0001-10-ABCD_O-10_R-1"',
+    )
+  )
+  app = read_application(xml)
+  directory = scaffold(app, tmp_path, "example")
+  monkeypatch.chdir(tmp_path)
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  fp = load_fingerprint(
+    write_fingerprint(
+      app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+    )
+  )
+  assert fp.activation is not None
+  assert exact_reachability(fp.activation.for_ref("O-10_R-1"), fp) is Reachability.UNSATISFIABLE
+  with pytest.raises(BundleValidationError, match=r"R25 error: Block relay is unreachable"):
+    build_bundle(tmp_path, "2026.12.14")
+
+
+def test_missing_numeric_bounds_cannot_supply_a_witness() -> None:
+  app = read_application(FIXTURES / "assignment.xml")
+  fp = application_fingerprint(app)
+  record = next(p for p in fp.parameters if p.id == "P-2_R-2")
+  fp = fp.model_copy(
+    update={"parameters": [record.model_copy(update={"maximum": None})], "activation": None}
+  )
+  guard = ("in", "P-2_R-2", (300,))
+  assert exact_reachability(guard, fp) is Reachability.INCONCLUSIVE
+  assert activation_reachability(guard, fp) is Reachability.INCONCLUSIVE
 
 
 def test_validator_does_not_infer_a_channel_across_exclusive_placements(tmp_path: Path) -> None:

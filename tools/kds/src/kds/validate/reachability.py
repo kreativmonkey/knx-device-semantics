@@ -3,7 +3,7 @@ from enum import StrEnum
 from math import ceil, floor
 
 from kds.activation import Activation, activation_parameters, combine
-from kds.fingerprint import Fingerprint, ParameterFingerprint
+from kds.fingerprint import Fingerprint
 
 
 class Reachability(StrEnum):
@@ -16,12 +16,17 @@ def _representatives(
   records: set[str],
   atoms: set[Activation],
   fp: Fingerprint,
+  fixed: int | None,
 ) -> list[dict[Activation, bool]]:
   domains = [fp.param_by_id[ref] for ref in records]
   lower = max((ceil(row.minimum) for row in domains if row.minimum is not None), default=None)
   upper = min((floor(row.maximum) for row in domains if row.maximum is not None), default=None)
   enumerations = [set(row.values) for row in domains if row.values is not None]
-  if enumerations:
+  if fixed is not None:
+    representatives = {fixed}
+    for domain in enumerations:
+      representatives.intersection_update(domain)
+  elif enumerations:
     representatives = enumerations[0].intersection(*enumerations[1:])
   else:
     # Each integer interval between these cuts has the same predicate truth
@@ -81,11 +86,9 @@ def _reduce(guard: Activation, values: dict[Activation, bool]) -> Activation:
   return reduced[id(guard)]
 
 
-def _numeric_domain(param: ParameterFingerprint) -> bool:
-  return param.kind == "number" or (param.kind == "enum" and param.values is not None)
-
-
-def exact_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
+def exact_reachability(
+  guard: Activation, fp: Fingerprint, values: dict[str, int] | None = None
+) -> Reachability:
   """Decide visibility using finite classes of equivalent native parameter values."""
   native_keys: dict[str, str] = {}
   aliases: dict[str, set[str]] = defaultdict(set)
@@ -101,12 +104,13 @@ def exact_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
       remaining.extend(node[1])
       continue
     ref = node[1]
-    if (record := fp.param_by_id.get(ref)) is not None and _numeric_domain(record):
+    if (record := fp.param_by_id.get(ref)) is not None and record.has_numeric_domain:
       native_keys[ref] = record.parameter
       aliases[record.parameter].add(ref)
       atoms[record.parameter].add(node)
   choices = {
-    native: _representatives(aliases[native], tests, fp) for native, tests in atoms.items()
+    native: _representatives(aliases[native], tests, fp, (values or {}).get(native))
+    for native, tests in atoms.items()
   }
   pending = [guard]
   explored: set[Activation] = set()

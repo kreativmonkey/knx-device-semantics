@@ -297,10 +297,16 @@ configuration for the authored and ETS conditions. When the initial proof reache
 its search limit, the exact solver groups native values that agree on all visibility
 predicates and checks one representative of each group. R25 reports both an
 impossible configuration and an inconclusive proof as errors.
+When assignments can affect a selector, R25 uses the same settlement model as
+R08. It checks possible initial values of assignment inputs and verifies the
+guard against effective values. An unknown domain or an unresolved assignment
+can leave reachability inconclusive.
 
 R24 requires a block to export its channel when all its refs share one known ETS
-placement. Use a relative channel ID, a named include binding backed by a selector
-series, or `channel: auto` to resolve varying placements from the fingerprint.
+placement in a reachable configuration. Aggregate membership can establish
+this when every ref has the same singleton placement. Use a relative channel ID,
+a named include binding backed by a selector series, or `channel: auto` to resolve
+these placements from the fingerprint.
 Command and feedback refs available together for one function belong in one
 block. For pairs specific to an application layout, `block_merges` joins expanded
 command and feedback IDs with matching scope and visibility. The command ID
