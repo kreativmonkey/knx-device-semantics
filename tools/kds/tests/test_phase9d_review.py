@@ -104,6 +104,31 @@ def test_legacy_dimmer_groups_the_absolute_command_and_feedback() -> None:
   ] == [("O-3_R-10003", "DR-14"), ("O-5_R-10005", "DR-4")]
 
 
+@pytest.mark.parametrize(
+  ("directory_name", "version", "comfort", "current"),
+  [
+    ("0048-glass-central-panel", "13", "O-6_R-21", "O-29_R-93"),
+    ("0054-smart-central-panel", "14", "O-151_R-91", "O-171_R-98"),
+  ],
+)
+def test_thermostats_distinguish_comfort_and_current_setpoints(
+  directory_name: str, version: str, comfort: str, current: str
+) -> None:
+  directory = _MDT / directory_name
+  fp = load_fingerprint(directory / "fingerprints" / f"{version}.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  blocks = expand_entry(entry, version, modules).blocks
+  owners = {
+    point.com_object: (block.id, point.name)
+    for block in blocks
+    for point in block.datapoints
+    if point.com_object in {comfort, current}
+  }
+  assert owners[comfort][0] != owners[current][0]
+  assert owners[comfort][1] == "Comfort temperature setpoint"
+  assert owners[current][1] == "Effective temperature setpoint"
+
+
 def test_rf_dimmer_groups_toggle_feedback_with_both_commands() -> None:
   directory = _MDT / "00C9-rf-gta8"
   fp = load_fingerprint(directory / "fingerprints/11.json.gz")

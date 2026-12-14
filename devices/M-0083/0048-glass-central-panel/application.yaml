@@ -23,9 +23,6 @@ coverage:
     project-objects: not_present
     weather: not_present
     notification: not_present
-block_merges:
-  - command: mdt/glass-central-panel-layout-2#1/thermostat-control
-    feedback: mdt/glass-central-panel-layout-2#2/thermostat-control
 includes:
   - module: mdt/display-visualization
     alias: mdt/glass-central-panel
@@ -56,15 +53,6 @@ includes:
       indoor-climate-sensor-9-object-1: O-0_R-190
       indoor-climate-sensor-channel: CH-0
       indoor-climate-sensor-object-1: O-0_R-82
-  - module: mdt/display-visualization
-    alias: mdt/glass-central-panel-layout-2
-    blocks: [thermostat-control]
-    instances: "1..2"
-    addressing: name_template
-    instance_bindings:
-      thermostat-control-channel: CH-0
-      thermostat-control-object-1: [O-6_R-21, O-29_R-93]
-    irregular_bindings: Native IDs outside the series remain explicit in thermostat-control-object-1 (O-6_R-21, O-29_R-93).
   - module: mdt/display-visualization
     alias: mdt/glass-central-panel-layout-3
     blocks: [thermostat-control-2]
