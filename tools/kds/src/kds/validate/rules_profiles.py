@@ -459,14 +459,13 @@ def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
     elif item.value is not None:
       boundaries[target].update((item.value, item.value + 1))
   input_domains, incomplete = _assignment_domains(fp, selectors, boundaries, copy_keys)
+  fixed = {key: domain for key, domain in input_domains.items() if not relevant.get(key)}
+  changing = {key: domain for key, domain in input_domains.items() if key not in fixed}
   attempts = 0
-  for index, initial in enumerate(product(*input_domains.values())):
-    if index == 100_000:
+  states = _reachable_selector_states(guard, fp, list(fixed.items()))
+  for index, unchanged in enumerate(states):
+    if unchanged is None or index == 2_000:
       return Reachability.INCONCLUSIVE
-    values = dict(zip(input_domains, initial, strict=True))
-    unchanged = {key: value for key, value in values.items() if not relevant.get(key)}
-    if _evaluate_known(guard, fp, unchanged)[id(guard)] is False:
-      continue
     active = {
       key: [
         item
@@ -479,15 +478,16 @@ def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
       item.source
       for assignments in active.values()
       for item in assignments
-      if item.source is not None and _native(fp, item.source) not in values
+      if item.source is not None and _native(fp, item.source) not in input_domains
     }
     copy_domains, truncated = _assignment_domains(fp, sources, boundaries, copy_keys)
     incomplete |= truncated
-    for copies in product(*copy_domains.values()):
+    additional = changing | copy_domains
+    for selected in product(*additional.values()):
       attempts += 1
       if attempts > 2_000:
         return Reachability.INCONCLUSIVE
-      initial_values = values | dict(zip(copy_domains, copies, strict=True))
+      initial_values = unchanged | dict(zip(additional, selected, strict=True))
       effective, _, unsettled, _ = _settled_settings(
         fp, initial_values, {}, set(relevant), possible_assignments=active
       )
@@ -505,6 +505,25 @@ def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
         incomplete = True
 
   return Reachability.INCONCLUSIVE if incomplete else Reachability.UNSATISFIABLE
+
+
+def _reachable_selector_states(
+  guard: Activation, fp: Fingerprint, domains: list[tuple[str, list[int]]]
+) -> Iterator[dict[str, int] | None]:
+  pending: list[tuple[int, dict[str, int]]] = [(0, {})]
+  for _ in range(100_000):
+    if not pending:
+      return
+    depth, values = pending.pop()
+    if _evaluate_known(guard, fp, values)[id(guard)] is False:
+      continue
+    if depth == len(domains):
+      yield values
+    else:
+      key, domain = domains[depth]
+      pending.extend((depth + 1, values | {key: value}) for value in reversed(domain))
+  if pending:
+    yield None
 
 
 def _assignment_domains(
