@@ -300,12 +300,16 @@ missing reasons for open entries. Standard vocabulary remains the first choice
 for coverage. Shared extensions record the rationale and closest standard candidate.
 
 Run `uv run python -m kds.coverage_audit` with local full fingerprints to review
-reachable ETS references that might contradict `not_present`. Map verified features
-and mark them `covered`. When a candidate implements a different function, add
-`absence_evidence` to `application.yaml` under the quoted firmware version and feature
-ID. Record the candidate's relative `ref` and an original English `reason` describing
-its actual function. A changed candidate requires a new review. The evidence stays
-in the source catalog and leaves the bundle's coverage format intact.
+each reachable ETS reference that might contradict `not_present`. The command
+accepts the published build identity or a compatible alternate with current
+evidence. Add `--source <path>` for each local archive or directory to include
+the ETS function labels in the review. Map verified features and mark them
+`covered`. For candidates that implement a different function, add
+`absence_evidence` under the quoted firmware version and feature ID. Give a
+single relative `ref` and an original English `reason`, or list review rows with
+`refs` and a shared reason for refs with the same ETS function. A `refs` list
+accepts exact relative IDs, selector series and ordered module-slot groups.
+The evidence stays in the source catalog.
 
 ## 7. Tooling: `kds` CLI (Python, standalone)
 

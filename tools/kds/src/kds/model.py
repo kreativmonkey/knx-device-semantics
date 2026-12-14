@@ -1,4 +1,5 @@
 import re
+from collections.abc import Iterator
 from functools import cached_property
 from typing import Annotated, Literal, Self
 
@@ -212,6 +213,21 @@ class AbsenceEvidence(_SourceModel):
   reason: _Text
 
 
+class AbsenceReview(_SourceModel):
+  refs: Annotated[list[SelectorPart], Field(min_length=1)]
+  reason: _Text
+
+  def references(self) -> Iterator[str]:
+    for selector in self.refs:
+      if isinstance(selector, str):
+        yield selector
+      else:
+        yield from selector.values()
+
+
+type AbsenceReviews = AbsenceEvidence | Annotated[list[AbsenceReview], Field(min_length=1)]
+
+
 class Family(_SourceModel):
   name: _Name
   features: dict[str, _Name] = Field(min_length=1)
@@ -236,8 +252,8 @@ class ApplicationFile(_SourceModel):
   coverage: dict[_Version, dict[str, FeatureStatus]] = Field(
     default_factory=dict[_Version, dict[str, FeatureStatus]]
   )
-  absence_evidence: dict[_Version, dict[str, AbsenceEvidence]] = Field(
-    default_factory=dict[_Version, dict[str, AbsenceEvidence]]
+  absence_evidence: dict[_Version, dict[str, AbsenceReviews]] = Field(
+    default_factory=dict[_Version, dict[str, AbsenceReviews]]
   )
 
   @model_validator(mode="after")

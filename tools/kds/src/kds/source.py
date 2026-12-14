@@ -622,6 +622,22 @@ def read_application(
   return _with_module_instances(replace(application, activation_sha256=digest), records, layouts)
 
 
+def read_object_labels(path: Path, app_id: str) -> dict[str, str]:
+  """Read private ETS object labels for local review of a known application."""
+  with _application_stream(path, app_id) as stream:
+    records = _collect(stream, app_id)
+  if records.application.get("Id") != app_id:
+    raise ValueError(f"Application {app_id} not found in {path}")
+  app = parse_app_id(app_id)
+  default = records.application.get("DefaultLanguage", "en-US")
+  with _application_stream(path, app_id) as stream:
+    labels = _translations(stream, records, "en-US", default)
+  return {
+    obj.id: " ".join(text for text in (obj.name, obj.text, obj.function_text) if text)
+    for obj in _objects(records, app, labels)
+  }
+
+
 def report_application_warnings(app: ApplicationData) -> None:
   for warning in app.warnings:
     print(f"{app.app_id.full}: warning: {warning}", file=sys.stderr)

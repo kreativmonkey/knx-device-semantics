@@ -19,6 +19,42 @@
       "title": "AbsenceEvidence",
       "type": "object"
     },
+    "AbsenceReview": {
+      "additionalProperties": false,
+      "properties": {
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/SelectorPart"
+          },
+          "minItems": 1,
+          "title": "Refs",
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/$defs/_Text"
+        }
+      },
+      "required": [
+        "refs",
+        "reason"
+      ],
+      "title": "AbsenceReview",
+      "type": "object"
+    },
+    "AbsenceReviews": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AbsenceEvidence"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/AbsenceReview"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },
     "BuildCompatibility": {
       "additionalProperties": false,
       "properties": {
@@ -611,7 +647,7 @@
     "absence_evidence": {
       "additionalProperties": {
         "additionalProperties": {
-          "$ref": "#/$defs/AbsenceEvidence"
+          "$ref": "#/$defs/AbsenceReviews"
         },
         "type": "object"
       },

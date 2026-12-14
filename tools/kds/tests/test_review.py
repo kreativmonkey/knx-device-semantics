@@ -1,6 +1,7 @@
 import gzip
 import json
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -181,6 +182,63 @@ def test_absence_audit_requires_current_evidence(
     main()
   assert stale.value.code == 1
   path.write_text(source + evidence % "O-10_R-1")
+  main()
+
+
+@pytest.mark.parametrize("extra_candidate", [True, False], ids=["second-candidate", "wrong-build"])
+def test_absence_audit_rejects_unreviewed_refs_or_builds(
+  tmp_path: Path,
+  application_xml: Path,
+  monkeypatch: pytest.MonkeyPatch,
+  capsys: pytest.CaptureFixture[str],
+  extra_candidate: bool,
+) -> None:
+  from kds.coverage_audit import main
+
+  directory = scaffold(read_application(application_xml), tmp_path, "example")
+  (tmp_path / "library").mkdir()
+  (tmp_path / "library/families.yaml").write_text(
+    "families: {test: {name: Test, features: {scenes: Scene recall}}}\n"
+  )
+  path = directory / "application.yaml"
+  path.write_text(
+    path.read_text() + 'family: test\ncoverage: {"10": {scenes: not_present}}\n'
+    'absence_evidence: {"10": {scenes: {ref: O-10_R-1, reason: Sends a scene trigger}}}\n'
+  )
+  full_path = tmp_path / "local" / directory.relative_to(tmp_path) / "fingerprints/10.json.gz"
+  full = json.loads(gzip.decompress(full_path.read_bytes()))
+  refs = {ko["id"]: ko for ko in full["com_objects"]}
+  refs["O-10_R-1"]["name"] = "Scene trigger"
+  if extra_candidate:
+    refs["O-10_R-2"]["name"] = "Scene recall"
+    full["activation"]["refs"]["O-10_R-2"] = len(full["activation"]["expressions"])
+    full["activation"]["expressions"].append(True)
+  else:
+    full["application_id"] = "M-FFFF_A-0001-10-DEAD"
+    full["hash"] = "DEAD"
+  full_path.write_bytes(gzip.compress(json.dumps(full).encode()))
+  monkeypatch.setattr(sys, "argv", ["coverage_audit", "--root", str(tmp_path)])
+  with pytest.raises(SystemExit) as failure:
+    main()
+  assert failure.value.code == 1
+  message = "candidate O-10_R-2" if extra_candidate else "unapproved full fingerprint"
+  assert message in capsys.readouterr().out
+  if extra_candidate:
+    path.write_text(
+      path.read_text().split("absence_evidence:")[0] + 'absence_evidence: {"10": {scenes: ['
+      "{refs: [O-10_R-1, O-10_R-2], reason: Carries a local scene selection}]}}\n"
+    )
+  else:
+    checksum = sha256((directory / "fingerprints/10.json.gz").read_bytes()).hexdigest()
+    approved = (
+      path.read_text() + 'compatible_build_hashes: {"10": {DEAD: '
+      f'{{fingerprint_sha256: "{checksum}", activation_sha256: "{"a" * 64}"}}}}}}\n'
+    )
+    path.write_text(approved.replace(checksum, "b" * 64))
+    with pytest.raises(SystemExit) as stale_approval:
+      main()
+    assert stale_approval.value.code == 1
+    path.write_text(approved)
   main()
 
 
