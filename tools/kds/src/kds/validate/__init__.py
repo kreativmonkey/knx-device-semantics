@@ -7,9 +7,11 @@ from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
 from kds.model import Block, LibraryProfileType, ModuleSlots, Profile, When
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
 from kds.subset import OPENKNX, activation_manifest, record_ids, referenced_records
+from kds.validate.reachability import Reachability
 from kds.validate.rules_library import library_findings
 from kds.validate.rules_profiles import (
   activation_proven,
+  activation_reachability,
   authored_activation,
   block_activation,
   profile_properties,
@@ -169,7 +171,7 @@ def _device_findings(
       yield from duplicates
       continue
     blocks = {block.id: block for block in expanded.blocks}
-    impossible: dict[Activation, bool] = {}
+    reachability: dict[Activation, Reachability] = {}
     for block, (file, path) in zip(expanded.blocks, expanded.block_origins, strict=True):
       yield from block_fingerprint(
         block, fp, repo.vocab, file, path, application_semantics=entry.dir / "semantics.yaml"
@@ -180,13 +182,22 @@ def _device_findings(
           visible = combine(
             "all", (True if visible is None else visible, authored_activation(block.when))
           )
-        if visible is not None and visible is not True:
-          if visible not in impossible:
-            impossible[visible] = activation_proven(False, fp, when=visible)
-          if impossible[visible]:
-            yield Finding(
-              "R25", "error", file, path, f"Block {block.id} is unreachable in version {version}"
-            )
+        if fp.activation is None and block.datapoints:
+          status = Reachability.INCONCLUSIVE
+        elif visible is None or visible is True:
+          status = Reachability.SATISFIABLE
+        else:
+          if visible not in reachability:
+            reachability[visible] = activation_reachability(visible, fp)
+          status = reachability[visible]
+        if status is Reachability.UNSATISFIABLE:
+          yield Finding(
+            "R25", "error", file, path, f"Block {block.id} is unreachable in version {version}"
+          )
+        elif status is Reachability.INCONCLUSIVE:
+          yield Finding(
+            "R25", "error", file, path, f"Reachability of {block.id} is inconclusive in {version}"
+          )
       if source_guards is not None and guard_checks is not None:
         origin = (file, path)
         if (source := source_guards.get(origin)) is not None:

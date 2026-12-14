@@ -2,6 +2,7 @@ import gzip
 import json
 import sys
 from hashlib import sha256
+from itertools import product
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -118,6 +119,101 @@ def test_validator_rejects_a_block_with_mutually_exclusive_ets_refs(tmp_path: Pa
   )
   assert any(
     finding.rule == "R25" and finding.severity == "error" and "relay" in finding.message
+    for finding in validate(tmp_path)
+  )
+
+
+def test_build_rejects_an_impossible_block_after_independent_alternatives(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import BundleValidationError, build_bundle
+  from kds.cli import main
+
+  app_id = "M-FFFF_A-0001-10-ABCD"
+  clauses = [
+    *[((index, 1), (index + 1, 1)) for index in range(1, 21, 2)],
+    *[((21, left), (22, right)) for left, right in product((0, 1), repeat=2)],
+  ]
+  params = range(1, 23)
+  objects = range(1, 15)
+  xml = tmp_path / "alternatives.xml"
+  xml.write_text(
+    "\n".join(
+      [
+        f'<KNX><ApplicationProgram Id="{app_id}"><Static><ParameterTypes>',
+        f'<ParameterType Id="{app_id}_PT-1"><TypeNumber Type="unsignedInt" SizeInBit="1" '
+        'minInclusive="0" maxInclusive="1"/></ParameterType></ParameterTypes><Parameters>',
+        *(
+          f'<Parameter Id="{app_id}_P-{p}" Value="0" ParameterType="{app_id}_PT-1"/>'
+          for p in params
+        ),
+        "</Parameters><ParameterRefs>",
+        *(f'<ParameterRef Id="{app_id}_P-{p}_R-1" RefId="{app_id}_P-{p}"/>' for p in params),
+        "</ParameterRefs><ComObjectTable>",
+        *(
+          f'<ComObject Id="{app_id}_O-{n}" Number="{n}" Name="Output {n}" '
+          'DatapointType="DPST-1-1" ObjectSize="1 Bit"/>'
+          for n in objects
+        ),
+        "</ComObjectTable><ComObjectRefs>",
+        *(f'<ComObjectRef Id="{app_id}_O-{n}_R-1" RefId="{app_id}_O-{n}"/>' for n in objects),
+        f'</ComObjectRefs></Static><Dynamic><Channel Id="{app_id}_CH-1" Number="1">',
+        f'<ParameterBlock Id="{app_id}_PB-1">',
+        *(f'<ParameterRefRef RefId="{app_id}_P-{p}_R-1"/>' for p in params),
+        *(
+          f'<choose ParamRefId="{app_id}_P-{p}_R-1"><when test="{value}">'
+          f'<ComObjectRefRef RefId="{app_id}_O-{index}_R-1"/></when></choose>'
+          for index, clause in enumerate(clauses, 1)
+          for p, value in clause
+        ),
+        "</ParameterBlock></Channel></Dynamic></ApplicationProgram></KNX>",
+      ]
+    )
+  )
+  app = read_application(xml)
+  directory = scaffold(app, tmp_path, "example")
+  monkeypatch.chdir(tmp_path)
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  path = directory / "semantics.yaml"
+  source = (
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n    datapoints:\n"
+  )
+  points = [f"      - {{com_object: O-{n}_R-1, role: DR-1}}\n" for n in objects]
+  path.write_text(source + "".join(points))
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  with pytest.raises(BundleValidationError, match=r"R25 error: Block relay is unreachable"):
+    build_bundle(tmp_path, "2026.12.14")
+  path.write_text(source + "".join(points[:-1]))
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert build_bundle(tmp_path, "2026.12.14")["applications"][0]["blocks"][0]["id"] == "relay"
+
+
+def test_validator_rejects_inconclusive_reachability(tmp_path: Path) -> None:
+  xml = tmp_path / "unknown-domain.xml"
+  source = (FIXTURES / "hidden-selector.xml").read_text()
+  xml.write_text(
+    source.replace(
+      '<TypeNumber Type="unsignedInt" SizeInBit="8" minInclusive="0" maxInclusive="255"/>',
+      '<TypeText SizeInBit="8"/>',
+    )
+  )
+  app = read_application(xml)
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any(
+    finding.rule == "R25" and finding.severity == "error" and "inconclusive" in finding.message
     for finding in validate(tmp_path)
   )
 

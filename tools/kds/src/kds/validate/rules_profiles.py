@@ -8,6 +8,7 @@ from kds.activation import Activation, Assignment, activation_parameters, combin
 from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
+from kds.validate.reachability import Reachability, exact_reachability
 from kds.validate.rules_refs import allowed_value
 from kds.vocab import Vocab
 
@@ -289,98 +290,120 @@ def activation_proven(
           if all(_condition(clause, value) for clause in required.get(record.parameter, []))
         )
 
-  def possible(initial: Activation) -> bool:
-    pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
-      (iter(((initial, False),)), ((when, True),), {})
-    ]
-    remaining: tuple[_Test, ...]
-    constraints: dict[str, _Constraints]
-    remaining_steps = 2_000
-    while pending:
-      alternatives, suffix, constraints = pending[-1]
-      choice = next(alternatives, None)
-      if choice is None:
-        pending.pop()
-        continue
-      remaining = (choice, *suffix)
-      while remaining:
-        remaining_steps -= 1
-        if not remaining_steps:
-          # Reaching the search limit supplies no proof of equivalence or activation.
-          return True
-        (current, desired), remaining = remaining[0], remaining[1:]
-        known = evaluated.get(id(current))
-        if known is not None:
-          if known is not desired:
-            break
-          continue
-        if isinstance(current, bool):
-          if current is not desired:
-            break
-          continue
-        if len(current) == 2:
-          if (current[0] == "all") is desired:
-            remaining = tuple((term, desired) for term in current[1]) + remaining
-            continue
-          # Apply the remaining conjunctive constraints before branching on
-          # visibility alternatives. Preset writes and authored guards can
-          # eliminate whole paths without visiting each alternative.
-          direct: list[_Test] = []
-          branches: list[_Test] = []
-          for term, expected in remaining:
-            if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
-              branches.append((term, expected))
-            else:
-              direct.append((term, expected))
-          if direct:
-            remaining = (*direct, (current, desired), *branches)
-            continue
-          alternatives = zip(current[1], repeat(desired))
-          pending.append((alternatives, remaining, constraints))
-          break
-        if not desired:
-          current = negate(current)
-        assert isinstance(current, tuple) and len(current) == 3
-        ref = current[1]
-        record = fp.param_by_id.get(ref)
-        if record is None or record.kind not in {"number", "enum"}:
-          continue
-        native = record.parameter
-        if native in settings:
-          value = settings[native]
-          match current:
-            case ("in", _, choices):
-              valid = value in choices
-            case ("not_in", _, choices):
-              valid = value not in choices
-            case ("at_least", _, lower):
-              valid = value >= lower
-            case ("below", _, upper):
-              valid = value < upper
-          if not valid:
-            break
-          continue
-        clauses = required.get(native, [])
-        seed: _Constraints = ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
-        domains, clauses, ceiling = constraints.get(native, seed)
-        domains = [*domains, record]
-        match current:
-          case ("below", _, bound):
-            ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
-          case ("at_least", _, bound):
-            clauses = [*clauses, Condition(param=ref, at_least=bound)]
-          case ("in", _, choices):
-            clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
-          case ("not_in", _, choices):
-            clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
-        if not _possible(domains, clauses, ceiling):
-          break
-        constraints = constraints | {native: (domains, clauses, ceiling)}
-      else:
-        return True
-    return False
+  return (
+    _search_activation(((condition, False), (when, True)), fp, settings, required, evaluated)
+    is Reachability.UNSATISFIABLE
+  )
 
-  return not possible(condition)
+
+def _search_activation(
+  tests: tuple[_Test, ...],
+  fp: Fingerprint,
+  settings: dict[str, int],
+  required: dict[str, list[Condition]],
+  evaluated: dict[int, bool | None],
+) -> Reachability:
+  pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints], bool]] = [
+    (iter(tests[:1]), tests[1:], {}, False)
+  ]
+  incomplete_branch = False
+  remaining: tuple[_Test, ...]
+  constraints: dict[str, _Constraints]
+  remaining_steps = 2_000
+  while pending:
+    alternatives, suffix, constraints, unknown = pending[-1]
+    choice = next(alternatives, None)
+    if choice is None:
+      pending.pop()
+      continue
+    remaining = (choice, *suffix)
+    while remaining:
+      remaining_steps -= 1
+      if not remaining_steps:
+        return Reachability.INCONCLUSIVE
+      (current, desired), remaining = remaining[0], remaining[1:]
+      known = evaluated.get(id(current))
+      if known is not None:
+        if known is not desired:
+          break
+        continue
+      if isinstance(current, bool):
+        if current is not desired:
+          break
+        continue
+      if len(current) == 2:
+        if (current[0] == "all") is desired:
+          remaining = tuple((term, desired) for term in current[1]) + remaining
+          continue
+        # Apply the remaining conjunctive constraints before branching on
+        # visibility alternatives. Preset writes and authored guards can
+        # eliminate whole paths without visiting each alternative.
+        direct: list[_Test] = []
+        branches: list[_Test] = []
+        for term, expected in remaining:
+          if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
+            branches.append((term, expected))
+          else:
+            direct.append((term, expected))
+        if direct:
+          remaining = (*direct, (current, desired), *branches)
+          continue
+        alternatives = zip(current[1], repeat(desired))
+        pending.append((alternatives, remaining, constraints, unknown))
+        break
+      if not desired:
+        current = negate(current)
+      assert isinstance(current, tuple) and len(current) == 3
+      ref = current[1]
+      record = fp.param_by_id.get(ref)
+      if (
+        record is None
+        or record.kind not in {"number", "enum"}
+        or (record.kind == "enum" and record.values is None)
+      ):
+        unknown = True
+        continue
+      native = record.parameter
+      if native in settings:
+        value = settings[native]
+        match current:
+          case ("in", _, choices):
+            valid = value in choices
+          case ("not_in", _, choices):
+            valid = value not in choices
+          case ("at_least", _, lower):
+            valid = value >= lower
+          case ("below", _, upper):
+            valid = value < upper
+        if not valid:
+          break
+        continue
+      clauses = required.get(native, [])
+      seed: _Constraints = ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
+      domains, clauses, ceiling = constraints.get(native, seed)
+      domains = [*domains, record]
+      match current:
+        case ("below", _, bound):
+          ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
+        case ("at_least", _, bound):
+          clauses = [*clauses, Condition(param=ref, at_least=bound)]
+        case ("in", _, choices):
+          clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
+        case ("not_in", _, choices):
+          clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
+      if not _possible(domains, clauses, ceiling):
+        break
+      constraints = constraints | {native: (domains, clauses, ceiling)}
+    else:
+      if not unknown:
+        return Reachability.SATISFIABLE
+      incomplete_branch = True
+  return Reachability.INCONCLUSIVE if incomplete_branch else Reachability.UNSATISFIABLE
+
+
+def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
+  result = _search_activation(((guard, True),), fp, {}, {}, {})
+  return exact_reachability(guard, fp) if result is Reachability.INCONCLUSIVE else result
 
 
 def _settled_settings(
