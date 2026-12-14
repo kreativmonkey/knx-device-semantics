@@ -4,7 +4,7 @@ import os
 import re
 import zlib
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import replace
 from functools import cached_property
 from hashlib import sha256
@@ -175,6 +175,18 @@ class Fingerprint(BaseModel):
   @cached_property
   def ko_by_id(self) -> dict[str, ComObjectFingerprint]:
     return {ko.id: ko for ko in self.com_objects}
+
+  def common_channel(self, refs: Iterable[str]) -> str | None:
+    """Return a channel only if every ref has known placement and shares one channel."""
+    common: set[str] | None = None
+    for ref in refs:
+      if (point := self.ko_by_id.get(ref)) is None:
+        return None
+      channels = self.memberships.get(ref) or ([point.channel] if point.channel is not None else [])
+      common = set(channels) if common is None else common.intersection(channels)
+      if not common:
+        return None
+    return next(iter(common)) if common is not None and len(common) == 1 else None
 
   @cached_property
   def param_by_id(self) -> dict[str, ParameterFingerprint]:

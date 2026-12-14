@@ -74,6 +74,30 @@ def test_visualization_maps_day_night_wire_directions(
   assert fp.ko_by_id[ref].flags == flags
 
 
+@pytest.mark.parametrize(
+  ("variant", "version", "ref", "channel"),
+  [
+    ("0070-visualization-object-server", "32", "MD-1_M-1_MI-1_O-2-0_R-115", "CH-2"),
+    ("0070-visualization-object-server", "32", "MD-1_M-200_MI-1_O-2-0_R-137", "CH-23"),
+    ("0070-visualization-object-server", "32", "MD-3_M-209_MI-1_O-2-0_R-8", "CH-16"),
+    ("0070-visualization-object-server-legacy-layout", "20", "O-21_R-19693", "CH-16"),
+  ],
+)
+def test_visualization_exports_day_night_under_the_ets_channel(
+  variant: str, version: str, ref: str, channel: str
+) -> None:
+  directory = _MDT / variant
+  fp = load_fingerprint(directory / "fingerprints" / f"{version}.json.gz")
+  entry, modules = load_contribution(_ROOT, directory, fp)
+  blocks = expand_entry(entry, version, modules).blocks
+  assert any(
+    block.channel == channel
+    and block.block == "XFB-DayNightSignal"
+    and any(point.com_object == ref for point in block.datapoints)
+    for block in blocks
+  )
+
+
 def test_documented_first_use_write_order_exposes_blind_objects() -> None:
   directory = _MDT / "0222-button-55"
   fp = load_fingerprint(directory / "fingerprints/20.json.gz")

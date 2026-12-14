@@ -110,6 +110,7 @@ def test_validator_rejects_a_block_with_mutually_exclusive_ets_refs(tmp_path: Pa
     "blocks:\n"
     "  - id: relay\n"
     "    block: FB-Example\n"
+    "    channel: CH-1\n"
     "    datapoints:\n"
     "      - {com_object: O-10_R-1, role: DR-1}\n"
     "      - {com_object: O-10_R-2, role: DR-1}\n"
@@ -214,6 +215,23 @@ def test_validator_rejects_inconclusive_reachability(tmp_path: Path) -> None:
   )
   assert any(
     finding.rule == "R25" and finding.severity == "error" and "inconclusive" in finding.message
+    for finding in validate(tmp_path)
+  )
+
+
+def test_validator_requires_a_channel_when_all_refs_share_one_placement(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "binding.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: input\n    block: FB-Example\n"
+    "    datapoints: [{com_object: O-11_R-1, role: DR-1}]\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any(
+    finding.rule == "R24" and finding.severity == "error" and "CH-1" in finding.message
     for finding in validate(tmp_path)
   )
 
@@ -443,7 +461,7 @@ def test_release_withholds_assignment_invalidated_preset(
   )
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n"
+    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
     "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
   )
   (directory / "profiles.yaml").write_text(

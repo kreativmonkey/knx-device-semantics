@@ -1024,12 +1024,14 @@ blocks:
         name: Alarm message text
   - id: display-panel-6
     block: XFB-DisplayPanel
+    channel: auto
     datapoints:
       - com_object: $display-panel-6-object-1
         role: XDR-DisplayText
         name: Status text
   - id: display-panel-7
     block: XFB-DisplayPanel
+    channel: auto
     datapoints:
       - com_object: $display-panel-7-object-1
         role: XDR-DisplayAlarm
@@ -1055,6 +1057,7 @@ blocks:
         role: DR-7
   - id: blind-1
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types: [FT-7]
     datapoints:
       - com_object: $blind-1-object-1
@@ -1063,18 +1066,21 @@ blocks:
         role: DR-6
   - id: blind-key-5
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types: [FT-7]
     datapoints:
       - com_object: $blind-key-5-object-1
         role: DR-15
   - id: blind-key-6
     block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    channel: auto
     function_types: [FT-7]
     datapoints:
       - com_object: $blind-key-6-object-1
         role: DR-16
   - id: colour-control-sensor-2
     block: XFB-ColourControlSensor
+    channel: auto
     datapoints:
       - com_object: $colour-control-sensor-2-object-1
         role: XDR-LightColourCommand
@@ -1082,11 +1088,13 @@ blocks:
         role: XDR-LightColourStatus
   - id: visualization-layout-2-colour-control-sensor
     block: XFB-ColourControlSensor
+    channel: auto
     datapoints:
       - com_object: $visualization-layout-2-colour-control-sensor-object-1
         role: XDR-LightColourCommand
   - id: visualization-layout-2-dim-key
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types: [FT-6]
     datapoints:
       - com_object: $visualization-layout-2-dim-key-object-1
@@ -1097,28 +1105,33 @@ blocks:
         role: DR-4
   - id: dim-key-2
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types: [FT-6]
     datapoints:
       - com_object: $dim-key-2-object-1
         role: DR-14
   - id: dim-key-3
     block: FB-Dimming.20Sensor.20Basic
+    channel: auto
     function_types: [FT-6]
     datapoints:
       - com_object: $dim-key-3-object-1
         role: DR-3
   - id: visualization-layout-2-scene-sender
     block: XFB-SceneSender
+    channel: auto
     datapoints:
       - com_object: $visualization-layout-2-scene-sender-object-1
         role: XDR-SceneTrigger
   - id: scene-sender-2
     block: XFB-SceneSender
+    channel: auto
     datapoints:
       - com_object: $scene-sender-2-object-1
         role: XDR-SceneTrigger
   - id: visualization-layout-2-switch-key
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types: [FT-1]
     datapoints:
       - com_object: $visualization-layout-2-switch-key-object-1
@@ -1127,12 +1140,14 @@ blocks:
         role: DR-2
   - id: switch-key-9
     block: FB-Light.20Switching.20Sensor.20Basic
+    channel: auto
     function_types: [FT-1]
     datapoints:
       - com_object: $switch-key-9-object-1
         role: DR-2
   - id: thermostat-control-7
     block: XFB-ThermostatControl
+    channel: auto
     datapoints:
       - com_object: $thermostat-control-7-object-1
         role: DR-9
@@ -1140,6 +1155,7 @@ blocks:
         role: DR-10
   - id: thermostat-control-8
     block: XFB-ThermostatControl
+    channel: auto
     datapoints:
       - com_object: $thermostat-control-8-object-1
         role: DR-12
@@ -1230,42 +1246,49 @@ blocks:
     channel: $status-indicator-4-channel
   - id: day-night-output
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-output
         role: XDR-DayNightState
         name: Day and night state output
   - id: day-night-output-alternate
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-output-alternate
         role: XDR-DayNightState
         name: Day and night state output
   - id: day-night-status-a
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-status-a
         role: XDR-DayNightState
         name: Day and night status input and feedback
   - id: day-night-status-b
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-status-b
         role: XDR-DayNightState
         name: Day and night status input and feedback
   - id: day-night-switch-status
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-switch-status
         role: XDR-DayNightState
         name: Day and night status input and feedback
   - id: day-night-input
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-input
         role: XDR-DayNightState
         name: Day and night state input
   - id: day-night-input-alternate
     block: XFB-DayNightSignal
+    channel: $day-night-channel
     datapoints:
       - com_object: $day-night-input-alternate
         role: XDR-DayNightState

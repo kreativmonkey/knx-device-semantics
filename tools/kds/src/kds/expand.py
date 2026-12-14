@@ -197,7 +197,9 @@ class _Resolver:
   def channel(self, value: str) -> str:
     selector = instance_selector(value, self.include, self.instance)
     if self.module_instance is not None:
-      selector = f"{self.module_instance}_{module_element_id(selector)}"
+      local = f"{self.module_instance}_{module_element_id(selector)}"
+      if local in self.fingerprint.channel_ids or not value.startswith("$"):
+        selector = local
     if selector not in self.fingerprint.channel_ids:
       raise MissingReference(f"No channel matches {selector!r}")
     return selector
@@ -244,7 +246,9 @@ class _Resolver:
     return block.model_copy(
       update={
         "id": self.prefix + render_instance(block.id, self.instance),
-        "channel": self.channel(block.channel) if block.channel is not None else None,
+        "channel": (
+          self.channel(block.channel) if block.channel not in (None, "auto") else block.channel
+        ),
         "when": self.when(block.when),
         "datapoints": [self.ko(datapoint) for datapoint in block.datapoints],
         "parameters": [
@@ -415,6 +419,10 @@ def expand_entry(
         Finding("R16", "warning", file, path, f"{context}: {message}")
         for message in resolver.warnings
       )
+  for index, block in enumerate(result.blocks):
+    if block.channel == "auto":
+      channel = fingerprint.common_channel(point.com_object for point in block.datapoints)
+      result.blocks[index] = block.model_copy(update={"channel": channel})
   if entry.profiles.adjustments:
     file = entry.dir / "profiles.yaml"
     positions = {profile.id: index for index, profile in enumerate(result.profiles)}
