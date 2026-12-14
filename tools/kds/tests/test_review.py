@@ -1,5 +1,6 @@
 import gzip
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -150,6 +151,37 @@ def test_reviewed_absence_claims_are_corrected() -> None:
   for device, (version, feature) in claims.items():
     raw = yaml.load(root / device / "application.yaml")  # pyright: ignore[reportUnknownMemberType]
     assert raw["coverage"][version][feature] != "not_present"
+
+
+def test_absence_audit_requires_current_evidence(
+  tmp_path: Path, application_xml: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.coverage_audit import main
+
+  directory = scaffold(read_application(application_xml), tmp_path, "example")
+  (tmp_path / "library").mkdir()
+  (tmp_path / "library/families.yaml").write_text(
+    "families: {test: {name: Test, features: {scenes: Scene recall}}}\n"
+  )
+  path = directory / "application.yaml"
+  source = path.read_text() + 'family: test\ncoverage: {"10": {scenes: not_present}}\n'
+  path.write_text(source)
+  monkeypatch.setattr(sys, "argv", ["coverage_audit", "--root", str(tmp_path)])
+  full_path = tmp_path / "local" / directory.relative_to(tmp_path) / "fingerprints/10.json.gz"
+  full = json.loads(gzip.decompress(full_path.read_bytes()))
+  matching = next(ko for ko in full["com_objects"] if ko["id"] == "O-10_R-1")
+  matching["name"] = "Scene trigger"
+  full_path.write_bytes(gzip.compress(json.dumps(full).encode()))
+  with pytest.raises(SystemExit) as missing:
+    main()
+  assert missing.value.code == 1
+  evidence = 'absence_evidence: {"10": {scenes: {ref: %s, reason: Sends a scene trigger only}}}\n'
+  path.write_text(source + evidence % "O-10_R-2")
+  with pytest.raises(SystemExit) as stale:
+    main()
+  assert stale.value.code == 1
+  path.write_text(source + evidence % "O-10_R-1")
+  main()
 
 
 def test_module_assignments_resolve_local_aliases(tmp_path: Path, module_xml: Path) -> None:

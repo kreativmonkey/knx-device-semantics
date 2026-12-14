@@ -1,5 +1,24 @@
 {
   "$defs": {
+    "AbsenceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/_Text"
+        }
+      },
+      "required": [
+        "ref",
+        "reason"
+      ],
+      "title": "AbsenceEvidence",
+      "type": "object"
+    },
     "BuildCompatibility": {
       "additionalProperties": false,
       "properties": {
@@ -587,6 +606,19 @@
         "$ref": "#/$defs/_Version"
       },
       "title": "Coverage",
+      "type": "object"
+    },
+    "absence_evidence": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/AbsenceEvidence"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Absence Evidence",
       "type": "object"
     }
   },

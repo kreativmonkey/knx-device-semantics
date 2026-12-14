@@ -289,6 +289,14 @@ published firmware version. R21 rejects missing entries, unknown features and
 missing reasons for open entries. Standard vocabulary remains the first choice
 for coverage. Shared extensions record the rationale and closest standard candidate.
 
+Run `uv run python -m kds.coverage_audit` with local full fingerprints to review
+reachable ETS references that might contradict `not_present`. Map verified features
+and mark them `covered`. When a candidate implements a different function, add
+`absence_evidence` to `application.yaml` under the quoted firmware version and feature
+ID. Record the candidate's relative `ref` and an original English `reason` describing
+its actual function. A changed candidate requires a new review. The evidence stays
+in the source catalog and leaves the bundle's coverage format intact.
+
 ## 7. Tooling: `kds` CLI (Python, standalone)
 
 Standalone parser (lxml + zipfile), **not** depending on xknxeditor packages (GPL-2.0-only), so the tooling can stay MIT and neutral.

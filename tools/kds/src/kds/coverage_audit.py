@@ -74,9 +74,11 @@ def main() -> None:
   parser.add_argument("--full-root", type=Path, default=Path("local"))
   args = parser.parse_args()
   root = Path(args.root).resolve()
-  full_root = Path(args.full_root)
+  full_root = root / args.full_root
   repo = load_repo(root)
-  reviewed = suspicious = missing = 0
+  if errors := [str(finding) for finding in repo.findings if finding.severity == "error"]:
+    raise SystemExit("\n".join(errors))
+  checked = reviewed = suspicious = missing = stale = 0
   for entry in repo.applications.values():
     family = entry.application.family
     if family is None:
@@ -92,16 +94,23 @@ def main() -> None:
         missing += len(absent)
         continue
       for feature in absent:
-        reviewed += 1
+        checked += 1
         terms, dpts = target(feature, repo.families.families[family].features[feature], repo.vocab)
         ref = next(iter(reachable_candidates(fp, terms, dpts)), None)
-        if ref is not None:
+        evidence = entry.application.absence_evidence.get(version, {}).get(feature)
+        if evidence is not None and evidence.ref == ref:
+          reviewed += 1
+        elif ref is not None:
           suspicious += 1
           print(f"{relative}:{version} {family}/{feature} candidate {ref}")
+        elif evidence is not None:
+          stale += 1
+          print(f"{relative}:{version} {family}/{feature} has stale evidence for {evidence.ref}")
   print(
-    f"{reviewed} absence claims checked, {suspicious} with reachable candidates, {missing} missing"
+    f"{checked} absence claims checked, {reviewed} with reviewed evidence, "
+    f"{suspicious} with unreviewed candidates, {missing} missing, {stale} stale"
   )
-  if missing:
+  if suspicious or missing or stale:
     raise SystemExit(1)
 
 

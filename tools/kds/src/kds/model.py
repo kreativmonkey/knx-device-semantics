@@ -207,6 +207,11 @@ class OpenFeature(_SourceModel):
 type FeatureStatus = Literal["covered", "not_present"] | OpenFeature
 
 
+class AbsenceEvidence(_SourceModel):
+  ref: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+  reason: _Text
+
+
 class Family(_SourceModel):
   name: _Name
   features: dict[str, _Name] = Field(min_length=1)
@@ -231,6 +236,17 @@ class ApplicationFile(_SourceModel):
   coverage: dict[_Version, dict[str, FeatureStatus]] = Field(
     default_factory=dict[_Version, dict[str, FeatureStatus]]
   )
+  absence_evidence: dict[_Version, dict[str, AbsenceEvidence]] = Field(
+    default_factory=dict[_Version, dict[str, AbsenceEvidence]]
+  )
+
+  @model_validator(mode="after")
+  def check_absence_evidence(self) -> Self:
+    for version, features in self.absence_evidence.items():
+      for feature in features:
+        if self.coverage.get(version, {}).get(feature) != "not_present":
+          raise ValueError(f"Absence evidence requires a not_present claim for {version}/{feature}")
+    return self
 
 
 class When(_SourceModel):
