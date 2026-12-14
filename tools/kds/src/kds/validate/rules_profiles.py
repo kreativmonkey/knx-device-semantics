@@ -8,7 +8,7 @@ from kds.activation import Activation, Assignment, activation_parameters, combin
 from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
-from kds.validate.reachability import Reachability, exact_reachability
+from kds.validate.reachability import Reachability, exact_reachability, interval_cuts
 from kds.validate.rules_refs import allowed_value
 from kds.vocab import Vocab
 
@@ -446,13 +446,19 @@ def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
 
   # Fix the selectors first. Copy inputs on mutually exclusive ETS paths
   # only need values when their assignment can actually run.
-  selectors = {
-    ref
-    for assignments in relevant.values()
-    for item in assignments
-    for ref in activation_parameters(item.guard)
-  }
-  input_domains, incomplete = _assignment_domains(fp, selectors)
+  assignments = [item for group in relevant.values() for item in group]
+  selectors = {ref for item in assignments for ref in activation_parameters(item.guard)}
+  boundaries: dict[str, set[int]] = defaultdict(set)
+  for ref, cuts in interval_cuts((guard, *(item.guard for item in assignments))).items():
+    boundaries[_native(fp, ref)].update(cuts)
+  copy_keys: set[str] = set()
+  for item in assignments:
+    target = _native(fp, item.target)
+    if item.source is not None:
+      copy_keys.update((target, _native(fp, item.source)))
+    elif item.value is not None:
+      boundaries[target].update((item.value, item.value + 1))
+  input_domains, incomplete = _assignment_domains(fp, selectors, boundaries, copy_keys)
   attempts = 0
   for index, initial in enumerate(product(*input_domains.values())):
     if index == 100_000:
@@ -475,7 +481,7 @@ def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
       for item in assignments
       if item.source is not None and _native(fp, item.source) not in values
     }
-    copy_domains, truncated = _assignment_domains(fp, sources)
+    copy_domains, truncated = _assignment_domains(fp, sources, boundaries, copy_keys)
     incomplete |= truncated
     for copies in product(*copy_domains.values()):
       attempts += 1
@@ -501,7 +507,9 @@ def activation_reachability(guard: Activation, fp: Fingerprint) -> Reachability:
   return Reachability.INCONCLUSIVE if incomplete else Reachability.UNSATISFIABLE
 
 
-def _assignment_domains(fp: Fingerprint, refs: set[str]) -> tuple[dict[str, list[int]], bool]:
+def _assignment_domains(
+  fp: Fingerprint, refs: set[str], boundaries: dict[str, set[int]], copy_keys: set[str]
+) -> tuple[dict[str, list[int]], bool]:
   inputs: dict[str, list[ParameterFingerprint]] = defaultdict(list)
   for ref in sorted(refs):
     if (record := fp.param_by_id.get(ref)) is not None and record.has_numeric_domain:
@@ -515,8 +523,13 @@ def _assignment_domains(fp: Fingerprint, refs: set[str]) -> tuple[dict[str, list
     else:
       assert seed.minimum is not None and seed.maximum is not None
       lower, upper = ceil(seed.minimum), floor(seed.maximum)
-      incomplete |= upper - lower >= 256
-      candidates = list(range(lower, min(upper + 1, lower + 256)))
+      if key in copy_keys:
+        incomplete |= upper - lower >= 256
+        candidates = sorted(
+          set(range(lower, min(upper + 1, lower + 256))) | {upper} | boundaries.get(key, set())
+        )
+      else:
+        candidates = sorted({lower} | boundaries.get(key, set()))
     domains[key] = [value for value in candidates if all(allowed_value(p, value) for p in records)]
   return domains, incomplete
 

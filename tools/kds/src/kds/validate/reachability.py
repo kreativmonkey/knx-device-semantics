@@ -1,4 +1,5 @@
 from collections import defaultdict
+from collections.abc import Iterable
 from enum import StrEnum
 from math import ceil, floor
 
@@ -10,6 +11,25 @@ class Reachability(StrEnum):
   SATISFIABLE = "satisfiable"
   UNSATISFIABLE = "unsatisfiable"
   INCONCLUSIVE = "inconclusive"
+
+
+def interval_cuts(guards: Iterable[Activation]) -> dict[str, set[int]]:
+  cuts: dict[str, set[int]] = defaultdict(set)
+  seen: set[int] = set()
+  pending = list(guards)
+  while pending:
+    atom = pending.pop()
+    if isinstance(atom, bool) or id(atom) in seen:
+      continue
+    seen.add(id(atom))
+    match atom:
+      case ("all" | "any", terms):
+        pending.extend(terms)
+      case ("in" | "not_in", ref, values):
+        cuts[ref].update(edge for value in values for edge in (value, value + 1))
+      case ("at_least" | "below", ref, boundary):
+        cuts[ref].add(boundary)
+  return cuts
 
 
 def _representatives(
@@ -31,14 +51,7 @@ def _representatives(
   else:
     # Each integer interval between these cuts has the same predicate truth
     # values. One representative per interval also covers very wide ranges.
-    cuts: set[int] = set()
-    for atom in atoms:
-      assert isinstance(atom, tuple) and len(atom) == 3
-      match atom:
-        case ("in" | "not_in", _, values):
-          cuts.update(edge for value in values for edge in (value, value + 1))
-        case ("at_least" | "below", _, boundary):
-          cuts.add(boundary)
+    cuts = {value for boundaries in interval_cuts(atoms).values() for value in boundaries}
     representatives = cuts | {min(cuts, default=1) - 1}
     representatives.update(bound for bound in (lower, upper) if bound is not None)
   signatures: set[frozenset[Activation]] = set()
