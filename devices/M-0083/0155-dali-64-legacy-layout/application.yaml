@@ -10,8 +10,8 @@ coverage:
   '11':
     broadcast: covered
     group: covered
-    individual: {open: Verify the individual control refs and operating modes with commissioned
-        devices for this firmware.}
+    individual: {open: Verify the individual control refs and operating modes with commissioned devices for
+        this firmware.}
     relative: covered
     status: covered
     colour: covered
@@ -31,6 +31,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-2-object-1: [O-12_R-3, O-14_R-11]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/bus-fault
     blocks: [fault-status-2]
@@ -38,6 +39,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-2-object-1: [O-13_R-4, O-16_R-12, O-18_R-13]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/switch
     blocks: [switch-2]
@@ -51,7 +53,9 @@ includes:
     instances: 1..7
     addressing: name_template
     instance_bindings:
-      brightness-2-object-1: [O-4_R-17, O-5_R-20, O-6_R-21, O-7_R-22, O-5_R-23, O-6_R-24, O-8_R-27]
+      brightness-2-object-1: [O-4_R-17, {first: O-5_R-20, count: 3, stride: [1, 1]}, O-5_R-23, O-6_R-24,
+            O-8_R-27]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/colour-temperature
     blocks: [colour-temperature-2]
@@ -66,6 +70,7 @@ includes:
     addressing: name_template
     instance_bindings:
       rgb-command-3-object-1: [O-5_R-19, O-5_R-25, O-5_R-26]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/hue-command
     blocks: [hue-command-2]

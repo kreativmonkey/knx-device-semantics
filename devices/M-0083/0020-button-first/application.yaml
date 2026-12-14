@@ -22,9 +22,9 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-38, O-10_R-39, O-20_R-40, O-30_R-41]
-      preset-set-1: &id003 [P-1007_R-1007, P-1021_R-1021, P-1035_R-1035, P-1049_R-1049]
-      preset-set-2: &id004 [P-1014_R-1014, P-1028_R-1028, P-1042_R-1042, P-1056_R-1056]
+      object-1: {first: O-0_R-38, count: 4, stride: [10, 1]}
+      preset-set-1: &id003 {first: P-1007_R-1007, count: 4, stride: [14, 14]}
+      preset-set-2: &id004 {first: P-1014_R-1014, count: 4, stride: [14, 14]}
   - module: mdt/wired-push-button
     alias: mdt/switch-key
     blocks: [switch-key]
@@ -40,6 +40,7 @@ includes:
         O-25_R-11142, O-25_R-11145, O-25_R-11154, O-25_R-10050, O-27_R-10053, O-25_R-10051, O-27_R-10054,
             O-30_R-11170, O-30_R-11173, O-30_R-11182, O-30_R-10056, O-32_R-10059, O-30_R-10057, O-32_R-10060,
         O-35_R-11198, O-35_R-11201, O-35_R-11210, O-35_R-10062, O-37_R-10065, O-35_R-10063, O-37_R-10066]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2
     blocks: [switch-key-2]
@@ -52,11 +53,13 @@ includes:
             O-15_R-10040, O-17_R-10043, O-20_R-11113, O-20_R-11115, O-20_R-10046, O-22_R-10049, O-25_R-11141,
         O-25_R-11143, O-25_R-10052, O-27_R-10055, O-30_R-11169, O-30_R-11171, O-30_R-10058, O-32_R-10061,
             O-35_R-11197, O-35_R-11199, O-35_R-10064, O-37_R-10067]
-      object-2: [O-1_R-11011, O-1_R-11012, O-1_R-11013, O-3_R-11024, O-6_R-11039, O-6_R-11040, O-6_R-11041,
-            O-8_R-11052, O-11_R-11067, O-11_R-11068, O-11_R-11069, O-13_R-11080, O-16_R-11095, O-16_R-11096,
-            O-16_R-11097, O-18_R-11108, O-21_R-11123, O-21_R-11124, O-21_R-11125, O-23_R-11136, O-26_R-11151,
-        O-26_R-11152, O-26_R-11153, O-28_R-11164, O-31_R-11179, O-31_R-11180, O-31_R-11181, O-33_R-11192,
-            O-36_R-11207, O-36_R-11208, O-36_R-11209, O-38_R-11220]
+      object-2: [{first: O-1_R-11011, count: 3, stride: [0, 1]}, O-3_R-11024, {first: O-6_R-11039, count: 3,
+              stride: [0, 1]}, O-8_R-11052, {first: O-11_R-11067, count: 3, stride: [0, 1]}, O-13_R-11080, {
+              first: O-16_R-11095, count: 3, stride: [0, 1]}, O-18_R-11108, {first: O-21_R-11123, count: 3,
+              stride: [0, 1]}, O-23_R-11136, {first: O-26_R-11151, count: 3, stride: [0, 1]}, O-28_R-11164, {
+            first: O-31_R-11179, count: 3, stride: [0, 1]}, O-33_R-11192, {first: O-36_R-11207, count: 3,
+              stride: [0, 1]}, O-38_R-11220]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-1
     blocks: [dim-key-preset]
@@ -87,8 +90,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-10000, O-10_R-10005, O-20_R-10010, O-30_R-10015]
-      object-2: [O-1_R-10001, O-11_R-10006, O-21_R-10011, O-31_R-10016]
+      object-1: {first: O-0_R-10000, count: 4, stride: [10, 5]}
+      object-2: {first: O-1_R-10001, count: 4, stride: [10, 5]}
       preset-set-1: *id003
       preset-set-2: *id004
   - module: mdt/wired-push-button
@@ -141,6 +144,7 @@ includes:
             O-17_R-55, O-20_R-11138, O-20_R-11139, O-20_R-57, O-22_R-59, O-25_R-11166, O-25_R-11167,
             O-25_R-61, O-27_R-63, O-30_R-11194, O-30_R-11195, O-30_R-65, O-32_R-67, O-35_R-11222,
             O-35_R-11223, O-35_R-69, O-37_R-71]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/dim-key-2-preset-1
     blocks: [dim-key-2-preset]
@@ -148,8 +152,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-10004, O-10_R-10009, O-20_R-10014, O-30_R-10019]
-      object-2: [O-1_R-10003, O-11_R-10008, O-21_R-10013, O-31_R-10018]
+      object-1: {first: O-0_R-10004, count: 4, stride: [10, 5]}
+      object-2: {first: O-1_R-10003, count: 4, stride: [10, 5]}
       preset-set-1: *id003
       preset-set-2: *id004
   - module: mdt/wired-push-button
@@ -159,9 +163,10 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19, O-10_R-20, O-10_R-21, O-10_R-22,
-        O-15_R-23, O-15_R-24, O-15_R-25, O-20_R-26, O-20_R-27, O-20_R-28, O-25_R-29, O-25_R-30, O-25_R-31,
-            O-30_R-32, O-30_R-33, O-30_R-34, O-35_R-35, O-35_R-36, O-35_R-37]
+      object-1: [{first: O-0_R-14, count: 3, stride: [0, 1]}, {first: O-5_R-17, count: 3, stride: [0, 1]}, {
+              first: O-10_R-20, count: 3, stride: [0, 1]}, {first: O-15_R-23, count: 3, stride: [0, 1]}, {
+              first: O-20_R-26, count: 3, stride: [0, 1]}, {first: O-25_R-29, count: 3, stride: [0, 1]}, {
+              first: O-30_R-32, count: 3, stride: [0, 1]}, {first: O-35_R-35, count: 3, stride: [0, 1]}]
   - module: mdt/wired-push-button
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -169,13 +174,15 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023, O-9_R-11046,
-            O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-14_R-10007, O-14_R-11074, O-14_R-11075,
-            O-14_R-11077, O-14_R-11078, O-14_R-11079, O-19_R-11102, O-19_R-11103, O-19_R-11105, O-19_R-11106,
-        O-19_R-11107, O-24_R-10012, O-24_R-11130, O-24_R-11131, O-24_R-11133, O-24_R-11134, O-24_R-11135,
-            O-29_R-11158, O-29_R-11159, O-29_R-11161, O-29_R-11162, O-29_R-11163, O-34_R-10017, O-34_R-11186,
-        O-34_R-11187, O-34_R-11189, O-34_R-11190, O-34_R-11191, O-39_R-11214, O-39_R-11215, O-39_R-11217,
-            O-39_R-11218, O-39_R-11219]
+      object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, {first: O-4_R-11021, count: 3, stride: [0, 1]},
+            O-9_R-11046, O-9_R-11047, {first: O-9_R-11049, count: 3, stride: [0, 1]}, O-14_R-10007,
+            O-14_R-11074, O-14_R-11075, {first: O-14_R-11077, count: 3, stride: [0, 1]}, O-19_R-11102,
+            O-19_R-11103, {first: O-19_R-11105, count: 3, stride: [0, 1]}, O-24_R-10012, O-24_R-11130,
+            O-24_R-11131, {first: O-24_R-11133, count: 3, stride: [0, 1]}, O-29_R-11158, O-29_R-11159, {
+              first: O-29_R-11161, count: 3, stride: [0, 1]}, O-34_R-10017, O-34_R-11186, O-34_R-11187, {
+              first: O-34_R-11189, count: 3, stride: [0, 1]}, O-39_R-11214, O-39_R-11215, {first:
+              O-39_R-11217, count: 3, stride: [0, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
 family: wired-push-button
 derived_activation: true
 coverage:

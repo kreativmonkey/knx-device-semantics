@@ -126,6 +126,7 @@ includes:
       switch-key-9-object-1: [O-1_R-11013, O-6_R-11041]
       switch-key-channel: CH-0
       switch-key-object-1: [O-0_R-11001, O-5_R-11029]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-wall-indicator
     blocks: [rf-wall-indicator-status-indicator]
@@ -135,6 +136,7 @@ includes:
       rf-wall-indicator-status-indicator-channel: CH-0
       rf-wall-indicator-status-indicator-object-1: [O-16_R-1, O-17_R-2]
       rf-wall-indicator-status-set-1: [P-1_R-1, P-2_R-2]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-wall-orientation
     blocks: [status-indicator, status-indicator-2]
@@ -152,8 +154,9 @@ includes:
     addressing: name_template
     instance_bindings:
       function-lock-channel: CH-0
-      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023,
-            O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-19_R-10]
+      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, {first: O-4_R-11021, count: 3, stride: [
+              0, 1]}, O-9_R-11046, O-9_R-11047, {first: O-9_R-11049, count: 3, stride: [0, 1]}, O-19_R-10]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-2-channel
     blocks: [status-indicator-7]
@@ -169,7 +172,8 @@ includes:
     addressing: name_template
     instance_bindings:
       forced-switching-channel: CH-0
-      forced-switching-object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19]
+      forced-switching-object-1: [{first: O-0_R-14, count: 3, stride: [0, 1]}, {first: O-5_R-17, count: 3,
+              stride: [0, 1]}]
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-1-channel
     blocks: [status-indicator-10]

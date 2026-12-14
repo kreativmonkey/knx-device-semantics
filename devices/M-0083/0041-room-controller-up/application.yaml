@@ -34,6 +34,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-10_R-40, O-10_R-43, O-8_R-30]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/valve-switch
     blocks: [valve-switch]
@@ -42,6 +43,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-10_R-44, O-10_R-45, O-10_R-41, O-10_R-42, O-8_R-31, O-8_R-32]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/valve-position-2
     blocks: [valve-position-2]
@@ -50,6 +52,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-8_R-27, O-8_R-33]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/valve-switch-2
     blocks: [valve-switch-2]
@@ -58,6 +61,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-8_R-34, O-8_R-35, O-8_R-28, O-8_R-29]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/comfort-setpoint
     blocks: [comfort-setpoint]
@@ -65,8 +69,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-6_R-21, O-6_R-22, O-6_R-23]
-      object-2: [O-29_R-93, O-29_R-94, O-29_R-95]
+      object-1: {first: O-6_R-21, count: 3, stride: [0, 1]}
+      object-2: {first: O-29_R-93, count: 3, stride: [0, 1]}
   - module: mdt/room-climate
     alias: mdt/room-temperature
     blocks: [room-temperature]
@@ -75,6 +79,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-0_R-1, O-0_R-82, O-0_R-100]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/room-climate
     alias: mdt/room-temperature-2
     blocks: [room-temperature-2]
@@ -90,7 +95,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-11_R-46, O-11_R-47, O-11_R-48]
+      object: {first: O-11_R-46, count: 3, stride: [0, 1]}
   - module: mdt/room-climate
     alias: mdt/night-mode-input
     blocks: [night-mode-input]
@@ -98,7 +103,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object: [O-12_R-49, O-12_R-50, O-12_R-51]
+      object: {first: O-12_R-49, count: 3, stride: [0, 1]}
   - module: mdt/room-climate
     alias: mdt/frost-heat-protection-mode-input
     blocks: [frost-heat-protection-mode-input]
@@ -131,3 +136,4 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-14_R-54, O-14_R-55, O-15_R-56, O-15_R-57]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

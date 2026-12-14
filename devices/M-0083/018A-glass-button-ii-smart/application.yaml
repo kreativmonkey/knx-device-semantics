@@ -71,9 +71,10 @@ includes:
     instances: "1..11"
     addressing: name_template
     instance_bindings:
-      channel: [CH-3, CH-3, CH-3, CH-3, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1, CH-1]
-      object-1: [O-93_R-337, O-96_R-341, O-99_R-345, O-102_R-349, O-86_R-239, O-84_R-227, O-86_R-211,
+      channel: [{first: CH-3, count: 4, stride: [0]}, {first: CH-1, count: 7, stride: [0]}]
+      object-1: [{first: O-93_R-337, count: 4, stride: [3, 4]}, O-86_R-239, O-84_R-227, O-86_R-211,
             O-86_R-212, O-86_R-153, O-88_R-163, O-86_R-173]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/colour-control-sensor
     blocks: [colour-control-sensor]
@@ -81,7 +82,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-1
-      object-1: [O-86_R-243, O-84_R-231, O-84_R-147, O-86_R-157, O-88_R-167, O-86_R-177]
+      object-1: [O-86_R-243, O-84_R-231, {first: O-84_R-147, count: 3, stride: [2, 10]}, O-86_R-177]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
@@ -93,6 +95,7 @@ includes:
             O-84_R-230, O-84_R-141, O-84_R-142, O-84_R-145, O-84_R-146, O-86_R-151, O-86_R-152, O-86_R-155,
             O-86_R-156, O-88_R-161, O-88_R-162, O-88_R-165, O-88_R-166, O-86_R-171, O-86_R-172, O-86_R-175,
             O-86_R-176]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/switch-key-4
     blocks: [switch-key-4]
@@ -102,6 +105,7 @@ includes:
       channel: CH-1
       object-1: [O-87_R-235, O-85_R-223]
       object-2: [O-86_R-234, O-84_R-222]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/switch-key
     blocks: [switch-key]
@@ -109,7 +113,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-1
-      object-1: [O-86_R-233, O-84_R-220, O-84_R-131, O-86_R-132, O-88_R-133, O-86_R-169]
+      object-1: [O-86_R-233, O-84_R-220, {first: O-84_R-131, count: 3, stride: [2, 1]}, O-86_R-169]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/indoor-climate-sensor
     blocks: [indoor-climate-sensor]
@@ -329,6 +334,7 @@ includes:
     verification: documentation
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/status-indicator-documented
     blocks: [status-indicator]
@@ -401,6 +407,7 @@ includes:
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
     versions: ["30"]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/display-panel-documented
     blocks: [display-panel]
@@ -412,6 +419,7 @@ includes:
     verification: documentation
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/display-panel-2-documented
     blocks: [display-panel-2]
@@ -423,6 +431,7 @@ includes:
     verification: documentation
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/display-panel-3-documented
     blocks: [display-panel-3]
@@ -441,7 +450,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-1
-      object-1: [O-142_R-116, O-143_R-117, O-144_R-118, O-145_R-119]
+      object-1: {first: O-142_R-116, count: 4, stride: [1, 1]}
     verification: documentation
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
@@ -452,7 +461,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-1
-      object-1: [O-146_R-16, O-147_R-17, O-148_R-18]
+      object-1: {first: O-146_R-16, count: 3, stride: [1, 1]}
     verification: documentation
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
@@ -476,6 +485,7 @@ includes:
       channel: CH-4
       object-1: [O-135_R-368, O-135_R-370]
     versions: ["31"]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/switch-key-5
     blocks: [switch-key-5]
@@ -546,6 +556,7 @@ includes:
     source:
       https://www.mdt-group.com/fileadmin/user_upload/user_upload/download/MDT_TM_BE_02_Glass_Push_Button_II_Smart_Push_Button_Smart_86_V10.pdf
     versions: ["31"]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/review-status-indicator-2
     blocks: [status-indicator-2]
@@ -553,11 +564,13 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-2
-      object-1: [O-118_R-267, O-120_R-277, O-119_R-272, O-118_R-268, O-119_R-273, O-120_R-278, O-117_R-262,
-            O-117_R-263, O-121_R-282, O-121_R-283, O-122_R-287, O-122_R-288, O-123_R-292, O-123_R-293,
-            O-124_R-297, O-124_R-298, O-125_R-302, O-125_R-303, O-126_R-307, O-126_R-308, O-127_R-312,
-            O-127_R-313, O-128_R-317, O-128_R-318, O-129_R-322, O-129_R-323, O-130_R-327, O-130_R-328]
+      object-1: [O-118_R-267, O-120_R-277, O-119_R-272, {first: O-118_R-268, count: 3, stride: [1, 5]},
+            O-117_R-262, O-117_R-263, O-121_R-282, O-121_R-283, O-122_R-287, O-122_R-288, O-123_R-292,
+            O-123_R-293, O-124_R-297, O-124_R-298, O-125_R-302, O-125_R-303, O-126_R-307, O-126_R-308,
+            O-127_R-312, O-127_R-313, O-128_R-317, O-128_R-318, O-129_R-322, O-129_R-323, O-130_R-327,
+            O-130_R-328]
     versions: ["30"]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/review-status-indicator-2
     blocks: [status-indicator-2]
@@ -572,3 +585,4 @@ includes:
         - O-117_R-262
         - {first: O-121_R-282, count: 10, stride: [1, 5]}
     versions: ["31"]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

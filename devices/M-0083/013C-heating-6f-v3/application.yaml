@@ -50,12 +50,13 @@ includes:
       continuous-demand-2-channel: MD-2_M-{n}_MI-1_CH-1
       continuous-demand-2-object-1: MD-2_M-{n}_MI-1_O-2-1_R-53
       preset-switching-demand-2-channel: MD-2_M-{n}_MI-1_CH-1
-      preset-switching-demand-2-write-1: &id001 [P-204_R-32, P-27_R-48, P-31_R-64, P-36_R-80, P-41_R-96,
-            P-46_R-112]
+      preset-switching-demand-2-write-1: &id001 [P-204_R-32, P-27_R-48, {first: P-31_R-64, count: 4, stride: [
+              5, 16]}]
       preset-switching-demand-2-write-2: MD-2_M-{n}_MI-1_P-3_R-3
       preset-continuous-demand-2-channel: MD-2_M-{n}_MI-1_CH-1
       preset-continuous-demand-2-write-1: *id001
       preset-continuous-demand-2-write-2: MD-2_M-{n}_MI-1_P-3_R-3
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/heating-controller
     blocks: [temperature-2, comfort-setpoint-7, comfort-setpoint-branch-2, comfort-setpoint-2-2,
@@ -102,6 +103,7 @@ includes:
       preset-thermostat-2-write-2: MD-2_M-{n}_MI-1_P-3_R-3
       preset-thermostat-2-write-3: MD-2_M-{n}_MI-1_P-5_R-5
       preset-thermostat-2-write-4: MD-2_M-{n}_MI-1_P-19_R-31
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/season
     blocks: [season]
@@ -109,6 +111,7 @@ includes:
     addressing: name_template
     instance_bindings:
       season-object-1: [O-241_R-1, O-241_R-33, O-242_R-34, O-242_R-35, O-241_R-36, O-241_R-38]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/fault-status
     blocks: [fault-status]
@@ -116,6 +119,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-object-1: [O-247_R-3, O-247_R-4]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/heating-cooling
     blocks: [heating-cooling]
@@ -123,13 +127,16 @@ includes:
     addressing: name_template
     instance_bindings:
       heating-cooling-object-1: [O-243_R-5, O-244_R-32]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/heating-demand
     blocks: [heating-demand]
     instances: 1..6
     addressing: name_template
     instance_bindings:
-      heating-demand-object-1: [O-245_R-7, O-245_R-9, O-245_R-10, O-245_R-12, O-245_R-14, O-245_R-15]
+      heating-demand-object-1: [O-245_R-7, O-245_R-9, {first: O-245_R-10, count: 3, stride: [0, 2]},
+            O-245_R-15]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/cooling-demand
     blocks: [heating-demand]
@@ -137,6 +144,7 @@ includes:
     addressing: name_template
     instance_bindings:
       heating-demand-object-1: [O-246_R-11, O-246_R-16]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/valve-status
     blocks: [valve-status-2]
@@ -146,6 +154,7 @@ includes:
       valve-status-2-channel: {first: CH-1, count: 6, stride: [1], repeat: 2}
       valve-status-2-object-1: [O-14_R-121, O-15_R-126, O-54_R-42, O-55_R-43, O-94_R-25, O-95_R-26,
             O-134_R-29, O-135_R-30, O-174_R-31, O-175_R-39, O-215_R-40, O-214_R-41]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/scenes
     blocks: [scenes-2]
@@ -179,6 +188,7 @@ includes:
       valve-status-2-channel: MD-2_M-1_MI-1_CH-1
       valve-status-2-object-1: {slots: [MD-2_M-1_MI-1], refs: [O-2-15_R-50, O-2-12_R-55, O-2-13_R-56,
               O-2-14_R-62, O-2-12_R-66, O-2-15_R-68, O-2-15_R-71, O-2-14_R-67, O-2-15_R-54]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/heating-actuator
     alias: mdt/priority-input
     blocks: [priority-input-2]
@@ -246,3 +256,4 @@ includes:
                 O-2-13_R-56, O-2-14_R-62, O-2-12_R-66, O-2-15_R-68, O-2-15_R-71, O-2-14_R-67, O-2-15_R-54,
                 O-2-15_R-76]}
     versions: ['34']
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

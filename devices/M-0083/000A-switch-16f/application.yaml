@@ -57,15 +57,17 @@ includes:
             MD-2_M-37_MI-1_CH-1, MD-1_M-38_MI-1_CH-2, MD-3_M-39_MI-1_CH-3, MD-2_M-40_MI-1_CH-1,
             MD-1_M-41_MI-1_CH-2, MD-3_M-42_MI-1_CH-3, MD-2_M-43_MI-1_CH-1, MD-1_M-44_MI-1_CH-2,
             MD-3_M-45_MI-1_CH-3, MD-2_M-46_MI-1_CH-1, MD-1_M-47_MI-1_CH-2, MD-3_M-48_MI-1_CH-3]
-      object-1: {slots: [MD-2_M-1_MI-1, MD-1_M-3_MI-1, MD-3_M-2_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1,
-              MD-3_M-6_MI-1, MD-2_M-7_MI-1, MD-1_M-8_MI-1, MD-3_M-9_MI-1, MD-2_M-10_MI-1, MD-1_M-11_MI-1,
-              MD-3_M-12_MI-1, MD-2_M-13_MI-1, MD-1_M-14_MI-1, MD-3_M-15_MI-1, MD-2_M-16_MI-1, MD-1_M-17_MI-1,
-          MD-3_M-18_MI-1, MD-2_M-19_MI-1, MD-1_M-20_MI-1, MD-3_M-21_MI-1, MD-2_M-22_MI-1, MD-1_M-23_MI-1,
-              MD-3_M-24_MI-1, MD-2_M-25_MI-1, MD-1_M-26_MI-1, MD-3_M-27_MI-1, MD-2_M-28_MI-1, MD-1_M-29_MI-1,
-          MD-3_M-30_MI-1, MD-2_M-31_MI-1, MD-1_M-32_MI-1, MD-3_M-33_MI-1, MD-2_M-34_MI-1, MD-1_M-35_MI-1,
-              MD-3_M-36_MI-1, MD-2_M-37_MI-1, MD-1_M-38_MI-1, MD-3_M-39_MI-1, MD-2_M-40_MI-1, MD-1_M-41_MI-1,
-          MD-3_M-42_MI-1, MD-2_M-43_MI-1, MD-1_M-44_MI-1, MD-3_M-45_MI-1, MD-2_M-46_MI-1, MD-1_M-47_MI-1,
-              MD-3_M-48_MI-1], refs: [O-2-4_R-2]}
+      object-1: {slots: [MD-2_M-1_MI-1, MD-1_M-3_MI-1, MD-3_M-2_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1, {first:
+                MD-3_M-6_MI-1, count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-9_MI-1, count: 3, stride: [-1,
+                    1, 0]}, {first: MD-3_M-12_MI-1, count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-15_MI-1,
+                count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-18_MI-1, count: 3, stride: [-1, 1, 0]}, {first:
+                MD-3_M-21_MI-1, count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-24_MI-1, count: 3, stride: [-1,
+                1, 0]}, {first: MD-3_M-27_MI-1, count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-30_MI-1, count:
+                3, stride: [-1, 1, 0]}, {first: MD-3_M-33_MI-1, count: 3, stride: [-1, 1, 0]}, {first:
+                MD-3_M-36_MI-1, count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-39_MI-1, count: 3, stride: [-1,
+                1, 0]}, {first: MD-3_M-42_MI-1, count: 3, stride: [-1, 1, 0]}, {first: MD-3_M-45_MI-1, count:
+                3, stride: [-1, 1, 0]}, MD-3_M-48_MI-1], refs: [O-2-4_R-2]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
@@ -94,6 +96,7 @@ includes:
           MD-1_M-26_MI-1, MD-2_M-28_MI-1, MD-1_M-29_MI-1, MD-2_M-31_MI-1, MD-1_M-32_MI-1, MD-2_M-34_MI-1,
               MD-1_M-35_MI-1, MD-2_M-37_MI-1, MD-1_M-38_MI-1, MD-2_M-40_MI-1, MD-1_M-41_MI-1, MD-2_M-43_MI-1,
           MD-1_M-44_MI-1, MD-2_M-46_MI-1, MD-1_M-47_MI-1], refs: [O-2-6_R-8, O-2-6_R-9]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/staircase-timer
     blocks: [staircase-timer]
@@ -103,3 +106,4 @@ includes:
       channel: {slots: [MD-1_M-3_MI-1, {first: MD-1_M-5_MI-1, count: 15, stride: [0, 3, 0]}], refs: [CH-2]}
       object-1: {slots: [MD-1_M-3_MI-1, {first: MD-1_M-5_MI-1, count: 15, stride: [0, 3, 0]}], refs: [
               O-2-1_R-1]}
+    irregular_bindings: ETS slot paths change irregularly between instances.

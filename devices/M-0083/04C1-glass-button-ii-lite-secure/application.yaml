@@ -31,37 +31,26 @@ includes:
     addressing: name_template
     instance_bindings:
       channel:
-        - CH-2
-        - CH-2
-        - CH-2
-        - CH-2
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
+        - {first: CH-2, count: 4, stride: [0]}
+        - {first: CH-4, count: 7, stride: [0]}
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1, CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1, CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [CH-5]}
       object-1:
-        - O-73_R-79
-        - O-76_R-87
-        - O-79_R-95
-        - O-82_R-103
+        - {first: O-73_R-79, count: 4, stride: [3, 8]}
         - O-52_R-168
         - O-52_R-169
         - O-52_R-28
@@ -70,22 +59,23 @@ includes:
         - O-52_R-197
         - O-50_R-185
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-2_R-148,
-                O-2-2_R-149]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-2_R-148, O-2-2_R-149]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-0_R-8]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/indoor-climate-sensor
     blocks: [indoor-climate-sensor]
@@ -104,16 +94,17 @@ includes:
         - CH-4
         - CH-4
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1, CH-1, CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1, CH-1, CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -123,17 +114,17 @@ includes:
         - O-50_R-170
         - O-54_R-173
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-150,
-                O-2-3_R-153, O-2-0_R-157]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-0_R-150, O-2-3_R-153, O-2-0_R-157]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -143,22 +134,23 @@ includes:
         - O-51_R-171
         - O-55_R-174
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-1_R-151,
-                O-2-4_R-154, O-2-2_R-158]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-1_R-151, O-2-4_R-154, O-2-2_R-158]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-1_R-90, O-2-4_R-92]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/colour-control-sensor
     blocks: [colour-control-sensor]
@@ -166,54 +158,48 @@ includes:
     addressing: name_template
     instance_bindings:
       channel:
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
+        - {first: CH-4, count: 8, stride: [0]}
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [CH-5]}
       object-1:
-        - O-50_R-22
-        - O-52_R-32
-        - O-54_R-42
+        - {first: O-50_R-22, count: 3, stride: [2, 10]}
         - O-52_R-52
         - O-52_R-166
         - O-52_R-201
         - O-50_R-154
         - O-50_R-189
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-17]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-0_R-17]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-0_R-12]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/dim-key
     blocks: [dim-key]
@@ -223,16 +209,17 @@ includes:
       channel: &id001
         - CH-4
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -240,16 +227,17 @@ includes:
       object-1:
         - O-50_R-175
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-159]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-0_R-159]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -258,21 +246,23 @@ includes:
       object-2:
         - O-51_R-176
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-1_R-160]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-1_R-160]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-1_R-94]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
@@ -282,17 +272,17 @@ includes:
       channel:
         - {first: CH-4, count: 24, stride: [0]}
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1, CH-1, CH-1,
-            CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1, CH-1, CH-1, CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -324,22 +314,23 @@ includes:
         - O-50_R-187
         - O-50_R-188
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-11,
-                O-2-0_R-12, O-2-0_R-15, O-2-0_R-16]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-0_R-11, O-2-0_R-12, O-2-0_R-15, O-2-0_R-16]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-0_R-6, O-2-0_R-7, O-2-0_R-10, O-2-0_R-11]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/switch-key
     blocks: [switch-key]
@@ -347,53 +338,47 @@ includes:
     addressing: name_template
     instance_bindings:
       channel:
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
-        - CH-4
+        - {first: CH-4, count: 6, stride: [0]}
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1, CH-1, CH-1,
-            CH-1, CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1, CH-1, CH-1, CH-1, CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [CH-5,
                 CH-5, CH-5]}
       object-1:
-        - O-50_R-6
-        - O-52_R-7
-        - O-54_R-8
+        - {first: O-50_R-6, count: 3, stride: [2, 1]}
         - O-52_R-44
         - O-52_R-191
         - O-50_R-178
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-1,
-                O-2-4_R-3, O-2-1_R-78, O-2-3_R-98, O-2-2_R-136]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-0_R-1, O-2-4_R-3, O-2-1_R-78, O-2-3_R-98, O-2-2_R-136]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-0_R-1, O-2-2_R-2, O-2-4_R-3]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/switch-key-2
     blocks: [switch-key-2]
@@ -401,20 +386,19 @@ includes:
     addressing: name_template
     instance_bindings:
       channel:
-        - CH-4
-        - CH-4
-        - CH-4
+        - {first: CH-4, count: 3, stride: [0]}
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1, CH-1]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [CH-1, CH-1]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -425,17 +409,17 @@ includes:
         - O-52_R-192
         - O-50_R-180
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-4,
-                O-2-2_R-137]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-0_R-4, O-2-2_R-137]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
@@ -446,22 +430,23 @@ includes:
         - O-53_R-193
         - O-51_R-181
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-1_R-5,
-                O-2-3_R-138]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-1_R-5, O-2-3_R-138]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-1_R-65, O-2-3_R-77]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/switch-key-3
     blocks: [switch-key-3]
@@ -472,21 +457,23 @@ includes:
       object-1:
         - O-52_R-177
         - {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-            MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-                MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-                MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1,
-                MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1,
-                MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
-                MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
-                MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
-                MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
-                MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-2_R-161]}
+                  skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                  MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                  MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+                MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+                MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1,
+                MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
+                MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
+                MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
+                MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
+                MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
+                MD-1_M-127_MI-1], refs: [O-2-2_R-161]}
         - {slots: [MD-2_M-13_MI-1, MD-3_M-12_MI-1, MD-2_M-16_MI-1, MD-2_M-25_MI-1, MD-2_M-31_MI-1,
                 MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
                 MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1,
                 MD-2_M-97_MI-1, MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [
                 O-2-2_R-96]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/blind-key-9
     blocks: [blind-key-9]
@@ -494,38 +481,39 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: &id002 {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0,
-                1, 0], skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-37_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1,
-          MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1,
-              MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1,
-          MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1,
-              MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1,
-              MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1,
-              MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1,
-              MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1,
-              MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1]}
+                1, 0], skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+              MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+              MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1,
+          MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
+              MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
+              MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
+              MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
+              MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [CH-1]}
       object-1: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-              skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-              MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-          MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1,
-              MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1,
-          MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
-              MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
-              MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
-              MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
-              MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
-              MD-1_M-127_MI-1], refs: [O-2-0_R-155]}
+              skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+              MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+              MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1,
+          MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
+              MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
+              MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
+              MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
+              MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-0_R-155]}
       object-2: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-              skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-              MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-          MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1,
-              MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1,
-          MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
-              MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
-              MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
-              MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
-              MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
-              MD-1_M-127_MI-1], refs: [O-2-2_R-156]}
+              skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+              MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+              MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1,
+          MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
+              MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
+              MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
+              MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
+              MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-2_R-156]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/dim-key-2
     blocks: [dim-key-2]
@@ -534,16 +522,17 @@ includes:
     instance_bindings:
       channel: *id002
       object-1: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 20, stride: [0, 1, 0],
-              skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-37_MI-1,
-              MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-52_MI-1, MD-1_M-61_MI-1,
-          MD-1_M-70_MI-1, MD-1_M-65_MI-1, MD-1_M-66_MI-1, MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1,
-              MD-1_M-69_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1,
-          MD-1_M-78_MI-1, MD-1_M-81_MI-1, MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1,
-              MD-1_M-84_MI-1, MD-1_M-87_MI-1, MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1,
-              MD-1_M-89_MI-1, MD-1_M-90_MI-1, MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1,
-              MD-1_M-125_MI-1, MD-1_M-98_MI-1, MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1,
-              MD-1_M-104_MI-1, MD-1_M-129_MI-1, MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1,
-              MD-1_M-127_MI-1], refs: [O-2-3_R-163]}
+              skip: [2, 5, 6, 7, 8, 11, 12, 13, 14, 17]}, MD-1_M-43_MI-1, MD-1_M-45_MI-1, {first:
+                MD-1_M-37_MI-1, count: 3, stride: [0, 1, 0]}, MD-1_M-47_MI-1, MD-1_M-48_MI-1, {first:
+                MD-1_M-52_MI-1, count: 3, stride: [0, 9, 0]}, MD-1_M-65_MI-1, MD-1_M-66_MI-1,
+              MD-1_M-108_MI-1, MD-1_M-109_MI-1, MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-95_MI-1,
+              MD-1_M-96_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-77_MI-1, MD-1_M-78_MI-1, MD-1_M-81_MI-1,
+          MD-1_M-113_MI-1, MD-1_M-80_MI-1, MD-1_M-114_MI-1, MD-1_M-83_MI-1, MD-1_M-84_MI-1, MD-1_M-87_MI-1,
+              MD-1_M-116_MI-1, MD-1_M-86_MI-1, MD-1_M-117_MI-1, MD-1_M-89_MI-1, MD-1_M-90_MI-1,
+              MD-1_M-93_MI-1, MD-1_M-124_MI-1, MD-1_M-92_MI-1, MD-1_M-125_MI-1, MD-1_M-98_MI-1,
+              MD-1_M-99_MI-1, MD-1_M-105_MI-1, MD-1_M-128_MI-1, MD-1_M-104_MI-1, MD-1_M-129_MI-1,
+              MD-1_M-107_MI-1, MD-1_M-110_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1], refs: [O-2-3_R-163]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/blind-key-5
     blocks: [blind-key-5]
@@ -558,6 +547,7 @@ includes:
               MD-2_M-34_MI-1, MD-2_M-115_MI-1, MD-2_M-44_MI-1, MD-2_M-64_MI-1, MD-2_M-67_MI-1,
               MD-2_M-94_MI-1, MD-2_M-76_MI-1, MD-2_M-79_MI-1, MD-2_M-88_MI-1, MD-3_M-14_MI-1, MD-2_M-97_MI-1,
           MD-2_M-103_MI-1, MD-3_M-4_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1], refs: [O-2-0_R-87, O-2-1_R-88]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -573,7 +563,7 @@ includes:
             MD-3_M-6_MI-1_CH-5, MD-1_M-38_MI-1_CH-1, MD-1_M-39_MI-1_CH-1, MD-1_M-73_MI-1_CH-1,
             MD-3_M-7_MI-1_CH-5, MD-1_M-47_MI-1_CH-1, MD-1_M-48_MI-1_CH-1, MD-1_M-82_MI-1_CH-1,
             MD-2_M-64_MI-1_CH-5, MD-1_M-65_MI-1_CH-1, MD-1_M-66_MI-1_CH-1, MD-1_M-107_MI-1_CH-1,
-            MD-2_M-44_MI-1_CH-5, MD-1_M-108_MI-1_CH-1, MD-1_M-109_MI-1_CH-1, MD-1_M-110_MI-1_CH-1,
+            MD-2_M-44_MI-1_CH-5, {first: MD-1_M-108_MI-1_CH-1, count: 3, stride: [0, 1, 0, 0]},
             MD-2_M-76_MI-1_CH-5, MD-1_M-77_MI-1_CH-1, MD-1_M-78_MI-1_CH-1, MD-1_M-80_MI-1_CH-1,
             MD-2_M-79_MI-1_CH-5, MD-1_M-81_MI-1_CH-1, MD-1_M-113_MI-1_CH-1, MD-1_M-114_MI-1_CH-1,
             MD-3_M-12_MI-1_CH-5, MD-1_M-83_MI-1_CH-1, MD-1_M-84_MI-1_CH-1, MD-1_M-86_MI-1_CH-1,
@@ -596,21 +586,22 @@ includes:
             MD-1_M-73_MI-1_O-2-9_R-162, MD-3_M-7_MI-1_O-2-9_R-95, MD-1_M-47_MI-1_O-2-9_R-162,
             MD-1_M-48_MI-1_O-2-9_R-162, MD-1_M-82_MI-1_O-2-9_R-162, MD-2_M-64_MI-1_O-2-9_R-95,
             MD-1_M-65_MI-1_O-2-9_R-162, MD-1_M-66_MI-1_O-2-9_R-162, MD-1_M-107_MI-1_O-2-9_R-162,
-            MD-2_M-44_MI-1_O-2-9_R-95, MD-1_M-108_MI-1_O-2-9_R-162, MD-1_M-109_MI-1_O-2-9_R-162,
-            MD-1_M-110_MI-1_O-2-9_R-162, MD-2_M-76_MI-1_O-2-9_R-95, MD-1_M-77_MI-1_O-2-9_R-162,
-            MD-1_M-78_MI-1_O-2-9_R-162, MD-1_M-80_MI-1_O-2-9_R-162, MD-2_M-79_MI-1_O-2-9_R-95,
-            MD-1_M-81_MI-1_O-2-9_R-162, MD-1_M-113_MI-1_O-2-9_R-162, MD-1_M-114_MI-1_O-2-9_R-162,
-            MD-3_M-12_MI-1_O-2-9_R-95, MD-1_M-83_MI-1_O-2-9_R-162, MD-1_M-84_MI-1_O-2-9_R-162,
-            MD-1_M-86_MI-1_O-2-9_R-162, MD-2_M-13_MI-1_O-2-9_R-95, MD-1_M-87_MI-1_O-2-9_R-162,
-            MD-1_M-116_MI-1_O-2-9_R-162, MD-1_M-117_MI-1_O-2-9_R-162, MD-2_M-88_MI-1_O-2-9_R-95,
-            MD-1_M-89_MI-1_O-2-9_R-162, MD-1_M-90_MI-1_O-2-9_R-162, MD-1_M-92_MI-1_O-2-9_R-162,
-            MD-3_M-14_MI-1_O-2-9_R-95, MD-1_M-93_MI-1_O-2-9_R-162, MD-1_M-124_MI-1_O-2-9_R-162,
-            MD-1_M-125_MI-1_O-2-9_R-162, MD-2_M-94_MI-1_O-2-9_R-95, MD-1_M-95_MI-1_O-2-9_R-162,
-            MD-1_M-96_MI-1_O-2-9_R-162, MD-1_M-126_MI-1_O-2-9_R-162, MD-2_M-67_MI-1_O-2-9_R-95,
-            MD-1_M-68_MI-1_O-2-9_R-162, MD-1_M-69_MI-1_O-2-9_R-162, MD-1_M-127_MI-1_O-2-9_R-162,
-            MD-2_M-97_MI-1_O-2-9_R-95, MD-1_M-98_MI-1_O-2-9_R-162, MD-1_M-99_MI-1_O-2-9_R-162,
-            MD-1_M-104_MI-1_O-2-9_R-162, MD-2_M-103_MI-1_O-2-9_R-95, MD-1_M-105_MI-1_O-2-9_R-162,
-            MD-1_M-128_MI-1_O-2-9_R-162, MD-1_M-129_MI-1_O-2-9_R-162]
+            MD-2_M-44_MI-1_O-2-9_R-95, {first: MD-1_M-108_MI-1_O-2-9_R-162, count: 3, stride: [0, 1, 0, 0, 0,
+              0]}, MD-2_M-76_MI-1_O-2-9_R-95, MD-1_M-77_MI-1_O-2-9_R-162, MD-1_M-78_MI-1_O-2-9_R-162,
+            MD-1_M-80_MI-1_O-2-9_R-162, MD-2_M-79_MI-1_O-2-9_R-95, MD-1_M-81_MI-1_O-2-9_R-162,
+            MD-1_M-113_MI-1_O-2-9_R-162, MD-1_M-114_MI-1_O-2-9_R-162, MD-3_M-12_MI-1_O-2-9_R-95,
+            MD-1_M-83_MI-1_O-2-9_R-162, MD-1_M-84_MI-1_O-2-9_R-162, MD-1_M-86_MI-1_O-2-9_R-162,
+            MD-2_M-13_MI-1_O-2-9_R-95, MD-1_M-87_MI-1_O-2-9_R-162, MD-1_M-116_MI-1_O-2-9_R-162,
+            MD-1_M-117_MI-1_O-2-9_R-162, MD-2_M-88_MI-1_O-2-9_R-95, MD-1_M-89_MI-1_O-2-9_R-162,
+            MD-1_M-90_MI-1_O-2-9_R-162, MD-1_M-92_MI-1_O-2-9_R-162, MD-3_M-14_MI-1_O-2-9_R-95,
+            MD-1_M-93_MI-1_O-2-9_R-162, MD-1_M-124_MI-1_O-2-9_R-162, MD-1_M-125_MI-1_O-2-9_R-162,
+            MD-2_M-94_MI-1_O-2-9_R-95, MD-1_M-95_MI-1_O-2-9_R-162, MD-1_M-96_MI-1_O-2-9_R-162,
+            MD-1_M-126_MI-1_O-2-9_R-162, MD-2_M-67_MI-1_O-2-9_R-95, MD-1_M-68_MI-1_O-2-9_R-162,
+            MD-1_M-69_MI-1_O-2-9_R-162, MD-1_M-127_MI-1_O-2-9_R-162, MD-2_M-97_MI-1_O-2-9_R-95,
+            MD-1_M-98_MI-1_O-2-9_R-162, MD-1_M-99_MI-1_O-2-9_R-162, MD-1_M-104_MI-1_O-2-9_R-162,
+            MD-2_M-103_MI-1_O-2-9_R-95, MD-1_M-105_MI-1_O-2-9_R-162, MD-1_M-128_MI-1_O-2-9_R-162,
+            MD-1_M-129_MI-1_O-2-9_R-162]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/review-day-night-state
     blocks: [day-night-state]
@@ -618,6 +609,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-2_R-4, O-2_R-5]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/glass-control
     alias: mdt/review-display-panel-3
     blocks: [display-panel-3]
@@ -649,8 +641,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-1
-      object-1: [O-60_R-62, O-60_R-63, O-60_R-64, O-61_R-66, O-61_R-67, O-61_R-68, O-62_R-70, O-62_R-71,
-            O-62_R-72, O-63_R-74, O-63_R-75, O-63_R-76]
+      object-1: [{first: O-60_R-62, count: 3, stride: [0, 1]}, {first: O-61_R-66, count: 3, stride: [0, 1]}, {
+            first: O-62_R-70, count: 3, stride: [0, 1]}, {first: O-63_R-74, count: 3, stride: [0, 1]}]
   - module: mdt/glass-control
     alias: mdt/review-status-indicator-2
     blocks: [status-indicator-2]

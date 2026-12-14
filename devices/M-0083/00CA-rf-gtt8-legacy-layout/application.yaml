@@ -37,21 +37,20 @@ includes:
     instance_bindings:
       function-lock-channel:
         - {first: CH-0, count: 22, stride: [0]}
-        - CH-14
-        - CH-14
-        - CH-14
+        - {first: CH-14, count: 3, stride: [0]}
         - {first: CH-0, count: 23, stride: [0]}
         - {first: CH-13, count: 20, stride: [0]}
-      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023,
-            O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-14_R-10007, O-14_R-11074,
-            O-14_R-11075, O-14_R-11077, O-14_R-11078, O-14_R-11079, O-19_R-11102, O-19_R-11103, O-19_R-11105,
-        O-19_R-11106, O-19_R-11107, O-74_R-6, O-74_R-90, O-74_R-96, O-24_R-154, O-24_R-162, O-24_R-59,
-            O-24_R-140, O-24_R-158, O-24_R-159, O-29_R-186, O-29_R-187, O-29_R-188, O-29_R-189, O-29_R-190,
-            O-34_R-230, O-34_R-231, O-34_R-268, O-34_R-269, O-34_R-270, O-34_R-271, O-39_R-297, O-39_R-298,
-            O-39_R-299, O-39_R-300, O-39_R-301, O-44_R-337, O-104_R-363, O-104_R-364, O-99_R-365, O-99_R-366,
-        O-100_R-367, O-100_R-368, O-87_R-370, O-87_R-377, O-97_R-380, O-97_R-388, O-117_R-411, O-117_R-412,
-            O-124_R-428, O-124_R-429, O-119_R-437, O-119_R-438, O-120_R-441, O-120_R-442, O-107_R-446,
-            O-107_R-447]
+      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, {first: O-4_R-11021, count: 3, stride: [
+              0, 1]}, O-9_R-11046, O-9_R-11047, {first: O-9_R-11049, count: 3, stride: [0, 1]}, O-14_R-10007,
+        O-14_R-11074, O-14_R-11075, {first: O-14_R-11077, count: 3, stride: [0, 1]}, O-19_R-11102,
+            O-19_R-11103, {first: O-19_R-11105, count: 3, stride: [0, 1]}, O-74_R-6, O-74_R-90, O-74_R-96,
+            O-24_R-154, O-24_R-162, O-24_R-59, O-24_R-140, O-24_R-158, O-24_R-159, {first: O-29_R-186, count:
+              5, stride: [0, 1]}, O-34_R-230, O-34_R-231, {first: O-34_R-268, count: 4, stride: [0, 1]}, {
+              first: O-39_R-297, count: 5, stride: [0, 1]}, O-44_R-337, O-104_R-363, O-104_R-364, O-99_R-365,
+        O-99_R-366, O-100_R-367, O-100_R-368, O-87_R-370, O-87_R-377, O-97_R-380, O-97_R-388, O-117_R-411,
+            O-117_R-412, O-124_R-428, O-124_R-429, O-119_R-437, O-119_R-438, O-120_R-441, O-120_R-442,
+            O-107_R-446, O-107_R-447]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-2-channel
     blocks: [status-indicator-7]
@@ -60,6 +59,7 @@ includes:
     instance_bindings:
       status-indicator-7-channel: CH-14
       status-indicator-7-object-1: [O-66_R-10, O-66_R-4, O-66_R-82, O-66_R-83, O-66_R-86, O-66_R-87]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-4-channel
     blocks: [status-indicator-8]
@@ -68,6 +68,7 @@ includes:
     instance_bindings:
       status-indicator-8-channel: CH-14
       status-indicator-8-object-1: [O-68_R-13, O-68_R-95, O-68_R-108, O-68_R-109, O-68_R-112, O-68_R-113]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-forced-switching-output-channel
     blocks: [forced-switching]
@@ -75,10 +76,11 @@ includes:
     addressing: name_template
     instance_bindings:
       forced-switching-channel: CH-0
-      forced-switching-object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19, O-10_R-20,
-            O-10_R-21, O-10_R-22, O-15_R-23, O-15_R-24, O-15_R-25, O-20_R-66, O-20_R-61, O-20_R-146,
-            O-25_R-176, O-25_R-177, O-25_R-178, O-30_R-211, O-30_R-254, O-30_R-256, O-35_R-287, O-35_R-288,
-            O-35_R-289, O-40_R-336]
+      forced-switching-object-1: [{first: O-0_R-14, count: 3, stride: [0, 1]}, {first: O-5_R-17, count: 3,
+              stride: [0, 1]}, {first: O-10_R-20, count: 3, stride: [0, 1]}, {first: O-15_R-23, count: 3,
+              stride: [0, 1]}, O-20_R-66, O-20_R-61, O-20_R-146, {first: O-25_R-176, count: 3, stride: [0, 1]},
+        O-30_R-211, O-30_R-254, O-30_R-256, {first: O-35_R-287, count: 3, stride: [0, 1]}, O-40_R-336]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-3-channel
     blocks: [status-indicator-9]
@@ -87,6 +89,7 @@ includes:
     instance_bindings:
       status-indicator-9-channel: CH-14
       status-indicator-9-object-1: [O-67_R-42, O-67_R-92, O-67_R-99, O-67_R-100, O-67_R-104, O-67_R-105]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-1-channel
     blocks: [status-indicator-10]
@@ -95,6 +98,7 @@ includes:
     instance_bindings:
       status-indicator-10-channel: CH-14
       status-indicator-10-object-1: [O-65_R-9, O-65_R-11, O-65_R-58, O-65_R-67, O-65_R-78, O-65_R-79]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-staircase-channel
     blocks: [staircase-timer]
@@ -103,6 +107,7 @@ includes:
     instance_bindings:
       staircase-timer-channel: CH-13
       staircase-timer-object-1: [O-86_R-31, O-96_R-378, O-106_R-393, O-116_R-424]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-blind-position-channel
     blocks: [blind-position]
@@ -111,6 +116,7 @@ includes:
     instance_bindings:
       blind-position-channel: CH-13
       blind-position-object-1: [O-90_R-36, O-90_R-37, O-91_R-339, O-110_R-398, O-110_R-399, O-111_R-402]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-recall-scene-channel
     blocks: [actuator-scene]
@@ -118,5 +124,6 @@ includes:
     addressing: name_template
     instance_bindings:
       actuator-scene-channel: CH-13
-      actuator-scene-object-1: [O-88_R-355, O-88_R-356, O-88_R-374, O-98_R-381, O-118_R-415, O-108_R-425,
-            O-108_R-426, O-108_R-427]
+      actuator-scene-object-1: [O-88_R-355, O-88_R-356, O-88_R-374, O-98_R-381, O-118_R-415, {first:
+              O-108_R-425, count: 3, stride: [0, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

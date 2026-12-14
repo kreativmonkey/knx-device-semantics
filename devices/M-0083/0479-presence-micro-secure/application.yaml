@@ -91,6 +91,7 @@ includes:
     instance_bindings:
       channel: CH-1
       object: [O-4_R-78, O-5_R-79, O-6_R-83]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/light-level
     blocks: [light-level]
@@ -114,6 +115,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object: [O-2_R-3, O-2_R-4]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/external-motion-2
     blocks: [external-motion-2]
@@ -122,14 +124,16 @@ includes:
     instance_bindings:
       channel: [CH-1, CH-4]
       object: [O-9_R-69, O-24_R-107]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/function-lock
     blocks: [function-lock]
     instances: "1..7"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-1, CH-1, CH-4, CH-4, CH-4, CH-5]
+      channel: [{first: CH-1, count: 3, stride: [0]}, {first: CH-4, count: 3, stride: [0]}, CH-5]
       object: [O-11_R-71, O-12_R-75, O-13_R-76, O-26_R-109, O-27_R-113, O-28_R-114, O-42_R-121]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/forced-switch-2
     blocks: [forced-switch-2]
@@ -138,6 +142,7 @@ includes:
     instance_bindings:
       channel: [CH-1, CH-4]
       object: [O-12_R-74, O-27_R-112]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/presence-detector
     alias: mdt/scene-trigger-2
     blocks: [scene-trigger-2]
@@ -154,3 +159,4 @@ includes:
     instance_bindings:
       channel: CH-5
       object: [O-34_R-123, O-35_R-124, O-34_R-125]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
