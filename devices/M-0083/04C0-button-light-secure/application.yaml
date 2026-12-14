@@ -27,12 +27,12 @@ includes:
       object-1: O-2-0_R-1
       preset-prerequisites-1: P-6_R-1
       preset-prerequisites-2: P-283_R-8
-      preset-prerequisites-3: &id002 [P-13_R-35, P-13_R-35, P-15_R-38, P-15_R-38]
+      preset-prerequisites-3: &id002 {first: P-13_R-35, count: 2, stride: [2, 3], repeat: 2}
       slot: &id006 [MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1]
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-35_MI-1, MD-1_M-36_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-preset-2
     blocks: [switch-key-preset-4]
@@ -44,12 +44,12 @@ includes:
       object-1: O-2-0_R-1
       preset-prerequisites-1: P-6_R-1
       preset-prerequisites-2: P-283_R-8
-      preset-prerequisites-3: &id001 [P-13_R-42, P-13_R-42, P-15_R-43, P-15_R-43]
+      preset-prerequisites-3: &id001 {first: P-13_R-42, count: 2, stride: [2, 1], repeat: 2}
       slot: &id007 [MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1]
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-38_MI-1, MD-1_M-39_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-preset-3
     blocks: [switch-key-preset-5]
@@ -66,7 +66,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-41_MI-1, MD-1_M-42_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-preset-4
     blocks: [switch-key-preset-6]
@@ -79,11 +79,10 @@ includes:
       preset-prerequisites-1: P-6_R-1
       preset-prerequisites-2: P-283_R-8
       preset-prerequisites-3: *id001
-      slot: &id009 [MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1]
+      slot: &id009 {first: MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-preset-5
     blocks: [switch-key-preset-7]
@@ -96,11 +95,10 @@ includes:
       preset-prerequisites-1: P-6_R-1
       preset-prerequisites-2: P-283_R-8
       preset-prerequisites-3: *id001
-      slot: &id010 [MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1]
+      slot: &id010 {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-preset-6
     blocks: [switch-key-preset-8]
@@ -116,7 +114,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-95_MI-1, MD-1_M-96_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-preset-7
     blocks: [switch-key-preset-9]
@@ -132,7 +130,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-2_MI-1, MD-1_M-3_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-8
     blocks: &id003 [switch-key]
@@ -157,7 +155,7 @@ includes:
         - MD-1_M-130_MI-1
         - MD-1_M-122_MI-1
         - MD-1_M-132_MI-1
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-9
     blocks: *id003
@@ -189,16 +187,10 @@ includes:
         - MD-1_M-51_MI-1
         - MD-1_M-85_MI-1
         - MD-1_M-91_MI-1
-        - MD-1_M-53_MI-1
-        - MD-1_M-54_MI-1
-        - MD-1_M-56_MI-1
-        - MD-1_M-57_MI-1
+        - {first: MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}
         - MD-1_M-100_MI-1
         - MD-1_M-101_MI-1
-        - MD-1_M-59_MI-1
-        - MD-1_M-60_MI-1
-        - MD-1_M-62_MI-1
-        - MD-1_M-63_MI-1
+        - {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}
         - MD-1_M-102_MI-1
         - MD-1_M-106_MI-1
         - MD-1_M-95_MI-1
@@ -216,7 +208,7 @@ includes:
         - MD-1_M-131_MI-1
         - MD-1_M-122_MI-1
         - MD-1_M-132_MI-1
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-10
     blocks: *id003
@@ -227,7 +219,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-124
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-11
     blocks: *id003
@@ -238,7 +230,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-2
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-12
     blocks: *id003
@@ -249,7 +241,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-6
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-13
     blocks: *id003
@@ -260,7 +252,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-9
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-14
     blocks: *id003
@@ -271,7 +263,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-3
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-15
     blocks: *id003
@@ -282,7 +274,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-7
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-16
     blocks: *id003
@@ -293,7 +285,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-39
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-17
     blocks: *id003
@@ -304,7 +296,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-58
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-18
     blocks: *id003
@@ -315,7 +307,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-68
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-19
     blocks: *id003
@@ -326,7 +318,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-78
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-20
     blocks: *id003
@@ -337,7 +329,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-98
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-21
     blocks: *id003
@@ -348,7 +340,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-19
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-22
     blocks: *id003
@@ -359,7 +351,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-88
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-23
     blocks: *id003
@@ -370,7 +362,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-29
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-24
     blocks: *id003
@@ -384,7 +376,7 @@ includes:
             MD-3_M-6_MI-1, MD-3_M-7_MI-1, MD-2_M-40_MI-1, MD-2_M-49_MI-1, MD-3_M-8_MI-1, MD-2_M-55_MI-1,
             MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1, MD-2_M-121_MI-1,
             MD-2_M-1_MI-1]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-25
     blocks: *id003
@@ -395,7 +387,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-2
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-26
     blocks: *id003
@@ -406,7 +398,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-63
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-27
     blocks: *id003
@@ -417,7 +409,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-75
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-28
     blocks: *id003
@@ -428,7 +420,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-3
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-29
     blocks: *id003
@@ -439,7 +431,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-4
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-30
     blocks: *id003
@@ -450,7 +442,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-34
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-31
     blocks: *id003
@@ -461,7 +453,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-14
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-slots-32
     blocks: *id003
@@ -472,7 +464,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-24
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key
     blocks: *id003
@@ -485,7 +477,7 @@ includes:
       object-1: [O-73_R-78, O-73_R-82, O-76_R-86, O-76_R-90, O-79_R-94, O-79_R-98, O-82_R-102, O-82_R-106,
             O-50_R-178, O-50_R-179, O-50_R-6, O-52_R-7, O-52_R-11, O-50_R-14, O-54_R-8, O-54_R-12, O-52_R-44,
         O-52_R-24, O-54_R-34]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-73_R-78, O-73_R-82).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-1
     blocks: [scene-sender-preset-2]
@@ -502,7 +494,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-35_MI-1, MD-1_M-36_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-2
     blocks: [scene-sender-preset-3]
@@ -519,7 +511,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-38_MI-1, MD-1_M-39_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-3
     blocks: [scene-sender-preset-4]
@@ -536,7 +528,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-41_MI-1, MD-1_M-42_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-4
     blocks: [scene-sender-preset-5]
@@ -553,7 +545,6 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-5
     blocks: [scene-sender-preset-6]
@@ -570,7 +561,6 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-6
     blocks: [scene-sender-preset-7]
@@ -586,7 +576,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-95_MI-1, MD-1_M-96_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-preset-7
     blocks: [scene-sender-preset-8]
@@ -602,7 +592,7 @@ includes:
     local_parameter_bindings:
       preset-set-1: P-2_R-2
       preset-set-2: P-88_R-374
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-2_MI-1, MD-1_M-3_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-8
     blocks: &id014 [scene-sender]
@@ -613,7 +603,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-148
       slot: *id013
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-9
     blocks: *id014
@@ -624,7 +614,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-149
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-10
     blocks: *id014
@@ -635,7 +625,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-13
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-11
     blocks: *id014
@@ -646,7 +636,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-52
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-12
     blocks: *id014
@@ -657,7 +647,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-113
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-13
     blocks: *id014
@@ -668,7 +658,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-130
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-14
     blocks: *id014
@@ -679,7 +669,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-142
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-15
     blocks: *id014
@@ -690,7 +680,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-43
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-16
     blocks: *id014
@@ -701,7 +691,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-62
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-17
     blocks: *id014
@@ -712,7 +702,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-72
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-18
     blocks: *id014
@@ -723,7 +713,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-82
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-19
     blocks: *id014
@@ -734,7 +724,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-102
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-20
     blocks: *id014
@@ -745,7 +735,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-23
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-21
     blocks: *id014
@@ -756,7 +746,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-92
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-22
     blocks: *id014
@@ -767,7 +757,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-33
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-23
     blocks: *id014
@@ -778,7 +768,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-8
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-24
     blocks: *id014
@@ -789,7 +779,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-49
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-25
     blocks: *id014
@@ -800,7 +790,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-69
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-26
     blocks: *id014
@@ -811,7 +801,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-81
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-27
     blocks: *id014
@@ -822,7 +812,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-38
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-28
     blocks: *id014
@@ -833,7 +823,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-18
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-slots-29
     blocks: *id014
@@ -844,7 +834,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-28
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender
     blocks: *id014
@@ -857,7 +847,7 @@ includes:
       object-1: [O-73_R-79, O-73_R-83, O-76_R-87, O-76_R-91, O-79_R-95, O-79_R-99, O-82_R-103, O-82_R-107,
             O-52_R-168, O-52_R-169, O-50_R-185, O-52_R-197, O-50_R-137, O-50_R-150, O-52_R-162, O-52_R-48,
             O-52_R-28, O-54_R-38]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-73_R-79, O-73_R-83).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-1
     blocks: [preset-value-sender-preset-2]
@@ -875,7 +865,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-35_MI-1, MD-1_M-36_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-2
     blocks: [preset-value-sender-preset-3]
@@ -893,7 +883,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-38_MI-1, MD-1_M-39_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-3
     blocks: [preset-value-sender-preset-4]
@@ -911,7 +901,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-41_MI-1, MD-1_M-42_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-4
     blocks: [preset-value-sender-preset-5]
@@ -929,7 +919,6 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-5
     blocks: [preset-value-sender-preset-6]
@@ -947,7 +936,6 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-6
     blocks: [preset-value-sender-preset-7]
@@ -964,7 +952,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-95_MI-1, MD-1_M-96_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-7
     blocks: [preset-value-sender-preset-8]
@@ -981,7 +969,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-19_R-38
       preset-set-3: P-20_R-40
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-2_MI-1, MD-1_M-3_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-8
     blocks: &id015 [preset-value-sender]
@@ -992,7 +980,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-11
       slot: *id013
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-9
     blocks: *id015
@@ -1003,7 +991,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-12
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-10
     blocks: *id015
@@ -1014,7 +1002,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-14
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-11
     blocks: *id015
@@ -1025,7 +1013,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-15
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-12
     blocks: *id015
@@ -1036,7 +1024,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-16
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-13
     blocks: *id015
@@ -1047,7 +1035,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-50
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-14
     blocks: *id015
@@ -1058,7 +1046,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-51
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-15
     blocks: *id015
@@ -1069,7 +1057,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-53
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-16
     blocks: *id015
@@ -1080,7 +1068,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-54
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-17
     blocks: *id015
@@ -1091,7 +1079,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-55
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-18
     blocks: *id015
@@ -1102,7 +1090,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-109
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-19
     blocks: *id015
@@ -1113,7 +1101,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-111
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-20
     blocks: *id015
@@ -1124,7 +1112,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-114
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-21
     blocks: *id015
@@ -1135,7 +1123,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-116
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-22
     blocks: *id015
@@ -1146,7 +1134,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-118
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-23
     blocks: *id015
@@ -1157,7 +1145,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-128
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-24
     blocks: *id015
@@ -1168,7 +1156,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-140
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-25
     blocks: *id015
@@ -1179,7 +1167,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-129
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-26
     blocks: *id015
@@ -1190,7 +1178,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-141
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-27
     blocks: *id015
@@ -1201,7 +1189,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-131
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-28
     blocks: *id015
@@ -1212,7 +1200,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-143
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-29
     blocks: *id015
@@ -1223,7 +1211,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-132
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-30
     blocks: *id015
@@ -1234,7 +1222,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-144
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-31
     blocks: *id015
@@ -1245,7 +1233,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-133
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-32
     blocks: *id015
@@ -1256,7 +1244,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-145
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-33
     blocks: *id015
@@ -1267,7 +1255,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-41
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-34
     blocks: *id015
@@ -1278,7 +1266,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-42
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-35
     blocks: *id015
@@ -1289,7 +1277,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-44
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-36
     blocks: *id015
@@ -1300,7 +1288,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-45
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-37
     blocks: *id015
@@ -1311,7 +1299,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-46
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-38
     blocks: *id015
@@ -1322,7 +1310,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-17
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-39
     blocks: *id015
@@ -1333,7 +1321,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-56
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-40
     blocks: *id015
@@ -1344,7 +1332,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-120
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-41
     blocks: *id015
@@ -1355,7 +1343,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-60
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-42
     blocks: *id015
@@ -1366,7 +1354,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-61
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-43
     blocks: *id015
@@ -1377,7 +1365,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-63
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-44
     blocks: *id015
@@ -1388,7 +1376,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-64
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-45
     blocks: *id015
@@ -1399,7 +1387,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-65
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-46
     blocks: *id015
@@ -1410,7 +1398,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-70
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-47
     blocks: *id015
@@ -1421,7 +1409,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-80
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-48
     blocks: *id015
@@ -1432,7 +1420,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-100
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-49
     blocks: *id015
@@ -1443,7 +1431,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-71
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-50
     blocks: *id015
@@ -1454,7 +1442,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-81
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-51
     blocks: *id015
@@ -1465,7 +1453,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-101
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-52
     blocks: *id015
@@ -1476,7 +1464,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-73
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-53
     blocks: *id015
@@ -1487,7 +1475,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-83
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-54
     blocks: *id015
@@ -1498,7 +1486,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-103
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-55
     blocks: *id015
@@ -1509,7 +1497,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-74
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-56
     blocks: *id015
@@ -1520,7 +1508,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-84
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-57
     blocks: *id015
@@ -1531,7 +1519,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-104
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-58
     blocks: *id015
@@ -1542,7 +1530,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-75
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-59
     blocks: *id015
@@ -1553,7 +1541,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-85
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-60
     blocks: *id015
@@ -1564,7 +1552,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-105
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-61
     blocks: *id015
@@ -1575,7 +1563,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-134
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-62
     blocks: *id015
@@ -1586,7 +1574,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-146
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-63
     blocks: *id015
@@ -1597,7 +1585,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-21
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-64
     blocks: *id015
@@ -1608,7 +1596,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-22
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-65
     blocks: *id015
@@ -1619,7 +1607,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-24
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-66
     blocks: *id015
@@ -1630,7 +1618,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-25
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-67
     blocks: *id015
@@ -1641,7 +1629,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-26
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-68
     blocks: *id015
@@ -1652,7 +1640,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-47
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-69
     blocks: *id015
@@ -1663,7 +1651,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-66
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-70
     blocks: *id015
@@ -1674,7 +1662,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-90
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-71
     blocks: *id015
@@ -1685,7 +1673,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-91
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-72
     blocks: *id015
@@ -1696,7 +1684,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-93
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-73
     blocks: *id015
@@ -1707,7 +1695,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-94
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-74
     blocks: *id015
@@ -1718,7 +1706,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-95
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-75
     blocks: *id015
@@ -1729,7 +1717,7 @@ includes:
       channel: CH-1
       object-1: O-2-0_R-76
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-76
     blocks: *id015
@@ -1740,7 +1728,7 @@ includes:
       channel: CH-1
       object-1: O-2-1_R-86
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-77
     blocks: *id015
@@ -1751,7 +1739,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-106
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-78
     blocks: *id015
@@ -1762,7 +1750,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-31
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-79
     blocks: *id015
@@ -1773,7 +1761,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-32
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-80
     blocks: *id015
@@ -1784,7 +1772,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-34
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-81
     blocks: *id015
@@ -1795,7 +1783,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-35
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-82
     blocks: *id015
@@ -1806,7 +1794,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-36
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-83
     blocks: *id015
@@ -1817,7 +1805,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-27
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-84
     blocks: *id015
@@ -1828,7 +1816,7 @@ includes:
       channel: CH-1
       object-1: O-2-2_R-96
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-85
     blocks: *id015
@@ -1839,7 +1827,7 @@ includes:
       channel: CH-1
       object-1: O-2-4_R-37
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-86
     blocks: *id015
@@ -1850,7 +1838,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-6
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-87
     blocks: *id015
@@ -1861,7 +1849,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-7
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-88
     blocks: *id015
@@ -1872,7 +1860,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-9
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-89
     blocks: *id015
@@ -1883,7 +1871,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-10
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-90
     blocks: *id015
@@ -1894,7 +1882,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-11
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-91
     blocks: *id015
@@ -1905,7 +1893,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-45
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-92
     blocks: *id015
@@ -1916,7 +1904,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-47
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-93
     blocks: *id015
@@ -1927,7 +1915,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-50
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-94
     blocks: *id015
@@ -1938,7 +1926,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-52
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-95
     blocks: *id015
@@ -1949,7 +1937,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-54
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-96
     blocks: *id015
@@ -1960,7 +1948,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-59
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-97
     blocks: *id015
@@ -1971,7 +1959,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-61
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-98
     blocks: *id015
@@ -1982,7 +1970,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-67
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-99
     blocks: *id015
@@ -1993,7 +1981,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-79
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-100
     blocks: *id015
@@ -2004,7 +1992,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-68
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-101
     blocks: *id015
@@ -2015,7 +2003,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-80
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-102
     blocks: *id015
@@ -2026,7 +2014,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-70
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-103
     blocks: *id015
@@ -2037,7 +2025,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-82
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-104
     blocks: *id015
@@ -2048,7 +2036,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-71
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-105
     blocks: *id015
@@ -2059,7 +2047,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-83
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-106
     blocks: *id015
@@ -2070,7 +2058,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-72
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-107
     blocks: *id015
@@ -2081,7 +2069,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-84
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-108
     blocks: *id015
@@ -2092,7 +2080,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-36
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-109
     blocks: *id015
@@ -2103,7 +2091,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-37
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-110
     blocks: *id015
@@ -2114,7 +2102,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-39
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-111
     blocks: *id015
@@ -2125,7 +2113,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-40
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-112
     blocks: *id015
@@ -2136,7 +2124,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-41
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-113
     blocks: *id015
@@ -2147,7 +2135,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-12
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-114
     blocks: *id015
@@ -2158,7 +2146,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-56
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-115
     blocks: *id015
@@ -2169,7 +2157,7 @@ includes:
       channel: CH-5
       object-1: O-2-0_R-73
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-116
     blocks: *id015
@@ -2180,7 +2168,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-85
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-117
     blocks: *id015
@@ -2191,7 +2179,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-16
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-118
     blocks: *id015
@@ -2202,7 +2190,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-17
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-119
     blocks: *id015
@@ -2213,7 +2201,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-19
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-120
     blocks: *id015
@@ -2224,7 +2212,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-20
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-121
     blocks: *id015
@@ -2235,7 +2223,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-21
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-122
     blocks: *id015
@@ -2246,7 +2234,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-42
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-123
     blocks: *id015
@@ -2257,7 +2245,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-26
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-124
     blocks: *id015
@@ -2268,7 +2256,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-27
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-125
     blocks: *id015
@@ -2279,7 +2267,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-29
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-126
     blocks: *id015
@@ -2290,7 +2278,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-30
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-127
     blocks: *id015
@@ -2301,7 +2289,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-31
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-128
     blocks: *id015
@@ -2312,7 +2300,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-22
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-slots-129
     blocks: *id015
@@ -2323,7 +2311,7 @@ includes:
       channel: CH-5
       object-1: O-2-4_R-32
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender
     blocks: *id015
@@ -2341,7 +2329,7 @@ includes:
               first: O-52_R-49, count: 3, stride: [0, 1]}, O-50_R-141, O-50_R-154, O-52_R-166, O-52_R-26,
             O-52_R-27, {first: O-52_R-29, count: 3, stride: [0, 1]}, O-52_R-52, O-54_R-36, O-54_R-37, {first:
               O-54_R-39, count: 3, stride: [0, 1]}, O-52_R-32, O-54_R-42]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-73_R-80, O-73_R-84).
   - module: mdt/wired-push-button
     alias: mdt/indoor-climate-sensor
     blocks: [indoor-climate-sensor]
@@ -2361,7 +2349,7 @@ includes:
       object-1: O-2-0_R-4
       object-2: O-2-1_R-5
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2-slots-2
     blocks: *id016
@@ -2373,7 +2361,7 @@ includes:
       object-1: O-2-0_R-125
       object-2: O-2-1_R-126
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2-slots-3
     blocks: *id016
@@ -2385,7 +2373,7 @@ includes:
       object-1: O-2-2_R-137
       object-2: O-2-3_R-138
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2-slots-4
     blocks: *id016
@@ -2397,7 +2385,7 @@ includes:
       object-1: O-2-0_R-64
       object-2: O-2-1_R-65
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2-slots-5
     blocks: *id016
@@ -2409,7 +2397,7 @@ includes:
       object-1: O-2-2_R-76
       object-2: O-2-3_R-77
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2
     blocks: *id016
@@ -2419,7 +2407,7 @@ includes:
       channel: CH-4
       object-1: [O-50_R-180, O-52_R-192, O-50_R-9, O-50_R-145, O-52_R-157]
       object-2: [O-51_R-181, O-53_R-193, O-51_R-10, O-51_R-146, O-53_R-158]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-50_R-180, O-52_R-192), object-2 (O-51_R-181, O-53_R-193).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-43-slots-1
     blocks: &id017 [switch-key-mode-43]
@@ -2432,7 +2420,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-86_R-346
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-43
     blocks: *id017
@@ -2442,7 +2430,7 @@ includes:
       channel: CH-4
       mode-1: &id019 [P-424_R-640, P-51_R-529, P-53_R-565]
       object-1: &id020 [O-52_R-191, O-50_R-144, O-52_R-156]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (P-424_R-640, P-51_R-529), object-1 (O-52_R-191, O-50_R-144).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-44-slots-1
     blocks: &id018 [switch-key-mode-44]
@@ -2455,7 +2443,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-86_R-346
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-44
     blocks: *id018
@@ -2465,7 +2453,7 @@ includes:
       channel: CH-4
       mode-1: *id019
       object-1: *id020
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (P-424_R-640, P-51_R-529), object-1 (O-52_R-191, O-50_R-144).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-45-slots-1
     blocks: &id021 [switch-key-mode-45]
@@ -2474,22 +2462,24 @@ includes:
     module_def: $slot
     instance_bindings:
       channel: CH-1
-      mode-1: &id022 {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
-                    1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
-              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1,
-          MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1,
-              MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1,
-          MD-1_M-57_MI-1, MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1,
-              MD-1_M-63_MI-1, MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1,
+      mode-1: &id022 {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12,
+                stride: [0, 1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1,
+              MD-1_M-43_MI-1, MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1,
+              MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1,
+              MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1,
+              MD-1_M-91_MI-1, {first: MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
+              MD-1_M-100_MI-1, MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0],
+                skip: [2]}, MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1,
               MD-1_M-68_MI-1, MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1,
               MD-1_M-120_MI-1, MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1,
               MD-1_M-131_MI-1, MD-1_M-122_MI-1, MD-1_M-132_MI-1], refs: [UP-71_R-256]}
-      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0, 1, 0],
-                skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1,
-          MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1,
-              MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1,
-          MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1,
+      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
+                1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
+              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1,
+              MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1,
+              MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, {first:
+                MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}, MD-1_M-100_MI-1,
+              MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
               MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1,
               MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1, MD-1_M-120_MI-1,
               MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1,
@@ -2498,7 +2488,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-2: P-46_R-255
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-3 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-45
     blocks: *id021
@@ -2519,12 +2509,13 @@ includes:
     instance_bindings:
       channel: CH-1
       mode-1: *id022
-      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0, 1, 0],
-                skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1,
-          MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1,
-              MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1,
-          MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1,
+      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
+                1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
+              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1,
+              MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1,
+              MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, {first:
+                MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}, MD-1_M-100_MI-1,
+              MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
               MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1,
               MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1, MD-1_M-120_MI-1,
               MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1,
@@ -2533,7 +2524,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-2: P-46_R-255
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-3 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-46
     blocks: *id023
@@ -2554,12 +2545,13 @@ includes:
     instance_bindings:
       channel: CH-1
       mode-1: *id022
-      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0, 1, 0],
-                skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1,
-          MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1,
-              MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1,
-          MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1,
+      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
+                1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
+              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1,
+              MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1,
+              MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, {first:
+                MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}, MD-1_M-100_MI-1,
+              MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
               MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1,
               MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1, MD-1_M-120_MI-1,
               MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1,
@@ -2568,7 +2560,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-2: P-46_R-255
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-3 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-47
     blocks: *id024
@@ -2589,12 +2581,13 @@ includes:
     instance_bindings:
       channel: CH-1
       mode-1: *id022
-      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0, 1, 0],
-                skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1,
-          MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1,
-              MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1,
-          MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1,
+      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
+                1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
+              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1,
+              MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1,
+              MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, {first:
+                MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}, MD-1_M-100_MI-1,
+              MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
               MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1,
               MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1, MD-1_M-120_MI-1,
               MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1,
@@ -2603,7 +2596,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-2: P-46_R-255
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-3 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-48
     blocks: *id025
@@ -2624,12 +2617,13 @@ includes:
     instance_bindings:
       channel: CH-1
       mode-1: *id022
-      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0, 1, 0],
-                skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1,
-          MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1,
-              MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1,
-          MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1,
+      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
+                1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
+              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1,
+              MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1,
+              MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, {first:
+                MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}, MD-1_M-100_MI-1,
+              MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
               MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1,
               MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1, MD-1_M-120_MI-1,
               MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1,
@@ -2638,7 +2632,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-2: P-46_R-255
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-3 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-49
     blocks: *id026
@@ -2659,12 +2653,13 @@ includes:
     instance_bindings:
       channel: CH-1
       mode-1: *id022
-      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0, 1, 0],
-                skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1, MD-1_M-45_MI-1,
-              MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1, MD-1_M-47_MI-1, MD-1_M-48_MI-1,
-          MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1, MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1,
-              MD-1_M-85_MI-1, MD-1_M-91_MI-1, MD-1_M-53_MI-1, MD-1_M-54_MI-1, MD-1_M-56_MI-1, MD-1_M-57_MI-1,
-          MD-1_M-100_MI-1, MD-1_M-101_MI-1, MD-1_M-59_MI-1, MD-1_M-60_MI-1, MD-1_M-62_MI-1, MD-1_M-63_MI-1,
+      mode-3: {slots: [MD-1_M-15_MI-1, MD-1_M-19_MI-1, {first: MD-1_M-17_MI-1, count: 12, stride: [0,
+                1, 0], skip: [2, 5, 8, 9, 10]}, MD-1_M-35_MI-1, MD-1_M-36_MI-1, MD-1_M-43_MI-1,
+              MD-1_M-45_MI-1, MD-1_M-61_MI-1, MD-1_M-70_MI-1, MD-1_M-38_MI-1, MD-1_M-39_MI-1,
+              MD-1_M-47_MI-1, MD-1_M-48_MI-1, MD-1_M-73_MI-1, MD-1_M-82_MI-1, MD-1_M-41_MI-1,
+              MD-1_M-42_MI-1, MD-1_M-50_MI-1, MD-1_M-51_MI-1, MD-1_M-85_MI-1, MD-1_M-91_MI-1, {first:
+                MD-1_M-53_MI-1, count: 5, stride: [0, 1, 0], skip: [2]}, MD-1_M-100_MI-1,
+              MD-1_M-101_MI-1, {first: MD-1_M-59_MI-1, count: 5, stride: [0, 1, 0], skip: [2]},
               MD-1_M-102_MI-1, MD-1_M-106_MI-1, MD-1_M-95_MI-1, MD-1_M-96_MI-1, MD-1_M-68_MI-1,
               MD-1_M-69_MI-1, MD-1_M-126_MI-1, MD-1_M-127_MI-1, MD-1_M-119_MI-1, MD-1_M-120_MI-1,
               MD-1_M-130_MI-1, MD-1_M-2_MI-1, MD-1_M-3_MI-1, MD-1_M-123_MI-1, MD-1_M-131_MI-1,
@@ -2673,7 +2668,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-2: P-46_R-255
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-3 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-50
     blocks: *id027
@@ -2702,7 +2697,7 @@ includes:
       slot: *id006
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-35_MI-1, MD-1_M-36_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-2
     blocks: [dim-key-preset-3]
@@ -2720,7 +2715,7 @@ includes:
       slot: *id007
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-38_MI-1, MD-1_M-39_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-3
     blocks: [dim-key-preset-4]
@@ -2738,7 +2733,7 @@ includes:
       slot: *id008
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-41_MI-1, MD-1_M-42_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-4
     blocks: [dim-key-preset-5]
@@ -2756,7 +2751,6 @@ includes:
       slot: *id009
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-5
     blocks: [dim-key-preset-6]
@@ -2774,7 +2768,6 @@ includes:
       slot: *id010
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-6
     blocks: [dim-key-preset-7]
@@ -2791,7 +2784,7 @@ includes:
       slot: *id011
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-95_MI-1, MD-1_M-96_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-7
     blocks: [dim-key-preset-8]
@@ -2808,7 +2801,7 @@ includes:
       slot: *id012
     local_parameter_bindings:
       preset-set-1: P-2_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-2_MI-1, MD-1_M-3_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-slots-8
     blocks: &id028 [dim-key]
@@ -2821,7 +2814,7 @@ includes:
       object-2: O-2-2_R-161
       object-3: O-2-1_R-160
       slot: *id013
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/dim-key
     blocks: *id028
@@ -2842,7 +2835,7 @@ includes:
       channel: CH-1
       object-1: O-2-3_R-163
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-1
     blocks: [blind-key-mode-7-preset]
@@ -2861,7 +2854,7 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-35_MI-1, MD-1_M-36_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-2
     blocks: [blind-key-mode-7-preset-2]
@@ -2880,7 +2873,7 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-38_MI-1, MD-1_M-39_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-3
     blocks: [blind-key-mode-7-preset-3]
@@ -2899,7 +2892,7 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-41_MI-1, MD-1_M-42_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-4
     blocks: [blind-key-mode-7-preset-4]
@@ -2918,7 +2911,6 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-5
     blocks: [blind-key-mode-7-preset-5]
@@ -2937,7 +2929,6 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-6
     blocks: [blind-key-mode-7-preset-6]
@@ -2955,7 +2946,7 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-95_MI-1, MD-1_M-96_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-preset-7
     blocks: [blind-key-mode-7-preset-7]
@@ -2973,7 +2964,7 @@ includes:
       mode-1: P-89_R-379
       preset-set-1: P-2_R-2
       preset-set-2: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-2_MI-1, MD-1_M-3_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-slots-8
     blocks: &id029 [blind-key-mode-7]
@@ -2987,7 +2978,7 @@ includes:
       slot: *id013
     local_parameter_bindings:
       mode-1: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-7-slots-9
     blocks: *id029
@@ -3001,7 +2992,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       mode-1: P-109_R-390
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-8-slots-1
     blocks: &id030 [blind-key-mode-8]
@@ -3015,7 +3006,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-8-slots-2
     blocks: *id030
@@ -3029,7 +3020,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       mode-1: P-109_R-390
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-9-slots-1
     blocks: [blind-key-mode-9]
@@ -3043,7 +3034,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-10-slots-1
     blocks: [blind-key-mode-10]
@@ -3057,7 +3048,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-11-slots-1
     blocks: [blind-key-mode-11]
@@ -3071,7 +3062,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-12-slots-1
     blocks: [blind-key-mode-12]
@@ -3085,7 +3076,7 @@ includes:
       slot: *id004
     local_parameter_bindings:
       mode-1: P-89_R-379
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-slots-1
     blocks: &id031 [blind-key]
@@ -3097,7 +3088,7 @@ includes:
       object-1: O-2-3_R-153
       object-2: O-2-4_R-154
       slot: *id004
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-slots-2
     blocks: *id031
@@ -3109,7 +3100,7 @@ includes:
       object-1: O-2-3_R-91
       object-2: O-2-4_R-92
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key
     blocks: *id031
@@ -3119,7 +3110,7 @@ includes:
       channel: CH-4
       object-1: [O-50_R-170, O-54_R-173]
       object-2: [O-51_R-171, O-55_R-174]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-50_R-170, O-54_R-173), object-2 (O-51_R-171, O-55_R-174).
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-1
     blocks: [raw-button-input-mode-4-preset]
@@ -3144,7 +3135,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-35_MI-1_UP-15_R-28, MD-1_M-36_MI-1_UP-15_R-28), mode-2 (MD-1_M-35_MI-1_UP-8_R-29, MD-1_M-36_MI-1_UP-8_R-29), preset-set-3 (MD-1_M-35_MI-1_UP-15_R-28, MD-1_M-36_MI-1_UP-15_R-28) and 2 further columns.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-2
     blocks: [raw-button-input-mode-4-preset-2]
@@ -3169,7 +3160,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-38_MI-1_UP-15_R-28, MD-1_M-39_MI-1_UP-15_R-28), mode-2 (MD-1_M-38_MI-1_UP-8_R-29, MD-1_M-39_MI-1_UP-8_R-29), preset-set-3 (MD-1_M-38_MI-1_UP-15_R-28, MD-1_M-39_MI-1_UP-15_R-28) and 2 further columns.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-3
     blocks: [raw-button-input-mode-4-preset-3]
@@ -3194,7 +3185,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-41_MI-1_UP-15_R-28, MD-1_M-42_MI-1_UP-15_R-28), mode-2 (MD-1_M-41_MI-1_UP-8_R-29, MD-1_M-42_MI-1_UP-8_R-29), preset-set-3 (MD-1_M-41_MI-1_UP-15_R-28, MD-1_M-42_MI-1_UP-15_R-28) and 2 further columns.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-4
     blocks: [raw-button-input-mode-4-preset-4]
@@ -3217,7 +3208,6 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-5
     blocks: [raw-button-input-mode-4-preset-5]
@@ -3240,7 +3230,6 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-6
     blocks: [raw-button-input-mode-4-preset-6]
@@ -3264,7 +3253,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-95_MI-1_UP-15_R-28, MD-1_M-96_MI-1_UP-15_R-28), mode-2 (MD-1_M-95_MI-1_UP-8_R-29, MD-1_M-96_MI-1_UP-8_R-29), preset-set-3 (MD-1_M-95_MI-1_UP-15_R-28, MD-1_M-96_MI-1_UP-15_R-28) and 2 further columns.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-preset-7
     blocks: [raw-button-input-mode-4-preset-7]
@@ -3288,7 +3277,7 @@ includes:
       preset-set-1: P-2_R-2
       preset-set-2: P-4_R-4
       preset-set-5: P-16_R-30
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-2_MI-1_UP-15_R-28, MD-1_M-3_MI-1_UP-15_R-28), mode-2 (MD-1_M-2_MI-1_UP-8_R-29, MD-1_M-3_MI-1_UP-8_R-29), preset-set-3 (MD-1_M-2_MI-1_UP-15_R-28, MD-1_M-3_MI-1_UP-15_R-28) and 2 further columns.
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4-slots-8
     blocks: &id046 [raw-button-input-mode-4]
@@ -3311,7 +3300,7 @@ includes:
       slot: *id013
     local_parameter_bindings:
       mode-3: P-16_R-30
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in mode-1 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), mode-2 (MD-1_M-15_MI-1, MD-1_M-19_MI-1), slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/raw-button-input-mode-4
     blocks: *id046
@@ -3333,7 +3322,7 @@ includes:
       channel: CH-5
       object-1: O-2-2_R-96
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-51
     blocks: [switch-key-mode-51]
@@ -3364,7 +3353,7 @@ includes:
               MD-2_M-115_MI-1, MD-3_M-6_MI-1, MD-3_M-7_MI-1, MD-2_M-40_MI-1, MD-2_M-49_MI-1, MD-3_M-8_MI-1,
               MD-2_M-55_MI-1, MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
           MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [O-2-2_R-58]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-52
     blocks: [switch-key-mode-52]
@@ -3380,7 +3369,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-79_R-217]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-53
     blocks: [switch-key-mode-53]
@@ -3396,7 +3385,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-81_R-219]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-54
     blocks: [switch-key-mode-54]
@@ -3412,7 +3401,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-83_R-221]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-55
     blocks: [switch-key-mode-55]
@@ -3428,7 +3417,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-85_R-223]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-56
     blocks: [switch-key-mode-56]
@@ -3444,7 +3433,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-87_R-225]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-57
     blocks: [switch-key-mode-57]
@@ -3460,7 +3449,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-78_R-229]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-58
     blocks: [switch-key-mode-58]
@@ -3476,7 +3465,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-80_R-231]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-59
     blocks: [switch-key-mode-59]
@@ -3492,7 +3481,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-82_R-233]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-60
     blocks: [switch-key-mode-60]
@@ -3508,7 +3497,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-84_R-235]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-61
     blocks: [switch-key-mode-61]
@@ -3524,7 +3513,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-86_R-237]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-62
     blocks: [switch-key-mode-62]
@@ -3540,7 +3529,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-88_R-239]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 3 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-63
     blocks: [switch-key-mode-63]
@@ -3557,7 +3546,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-78_R-216]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-64
     blocks: [switch-key-mode-64]
@@ -3574,7 +3563,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-80_R-218]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-65
     blocks: [switch-key-mode-65]
@@ -3591,7 +3580,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-82_R-220]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-66
     blocks: [switch-key-mode-66]
@@ -3608,7 +3597,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-84_R-222]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-67
     blocks: [switch-key-mode-67]
@@ -3625,7 +3614,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-86_R-224]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-68
     blocks: [switch-key-mode-68]
@@ -3642,7 +3631,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-88_R-226]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-69
     blocks: [switch-key-mode-69]
@@ -3659,7 +3648,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-77_R-230]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-70
     blocks: [switch-key-mode-70]
@@ -3676,7 +3665,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-79_R-232]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-71
     blocks: [switch-key-mode-71]
@@ -3693,7 +3682,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-81_R-234]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-72
     blocks: [switch-key-mode-72]
@@ -3710,7 +3699,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-83_R-236]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-73
     blocks: [switch-key-mode-73]
@@ -3727,7 +3716,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-85_R-238]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/switch-key-mode-74
     blocks: [switch-key-mode-74]
@@ -3744,7 +3733,7 @@ includes:
               MD-2_M-58_MI-1, MD-3_M-9_MI-1, MD-2_M-94_MI-1, MD-2_M-67_MI-1, MD-2_M-118_MI-1,
               MD-2_M-121_MI-1, MD-2_M-1_MI-1], refs: [UP-87_R-240]}
       object-1: *id051
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in channel (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-1 (MD-2_M-16_MI-1, MD-3_M-4_MI-1), mode-2 (MD-2_M-16_MI-1, MD-3_M-4_MI-1) and 4 further columns.
   - module: mdt/wired-push-button
     alias: mdt/dim-key-2-slots-1
     blocks: [dim-key-2]
@@ -3756,7 +3745,7 @@ includes:
       object-1: O-2-0_R-93
       object-2: O-2-1_R-94
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-13-slots-1
     blocks: [blind-key-mode-13]
@@ -3770,7 +3759,7 @@ includes:
     local_parameter_bindings:
       mode-1: P-109_R-390
       mode-2: P-110_R-392
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-14-slots-1
     blocks: [blind-key-mode-14]
@@ -3784,7 +3773,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       mode-1: P-109_R-390
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-15-slots-1
     blocks: [blind-key-mode-15]
@@ -3798,7 +3787,7 @@ includes:
     local_parameter_bindings:
       mode-1: P-109_R-390
       mode-2: P-110_R-402
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/blind-key-mode-16-slots-1
     blocks: [blind-key-mode-16]
@@ -3812,7 +3801,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       mode-1: P-109_R-390
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/scene-sender-mode-3
     blocks: [scene-sender-mode-3]
@@ -3960,7 +3949,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-2_R-4, O-2_R-5]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-2_R-4, O-2_R-5).
   - module: mdt/wired-push-button
     alias: mdt/display-presence-2
     blocks: [display-presence-2]
@@ -4012,7 +4001,7 @@ includes:
       channel: CH-5
       object-1: O-2-9_R-95
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-2_M-16_MI-1, MD-3_M-4_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/function-lock-slots-2
     blocks: *id064
@@ -4071,7 +4060,7 @@ includes:
         - MD-1_M-123_MI-1
         - MD-1_M-131_MI-1
         - MD-1_M-132_MI-1
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-15_MI-1, MD-1_M-19_MI-1).
   - module: mdt/wired-push-button
     alias: mdt/function-lock
     blocks: *id064
