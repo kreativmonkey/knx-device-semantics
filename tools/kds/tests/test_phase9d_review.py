@@ -4,11 +4,11 @@ from pathlib import Path
 import pytest
 from ruamel.yaml import YAML
 
-from kds.expand import expand_entry
+from kds.expand import block_activation, expand_entry
 from kds.fingerprint import load_fingerprint
 from kds.model import AbsenceEvidence, ApplicationFile, SelectorSeries
 from kds.repo import load_contribution
-from kds.validate.rules_profiles import activation_proven, block_activation, profile_settings
+from kds.validate.rules_profiles import activation_proven, profile_settings
 
 _ROOT = Path(__file__).parents[3]
 _MDT = _ROOT / "devices/M-0083"

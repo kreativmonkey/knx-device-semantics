@@ -105,4 +105,8 @@ def test_profile_prerequisite_conjunction_requires_a_native_value(
     )
   )
   write_fingerprint(read_application(source), root, "example")
-  assert any("no possible value" in finding.message for finding in validate(root))
+  library = root / "library/profiles.yaml"
+  library.write_text(library.read_text().replace("side: actuator", "side: control"))
+  findings = validate(root)
+  assert any("no possible value" in finding.message for finding in findings)
+  assert not any(f.rule == "R09" for f in findings)

@@ -4,7 +4,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from kds.activation import ActivationTable
-from kds.expand import expand_application
+from kds.expand import block_activation, expand_application
 from kds.fingerprint import Fingerprint
 from kds.model import (
   Block,
@@ -20,7 +20,6 @@ from kds.model import (
 )
 from kds.repo import Finding, load_repo
 from kds.validate import validate_repo
-from kds.validate.rules_profiles import block_activation
 from kds.vocab import StandardBlockIdentity, StandardFields, Vocab
 
 
@@ -34,8 +33,12 @@ class StandardVocabulary(StandardFields):
   )
 
 
+class BundlePoint(Point):
+  origin: str
+
+
 class BundleFunction(FunctionFields):
-  points: list[Point]
+  points: list[BundlePoint]
 
 
 class BundleVocabulary(BundleModel):
@@ -51,7 +54,11 @@ def _vocabulary(vocab: Vocab) -> BundleVocabulary:
     assert resolved is not None
     functions.append(
       BundleFunction(
-        **definition.model_dump(exclude={"points"}), points=list(resolved.points.values())
+        **definition.model_dump(exclude={"points"}),
+        points=[
+          BundlePoint(**point.model_dump(), origin=f"{resolved.origins[point.id]}/{point.id}")
+          for point in resolved.points.values()
+        ],
       )
     )
   return BundleVocabulary(standard=standard, functions=functions)

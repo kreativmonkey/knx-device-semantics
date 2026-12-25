@@ -59,3 +59,21 @@ def test_malformed_standard_vocabulary_reports_field(
   assert any(
     f.file == standard and f.rule == "R01" and f.yaml_path == field for f in validate(root)
   )
+
+
+@pytest.mark.parametrize(
+  "fields",
+  [
+    "id: test-relay, name: Output",
+    "id: output, name: Test Relay",
+    "id: output, name: Output, translations: {de-DE: {name: Test Relay}}",
+  ],
+)
+def test_branded_point(tmp_path: Path, make_repo: Callable[..., Path], fields: str) -> None:
+  root = make_repo(tmp_path)
+  with (root / "vocab/functions.yaml").open("a") as out:
+    out.write(
+      "- id: light.output\n  name: Output\n  description: Test.\n  points:\n"
+      f"    - {{{fields}, dpt: [DPST-1-1], flow: both}}\n"
+    )
+  assert any(f.rule == "R11" and "points[0]" in f.yaml_path for f in validate(root))

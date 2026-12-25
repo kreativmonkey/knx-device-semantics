@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from kds.model import Point
 from kds.repo import Finding, Repo
 from kds.validate.rules_refs import duplicate_ids
 from kds.vocab import Vocab
@@ -96,6 +97,22 @@ def _function_findings(
       or _branded(fn.name, names, acronyms)
     ):
       yield Finding("R11", "error", file, key, f"Invalid generic function {fn.id} or name")
+    for j, point in enumerate(fn.points):
+      if not isinstance(point, Point):
+        continue
+      fields = {"id": point.id, "name": point.name}
+      fields.update(
+        {
+          f"translations.{lang}.name": text.name
+          for lang, text in point.translations.items()
+          if text.name
+        }
+      )
+      for field, value in fields.items():
+        if _branded(value, names, acronyms):
+          yield Finding(
+            "R11", "error", file, f"{key}.points[{j}].{field}", "Point is product-specific"
+          )
     if error := vocab.resolution_error(fn.id):
       yield Finding("R04" if error.startswith("Unknown") else "R27", "error", file, key, error)
     ft = fn.standard.function_type

@@ -1,10 +1,11 @@
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 from itertools import product, repeat
 from math import ceil, floor
 from pathlib import Path
 
 from kds.activation import Activation, Assignment, activation_parameters, combine, negate
+from kds.expand import block_activation
 from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import (
   Block,
@@ -172,15 +173,6 @@ def authored_activation(when: When) -> Activation:
     combine("all", map(_predicate, when.all))
     if when.all is not None
     else combine("any", map(_predicate, when.any or []))
-  )
-
-
-def block_activation(block: Block, fp: Fingerprint) -> Activation | None:
-  if fp.activation is None:
-    return None
-  return combine(
-    "all",
-    (fp.activation.for_ref(point.com_object) for point in block.datapoints if point.when is None),
   )
 
 
@@ -629,7 +621,8 @@ def profile_settings(
   derived: bool = False,
   application: Path | None = None,
   active: list[Block] | None = None,
-) -> Iterator[Finding]:
+) -> Generator[Finding, None, bool]:
+  """Return whether the active blocks could be determined for R09."""
   values: dict[str, int] = {}
   for i, setting in enumerate(profile.set):
     key = f"{path}.set[{i}]"
@@ -678,7 +671,7 @@ def profile_settings(
         f"{path}.prerequisites",
         f"Prerequisites have no possible value for {native} in version {fp.version}",
       )
-      return
+      return False
 
   for native, clauses in prerequisite_groups.items():
     exact = [clause.in_[0] for clause in clauses if clause.in_ is not None and len(clause.in_) == 1]
@@ -760,3 +753,4 @@ def profile_settings(
         f"Settings and prerequisites do not activate {block.id} in version {fp.version}{detail}",
         withheld,
       )
+  return True

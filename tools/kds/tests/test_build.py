@@ -228,6 +228,7 @@ def test_block_carries_resolved_standard_ids(catalog_bundle: dict[str, Any]) -> 
   assert next(p["standard_role"] for p in block["datapoints"] if p["point"] == "switch") == "DR-1"
   functions = {fn["id"]: fn for fn in catalog_bundle["vocabulary"]["functions"]}
   command = next(p for p in functions["presence.light-control"]["points"] if p["id"] == "switch")
+  assert command["origin"] == "light.switch/switch"
   assert command["senders"] == "one" and command["standard"] == "DR-1"
 
 

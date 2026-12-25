@@ -293,6 +293,7 @@ Slave inputs and outputs of presence devices whose fingerprints contain them are
   standard mapping, readable without opening YAML.
 - `kds scaffold` adds a suggestion comment per KO: candidate `function/point (side)` derived from DPT,
   KO flags (transmit → sender of the point's flow) and KO short name. Suggestions are comments only.
+- The bundle exports each resolved point’s `origin` as `<defining-function-id>/<point-id>`.
 - Bundle: each function and point carries both its community ID and its resolved standard IDs, so
   ETS-oriented consumers can read standard IDs directly and others the community IDs. Both bundle
   models (`build.py` 1.2.0, compact `bundle.py` 2.0.0) move to `3.0.0`.
@@ -301,15 +302,15 @@ Slave inputs and outputs of presence devices whose fingerprints contain them are
 
 | Rule | Change |
 |---|---|
-| R04 | Functions, points and domains exist; property checks are removed; standard references in `functions.yaml` exist in `standard.yaml`. |
+| R04 | Functions and points exist; property checks are removed; standard references in `functions.yaml` exist in `standard.yaml`. |
 | R05 | KO DPT checked against the point's `dpt` list and scoped equivalences (main number error, subtype warning). |
 | R06 | Only parameter settings remain to check (property resolution removed). |
 | R09 | Profile requirements checked as in §6. |
 | R10 | Every function is used by a real device or module (was: every extension). |
-| R11 | Function IDs use a listed domain and the ID pattern; generic names carry no manufacturer or application names. |
+| R11 | Reject unknown domains and malformed function IDs. Function and point IDs and names must be generic, including translated point names. |
 | R12 | Error: two functions with the same standard FB + side, or same normalized name. Warning: similar names with overlapping point DPTs unless `distinct_from` explains the difference. |
 | R18 | Replaced: points belong to the function (incl. `extends`). |
-| R26 (new) | KO flags agree with the point's flow from the block's side (sender has transmit, receiver has write). Warning. |
+| R26 (new) | KO flags agree with the point's flow from the effective datapoint side (sender has transmit, receiver has write). Warning. |
 | R27 (new) | `extends` is acyclic, shared point IDs must have the same origin across all parents, and a restated point only narrows `dpt` and `senders`. |
 
 R20–R25 keep their meaning and operate on blocks as before. Remaining rules are unchanged.

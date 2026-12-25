@@ -25,6 +25,10 @@ A button sending `light.switch/switch` can operate a dimmer because `light.dim`
 inherits that point. Pair active endpoints with the same point origin, opposite
 effective sides, compatible wire types and matching flow. Respect the sender
 limit on each group address. A datapoint's side overrides the block default.
+When a module binds the same datapoint to senders and receivers in different
+includes, set `datapoint_sides` on the include. For example,
+`datapoint_sides: {demand: control}` overrides the side for datapoints using
+`com_object: $demand` in that include's `instance_bindings`.
 The actuator owns the value, including measurements. The control side sends
 commands or consumes the value.
 
@@ -38,6 +42,8 @@ release. [Bundle JSON Schema](schema/bundle.schema.json)
 Format 3.0.0 stores shared block and profile templates and application-specific
 bindings. The Python reader expands the compact release or reads expanded 3.0
 JSON. Both representations carry resolved points in `vocabulary.functions`.
+Each point carries an `origin` such as `light.switch/switch` identifying its
+defining function and local point ID, including through multiple parents.
 Use `standard_block` and `standard_role` for ETS IDs. Either may be null.
 
 ```python

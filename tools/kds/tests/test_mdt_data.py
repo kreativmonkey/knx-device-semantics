@@ -123,3 +123,19 @@ def test_native_equivalence_applies_across_slots_in_the_evidenced_block(mdt_repo
     outside_scope = blind.model_copy(update={"id": f"mdt/visualization-layout-2#{instance}/other"})
     (warning,) = block_fingerprint(outside_scope, fingerprint, mdt_repo.vocab, file, path)
     assert (warning.rule, warning.severity) == ("R05", "warning")
+
+
+def test_valve_position_direction_follows_bound_objects(mdt_repo: Repo) -> None:
+  flags_seen: set[str] = set()
+  for variant in ("0213-room-6out-8in", "0214-room-8out-10in", "00F3-rf-hva1"):
+    entry = mdt_repo.applications[_ROOT / "devices/M-0083" / variant]
+    for version, fp in entry.fingerprints.items():
+      for block in expand_application(mdt_repo, entry, version).blocks:
+        if block.function != "climate.valve":
+          continue
+        for dp in block.datapoints:
+          if dp.point == "position":
+            flags = fp.ko_by_id[dp.com_object].flags
+            flags_seen.add(flags)
+            assert ("T" if (dp.side or block.side) == "control" else "W") in flags
+  assert {"CW", "CRT", "CT"} <= flags_seen

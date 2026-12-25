@@ -304,7 +304,7 @@
         },
         "points": {
           "items": {
-            "$ref": "#/$defs/Point"
+            "$ref": "#/$defs/BundlePoint"
           },
           "title": "Points",
           "type": "array"
@@ -317,6 +317,79 @@
         "points"
       ],
       "title": "BundleFunction",
+      "type": "object"
+    },
+    "BundlePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/_Segment"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "dpt": {
+          "$ref": "#/$defs/_Dpts"
+        },
+        "flow": {
+          "enum": [
+            "control-to-actuator",
+            "actuator-to-control",
+            "both"
+          ],
+          "title": "Flow",
+          "type": "string"
+        },
+        "senders": {
+          "$ref": "#/$defs/_Senders",
+          "default": "many"
+        },
+        "standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dpt",
+        "flow",
+        "origin"
+      ],
+      "title": "BundlePoint",
       "type": "object"
     },
     "BundleVocabulary": {
@@ -723,74 +796,6 @@
         "open"
       ],
       "title": "OpenFeature",
-      "type": "object"
-    },
-    "Point": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/_Segment"
-        },
-        "name": {
-          "$ref": "#/$defs/_Name"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/_Text"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "translations": {
-          "additionalProperties": {
-            "$ref": "#/$defs/Translation"
-          },
-          "propertyNames": {
-            "$ref": "#/$defs/LanguageCode"
-          },
-          "title": "Translations",
-          "type": "object"
-        },
-        "dpt": {
-          "$ref": "#/$defs/_Dpts"
-        },
-        "flow": {
-          "enum": [
-            "control-to-actuator",
-            "actuator-to-control",
-            "both"
-          ],
-          "title": "Flow",
-          "type": "string"
-        },
-        "senders": {
-          "$ref": "#/$defs/_Senders",
-          "default": "many"
-        },
-        "standard": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Standard"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "dpt",
-        "flow"
-      ],
-      "title": "Point",
       "type": "object"
     },
     "Profile": {

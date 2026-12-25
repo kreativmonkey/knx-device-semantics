@@ -152,6 +152,9 @@ class BlockMerge(_SourceModel):
     return zip(expand(self.command), expand(self.feedback), strict=True)
 
 
+type Side = Literal["actuator", "control"]
+
+
 class ModuleInclude(_SourceModel):
   module: _ModuleId
   alias: _ModuleId | None = None
@@ -163,6 +166,10 @@ class ModuleInclude(_SourceModel):
   stride: int | None = None
   parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   instance_bindings: dict[str, SelectorBinding] = Field(default_factory=dict[str, SelectorBinding])
+  datapoint_sides: dict[str, Side] = Field(
+    default_factory=dict[str, Side],
+    description="Override the datapoint side for named communication object bindings.",
+  )
   irregular_bindings: _Text | None = None
   local_parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   activation_conditions: list[Condition] = Field(
@@ -210,6 +217,8 @@ class ModuleInclude(_SourceModel):
         parts = binding if isinstance(binding, list) else [binding]
         if sum(1 if isinstance(part, str) else part.length for part in parts) != count:
           raise ValueError(f"Instance binding {key!r} requires {count} values")
+    if unknown := self.datapoint_sides.keys() - self.instance_bindings.keys():
+      raise ValueError(f"Unknown datapoint side bindings: {sorted(unknown)}")
     if set(self.local_parameter_bindings) & (
       self.instance_bindings.keys() | self.parameter_bindings.keys()
     ):
@@ -312,9 +321,6 @@ class When(_SourceModel):
     if (self.all is None) == (self.any is None):
       raise ValueError("Specify exactly one of all and any")
     return self
-
-
-type Side = Literal["actuator", "control"]
 
 
 class Datapoint(_SourceModel):

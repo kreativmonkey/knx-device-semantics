@@ -2,7 +2,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from kds.activation import Activation, combine
-from kds.expand import ExpandedApplication, expand_application
+from kds.expand import ExpandedApplication, block_activation, expand_application
 from kds.fingerprint import FINGERPRINT_SUFFIX, Fingerprint
 from kds.model import Block, LibraryProfileType, ModuleSlots, Profile, When
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo, catalog_inputs, load_repo
@@ -13,7 +13,6 @@ from kds.validate.rules_profiles import (
   activation_proven,
   activation_reachability,
   authored_activation,
-  block_activation,
   profile_settings,
   profile_type,
   provided_blocks,
@@ -238,7 +237,7 @@ def _device_findings(
       provided, findings = provided_blocks(profile, blocks, file, path)
       yield from findings
       active: list[Block] = []
-      yield from profile_settings(
+      evaluated = yield from profile_settings(
         profile,
         provided,
         fp,
@@ -248,7 +247,8 @@ def _device_findings(
         application=entry.dir,
         active=active,
       )
-      yield from profile_type(profile, active or provided, types, repo.vocab, file, path)
+      if evaluated:
+        yield from profile_type(profile, active, types, repo.vocab, file, path)
 
 
 def _fingerprint_scope(

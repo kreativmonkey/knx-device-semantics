@@ -159,7 +159,11 @@ class _Resolver:
     ko = self._pick(matches, selector, ref)
     if selector.startswith("name:"):
       self.named_objects.add(ko.id)
-    return datapoint.model_copy(update={"com_object": ko.id, "ref": None})
+    side = datapoint.side
+    if self.include.datapoint_sides and datapoint.com_object.startswith("$"):
+      binding = render_instance(datapoint.com_object, self.instance)
+      side = self.include.datapoint_sides.get(binding[1:], side)
+    return datapoint.model_copy(update={"com_object": ko.id, "ref": None, "side": side})
 
   def param(self, value: str) -> str:
     selector = render_instance(value, self.instance)
@@ -336,14 +340,18 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
   return expand_entry(entry, version, repo.modules)
 
 
+def block_activation(block: Block, fp: Fingerprint) -> Activation | None:
+  if fp.activation is None:
+    return None
+  return combine(
+    "all",
+    (fp.activation.for_ref(point.com_object) for point in block.datapoints if point.when is None),
+  )
+
+
 def _merge_feedback(
   result: ExpandedApplication, entry: AppEntry, version: str, fp: Fingerprint
 ) -> None:
-  def visibility(block: Block) -> Activation | None:
-    if (activation := fp.activation) is None:
-      return None
-    return combine("all", (activation.for_ref(point.com_object) for point in block.datapoints))
-
   positions = {block.id: index for index, block in enumerate(result.blocks)}
   used: set[str] = set()
   replacements: dict[str, str] = {}
@@ -368,7 +376,9 @@ def _merge_feedback(
           or primary.source != companion.source
         ):
           error = "both blocks must describe one function in the same scope and mode"
-        elif (guard := visibility(primary)) is None or guard != visibility(companion):
+        elif (guard := block_activation(primary, fp)) is None or guard != block_activation(
+          companion, fp
+        ):
           error = "both blocks must have the same ETS visibility"
         else:
           result.blocks[left] = primary.model_copy(

@@ -586,3 +586,21 @@ def test_release_withholds_assignment_invalidated_preset(
   )
   assert any(f.withheld_profile == (directory, "10", "assigned-away") for f in validate(tmp_path))
   assert build_bundle(tmp_path, "2026.12.12")["applications"][0]["profiles"] == []
+
+
+def test_absence_audit_includes_inherited_points() -> None:
+  from kds.coverage_audit import mapped_points
+  from kds.model import Block, Datapoint
+  from kds.vocab import load_vocab
+
+  vocab = load_vocab(Path(__file__).parents[3])
+  block = Block(
+    id="sensor",
+    function="climate.indoor",
+    side="actuator",
+    datapoints=[Datapoint(com_object="O-1_R-1", point="temperature")],
+  )
+  assert mapped_points([block], vocab) == {
+    "climate.indoor/temperature": {"O-1_R-1"},
+    "climate.room-temperature/temperature": {"O-1_R-1"},
+  }

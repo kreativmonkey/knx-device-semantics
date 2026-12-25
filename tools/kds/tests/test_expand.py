@@ -6,11 +6,13 @@ from pydantic import ValidationError
 from ruamel.yaml import YAML
 
 from kds.expand import expand_application, module_instance_id, module_instances
-from kds.fingerprint import load_fingerprint, write_fingerprint
+from kds.fingerprint import FingerprintActivation, load_fingerprint, write_fingerprint
 from kds.model import (
   ApplicationFile,
   Block,
+  BlockMerge,
   Condition,
+  Datapoint,
   LibraryProfilesFile,
   ModuleFile,
   ModuleInclude,
@@ -560,3 +562,43 @@ def test_invalid_series_ref_fails_validation(tmp_path: Path, application_xml: Pa
   assert any(
     f.severity == "error" and f.rule == "R16" and "O-13_R-1" in f.message for f in findings
   )
+
+
+def test_merge_ignores_guarded_point_visibility(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1")
+  entry.fingerprints["10"].activation = FingerprintActivation(
+    expressions=[True, False], refs={"O-11_R-1": 0, "O-12_R-1": 0, "O-10_R-1": 1}
+  )
+  entry.application.includes[0].instances = "1..1"
+  command = f"{MODULE_ID}#1/button-1"
+  guard = When(all=[Condition(param="P-1_R-1", at_least=1)])
+  entry.semantics.blocks.append(
+    Block(
+      id="feedback",
+      function="light.switch",
+      side="actuator",
+      channel="CH-BTN",
+      datapoints=[
+        Datapoint(com_object="O-12_R-1", point="status"),
+        Datapoint(com_object="O-10_R-1", point="optional", when=guard),
+      ],
+    )
+  )
+  entry.application.block_merges.append(BlockMerge(command=command, feedback="feedback"))
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.id for b in expanded.blocks] == [command]
+  assert expanded.blocks[0].datapoints[-1].when == guard
+
+
+def test_side_override_follows_rendered_binding(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    application_xml,
+    "$contact-{n}",
+    instance_bindings={"contact-1": "O-11_R-1", "contact-2": "O-12_R-1"},
+    datapoint_sides={"contact-2": "control"},
+  )
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].side for b in expanded.blocks] == [None, "control"]
