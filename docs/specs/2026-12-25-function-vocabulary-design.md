@@ -114,7 +114,12 @@ vocab/
   reference `FB-…` per side.
 - `extends` (optional): another function ID whose points this function includes, e.g.
   `light.dim` extends `light.switch`. A point inherited this way pairs across both functions, so a
-  control-side `light.switch/switch` pairs with an actuator-side `light.dim/switch`.
+  control-side `light.switch/switch` pairs with an actuator-side `light.dim/switch`. An extending
+  function may restate an inherited point to **narrow** it (a subset of `dpt`, `senders: one`),
+  never to widen it.
+- The side names `actuator`/`control` follow the standard's Actuator/Sensor block split. Neutral
+  alternatives (`provider`/`consumer`) were considered; the names stay unless review finds them
+  confusing in practice. Renaming is a mechanical change.
 
 ### 4.3 Point
 
@@ -124,7 +129,39 @@ vocab/
 - `flow`: `control-to-actuator`, `actuator-to-control`, or `both` (e.g. a value both sides may
   write). Measurements use `actuator-to-control`.
 - `standard`: optional `DR-n`.
+- `senders`: `many` (default) or `one`. Says how many blocks may send this point on one group
+  address. Two buttons may both send `light.switch/switch`; two motion detectors must not send
+  switching telegrams to the same light in parallel, because one detector's OFF overrides the
+  other's ongoing detection. Consumers that generate links must respect it.
 - `name`, `description`, `translations` as for functions.
+
+### 4.5 Example: presence detectors with master and slave
+
+Master/slave operation uses two pairings, both following the normal rule (same function, same
+point, opposite sides):
+
+```yaml
+# vocab/functions.yaml
+- id: presence.occupancy
+  points:
+    - id: occupancy            # occupied state, published by the owner of the state
+      dpt: [DPST-1-18, DPST-1-1]
+      flow: actuator-to-control
+    - id: trigger              # motion detected by an extension unit, sent to the master
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+- id: presence.light-control
+  extends: light.switch        # pairs with every switching or dimming actuator
+  points:
+    - id: switch
+      senders: one             # narrows the inherited point
+```
+
+The master's presence channel is `presence.occupancy` `actuator` (it owns the occupied state) and
+provides `trigger` as its slave input. Each slave is `presence.occupancy` `control` and provides
+`trigger` as its output. Only the master has a `presence.light-control` `control` block that
+switches the light. Device profiles such as "operate as master" and "operate as slave" set the
+parameters for each role.
 
 ### 4.4 Mapping constraints
 
@@ -192,7 +229,8 @@ A one-off migration script (not part of the CLI) rewrites all `devices/`, `modul
 | `FB-Sunblind.20Actuator.20Basic` / `FB-Shutters…Sensor…` + `DR-5/6/15/16` | `shading.blind`, points `move`, `stop-step`, `position-status`, `slat-status` |
 | `FB-Indoor.20Brightness.20Sensor` + `XDR-Illuminance` | `light.illuminance` |
 | `XFB-RawButtonInput` + `XDR-RawButton` | `input.button-state` |
-| `XFB-PresenceSensor` + `XDR-Occupancy` | `presence.occupancy` |
+| `XFB-PresenceSensor` + `XDR-Occupancy` | `presence.occupancy`, point `occupancy` |
+| `FB-Light.20Switching.20Sensor.20Basic` on a presence detector's motion channel | `presence.light-control`, `side: control` (hand-reviewed per presence device, not by table) |
 | `XFB-IndoorClimateSensor` + `DR-9` / `XDR-RelativeHumidity` | `climate.room-temperature` / `climate.room-humidity` (split) |
 | `XFB-ElectricalMeter` + `XDR-ImportedEnergy`/`XDR-ActivePower` | `energy.electricity-meter`, points `imported-energy`, `active-power` |
 | `XFB-HvacUnit` + `XDR-FanStage*` / `DR-10` | `ventilation.fan-stage` (`command`, `status`) and `climate.room-setpoint` (`setpoint`, `setpoint-status`) |
@@ -204,6 +242,8 @@ state), because every current device owns those values. Merging blocks with the 
 datapoint-level `when` is optional follow-up hand work per file; channels whose function changes
 with a parameter (e.g. Gira DALI `light.dim` vs `light.switch` by `P-274`) remain separate blocks.
 The final names are settled in the implementation plan; the table fixes the structure.
+Slave inputs and outputs of the existing presence devices are added as `trigger` datapoints where
+their fingerprints contain such objects; this is new data, not part of the correspondence check.
 
 Acceptance: the script also emits a correspondence check that every v1 (`com_object`, block, role)
 maps to exactly one v2 (`com_object`, function, point, side) per the table, and every profile
@@ -234,7 +274,7 @@ before.
 | R12 | Error: two functions with the same standard FB + side, or same normalized name. Warning: similar names with overlapping point DPTs. |
 | R18 | Replaced: points belong to the function (incl. `extends`). |
 | R20 (new) | KO flags agree with the point's flow from the block's side (sender has transmit, receiver has write). Warning. |
-| R21 (new) | `extends` is acyclic and inherited point IDs do not collide. |
+| R21 (new) | `extends` is acyclic, inherited point IDs do not collide, and a restated point only narrows `dpt` and `senders`. |
 
 Remaining rules are unchanged.
 
