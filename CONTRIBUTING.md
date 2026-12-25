@@ -4,6 +4,47 @@ Enter the development shell with `nix develop`, then run `uv sync --locked`. The
 [contributor rules](AGENTS.md) define the source formats, naming, vocabulary and validator rules.
 Keep your ETS product files in the ignored `local/` directory.
 
+## Add your own device
+
+The catalog grows one owned device at a time. Contribute the functions and
+versions you can verify for a device you use.
+
+1. **Scaffold from your own `.knxprod`.** Save it under `local/`, identify the full
+   ETS application ID, and choose a short product variant. Substitute your values
+   in the example. Scaffold stores the full working fingerprint under `local/devices/`
+   and initializes the subset fingerprint for a new version with `derived_activation: true`.
+
+   ```sh
+   uv run kds scaffold local/your-device.knxprod \
+     --app M-FFFF_A-0001-10-ABCD --variant example
+   ```
+
+2. **Reuse existing mappings.** Add the application, semantics and profile YAML
+   under `devices/`. Reuse an existing [module](modules/) where the ETS layout and
+   active references match. Choose types from the [profile library](library/profiles.yaml)
+   and record how you verified the mapping. Cite a public product or application source.
+3. **Fill the family checklist.** In `application.yaml`, choose an applicable `family`
+   from `library/families.yaml`. Under `coverage`, mark every feature for each covered
+   version `covered`, `not_present`, or `{open: <reason>}`. If there is no matching
+   family definition, mention the gap in the PR and describe what you verified.
+4. **Validate and generate the subset.** Run these commands from the repository
+   root. Repeat the subset command with the source and full ID for each affected version.
+
+   ```sh
+   uv run kds validate --full devices/M-FFFF/0001-example
+   uv run kds fingerprint local/your-device.knxprod \
+     --app M-FFFF_A-0001-10-ABCD --variant example --subset
+   uv run kds validate
+   just build
+   just lint
+   just test
+   ```
+
+5. **Open a PR.** Follow the [PR checklist](.github/pull_request_template.md). Commit the
+   referenced subset fingerprint alongside the authored YAML. OpenKNX (`M-00FA`)
+   publishes its full fingerprint. Keep product files and manufacturer text, including
+   generated scaffold comments, out of Git.
+
 ## Walk through the worked example
 
 The fictional [relay entry](examples/M-FFFF/0001-example) uses application `0001`, version
@@ -29,25 +70,13 @@ uv run kds validate examples/M-FFFF/0001-example
 uv run kds build
 ```
 
-## Add a real application
+## Application and firmware details
 
-1. Confirm the full application ID and choose a stable variant slug. Update the standard
-   vocabulary when the source `knx_master.xml` changes.
-2. Run `uv run kds scaffold <source> --app <full-id> --variant <variant>`. Add
-   `--channel <relative-id>` to limit the local scaffold comments for a large device.
-   The command saves the full fingerprint under `local/devices/` and initializes the
-   repository fingerprint for a new version with `derived_activation: true`.
-3. Fill in the usable blocks and profiles. Check roles against the standard first, then reuse
-   the existing extensions and generic profile types. Use the fingerprint to check relative
-   IDs, DPTs and parameter domains. Use a channel or module scope for a specific instance,
-   or `scope: {application: true}` for application-wide settings and devices without channels.
-   Record the evidence with an appropriate verification level and source.
-4. Delete generated scaffold comments and inspect the diff for manufacturer material.
-5. Run `uv run kds validate --full <device-directory>` against the local full fingerprints.
-   Run `uv run kds fingerprint <source> --app <full-id> --variant <variant> --subset`
-   for each affected version. Run `just validate`, `just build`, `just lint` and
-   `just test` before opening a PR.
-   Describe the application versions covered and the evidence for the semantics.
+Add `--channel <relative-id>` to limit local scaffold comments for a large
+device. Use the fingerprint to check relative IDs, DPTs and parameter domains.
+Use a channel or module scope for a specific instance, or `scope: {application: true}`
+for application-wide settings and devices without channels. Update the standard
+vocabulary when the source `knx_master.xml` changes.
 
 The published subset keeps the refs that the expanded semantics and profiles use, the
 selectors their ETS activation depends on, and the channel and module identities needed
@@ -71,7 +100,8 @@ For a firmware update, generate the full fingerprint for each version with `kds 
 and run `kds diff` against the application directory. Review the reported changes and
 provisionally add the new version to `application.yaml`.
 Check the shared mappings against ETS activation for both builds, then validate both versions
-in the combined entry. Use a separate product or layout variant if the shared mappings cannot
+in the combined entry and regenerate the published subset for the new version.
+Use a separate product or layout variant if the shared mappings cannot
 apply. A fingerprint-only entry can retain that version's identity while its semantics are pending.
 Use `gzip -dc` to inspect a fingerprint.
 With the same product archive and arguments, add `--check` to regenerate the published

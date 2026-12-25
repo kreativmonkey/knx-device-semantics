@@ -26,51 +26,59 @@ contributions, and builds the release bundle.
   Python uses two-space indentation, double quotes, a 100-character line limit, Ruff rules
   E/W/F/I/UP/B/SIM/RUF and strict Pyright. Type public functions.
 
-## Add a device
+## Add your own device
 
-1. Put the source in ignored `local/`. The tools accept a `.knxprod`, an unencrypted `.knxproj`,
-   or a bare application XML. Determine the full application ID from the source and choose a
-   variant that identifies the product across related versions.
-2. Enter the development shell and scaffold the entry. Run `uv run kds vocab update
-   local/catalog.knxprod` only when the source `knx_master.xml` has changed since the last
-   vocabulary export. The generated vocabulary includes the master's IDs, numbers and English
-   names or text.
+1. Scaffold from your own `.knxprod`. Keep it in ignored `local/`. Identify the
+   full application ID and choose a variant that identifies the product across versions.
 
    ```sh
    nix develop
    uv sync --locked
-   uv run kds scaffold local/catalog.knxprod --app M-FFFF_A-0001-10-ABCD --variant example
+   uv run kds scaffold local/your-device.knxprod \
+     --app M-FFFF_A-0001-10-ABCD --variant example
    ```
 
-   The command uses the fictional ID for illustration. Substitute the actual application ID and
-   variant. For a large application, add `--channel CH-BTN` or list several channel IDs. The
-   local fingerprint still covers the full application and lists its parameters and domains.
-
-3. Keep the scaffolded `derived_activation: true` so R08 proves presets using ETS
-   visibility and settled assignments. Check the identity and versions in `application.yaml`. Fill `semantics.yaml` and
-   `profiles.yaml` using [the fictional example](examples/M-FFFF/0001-example) and the
-   [source schemas](schema/). Fingerprint-only devices may keep empty semantics and profiles.
-4. Delete generated stub comments once you select the entries to keep. The comments identify the
-   KO by relative ID, number, short name and DPT. Read full `Text` and `FunctionText` from the
-   ignored `local/scaffold/<app-id>.txt` help file. Inspect the staged diff against the
-   redistribution rules below.
-5. Validate against your local full fingerprint and regenerate the published subset. Run the
-   validation and build gates from the repository root.
+   Replace the fictional ID and variant. The tool also accepts unencrypted `.knxproj`
+   and bare application XML. Use `--channel` to limit local stubs. Scaffold stores the full
+   fingerprint under `local/devices/` and initializes the subset for a new version.
+   Keep the scaffolded `derived_activation: true` so R08 checks presets against ETS
+   visibility and settled assignments.
+2. Add the authored YAML under `devices/`. Reuse existing [family modules](modules/) with
+   verified ETS selectors and [library profiles](library/profiles.yaml) that match the role
+   set. Cite the source and evidence. Follow the [worked example](examples/M-FFFF/0001-example)
+   and [source schemas](schema/) for file structure.
+3. Fill the family checklist in `application.yaml`. Set `family` to the applicable ID in
+   `library/families.yaml`. Mark every feature for each covered version in `coverage` as
+   `covered`, `not_present`, or `{open: <reason>}`. Note a missing family definition in the PR.
+4. Validate the full local data, regenerate the published subset for each affected version,
+   then validate the repository. Run the [build and test recipes](justfile).
 
    ```sh
    uv run kds validate --full devices/M-FFFF/0001-example
-   uv run kds fingerprint local/catalog.knxprod --app M-FFFF_A-0001-10-ABCD --variant example --subset
+   uv run kds fingerprint local/your-device.knxprod \
+     --app M-FFFF_A-0001-10-ABCD --variant example --subset
    uv run kds validate
-   uv run kds build
+   just build
    just lint
    just test
    ```
 
-The build writes the gzip release bundle to `dist/knx-device-semantics.json.gz`.
-The corresponding JSON Schema covers its decompressed content.
+5. Open a PR using the [PR checklist](.github/pull_request_template.md). Commit the referenced
+   subset fingerprint alongside the authored YAML. OpenKNX (`M-00FA`) publishes its full
+   fingerprint. Keep the ETS product file and manufacturer text, including generated comments,
+   out of Git.
 
-Run `just` to see the recipes. To check a subset, pass its paths to `kds validate` while keeping the
-repository root as the working directory. Run full validation before contributing.
+The subset preserves the refs used by expanded semantics and profiles, their activation
+selectors, and the channel and module identities needed for expansion. R22 checks for
+missing or unused subset records.
+
+Run `uv run kds vocab update` on your local source only when its `knx_master.xml`
+has changed since the last vocabulary export. Full `Text` and `FunctionText` remain
+in the ignored `local/scaffold/` directory.
+The build writes `dist/knx-device-semantics.json.gz`. The bundle schema covers its
+decompressed content.
+Use `kds validate <path>` from the repository root for a targeted check and run
+full validation before opening a PR.
 
 ## Vocabulary and source files
 
@@ -128,7 +136,7 @@ or per-profile text. Both forms expand before validation and packaging.
 ## Extend firmware coverage
 
 Generate both full local fingerprints before comparing versions. Update the YAML and generate
-the new version's published subset once its mappings are ready.
+the new version's published subset with `kds fingerprint --subset` once the mappings are ready.
 
 ```sh
 uv run kds fingerprint local/new-version.knxprod --app M-FFFF_A-0001-11-EEEE --variant example
