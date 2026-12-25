@@ -1,7 +1,7 @@
 # KNX Device Semantics
 
-KNX Device Semantics is a tool-neutral database of channel functions, communication-object
-roles, parameter mappings and ready-made configuration profiles. It supplies fallback
+KNX Device Semantics is a tool-neutral database of channel functions, datapoints
+and ready-made configuration profiles. It supplies fallback
 metadata for application programs whose manufacturer provides no semantics.
 
 The bundle contains 328 application versions from seven manufacturers. Its 317 MDT versions
@@ -10,6 +10,24 @@ additional older versions distributed in the same ETS archives. Of the 83, 54 sh
 product variant and 29 have fingerprint-only entries for different products or layouts. All MDT versions have an assigned family checklist across
 18 families. [MDT coverage plan](docs/plans/2026-12-11-mdt-family-coverage.md)
 
+## Find and pair functions
+
+The [community vocabulary](vocab/functions.yaml) describes 60 functions across
+12 domains. From the repository root in `nix develop`, search by name, ID, standard
+mapping or DPT. Translated names fall back to English.
+
+```sh
+uv run kds functions blind
+uv run kds functions --domain climate --lang de-DE
+```
+
+A button sending `light.switch/switch` can operate a dimmer because `light.dim`
+inherits that point. Pair active endpoints with the same point origin, opposite
+effective sides, compatible wire types and matching flow. Respect the sender
+limit on each group address. A datapoint's side overrides the block default.
+The actuator owns the value, including measurements. The control side sends
+commands or consumes the value.
+
 ## Use the release bundle
 
 Download `knx-device-semantics.json.gz` from GitHub Releases and pin the release you
@@ -17,10 +35,10 @@ ship. The gzip payload is JSON with a semantic `bundle_version` and a date-based
 `data_version`. Validate the decompressed JSON against the schema from the same
 release. [Bundle JSON Schema](schema/bundle.schema.json)
 
-Format 2.0 stores shared block and profile templates at the top level and instance
-tables in each application. Python consumers can load either a 2.0 gzip bundle or
-a 1.x JSON bundle with the same API. The reader returns the expanded 1.2 view for a
-2.0 bundle.
+Format 3.0.0 stores shared block and profile templates and application-specific
+bindings. The Python reader expands the compact release or reads expanded 3.0
+JSON. Both representations carry resolved points in `vocabulary.functions`.
+Use `standard_block` and `standard_role` for ETS IDs. Either may be null.
 
 ```python
 from kds.bundle import load
@@ -38,7 +56,9 @@ In the expanded view, `activation.refs` maps block IDs to expression indexes.
 An absent block ID in that table means the block is inactive. A null
 `activation` identifies an older fingerprint. Evaluate the expression against
 current ETS parameter values and apply any authored block `when` as an additional
-condition. [Bundle format and expressions](docs/specs/2026-12-10-knx-device-semantics-design.md#65-release-bundle)
+condition. A guarded datapoint additionally requires its own `when` and, when
+present, the ETS expression under the empty key in its own `activation.refs`.
+See the [function design](docs/specs/2026-12-25-function-vocabulary-design.md).
 
 ## Build and contribute
 
@@ -71,5 +91,5 @@ bundle's relative instance IDs against active objects in the local project.
 
 To review feature absence claims locally, generate full fingerprints and run
 `uv run python -m kds.coverage_audit`. It reports reachable candidates selected
-by role vocabulary, DPT or object names. A match calls for review because a DPT
+by function and point, DPT or object names. A match calls for review because a DPT
 can serve several unrelated functions.

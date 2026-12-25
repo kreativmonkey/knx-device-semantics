@@ -120,8 +120,7 @@ vocab/
 - `extends` (optional): a list of parent function IDs. A single string denotes a one-element list.
   Composition preserves each point’s origin, e.g. `climate.indoor` extends
   `[climate.room-temperature, climate.humidity]` and pairs with both parents.
-  For a single parent,
-  `light.dim` extends `light.switch`. A point inherited this way pairs across both functions, so a
+  For example, `light.dim` extends `light.switch`. Inherited points pair across functions, so a
   control-side `light.switch/switch` pairs with an actuator-side `light.dim/switch`. An extending
   function may restate an inherited point to **narrow** it (a subset of `dpt`, `senders: one`),
   never to widen it.
@@ -220,7 +219,8 @@ Profile types in `library/profiles.yaml` reference functions instead of blocks a
 ```
 
 A provided block satisfies a requirement when its function equals or extends the required function,
-the side matches and all required points are present after applying the profile's settings. Device
+the effective side of each required point matches and all required points are active after
+applying the settings. Device
 profiles (`profiles.yaml`) are unchanged apart from this.
 
 ## 7. Migration of existing data
@@ -252,8 +252,9 @@ Rules for drafting it:
 - `XDR-ExternalMotion` becomes `presence.occupancy/trigger` (§4.5). Switching-sensor blocks on
   presence detector channels become `presence.light-control`; these entries are keyed by device
   path and block ID because the table key alone cannot tell them apart.
-- `standard` mappings are copied from the standard IDs the pair used, and from
-  `standard_candidate`. `distinct_from` entries move to the corresponding functions.
+- Copy standard mappings only when their semantics match. Review legacy `standard_candidate`
+  values as related terms. Keep distinctions in function-level `distinct_from` entries or in
+  descriptions when the points now share a function.
 - Names follow §4.2; descriptions and rationale are carried over from the extension entries,
   rewritten where a function now covers several former blocks.
 

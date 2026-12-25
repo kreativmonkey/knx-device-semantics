@@ -298,6 +298,7 @@ profile_types:
         points:
           - stage
           - stage-status
+  # Continuous heating and cooling expose the same points through distinct demand modes.
   - id: climate.cooling-continuous
     title: Regulate cooling with continuous demand
     description: Configures a room controller to accept a temperature target and send percentage
@@ -439,6 +440,7 @@ profile_types:
         side: control
         points:
           - recall
+  # Active monitoring sends group reads. The passive preset observes incoming telegrams.
   - id: diagnostics.monitor-active-binary
     title: Poll a binary group address
     description: Actively checks a binary group address and reports a supervision alarm.
