@@ -158,9 +158,10 @@ includes:
     instances: 1..20
     addressing: name_template
     instance_bindings:
-      fault-status-2-object-1: [O-15_R-34, O-13_R-48, O-14_R-49, O-21_R-86, O-2406_R-11, O-2407_R-12,
-            O-2408_R-13, O-2409_R-14, O-2410_R-23, O-2411_R-26, O-2412_R-27, O-2413_R-28, O-2414_R-52,
-            O-2415_R-54, O-2416_R-55, O-2417_R-57, O-2418_R-58, O-2419_R-60, O-2420_R-61, O-2421_R-62]
+      fault-status-2-object-1: [O-15_R-34, O-13_R-48, O-14_R-49, O-21_R-86, {first: O-2406_R-11, count: 4,
+              stride: [1, 1]}, O-2410_R-23, {first: O-2411_R-26, count: 3, stride: [1, 1]}, O-2414_R-52,
+            O-2415_R-54, O-2416_R-55, O-2417_R-57, O-2418_R-58, {first: O-2419_R-60, count: 3, stride: [1, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/lamp-failure
     blocks: [fault-status-2]
@@ -168,6 +169,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-2-object-1: [O-17_R-35, O-19_R-36]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/dali-gateway
     alias: mdt/hue-command
     blocks: [hue-command-2]

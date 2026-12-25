@@ -45,6 +45,7 @@ includes:
       rf-button-rocker-switch-set-2: *id002
       switch-channel: CH-0
       switch-object-1: [O-0_R-38, O-10_R-39, O-20_R-123, O-30_R-202]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-button-key
     blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
@@ -57,107 +58,108 @@ includes:
     addressing: name_template
     instance_bindings:
       dim-key-channel: CH-0
-      dim-key-object-1: [O-2_R-11010, O-7_R-11038, O-12_R-11066, O-17_R-11094, O-22_R-133, O-27_R-191,
-            O-32_R-237, O-37_R-302]
+      dim-key-object-1: [{first: O-2_R-11010, count: 4, stride: [5, 28]}, O-22_R-133, O-27_R-191, O-32_R-237,
+        O-37_R-302]
       preset-value-sender-2-channel: CH-0
-      preset-value-sender-2-object-1: [O-0_R-11027, O-5_R-11055, O-10_R-11083, O-15_R-11111, O-20_R-153,
+      preset-value-sender-2-object-1: [{first: O-0_R-11027, count: 4, stride: [5, 28]}, O-20_R-153,
             O-25_R-172, O-30_R-255, O-35_R-283]
       preset-value-sender-3-channel: CH-0
-      preset-value-sender-3-object-1: [O-0_R-12, O-5_R-46, O-10_R-50, O-15_R-54, O-20_R-149, O-25_R-179,
-            O-30_R-266, O-35_R-290]
+      preset-value-sender-3-object-1: [O-0_R-12, {first: O-5_R-46, count: 3, stride: [5, 4]}, O-20_R-149,
+            O-25_R-179, O-30_R-266, O-35_R-290]
       preset-value-sender-4-channel: CH-0
-      preset-value-sender-4-object-1: [O-2_R-44, O-7_R-48, O-12_R-52, O-17_R-56, O-22_R-125, O-27_R-196,
+      preset-value-sender-4-object-1: [{first: O-2_R-44, count: 4, stride: [5, 4]}, O-22_R-125, O-27_R-196,
             O-32_R-241, O-37_R-307]
       preset-value-sender-channel: CH-0
-      preset-value-sender-object-1: [O-0_R-11026, O-5_R-11054, O-10_R-11082, O-15_R-11110, O-20_R-70,
-            O-25_R-171, O-30_R-253, O-35_R-282]
+      preset-value-sender-object-1: [{first: O-0_R-11026, count: 4, stride: [5, 28]}, O-20_R-70, O-25_R-171,
+            O-30_R-253, O-35_R-282]
       rf-button-key-blind-key-channel: CH-0
-      rf-button-key-blind-key-object-1: [O-0_R-11006, O-5_R-11034, O-10_R-11062, O-15_R-11090, O-20_R-141,
+      rf-button-key-blind-key-object-1: [{first: O-0_R-11006, count: 4, stride: [5, 28]}, O-20_R-141,
             O-25_R-167, O-30_R-257, O-35_R-278]
-      rf-button-key-blind-key-object-2: [O-1_R-11007, O-6_R-11035, O-11_R-11063, O-16_R-11091, O-21_R-132,
+      rf-button-key-blind-key-object-2: [{first: O-1_R-11007, count: 4, stride: [5, 28]}, O-21_R-132,
             O-26_R-181, O-31_R-263, O-36_R-292]
       rf-button-key-blind-set-1: &id003 [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021,
             P-121_R-563, P-121_R-563, P-127_R-564, P-127_R-564]
-      rf-button-key-blind-set-2: &id004 [UP-5500_R-5500, UP-5559_R-5559, UP-5618_R-5618, UP-5677_R-5677,
-            UP-162_R-621, UP-165_R-691, UP-255_R-833, UP-258_R-904]
+      rf-button-key-blind-set-2: &id004 [{first: UP-5500_R-5500, count: 4, stride: [59, 59]}, UP-162_R-621,
+            UP-165_R-691, UP-255_R-833, UP-258_R-904]
       rf-button-key-dim-key-channel: CH-0
-      rf-button-key-dim-key-object-1: [O-0_R-11009, O-5_R-11037, O-10_R-11065, O-15_R-11093, O-20_R-124,
+      rf-button-key-dim-key-object-1: [{first: O-0_R-11009, count: 4, stride: [5, 28]}, O-20_R-124,
             O-25_R-168, O-30_R-258, O-35_R-279]
-      rf-button-key-dim-key-object-2: [O-1_R-11008, O-6_R-11036, O-11_R-11064, O-16_R-11092, O-21_R-142,
+      rf-button-key-dim-key-object-2: [{first: O-1_R-11008, count: 4, stride: [5, 28]}, O-21_R-142,
             O-26_R-182, O-31_R-265, O-36_R-293]
       rf-button-key-dimming-set-1: *id003
       rf-button-key-dimming-set-2: *id004
       rf-button-key-preset-switch-1-set-1: *id003
       rf-button-key-preset-switch-1-set-2: *id004
-      rf-button-key-preset-switch-1-set-3: &id005 [UP-5501_R-5501, UP-5560_R-5560, UP-5619_R-5619,
-            UP-5678_R-5678, UP-147_R-622, UP-153_R-692, UP-240_R-834, UP-246_R-905]
-      rf-button-key-preset-switch-1-set-4: [P-46_R-96, P-48_R-115, P-50_R-134, P-52_R-153, P-188_R-643,
+      rf-button-key-preset-switch-1-set-3: &id005 [{first: UP-5501_R-5501, count: 4, stride: [59, 59]},
+            UP-147_R-622, UP-153_R-692, UP-240_R-834, UP-246_R-905]
+      rf-button-key-preset-switch-1-set-4: [{first: P-46_R-96, count: 4, stride: [2, 19]}, P-188_R-643,
             P-220_R-713, P-282_R-855, P-314_R-926]
       rf-button-key-preset-value-sender-channel: CH-0
-      rf-button-key-preset-value-sender-object-1: [O-0_R-11025, O-5_R-11053, O-10_R-11081, O-15_R-11109,
+      rf-button-key-preset-value-sender-object-1: [{first: O-0_R-11025, count: 4, stride: [5, 28]},
             O-20_R-131, O-25_R-170, O-30_R-210, O-35_R-281]
       rf-button-key-raw-button-input-channel: CH-0
-      rf-button-key-raw-button-input-object-1: [O-0_R-11004, O-5_R-11032, O-10_R-11060, O-15_R-11088,
-            O-20_R-148, O-25_R-165, O-30_R-250, O-35_R-276]
+      rf-button-key-raw-button-input-object-1: [{first: O-0_R-11004, count: 4, stride: [5, 28]}, O-20_R-148,
+            O-25_R-165, O-30_R-250, O-35_R-276]
       rf-button-key-raw-state-set-1: *id003
       rf-button-key-raw-state-set-2: *id004
       rf-button-key-raw-state-set-3: *id005
       rf-button-key-scene-sender-channel: CH-0
-      rf-button-key-scene-sender-object-1: [O-2_R-11015, O-7_R-11043, O-12_R-11071, O-17_R-11099, O-22_R-144,
-        O-27_R-192, O-32_R-243, O-37_R-303]
+      rf-button-key-scene-sender-object-1: [{first: O-2_R-11015, count: 4, stride: [5, 28]}, O-22_R-144,
+            O-27_R-192, O-32_R-243, O-37_R-303]
       rf-button-key-scene-set-1: *id003
       rf-button-key-scene-set-2: *id004
       rf-button-key-switch-key-channel: CH-0
-      rf-button-key-switch-key-object-1: [O-0_R-11000, O-5_R-11028, O-10_R-11056, O-15_R-11084, O-20_R-138,
+      rf-button-key-switch-key-object-1: [{first: O-0_R-11000, count: 4, stride: [5, 28]}, O-20_R-138,
             O-25_R-145, O-30_R-246, O-35_R-272]
       rf-button-key-switch-set-1: *id003
       rf-button-key-switch-set-2: *id004
       rf-button-key-switch-set-3: *id005
       scene-sender-2-channel: CH-0
-      scene-sender-2-object-1: [O-2_R-45, O-7_R-49, O-12_R-53, O-17_R-57, O-22_R-68, O-27_R-197, O-32_R-242,
-            O-37_R-308]
+      scene-sender-2-object-1: [{first: O-2_R-45, count: 4, stride: [5, 4]}, O-22_R-68, O-27_R-197,
+            O-32_R-242, O-37_R-308]
       scene-sender-channel: CH-0
-      scene-sender-object-1: [O-0_R-43, O-5_R-47, O-10_R-51, O-15_R-55, O-20_R-151, O-25_R-180, O-30_R-267,
-            O-35_R-291]
+      scene-sender-object-1: [{first: O-0_R-43, count: 4, stride: [5, 4]}, O-20_R-151, O-25_R-180,
+            O-30_R-267, O-35_R-291]
       switch-key-10-channel: CH-0
-      switch-key-10-object-1: [O-2_R-10023, O-7_R-10029, O-12_R-10035, O-17_R-10041, O-22_R-135, O-27_R-193,
+      switch-key-10-object-1: [{first: O-2_R-10023, count: 4, stride: [5, 6]}, O-22_R-135, O-27_R-193,
             O-32_R-238, O-37_R-304]
       switch-key-11-channel: CH-0
-      switch-key-11-object-1: [O-2_R-10024, O-7_R-10030, O-12_R-10036, O-17_R-10042, O-22_R-155, O-27_R-194,
+      switch-key-11-object-1: [{first: O-2_R-10024, count: 4, stride: [5, 6]}, O-22_R-155, O-27_R-194,
             O-32_R-239, O-37_R-305]
       switch-key-12-channel: CH-0
-      switch-key-12-object-1: [O-2_R-10025, O-7_R-10031, O-12_R-10037, O-17_R-10043, O-22_R-156, O-27_R-195,
+      switch-key-12-object-1: [{first: O-2_R-10025, count: 4, stride: [5, 6]}, O-22_R-156, O-27_R-195,
             O-32_R-240, O-37_R-306]
       switch-key-13-channel: CH-0
-      switch-key-13-object-1: [O-3_R-11024, O-8_R-11052, O-13_R-11080, O-18_R-11108, O-23_R-157, O-28_R-199,
+      switch-key-13-object-1: [{first: O-3_R-11024, count: 4, stride: [5, 28]}, O-23_R-157, O-28_R-199,
             O-33_R-244, O-38_R-310]
       switch-key-2-channel: CH-0
-      switch-key-2-object-1: [O-0_R-11002, O-5_R-11030, O-10_R-11058, O-15_R-11086, O-20_R-147, O-25_R-163,
+      switch-key-2-object-1: [{first: O-0_R-11002, count: 4, stride: [5, 28]}, O-20_R-147, O-25_R-163,
             O-30_R-247, O-35_R-274]
       switch-key-3-channel: CH-0
-      switch-key-3-object-1: [O-0_R-11003, O-5_R-11031, O-10_R-11059, O-15_R-11087, O-20_R-127, O-25_R-164,
+      switch-key-3-object-1: [{first: O-0_R-11003, count: 4, stride: [5, 28]}, O-20_R-127, O-25_R-164,
             O-30_R-248, O-35_R-275]
       switch-key-4-channel: CH-0
-      switch-key-4-object-1: [O-1_R-11011, O-6_R-11039, O-11_R-11067, O-16_R-11095, O-21_R-126, O-26_R-183,
+      switch-key-4-object-1: [{first: O-1_R-11011, count: 4, stride: [5, 28]}, O-21_R-126, O-26_R-183,
             O-31_R-262, O-36_R-294]
       switch-key-5-channel: CH-0
-      switch-key-5-object-1: [O-1_R-11012, O-6_R-11040, O-11_R-11068, O-16_R-11096, O-21_R-128, O-26_R-184,
+      switch-key-5-object-1: [{first: O-1_R-11012, count: 4, stride: [5, 28]}, O-21_R-128, O-26_R-184,
             O-31_R-249, O-36_R-295]
       switch-key-6-channel: CH-0
-      switch-key-6-object-1: [O-0_R-10020, O-5_R-10026, O-10_R-10032, O-15_R-10038, O-20_R-143, O-25_R-173,
+      switch-key-6-object-1: [{first: O-0_R-10020, count: 4, stride: [5, 6]}, O-20_R-143, O-25_R-173,
             O-30_R-259, O-35_R-284]
       switch-key-7-channel: CH-0
-      switch-key-7-object-1: [O-0_R-10021, O-5_R-10027, O-10_R-10033, O-15_R-10039, O-20_R-152, O-25_R-174,
+      switch-key-7-object-1: [{first: O-0_R-10021, count: 4, stride: [5, 6]}, O-20_R-152, O-25_R-174,
             O-30_R-260, O-35_R-285]
       switch-key-8-channel: CH-0
-      switch-key-8-object-1: [O-0_R-10022, O-5_R-10028, O-10_R-10034, O-15_R-10040, O-20_R-134, O-25_R-175,
+      switch-key-8-object-1: [{first: O-0_R-10022, count: 4, stride: [5, 6]}, O-20_R-134, O-25_R-175,
             O-30_R-261, O-35_R-286]
       switch-key-9-channel: CH-0
-      switch-key-9-object-1: [O-1_R-11013, O-6_R-11041, O-11_R-11069, O-16_R-11097, O-21_R-136, O-26_R-185,
+      switch-key-9-object-1: [{first: O-1_R-11013, count: 4, stride: [5, 28]}, O-21_R-136, O-26_R-185,
             O-31_R-264, O-36_R-296]
       switch-key-channel: CH-0
-      switch-key-object-1: [O-0_R-11001, O-5_R-11029, O-10_R-11057, O-15_R-11085, O-20_R-139, O-25_R-160,
+      switch-key-object-1: [{first: O-0_R-11001, count: 4, stride: [5, 28]}, O-20_R-139, O-25_R-160,
             O-30_R-245, O-35_R-273]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-glass-indicator
     blocks: [rf-glass-indicator-status-indicator, status-indicator, status-indicator-2, status-indicator-3,
@@ -184,11 +186,12 @@ includes:
       status-indicator-4-object-1: [O-57_R-72, O-58_R-84, O-59_R-88, O-60_R-106, O-61_R-205, O-62_R-219,
             O-63_R-235, O-64_R-322]
       status-indicator-5-channel: CH-2
-      status-indicator-5-object-1: [O-57_R-73, O-58_R-85, O-59_R-97, O-60_R-107, O-61_R-206, O-62_R-220,
-            O-63_R-311, O-64_R-323]
+      status-indicator-5-object-1: [{first: O-57_R-73, count: 3, stride: [1, 12]}, O-60_R-107, O-61_R-206,
+            O-62_R-220, O-63_R-311, O-64_R-323]
       status-indicator-channel: CH-2
       status-indicator-object-1: [O-57_R-71, O-58_R-81, O-59_R-103, O-60_R-111, O-61_R-208, O-62_R-222,
             O-63_R-313, O-64_R-325]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-glass-orientation
     blocks: [status-indicator, status-indicator-2, status-indicator-3, status-indicator-4,
@@ -224,6 +227,7 @@ includes:
       rf-button-relay-staircase-set-2: &id007 [P-410_R-1353, P-409_R-1355, P-591_R-1424, P-592_R-1425]
       rf-button-relay-switch-set-1: *id006
       rf-button-relay-switch-set-2: *id007
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-button-shading
     blocks: [blind-output, blind-output-2, blind-output-3, blind-output-4, blind-output-5, blind-output-6,
@@ -254,6 +258,7 @@ includes:
       rf-button-shading-blind-set-2: &id009 [P-408_R-1351, P-590_R-1414]
       rf-button-shading-shutter-set-1: *id008
       rf-button-shading-shutter-set-2: *id009
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-button-central-four-relays
     blocks: [relay, relay-2]
@@ -275,21 +280,20 @@ includes:
     instance_bindings:
       function-lock-channel:
         - {first: CH-0, count: 22, stride: [0]}
-        - CH-2
-        - CH-2
-        - CH-2
+        - {first: CH-2, count: 3, stride: [0]}
         - {first: CH-0, count: 23, stride: [0]}
         - {first: CH-13, count: 20, stride: [0]}
-      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, O-4_R-11021, O-4_R-11022, O-4_R-11023,
-            O-9_R-11046, O-9_R-11047, O-9_R-11049, O-9_R-11050, O-9_R-11051, O-14_R-10007, O-14_R-11074,
-            O-14_R-11075, O-14_R-11077, O-14_R-11078, O-14_R-11079, O-19_R-11102, O-19_R-11103, O-19_R-11105,
-        O-19_R-11106, O-19_R-11107, O-74_R-6, O-74_R-90, O-74_R-96, O-24_R-154, O-24_R-162, O-24_R-59,
-            O-24_R-140, O-24_R-158, O-24_R-159, O-29_R-186, O-29_R-187, O-29_R-188, O-29_R-189, O-29_R-190,
-            O-34_R-230, O-34_R-231, O-34_R-268, O-34_R-269, O-34_R-270, O-34_R-271, O-39_R-297, O-39_R-298,
-            O-39_R-299, O-39_R-300, O-39_R-301, O-44_R-337, O-104_R-363, O-104_R-364, O-99_R-365, O-99_R-366,
-        O-100_R-367, O-100_R-368, O-87_R-370, O-87_R-377, O-97_R-380, O-97_R-388, O-117_R-411, O-117_R-412,
-            O-124_R-428, O-124_R-429, O-119_R-437, O-119_R-438, O-120_R-441, O-120_R-442, O-107_R-446,
-            O-107_R-447]
+      function-lock-object-1: [O-4_R-10002, O-4_R-11018, O-4_R-11019, {first: O-4_R-11021, count: 3, stride: [
+              0, 1]}, O-9_R-11046, O-9_R-11047, {first: O-9_R-11049, count: 3, stride: [0, 1]}, O-14_R-10007,
+        O-14_R-11074, O-14_R-11075, {first: O-14_R-11077, count: 3, stride: [0, 1]}, O-19_R-11102,
+            O-19_R-11103, {first: O-19_R-11105, count: 3, stride: [0, 1]}, O-74_R-6, O-74_R-90, O-74_R-96,
+            O-24_R-154, O-24_R-162, O-24_R-59, O-24_R-140, O-24_R-158, O-24_R-159, {first: O-29_R-186, count:
+              5, stride: [0, 1]}, O-34_R-230, O-34_R-231, {first: O-34_R-268, count: 4, stride: [0, 1]}, {
+              first: O-39_R-297, count: 5, stride: [0, 1]}, O-44_R-337, O-104_R-363, O-104_R-364, O-99_R-365,
+        O-99_R-366, O-100_R-367, O-100_R-368, O-87_R-370, O-87_R-377, O-97_R-380, O-97_R-388, O-117_R-411,
+            O-117_R-412, O-124_R-428, O-124_R-429, O-119_R-437, O-119_R-438, O-120_R-441, O-120_R-442,
+            O-107_R-446, O-107_R-447]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-2-channel
     blocks: [status-indicator-7]
@@ -298,6 +302,7 @@ includes:
     instance_bindings:
       status-indicator-7-channel: CH-2
       status-indicator-7-object-1: [O-66_R-10, O-66_R-4, O-66_R-82, O-66_R-83, O-66_R-86, O-66_R-87]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-4-channel
     blocks: [status-indicator-8]
@@ -306,6 +311,7 @@ includes:
     instance_bindings:
       status-indicator-8-channel: CH-2
       status-indicator-8-object-1: [O-68_R-13, O-68_R-95, O-68_R-108, O-68_R-109, O-68_R-112, O-68_R-113]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-forced-switching-output-channel
     blocks: [forced-switching]
@@ -313,10 +319,11 @@ includes:
     addressing: name_template
     instance_bindings:
       forced-switching-channel: CH-0
-      forced-switching-object-1: [O-0_R-14, O-0_R-15, O-0_R-16, O-5_R-17, O-5_R-18, O-5_R-19, O-10_R-20,
-            O-10_R-21, O-10_R-22, O-15_R-23, O-15_R-24, O-15_R-25, O-20_R-66, O-20_R-61, O-20_R-146,
-            O-25_R-176, O-25_R-177, O-25_R-178, O-30_R-211, O-30_R-254, O-30_R-256, O-35_R-287, O-35_R-288,
-            O-35_R-289, O-40_R-336]
+      forced-switching-object-1: [{first: O-0_R-14, count: 3, stride: [0, 1]}, {first: O-5_R-17, count: 3,
+              stride: [0, 1]}, {first: O-10_R-20, count: 3, stride: [0, 1]}, {first: O-15_R-23, count: 3,
+              stride: [0, 1]}, O-20_R-66, O-20_R-61, O-20_R-146, {first: O-25_R-176, count: 3, stride: [0, 1]},
+        O-30_R-211, O-30_R-254, O-30_R-256, {first: O-35_R-287, count: 3, stride: [0, 1]}, O-40_R-336]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-3-channel
     blocks: [status-indicator-9]
@@ -325,6 +332,7 @@ includes:
     instance_bindings:
       status-indicator-9-channel: CH-2
       status-indicator-9-object-1: [O-67_R-42, O-67_R-92, O-67_R-99, O-67_R-100, O-67_R-104, O-67_R-105]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-1-channel
     blocks: [status-indicator-10]
@@ -333,6 +341,7 @@ includes:
     instance_bindings:
       status-indicator-10-channel: CH-2
       status-indicator-10-object-1: [O-65_R-9, O-65_R-11, O-65_R-58, O-65_R-67, O-65_R-78, O-65_R-79]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-staircase-channel
     blocks: [staircase-timer]
@@ -341,6 +350,7 @@ includes:
     instance_bindings:
       staircase-timer-channel: CH-13
       staircase-timer-object-1: *id010
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-blind-position-channel
     blocks: [blind-position]
@@ -349,6 +359,7 @@ includes:
     instance_bindings:
       blind-position-channel: CH-13
       blind-position-object-1: [O-90_R-36, O-90_R-37, O-91_R-339, O-110_R-398, O-110_R-399, O-111_R-402]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/rf-devices
     alias: mdt/rf-devices-recall-scene-channel
     blocks: [actuator-scene]
@@ -356,5 +367,6 @@ includes:
     addressing: name_template
     instance_bindings:
       actuator-scene-channel: CH-13
-      actuator-scene-object-1: [O-88_R-355, O-88_R-356, O-88_R-374, O-98_R-381, O-118_R-415, O-108_R-425,
-            O-108_R-426, O-108_R-427]
+      actuator-scene-object-1: [O-88_R-355, O-88_R-356, O-88_R-374, O-98_R-381, O-118_R-415, {first:
+              O-108_R-425, count: 3, stride: [0, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.

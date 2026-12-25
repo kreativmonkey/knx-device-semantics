@@ -61,6 +61,7 @@ includes:
     instance_bindings:
       thermostat-control-channel: CH-0
       thermostat-control-object-1: [O-6_R-21, O-29_R-93]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/display-visualization
     alias: mdt/glass-central-panel-layout-3
     blocks: [thermostat-control-2]
@@ -259,6 +260,7 @@ includes:
         - O-73_R-850
         - {first: O-76_R-616, count: 11, stride: [3, 20]}
         - {first: O-109_R-856, count: 7, stride: [3, 20]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/display-visualization
     alias: mdt/display-visualization-day-night-channel
     blocks: [display-panel]
@@ -274,7 +276,7 @@ includes:
     addressing: name_template
     instance_bindings:
       display-panel-2-channel: CH-0
-      display-panel-2-object-1: [O-57_R-110, O-58_R-111, O-59_R-112, O-60_R-113]
+      display-panel-2-object-1: {first: O-57_R-110, count: 4, stride: [1, 1]}
   - module: mdt/display-visualization
     alias: mdt/display-visualization-display-text-channel
     blocks: [display-panel-3]

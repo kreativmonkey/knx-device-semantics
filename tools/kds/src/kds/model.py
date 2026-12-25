@@ -134,6 +134,7 @@ class ModuleInclude(_SourceModel):
   stride: int | None = None
   parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   instance_bindings: dict[str, SelectorBinding] = Field(default_factory=dict[str, SelectorBinding])
+  irregular_bindings: _Text | None = None
   local_parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   activation_conditions: list[Condition] = Field(
     default_factory=list[Condition],
@@ -382,9 +383,23 @@ class PresetInstance(_SourceModel):
     )
 
 
+class ProfileAdjustment(_SourceModel):
+  profiles: Annotated[list[str], Field(min_length=1)]
+  versions: list[_Version] | None = Field(default=None, min_length=1)
+  prerequisites: list[Condition] = Field(default_factory=list[Condition])
+  omit: _Text | None = None
+
+  @model_validator(mode="after")
+  def check_action(self) -> Self:
+    if bool(self.prerequisites) == (self.omit is not None):
+      raise ValueError("An adjustment needs prerequisites or an omission reason")
+    return self
+
+
 class ProfilesFile(_SourceModel):
   source: HttpUrl | None = None
   presets: dict[str, PresetDefinition] = Field(default_factory=dict[str, PresetDefinition])
+  adjustments: list[ProfileAdjustment] = Field(default_factory=list[ProfileAdjustment])
   entries: list[Profile | PresetInstance] = Field(alias="profiles")
 
   @cached_property

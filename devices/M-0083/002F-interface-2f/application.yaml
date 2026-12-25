@@ -13,6 +13,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-22_R-1, O-23_R-2]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/switch-key
     blocks: [switch-key]
@@ -20,10 +21,11 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-33, O-0_R-10020, O-0_R-10021, O-0_R-10022, O-0_R-11000, O-0_R-11001, O-0_R-11002,
-            O-0_R-11003, O-2_R-10023, O-2_R-10024, O-2_R-10025, O-5_R-35, O-5_R-10026, O-5_R-10027,
-            O-5_R-10028, O-5_R-11028, O-5_R-11029, O-5_R-11030, O-5_R-11031, O-7_R-10029, O-7_R-10030,
-            O-7_R-10031, O-0_R-13]
+      object-1: [O-0_R-33, {first: O-0_R-10020, count: 3, stride: [0, 1]}, {first: O-0_R-11000, count: 4,
+              stride: [0, 1]}, {first: O-2_R-10023, count: 3, stride: [0, 1]}, O-5_R-35, {first: O-5_R-10026,
+            count: 3, stride: [0, 1]}, {first: O-5_R-11028, count: 4, stride: [0, 1]}, {first: O-7_R-10029,
+              count: 3, stride: [0, 1]}, O-0_R-13]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/raw-button-input
     blocks: [raw-button-input]
@@ -32,6 +34,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-0_R-11004, O-0_R-11005, O-0_R-11014, O-5_R-11032, O-5_R-11033, O-5_R-11042]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/blind-key
     blocks: [blind-key]
@@ -41,6 +44,7 @@ includes:
       channel: CH-0
       object-1: [O-0_R-11006, O-5_R-11034, O-0_R-10000]
       object-2: [O-1_R-11007, O-6_R-11035, O-1_R-10001]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/dim-key-2
     blocks: [dim-key-2]
@@ -50,6 +54,7 @@ includes:
       channel: CH-0
       object-1: [O-0_R-11009, O-5_R-11037, O-0_R-10004]
       object-2: [O-1_R-11008, O-6_R-11036, O-1_R-10003]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/switch-key-3
     blocks: [switch-key-3]
@@ -57,8 +62,9 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-1_R-32, O-1_R-11011, O-1_R-11012, O-1_R-11013, O-2_R-11010, O-3_R-11024, O-6_R-34,
-            O-6_R-11039, O-6_R-11040, O-6_R-11041, O-7_R-11038, O-8_R-11052]
+      object-1: [O-1_R-32, {first: O-1_R-11011, count: 3, stride: [0, 1]}, O-2_R-11010, O-3_R-11024,
+            O-6_R-34, {first: O-6_R-11039, count: 3, stride: [0, 1]}, O-7_R-11038, O-8_R-11052]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/forced-switch-sender
     blocks: [forced-switch-sender]
@@ -66,7 +72,7 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-7, O-0_R-8, O-0_R-9, O-5_R-10, O-5_R-11, O-5_R-12]
+      object-1: [{first: O-0_R-7, count: 3, stride: [0, 1]}, {first: O-5_R-10, count: 3, stride: [0, 1]}]
   - module: mdt/binary-input
     alias: mdt/pulse-counter
     blocks: [pulse-counter]
@@ -75,6 +81,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-0_R-11017, O-5_R-11045]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
@@ -82,7 +89,8 @@ includes:
     addressing: name_template
     instance_bindings:
       channel: CH-0
-      object-1: [O-0_R-11025, O-0_R-11026, O-0_R-11027, O-5_R-11053, O-5_R-11054, O-5_R-11055]
+      object-1: [{first: O-0_R-11025, count: 3, stride: [0, 1]}, {first: O-5_R-11053, count: 3, stride: [0,
+                  1]}]
   - module: mdt/binary-input
     alias: mdt/scene-sender
     blocks: [scene-sender]
@@ -91,6 +99,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-2_R-11015, O-7_R-11043]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/pulse-counter-2
     blocks: [pulse-counter-2]
@@ -99,6 +108,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-3_R-11016, O-8_R-11044]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -110,6 +120,7 @@ includes:
         - O-4_R-10002
         - {first: O-4_R-11018, count: 6, stride: [0, 1]}
         - {first: O-9_R-11046, count: 6, stride: [0, 1]}
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
 family: binary-input
 derived_activation: true
 coverage:

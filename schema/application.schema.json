@@ -232,6 +232,17 @@
           "title": "Instance Bindings",
           "type": "object"
         },
+        "irregular_bindings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "local_parameter_bindings": {
           "additionalProperties": {
             "type": "string"
@@ -488,6 +499,10 @@
     },
     "_Sha256": {
       "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "_Text": {
+      "pattern": "\\S",
       "type": "string"
     },
     "_Variant": {

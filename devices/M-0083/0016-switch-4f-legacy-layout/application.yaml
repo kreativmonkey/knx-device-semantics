@@ -22,25 +22,28 @@ includes:
     instances: 1..13
     addressing: name_template
     instance_bindings:
-      object-1: [O-1_R-10009, O-2_R-19, O-13_R-47, O-14_R-50, O-13_R-79, O-25_R-112, O-26_R-115,
-            O-37_R-175, O-38_R-178, O-37_R-203, O-14_R-327, O-26_R-328, O-38_R-329]
+      object-1: [O-1_R-10009, O-2_R-19, O-13_R-47, O-14_R-50, O-13_R-79, O-25_R-112, O-26_R-115, O-37_R-175,
+            O-38_R-178, O-37_R-203, {first: O-14_R-327, count: 3, stride: [12, 1]}]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/function-lock-2
     blocks: [function-lock-2]
     instances: 1..20
     addressing: name_template
     instance_bindings:
-      object-1: [O-4_R-10002, O-4_R-10010, O-49_R-212, O-4_R-22, O-16_R-25, O-16_R-48, O-16_R-55,
-            O-16_R-58, O-16_R-80, O-16_R-88, O-28_R-90, O-28_R-113, O-28_R-120, O-28_R-122,
-            O-28_R-151, O-40_R-153, O-40_R-176, O-40_R-183, O-40_R-185, O-40_R-204]
+      object-1: [O-4_R-10002, O-4_R-10010, O-49_R-212, O-4_R-22, O-16_R-25, O-16_R-48, O-16_R-55, O-16_R-58,
+            O-16_R-80, O-16_R-88, O-28_R-90, O-28_R-113, O-28_R-120, O-28_R-122, O-28_R-151, O-40_R-153,
+            O-40_R-176, O-40_R-183, O-40_R-185, O-40_R-204]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene-2
     blocks: [actuator-scene-2]
     instances: 1..12
     addressing: name_template
     instance_bindings:
-      object-1: [O-6_R-10004, O-18_R-34, O-18_R-67, O-30_R-99, O-30_R-131, O-42_R-162, O-42_R-190,
-            O-6_R-1267, O-18_R-1268, O-30_R-1269, O-42_R-1270, O-18_R-1287]
+      object-1: [O-6_R-10004, O-18_R-34, O-18_R-67, O-30_R-99, O-30_R-131, O-42_R-162, O-42_R-190, {first:
+              O-6_R-1267, count: 4, stride: [12, 1]}, O-18_R-1287]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/switch-actuator
     alias: mdt/relay-2
     blocks: [relay-2]

@@ -29,14 +29,15 @@ includes:
         - {first: MD-1_M-1_MI-1_CH-1, count: 7, stride: [0, 2, 0, 0], skip: [1, 2]}
       object-1:
         - O-23_R-29
-        - {slots: [MD-1_M-3_MI-1, MD-1_M-5_MI-1, MD-1_M-1_MI-1, MD-1_M-7_MI-1, MD-1_M-9_MI-1, MD-1_M-11_MI-1,
-            MD-1_M-13_MI-1], refs: [O-2-23_R-1]}
+        - {slots: [MD-1_M-3_MI-1, MD-1_M-5_MI-1, MD-1_M-1_MI-1, {first: MD-1_M-7_MI-1, count: 4, stride: [0,
+                      2, 0]}], refs: [O-2-23_R-1]}
       object-2:
         - O-24_R-30
-        - {slots: [MD-1_M-3_MI-1, MD-1_M-5_MI-1, MD-1_M-1_MI-1, MD-1_M-7_MI-1, MD-1_M-9_MI-1, MD-1_M-11_MI-1,
-            MD-1_M-13_MI-1], refs: [O-2-24_R-2]}
+        - {slots: [MD-1_M-3_MI-1, MD-1_M-5_MI-1, MD-1_M-1_MI-1, {first: MD-1_M-7_MI-1, count: 4, stride: [0,
+                      2, 0]}], refs: [O-2-24_R-2]}
     verification: documentation
     source: https://www.mdt.de/download/MDT_TM_JAL_02_Shutter_Actuator_Travel_Time_Measurement.pdf#page=17
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -44,6 +45,7 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-6_R-1, O-13_R-23]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/blind-position-4
     blocks: [blind-position-4]
@@ -87,6 +89,7 @@ includes:
             MD-2_M-10_MI-1_O-2-30_R-7, MD-1_M-11_MI-1_O-2-30_R-5, MD-1_M-11_MI-1_O-2-31_R-6,
             MD-2_M-12_MI-1_O-2-30_R-7, MD-1_M-13_MI-1_O-2-30_R-5, MD-1_M-13_MI-1_O-2-31_R-6,
             MD-2_M-14_MI-1_O-2-30_R-7]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/blind-position-5
     blocks: [blind-position-5]
@@ -107,6 +110,7 @@ includes:
             MD-2_M-2_MI-1_O-2-32_R-9, MD-1_M-7_MI-1_O-2-32_R-8, MD-2_M-8_MI-1_O-2-32_R-9,
             MD-1_M-9_MI-1_O-2-32_R-8, MD-2_M-10_MI-1_O-2-32_R-9, MD-1_M-11_MI-1_O-2-32_R-8,
             MD-2_M-12_MI-1_O-2-32_R-9, MD-1_M-13_MI-1_O-2-32_R-8, MD-2_M-14_MI-1_O-2-32_R-9]
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/blind-position-6
     blocks: [blind-position-6]
@@ -115,21 +119,16 @@ includes:
     instance_bindings:
       channel:
         - CH-3
-        - CH-5
-        - CH-6
-        - CH-7
-        - CH-8
-        - CH-9
-        - CH-10
-        - CH-11
+        - {first: CH-5, count: 7, stride: [1]}
         - MD-1_M-3_MI-1_CH-1
         - MD-1_M-5_MI-1_CH-1
         - {first: MD-1_M-1_MI-1_CH-1, count: 7, stride: [0, 2, 0, 0], skip: [1, 2]}
       object-1:
         - O-33_R-37
         - {first: O-62_R-121, count: 7, stride: [29, 78]}
-        - {slots: [MD-1_M-3_MI-1, MD-1_M-5_MI-1, MD-1_M-1_MI-1, MD-1_M-7_MI-1, MD-1_M-9_MI-1, MD-1_M-11_MI-1,
-            MD-1_M-13_MI-1], refs: [O-2-33_R-9]}
+        - {slots: [MD-1_M-3_MI-1, MD-1_M-5_MI-1, MD-1_M-1_MI-1, {first: MD-1_M-7_MI-1, count: 4, stride: [0,
+                      2, 0]}], refs: [O-2-33_R-9]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/function-lock-2
     blocks: [function-lock-2]
@@ -139,9 +138,7 @@ includes:
       channel:
         - CH-3
         - {first: CH-3, count: 3, stride: [1], repeat: 8}
-        - CH-5
-        - CH-5
-        - CH-5
+        - {first: CH-5, count: 3, stride: [0]}
         - {first: CH-6, count: 3, stride: [1], repeat: 11}
         - {first: CH-9, count: 10, stride: [0]}
         - {first: CH-10, count: 11, stride: [0]}
@@ -291,6 +288,7 @@ includes:
         - MD-1_M-13_MI-1_O-2-49_R-39
         - {slots: [MD-2_M-14_MI-1], refs: [O-2-45_R-18, O-2-40_R-23, O-2-40_R-24, O-2-41_R-25, O-2-41_R-26,
                 O-2-39_R-27, O-2-39_R-28, O-2-49_R-37]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/blind-6
     blocks: [blind-6]
@@ -318,6 +316,7 @@ includes:
         - {slots: [MD-1_M-3_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1, MD-2_M-6_MI-1, MD-1_M-1_MI-1, MD-2_M-2_MI-1,
                 MD-1_M-7_MI-1, MD-2_M-8_MI-1, MD-1_M-9_MI-1, MD-2_M-10_MI-1, MD-1_M-11_MI-1, MD-2_M-12_MI-1,
                 MD-1_M-13_MI-1, MD-2_M-14_MI-1], refs: [O-2-42_R-19]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/blind-7
     blocks: [blind-7]
@@ -345,6 +344,7 @@ includes:
         - {slots: [MD-1_M-3_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1, MD-2_M-6_MI-1, MD-1_M-1_MI-1, MD-2_M-2_MI-1,
                 MD-1_M-7_MI-1, MD-2_M-8_MI-1, MD-1_M-9_MI-1, MD-2_M-10_MI-1, MD-1_M-11_MI-1, MD-2_M-12_MI-1,
                 MD-1_M-13_MI-1, MD-2_M-14_MI-1], refs: [O-2-43_R-20]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/actuator-scene-2
     blocks: [actuator-scene-2]
@@ -396,6 +396,7 @@ includes:
         - {slots: [MD-1_M-3_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1, MD-2_M-6_MI-1, MD-1_M-1_MI-1, MD-2_M-2_MI-1,
                 MD-1_M-7_MI-1, MD-2_M-8_MI-1, MD-1_M-9_MI-1, MD-2_M-10_MI-1, MD-1_M-11_MI-1, MD-2_M-12_MI-1,
                 MD-1_M-13_MI-1, MD-2_M-14_MI-1], refs: [O-2-26_R-29, O-2-26_R-30]}
+    irregular_bindings: ETS slot paths change irregularly between instances.
   - module: mdt/blind-actuator
     alias: mdt/blind-2
     blocks: [blind-2]
@@ -410,3 +411,4 @@ includes:
     addressing: name_template
     instance_bindings:
       object-1: [O-3_R-676, O-4_R-677]
+    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
