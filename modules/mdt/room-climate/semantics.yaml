@@ -1,662 +1,745 @@
 verification: inferred
 blocks:
   - id: valve-position
-    block: XFB-ThermostatControl
+    function: climate.valve
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-11
+        point: position
   - id: valve-switch
-    block: XFB-ThermostatControl
+    function: climate.valve-switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-17
+        point: switch
   - id: valve-position-2
-    block: XFB-ThermostatControl
-    function_types: [FT-9]
+    function: climate.valve
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-11
+        point: position
   - id: valve-switch-2
-    block: XFB-ThermostatControl
-    function_types: [FT-8]
+    function: climate.valve-switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-17
+        point: switch
   - id: comfort-setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
       - com_object: $object-2
-        role: DR-10
+        point: setpoint
         name: Effective setpoint
   - id: room-temperature
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-9
+        point: temperature
   - id: room-temperature-2
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-9
+        point: temperature
   - id: comfort-mode-input
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThermostatModeTrigger
+        point: mode-trigger
         name: Comfort mode input
   - id: night-mode-input
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThermostatModeTrigger
+        point: mode-trigger
         name: Night mode input
   - id: frost-heat-protection-mode-input
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThermostatModeTrigger
+        point: mode-trigger
         name: Frost/heat protection mode input
   - id: frost-protection-mode-input
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThermostatModeTrigger
+        point: mode-trigger
         name: Frost protection mode input
   - id: heat-protection-mode-input
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThermostatModeTrigger
+        point: mode-trigger
         name: Heat protection mode input
   - id: function-lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-FunctionLock
+        point: lock
   - id: threshold-underrun
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThresholdUnderrun
+        point: low
   - id: threshold-exceeded
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ThresholdExceeded
+        point: high
   - id: carbon-dioxide
-    block: XFB-AirQualitySensor
+    function: climate.air-quality
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-CarbonDioxide
+        point: co2
   - id: day-night-state
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-DayNightState
+        point: state
   - id: equipment-fault
-    block: XFB-DeviceDiagnostics
+    function: diagnostics.fault
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-EquipmentFault
+        point: fault
   - id: active-fan-stage
-    block: XFB-HvacUnit
+    function: ventilation.fan
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-ActiveFanStage
+        point: stage-status
   - id: switch
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-1
+        point: switch
   - id: switch-2
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-3
+        point: dim-relative
   - id: preset-value
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-PresetValue
+        point: value
   - id: relative-humidity
-    block: XFB-IndoorClimateSensor
+    function: climate.humidity
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-RelativeHumidity
+        point: relative
   - id: absolute-humidity
-    block: XFB-IndoorClimateSensor
+    function: climate.humidity
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-AbsoluteHumidity
+        point: absolute
   - id: setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
   - id: operating-mode
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-12
+        point: mode
   - id: window-contact
-    block: XFB-ThermostatControl
+    function: climate.window
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-13
+        point: state
   - id: comfort-setpoint-2
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: comfort-setpoint-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: comfort-setpoint-4
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
   - id: standby-setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Standby setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: standby-setpoint-2
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Standby setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: night-setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Night setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: night-setpoint-2
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Night setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: frost-setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Frost setpoint
   - id: setpoint-2
-    block: XFB-RoomSetpointControl
+    function: climate.room-setpoint
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
   - id: operating-mode-2
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-12
+        point: mode
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: operating-mode-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-12
+        point: mode
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [0, 2, 3, 4, 5]}
   - id: fan-stage-command
-    block: XFB-HvacUnit
+    function: ventilation.fan
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-FanStageCommand
+        point: stage
   - id: blind-travel
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
   - id: scene-trigger
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-SceneTrigger
+        point: recall
   - id: switch-status
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-2
+        point: status
   - id: heating-cooling-selection
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [0]}
   - id: heating-cooling-selection-2
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: heating-cooling-selection-3
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [4]}
   - id: heating-cooling-selection-4
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [0, 1, 2, 3, 5]}
   - id: heating-cooling-selection-5
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
   - id: day-night-state-2
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: control
     datapoints:
       - com_object: $object
-        role: XDR-DayNightState
+        point: state
   - id: zone-cooling-continuous
-    block: XFB-ThermostatControl
+    function: climate.valve
+    side: control
     channel: $zone-cooling-continuous-channel
     datapoints:
       - com_object: $zone-cooling-continuous-object
-        role: DR-11
+        point: position
   - id: zone-heating-continuous
-    block: XFB-ThermostatControl
-    function_types: [FT-9]
+    function: climate.valve
+    side: control
     channel: $zone-heating-continuous-channel
     datapoints:
       - com_object: $zone-heating-continuous-object
-        role: DR-11
+        point: position
   - id: zone-heating-pwm
-    block: XFB-ThermostatControl
-    function_types: [FT-8]
+    function: climate.valve-switch
+    side: control
     channel: $zone-heating-pwm-channel
     datapoints:
       - com_object: $zone-heating-pwm-object
-        role: DR-17
+        point: switch
   - id: zone-heating-setpoints
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $zone-heating-setpoints-channel
     datapoints:
       - com_object: $zone-heating-setpoints-object
-        role: DR-10
+        point: setpoint
   - id: zone-room-temperature-input
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: $zone-room-temperature-input-channel
     datapoints:
       - com_object: $zone-room-temperature-input-object
-        role: DR-9
+        point: temperature
   - id: zone-select-operating-mode
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $zone-select-operating-mode-channel
     datapoints:
       - com_object: $zone-select-operating-mode-object
-        role: DR-12
+        point: mode
   - id: condensation-alarm
-    block: XFB-ClimateProtection
+    function: safety.condensation
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-CondensationAlarm
+        point: alarm
   - id: heating-cooling-selection-6
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [0]}
   - id: heating-cooling-selection-7
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
     # The controller or key mode determines the meaning of this visible ref.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: heating-cooling-selection-8
-    block: XFB-HvacUnit
+    function: climate.changeover
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
   - id: carbon-dioxide-2
-    block: XFB-AirQualitySensor
+    function: climate.air-quality
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-CarbonDioxide
+        point: co2
   - id: volatile-organic-compounds
-    block: XFB-AirQualitySensor
+    function: climate.air-quality
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-VolatileOrganicCompounds
+        point: voc
   - id: indoor-air-quality-index
-    block: XFB-AirQualitySensor
+    function: climate.air-quality
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-IndoorAirQualityIndex
+        point: index
   - id: room-temperature-3
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-9
+        point: temperature
   - id: relative-humidity-2
-    block: XFB-IndoorClimateSensor
+    function: climate.humidity
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-RelativeHumidity
+        point: relative
   - id: room-temperature-4
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-9
+        point: temperature
   - id: valve-position-3
-    block: XFB-ThermostatControl
+    function: climate.valve
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-11
+        point: position
   - id: valve-switch-3
-    block: XFB-ThermostatControl
+    function: climate.valve-switch
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-17
+        point: switch
   - id: valve-position-4
-    block: XFB-ThermostatControl
-    function_types: [FT-9]
+    function: climate.valve
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-11
+        point: position
   - id: valve-switch-4
-    block: XFB-ThermostatControl
-    function_types: [FT-8]
+    function: climate.valve-switch
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-17
+        point: switch
   - id: setpoint-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
   - id: operating-mode-4
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-12
+        point: mode
   - id: window-contact-2
-    block: XFB-ThermostatControl
+    function: climate.window
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-13
+        point: state
   - id: comfort-setpoint-5
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: comfort-setpoint-6
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: comfort-setpoint-7
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Comfort setpoint
   - id: standby-setpoint-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Standby setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: standby-setpoint-4
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Standby setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: night-setpoint-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Night setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: night-setpoint-4
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Night setpoint
     # The visible ref serves this setpoint only in the selected controller and setpoint mode.
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: frost-setpoint-2
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
         name: Frost setpoint
   - id: equipment-fault-2
-    block: XFB-DeviceDiagnostics
+    function: diagnostics.fault
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-EquipmentFault
+        point: fault
   - id: function-lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-FunctionLock
+        point: lock
   - id: condensation-alarm-2
-    block: XFB-ClimateProtection
+    function: safety.condensation
+    side: control
     datapoints:
       - com_object: $object
-        role: XDR-CondensationAlarm
+        point: alarm
   - id: threshold-underrun-2
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-ThresholdUnderrun
+        point: low
   - id: threshold-exceeded-2
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-ThresholdExceeded
+        point: high
   - id: switch-status-2
-    block: XFB-StatusIndicator
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-2
+        point: status
   - id: power-command
-    block: XFB-HvacUnit
+    function: climate.hvac-unit
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: power
         name: Power command
       - com_object: $object-2
-        role: DR-2
+        point: power-status
         name: Power feedback
       - com_object: $object-3
-        role: DR-10
+        point: setpoint
         name: Temperature setpoint command
   - id: hvac-control-mode-status
-    block: XFB-HvacUnit
+    function: climate.hvac-mode
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-HvacControlModeStatus
+        point: status
   - id: room-temperature-5
-    block: XFB-HvacUnit
+    function: climate.room-temperature
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-9
+        point: temperature
   - id: window-closed-input
-    block: XFB-HvacUnit
+    function: climate.window
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-WindowClosedInput
+        point: closed
   - id: setpoint-4
-    block: XFB-HvacUnit
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-10
+        point: setpoint
   - id: hvac-control-mode-command
-    block: XFB-HvacUnit
+    function: climate.hvac-mode
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-HvacControlModeCommand
+        point: mode
       - com_object: $object-2
-        role: XDR-HvacControlModeStatus
+        point: status
   - id: fan-speed-command
-    block: XFB-HvacUnit
+    function: ventilation.fan
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-FanSpeedCommand
+        point: speed
       - com_object: $object-2
-        role: XDR-ActiveFanSpeed
+        point: speed-status
   - id: fan-stage-command-2
-    block: XFB-HvacUnit
+    function: ventilation.fan
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-FanStageCommand
+        point: stage
       - com_object: $object-2
-        role: XDR-ActiveFanStage
+        point: stage-status

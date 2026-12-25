@@ -1,16 +1,18 @@
 verification: inferred
 blocks:
   - id: comfort-setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: CH-2
     datapoints:
       - com_object: O-151_R-91
-        role: DR-10
+        point: setpoint
         name: Comfort temperature setpoint
   - id: effective-setpoint
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: CH-2
     datapoints:
       - com_object: O-171_R-98
-        role: DR-10
+        point: setpoint
         name: Effective temperature setpoint

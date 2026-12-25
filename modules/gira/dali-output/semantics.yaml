@@ -3,24 +3,24 @@ source: https://partner.gira.de/data3/21113390.pdf
 blocks:
   # Groups and central control share the same addressing family.
   - id: group-dimming
-    block: FB-Dimming.20Actuator.20Basic
+    function: light.dim
+    side: actuator
     channel: CH-1
-    function_types: [FT-6]
     when:
       all:
         - param: P-11_R-13
           in: [0]
     datapoints:
       - com_object: O-5-0_R-1
-        role: DR-1
+        point: switch
       - com_object: O-5-3_R-2
-        role: DR-3
+        point: dim-relative
       - com_object: O-5-4_R-3
-        role: DR-14
+        point: level
   - id: group-switch-status
-    block: FB-Dimming.20Actuator.20Basic
+    function: light.dim
+    side: actuator
     channel: CH-1
-    function_types: [FT-6]
     when:
       all:
         - param: P-11_R-13
@@ -31,11 +31,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-1_R-4
-        role: DR-2
+        point: status
   - id: group-brightness-status
-    block: FB-Dimming.20Actuator.20Basic
+    function: light.dim
+    side: actuator
     channel: CH-1
-    function_types: [FT-6]
     when:
       all:
         - param: P-11_R-13
@@ -46,11 +46,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-5_R-6
-        role: DR-4
+        point: level-status
   - id: device-dimming
-    block: FB-Dimming.20Actuator.20Basic
+    function: light.dim
+    side: actuator
     channel: CH-1
-    function_types: [FT-6]
     when:
       all:
         - param: P-11_R-13
@@ -59,15 +59,15 @@ blocks:
           not_in: [5]
     datapoints:
       - com_object: O-5-0_R-1
-        role: DR-1
+        point: switch
       - com_object: O-5-3_R-2
-        role: DR-3
+        point: dim-relative
       - com_object: O-5-4_R-3
-        role: DR-14
+        point: level
   - id: device-switch-status
-    block: FB-Dimming.20Actuator.20Basic
+    function: light.dim
+    side: actuator
     channel: CH-1
-    function_types: [FT-6]
     when:
       all:
         - param: P-11_R-13
@@ -80,11 +80,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-1_R-4
-        role: DR-2
+        point: status
   - id: device-brightness-status
-    block: FB-Dimming.20Actuator.20Basic
+    function: light.dim
+    side: actuator
     channel: CH-1
-    function_types: [FT-6]
     when:
       all:
         - param: P-11_R-13
@@ -97,12 +97,12 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-5_R-6
-        role: DR-4
+        point: level-status
   # An individual DT7 output switches and can report its switching state.
   - id: dt7-switch
-    block: FB-Light.20Switching.20Actuator.20Basic
+    function: light.switch
+    side: actuator
     channel: CH-1
-    function_types: [FT-1]
     when:
       all:
         - param: P-11_R-13
@@ -111,11 +111,11 @@ blocks:
           in: [5]
     datapoints:
       - com_object: O-5-0_R-1
-        role: DR-1
+        point: switch
   - id: dt7-switch-status
-    block: FB-Light.20Switching.20Actuator.20Basic
+    function: light.switch
+    side: actuator
     channel: CH-1
-    function_types: [FT-1]
     when:
       all:
         - param: P-11_R-13
@@ -128,9 +128,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-1_R-4
-        role: DR-2
+        point: status
   - id: group-rgb-command
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -144,9 +145,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-12_R-62
-        role: XDR-LightColourCommand
+        point: colour
   - id: group-rgb-feedback
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -164,9 +166,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-13_R-63
-        role: XDR-LightColourStatus
+        point: colour-status
   - id: device-rgb-command
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -180,9 +183,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-12_R-62
-        role: XDR-LightColourCommand
+        point: colour
   - id: device-rgb-feedback
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -200,9 +204,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-5-13_R-63
-        role: XDR-LightColourStatus
+        point: colour-status
   - id: group-rgbw-command
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -216,9 +221,10 @@ blocks:
           in: [3]
     datapoints:
       - com_object: O-5-12_R-64
-        role: XDR-LightColourCommand
+        point: colour
   - id: group-rgbw-feedback
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -236,9 +242,10 @@ blocks:
           in: [3]
     datapoints:
       - com_object: O-5-13_R-65
-        role: XDR-LightColourStatus
+        point: colour-status
   - id: device-rgbw-command
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -252,9 +259,10 @@ blocks:
           in: [3]
     datapoints:
       - com_object: O-5-12_R-64
-        role: XDR-LightColourCommand
+        point: colour
   - id: device-rgbw-feedback
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -272,4 +280,4 @@ blocks:
           in: [3]
     datapoints:
       - com_object: O-5-13_R-65
-        role: XDR-LightColourStatus
+        point: colour-status

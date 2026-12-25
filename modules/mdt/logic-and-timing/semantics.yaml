@@ -1,577 +1,521 @@
 verification: inferred
 blocks:
   - id: device-diagnostics
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.operation
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DeviceHeartbeat
+        point: heartbeat
   - id: time-input
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-TimeInput
+        point: set-time
   - id: date-input
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DateInput
+        point: set-date
   - id: date-time-input
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DateTimeInput
+        point: set-date-time
   - id: solar-event-pulse
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.solar-event
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SolarEventPulse
+        point: pulse
   - id: day-night-state
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.day-night
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DayNightState
+        point: state
   - id: daylight-saving-state
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DaylightSavingState
+        point: summer-time
   - id: switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types:
-      - FT-1
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
   - id: scene-sender
-    block: XFB-SceneSender
-    function_types:
-      - FT-0
+    function: system.scene
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: auto
-    function_types:
-      - FT-0
     datapoints:
       - com_object: $object-1
-        role: XDR-PresetValue
+        point: value
   - id: boolean-logic
-    block: XFB-BooleanLogic
+    function: system.logic
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-LogicOperand
+        point: operand
   - id: boolean-logic-2
-    block: XFB-BooleanLogic
+    function: system.logic
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-LogicResult
+        point: result
   - id: function-lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-FunctionLock
+        point: lock
   # Mode selectors distinguish the monitored source or armed area of shared ETS references.
   - id: system-protection-mode
-    block: XFB-SystemProtection
-    function_types:
-      - FT-0
+    function: safety.protection
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-ProtectionCommand
+        point: enable
     when:
       all:
         - {param: $mode-1, in: [0]}
   - id: system-protection-mode-2
-    block: XFB-SystemProtection
-    function_types:
-      - FT-0
+    function: safety.protection
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-ProtectionCommand
+        point: enable
     when:
       all:
         - {param: $mode-1, in: [1]}
   - id: system-protection
-    block: XFB-SystemProtection
-    function_types:
-      - FT-0
+    function: safety.protection
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-ProtectionAcknowledge
+        point: acknowledge
   - id: system-protection-2
-    block: XFB-SystemProtection
-    function_types:
-      - FT-0
+    function: diagnostics.operation
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-OperationState
+        point: state
   - id: system-protection-3
-    block: XFB-SystemProtection
-    function_types:
-      - FT-0
+    function: safety.protection
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-ProgrammingAttemptAlarm
+        point: alarm
   - id: device-diagnostics-2
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.runtime
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-OperatingDurationSinceRestart
+        point: since-restart
   - id: device-diagnostics-3
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.runtime
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-OperatingDuration
+        point: total
   - id: device-diagnostics-4
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.runtime
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-OperatingDurationReset
+        point: reset
   - id: device-diagnostics-5
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.log
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DiagnosticText
+        point: message
   - id: bus-device-monitor
-    block: XFB-BusDeviceMonitor
-    function_types:
-      - FT-0
+    function: diagnostics.operation
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-OperationState
+        point: state
   - id: bus-device-monitor-2
-    block: XFB-BusDeviceMonitor
-    function_types:
-      - FT-0
+    function: diagnostics.supervision
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisionFault
+        point: fault
   - id: bus-device-monitor-3
-    block: XFB-BusDeviceMonitor
-    function_types:
-      - FT-0
+    function: diagnostics.supervision
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisionPolledValue
+        point: polled
   - id: bus-device-monitor-4
-    block: XFB-BusDeviceMonitor
-    function_types:
-      - FT-0
+    function: diagnostics.supervision
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisionIncomingValue
+        point: incoming
   - id: bus-device-monitor-5
-    block: XFB-BusDeviceMonitor
+    function: diagnostics.operation
+    side: actuator
     channel: auto
-    function_types:
-      - FT-0
     datapoints:
       - com_object: $object-1
-        role: XDR-OperationState
+        point: state
   - id: bus-device-monitor-6
-    block: XFB-BusDeviceMonitor
+    function: diagnostics.supervision
+    side: actuator
     channel: auto
-    function_types:
-      - FT-0
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisionFault
+        point: fault
   - id: function-lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-FunctionLock
+        point: lock
     channel: $channel
   - id: switch-key-2
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
   - id: dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
       - com_object: $object-3
-        role: DR-15
+        point: position-status
   - id: scene-sender-2
-    block: XFB-SceneSender
-    function_types:
-      - FT-0
+    function: system.scene
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: thermostat-control
-    block: XFB-ThermostatControl
-    function_types:
-      - FT-8
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-12
+        point: mode
   - id: thermostat-control-2
-    block: XFB-ThermostatControl
-    function_types:
-      - FT-8
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-10
+        point: setpoint
   - id: preset-value-sender-2
-    block: XFB-PresetValueSender
-    function_types:
-      - FT-0
+    function: input.preset
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-PresetValue
+        point: value
   - id: time-input-2
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-TimeInput
+        point: set-time
   - id: date-input-2
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-DateInput
+        point: set-date
   - id: time-output
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-TimeOutput
+        point: time
   - id: date-output
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-DateOutput
+        point: date
   - id: device-diagnostics-6
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.fault
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-CommunicationError
+        point: communication
   - id: switch-key-3
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-2
+        point: status
   - id: blind-key-2
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-15
+        point: position-status
       - com_object: $object-3
-        role: DR-16
+        point: slat-status
   - id: blind-key-3
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-15
+        point: position-status
   - id: dim-key-2
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-14
+        point: level
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: thermostat-control-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: auto
-    function_types:
-      - FT-8
     datapoints:
       - com_object: $object-1
-        role: DR-12
+        point: mode
       - com_object: $object-2
-        role: DR-12
+        point: mode
   - id: time-output-2
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-TimeOutput
+        point: time
   - id: date-output-2
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DateOutput
+        point: date
   - id: date-time-output
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DateTimeOutput
+        point: date-time
   - id: time-output-3
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-TimeOutput
+        point: time
       - com_object: $object-2
-        role: XDR-TimeInput
+        point: set-time
   - id: date-output-3
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DateOutput
+        point: date
       - com_object: $object-2
-        role: XDR-DateInput
+        point: set-date
   - id: date-time-output-2
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.clock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DateTimeOutput
+        point: date-time
       - com_object: $object-2
-        role: XDR-DateTimeInput
+        point: set-date-time
   - id: solar-event-time
-    block: XFB-BusClock
-    function_types:
-      - FT-0
+    function: time.solar-event
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SolarEventTime
+        point: time
   - id: device-diagnostics-7
-    block: XFB-DeviceDiagnostics
-    function_types:
-      - FT-0
+    function: diagnostics.supervision
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisedBatteryLow
+        point: battery-low
   - id: bus-device-monitor-mode
-    block: XFB-BusDeviceMonitor
-    function_types:
-      - FT-0
+    function: diagnostics.supervision
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisionPolledValue
+        point: polled
     when:
       all:
         - {param: $mode-1, in: [2]}
   - id: bus-device-monitor-mode-2
-    block: XFB-BusDeviceMonitor
-    function_types:
-      - FT-0
+    function: diagnostics.supervision
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SupervisionIncomingValue
+        point: incoming
     when:
       all:
         - {param: $mode-1, in: [4]}
   - id: switch-key-4
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-2
+        point: status
   - id: boolean-logic-3
-    block: XFB-BooleanLogic
+    function: system.logic
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-LogicOperand
+        point: operand
     channel: $channel
   - id: boolean-logic-4
-    block: XFB-BooleanLogic
+    function: system.logic
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-LogicResult
+        point: result
     channel: $channel
   - id: alarm-message-sender
-    block: XFB-AlarmMessageSender
+    function: system.alarm-text
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-AlarmTextOutput
+        point: text
     channel: $channel
   - id: switch-key-preset
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
   - id: switch-key-2-preset
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
   - id: dim-key-preset
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: blind-key-preset
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
       - com_object: $object-3
-        role: DR-15
+        point: position-status
   - id: scene-sender-2-preset
-    block: XFB-SceneSender
-    function_types:
-      - FT-0
+    function: system.scene
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: switch-key-3-preset
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types:
-      - FT-1
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-2
+        point: status
   - id: blind-key-2-preset
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-15
+        point: position-status
       - com_object: $object-3
-        role: DR-16
+        point: slat-status
   - id: blind-key-3-preset
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-15
+        point: position-status
   - id: dim-key-2-preset
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: auto
-    function_types:
-      - FT-6
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-14
+        point: level
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: scene-sender-preset
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: auto
-    function_types:
-      - FT-0
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneTrigger
+        point: recall

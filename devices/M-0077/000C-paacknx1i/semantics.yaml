@@ -2,7 +2,8 @@ verification: documentation
 source: https://www.hms-networks.com/docs/default-source/products/intesis/manuals-and-guides---manuals/user-manual-inknxpan001i000.pdf#page=45
 blocks:
   - id: input-1
-    block: XFB-RawButtonInput
+    function: input.button
+    side: actuator
     channel: CH-0
     when:
       all:
@@ -16,9 +17,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-120_R-14  # ETS exposes this ref in switching mode.
-        role: XDR-RawButton
+        point: state
   - id: input-2
-    block: XFB-RawButtonInput
+    function: input.button
+    side: actuator
     channel: CH-0
     when:
       all:
@@ -32,9 +34,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-122_R-25  # ETS exposes this ref in switching mode.
-        role: XDR-RawButton
+        point: state
   - id: input-3
-    block: XFB-RawButtonInput
+    function: input.button
+    side: actuator
     channel: CH-0
     when:
       all:
@@ -48,9 +51,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-124_R-33  # ETS exposes this ref in switching mode.
-        role: XDR-RawButton
+        point: state
   - id: input-4
-    block: XFB-RawButtonInput
+    function: input.button
+    side: actuator
     channel: CH-0
     when:
       all:
@@ -64,4 +68,4 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-126_R-36  # ETS exposes this ref in switching mode.
-        role: XDR-RawButton
+        point: state

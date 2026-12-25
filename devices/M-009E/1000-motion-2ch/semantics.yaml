@@ -2,7 +2,8 @@ verification: documentation
 source: https://www.digitalhomesystems.com.au/documentation/BES_SR570000_Manual.pdf
 blocks:
   - id: motion-1
-    block: XFB-PresenceSensor
+    function: presence.occupancy
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -16,9 +17,10 @@ blocks:
           in: [0]
     datapoints:
       - com_object: O-0_R-1
-        role: XDR-Occupancy
+        point: occupancy
   - id: motion-2
-    block: XFB-PresenceSensor
+    function: presence.occupancy
+    side: actuator
     channel: CH-2
     when:
       all:
@@ -32,4 +34,4 @@ blocks:
           in: [0]
     datapoints:
       - com_object: O-6_R-8
-        role: XDR-Occupancy
+        point: occupancy

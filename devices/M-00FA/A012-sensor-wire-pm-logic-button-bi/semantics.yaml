@@ -3,7 +3,8 @@ source: https://github.com/OpenKNX/OFM-SensorModule
 blocks:
   - id: occupancy
     source: https://github.com/OpenKNX/OFM-PresenceModule
-    block: XFB-PresenceSensor
+    function: presence.occupancy
+    side: actuator
     channel: CH-PM
     when:
       all:
@@ -11,9 +12,10 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-21_R-300000501
-        role: XDR-Occupancy
+        point: occupancy
   - id: room-temperature
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: CH-SENS
     when:
       all:
@@ -21,9 +23,10 @@ blocks:
           not_in: [0]
     datapoints:
       - com_object: O-60_R-400006001
-        role: DR-9
+        point: temperature
   - id: room-humidity
-    block: XFB-IndoorClimateSensor
+    function: climate.humidity
+    side: actuator
     channel: CH-SENS
     when:
       all:
@@ -31,9 +34,10 @@ blocks:
           not_in: [0]
     datapoints:
       - com_object: O-61_R-400006101
-        role: XDR-RelativeHumidity
+        point: relative
   - id: sensor-illuminance
-    block: FB-Indoor.20Brightness.20Sensor
+    function: light.illuminance
+    side: actuator
     channel: CH-SENS
     when:
       all:
@@ -41,4 +45,4 @@ blocks:
           not_in: [0]
     datapoints:
       - com_object: O-87_R-400008701
-        role: XDR-Illuminance
+        point: illuminance

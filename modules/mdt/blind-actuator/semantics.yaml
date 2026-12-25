@@ -1,103 +1,116 @@
 verification: inferred
 blocks:
   - id: blind
-    block: FB-Sunblind.20Actuator.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
   - id: blind-2
-    block: FB-Sunblind.20Actuator.20Basic
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
   - id: blind-position
-    block: XFB-BlindPosition
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-BlindPositionCommand
+        point: position
   - id: actuator-scene
-    block: XFB-ActuatorScene
+    function: system.scene
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneRecall
+        point: recall
   - id: blind-position-2
-    block: XFB-BlindPosition
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: DR-15
+        point: position-status
   - id: blind-position-3
-    block: XFB-BlindPosition
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: DR-16
+        point: slat-status
   - id: function-lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-FunctionLock
+        point: lock
   - id: blind-3
-    block: FB-Sunblind.20Actuator.20Basic
+    function: weather.alarm
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-7
+        point: wind
   - id: blind-4
-    block: FB-Sunblind.20Actuator.20Basic
+    function: weather.alarm
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-8
+        point: rain
   - id: blind-5
-    block: FB-Sunblind.20Actuator.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
   - id: blind-position-4
-    block: XFB-BlindPosition
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-BlindPositionCommand
+        point: position
     channel: $channel
   - id: blind-position-5
-    block: XFB-BlindPosition
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: DR-15
+        point: position-status
     channel: $channel
   - id: blind-position-6
-    block: XFB-BlindPosition
+    function: shading.blind
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: DR-16
+        point: slat-status
     channel: $channel
   - id: function-lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-FunctionLock
+        point: lock
     channel: $channel
   - id: blind-6
-    block: FB-Sunblind.20Actuator.20Basic
+    function: weather.alarm
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-7
+        point: wind
     channel: $channel
   - id: blind-7
-    block: FB-Sunblind.20Actuator.20Basic
+    function: weather.alarm
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-8
+        point: rain
     channel: $channel
   - id: actuator-scene-2
-    block: XFB-ActuatorScene
+    function: system.scene
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneRecall
+        point: recall
     channel: $channel

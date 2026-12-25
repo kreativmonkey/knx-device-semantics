@@ -2,9 +2,9 @@ verification: documentation
 source: https://www.gvssmart.com/resource/document/20251112/1173339831606968320.pdf
 blocks:
   - id: page-1-icon-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-10
-    function_types: [FT-1]
     when:
       all:
         - param: P-324_R-404
@@ -13,11 +13,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-353_R-123
-        role: DR-1
+        point: switch
   - id: page-1-icon-1-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-10
-    function_types: [FT-6]
     when:
       all:
         - param: P-324_R-404
@@ -26,11 +26,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-353_R-123
-        role: DR-1
+        point: switch
       - com_object: O-354_R-125
-        role: DR-3
+        point: dim-relative
   - id: page-1-icon-1-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-10
     when:
       all:
@@ -40,13 +41,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-353_R-141
-        role: DR-5
+        point: move
       - com_object: O-354_R-140
-        role: DR-6
+        point: step-stop
   - id: page-1-icon-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-10
-    function_types: [FT-1]
     when:
       all:
         - param: P-325_R-405
@@ -55,11 +56,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-370_R-1301
-        role: DR-1
+        point: switch
   - id: page-1-icon-2-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-10
-    function_types: [FT-6]
     when:
       all:
         - param: P-325_R-405
@@ -68,11 +69,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-370_R-1301
-        role: DR-1
+        point: switch
       - com_object: O-371_R-1303
-        role: DR-3
+        point: dim-relative
   - id: page-1-icon-2-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-10
     when:
       all:
@@ -82,13 +84,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-370_R-1323
-        role: DR-5
+        point: move
       - com_object: O-371_R-1322
-        role: DR-6
+        point: step-stop
   - id: page-1-icon-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-10
-    function_types: [FT-1]
     when:
       all:
         - param: P-326_R-406
@@ -97,11 +99,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-387_R-1395
-        role: DR-1
+        point: switch
   - id: page-1-icon-3-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-10
-    function_types: [FT-6]
     when:
       all:
         - param: P-326_R-406
@@ -110,11 +112,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-387_R-1395
-        role: DR-1
+        point: switch
       - com_object: O-388_R-1397
-        role: DR-3
+        point: dim-relative
   - id: page-1-icon-3-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-10
     when:
       all:
@@ -124,13 +127,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-387_R-1417
-        role: DR-5
+        point: move
       - com_object: O-388_R-1416
-        role: DR-6
+        point: step-stop
   - id: page-1-icon-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-10
-    function_types: [FT-1]
     when:
       all:
         - param: P-327_R-407
@@ -139,11 +142,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-404_R-1489
-        role: DR-1
+        point: switch
   - id: page-1-icon-4-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-10
-    function_types: [FT-6]
     when:
       all:
         - param: P-327_R-407
@@ -152,11 +155,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-404_R-1489
-        role: DR-1
+        point: switch
       - com_object: O-405_R-1491
-        role: DR-3
+        point: dim-relative
   - id: page-1-icon-4-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-10
     when:
       all:
@@ -166,13 +170,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-404_R-1511
-        role: DR-5
+        point: move
       - com_object: O-405_R-1510
-        role: DR-6
+        point: step-stop
   - id: page-1-icon-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-10
-    function_types: [FT-1]
     when:
       all:
         - param: P-328_R-408
@@ -181,11 +185,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-421_R-1583
-        role: DR-1
+        point: switch
   - id: page-1-icon-5-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-10
-    function_types: [FT-6]
     when:
       all:
         - param: P-328_R-408
@@ -194,11 +198,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-421_R-1583
-        role: DR-1
+        point: switch
       - com_object: O-422_R-1585
-        role: DR-3
+        point: dim-relative
   - id: page-1-icon-5-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-10
     when:
       all:
@@ -208,13 +213,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-421_R-1605
-        role: DR-5
+        point: move
       - com_object: O-422_R-1604
-        role: DR-6
+        point: step-stop
   - id: page-1-icon-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-10
-    function_types: [FT-1]
     when:
       all:
         - param: P-329_R-409
@@ -223,11 +228,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-438_R-1677
-        role: DR-1
+        point: switch
   - id: page-1-icon-6-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-10
-    function_types: [FT-6]
     when:
       all:
         - param: P-329_R-409
@@ -236,11 +241,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-438_R-1677
-        role: DR-1
+        point: switch
       - com_object: O-439_R-1679
-        role: DR-3
+        point: dim-relative
   - id: page-1-icon-6-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-10
     when:
       all:
@@ -250,13 +256,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-438_R-1699
-        role: DR-5
+        point: move
       - com_object: O-439_R-1698
-        role: DR-6
+        point: step-stop
   - id: page-2-icon-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-3
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -267,11 +273,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-455_R-2276
-        role: DR-1
+        point: switch
   - id: page-2-icon-1-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-3
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -282,11 +288,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-455_R-2276
-        role: DR-1
+        point: switch
       - com_object: O-456_R-2278
-        role: DR-3
+        point: dim-relative
   - id: page-2-icon-1-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-3
     when:
       all:
@@ -298,13 +305,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-455_R-2303
-        role: DR-5
+        point: move
       - com_object: O-456_R-2302
-        role: DR-6
+        point: step-stop
   - id: page-2-icon-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-3
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -315,11 +322,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-472_R-2385
-        role: DR-1
+        point: switch
   - id: page-2-icon-2-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-3
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -330,11 +337,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-472_R-2385
-        role: DR-1
+        point: switch
       - com_object: O-473_R-2387
-        role: DR-3
+        point: dim-relative
   - id: page-2-icon-2-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-3
     when:
       all:
@@ -346,13 +354,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-472_R-2412
-        role: DR-5
+        point: move
       - com_object: O-473_R-2411
-        role: DR-6
+        point: step-stop
   - id: page-2-icon-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-3
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -363,11 +371,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-489_R-2494
-        role: DR-1
+        point: switch
   - id: page-2-icon-3-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-3
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -378,11 +386,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-489_R-2494
-        role: DR-1
+        point: switch
       - com_object: O-490_R-2496
-        role: DR-3
+        point: dim-relative
   - id: page-2-icon-3-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-3
     when:
       all:
@@ -394,13 +403,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-489_R-2521
-        role: DR-5
+        point: move
       - com_object: O-490_R-2520
-        role: DR-6
+        point: step-stop
   - id: page-2-icon-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-3
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -411,11 +420,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-506_R-2603
-        role: DR-1
+        point: switch
   - id: page-2-icon-4-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-3
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -426,11 +435,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-506_R-2603
-        role: DR-1
+        point: switch
       - com_object: O-507_R-2605
-        role: DR-3
+        point: dim-relative
   - id: page-2-icon-4-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-3
     when:
       all:
@@ -442,13 +452,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-506_R-2630
-        role: DR-5
+        point: move
       - com_object: O-507_R-2629
-        role: DR-6
+        point: step-stop
   - id: page-2-icon-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-3
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -459,11 +469,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-523_R-2712
-        role: DR-1
+        point: switch
   - id: page-2-icon-5-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-3
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -474,11 +484,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-523_R-2712
-        role: DR-1
+        point: switch
       - com_object: O-524_R-2714
-        role: DR-3
+        point: dim-relative
   - id: page-2-icon-5-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-3
     when:
       all:
@@ -490,13 +501,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-523_R-2739
-        role: DR-5
+        point: move
       - com_object: O-524_R-2738
-        role: DR-6
+        point: step-stop
   - id: page-2-icon-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-3
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -507,11 +518,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-540_R-2821
-        role: DR-1
+        point: switch
   - id: page-2-icon-6-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-3
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -522,11 +533,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-540_R-2821
-        role: DR-1
+        point: switch
       - com_object: O-541_R-2823
-        role: DR-3
+        point: dim-relative
   - id: page-2-icon-6-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-3
     when:
       all:
@@ -538,13 +550,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-540_R-2848
-        role: DR-5
+        point: move
       - com_object: O-541_R-2847
-        role: DR-6
+        point: step-stop
   - id: page-3-icon-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-13
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -555,11 +567,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-557_R-2930
-        role: DR-1
+        point: switch
   - id: page-3-icon-1-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-13
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -570,11 +582,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-557_R-2930
-        role: DR-1
+        point: switch
       - com_object: O-558_R-2932
-        role: DR-3
+        point: dim-relative
   - id: page-3-icon-1-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-13
     when:
       all:
@@ -586,13 +599,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-557_R-2957
-        role: DR-5
+        point: move
       - com_object: O-558_R-2956
-        role: DR-6
+        point: step-stop
   - id: page-3-icon-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-13
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -603,11 +616,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-574_R-3039
-        role: DR-1
+        point: switch
   - id: page-3-icon-2-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-13
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -618,11 +631,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-574_R-3039
-        role: DR-1
+        point: switch
       - com_object: O-575_R-3041
-        role: DR-3
+        point: dim-relative
   - id: page-3-icon-2-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-13
     when:
       all:
@@ -634,13 +648,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-574_R-3066
-        role: DR-5
+        point: move
       - com_object: O-575_R-3065
-        role: DR-6
+        point: step-stop
   - id: page-3-icon-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-13
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -651,11 +665,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-591_R-3148
-        role: DR-1
+        point: switch
   - id: page-3-icon-3-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-13
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -666,11 +680,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-591_R-3148
-        role: DR-1
+        point: switch
       - com_object: O-592_R-3150
-        role: DR-3
+        point: dim-relative
   - id: page-3-icon-3-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-13
     when:
       all:
@@ -682,13 +697,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-591_R-3175
-        role: DR-5
+        point: move
       - com_object: O-592_R-3174
-        role: DR-6
+        point: step-stop
   - id: page-3-icon-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-13
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -699,11 +714,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-608_R-3257
-        role: DR-1
+        point: switch
   - id: page-3-icon-4-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-13
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -714,11 +729,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-608_R-3257
-        role: DR-1
+        point: switch
       - com_object: O-609_R-3259
-        role: DR-3
+        point: dim-relative
   - id: page-3-icon-4-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-13
     when:
       all:
@@ -730,13 +746,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-608_R-3284
-        role: DR-5
+        point: move
       - com_object: O-609_R-3283
-        role: DR-6
+        point: step-stop
   - id: page-3-icon-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-13
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -747,11 +763,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-625_R-3366
-        role: DR-1
+        point: switch
   - id: page-3-icon-5-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-13
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -762,11 +778,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-625_R-3366
-        role: DR-1
+        point: switch
       - com_object: O-626_R-3368
-        role: DR-3
+        point: dim-relative
   - id: page-3-icon-5-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-13
     when:
       all:
@@ -778,13 +795,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-625_R-3393
-        role: DR-5
+        point: move
       - com_object: O-626_R-3392
-        role: DR-6
+        point: step-stop
   - id: page-3-icon-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-13
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -795,11 +812,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-642_R-3475
-        role: DR-1
+        point: switch
   - id: page-3-icon-6-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-13
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -810,11 +827,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-642_R-3475
-        role: DR-1
+        point: switch
       - com_object: O-643_R-3477
-        role: DR-3
+        point: dim-relative
   - id: page-3-icon-6-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-13
     when:
       all:
@@ -826,13 +844,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-642_R-3502
-        role: DR-5
+        point: move
       - com_object: O-643_R-3501
-        role: DR-6
+        point: step-stop
   - id: page-4-icon-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-14
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -843,11 +861,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-659_R-3584
-        role: DR-1
+        point: switch
   - id: page-4-icon-1-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-14
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -858,11 +876,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-659_R-3584
-        role: DR-1
+        point: switch
       - com_object: O-660_R-3586
-        role: DR-3
+        point: dim-relative
   - id: page-4-icon-1-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-14
     when:
       all:
@@ -874,13 +893,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-659_R-3611
-        role: DR-5
+        point: move
       - com_object: O-660_R-3610
-        role: DR-6
+        point: step-stop
   - id: page-4-icon-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-14
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -891,11 +910,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-676_R-3693
-        role: DR-1
+        point: switch
   - id: page-4-icon-2-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-14
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -906,11 +925,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-676_R-3693
-        role: DR-1
+        point: switch
       - com_object: O-677_R-3695
-        role: DR-3
+        point: dim-relative
   - id: page-4-icon-2-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-14
     when:
       all:
@@ -922,13 +942,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-676_R-3720
-        role: DR-5
+        point: move
       - com_object: O-677_R-3719
-        role: DR-6
+        point: step-stop
   - id: page-4-icon-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-14
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -939,11 +959,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-693_R-3802
-        role: DR-1
+        point: switch
   - id: page-4-icon-3-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-14
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -954,11 +974,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-693_R-3802
-        role: DR-1
+        point: switch
       - com_object: O-694_R-3804
-        role: DR-3
+        point: dim-relative
   - id: page-4-icon-3-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-14
     when:
       all:
@@ -970,13 +991,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-693_R-3829
-        role: DR-5
+        point: move
       - com_object: O-694_R-3828
-        role: DR-6
+        point: step-stop
   - id: page-4-icon-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-14
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -987,11 +1008,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-710_R-3911
-        role: DR-1
+        point: switch
   - id: page-4-icon-4-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-14
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1002,11 +1023,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-710_R-3911
-        role: DR-1
+        point: switch
       - com_object: O-711_R-3913
-        role: DR-3
+        point: dim-relative
   - id: page-4-icon-4-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-14
     when:
       all:
@@ -1018,13 +1040,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-710_R-3938
-        role: DR-5
+        point: move
       - com_object: O-711_R-3937
-        role: DR-6
+        point: step-stop
   - id: page-4-icon-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-14
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1035,11 +1057,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-727_R-4020
-        role: DR-1
+        point: switch
   - id: page-4-icon-5-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-14
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1050,11 +1072,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-727_R-4020
-        role: DR-1
+        point: switch
       - com_object: O-728_R-4022
-        role: DR-3
+        point: dim-relative
   - id: page-4-icon-5-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-14
     when:
       all:
@@ -1066,13 +1089,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-727_R-4047
-        role: DR-5
+        point: move
       - com_object: O-728_R-4046
-        role: DR-6
+        point: step-stop
   - id: page-4-icon-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-14
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1083,11 +1106,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-744_R-4129
-        role: DR-1
+        point: switch
   - id: page-4-icon-6-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-14
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1098,11 +1121,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-744_R-4129
-        role: DR-1
+        point: switch
       - com_object: O-745_R-4131
-        role: DR-3
+        point: dim-relative
   - id: page-4-icon-6-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-14
     when:
       all:
@@ -1114,13 +1138,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-744_R-4156
-        role: DR-5
+        point: move
       - com_object: O-745_R-4155
-        role: DR-6
+        point: step-stop
   - id: page-5-icon-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-15
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1131,11 +1155,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-761_R-4238
-        role: DR-1
+        point: switch
   - id: page-5-icon-1-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-15
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1146,11 +1170,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-761_R-4238
-        role: DR-1
+        point: switch
       - com_object: O-762_R-4240
-        role: DR-3
+        point: dim-relative
   - id: page-5-icon-1-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-15
     when:
       all:
@@ -1162,13 +1187,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-761_R-4265
-        role: DR-5
+        point: move
       - com_object: O-762_R-4264
-        role: DR-6
+        point: step-stop
   - id: page-5-icon-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-15
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1179,11 +1204,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-778_R-4347
-        role: DR-1
+        point: switch
   - id: page-5-icon-2-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-15
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1194,11 +1219,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-778_R-4347
-        role: DR-1
+        point: switch
       - com_object: O-779_R-4349
-        role: DR-3
+        point: dim-relative
   - id: page-5-icon-2-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-15
     when:
       all:
@@ -1210,13 +1236,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-778_R-4374
-        role: DR-5
+        point: move
       - com_object: O-779_R-4373
-        role: DR-6
+        point: step-stop
   - id: page-5-icon-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-15
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1227,11 +1253,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-795_R-4456
-        role: DR-1
+        point: switch
   - id: page-5-icon-3-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-15
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1242,11 +1268,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-795_R-4456
-        role: DR-1
+        point: switch
       - com_object: O-796_R-4458
-        role: DR-3
+        point: dim-relative
   - id: page-5-icon-3-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-15
     when:
       all:
@@ -1258,13 +1285,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-795_R-4483
-        role: DR-5
+        point: move
       - com_object: O-796_R-4482
-        role: DR-6
+        point: step-stop
   - id: page-5-icon-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-15
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1275,11 +1302,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-812_R-4565
-        role: DR-1
+        point: switch
   - id: page-5-icon-4-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-15
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1290,11 +1317,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-812_R-4565
-        role: DR-1
+        point: switch
       - com_object: O-813_R-4567
-        role: DR-3
+        point: dim-relative
   - id: page-5-icon-4-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-15
     when:
       all:
@@ -1306,13 +1334,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-812_R-4592
-        role: DR-5
+        point: move
       - com_object: O-813_R-4591
-        role: DR-6
+        point: step-stop
   - id: page-5-icon-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-15
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1323,11 +1351,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-829_R-4674
-        role: DR-1
+        point: switch
   - id: page-5-icon-5-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-15
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1338,11 +1366,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-829_R-4674
-        role: DR-1
+        point: switch
       - com_object: O-830_R-4676
-        role: DR-3
+        point: dim-relative
   - id: page-5-icon-5-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-15
     when:
       all:
@@ -1354,13 +1383,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-829_R-4701
-        role: DR-5
+        point: move
       - com_object: O-830_R-4700
-        role: DR-6
+        point: step-stop
   - id: page-5-icon-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-15
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1371,11 +1400,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-846_R-4783
-        role: DR-1
+        point: switch
   - id: page-5-icon-6-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-15
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1386,11 +1415,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-846_R-4783
-        role: DR-1
+        point: switch
       - com_object: O-847_R-4785
-        role: DR-3
+        point: dim-relative
   - id: page-5-icon-6-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-15
     when:
       all:
@@ -1402,13 +1432,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-846_R-4810
-        role: DR-5
+        point: move
       - com_object: O-847_R-4809
-        role: DR-6
+        point: step-stop
   - id: page-6-icon-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-16
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1419,11 +1449,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-863_R-4892
-        role: DR-1
+        point: switch
   - id: page-6-icon-1-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-16
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1434,11 +1464,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-863_R-4892
-        role: DR-1
+        point: switch
       - com_object: O-864_R-4894
-        role: DR-3
+        point: dim-relative
   - id: page-6-icon-1-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-16
     when:
       all:
@@ -1450,13 +1481,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-863_R-4919
-        role: DR-5
+        point: move
       - com_object: O-864_R-4918
-        role: DR-6
+        point: step-stop
   - id: page-6-icon-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-16
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1467,11 +1498,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-880_R-5001
-        role: DR-1
+        point: switch
   - id: page-6-icon-2-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-16
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1482,11 +1513,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-880_R-5001
-        role: DR-1
+        point: switch
       - com_object: O-881_R-5003
-        role: DR-3
+        point: dim-relative
   - id: page-6-icon-2-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-16
     when:
       all:
@@ -1498,13 +1530,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-880_R-5028
-        role: DR-5
+        point: move
       - com_object: O-881_R-5027
-        role: DR-6
+        point: step-stop
   - id: page-6-icon-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-16
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1515,11 +1547,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-897_R-5356
-        role: DR-1
+        point: switch
   - id: page-6-icon-3-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-16
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1530,11 +1562,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-897_R-5356
-        role: DR-1
+        point: switch
       - com_object: O-898_R-5358
-        role: DR-3
+        point: dim-relative
   - id: page-6-icon-3-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-16
     when:
       all:
@@ -1546,13 +1579,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-897_R-5390
-        role: DR-5
+        point: move
       - com_object: O-898_R-5389
-        role: DR-6
+        point: step-stop
   - id: page-6-icon-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-16
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1563,11 +1596,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-914_R-5518
-        role: DR-1
+        point: switch
   - id: page-6-icon-4-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-16
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1578,11 +1611,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-914_R-5518
-        role: DR-1
+        point: switch
       - com_object: O-915_R-5520
-        role: DR-3
+        point: dim-relative
   - id: page-6-icon-4-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-16
     when:
       all:
@@ -1594,13 +1628,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-914_R-5545
-        role: DR-5
+        point: move
       - com_object: O-915_R-5544
-        role: DR-6
+        point: step-stop
   - id: page-6-icon-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-16
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1611,11 +1645,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-931_R-5627
-        role: DR-1
+        point: switch
   - id: page-6-icon-5-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-16
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1626,11 +1660,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-931_R-5627
-        role: DR-1
+        point: switch
       - com_object: O-932_R-5629
-        role: DR-3
+        point: dim-relative
   - id: page-6-icon-5-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-16
     when:
       all:
@@ -1642,13 +1677,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-931_R-5654
-        role: DR-5
+        point: move
       - com_object: O-932_R-5653
-        role: DR-6
+        point: step-stop
   - id: page-6-icon-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-16
-    function_types: [FT-1]
     when:
       all:
         - param: P-135_R-135
@@ -1659,11 +1694,11 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-948_R-5736
-        role: DR-1
+        point: switch
   - id: page-6-icon-6-dimming
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: CH-16
-    function_types: [FT-6]
     when:
       all:
         - param: P-135_R-135
@@ -1674,11 +1709,12 @@ blocks:
           in: [2]
     datapoints:
       - com_object: O-948_R-5736
-        role: DR-1
+        point: switch
       - com_object: O-949_R-5738
-        role: DR-3
+        point: dim-relative
   - id: page-6-icon-6-blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-16
     when:
       all:
@@ -1690,13 +1726,13 @@ blocks:
           in: [8]
     datapoints:
       - com_object: O-948_R-5763
-        role: DR-5
+        point: move
       - com_object: O-949_R-5762
-        role: DR-6
+        point: step-stop
   - id: key-1-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-31
-    function_types: [FT-1]
     when:
       all:
         - param: P-330_R-410
@@ -1709,11 +1745,11 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-964_R-261
-        role: DR-1
+        point: switch
   - id: key-2-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-30
-    function_types: [FT-1]
     when:
       all:
         - param: P-330_R-410
@@ -1726,11 +1762,11 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-970_R-1790
-        role: DR-1
+        point: switch
   - id: key-3-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-29
-    function_types: [FT-1]
     when:
       all:
         - param: P-330_R-410
@@ -1743,11 +1779,11 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-976_R-1875
-        role: DR-1
+        point: switch
   - id: key-4-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-28
-    function_types: [FT-1]
     when:
       all:
         - param: P-330_R-410
@@ -1760,11 +1796,11 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-982_R-1960
-        role: DR-1
+        point: switch
   - id: key-5-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-27
-    function_types: [FT-1]
     when:
       all:
         - param: P-330_R-410
@@ -1777,11 +1813,11 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-988_R-2045
-        role: DR-1
+        point: switch
   - id: key-6-switch
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-26
-    function_types: [FT-1]
     when:
       all:
         - param: P-330_R-410
@@ -1794,12 +1830,13 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-994_R-2130
-        role: DR-1
+        point: switch
   - id: indoor-climate
-    block: XFB-IndoorClimateSensor
+    function: climate.indoor
+    side: actuator
     channel: CH-17
     datapoints:
       - com_object: O-5_R-5
-        role: DR-9
+        point: temperature
       - com_object: O-8_R-117
-        role: XDR-RelativeHumidity
+        point: relative

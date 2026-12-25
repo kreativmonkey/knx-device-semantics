@@ -1,10 +1,12 @@
 verification: inferred
 blocks:
   - id: temperature-upper-limit
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-1
-    datapoints: [{com_object: O-55_R-131, role: XDR-ThresholdExceeded}]
+    datapoints: [{com_object: O-55_R-131, point: high}]
   - id: dew-point-alarm-output
-    block: XFB-ClimateProtection
+    function: safety.condensation
+    side: actuator
     channel: CH-1
-    datapoints: [{com_object: O-72_R-147, role: XDR-CondensationAlarm}]
+    datapoints: [{com_object: O-72_R-147, point: alarm}]
