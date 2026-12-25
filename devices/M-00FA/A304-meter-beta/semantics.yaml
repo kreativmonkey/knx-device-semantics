@@ -2,7 +2,8 @@ verification: documentation
 source: https://github.com/OpenKNX/OFM-SML
 blocks:
   - id: meter-1
-    block: XFB-ElectricalMeter
+    function: energy.electricity-meter
+    side: actuator
     channel: CH-SML
     when:
       all:
@@ -20,11 +21,12 @@ blocks:
           in: [1, 2, 3]
     datapoints:
       - com_object: O-501_R-210100101
-        role: XDR-ImportedEnergy
+        point: imported
       - com_object: O-513_R-210101301
-        role: XDR-ActivePower
+        point: active-power
   - id: meter-2
-    block: XFB-ElectricalMeter
+    function: energy.electricity-meter
+    side: actuator
     channel: CH-SML
     when:
       all:
@@ -42,11 +44,12 @@ blocks:
           in: [2, 3]
     datapoints:
       - com_object: O-525_R-210200101
-        role: XDR-ImportedEnergy
+        point: imported
       - com_object: O-537_R-210201301
-        role: XDR-ActivePower
+        point: active-power
   - id: meter-3
-    block: XFB-ElectricalMeter
+    function: energy.electricity-meter
+    side: actuator
     channel: CH-SML
     when:
       all:
@@ -64,6 +67,6 @@ blocks:
           in: [3]
     datapoints:
       - com_object: O-549_R-210300101
-        role: XDR-ImportedEnergy
+        point: imported
       - com_object: O-561_R-210301301
-        role: XDR-ActivePower
+        point: active-power

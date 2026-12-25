@@ -1,62 +1,74 @@
 verification: inferred
 blocks:
   - id: changeover-1
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     channel: CH-0
-    datapoints: [{com_object: O-17_R-18, role: XDR-HeatingCoolingSelection}]
+    datapoints: [{com_object: O-17_R-18, point: heat-cool}]
   - id: changeover-2
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     channel: CH-0
-    datapoints: [{com_object: O-50_R-159, role: XDR-HeatingCoolingSelection}]
+    datapoints: [{com_object: O-50_R-159, point: heat-cool}]
   - id: changeover-3
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     channel: CH-0
-    datapoints: [{com_object: O-83_R-239, role: XDR-HeatingCoolingSelection}]
+    datapoints: [{com_object: O-83_R-239, point: heat-cool}]
   - id: changeover-4
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     channel: CH-0
-    datapoints: [{com_object: O-116_R-319, role: XDR-HeatingCoolingSelection}]
+    datapoints: [{com_object: O-116_R-319, point: heat-cool}]
   - id: changeover-5
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     channel: CH-0
-    datapoints: [{com_object: O-149_R-369, role: XDR-HeatingCoolingSelection}]
+    datapoints: [{com_object: O-149_R-369, point: heat-cool}]
   - id: changeover-6
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     channel: CH-0
-    datapoints: [{com_object: O-182_R-171, role: XDR-HeatingCoolingSelection}]
+    datapoints: [{com_object: O-182_R-171, point: heat-cool}]
   - id: temperature-protection-1
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-4_R-5, role: XDR-ThresholdExceeded}
-      - {com_object: O-3_R-4, role: XDR-ThresholdUnderrun}
+      - {com_object: O-4_R-5, point: high}
+      - {com_object: O-3_R-4, point: low}
   - id: temperature-protection-2
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-37_R-106, role: XDR-ThresholdExceeded}
-      - {com_object: O-36_R-105, role: XDR-ThresholdUnderrun}
+      - {com_object: O-37_R-106, point: high}
+      - {com_object: O-36_R-105, point: low}
   - id: temperature-protection-3
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-70_R-186, role: XDR-ThresholdExceeded}
-      - {com_object: O-69_R-185, role: XDR-ThresholdUnderrun}
+      - {com_object: O-70_R-186, point: high}
+      - {com_object: O-69_R-185, point: low}
   - id: temperature-protection-4
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-103_R-266, role: XDR-ThresholdExceeded}
-      - {com_object: O-102_R-265, role: XDR-ThresholdUnderrun}
+      - {com_object: O-103_R-266, point: high}
+      - {com_object: O-102_R-265, point: low}
   - id: temperature-protection-5
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-136_R-356, role: XDR-ThresholdExceeded}
-      - {com_object: O-135_R-355, role: XDR-ThresholdUnderrun}
+      - {com_object: O-136_R-356, point: high}
+      - {com_object: O-135_R-355, point: low}
   - id: temperature-protection-6
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-169_R-84, role: XDR-ThresholdExceeded}
-      - {com_object: O-168_R-44, role: XDR-ThresholdUnderrun}
+      - {com_object: O-169_R-84, point: high}
+      - {com_object: O-168_R-44, point: low}

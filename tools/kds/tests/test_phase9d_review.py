@@ -4,11 +4,11 @@ from pathlib import Path
 import pytest
 from ruamel.yaml import YAML
 
-from kds.expand import expand_entry
+from kds.expand import block_activation, expand_entry
 from kds.fingerprint import load_fingerprint
 from kds.model import AbsenceEvidence, ApplicationFile, SelectorSeries
 from kds.repo import load_contribution
-from kds.validate.rules_profiles import activation_proven, block_activation, profile_settings
+from kds.validate.rules_profiles import activation_proven, profile_settings
 
 _ROOT = Path(__file__).parents[3]
 _MDT = _ROOT / "devices/M-0083"
@@ -32,7 +32,7 @@ def test_rf_priority_modes_activate_one_block(
   blocks = [
     block
     for block in expand_entry(entry, "12", modules).blocks
-    if block.block == "XFB-PriorityOverride" and (block.channel or "").startswith(module + "_")
+    if block.function == "system.priority" and (block.channel or "").startswith(module + "_")
   ]
   for mode, ref in [(1, on_ref), (2, off_ref)]:
     writes = {"P-10_R-0": 0, "P-128_R-1078": 1, parent: layout, f"{module}_{selector}": mode}
@@ -68,7 +68,7 @@ def test_visualization_maps_day_night_wire_directions(
     point
     for block in expand_entry(entry, version, modules).blocks
     for point in block.datapoints
-    if point.com_object == ref and point.role == "XDR-DayNightState"
+    if point.com_object == ref and point.point == "state"
   ]
   assert len(points) == 1 and direction in (points[0].name or "").lower()
   assert fp.ko_by_id[ref].flags == flags
@@ -81,7 +81,7 @@ def test_visualization_groups_day_night_output_and_feedback_per_mode() -> None:
   blocks = [
     block
     for block in expand_entry(entry, "32", modules).blocks
-    if block.id.startswith("mdt/visualization-status#1/") and block.block == "XFB-DayNightSignal"
+    if block.id.startswith("mdt/visualization-status#1/") and block.function == "time.day-night"
   ]
   prefix = "MD-1_M-1_MI-1_"
   assert {
@@ -100,8 +100,8 @@ def test_legacy_dimmer_groups_the_absolute_command_and_feedback() -> None:
   blocks = {block.id: block for block in expand_entry(entry, "13", modules).blocks}
   assert "mdt/brightness-status#1/brightness-status" not in blocks
   assert [
-    (point.com_object, point.role) for point in blocks["mdt/brightness#1/brightness"].datapoints
-  ] == [("O-3_R-10003", "DR-14"), ("O-5_R-10005", "DR-4")]
+    (point.com_object, point.point) for point in blocks["mdt/brightness#1/brightness"].datapoints
+  ] == [("O-3_R-10003", "level"), ("O-5_R-10005", "level-status")]
 
 
 @pytest.mark.parametrize(
@@ -136,8 +136,8 @@ def test_rf_dimmer_groups_toggle_feedback_with_both_commands() -> None:
   blocks = {block.id: block for block in expand_entry(entry, "11", modules).blocks}
   assert "mdt/rf-button-key#1/dim-key" not in blocks
   assert [
-    point.role for point in blocks["mdt/rf-button-key#1/rf-button-key-dim-key"].datapoints
-  ] == ["DR-1", "DR-3", "DR-2"]
+    point.point for point in blocks["mdt/rf-button-key#1/rf-button-key-dim-key"].datapoints
+  ] == ["switch", "dim-relative", "status"]
 
 
 @pytest.mark.parametrize(
@@ -185,7 +185,7 @@ def test_visualization_exports_day_night_under_the_ets_channel(
   blocks = expand_entry(entry, version, modules).blocks
   assert any(
     block.channel == channel
-    and block.block == "XFB-DayNightSignal"
+    and block.function == "time.day-night"
     and any(point.com_object == ref for point in block.datapoints)
     for block in blocks
   )
@@ -200,7 +200,7 @@ def test_documented_first_use_write_order_exposes_blind_objects() -> None:
   expanded = expand_entry(entry, "20", modules)
   profile = next(preset for preset in expanded.profiles if preset.id == "button-55-rocker-1-blind")
   assert not profile.prerequisites
-  writes = {setting.param: setting.value for setting in profile.set if setting.param is not None}
+  writes = {setting.param: setting.value for setting in profile.set}
   mode = table.for_ref("MD-1_M-1_MI-1_P-2_R-2")
 
   class SettledEditor:
@@ -279,7 +279,6 @@ def test_new_blind_profile_owns_the_initial_operation_selector(
     profile_settings(
       profile,
       blocks,
-      expanded.blocks,
       fp,
       directory,
       profile.id,
@@ -340,33 +339,33 @@ def test_blind_push_button_wind_alarm_is_a_received_value() -> None:
 @pytest.mark.parametrize(
   ("variant", "version", "feature", "ref", "role"),
   [
-    ("00F7-rf-fkw", "10", "contact-alarm", "O-3_R-10", "XDR-WindowOpenTimeout"),
-    ("0042-temperature-controller-6f-din", "13", "protection", "O-3_R-4", "XDR-ThresholdUnderrun"),
-    ("0043-temperature-controller-6f", "13", "protection", "O-3_R-4", "XDR-ThresholdUnderrun"),
-    ("0049-temperature-controller-2f", "13", "protection", "O-37_R-106", "XDR-ThresholdExceeded"),
-    ("004A-temperature-controller-4f", "13", "protection", "O-4_R-5", "XDR-ThresholdExceeded"),
+    ("00F7-rf-fkw", "10", "contact-alarm", "O-3_R-10", "timeout"),
+    ("0042-temperature-controller-6f-din", "13", "protection", "O-3_R-4", "low"),
+    ("0043-temperature-controller-6f", "13", "protection", "O-3_R-4", "low"),
+    ("0049-temperature-controller-2f", "13", "protection", "O-37_R-106", "high"),
+    ("004A-temperature-controller-4f", "13", "protection", "O-4_R-5", "high"),
     (
       "0056-bus-power-supply-diagnostics",
       "11",
       "supply-fault",
       "O-10_R-25",
-      "XDR-ThresholdUnderrun",
+      "low",
     ),
     (
       "0056-bus-power-supply-diagnostics",
       "12",
       "supply-fault",
       "O-10_R-25",
-      "XDR-ThresholdUnderrun",
+      "low",
     ),
-    ("0041-room-controller-up", "14", "protection", "O-3_R-4", "XDR-ThresholdUnderrun"),
-    ("00C9-rf-gta8", "11", "dimming", "O-1_R-10003", "DR-3"),
+    ("0041-room-controller-up", "14", "protection", "O-3_R-4", "low"),
+    ("00C9-rf-gta8", "11", "dimming", "O-1_R-10003", "dim-relative"),
     (
       "0064-presence-ceiling-4s-legacy-layout",
       "24",
       "external-motion",
       "O-10_R-10011",
-      "XDR-ExternalMotion",
+      "trigger",
     ),
   ],
 )
@@ -379,7 +378,7 @@ def test_confirmed_ets_alarms_are_covered(
   assert entry.application.coverage[version][feature] == "covered"
   expanded = expand_entry(entry, version, modules)
   assert any(
-    (point.com_object, point.role) == (ref, role)
+    (point.com_object, point.point) == (ref, role)
     for block in expanded.blocks
     for point in block.datapoints
   )

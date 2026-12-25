@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
-from kds.model import DptEquivalence, ExtensionsFile
+from kds.model import Block, Datapoint, DomainsFile, DptEquivalence, Function, FunctionsFile, Point
 from kds.source import Element
 
 type VocabEntry = dict[str, Any]
@@ -50,21 +50,27 @@ class StandardFunctionType(_StandardEntry):
   function_points: list[StandardFunctionPoint]
 
 
-class StandardFunctionalBlock(StandardManufacturer):
+class StandardBlockIdentity(StandardManufacturer):
   object_type: int | None
+
+
+class StandardFunctionalBlock(StandardBlockIdentity):
   properties: list[_StandardEntry]
 
 
-class StandardVocabulary(BaseModel):
+class StandardFields(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
   datapoint_roles: list[StandardNamed] = Field(default_factory=list[StandardNamed])
   function_types: list[StandardFunctionType] = Field(default_factory=list[StandardFunctionType])
+  datapoint_types: list[StandardDatapointType] = Field(default_factory=list[StandardDatapointType])
+  manufacturers: list[StandardManufacturer] = Field(default_factory=list[StandardManufacturer])
+
+
+class StandardVocabulary(StandardFields):
   functional_blocks: list[StandardFunctionalBlock] = Field(
     default_factory=list[StandardFunctionalBlock]
   )
-  datapoint_types: list[StandardDatapointType] = Field(default_factory=list[StandardDatapointType])
-  manufacturers: list[StandardManufacturer] = Field(default_factory=list[StandardManufacturer])
 
 
 def _english_labels(root: Element) -> _Labels:
@@ -167,10 +173,114 @@ def _index(entries: list[VocabEntry]) -> dict[str, VocabEntry]:
 
 
 @dataclass
+class ResolvedFunction:
+  definition: Function
+  points: dict[str, Point]
+  origins: dict[str, str]
+
+
+@dataclass
 class Vocab:
   standard: VocabData
-  extensions: VocabData
   equivalences: list[DptEquivalence] = field(default_factory=list[DptEquivalence])
+  functions: list[Function] = field(default_factory=list[Function])
+  domains: list[str] = field(default_factory=list[str])
+
+  @cached_property
+  def _definitions(self) -> dict[str, Function]:
+    return {fn.id: fn for fn in self.functions}
+
+  def function_chain(self, id: str) -> list[str]:
+    chain: list[str] = []
+    pending = [id]
+    while pending:
+      current = pending.pop()
+      if current in self._definitions and current not in chain:
+        chain.append(current)
+        pending.extend(reversed(self._definitions[current].extends))
+    return chain
+
+  @cached_property
+  def _resolved(self) -> dict[str, ResolvedFunction | str]:
+    results: dict[str, ResolvedFunction | str] = {}
+
+    def visit(key: str) -> ResolvedFunction | str:
+      if key not in results:
+        results[key] = resolve(key)
+      return results[key]
+
+    def resolve(key: str) -> ResolvedFunction | str:
+      if key not in self._definitions:
+        return f"Unknown function {key}"
+      results[key] = "Function inheritance cycle"
+      fn = self._definitions[key]
+      points: dict[str, Point] = {}
+      origins: dict[str, str] = {}
+      for ancestor in fn.extends:
+        parent = visit(ancestor)
+        if isinstance(parent, str):
+          return parent
+        for pid, point in parent.points.items():
+          if pid in points:
+            if origins[pid] != parent.origins[pid]:
+              return f"Conflicting origins for {pid}"
+            prev = points[pid]
+            common = [d for d in prev.dpt if d in point.dpt]
+            if not common:
+              return f"Incompatible restrictions on {pid}"
+            point = point.model_copy(
+              update={
+                "dpt": common,
+                "senders": "one" if "one" in (prev.senders, point.senders) else "many",
+              }
+            )
+          points[pid] = point
+          origins[pid] = parent.origins[pid]
+      seen: set[str] = set()
+      for item in fn.points:
+        pid = item.id
+        if pid in seen:
+          return f"Duplicate point {pid}"
+        seen.add(pid)
+        if isinstance(item, Point):
+          if pid in points:
+            return f"Redefines inherited point {pid}"
+          points[pid] = item
+          origins[pid] = key
+        else:
+          inherited = points.get(pid)
+          if not inherited or not (item.dpt or item.senders):
+            return f"Invalid restriction on {pid}"
+          if (item.dpt and not set(item.dpt) <= set(inherited.dpt)) or (
+            item.senders == "many" and inherited.senders == "one"
+          ):
+            return f"Restriction widens {pid}"
+          points[pid] = inherited.model_copy(update=item.model_dump(exclude_none=True))
+      return ResolvedFunction(fn, points, origins)
+
+    for name in self._definitions:
+      visit(name)
+    return results
+
+  def resolution_error(self, id: str) -> str | None:
+    result = self._resolved.get(id)
+    return result if isinstance(result, str) else None
+
+  def function(self, id: str) -> ResolvedFunction | None:
+    result = self._resolved.get(id)
+    return result if isinstance(result, ResolvedFunction) else None
+
+  def pairs(self, fn_a: str, fn_b: str, point: str) -> bool:
+    a, b = self.function(fn_a), self.function(fn_b)
+    return bool(a and b and point in a.origins and a.origins[point] == b.origins.get(point))
+
+  def pairs_datapoints(self, a: Block, left: Datapoint, b: Block, right: Datapoint) -> bool:
+    """Match semantic endpoints. Consumers also check actual wire types and visibility."""
+    return (
+      left.point == right.point
+      and (left.side or a.side) != (right.side or b.side)
+      and self.pairs(a.function, b.function, left.point)
+    )
 
   @cached_property
   def _equivalence_contexts(
@@ -180,7 +290,7 @@ class Vocab:
     for equivalence in self.equivalences:
       for location, refs in equivalence.contexts.items():
         file, _, block = location.partition("#")
-        rules = contexts.setdefault((file, equivalence.role), [])
+        rules = contexts.setdefault((file, f"{equivalence.function}/{equivalence.point}"), [])
         for ref in refs:
           if ref.startswith("native:"):
             pattern = f".+_MI-[0-9-]+_(?:SM-[0-9]+_)*{re.escape(ref.removeprefix('native:'))}"
@@ -191,31 +301,25 @@ class Vocab:
           rules.append((block, re.compile(pattern), equivalence.dpts))
     return contexts
 
-  def equivalent_dpts(self, file: str, block_id: str, role: str, ref: str) -> set[str]:
+  def equivalent_dpts(
+    self, file: str, block_id: str, function: str, point: str, ref: str
+  ) -> set[str]:
     local_block = block_id.partition("#")[2].partition("/")[2] if "#" in block_id else block_id
     return {
       dpt
-      for block, pattern, dpts in self._equivalence_contexts.get((file, role), [])
+      for owner in self.function_chain(function)
+      for block, pattern, dpts in self._equivalence_contexts.get((file, f"{owner}/{point}"), [])
       if (not block or block == local_block) and pattern.fullmatch(ref)
       for dpt in dpts
     }
 
   @cached_property
   def _roles(self) -> dict[str, VocabEntry]:
-    return _index(self.extensions.get("roles", []) + self.standard.get("datapoint_roles", []))
+    return _index(self.standard.get("datapoint_roles", []))
 
   @cached_property
   def _blocks(self) -> dict[str, VocabEntry]:
-    return _index(self.extensions.get("blocks", []) + self.standard.get("functional_blocks", []))
-
-  @cached_property
-  def _properties(self) -> dict[str, VocabEntry]:
-    properties = self.extensions.get("properties", []) + [
-      prop
-      for block in self.standard.get("functional_blocks", [])
-      for prop in block.get("properties", [])
-    ]
-    return _index(properties)
+    return _index(self.standard.get("functional_blocks", []))
 
   @cached_property
   def _functions(self) -> dict[str, VocabEntry]:
@@ -226,9 +330,6 @@ class Vocab:
 
   def block(self, id: str) -> VocabEntry | None:
     return self._blocks.get(id)
-
-  def property(self, id: str) -> VocabEntry | None:
-    return self._properties.get(id)
 
   def function_type(self, id: str) -> VocabEntry | None:
     return self._functions.get(id)
@@ -246,8 +347,7 @@ class Vocab:
     ]
 
   def dpts_for_role(self, role_id: str, function_types: list[str] | None = None) -> set[str]:
-    extension: str | list[str] = self._roles.get(role_id, {}).get("dpt", [])
-    dpts = set(extension.split() if isinstance(extension, str) else extension)
+    dpts: set[str] = set()
     for point in self.function_points_for_role(role_id, function_types):
       dpts.update(point["dpt"].split())
     return dpts
@@ -259,21 +359,31 @@ class VocabularyFileError(ValueError):
     self.path = path
 
 
-def load_vocabulary_file(path: Path) -> VocabData:
-  if not path.exists():
-    return {}
+def _read_yaml(path: Path) -> object:
   yaml = YAML(typ="safe")
   try:
     data: object = yaml.load(path)  # pyright: ignore[reportUnknownMemberType]
   except (OSError, YAMLError) as error:
     raise VocabularyFileError(path, str(error)) from error
-  model = ExtensionsFile if path.name == "extensions.yaml" else StandardVocabulary
+  return data
+
+
+def load_vocabulary_file(path: Path) -> VocabData:
+  if not path.exists():
+    return {}
+  data = _read_yaml(path)
+  model = StandardVocabulary
   return cast(VocabData, model.model_validate(data).model_dump(exclude_unset=True))
 
 
 def load_vocab(root: Path) -> Vocab:
   directory = root / "vocab"
+  functions = directory / "functions.yaml"
+  domains = directory / "domains.yaml"
   return Vocab(
     load_vocabulary_file(directory / "standard.yaml"),
-    load_vocabulary_file(directory / "extensions.yaml"),
+    functions=FunctionsFile.model_validate(_read_yaml(functions)).root
+    if functions.exists()
+    else [],
+    domains=DomainsFile.model_validate(_read_yaml(domains)).root if domains.exists() else [],
   )

@@ -1,0 +1,1828 @@
+- id: climate.air-quality
+  name: Indoor air quality
+  description: Reports pollutant concentrations or an air quality index.
+  translations:
+    de-DE:
+      name: Raumluftqualität
+  points:
+    - id: co2
+      name: Measured carbon dioxide
+      description: Reports carbon dioxide concentration in parts per million. The ambient
+        temperature and HVAC roles carry no air quality measurements.
+      dpt: [DPST-9-8]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: CO₂-Konzentration
+    - id: voc
+      name: Measured volatile organic compounds
+      description: Reports the sensor's volatile organic compound reading in parts per million.
+        KNX defines an air quality datapoint type but no role identifying this measurement.
+      dpt: [DPST-9-8]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Flüchtige organische Verbindungen
+    - id: index
+      name: Indoor air quality index
+      description: Reports a numerical air quality index derived from a sensor reading. The
+        concentration role cannot describe an index reported on a separate scale.
+      dpt: [DPT-7]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Luftqualitätsindex
+- id: climate.changeover
+  name: Heating and cooling changeover
+  description: Selects the thermal regime or seasonal mode used by a controller.
+  translations:
+    de-DE:
+      name: Heiz- und Kühlumschaltung
+  points:
+    - id: heat-cool
+      name: Heating or cooling selection
+      description: Selects or reports which side of a reversible heating and cooling system is
+        in use. The binary changeover is independent of the thermostat's comfort mode.
+      dpt: [DPST-1-100]
+      flow: both
+      translations:
+        de-DE:
+          name: Heizen oder Kühlen
+    - id: season
+      name: Summer and winter mode
+      description: Selects or reports the seasonal mode of a heating system. Seasonal operation
+        and room comfort modes are independent settings.
+      dpt: [DPST-1-1]
+      flow: both
+      translations:
+        de-DE:
+          name: Sommer- oder Winterbetrieb
+- id: climate.demand
+  name: Thermal demand
+  description: Reports the aggregate heating or cooling request of one or more zones.
+  translations:
+    de-DE:
+      name: Wärme- oder Kältebedarf
+  points:
+    - id: demand
+      name: Thermal demand indication
+      description: Reports whether one or more zones request heating or cooling.
+      dpt: [DPST-1-2]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Bedarf
+- id: climate.humidity
+  name: Air humidity
+  description: Reports the relative or absolute moisture content of air.
+  translations:
+    de-DE:
+      name: Luftfeuchte
+  points:
+    - id: relative
+      name: Relative humidity
+      description: Reports relative humidity as a percentage. The standard room climate roles
+        cover temperature and HVAC demand.
+      dpt: [DPST-9-7]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Relative Feuchte
+    - id: absolute
+      name: Absolute humidity
+      description: Reports water vapour mass per volume of air. A relative humidity role
+        describes a percentage of saturation.
+      dpt: [DPST-9-29]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Absolute Feuchte
+- id: climate.hvac-mode
+  name: HVAC control mode
+  description: Selects the heating, cooling or ventilation strategy of an HVAC unit.
+  translations:
+    de-DE:
+      name: HLK-Regelmodus
+  points:
+    - id: mode
+      name: Requested HVAC control mode
+      description: Selects an equipment mode such as heating, cooling, drying or fan operation.
+        The standard thermostat mode selects a comfort schedule using DPT 20.102.
+      dpt: [DPST-20-105]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Regelmodus wählen
+    - id: status
+      name: Active HVAC control mode
+      description: Reports which equipment mode is active. The equipment mode uses a different
+        enumeration from the standard thermostat mode.
+      dpt: [DPST-20-105]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktiver Regelmodus
+  distinct_from:
+    climate.room-setpoint: Control mode selects the HVAC strategy. Operating mode selects the
+      comfort regime.
+- id: climate.hvac-unit
+  name: HVAC unit
+  description: Switches a heating or cooling unit and accepts its temperature target.
+  translations:
+    de-DE:
+      name: HLK-Gerät
+  points:
+    - id: power
+      name: Power command
+      standard: DR-1
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Ein- und Ausschalten
+    - id: power-status
+      name: Power state
+      standard: DR-2
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Betriebszustand
+  extends:
+    - climate.room-setpoint
+- id: climate.indoor
+  name: Indoor measurements
+  description: Combines room temperature and relative humidity from one sensor channel.
+  translations:
+    de-DE:
+      name: Innenraummessung
+  points: []
+  extends:
+    - climate.room-temperature
+    - climate.humidity
+- id: climate.room-setpoint
+  name: Room setpoint
+  description: Holds the requested room temperature and the operating mode that determines the
+    effective target.
+  translations:
+    de-DE:
+      name: Raumsollwert
+  points:
+    - id: setpoint
+      name: Room temperature setpoint
+      standard: DR-10
+      dpt: [DPST-9-1]
+      flow: both
+      translations:
+        de-DE:
+          name: Raumtemperatursollwert
+    - id: mode
+      name: HVAC operating mode
+      standard: DR-12
+      dpt: [DPST-20-102]
+      flow: both
+      translations:
+        de-DE:
+          name: HLK-Betriebsart
+    - id: mode-trigger
+      name: Binary thermostat mode input
+      description: Requests the operating mode assigned to this binary input.
+      dpt: [DPST-1-1, DPST-1-2]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Betriebsart auslösen
+- id: climate.room-temperature
+  name: Room temperature
+  description: Reports the measured temperature of a room to controllers and displays.
+  translations:
+    de-DE:
+      name: Raumtemperatur
+  points:
+    - id: temperature
+      name: Room temperature
+      standard: DR-9
+      dpt: [DPST-9-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Raumtemperatur
+- id: climate.sensor-heating
+  name: Sensor surface heating
+  description: Reports whether heating is active on a sensor surface.
+  translations:
+    de-DE:
+      name: Sensorflächenheizung
+  points:
+    - id: status
+      name: Heating state
+      standard: DR-2
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Heizstatus
+- id: climate.thermostat
+  name: Room thermostat
+  description: Combines a room temperature input with the target value used by a thermostat
+    panel.
+  translations:
+    de-DE:
+      name: Raumthermostat
+  points: []
+  extends:
+    - climate.room-temperature
+    - climate.room-setpoint
+- id: climate.valve
+  name: Continuous valve control
+  description: Drives a valve to a proportional opening.
+  translations:
+    de-DE:
+      name: Stetige Ventilsteuerung
+  points:
+    - id: position
+      name: Valve position demand
+      standard: DR-11
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Ventilstellwert
+    - id: status
+      name: Valve position feedback
+      description: Reports the open state or applied control value of a heating or cooling
+        valve. A valve can report the applied control value or open state independently of the
+        command input.
+      dpt: [DPST-1-1, DPST-1-11, DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Ventilrückmeldung
+  standard:
+    function_type: FT-9
+  distinct_from:
+    climate.valve-switch: A proportional demand encodes a position. A switching demand opens or
+      closes the valve.
+- id: climate.valve-switch
+  name: Switching valve control
+  description: Drives a valve with a binary control signal.
+  translations:
+    de-DE:
+      name: Schaltende Ventilsteuerung
+  points:
+    - id: switch
+      name: Valve command
+      standard: DR-17
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Ventilschaltbefehl
+  standard:
+    function_type: FT-8
+- id: climate.window
+  name: Window state
+  description: Reports open or tilted windows and how long a window has remained open.
+  translations:
+    de-DE:
+      name: Fensterzustand
+  points:
+    - id: state
+      name: Window contact
+      standard: DR-13
+      dpt: [DPST-1-19]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Fensterkontakt
+    - id: tilted
+      name: Window tilt state
+      description: Reports whether a window is tilted open. A separate tilt signal distinguishes
+        a tilted window from other open positions.
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Fenster gekippt
+    - id: timeout
+      name: Window open timeout
+      description: Signals that a window has remained open beyond the configured interval. A
+        timed alarm describes elapsed open time instead of the current open state.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Öffnungszeit überschritten
+    - id: closed
+      name: Window closed input
+      description: Receives the window state using one for closed and zero for open.
+      dpt: [DPST-1-9]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Fenster geschlossen
+- id: diagnostics.battery
+  name: Battery condition
+  description: Reports local battery charge and warns when the charge is low.
+  translations:
+    de-DE:
+      name: Batteriezustand
+  points:
+    - id: level
+      name: Battery charge level
+      description: Reports the remaining battery charge as a percentage. Standard percentage
+        feedback roles describe dimming or blind position.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Ladezustand
+    - id: low
+      name: Local low battery warning
+      description: Reports that the device's own battery is low.
+      dpt: [DPST-1-1, DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Batteriewarnung
+- id: diagnostics.bus
+  name: Bus diagnostics
+  description: Monitors bus traffic and power supply health and accepts maintenance requests.
+  translations:
+    de-DE:
+      name: Busdiagnose
+  points:
+    - id: load
+      name: Measured KNX bus load
+      description: Reports bus traffic as a percentage of available capacity.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Buslast
+    - id: maximum-load
+      name: Maximum KNX bus load
+      description: Reports the maximum measured bus traffic percentage.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Höchste Buslast
+    - id: minimum-load
+      name: Minimum KNX bus load
+      description: Reports the minimum measured bus traffic percentage. The minimum and maximum
+        are separate stored extrema over the measurement interval. The lowest and highest
+        measured bus loads are separate extrema.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Niedrigste Buslast
+    - id: voltage-fault
+      name: Supply voltage fault
+      description: Reports a fault in the monitored supply voltage.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Versorgungsspannungsfehler
+    - id: reset
+      name: KNX bus reset command
+      description: Requests a reset of the supplied bus segment.
+      dpt: [DPST-1-15]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Bus zurücksetzen
+    - id: supply-status
+      name: Power supply operating state
+      description: Reports the operating state of an individual supply.
+      dpt: [DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Netzteilzustand
+    - id: request
+      name: Measurement report request
+      description: Requests current values from a measuring device.
+      dpt: [DPST-1-10]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Messwerte anfordern
+    - id: reset-extrema
+      name: Measurement extrema reset
+      description: Requests a reset of stored minimum and maximum readings.
+      dpt: [DPST-1-15]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Extremwerte zurücksetzen
+- id: diagnostics.fault
+  name: Equipment fault
+  description: Reports a fault in equipment or its communication link.
+  translations:
+    de-DE:
+      name: Gerätestörung
+  points:
+    - id: fault
+      name: Equipment or sensor fault
+      description: Reports a failure detected in an equipment unit or one of its sensors.
+        Standard on/off feedback reports operating state and cannot identify a fault.
+      dpt: [DPT-1, DPST-1-1, DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Gerätestörung
+    - id: communication
+      name: Gateway communication error
+      description: Signals the gateway's aggregate communication error status. The standard
+        switch roles describe load control and feedback.
+      dpt: [DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Kommunikationsstörung
+- id: diagnostics.log
+  name: Diagnostic log
+  description: Publishes diagnostics and lets an operator browse or clear the event log.
+  translations:
+    de-DE:
+      name: Diagnoseprotokoll
+  points:
+    - id: message
+      name: Diagnostic message
+      description: Reports a text description of a device event or communication error. The
+        standard roles have no text diagnostics.
+      dpt: [DPST-16-0, DPST-16-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Diagnosemeldung
+    - id: entry
+      name: Displayed diagnostic log entry
+      description: Reports text for the selected entry in the diagnostic log.
+      dpt: [DPST-16-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Protokolleintrag
+    - id: scroll
+      name: Diagnostic log scroll command
+      description: Requests selection of a nearby diagnostic log entry.
+      dpt: [DPST-1-7]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Blättern
+    - id: select
+      name: Diagnostic log selection command
+      description: Confirms a diagnostic log selection. Selection chooses an entry. Scrolling
+        moves the current position through the log. Selection confirms an entry. Scrolling moves
+        the current position through the log.
+      dpt: [DPST-1-10]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Eintrag auswählen
+    - id: reset
+      name: Diagnostic log reset
+      description: Requests deletion of stored diagnostic log entries.
+      dpt: [DPST-1-15]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Protokoll löschen
+- id: diagnostics.operation
+  name: Device operation
+  description: Reports the operating state and periodic signs of life of a device.
+  translations:
+    de-DE:
+      name: Gerätebetrieb
+  points:
+    - id: state
+      name: Device operation state
+      description: Reports whether the supervised device or function is in operation. Switch
+        feedback describes a controlled load state. This role reports the monitored endpoint's
+        operation. A separate status reports whether monitoring runs. Operation describes the
+        monitored endpoint. Supervision status describes the monitoring function.
+      dpt: [DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Betriebszustand
+    - id: heartbeat
+      name: Device heartbeat
+      description: Publishes a periodic telegram indicating that a device is running. A
+        heartbeat indicates liveness without reporting the state of a controlled load.
+      dpt: [DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Lebenszeichen
+  distinct_from:
+    diagnostics.supervision: Operation describes the endpoint. Supervision describes its
+      monitor.
+- id: diagnostics.runtime
+  name: Operating time
+  description: Tracks accumulated operation and elapsed time since the last restart.
+  translations:
+    de-DE:
+      name: Betriebszeit
+  points:
+    - id: total
+      name: Accumulated operating duration
+      description: Reports accumulated operating time.
+      dpt: [DPST-7-7, DPST-13-100]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Gesamtlaufzeit
+    - id: since-restart
+      name: Operating duration since restart
+      description: Reports accumulated operating time since the last restart.
+      dpt: [DPST-7-7, DPST-13-100]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Laufzeit seit Neustart
+    - id: reset
+      name: Operating duration reset
+      description: Requests a reset of the operating time counter.
+      dpt: [DPST-1-15]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Laufzeit zurücksetzen
+- id: diagnostics.supervision
+  name: Device supervision
+  description: Detects missing or unexpected telegrams from a monitored endpoint.
+  translations:
+    de-DE:
+      name: Geräteüberwachung
+  points:
+    - id: fault
+      name: Device supervision alarm
+      description: Reports a detected fault in a monitored device or group.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Überwachungsalarm
+    - id: lock
+      name: Device supervision lock
+      description: Requests that device supervision be locked or unlocked. The lock changes
+        whether monitoring runs. A fault telegram reports the result of monitoring. The lock
+        changes whether monitoring runs. A fault telegram reports the result of monitoring.
+      dpt: [DPST-1-3]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Überwachung sperren
+    - id: status
+      name: Device supervision state
+      description: Reports the state of the device supervision function. This role describes the
+        monitor state. Its supervised device can independently report a fault. This describes
+        the monitor state. A supervised endpoint can independently report a fault.
+      dpt: [DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Überwachungszustand
+    - id: incoming
+      name: Incoming device supervision value
+      description: Monitors incoming group address telegrams.
+      dpt: [DPST-1-1, DPST-5-1, DPST-9-1, DPST-12-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Empfangener Wert
+    - id: polled
+      name: Polled device supervision value
+      description: Monitors responses to group address reads.
+      dpt: [DPST-1-1, DPST-5-1, DPST-9-1, DPST-12-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Abgefragter Wert
+    - id: battery-low
+      name: Supervised device low battery indication
+      description: Reports low battery in the configured group of supervised devices. Switch
+        feedback describes a switched load.
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Batteriewarnung des überwachten Geräts
+- id: diagnostics.web-access
+  name: Web access
+  description: Locks a web interface and reports its access state.
+  translations:
+    de-DE:
+      name: Webzugriff
+  points:
+    - id: lock
+      name: Web access lock command
+      description: Requests a change to the lock state of the web interface. The standard
+        switching command controls a load or light.
+      dpt: [DPST-1-3]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Webzugriff sperren
+    - id: status
+      name: Web access lock state
+      description: Reports whether access to the web interface is locked. The standard switching
+        status describes a load or light.
+      dpt: [DPST-1-3]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Sperrzustand
+- id: energy.current
+  name: Electrical current
+  description: Measures current and retains its extrema.
+  translations:
+    de-DE:
+      name: Stromstärke
+  points:
+    - id: current
+      name: Measured electrical current
+      description: Reports instantaneous electrical current. The standard vocabulary has no role
+        for a current measurement.
+      dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Stromstärke
+    - id: maximum
+      name: Maximum electrical current
+      description: Reports the maximum measured electrical current. This maximum stores an
+        extremum over the measurement period. Instantaneous current tracks the present load. The
+        stored current maximum is an interval extremum. Instantaneous current tracks present
+        load.
+      dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Höchster Strom
+    - id: minimum
+      name: Minimum electrical current
+      description: Reports the minimum measured electrical current. The lower and upper current
+        extrema store distinct values over the measurement period. The minimum and maximum
+        retain separate extrema over the measurement interval.
+      dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Niedrigster Strom
+- id: energy.electricity-meter
+  name: Electricity meter
+  description: Measures electrical power and accumulated energy from direct measurements or
+    counted pulses.
+  translations:
+    de-DE:
+      name: Stromzähler
+  points:
+    - id: imported
+      name: Imported active energy
+      description: Reports the cumulative active energy drawn from the supply. The standard
+        vocabulary has no role for a cumulative electrical energy register.
+      dpt: [DPST-13-13, DPST-13-10]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Bezogene Wirkenergie
+    - id: generated
+      name: Generated active energy
+      description: Reports the cumulative active energy produced by a monitored source.
+      dpt: [DPST-13-10, DPST-13-13]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Erzeugte Wirkenergie
+    - id: accumulated
+      name: Accumulated electrical energy
+      description: Reports accumulated active energy in watt-hours or kilowatt-hours. A pulse
+        count records energy without identifying the direction of metering.
+      dpt: [DPST-13-10, DPST-13-13]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Summierte Energie
+    - id: active-power
+      name: Measured active power
+      description: Reports instantaneous active power. The standard vocabulary has no role for
+        an electrical power measurement.
+      dpt: [DPST-14-56, DPST-9-24]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Wirkleistung
+    - id: reactive-power
+      name: Measured reactive power
+      description: Reports instantaneous reactive power. Reactive power reports energy exchanged
+        with the field in var. A device can use the active-power wire encoding. Reactive power
+        measures energy exchanged with the field. Active power measures useful work and losses.
+      dpt: [DPST-14-56, DPST-9-24]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Blindleistung
+    - id: apparent-power
+      name: Measured apparent power
+      description: Reports instantaneous apparent power.
+      dpt: [DPST-14-56, DPST-9-24]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Scheinleistung
+    - id: power-factor
+      name: Measured power factor
+      description: Reports the electrical power factor.
+      dpt: [DPST-14-57]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Leistungsfaktor
+    - id: reset
+      name: Meter register reset
+      description: Requests a reset of the identified meter register.
+      dpt: [DPST-1-3]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Zähler zurücksetzen
+    - id: event
+      name: Meter preset event
+      description: Sends a trigger when a configured meter event occurs.
+      dpt: [DPST-1-10]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Zählerereignis
+    - id: tariff
+      name: Day and night tariff selection
+      description: Selects the day or night tariff for the meter.
+      dpt: [DPST-1-1, DPST-1-24]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Tag- oder Nachttarif
+- id: energy.socket
+  name: Switch socket
+  description: Switches a socket and reports its relay state.
+  translations:
+    de-DE:
+      name: Steckdose schalten
+  points: []
+  extends:
+    - light.switch
+  standard:
+    function_type: FT-10
+- id: energy.voltage
+  name: Electrical voltage
+  description: Measures voltage and retains its extrema.
+  translations:
+    de-DE:
+      name: Spannung
+  points:
+    - id: voltage
+      name: Measured electrical voltage
+      description: Reports measured electrical potential difference. The standard vocabulary has
+        no role for a voltage measurement.
+      dpt: [DPST-14-27, DPST-9-20]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Spannung
+    - id: maximum
+      name: Maximum electrical voltage
+      description: Reports the maximum measured voltage. This maximum stores an extremum over
+        the measurement period. Instantaneous voltage tracks the present potential. The stored
+        voltage maximum is an interval extremum. Instantaneous voltage tracks present potential.
+      dpt: [DPST-9-20, DPST-14-27]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Höchste Spannung
+    - id: minimum
+      name: Minimum electrical voltage
+      description: Reports the minimum measured voltage. The lower and upper voltage extrema
+        store distinct values over the measurement period. The minimum and maximum retain
+        separate extrema over the measurement interval.
+      dpt: [DPST-9-20, DPST-14-27]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Niedrigste Spannung
+- id: input.analog
+  name: Analog measurement
+  description: Reports a scaled sensor reading or a fault in its wiring.
+  translations:
+    de-DE:
+      name: Analogmessung
+  points:
+    - id: ratio
+      name: Analog input measurement in percent
+      description: Reports the measured input signal as a percentage of the configured range. A
+        scaled sensor voltage or current can represent any measured quantity.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Messwert in Prozent
+    - id: temperature
+      name: Measured sensor temperature
+      description: Reports the temperature measured by a configured sensor. The temperature can
+        describe a process or medium. TempRoom describes a room. A conditioned analog input can
+        measure process temperature independently of the outdoor environment. A configured
+        sensor can report process or medium temperature. The outdoor role describes ambient air.
+      dpt: [DPST-9-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Sensortemperatur
+    - id: pressure
+      name: Measured pressure
+      description: Reports measured pressure in pascals. The standard roles do not represent
+        pressure measurements.
+      dpt: [DPST-9-6]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Druck
+    - id: flow
+      name: Measured volumetric flow
+      description: Reports measured volume flow in litres per hour. Valve position describes a
+        control setting. Flow is a measurement.
+      dpt: [DPST-9-25]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Volumenstrom
+    - id: wire-break
+      name: Analog wire break alarm
+      description: Reports an interrupted input circuit when wire break detection is enabled.
+        Existing alarm roles describe weather events.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Drahtbruch
+- id: input.button
+  name: Raw button
+  description: Reports press and release transitions before interpreting gestures.
+  translations:
+    de-DE:
+      name: Tasterkontakt
+  points:
+    - id: state
+      name: Raw button state
+      description: Reports the pressed or released state of a button contact. A raw state can
+        feed logic that interprets the press independently of a function command.
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Tasterzustand
+- id: input.contact
+  name: Binary contact
+  description: Reports a contact state independently of the attached load.
+  translations:
+    de-DE:
+      name: Binärkontakt
+  points:
+    - id: state
+      name: Binary contact state
+      description: Reports the state of a configured binary contact. The input can report a
+        contact state independently of the command sent to a load.
+      dpt: [DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Kontaktzustand
+- id: input.preset
+  name: Preset value
+  description: Sends a configured value when an input is operated.
+  translations:
+    de-DE:
+      name: Vorgabewert
+  points:
+    - id: value
+      name: Preset value command
+      description: Sends a configured value using the datapoint type selected for the input. The
+        recipient determines the function of a generic value telegram.
+      dpt: [DPST-5-1, DPST-5-5, DPST-5-10, DPST-7-600, DPST-9-1, DPST-9-4, DPST-232-600]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Vorgabewert
+- id: input.pulse-counter
+  name: Pulse counter
+  description: Counts incoming pulses and supports a counter reset.
+  translations:
+    de-DE:
+      name: Impulszähler
+  points:
+    - id: count
+      name: Pulse count
+      description: Reports the number of detected input pulses. A general pulse count has no
+        physical unit until the input is assigned to a meter.
+      dpt: [DPST-13-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Impulszahl
+    - id: reset
+      name: Pulse count reset
+      description: Resets the pulse counter. The counter reset is a separate command from the
+        measured count.
+      dpt: [DPST-1-10, DPST-1-15]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Zähler zurücksetzen
+- id: light.colour
+  name: Light colour
+  description: Sets and reports a composite colour, colour temperature or individual colour
+    component.
+  translations:
+    de-DE:
+      name: Lichtfarbe
+  points:
+    - id: colour
+      name: Light colour command
+      description: Sets the combined colour channels of a light. The standard dimming command
+        specifies brightness only.
+      dpt: [DPST-232-600, DPST-242-600, DPST-251-600]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Farbwert
+    - id: colour-status
+      name: Light colour feedback
+      description: Reports the current combined colour channels of a light. The standard dimming
+        feedback specifies brightness only.
+      dpt: [DPST-232-600, DPST-242-600, DPST-251-600]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Farbrückmeldung
+    - id: temperature
+      name: Light colour temperature command
+      description: Sets the light's absolute colour temperature in kelvin. The standard dimming
+        value controls brightness. Tunable white uses a separate colour temperature target.
+      dpt: [DPST-7-600]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Farbtemperatur
+    - id: temperature-status
+      name: Light colour temperature feedback
+      description: Reports the light's absolute colour temperature in kelvin. Colour temperature
+        feedback can vary independently of brightness feedback.
+      dpt: [DPST-7-600]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktuelle Farbtemperatur
+    - id: hue
+      name: Light hue
+      description: Sets or reports the hue of a light as an angle or a normalised value. Hue is
+        a colour coordinate and can change independently of brightness.
+      dpt: [DPST-5-3, DPST-5-1]
+      flow: both
+      translations:
+        de-DE:
+          name: Farbton
+    - id: saturation
+      name: Light saturation
+      description: Sets or reports the saturation of a light as a percentage. Saturation is a
+        colour coordinate and can change independently of brightness.
+      dpt: [DPST-5-1]
+      flow: both
+      translations:
+        de-DE:
+          name: Sättigung
+- id: light.dim
+  name: Dim light
+  description: Changes brightness by a relative step or an absolute level and reports the
+    result.
+  translations:
+    de-DE:
+      name: Licht dimmen
+  points:
+    - id: dim-relative
+      name: Relative dimming
+      standard: DR-3
+      dpt: [DPST-3-7]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Relatives Dimmen
+    - id: level
+      name: Target brightness
+      standard: DR-14
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Sollhelligkeit
+    - id: level-status
+      name: Current brightness
+      standard: DR-4
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Isthelligkeit
+  extends:
+    - light.switch
+  standard:
+    function_type: FT-6
+    actuator: FB-Dimming.20Actuator.20Basic
+    control: FB-Dimming.20Sensor.20Basic
+- id: light.illuminance
+  name: Illuminance
+  description: Measures ambient light in lux for lighting and display controllers.
+  translations:
+    de-DE:
+      name: Beleuchtungsstärke
+  points:
+    - id: illuminance
+      name: Measured illuminance
+      description: Reports the measured illuminance in lux. The standard brightness block has no
+        DatapointRole for the measured value.
+      dpt: [DPST-9-4]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Beleuchtungsstärke
+  standard:
+    actuator: FB-Indoor.20Brightness.20Sensor
+- id: light.staircase
+  name: Staircase lighting
+  description: Starts or extends a timed lighting cycle.
+  translations:
+    de-DE:
+      name: Treppenlicht
+  points:
+    - id: trigger
+      name: Staircase timer command
+      description: Starts a timed switching interval on an output. A staircase trigger activates
+        an interval with automatic switch-off.
+      dpt: [DPST-1-1, DPST-1-10, DPST-5-5]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Treppenlicht auslösen
+- id: light.switch
+  name: Switch light
+  description: Turns a light on or off and reports its state.
+  translations:
+    de-DE:
+      name: Licht schalten
+  points:
+    - id: switch
+      name: Switch command
+      standard: DR-1
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Schaltbefehl
+    - id: status
+      name: Switch state
+      standard: DR-2
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Schaltzustand
+  standard:
+    function_type: FT-1
+    actuator: FB-Light.20Switching.20Actuator.20Basic
+    control: FB-Light.20Switching.20Sensor.20Basic
+- id: presence.light-control
+  name: Occupancy lighting
+  description: Lets a single detector switch a load so that another detector cannot end its
+    lighting cycle.
+  translations:
+    de-DE:
+      name: Präsenzabhängiges Licht
+  points:
+    - id: switch
+      senders: one
+  extends:
+    - light.switch
+- id: presence.occupancy
+  name: Room occupancy
+  description: Reports occupancy and accepts motion triggers from extension units.
+  translations:
+    de-DE:
+      name: Raumbelegung
+  points:
+    - id: occupancy
+      name: Occupancy state
+      description: Reports whether a monitored area is occupied. The standard switching roles
+        describe load control or feedback. Occupancy is independent of the load.
+      dpt: [DPST-1-18, DPST-1-1, DPST-1-2]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Belegung
+    - id: trigger
+      name: External movement trigger
+      description: Accepts a motion signal from another detector to drive local detection logic.
+      dpt: [DPST-1-1, DPST-1-2, DPST-1-10, DPST-1-18]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Externe Bewegung
+    - id: alarm
+      name: Motion notification output
+      description: Signals motion through a dedicated monitoring channel with its configured
+        polarity. An alarm or notification from a detector is independent of its lighting
+        channels.
+      dpt: [DPST-1-1, DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Bewegungsmeldung
+- id: safety.condensation
+  name: Condensation protection
+  description: Signals condensation to a cooling controller.
+  translations:
+    de-DE:
+      name: Kondensationsschutz
+  points:
+    - id: alarm
+      name: Condensation protection alarm
+      description: Signals that condensation protection should interrupt cooling. A condensation
+        alarm inhibits cooling independently of comfort mode or demand.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Kondensationsalarm
+- id: safety.protection
+  name: Programming protection
+  description: Controls protection mode and reports programming attempts.
+  translations:
+    de-DE:
+      name: Programmierschutz
+  points:
+    - id: enable
+      name: Protection mode command
+      description: Enables or disables the device protection mode. SwitchOnOff controls a load.
+        This command changes a device protection mode.
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Schutz aktivieren
+    - id: acknowledge
+      name: Protection alarm acknowledgement
+      description: Acknowledges a protection alarm. The standard alarm roles have no
+        acknowledgement command.
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Alarm quittieren
+    - id: alarm
+      name: Programming attempt alarm
+      description: Reports a programming attempt detected by the protection monitor. The
+        standard alarm roles cover weather events.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Programmierversuch
+- id: safety.water-leak
+  name: Water leak detection
+  description: Signals a water leak and accepts a reset after the alarm.
+  translations:
+    de-DE:
+      name: Leckageerkennung
+  points:
+    - id: alarm
+      name: Water leak alarm
+      description: Reports water leakage at the detector. RainAlarm describes precipitation used
+        by sun protection.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Leckagealarm
+    - id: reset
+      name: Leakage detector reset command
+      description: Clears a latched leakage alarm when the detector accepts a reset telegram.
+        The standard alarm roles describe indications. A reset is a separate command.
+      dpt: [DPST-1-15]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Alarm zurücksetzen
+- id: shading.blind
+  name: Blind control
+  description: Moves a blind, adjusts its slats and reports both positions.
+  translations:
+    de-DE:
+      name: Jalousiesteuerung
+  points:
+    - id: move
+      name: Move up or down
+      standard: DR-5
+      dpt: [DPST-1-8]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Auf oder ab
+    - id: step-stop
+      name: Step or stop
+      standard: DR-6
+      dpt: [DPST-1-7]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Schritt oder Stopp
+    - id: position-status
+      name: Current blind position
+      standard: DR-15
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktuelle Behangposition
+    - id: slat-status
+      name: Current slat position
+      standard: DR-16
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktuelle Lamellenposition
+    - id: position
+      name: Blind position target
+      description: Requests an absolute travel position as a percentage. The standard blind
+        roles cover motion, step commands and position feedback.
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Behangposition vorgeben
+    - id: slat-position
+      name: Slat position target
+      description: Requests an absolute slat position as a percentage. The standard position
+        role reports slat feedback, and the step command is relative. Slat tilt and blind travel
+        are independently controlled axes.
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Lamellenposition vorgeben
+  standard:
+    function_type: FT-7
+    control: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    actuator: FB-Sunblind.20Actuator.20Basic
+- id: system.alarm-text
+  name: Alarm message
+  description: Publishes a text message describing an alarm.
+  translations:
+    de-DE:
+      name: Alarmmeldung
+  points:
+    - id: text
+      name: Alarm text output
+      description: Publishes the configured text when a monitored condition raises an alarm. The
+        standard alarm roles carry binary states for specific functions.
+      dpt: [DPST-16-0, DPST-16-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Alarmtext
+- id: system.analog-output
+  name: Analog output
+  description: Drives an analog output using a percentage or an engineering value.
+  translations:
+    de-DE:
+      name: Analogausgang
+  points:
+    - id: voltage-status
+      name: Analog output voltage feedback
+      description: Reports the current output signal voltage in millivolts. The standard roles
+        have no feedback for an analog output voltage.
+      dpt: [DPST-9-20]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Ausgangsspannung
+    - id: level-status
+      name: Analog output level feedback
+      description: Reports the current analog output level as a percentage. Dimming feedback
+        describes a light level. Analog outputs can drive other loads.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktueller Ausgangswert
+    - id: level
+      name: Analog output level command
+      description: Sets an analog output level as a percentage of its configured scale. The
+        controlled load is selected by the installation.
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Ausgangswert vorgeben
+    - id: value
+      name: Analog output engineering value command
+      description: Sets an analog output using the configured engineering units. Standard
+        dimming and valve commands have single-purpose scales.
+      dpt: [DPST-9-20, DPST-9-1, DPST-9-4, DPST-9-5, DPST-9-6, DPST-9-7, DPST-9-8, DPST-9-25,
+            DPST-9-26]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Physikalischer Sollwert
+- id: system.display
+  name: Display panel
+  description: Accepts text and alarm information and adjusts display brightness.
+  translations:
+    de-DE:
+      name: Anzeige
+  points:
+    - id: text
+      name: Display text input
+      description: Supplies text for a user-facing display or notification. KNX defines string
+        telegrams without a display input role.
+      dpt: [DPST-16-0, DPST-16-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Anzeigetext
+    - id: alarm
+      name: Display message trigger
+      description: Activates a configured message or alarm on a display. A panel can show
+        messages for any building function.
+      dpt: [DPST-1-5, DPST-1-19, DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Alarm anzeigen
+    - id: brightness
+      name: Display brightness level
+      description: Sets or reports the brightness of a display as a percentage. Display
+        brightness is independent of the building lighting load.
+      dpt: [DPST-5-1]
+      flow: both
+      translations:
+        de-DE:
+          name: Anzeigehelligkeit
+- id: system.forced-switch
+  name: Forced switching
+  description: Forces a binary output or releases it to normal operation.
+  translations:
+    de-DE:
+      name: Zwangsführung
+  points:
+    - id: force
+      name: Forced switching command
+      description: Overrides the automatic switching state or releases the override. The
+        standard switch command has no separate control bit to release an override.
+      dpt: [DPST-2-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Schaltzustand erzwingen
+- id: system.indicator
+  name: Status indicator
+  description: Displays a value or a higher-priority indication.
+  translations:
+    de-DE:
+      name: Statusanzeige
+  points:
+    - id: value
+      name: Indicator value input
+      description: Supplies a binary state, percentage or number to an indicator. Indicator
+        thresholds and colours can use more than binary feedback.
+      dpt: [DPST-1-1, DPST-5-1, DPST-5-5, DPST-5-10]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Anzeigewert
+    - id: priority
+      name: Indicator priority input
+      description: Selects a configured priority colour or pattern for an indicator. The
+        priority state acts independently of ordinary feedback shown by the indicator.
+      dpt: [DPST-1-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Vorranganzeige
+- id: system.lock
+  name: Function lock
+  description: Enables or inhibits a channel function.
+  translations:
+    de-DE:
+      name: Funktionssperre
+  points:
+    - id: lock
+      name: Function lock input
+      description: Receives a command that enables or inhibits a device function. A lock
+        controls whether subsequent commands are processed. Some gateways use a Boolean telegram
+        with an explicit lock and unlock polarity.
+      dpt: [DPST-1-3, DPST-1-1, DPST-1-2]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Funktion sperren
+- id: system.logic
+  name: Boolean logic
+  description: Combines binary input values and publishes the result.
+  translations:
+    de-DE:
+      name: Binärlogik
+  points:
+    - id: operand
+      name: Boolean logic operand
+      description: Supplies a binary operand to a configurable logic function. A logic operand
+        has no fixed connection to a switched load.
+      dpt: [DPST-1-1, DPST-1-2]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Operand
+    - id: result
+      name: Boolean logic result
+      description: Reports the binary result of a configurable logic function. The controlled
+        function of a standalone logic result depends on the installation.
+      dpt: [DPST-1-1, DPST-1-2]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Ergebnis
+- id: system.notification
+  name: Email notification
+  description: Builds a message from bus values and reports delivery problems.
+  translations:
+    de-DE:
+      name: E-Mail-Benachrichtigung
+  points:
+    - id: trigger
+      name: Message notification trigger
+      description: Requests delivery of a configured notification or status report.
+      dpt: [DPST-1-5, DPST-1-10]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Nachricht auslösen
+    - id: text
+      name: Message text notification
+      description: Accepts a text telegram for delivery in a notification.
+      dpt: [DPST-16-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Nachrichtentext
+    - id: value
+      name: Notification report value
+      description: Receives a value to render in a notification report.
+      dpt: [DPST-1-1, DPST-1-3, DPST-1-8, DPST-1-9, DPST-1-24, DPST-1-100, DPST-5-5, DPST-5-1,
+            DPST-7-1, DPST-8-1, DPST-9-1, DPST-12-1, DPST-13-1, DPST-14-27, DPST-16-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Meldewert
+    - id: overflow
+      name: Notification queue overflow
+      description: Reports that the queue could not hold more notifications.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Warteschlange voll
+    - id: error
+      name: Notification delivery error code
+      description: Reports a device-defined notification delivery error code.
+      dpt: [DPST-5-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Fehlercode
+- id: system.priority
+  name: Priority override
+  description: Overrides normal operation with a priority signal or level.
+  translations:
+    de-DE:
+      name: Prioritätssteuerung
+  points:
+    - id: override
+      name: Priority override input
+      description: Applies or releases a configured priority state. A priority input selects the
+        configured override state instead of commanding the normal output directly.
+      dpt: [DPST-1-1, DPST-1-3, DPST-1-5]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Vorrang aktivieren
+    - id: level
+      name: Priority level input
+      description: Requests a brightness level through the actuator's priority function. The
+        priority level takes precedence over the normal dimming command.
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Vorrangwert
+- id: system.scene
+  name: Scene control
+  description: Recalls a scene or stores the current settings when the scene format supports
+    learning.
+  translations:
+    de-DE:
+      name: Szenensteuerung
+  points:
+    - id: recall
+      name: Scene command
+      description: Carries a scene number or a scene control command between a sender and
+        participating outputs.
+      dpt: [DPST-17-1, DPST-18-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Szene aufrufen
+- id: system.threshold
+  name: Threshold monitoring
+  description: Reports violations of upper and lower measurement limits.
+  translations:
+    de-DE:
+      name: Grenzwertüberwachung
+  points:
+    - id: high
+      name: High measurement threshold
+      description: Reports an upper limit crossing for the named measurement.
+      dpt: [DPST-1-5, DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Oberer Grenzwert
+    - id: low
+      name: Low measurement threshold
+      description: Reports a lower limit crossing for the named measurement. The lower threshold
+        reports falling below the limit. The upper threshold reports exceeding its own limit. A
+        lower crossing detects falling below its own limit. An upper crossing detects exceeding
+        its own limit.
+      dpt: [DPST-1-5, DPST-1-11]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Unterer Grenzwert
+    - id: state
+      name: Measurement threshold state
+      description: Reports the binary state of a configured measurement threshold. The
+        measurement threshold can send distinct states on either side of the limit. A threshold
+        state reports either side of one limit. An upper crossing reports exceeding its limit. A
+        threshold state reports either side of one limit. A lower crossing reports falling below
+        its limit.
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Grenzwertzustand
+- id: time.clock
+  name: Clock synchronization
+  description: Distributes time and date and accepts corrections from a reference clock.
+  translations:
+    de-DE:
+      name: Uhrsynchronisation
+  points:
+    - id: time
+      name: Time of day output
+      description: Publishes the current time of day.
+      dpt: [DPST-10-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Uhrzeit
+    - id: date
+      name: Calendar date output
+      description: Publishes the current calendar date.
+      dpt: [DPST-11-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Datum
+    - id: date-time
+      name: Date and time output
+      description: Publishes the current date and time together.
+      dpt: [DPST-19-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Datum und Uhrzeit
+    - id: set-time
+      name: Time of day input
+      description: Accepts a time of day telegram for the device clock. Receives the time to
+        synchronize a device clock. A time output publishes the clock's value. A clock input
+        accepts synchronization. A clock output distributes the current value.
+      dpt: [DPST-10-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Uhrzeit stellen
+    - id: set-date
+      name: Calendar date input
+      description: Accepts a calendar date telegram for the device clock. Receives a date to
+        synchronize a device clock. A date output publishes the clock's value. A calendar input
+        accepts synchronization. A calendar output distributes the current value.
+      dpt: [DPST-11-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Datum stellen
+    - id: set-date-time
+      name: Date and time input
+      description: Accepts a combined date and time telegram for the device clock. Synchronizes
+        a clock from a date and time telegram. A combined output publishes the clock's value. A
+        combined clock input accepts synchronization. A combined clock output distributes the
+        current value.
+      dpt: [DPST-19-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Datum und Uhrzeit stellen
+    - id: fault
+      name: Clock synchronization fault
+      description: Reports a failure to synchronize the clock with its time source.
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Synchronisationsfehler
+    - id: summer-time
+      name: Daylight saving state
+      description: Reports whether the clock uses summer or winter time with the configured
+        polarity. The standard roles have no daylight saving state.
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Sommerzeit
+- id: time.day-night
+  name: Day and night mode
+  description: Publishes the current day or night state to channels with mode-dependent
+    behaviour.
+  translations:
+    de-DE:
+      name: Tag- und Nachtbetrieb
+  points:
+    - id: state
+      name: Day and night state
+      description: Carries the day or night state with the configured polarity. Day or night
+        state can influence multiple building functions.
+      dpt: [DPST-1-1, DPST-1-2, DPST-1-24]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Tag- oder Nachtzustand
+- id: time.solar-event
+  name: Solar events
+  description: Publishes the time of a solar event and sends a pulse when it occurs.
+  translations:
+    de-DE:
+      name: Sonnenereignisse
+  points:
+    - id: pulse
+      name: Solar event pulse
+      description: Sends a binary telegram at the configured dawn, sunrise, sunset or dusk
+        event. A timing event can trigger any linked function.
+      dpt: [DPST-1-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Ereignisimpuls
+    - id: time
+      name: Solar event time
+      description: Reports the calculated time of a sunrise or sunset event. A calculated event
+        time serves a different purpose from clock synchronization.
+      dpt: [DPST-10-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Ereigniszeit
+- id: ventilation.fan
+  name: Fan control
+  description: Controls fan speed by discrete stage or percentage and reports the active speed.
+  translations:
+    de-DE:
+      name: Lüftersteuerung
+  points:
+    - id: stage
+      name: Requested fan stage
+      description: Selects an operating level for the fan. HVAC units expose a fan selector
+        separately from the standard heating and cooling mode.
+      dpt: [DPST-5-10, DPST-5-100]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Lüfterstufe
+    - id: stage-status
+      name: Active fan stage
+      description: Reports the current fan operating level. The current fan level is separate
+        from the requested level and from the standard heating and cooling mode.
+      dpt: [DPST-5-10, DPST-5-100]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktuelle Lüfterstufe
+    - id: speed
+      name: Requested fan speed scaling
+      description: Selects fan operation using a percentage scale. A scaling telegram uses
+        percentages and can be quantized to hardware-specific stages.
+      dpt: [DPST-5-1]
+      flow: control-to-actuator
+      translations:
+        de-DE:
+          name: Lüfterdrehzahl
+    - id: speed-status
+      name: Active fan speed scaling
+      description: Reports the fan setting as a percentage. Fan feedback can use a percentage
+        scale distinct from the numerical fan stage.
+      dpt: [DPST-5-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Aktuelle Lüfterdrehzahl
+- id: weather.alarm
+  name: Weather alarms
+  description: Reports weather hazards to shading actuators and displays.
+  translations:
+    de-DE:
+      name: Wetteralarme
+  points:
+    - id: wind
+      name: Wind alarm
+      standard: DR-7
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Windalarm
+    - id: rain
+      name: Rain alarm
+      standard: DR-8
+      dpt: [DPST-1-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Regenalarm
+- id: weather.display
+  name: Shading weather display
+  description: Combines hazard alarms and the light reading shown on one panel.
+  translations:
+    de-DE:
+      name: Wetteranzeige für Sonnenschutz
+  points: []
+  extends:
+    - weather.alarm
+    - light.illuminance
+- id: weather.measurement
+  name: Weather measurements
+  description: Reports outdoor conditions for automation and visualization.
+  translations:
+    de-DE:
+      name: Wetterwerte
+  points:
+    - id: wind-speed
+      name: Measured wind speed
+      description: Reports the measured wind speed in metres per second. WindAlarm provides a
+        binary alert. Wind speed is a measured quantity.
+      dpt: [DPST-9-5]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Windgeschwindigkeit
+    - id: temperature
+      name: Measured outdoor temperature
+      description: Reports the outdoor air temperature. TempRoom describes a room measurement
+        used by a thermostat.
+      dpt: [DPST-9-1]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Außentemperatur
+    - id: rainfall
+      name: Measured rain accumulation
+      description: Reports measured precipitation in litres per square metre. RainAlarm
+        represents a binary indication. Precipitation accumulation is a measured quantity.
+      dpt: [DPST-9-26]
+      flow: actuator-to-control
+      translations:
+        de-DE:
+          name: Niederschlagsmenge
+  distinct_from:
+    input.analog: An outdoor temperature describes the environment. A probe can measure any
+      medium.

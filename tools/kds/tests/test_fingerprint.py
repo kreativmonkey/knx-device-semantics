@@ -188,8 +188,8 @@ def test_fingerprint_check_accepts_only_declared_equivalent_builds(
   path = fingerprint_path(tmp_path, app.app_id, "example")
   (path.parent.parent / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: output\n    block: FB-Example\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: output\n    function: light.switch\n    side: actuator\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   assert main(["fingerprint", str(application_xml), *root, "--subset"]) == 0
   original = path.read_bytes()

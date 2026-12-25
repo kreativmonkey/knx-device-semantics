@@ -1,6 +1,7 @@
 verification: inferred
 blocks:
   - id: dew-point-alarm-output
-    block: XFB-ClimateProtection
+    function: safety.condensation
+    side: actuator
     channel: CH-1
-    datapoints: [{com_object: O-72_R-99, role: XDR-CondensationAlarm}]
+    datapoints: [{com_object: O-72_R-99, point: alarm}]

@@ -47,7 +47,12 @@ def test_hidden_choose_does_not_gate_a_following_sibling(tmp_path: Path) -> None
 def test_profile_uses_settled_assignment_value(ref: str, valid: bool) -> None:
   fp = application_fingerprint(read_application(FIXTURES / "assignment.xml"))
   block = Block.model_validate(
-    {"id": "relay", "block": "FB-Example", "datapoints": [{"com_object": ref, "role": "DR-1"}]}
+    {
+      "id": "relay",
+      "function": "light.switch",
+      "side": "actuator",
+      "datapoints": [{"com_object": ref, "point": "switch"}],
+    }
   )
   profile = Profile.model_validate(
     {
@@ -61,7 +66,7 @@ def test_profile_uses_settled_assignment_value(ref: str, valid: bool) -> None:
     }
   )
   findings = profile_settings(
-    profile, [block], [block], fp, Path("profiles.yaml"), "profiles[0]", derived=True
+    profile, [block], fp, Path("profiles.yaml"), "profiles[0]", derived=True
   )
   assert (not any(f.rule == "R08" for f in findings)) is valid
 
@@ -93,9 +98,9 @@ def test_channel_membership_rejects_swapped_refs(tmp_path: Path) -> None:
     "verification: inferred\n"
     "blocks:\n"
     "  - id: left\n"
-    "    block: FB-Example\n"
+    "    function: light.switch\n    side: actuator\n"
     "    channel: CH-1\n"
-    "    datapoints: [{com_object: O-12_R-1, role: DR-1}]\n"
+    "    datapoints: [{com_object: O-12_R-1, point: switch}]\n"
   )
   write_fingerprint(
     app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -110,10 +115,10 @@ def test_validator_rejects_a_block_with_mutually_exclusive_ets_refs(tmp_path: Pa
     "verification: inferred\n"
     "blocks:\n"
     "  - id: relay\n"
-    "    block: FB-Example\n"
+    "    function: light.switch\n    side: actuator\n"
     "    datapoints:\n"
-    "      - {com_object: O-10_R-1, role: DR-1}\n"
-    "      - {com_object: O-10_R-2, role: DR-1}\n"
+    "      - {com_object: O-10_R-1, point: switch}\n"
+    "      - {com_object: O-10_R-2, point: switch}\n"
   )
   write_fingerprint(
     app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -177,12 +182,17 @@ def test_build_rejects_an_impossible_block_after_independent_alternatives(
   directory = scaffold(app, tmp_path, "example")
   monkeypatch.chdir(tmp_path)
   assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  (tmp_path / "vocab/functions.yaml").write_text(
+    (Path(__file__).parent / "fixtures/switch.yaml").read_text()
+  )
+  (tmp_path / "vocab/domains.yaml").write_text("[light]")
   path = directory / "semantics.yaml"
   source = (
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n    datapoints:\n"
+    "  - id: relay\n    function: light.switch\n    side: actuator\n    channel: CH-1\n"
+    "    datapoints:\n"
   )
-  points = [f"      - {{com_object: O-{n}_R-1, role: DR-1}}\n" for n in objects]
+  points = [f"      - {{com_object: O-{n}_R-1, point: switch}}\n" for n in objects]
   path.write_text(source + "".join(points))
   write_fingerprint(
     app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -209,8 +219,8 @@ def test_validator_rejects_inconclusive_reachability(tmp_path: Path) -> None:
   directory = scaffold(app, tmp_path, "example")
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: relay\n    function: light.switch\n    side: actuator\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   write_fingerprint(
     app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -231,12 +241,16 @@ def test_build_checks_reachability_after_ets_assignments(
   directory = scaffold(app, tmp_path, "example")
   monkeypatch.chdir(tmp_path)
   assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  (tmp_path / "vocab/functions.yaml").write_text(
+    (Path(__file__).parent / "fixtures/switch.yaml").read_text()
+  )
+  (tmp_path / "vocab/domains.yaml").write_text("[light]")
   for mode in (0, 1):
     (directory / "semantics.yaml").write_text(
       "verification: inferred\nblocks:\n"
-      "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
+      "  - id: relay\n    function: light.switch\n    side: actuator\n    channel: CH-1\n"
       f"    when: {{all: [{{param: P-1_R-1, in: [{mode}]}}]}}\n"
-      "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+      "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
     )
     write_fingerprint(
       app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -266,10 +280,14 @@ def test_build_rejects_out_of_range_ets_selector(
   directory = scaffold(app, tmp_path, "example")
   monkeypatch.chdir(tmp_path)
   assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  (tmp_path / "vocab/functions.yaml").write_text(
+    (Path(__file__).parent / "fixtures/switch.yaml").read_text()
+  )
+  (tmp_path / "vocab/domains.yaml").write_text("[light]")
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: relay\n    function: light.switch\n    side: actuator\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   fp = load_fingerprint(
     write_fingerprint(
@@ -299,9 +317,9 @@ def test_validator_does_not_infer_a_channel_across_exclusive_placements(tmp_path
   directory = scaffold(app, tmp_path, "example")
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: split\n    block: FB-Example\n    datapoints:\n"
-    "      - {com_object: O-11_R-1, role: DR-1}\n"
-    "      - {com_object: O-12_R-1, role: DR-1}\n"
+    "  - id: split\n    function: light.switch\n    side: actuator\n    datapoints:\n"
+    "      - {com_object: O-11_R-1, point: switch}\n"
+    "      - {com_object: O-12_R-1, point: switch}\n"
   )
   write_fingerprint(
     app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -314,8 +332,8 @@ def test_validator_requires_a_channel_when_all_refs_share_one_placement(tmp_path
   directory = scaffold(app, tmp_path, "example")
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: input\n    block: FB-Example\n"
-    "    datapoints: [{com_object: O-11_R-1, role: DR-1}]\n"
+    "  - id: input\n    function: light.switch\n    side: actuator\n"
+    "    datapoints: [{com_object: O-11_R-1, point: switch}]\n"
   )
   write_fingerprint(
     app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
@@ -336,8 +354,8 @@ def test_subset_manifest_detects_lost_activation_and_dependency(tmp_path: Path) 
   directory = scaffold(app, tmp_path, "example")
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: relay\n    function: light.switch\n    side: actuator\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   data = catalog_fingerprint(app, tmp_path, directory)
   path = write_fingerprint(app, tmp_path, "example", force=True, data=data)
@@ -542,17 +560,21 @@ def test_release_withholds_assignment_invalidated_preset(
   app = read_application(FIXTURES / "assignment.xml")
   directory = scaffold(app, tmp_path, "example")
   assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  (tmp_path / "vocab/functions.yaml").write_text(
+    (Path(__file__).parent / "fixtures/switch.yaml").read_text()
+  )
+  (tmp_path / "vocab/domains.yaml").write_text("[light]")
   library = tmp_path / "library"
   library.mkdir(exist_ok=True)
   (library / "profiles.yaml").write_text(
     "profile_types:\n"
     "  - id: relay.test\n    title: Relay test\n    description: Configure the fictional relay\n"
-    "    requires: [{block: FB-Example, roles: [DR-1]}]\n"
+    "    requires: [{function: light.switch, side: actuator, points: [switch]}]\n"
   )
   (directory / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: relay\n    block: FB-Example\n    channel: CH-1\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: relay\n    function: light.switch\n    side: actuator\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   (directory / "profiles.yaml").write_text(
     "profiles:\n  - id: assigned-away\n    title: Assignment test\n    implements: relay.test\n"
@@ -564,3 +586,21 @@ def test_release_withholds_assignment_invalidated_preset(
   )
   assert any(f.withheld_profile == (directory, "10", "assigned-away") for f in validate(tmp_path))
   assert build_bundle(tmp_path, "2026.12.12")["applications"][0]["profiles"] == []
+
+
+def test_absence_audit_includes_inherited_points() -> None:
+  from kds.coverage_audit import mapped_points
+  from kds.model import Block, Datapoint
+  from kds.vocab import load_vocab
+
+  vocab = load_vocab(Path(__file__).parents[3])
+  block = Block(
+    id="sensor",
+    function="climate.indoor",
+    side="actuator",
+    datapoints=[Datapoint(com_object="O-1_R-1", point="temperature")],
+  )
+  assert mapped_points([block], vocab) == {
+    "climate.indoor/temperature": {"O-1_R-1"},
+    "climate.room-temperature/temperature": {"O-1_R-1"},
+  }

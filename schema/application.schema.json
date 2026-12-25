@@ -320,6 +320,14 @@
           "title": "Instance Bindings",
           "type": "object"
         },
+        "datapoint_sides": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Side"
+          },
+          "description": "Override the datapoint side for named communication object bindings.",
+          "title": "Datapoint Sides",
+          "type": "object"
+        },
         "irregular_bindings": {
           "anyOf": [
             {
@@ -555,6 +563,13 @@
       ],
       "title": "SelectorSeries",
       "type": "object"
+    },
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
+      ],
+      "type": "string"
     },
     "Verification": {
       "enum": [

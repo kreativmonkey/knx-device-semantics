@@ -7,16 +7,12 @@
           "title": "Id",
           "type": "string"
         },
-        "block": {
-          "title": "Block",
+        "function": {
+          "title": "Function",
           "type": "string"
         },
-        "function_types": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Function Types",
-          "type": "array"
+        "side": {
+          "$ref": "#/$defs/Side"
         },
         "channel": {
           "anyOf": [
@@ -40,13 +36,6 @@
             }
           ],
           "default": null
-        },
-        "parameters": {
-          "items": {
-            "$ref": "#/$defs/ParamMapping"
-          },
-          "title": "Parameters",
-          "type": "array"
         },
         "verification": {
           "anyOf": [
@@ -84,7 +73,8 @@
       },
       "required": [
         "id",
-        "block",
+        "function",
+        "side",
         "datapoints"
       ],
       "title": "Block",
@@ -199,13 +189,35 @@
     "Datapoint": {
       "additionalProperties": false,
       "properties": {
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "com_object": {
           "title": "Com Object",
           "type": "string"
         },
-        "role": {
-          "title": "Role",
+        "point": {
+          "title": "Point",
           "type": "string"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "name": {
           "anyOf": [
@@ -244,44 +256,17 @@
       },
       "required": [
         "com_object",
-        "role"
+        "point"
       ],
       "title": "Datapoint",
       "type": "object"
     },
-    "ParamMapping": {
-      "additionalProperties": false,
-      "properties": {
-        "property": {
-          "title": "Property",
-          "type": "string"
-        },
-        "param": {
-          "title": "Param",
-          "type": "string"
-        },
-        "map": {
-          "anyOf": [
-            {
-              "additionalProperties": {
-                "type": "integer"
-              },
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Map"
-        }
-      },
-      "required": [
-        "property",
-        "param"
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
       ],
-      "title": "ParamMapping",
-      "type": "object"
+      "type": "string"
     },
     "Verification": {
       "enum": [

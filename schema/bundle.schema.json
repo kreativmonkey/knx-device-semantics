@@ -60,16 +60,12 @@
           "title": "Id",
           "type": "string"
         },
-        "block": {
-          "title": "Block",
+        "function": {
+          "title": "Function",
           "type": "string"
         },
-        "function_types": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Function Types",
-          "type": "array"
+        "side": {
+          "$ref": "#/$defs/Side"
         },
         "channel": {
           "anyOf": [
@@ -93,13 +89,6 @@
             }
           ],
           "default": null
-        },
-        "parameters": {
-          "items": {
-            "$ref": "#/$defs/ParamMapping"
-          },
-          "title": "Parameters",
-          "type": "array"
         },
         "verification": {
           "anyOf": [
@@ -127,6 +116,18 @@
           "default": null,
           "title": "Source"
         },
+        "standard_block": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Block"
+        },
         "datapoints": {
           "items": {
             "$ref": "#/$defs/BundleDatapoint"
@@ -137,7 +138,8 @@
       },
       "required": [
         "id",
-        "block",
+        "function",
+        "side",
         "datapoints"
       ],
       "title": "BundleBlock",
@@ -146,13 +148,35 @@
     "BundleDatapoint": {
       "additionalProperties": false,
       "properties": {
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "com_object": {
           "title": "Com Object",
           "type": "string"
         },
-        "role": {
-          "title": "Role",
+        "point": {
+          "title": "Point",
           "type": "string"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "name": {
           "anyOf": [
@@ -188,6 +212,29 @@
           "default": null,
           "title": "Ref"
         },
+        "standard_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Role"
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivationTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "dpt": {
           "anyOf": [
             {
@@ -203,9 +250,146 @@
       },
       "required": [
         "com_object",
-        "role"
+        "point"
       ],
       "title": "BundleDatapoint",
+      "type": "object"
+    },
+    "BundleFunction": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "standard": {
+          "$ref": "#/$defs/FunctionStandard"
+        },
+        "extends": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Extends"
+        },
+        "distinct_from": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Text"
+          },
+          "title": "Distinct From",
+          "type": "object"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/BundlePoint"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "points"
+      ],
+      "title": "BundleFunction",
+      "type": "object"
+    },
+    "BundlePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/_Segment"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "dpt": {
+          "$ref": "#/$defs/_Dpts"
+        },
+        "flow": {
+          "enum": [
+            "control-to-actuator",
+            "actuator-to-control",
+            "both"
+          ],
+          "title": "Flow",
+          "type": "string"
+        },
+        "senders": {
+          "$ref": "#/$defs/_Senders",
+          "default": "many"
+        },
+        "standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dpt",
+        "flow",
+        "origin"
+      ],
+      "title": "BundlePoint",
       "type": "object"
     },
     "BundleVocabulary": {
@@ -214,13 +398,17 @@
         "standard": {
           "$ref": "#/$defs/StandardVocabulary"
         },
-        "extensions": {
-          "$ref": "#/$defs/ExtensionsFile"
+        "functions": {
+          "items": {
+            "$ref": "#/$defs/BundleFunction"
+          },
+          "title": "Functions",
+          "type": "array"
         }
       },
       "required": [
         "standard",
-        "extensions"
+        "functions"
       ],
       "title": "BundleVocabulary",
       "type": "object"
@@ -430,213 +618,6 @@
       "title": "Condition",
       "type": "object"
     },
-    "ExtensionBlock": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "title": "Id",
-          "type": "string"
-        },
-        "name": {
-          "$ref": "#/$defs/_Name"
-        },
-        "description": {
-          "$ref": "#/$defs/_Text"
-        },
-        "rationale": {
-          "$ref": "#/$defs/_Text"
-        },
-        "standard_candidate": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Standard Candidate"
-        },
-        "translations": {
-          "additionalProperties": {
-            "$ref": "#/$defs/Translation"
-          },
-          "propertyNames": {
-            "$ref": "#/$defs/LanguageCode"
-          },
-          "title": "Translations",
-          "type": "object"
-        },
-        "roles": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Roles",
-          "type": "array"
-        },
-        "distinct_from": {
-          "additionalProperties": {
-            "$ref": "#/$defs/_Text"
-          },
-          "title": "Distinct From",
-          "type": "object"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "rationale",
-        "roles"
-      ],
-      "title": "ExtensionBlock",
-      "type": "object"
-    },
-    "ExtensionProperty": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "title": "Id",
-          "type": "string"
-        },
-        "name": {
-          "$ref": "#/$defs/_Name"
-        },
-        "description": {
-          "$ref": "#/$defs/_Text"
-        },
-        "rationale": {
-          "$ref": "#/$defs/_Text"
-        },
-        "standard_candidate": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Standard Candidate"
-        },
-        "translations": {
-          "additionalProperties": {
-            "$ref": "#/$defs/Translation"
-          },
-          "propertyNames": {
-            "$ref": "#/$defs/LanguageCode"
-          },
-          "title": "Translations",
-          "type": "object"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "rationale"
-      ],
-      "title": "ExtensionProperty",
-      "type": "object"
-    },
-    "ExtensionRole": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "title": "Id",
-          "type": "string"
-        },
-        "name": {
-          "$ref": "#/$defs/_Name"
-        },
-        "description": {
-          "$ref": "#/$defs/_Text"
-        },
-        "rationale": {
-          "$ref": "#/$defs/_Text"
-        },
-        "standard_candidate": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Standard Candidate"
-        },
-        "translations": {
-          "additionalProperties": {
-            "$ref": "#/$defs/Translation"
-          },
-          "propertyNames": {
-            "$ref": "#/$defs/LanguageCode"
-          },
-          "title": "Translations",
-          "type": "object"
-        },
-        "dpt": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Dpt",
-          "type": "array"
-        },
-        "distinct_from": {
-          "additionalProperties": {
-            "$ref": "#/$defs/_Text"
-          },
-          "title": "Distinct From",
-          "type": "object"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "rationale",
-        "dpt"
-      ],
-      "title": "ExtensionRole",
-      "type": "object"
-    },
-    "ExtensionsFile": {
-      "additionalProperties": false,
-      "properties": {
-        "roles": {
-          "items": {
-            "$ref": "#/$defs/ExtensionRole"
-          },
-          "title": "Roles",
-          "type": "array"
-        },
-        "blocks": {
-          "items": {
-            "$ref": "#/$defs/ExtensionBlock"
-          },
-          "title": "Blocks",
-          "type": "array"
-        },
-        "properties": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ExtensionProperty"
-          },
-          "title": "Properties"
-        }
-      },
-      "required": [
-        "roles",
-        "blocks",
-        "properties"
-      ],
-      "title": "ExtensionsFile",
-      "type": "object"
-    },
     "FamiliesFile": {
       "additionalProperties": false,
       "properties": {
@@ -687,6 +668,49 @@
         }
       ]
     },
+    "FunctionStandard": {
+      "additionalProperties": false,
+      "properties": {
+        "function_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function Type"
+        },
+        "actuator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actuator"
+        },
+        "control": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Control"
+        }
+      },
+      "title": "FunctionStandard",
+      "type": "object"
+    },
     "LanguageCode": {
       "pattern": "^[a-z]{2}-[A-Z]{2}$",
       "type": "string"
@@ -731,18 +755,6 @@
             }
           ],
           "default": null
-        },
-        "standard_candidate": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Standard Candidate"
         }
       },
       "required": [
@@ -784,40 +796,6 @@
         "open"
       ],
       "title": "OpenFeature",
-      "type": "object"
-    },
-    "ParamMapping": {
-      "additionalProperties": false,
-      "properties": {
-        "property": {
-          "title": "Property",
-          "type": "string"
-        },
-        "param": {
-          "title": "Param",
-          "type": "string"
-        },
-        "map": {
-          "anyOf": [
-            {
-              "additionalProperties": {
-                "type": "integer"
-              },
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Map"
-        }
-      },
-      "required": [
-        "property",
-        "param"
-      ],
-      "title": "ParamMapping",
       "type": "object"
     },
     "Profile": {
@@ -917,58 +895,10 @@
     },
     "ProfileSetting": {
       "additionalProperties": false,
-      "oneOf": [
-        {
-          "properties": {
-            "param": {
-              "type": "null"
-            },
-            "property": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "property"
-          ]
-        },
-        {
-          "properties": {
-            "param": {
-              "type": "string"
-            },
-            "property": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "param"
-          ]
-        }
-      ],
       "properties": {
-        "property": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Property"
-        },
         "param": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Param"
+          "title": "Param",
+          "type": "string"
         },
         "value": {
           "title": "Value",
@@ -976,6 +906,7 @@
         }
       },
       "required": [
+        "param",
         "value"
       ],
       "title": "ProfileSetting",
@@ -984,21 +915,26 @@
     "RequiredBlock": {
       "additionalProperties": false,
       "properties": {
-        "block": {
-          "title": "Block",
+        "function": {
+          "title": "Function",
           "type": "string"
         },
-        "roles": {
+        "side": {
+          "$ref": "#/$defs/Side"
+        },
+        "points": {
           "items": {
             "type": "string"
           },
-          "title": "Roles",
+          "minItems": 1,
+          "title": "Points",
           "type": "array"
         }
       },
       "required": [
-        "block",
-        "roles"
+        "function",
+        "side",
+        "points"
       ],
       "title": "RequiredBlock",
       "type": "object"
@@ -1115,6 +1051,44 @@
         }
       },
       "title": "Scope",
+      "type": "object"
+    },
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
+      ],
+      "type": "string"
+    },
+    "StandardBlockIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "object_type": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Object Type"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "object_type"
+      ],
+      "title": "StandardBlockIdentity",
       "type": "object"
     },
     "StandardDatapointType": {
@@ -1234,45 +1208,6 @@
       "title": "StandardFunctionType",
       "type": "object"
     },
-    "StandardFunctionalBlock": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "title": "Id",
-          "type": "string"
-        },
-        "name": {
-          "title": "Name",
-          "type": "string"
-        },
-        "object_type": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Object Type"
-        },
-        "properties": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/_StandardEntry"
-          },
-          "title": "Properties"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "object_type",
-        "properties"
-      ],
-      "title": "StandardFunctionalBlock",
-      "type": "object"
-    },
     "StandardManufacturer": {
       "additionalProperties": false,
       "properties": {
@@ -1333,13 +1268,6 @@
           "title": "Function Types",
           "type": "array"
         },
-        "functional_blocks": {
-          "items": {
-            "$ref": "#/$defs/StandardFunctionalBlock"
-          },
-          "title": "Functional Blocks",
-          "type": "array"
-        },
         "datapoint_types": {
           "items": {
             "$ref": "#/$defs/StandardDatapointType"
@@ -1352,6 +1280,13 @@
             "$ref": "#/$defs/StandardManufacturer"
           },
           "title": "Manufacturers",
+          "type": "array"
+        },
+        "functional_blocks": {
+          "items": {
+            "$ref": "#/$defs/StandardBlockIdentity"
+          },
+          "title": "Functional Blocks",
           "type": "array"
         }
       },
@@ -1476,6 +1411,14 @@
       "title": "When",
       "type": "object"
     },
+    "_Dpts": {
+      "items": {
+        "pattern": "^(DPT-[0-9]+|DPST-[0-9]+-[0-9]+)$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
     "_Index": {
       "minimum": 0,
       "type": "integer"
@@ -1566,19 +1509,16 @@
         }
       ]
     },
-    "_StandardEntry": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "title": "Id",
-          "type": "string"
-        }
-      },
-      "required": [
-        "id"
+    "_Segment": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "_Senders": {
+      "enum": [
+        "many",
+        "one"
       ],
-      "title": "_StandardEntry",
-      "type": "object"
+      "type": "string"
     },
     "_Text": {
       "pattern": "\\S",
@@ -1626,7 +1566,7 @@
       "$ref": "#/$defs/FamiliesFile"
     },
     "bundle_version": {
-      "const": "2.0.0",
+      "const": "3.0.0",
       "title": "Bundle Version",
       "type": "string"
     },

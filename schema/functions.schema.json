@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "Function": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "$ref": "#/$defs/_Text"
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "standard": {
+          "$ref": "#/$defs/FunctionStandard"
+        },
+        "extends": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Extends"
+        },
+        "distinct_from": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Text"
+          },
+          "title": "Distinct From",
+          "type": "object"
+        },
+        "points": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Point"
+              },
+              {
+                "$ref": "#/$defs/PointRestriction"
+              }
+            ]
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "points"
+      ],
+      "title": "Function",
+      "type": "object"
+    },
+    "FunctionStandard": {
+      "additionalProperties": false,
+      "properties": {
+        "function_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function Type"
+        },
+        "actuator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actuator"
+        },
+        "control": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Control"
+        }
+      },
+      "title": "FunctionStandard",
+      "type": "object"
+    },
+    "LanguageCode": {
+      "pattern": "^[a-z]{2}-[A-Z]{2}$",
+      "type": "string"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/_Segment"
+        },
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "translations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Translation"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "title": "Translations",
+          "type": "object"
+        },
+        "dpt": {
+          "$ref": "#/$defs/_Dpts"
+        },
+        "flow": {
+          "enum": [
+            "control-to-actuator",
+            "actuator-to-control",
+            "both"
+          ],
+          "title": "Flow",
+          "type": "string"
+        },
+        "senders": {
+          "$ref": "#/$defs/_Senders",
+          "default": "many"
+        },
+        "standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dpt",
+        "flow"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "PointRestriction": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/_Segment"
+        },
+        "dpt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Dpts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "senders": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Senders"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "PointRestriction",
+      "type": "object"
+    },
+    "Translation": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "title": "Translation",
+      "type": "object"
+    },
+    "_Dpts": {
+      "items": {
+        "pattern": "^(DPT-[0-9]+|DPST-[0-9]+-[0-9]+)$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Segment": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "_Senders": {
+      "enum": [
+        "many",
+        "one"
+      ],
+      "type": "string"
+    },
+    "_Text": {
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Function"
+  },
+  "title": "FunctionsFile",
+  "type": "array"
+}

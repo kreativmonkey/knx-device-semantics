@@ -1,58 +1,69 @@
 verification: inferred
 blocks:
   - id: room-temperature-input-1
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-10, role: DR-9}
+      - {com_object: O-5_R-10, point: temperature}
   - id: room-temperature-input-2
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-16, role: DR-9}
+      - {com_object: O-5_R-16, point: temperature}
   - id: room-temperature-input-3
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-17, role: DR-9}
+      - {com_object: O-5_R-17, point: temperature}
   - id: room-temperature-input-4
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-18, role: DR-9}
+      - {com_object: O-5_R-18, point: temperature}
   - id: room-temperature-input-5
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-19, role: DR-9}
+      - {com_object: O-5_R-19, point: temperature}
   - id: room-temperature-input-6
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-20, role: DR-9}
+      - {com_object: O-5_R-20, point: temperature}
   - id: room-temperature-input-7
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-6, role: DR-9}
+      - {com_object: O-5_R-6, point: temperature}
   - id: room-temperature-input-8
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-7, role: DR-9}
+      - {com_object: O-5_R-7, point: temperature}
   - id: room-temperature-input-9
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-8, role: DR-9}
+      - {com_object: O-5_R-8, point: temperature}
   - id: room-temperature-input-10
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-0
     datapoints:
-      - {com_object: O-5_R-9, role: DR-9}
+      - {com_object: O-5_R-9, point: temperature}
   - id: temperature-protection-1
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-4_R-5, role: XDR-ThresholdExceeded}
-      - {com_object: O-3_R-4, role: XDR-ThresholdUnderrun}
+      - {com_object: O-4_R-5, point: high}
+      - {com_object: O-3_R-4, point: low}

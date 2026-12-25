@@ -44,18 +44,6 @@
             }
           ],
           "default": null
-        },
-        "standard_candidate": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Standard Candidate"
         }
       },
       "required": [
@@ -70,24 +58,36 @@
     "RequiredBlock": {
       "additionalProperties": false,
       "properties": {
-        "block": {
-          "title": "Block",
+        "function": {
+          "title": "Function",
           "type": "string"
         },
-        "roles": {
+        "side": {
+          "$ref": "#/$defs/Side"
+        },
+        "points": {
           "items": {
             "type": "string"
           },
-          "title": "Roles",
+          "minItems": 1,
+          "title": "Points",
           "type": "array"
         }
       },
       "required": [
-        "block",
-        "roles"
+        "function",
+        "side",
+        "points"
       ],
       "title": "RequiredBlock",
       "type": "object"
+    },
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
+      ],
+      "type": "string"
     },
     "Translation": {
       "additionalProperties": false,

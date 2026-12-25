@@ -1,6 +1,7 @@
 import gzip
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -24,6 +25,10 @@ def test_bundle_matches_schema(
   monkeypatch.chdir(tmp_path)
   app_dir = scaffold(read_application(application_xml), tmp_path, "example")
   assert main(["vocab", "update", str(_MASTER)]) == 0
+  (tmp_path / "vocab/functions.yaml").write_text(
+    (Path(__file__).parent / "fixtures/switch.yaml").read_text()
+  )
+  (tmp_path / "vocab/domains.yaml").write_text("[light]")
   alternate = tmp_path / "alternate.xml"
   alternate.write_text(application_xml.read_text().replace("ABCD", "EEEE"))
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
@@ -37,10 +42,10 @@ def test_bundle_matches_schema(
   )
   (module / "semantics.yaml").write_text(
     "verification: documentation\nsource: https://example.com/manual\nblocks:\n"
-    "  - id: button-{n}\n    block: FB-Example\n    channel: CH-BTN\n"
-    '    datapoints: [{com_object: "name:BTN_{n}In1", role: DR-1}]\n'
-    "    when: {all: [{param: P-1_R-1, in: [1]}]}\n"
-    "    parameters: [{property: PID-999-1, param: P-1_R-1, map: {1: 20}}]\n",
+    "  - id: button-{n}\n    function: light.switch\n    side: actuator\n    channel: CH-BTN\n"
+    '    datapoints: [{com_object: "name:BTN_{n}In1", point: switch, '
+    "side: control, when: {all: [{param: P-1_R-1, in: [1]}]}}]\n"
+    "    when: {all: [{param: P-1_R-1, in: [1]}]}\n",
     encoding="utf-8",
   )
   assert main(["fingerprint", str(application_xml), "--variant", "example", "--subset"]) == 0
@@ -59,9 +64,13 @@ def test_bundle_matches_schema(
   schema = json.loads((_ROOT / "schema/bundle.schema.json").read_text(encoding="utf-8"))
   Draft202012Validator.check_schema(schema)
   Draft202012Validator(schema).validate(packed)  # pyright: ignore[reportUnknownMemberType]
-  assert packed["bundle_version"] == "2.0.0"
+  assert packed["bundle_version"] == "3.0.0"
   assert len(packed["block_templates"]) == 1
   assert document == build_bundle(tmp_path, "2026.12.10")
+  expanded = tmp_path / "expanded.json"
+  expanded.write_text(json.dumps(document))
+  assert load(expanded) == document
+  assert "properties" not in document["vocabulary"]["standard"]["functional_blocks"][0]
   assert document["data_version"] == "2026.12.10"
   assert len(document["vocabulary"]["standard"]["datapoint_roles"]) == 3
   application = document["applications"][0]
@@ -82,7 +91,9 @@ def test_bundle_matches_schema(
   assert first["datapoints"][0]["com_object"] == "O-11_R-1"
   assert second["datapoints"][0]["com_object"] == "O-12_R-1"
   assert first["when"]["all"][0]["in"] == [1]
-  assert first["parameters"][0]["map"] == {"1": 20}
+  assert first["datapoints"][0]["when"]["all"][0]["param"] == "P-1_R-1"
+  assert first["datapoints"][0]["side"] == "control"
+  assert "parameters" not in first
   activation = application["activation"]
   assert activation["expressions"][activation["refs"][first["id"]]] is True
 
@@ -93,11 +104,11 @@ def test_bundle_roundtrip_preserves_the_activation_expression_order() -> None:
   from kds.bundle import expand, pack
 
   document: dict[str, object] = {
-    "bundle_version": "1.2.0",
+    "bundle_version": "3.0.0",
     "data_version": "2026.12.12",
     "vocabulary": {
       "standard": {},
-      "extensions": {"roles": [], "blocks": [], "properties": []},
+      "functions": [],
     },
     "library": {"profile_types": []},
     "families": {"families": {}},
@@ -109,7 +120,7 @@ def test_bundle_roundtrip_preserves_the_activation_expression_order() -> None:
         "hash": "ABCD",
         "name": "Relay",
         "blocks": [
-          {"id": "relay", "block": "FB-Example", "datapoints": []},
+          {"id": "relay", "function": "light.switch", "side": "actuator", "datapoints": []},
         ],
         "profiles": [],
         "activation": ActivationTable.from_refs(
@@ -188,7 +199,9 @@ def test_reader_rejects_invalid_rows(
     profiles=[],
     has_activation=False,
   )
-  template: dict[str, object] = {"block": {"id": slot, "block": "FB-Example", "datapoints": []}}
+  template: dict[str, object] = {
+    "block": {"id": slot, "function": "light.switch", "side": "actuator", "datapoints": []}
+  }
   from kds.bundle import BlockTemplate
 
   bundle = CompactBundle.model_construct(
@@ -196,3 +209,35 @@ def test_reader_rejects_invalid_rows(
   )
   with pytest.raises(ValueError, match=rf"M-FFFF/0001/10 blocks\[0\].*{message}"):
     expand(bundle)
+
+
+def test_bundle_version_is_3(tmp_path: Path) -> None:
+  assert build_bundle(tmp_path, "2026.12.25")["bundle_version"] == "3.0.0"
+
+
+def test_block_carries_resolved_standard_ids(catalog_bundle: dict[str, Any]) -> None:
+  block = next(
+    b
+    for app in catalog_bundle["applications"]
+    for b in app["blocks"]
+    if b["function"] == "light.switch"
+    and b["side"] == "actuator"
+    and any(dp["point"] == "switch" for dp in b["datapoints"])
+  )
+  assert block["standard_block"] == "FB-Light.20Switching.20Actuator.20Basic"
+  assert next(p["standard_role"] for p in block["datapoints"] if p["point"] == "switch") == "DR-1"
+  functions = {fn["id"]: fn for fn in catalog_bundle["vocabulary"]["functions"]}
+  command = next(p for p in functions["presence.light-control"]["points"] if p["id"] == "switch")
+  assert command["origin"] == "light.switch/switch"
+  assert command["senders"] == "one" and command["standard"] == "DR-1"
+
+
+def test_function_without_standard_exports_nulls(catalog_bundle: dict[str, Any]) -> None:
+  block = next(
+    b
+    for app in catalog_bundle["applications"]
+    for b in app["blocks"]
+    if b["function"] == "input.button"
+  )
+  assert block["standard_block"] is None
+  assert block["datapoints"][0]["standard_role"] is None

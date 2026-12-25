@@ -2,836 +2,908 @@
 verification: inferred
 blocks:
   - id: glass-central-panel-indoor-climate-sensor
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $glass-central-panel-indoor-climate-sensor-channel
     datapoints:
       - com_object: $glass-central-panel-indoor-climate-sensor-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-channel
     datapoints:
       - com_object: $indoor-climate-sensor-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-2
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-2-channel
     datapoints:
       - com_object: $indoor-climate-sensor-2-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-3
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-3-channel
     datapoints:
       - com_object: $indoor-climate-sensor-3-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-4
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-4-channel
     datapoints:
       - com_object: $indoor-climate-sensor-4-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-5
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-5-channel
     datapoints:
       - com_object: $indoor-climate-sensor-5-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-6
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-6-channel
     datapoints:
       - com_object: $indoor-climate-sensor-6-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-7
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-7-channel
     datapoints:
       - com_object: $indoor-climate-sensor-7-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-8
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-8-channel
     datapoints:
       - com_object: $indoor-climate-sensor-8-object-1
-        role: DR-9
+        point: temperature
   - id: indoor-climate-sensor-9
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $indoor-climate-sensor-9-channel
     datapoints:
       - com_object: $indoor-climate-sensor-9-object-1
-        role: DR-9
+        point: temperature
   - id: thermostat-control
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $thermostat-control-channel
     datapoints:
       - com_object: $thermostat-control-object-1
-        role: DR-10
+        point: setpoint
   - id: thermostat-control-2
-    block: XFB-ThermostatControl
+    function: climate.valve
+    side: control
     channel: $thermostat-control-2-channel
     datapoints:
       - com_object: $thermostat-control-2-object-1
-        role: DR-11
+        point: position
   - id: glass-central-panel-layout-7-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $glass-central-panel-layout-7-blind-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-7-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $glass-central-panel-layout-7-blind-key-object-2
-        role: DR-6
+        point: step-stop
       - com_object: $glass-central-panel-layout-7-blind-key-object-3
-        role: DR-15
+        point: position-status
   - id: glass-central-panel-layout-7-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $glass-central-panel-layout-7-dim-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-7-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $glass-central-panel-layout-7-dim-key-object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $glass-central-panel-layout-7-dim-key-object-3
-        role: DR-4
+        point: level-status
   - id: glass-central-panel-layout-7-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $glass-central-panel-layout-7-preset-value-sender-channel
     datapoints:
       - com_object: $glass-central-panel-layout-7-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: glass-central-panel-layout-7-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $glass-central-panel-layout-7-scene-sender-channel
     datapoints:
       - com_object: $glass-central-panel-layout-7-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: glass-central-panel-layout-7-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $glass-central-panel-layout-7-switch-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-7-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-channel
     datapoints:
       - com_object: $switch-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $switch-key-object-2
-        role: DR-2
+        point: status
   - id: switch-key-4
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-4-channel
     datapoints:
       - com_object: $switch-key-4-object-1
-        role: DR-1
+        point: switch
       - com_object: $switch-key-4-object-2
-        role: DR-2
+        point: status
   - id: switch-key-2
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-2-channel
     datapoints:
       - com_object: $switch-key-2-object-1
-        role: DR-1
+        point: switch
   - id: switch-key-3
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-3-channel
     datapoints:
       - com_object: $switch-key-3-object-1
-        role: DR-1
+        point: switch
   - id: switch-key-5
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-5-channel
     datapoints:
       - com_object: $switch-key-5-object-1
-        role: DR-1
+        point: switch
   - id: glass-central-panel-layout-8-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $glass-central-panel-layout-8-blind-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-8-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $glass-central-panel-layout-8-blind-key-object-2
-        role: DR-6
+        point: step-stop
       - com_object: $glass-central-panel-layout-8-blind-key-object-3
-        role: DR-15
+        point: position-status
   - id: glass-central-panel-layout-8-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $glass-central-panel-layout-8-dim-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-8-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $glass-central-panel-layout-8-dim-key-object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $glass-central-panel-layout-8-dim-key-object-3
-        role: DR-4
+        point: level-status
   - id: glass-central-panel-layout-8-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $glass-central-panel-layout-8-preset-value-sender-channel
     datapoints:
       - com_object: $glass-central-panel-layout-8-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: glass-central-panel-layout-8-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $glass-central-panel-layout-8-scene-sender-channel
     datapoints:
       - com_object: $glass-central-panel-layout-8-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: glass-central-panel-layout-8-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $glass-central-panel-layout-8-switch-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-8-switch-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $glass-central-panel-layout-8-switch-key-object-2
-        role: DR-2
+        point: status
   - id: glass-central-panel-layout-9-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $glass-central-panel-layout-9-blind-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-9-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $glass-central-panel-layout-9-blind-key-object-2
-        role: DR-6
+        point: step-stop
       - com_object: $glass-central-panel-layout-9-blind-key-object-3
-        role: DR-15
+        point: position-status
   - id: glass-central-panel-layout-9-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $glass-central-panel-layout-9-dim-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-9-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $glass-central-panel-layout-9-dim-key-object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $glass-central-panel-layout-9-dim-key-object-3
-        role: DR-4
+        point: level-status
   - id: glass-central-panel-layout-9-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $glass-central-panel-layout-9-preset-value-sender-channel
     datapoints:
       - com_object: $glass-central-panel-layout-9-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: glass-central-panel-layout-9-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $glass-central-panel-layout-9-scene-sender-channel
     datapoints:
       - com_object: $glass-central-panel-layout-9-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: glass-central-panel-layout-9-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $glass-central-panel-layout-9-switch-key-channel
     datapoints:
       - com_object: $glass-central-panel-layout-9-switch-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $glass-central-panel-layout-9-switch-key-object-2
-        role: DR-2
+        point: status
   - id: thermostat-control-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $thermostat-control-3-channel
     datapoints:
       - com_object: $thermostat-control-3-object-1
-        role: DR-10
+        point: setpoint
       - com_object: $thermostat-control-3-object-2
-        role: DR-10
+        point: setpoint
   - id: display-panel
-    block: XFB-DisplayPanel
+    function: time.day-night
+    side: control
     datapoints:
       - com_object: $display-panel-object-1
-        role: XDR-DayNightState
+        point: state
     channel: $display-panel-channel
   - id: display-panel-2
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $display-panel-2-object-1
-        role: XDR-DisplayAlarm
+        point: alarm
     channel: $display-panel-2-channel
   - id: display-panel-3
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $display-panel-3-object-1
-        role: XDR-DisplayText
+        point: text
     channel: $display-panel-3-channel
   - id: smart-central-panel-indoor-climate-sensor
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $smart-central-panel-indoor-climate-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-indoor-climate-sensor-object-1
-        role: DR-9
+        point: temperature
   - id: thermostat-control-4
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $thermostat-control-4-channel
     datapoints:
       - com_object: $thermostat-control-4-object-1
-        role: DR-12
+        point: mode
   - id: thermostat-control-5
-    block: XFB-ThermostatControl
+    function: climate.valve-switch
+    side: control
     channel: $thermostat-control-5-channel
     datapoints:
       - com_object: $thermostat-control-5-object-1
-        role: DR-17
+        point: switch
   - id: smart-central-panel-layout-8-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $smart-central-panel-layout-8-blind-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-8-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $smart-central-panel-layout-8-blind-key-object-2
-        role: DR-6
+        point: step-stop
   - id: smart-central-panel-layout-8-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-8-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-8-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-8-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-8-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-8-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-8-dim-key-object-2
-        role: DR-3
+        point: dim-relative
   - id: dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $dim-key-channel
     datapoints:
       - com_object: $dim-key-object-1
-        role: DR-4
+        point: level-status
   - id: smart-central-panel-layout-8-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-8-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-8-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $preset-value-sender-channel
     datapoints:
       - com_object: $preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: preset-value-sender-2
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $preset-value-sender-2-channel
     datapoints:
       - com_object: $preset-value-sender-2-object-1
-        role: XDR-PresetValue
+        point: value
   - id: preset-value-sender-3
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $preset-value-sender-3-channel
     datapoints:
       - com_object: $preset-value-sender-3-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-8-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-8-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-8-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $scene-sender-channel
     datapoints:
       - com_object: $scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-8-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-8-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-8-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: switch-key-6
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-6-channel
     datapoints:
       - com_object: $switch-key-6-object-1
-        role: DR-2
+        point: status
   - id: smart-central-panel-layout-9-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-9-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-9-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-9-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-9-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-9-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-9-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-9-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-9-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-9-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-9-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-9-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-10-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $smart-central-panel-layout-10-blind-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-10-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $smart-central-panel-layout-10-blind-key-object-2
-        role: DR-6
+        point: step-stop
   - id: smart-central-panel-layout-10-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-10-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-10-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-10-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-10-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-10-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-10-dim-key-object-2
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-10-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-10-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-10-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-10-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-10-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-10-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-10-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-10-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-10-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-11-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-11-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-11-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-11-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-11-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-11-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-11-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-11-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-11-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-11-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-11-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-11-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $blind-key-channel
     when:
       all:
         - {param: $blind-key-mode-1, in: [0]}
     datapoints:
       - com_object: $blind-key-object-1
-        role: DR-5
+        point: move
   - id: blind-key-4
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $blind-key-4-channel
     when:
       all:
         - {param: $blind-key-4-mode-1, in: [0]}
     datapoints:
       - com_object: $blind-key-4-object-1
-        role: DR-5
+        point: move
   - id: smart-central-panel-layout-12-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $smart-central-panel-layout-12-blind-key-channel
     when:
       all:
         - {param: $smart-central-panel-layout-12-blind-key-mode-1, in: [0]}
     datapoints:
       - com_object: $smart-central-panel-layout-12-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $smart-central-panel-layout-12-blind-key-object-2
-        role: DR-6
+        point: step-stop
       - com_object: $smart-central-panel-layout-12-blind-key-object-3
-        role: DR-15
+        point: position-status
   - id: smart-central-panel-layout-12-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-12-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-12-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-12-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-12-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-12-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-12-dim-key-object-2
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-12-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-12-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-12-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-12-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-12-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-12-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-12-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-12-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-12-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: thermostat-control-6
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: $thermostat-control-6-channel
     datapoints:
       - com_object: $thermostat-control-6-object-1
-        role: DR-9
+        point: temperature
   - id: smart-central-panel-layout-13-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-13-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-13-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-13-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-13-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-13-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-13-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-13-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-13-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-13-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-13-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-13-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-14-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $smart-central-panel-layout-14-blind-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-14-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $smart-central-panel-layout-14-blind-key-object-2
-        role: DR-6
+        point: step-stop
   - id: smart-central-panel-layout-14-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-14-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-14-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-14-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-14-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-14-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-14-dim-key-object-2
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-14-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-14-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-14-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-14-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-14-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-14-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-14-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-14-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-14-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-15-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-15-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-15-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-15-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-15-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-15-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-15-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-15-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-15-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-15-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-15-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-15-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-16-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $smart-central-panel-layout-16-blind-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-16-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $smart-central-panel-layout-16-blind-key-object-2
-        role: DR-6
+        point: step-stop
   - id: colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $colour-control-sensor-channel
     datapoints:
       - com_object: $colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-16-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-16-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-16-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-16-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-16-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-16-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-16-dim-key-object-2
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-16-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-16-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-16-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-16-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-16-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-16-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-16-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-16-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-16-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-17-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-17-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-17-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-17-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-17-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-17-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-17-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-17-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-17-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-17-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-17-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-17-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-18-blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $smart-central-panel-layout-18-blind-key-channel
     when:
       all:
         - {param: $smart-central-panel-layout-18-blind-key-mode-1, in: [0]}
     datapoints:
       - com_object: $smart-central-panel-layout-18-blind-key-object-1
-        role: DR-5
+        point: move
       - com_object: $smart-central-panel-layout-18-blind-key-object-2
-        role: DR-6
+        point: step-stop
       - com_object: $smart-central-panel-layout-18-blind-key-object-3
-        role: DR-15
+        point: position-status
   - id: smart-central-panel-layout-18-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-18-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-18-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-18-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-18-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-18-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-18-dim-key-object-2
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-18-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-18-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-18-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-18-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-18-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-18-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-18-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-18-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-18-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-19-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-19-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-19-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-19-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-19-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-19-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-19-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-19-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-19-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-19-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-19-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-19-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-20-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $smart-central-panel-layout-20-colour-control-sensor-channel
     datapoints:
       - com_object: $smart-central-panel-layout-20-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: smart-central-panel-layout-20-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-20-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-20-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-20-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-20-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-20-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-20-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-20-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-20-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: blind-key-2
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $blind-key-2-channel
     when:
       all:
         - {param: $blind-key-2-mode-1, in: [0]}
     datapoints:
       - com_object: $blind-key-2-object-1
-        role: DR-15
+        point: position-status
   - id: smart-central-panel-layout-21-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-21-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-21-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-21-dim-key-object-2
-        role: DR-14
+        point: level
       - com_object: $smart-central-panel-layout-21-dim-key-object-3
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-21-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-21-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-21-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-21-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-21-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-21-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-21-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-21-switch-key-channel
     when:
       all:
@@ -839,10 +911,10 @@ blocks:
         - {param: $smart-central-panel-layout-21-switch-key-mode-2, in: [0]}
     datapoints:
       - com_object: $smart-central-panel-layout-21-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: switch-key-7
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-7-channel
     when:
       all:
@@ -852,85 +924,90 @@ blocks:
         - {param: $switch-key-7-mode-4, in: [24, 25]}
     datapoints:
       - com_object: $switch-key-7-object-1
-        role: DR-1
+        point: switch
   - id: blind-key-3
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $blind-key-3-channel
     when:
       all:
         - {param: $blind-key-3-mode-1, in: [0]}
     datapoints:
       - com_object: $blind-key-3-object-1
-        role: DR-6
+        point: step-stop
   - id: smart-central-panel-layout-24-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     datapoints:
       - com_object: $smart-central-panel-layout-24-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-25-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-25-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-25-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-25-dim-key-object-2
-        role: DR-14
+        point: level
       - com_object: $smart-central-panel-layout-25-dim-key-object-3
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-25-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-25-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-25-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-25-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-25-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-25-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-25-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-25-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-25-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-26-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-26-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-26-dim-key-object-2
-        role: DR-14
+        point: level
       - com_object: $smart-central-panel-layout-26-dim-key-object-3
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-26-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-26-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-26-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-26-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-26-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-26-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: switch-key-8
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $switch-key-8-channel
     when:
       all:
@@ -945,343 +1022,377 @@ blocks:
         - {param: $switch-key-8-mode-9, in: [24, 25]}
     datapoints:
       - com_object: $switch-key-8-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-26-preset-2-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-26-preset-2-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-preset-2-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-26-preset-2-dim-key-object-2
-        role: DR-14
+        point: level
       - com_object: $smart-central-panel-layout-26-preset-2-dim-key-object-3
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-26-preset-2-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-26-preset-2-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-preset-2-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-26-preset-2-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-26-preset-2-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-preset-2-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-26-preset-2-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-26-preset-2-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-26-preset-2-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: smart-central-panel-layout-27-dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types: [FT-6]
+    function: light.dim
+    side: control
     channel: $smart-central-panel-layout-27-dim-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-27-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $smart-central-panel-layout-27-dim-key-object-2
-        role: DR-14
+        point: level
       - com_object: $smart-central-panel-layout-27-dim-key-object-3
-        role: DR-3
+        point: dim-relative
   - id: smart-central-panel-layout-27-preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $smart-central-panel-layout-27-preset-value-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-27-preset-value-sender-object-1
-        role: XDR-PresetValue
+        point: value
   - id: smart-central-panel-layout-27-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $smart-central-panel-layout-27-scene-sender-channel
     datapoints:
       - com_object: $smart-central-panel-layout-27-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: smart-central-panel-layout-27-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $smart-central-panel-layout-27-switch-key-channel
     datapoints:
       - com_object: $smart-central-panel-layout-27-switch-key-object-1
-        role: DR-1
+        point: switch
   - id: display-panel-4
-    block: XFB-DisplayPanel
+    function: time.day-night
+    side: control
     datapoints:
       - com_object: $display-panel-4-object-1
-        role: XDR-DayNightState
+        point: state
   - id: function-lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $function-lock-object-1
-        role: XDR-FunctionLock
+        point: lock
   - id: display-panel-5
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $display-panel-5-object-1
-        role: XDR-DisplayText
+        point: text
         name: Alarm message text
   - id: display-panel-6
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $display-panel-6-object-1
-        role: XDR-DisplayText
+        point: text
         name: Status text
   - id: display-panel-7
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $display-panel-7-object-1
-        role: XDR-DisplayAlarm
+        point: alarm
   - id: display-panel-8
-    block: XFB-DisplayPanel
+    function: presence.occupancy
+    side: control
     datapoints:
       - com_object: $display-panel-8-object-1
-        role: XDR-DisplayPresence
+        point: occupancy
   - id: display-panel-9
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $display-panel-9-object-1
-        role: XDR-DisplayBrightness
+        point: brightness
   - id: weather-status-display
-    block: XFB-WeatherStatusDisplay
+    function: weather.display
+    side: control
     channel: $weather-status-display-channel
     datapoints:
       - com_object: $weather-status-display-object-1
-        role: XDR-Illuminance
+        point: illuminance
       - com_object: $weather-status-display-object-2
-        role: DR-8
+        point: rain
       - com_object: $weather-status-display-object-3
-        role: DR-7
+        point: wind
   - id: blind-1
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types: [FT-7]
     datapoints:
       - com_object: $blind-1-object-1
-        role: DR-5
+        point: move
       - com_object: $blind-1-object-2
-        role: DR-6
+        point: step-stop
   - id: blind-key-5
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types: [FT-7]
     datapoints:
       - com_object: $blind-key-5-object-1
-        role: DR-15
+        point: position-status
   - id: blind-key-6
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types: [FT-7]
     datapoints:
       - com_object: $blind-key-6-object-1
-        role: DR-16
+        point: slat-status
   - id: colour-control-sensor-2
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: auto
     datapoints:
       - com_object: $colour-control-sensor-2-object-1
-        role: XDR-LightColourCommand
+        point: colour
       - com_object: $colour-control-sensor-2-object-2
-        role: XDR-LightColourStatus
+        point: colour-status
   - id: visualization-layout-2-colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: auto
     datapoints:
       - com_object: $visualization-layout-2-colour-control-sensor-object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: visualization-layout-2-dim-key
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: auto
-    function_types: [FT-6]
     datapoints:
       - com_object: $visualization-layout-2-dim-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $visualization-layout-2-dim-key-object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $visualization-layout-2-dim-key-object-3
-        role: DR-4
+        point: level-status
   - id: dim-key-2
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: auto
-    function_types: [FT-6]
     datapoints:
       - com_object: $dim-key-2-object-1
-        role: DR-14
+        point: level
   - id: dim-key-3
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: auto
-    function_types: [FT-6]
     datapoints:
       - com_object: $dim-key-3-object-1
-        role: DR-3
+        point: dim-relative
   - id: visualization-layout-2-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: auto
     datapoints:
       - com_object: $visualization-layout-2-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: scene-sender-2
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: auto
     datapoints:
       - com_object: $scene-sender-2-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: visualization-layout-2-switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types: [FT-1]
     datapoints:
       - com_object: $visualization-layout-2-switch-key-object-1
-        role: DR-1
+        point: switch
       - com_object: $visualization-layout-2-switch-key-object-2
-        role: DR-2
+        point: status
   - id: switch-key-9
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types: [FT-1]
     datapoints:
       - com_object: $switch-key-9-object-1
-        role: DR-2
+        point: status
   - id: thermostat-control-7
-    block: XFB-ThermostatControl
+    function: climate.thermostat
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $thermostat-control-7-object-1
-        role: DR-9
+        point: temperature
+        side: control
       - com_object: $thermostat-control-7-object-2
-        role: DR-10
+        point: setpoint
   - id: thermostat-control-8
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $thermostat-control-8-object-1
-        role: DR-12
+        point: mode
   - id: email-notification
-    block: XFB-EmailNotification
+    function: system.notification
+    side: actuator
     datapoints:
       - com_object: $email-notification-object-1
-        role: XDR-NotificationTrigger
+        point: trigger
     channel: $email-notification-channel
   - id: email-notification-2
-    block: XFB-EmailNotification
+    function: system.notification
+    side: actuator
     datapoints:
       - com_object: $email-notification-2-object-1
-        role: XDR-NotificationText
+        point: text
     channel: $email-notification-2-channel
   - id: function-lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $function-lock-2-object-1
-        role: XDR-FunctionLock
+        point: lock
     channel: $function-lock-2-channel
   - id: weather-status-display-2
-    block: XFB-WeatherStatusDisplay
+    function: weather.alarm
+    side: control
     datapoints:
       - com_object: $weather-status-display-2-object-1
-        role: DR-8
+        point: rain
     channel: $weather-status-display-2-channel
   - id: weather-status-display-3
-    block: XFB-WeatherStatusDisplay
+    function: weather.alarm
+    side: control
     datapoints:
       - com_object: $weather-status-display-3-object-1
-        role: DR-7
+        point: wind
     channel: $weather-status-display-3-channel
   - id: led-indicator-status-indicator
-    block: XFB-StatusIndicator
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $led-indicator-status-indicator-channel
     datapoints:
       - com_object: $led-indicator-status-indicator-object-1
-        role: DR-2
+        point: status
   - id: status-indicator
-    block: XFB-StatusIndicator
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $status-indicator-channel
     datapoints:
       - com_object: $status-indicator-object-1
-        role: DR-2
+        point: status
   - id: status-indicator-2
-    block: XFB-StatusIndicator
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $status-indicator-2-channel
     datapoints:
       - com_object: $status-indicator-2-object-1
-        role: DR-2
+        point: status
   - id: led-indicator-layout-2-status-indicator
-    block: XFB-StatusIndicator
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $led-indicator-layout-2-status-indicator-channel
     datapoints:
       - com_object: $led-indicator-layout-2-status-indicator-object-1
-        role: DR-2
+        point: status
   - id: led-indicator-layout-3-status-indicator
-    block: XFB-StatusIndicator
-    function_types: [FT-1]
+    function: light.switch
+    side: control
     channel: $led-indicator-layout-3-status-indicator-channel
     datapoints:
       - com_object: $led-indicator-layout-3-status-indicator-object-1
-        role: DR-2
+        point: status
   - id: led-indicator-layout-4-scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $led-indicator-layout-4-scene-sender-channel
     datapoints:
       - com_object: $led-indicator-layout-4-scene-sender-object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: status-indicator-3
-    block: XFB-StatusIndicator
+    function: system.indicator
+    side: actuator
     datapoints:
       - com_object: $status-indicator-3-object-1
-        role: XDR-IndicatorValue
+        point: value
         name: Priority 1
     channel: $status-indicator-3-channel
   - id: status-indicator-4
-    block: XFB-StatusIndicator
+    function: system.indicator
+    side: actuator
     datapoints:
       - com_object: $status-indicator-4-object-1
-        role: XDR-IndicatorValue
+        point: value
         name: Priority 2
     channel: $status-indicator-4-channel
   - id: day-night-output
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: actuator
     channel: $day-night-channel
     datapoints:
       - com_object: $day-night-output
-        role: XDR-DayNightState
+        point: state
         name: Day and night state output
       - com_object: $day-night-status-b
-        role: XDR-DayNightState
+        point: state
+        side: control
         name: Day and night status input and feedback
   - id: day-night-output-alternate
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: actuator
     channel: $day-night-channel
     datapoints:
       - com_object: $day-night-output-alternate
-        role: XDR-DayNightState
+        point: state
         name: Day and night state output
       - com_object: $day-night-switch-status
-        role: XDR-DayNightState
+        point: state
+        side: control
         name: Day and night status input and feedback
   - id: day-night-status-a
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: control
     channel: $day-night-channel
     datapoints:
       - com_object: $day-night-status-a
-        role: XDR-DayNightState
+        point: state
         name: Day and night status input and feedback
   - id: day-night-input
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: control
     channel: $day-night-channel
     datapoints:
       - com_object: $day-night-input
-        role: XDR-DayNightState
+        point: state
         name: Day and night state input
   - id: day-night-input-alternate
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: control
     channel: $day-night-channel
     datapoints:
       - com_object: $day-night-input-alternate
-        role: XDR-DayNightState
+        point: state
         name: Day and night state input

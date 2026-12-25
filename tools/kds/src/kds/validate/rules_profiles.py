@@ -1,24 +1,25 @@
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 from itertools import product, repeat
 from math import ceil, floor
 from pathlib import Path
 
 from kds.activation import Activation, Assignment, activation_parameters, combine, negate
+from kds.expand import block_activation
 from kds.fingerprint import Fingerprint, ParameterFingerprint
-from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
+from kds.model import (
+  Block,
+  Condition,
+  Datapoint,
+  LibraryProfileType,
+  Profile,
+  Scope,
+  When,
+)
 from kds.repo import Finding
 from kds.validate.reachability import Reachability, exact_reachability, interval_cuts
 from kds.validate.rules_refs import allowed_value
 from kds.vocab import Vocab
-
-
-def profile_properties(profile: Profile, vocab: Vocab, file: Path, path: str) -> Iterator[Finding]:
-  for i, setting in enumerate(profile.set):
-    if setting.property is not None and vocab.property(setting.property) is None:
-      yield Finding(
-        "R04", "error", file, f"{path}.set[{i}].property", f"Unknown property {setting.property}"
-      )
 
 
 def provided_blocks(
@@ -51,6 +52,7 @@ def profile_type(
   profile: Profile,
   provided: list[Block],
   types: dict[str, LibraryProfileType],
+  vocab: Vocab,
   file: Path,
   path: str,
 ) -> Iterator[Finding]:
@@ -60,9 +62,13 @@ def profile_type(
     yield Finding("R09", "error", file, key, f"Unknown profile type {profile.implements}")
     return
   for requirement in kind.requires:
-    roles = set(requirement.roles)
+    points = set(requirement.points)
     if not any(
-      block.block == requirement.block and roles <= {point.role for point in block.datapoints}
+      requirement.function in vocab.function_chain(block.function)
+      and points
+      <= {
+        point.point for point in block.datapoints if (point.side or block.side) == requirement.side
+      }
       for block in provided
     ):
       yield Finding(
@@ -70,8 +76,8 @@ def profile_type(
         "error",
         file,
         key,
-        f"Profile type {kind.id} requires {requirement.block} with roles "
-        + ", ".join(sorted(roles)),
+        f"Profile type {kind.id} requires {requirement.function} ({requirement.side}) with points "
+        + ", ".join(sorted(points)),
       )
 
 
@@ -81,36 +87,6 @@ def _in_scope(block: Block, scope: Scope) -> bool:
   if scope.channel is not None:
     return block.channel == scope.channel
   return block.id.startswith(f"{scope.module}#{scope.instance}/")
-
-
-def _property_setting(
-  setting: ProfileSetting, provided: list[Block], scoped: list[Block]
-) -> tuple[str, int]:
-  mappings = [
-    mapping
-    for block in provided
-    for mapping in block.parameters
-    if mapping.property == setting.property
-  ]
-  if not mappings:
-    mappings = [
-      mapping
-      for block in scoped
-      for mapping in block.parameters
-      if mapping.property == setting.property
-    ]
-  matches = {
-    (mapping.param, value)
-    for mapping in mappings
-    for value, target in (
-      mapping.map if mapping.map is not None else {setting.value: setting.value}
-    ).items()
-    if target == setting.value
-  }
-  if len(matches) != 1:
-    reason = "Ambiguous" if matches else "Missing"
-    raise ValueError(f"{reason} parameter mapping for {setting.property} value {setting.value}")
-  return matches.pop()
 
 
 def _possible(
@@ -198,12 +174,6 @@ def authored_activation(when: When) -> Activation:
     if when.all is not None
     else combine("any", map(_predicate, when.any or []))
   )
-
-
-def block_activation(block: Block, fp: Fingerprint) -> Activation | None:
-  if fp.activation is None:
-    return None
-  return combine("all", (fp.activation.for_ref(point.com_object) for point in block.datapoints))
 
 
 type _Constraints = tuple[list[ParameterFingerprint], list[Condition], int | None]
@@ -644,31 +614,19 @@ def _settled_settings(
 def profile_settings(
   profile: Profile,
   provided: list[Block],
-  blocks: list[Block],
   fp: Fingerprint,
   file: Path,
   path: str,
   *,
   derived: bool = False,
   application: Path | None = None,
-) -> Iterator[Finding]:
+  active: list[Block] | None = None,
+) -> Generator[Finding, None, bool]:
+  """Return whether the active blocks could be determined for R09."""
   values: dict[str, int] = {}
-  scoped = (
-    [block for block in blocks if _in_scope(block, profile.scope)]
-    if any(setting.property is not None for setting in profile.set)
-    else []
-  )
   for i, setting in enumerate(profile.set):
     key = f"{path}.set[{i}]"
-    try:
-      param, value = (
-        (setting.param, setting.value)
-        if setting.param is not None
-        else _property_setting(setting, provided, scoped)
-      )
-    except ValueError as error:
-      yield Finding("R06", "error", file, key, str(error))
-      continue
+    param, value = setting.param, setting.value
     record = fp.param_by_id.get(param)
     if record is None:
       yield Finding("R02", "error", file, key, f"Unknown parameter {param} in version {fp.version}")
@@ -713,7 +671,7 @@ def profile_settings(
         f"{path}.prerequisites",
         f"Prerequisites have no possible value for {native} in version {fp.version}",
       )
-      return
+      return False
 
   for native, clauses in prerequisite_groups.items():
     exact = [clause.in_[0] for clause in clauses if clause.in_ is not None and len(clause.in_) == 1]
@@ -727,6 +685,8 @@ def profile_settings(
     refs = set(activation_parameters(authored))
     for point in block.datapoints:
       refs.update(fp.visibility_parameters(point.com_object))
+      if point.when:
+        refs.update(activation_parameters(authored_activation(point.when)))
     selectors = {
       record.parameter for ref in refs if (record := fp.param_by_id.get(ref)) is not None
     }
@@ -748,6 +708,29 @@ def profile_settings(
       if derived
       else _satisfied(block.when, values, prerequisite_groups, fp)
     )
+    if any(dp.when for dp in block.datapoints):
+      enabled: list[Datapoint] = []
+      for dp in block.datapoints:
+        if dp.when is not None:
+          guard = authored_activation(dp.when)
+          if not activation_proven(guard, fp, values=values, prerequisites=prerequisite_groups):
+            continue
+          if (
+            visible is not None
+            and fp.activation is not None
+            and not activation_proven(
+              fp.activation.for_ref(dp.com_object),
+              fp,
+              values=values,
+              prerequisites=prerequisite_groups,
+            )
+          ):
+            visible_now = False
+        enabled.append(dp)
+      meaning_holds = meaning_holds and bool(enabled)
+      block = block.model_copy(update={"datapoints": enabled})
+    if active is not None:
+      active.append(block)
     if not (visible_now and meaning_holds):
       unproved_visibility = derived and not visible_now and meaning_holds
       withheld = (
@@ -770,3 +753,4 @@ def profile_settings(
         f"Settings and prerequisites do not activate {block.id} in version {fp.version}{detail}",
         withheld,
       )
+  return True

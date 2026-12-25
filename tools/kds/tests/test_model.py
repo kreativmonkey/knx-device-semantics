@@ -13,15 +13,10 @@ from kds.model import (
   Block,
   Condition,
   Datapoint,
-  ExtensionBlock,
-  ExtensionProperty,
-  ExtensionRole,
-  ExtensionsFile,
   LibraryProfilesFile,
   LibraryProfileType,
   ModuleFile,
   ModuleInclude,
-  ParamMapping,
   Profile,
   ProfileSetting,
   ProfilesFile,
@@ -42,8 +37,13 @@ APPLICATION = {
   "versions": ["10"],
 }
 INCLUDE = {"module": "example/button", "instances": "1..8", "addressing": "name_template"}
-DATAPOINT = {"com_object": "O-10_R-1", "role": "DR-1"}
-BLOCK = {"id": "test-block", "block": "FB-Example", "datapoints": [DATAPOINT]}
+DATAPOINT = {"com_object": "O-10_R-1", "point": "switch"}
+BLOCK = {
+  "id": "test-block",
+  "function": "light.switch",
+  "side": "actuator",
+  "datapoints": [DATAPOINT],
+}
 SEMANTICS = {"verification": "inferred", "blocks": [BLOCK]}
 CONDITION = {"param": "P-1_R-1", "in": [1, 3]}
 SETTING = {"param": "P-1_R-1", "value": 1}
@@ -57,16 +57,7 @@ PROFILE = {
   "provides": ["test-block"],
   "verification": "documentation",
 }
-EXTENSION_DETAILS = {
-  "name": "Example",
-  "description": "A test entry.",
-  "rationale": "The example has no standard term.",
-}
-ROLE = EXTENSION_DETAILS | {"id": "XDR-Example", "dpt": ["DPST-1-1"]}
-EXTENSION_BLOCK = EXTENSION_DETAILS | {"id": "XFB-Example", "roles": ["XDR-Example"]}
-PROPERTY = EXTENSION_DETAILS | {"id": "XPID-example"}
-EXTENSIONS = {"roles": [ROLE], "blocks": [EXTENSION_BLOCK], "properties": [PROPERTY]}
-REQUIRED_BLOCK = {"block": "XFB-Example", "roles": ["XDR-Example"]}
+REQUIRED_BLOCK = {"function": "light.switch", "side": "actuator", "points": ["switch"]}
 PROFILE_TYPE = {
   "id": "actuator.switch",
   "title": "Switch",
@@ -74,7 +65,6 @@ PROFILE_TYPE = {
   "requires": [REQUIRED_BLOCK],
 }
 MODULE = {"id": "example/button", "name": "Example button"}
-MAPPING = {"property": "XPID-example", "param": "P-1_R-1", "map": {1: 1}}
 
 
 CASES: list[tuple[type[BaseModel], Mapping[str, object], Mapping[str, object]]] = [
@@ -84,19 +74,15 @@ CASES: list[tuple[type[BaseModel], Mapping[str, object], Mapping[str, object]]] 
   (Condition, CONDITION, CONDITION | {"not_in": [2]}),
   (When, {"all": [CONDITION]}, {"any": []}),
   (Datapoint, DATAPOINT, DATAPOINT | {"name": "x" * 61}),
-  (ParamMapping, MAPPING, MAPPING | {"map": {1: "2"}}),
   (Block, BLOCK, BLOCK | {"verification": "unknown"}),
   (SemanticsFile, SEMANTICS, SEMANTICS | {"blocks": False}),
   (ProfileSetting, SETTING, SETTING | {"property": "XPID-example"}),
   (Scope, SCOPE, {"module": "example/button"}),
   (Profile, PROFILE, PROFILE | {"translations": {"DE": {"title": "Beispiel"}}}),
   (ProfilesFile, {"profiles": [PROFILE]}, {"profiles": False}),
-  (ExtensionRole, ROLE, ROLE | {"dpt": "DPST-1-1"}),
-  (ExtensionBlock, EXTENSION_BLOCK, EXTENSION_BLOCK | {"roles": "XDR-Example"}),
-  (ExtensionProperty, PROPERTY, PROPERTY | {"rationale": ""}),
-  (ExtensionsFile, EXTENSIONS, EXTENSIONS | {"fallback": []}),
-  (RequiredBlock, REQUIRED_BLOCK, REQUIRED_BLOCK | {"roles": [1]}),
+  (RequiredBlock, REQUIRED_BLOCK, REQUIRED_BLOCK | {"points": [1]}),
   (LibraryProfileType, PROFILE_TYPE, PROFILE_TYPE | {"title": " "}),
+  (LibraryProfileType, PROFILE_TYPE, PROFILE_TYPE | {"standard_candidate": "DR-1"}),
   (LibraryProfilesFile, {"profile_types": [PROFILE_TYPE]}, {"profile_types": [None]}),
   (ModuleFile, MODULE, MODULE | {"id": "no-module-namespace"}),
 ]
@@ -170,8 +156,9 @@ def test_schema_export_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
   assert [path.name for path in paths] == [
     "application.schema.json",
     "bundle.schema.json",
+    "domains.schema.json",
     "dpt-equivalences.schema.json",
-    "extensions.schema.json",
+    "functions.schema.json",
     "library-families.schema.json",
     "library-profiles.schema.json",
     "module.schema.json",
@@ -182,7 +169,7 @@ def test_schema_export_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
   schema = cast(dict[str, object], json.loads(profiles_schema.read_text(encoding="utf-8")))
   assert schema["additionalProperties"] is False
   defs = cast(dict[str, dict[str, object]], schema["$defs"])
-  assert len(cast(list[object], defs["ProfileSetting"]["oneOf"])) == 2
+  assert defs["ProfileSetting"]["required"] == ["param", "value"]
   profiles_schema.write_text("{}\n", encoding="utf-8")
   assert main(["schema", "export", "--check"]) == 1
 
