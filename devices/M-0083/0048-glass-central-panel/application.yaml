@@ -19,7 +19,7 @@ coverage:
     presence: not_present
     brightness: not_present
     day-night: covered
-    lock: not_present
+    lock: covered
     project-objects: not_present
     weather: not_present
     notification: not_present
@@ -53,15 +53,6 @@ includes:
       indoor-climate-sensor-9-object-1: O-0_R-190
       indoor-climate-sensor-channel: CH-0
       indoor-climate-sensor-object-1: O-0_R-82
-  - module: mdt/display-visualization
-    alias: mdt/glass-central-panel-layout-2
-    blocks: [thermostat-control]
-    instances: "1..2"
-    addressing: name_template
-    instance_bindings:
-      thermostat-control-channel: CH-0
-      thermostat-control-object-1: [O-6_R-21, O-29_R-93]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/display-visualization
     alias: mdt/glass-central-panel-layout-3
     blocks: [thermostat-control-2]
@@ -260,7 +251,7 @@ includes:
         - O-73_R-850
         - {first: O-76_R-616, count: 11, stride: [3, 20]}
         - {first: O-109_R-856, count: 7, stride: [3, 20]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in glass-central-panel-layout-9-blind-key-object-1 (O-71_R-594), glass-central-panel-layout-9-blind-key-object-2 (O-72_R-854), glass-central-panel-layout-9-blind-key-object-3 (O-73_R-598) and 21 further columns.
   - module: mdt/display-visualization
     alias: mdt/display-visualization-day-night-channel
     blocks: [display-panel]
@@ -285,3 +276,27 @@ includes:
     instance_bindings:
       display-panel-3-channel: CH-0
       display-panel-3-object-1: O-61_R-114
+
+absence_evidence:
+  "13":
+    brightness:
+      ref: O-100_R-771
+      reason: "Receives feedback for the light output level."
+    indicator:
+      ref: O-100_R-771
+      reason: "Receives feedback for the light output level."
+    notification:
+      ref: O-0_R-1
+      reason: "Reports the measured temperature."
+    presence:
+      ref: O-100_R-777
+      reason: "Receives feedback for the light output level."
+    project-objects:
+      - refs:
+          - O-14_R-55
+          - O-15_R-56
+          - O-15_R-57
+        reason: "Inhibits the panel's configured heating or cooling function."
+      - refs:
+          - O-14_R-54
+        reason: "Receives a signal that inhibits heating."

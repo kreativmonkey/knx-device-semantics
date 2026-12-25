@@ -6,9 +6,19 @@ from pathlib import Path
 
 from pydantic import HttpUrl
 
+from kds.activation import Activation, combine
 from kds.appdata import module_element_id
 from kds.fingerprint import ComObjectFingerprint, Fingerprint, ParameterFingerprint
-from kds.model import Block, Condition, Datapoint, ModuleInclude, Profile, Verification, When
+from kds.model import (
+  Block,
+  Condition,
+  Datapoint,
+  ModuleInclude,
+  Profile,
+  ProfileSetting,
+  Verification,
+  When,
+)
 from kds.repo import AppEntry, Finding, ModuleEntry, Repo
 
 type ExpandedBlock = Block
@@ -188,7 +198,9 @@ class _Resolver:
   def channel(self, value: str) -> str:
     selector = instance_selector(value, self.include, self.instance)
     if self.module_instance is not None:
-      selector = f"{self.module_instance}_{module_element_id(selector)}"
+      local = f"{self.module_instance}_{module_element_id(selector)}"
+      if local in self.fingerprint.channel_ids or not value.startswith("$"):
+        selector = local
     if selector not in self.fingerprint.channel_ids:
       raise MissingReference(f"No channel matches {selector!r}")
     return selector
@@ -235,7 +247,9 @@ class _Resolver:
     return block.model_copy(
       update={
         "id": self.prefix + render_instance(block.id, self.instance),
-        "channel": self.channel(block.channel) if block.channel is not None else None,
+        "channel": (
+          self.channel(block.channel) if block.channel not in (None, "auto") else block.channel
+        ),
         "when": self.when(block.when),
         "datapoints": [self.ko(datapoint) for datapoint in block.datapoints],
         "parameters": [
@@ -322,6 +336,66 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
   return expand_entry(entry, version, repo.modules)
 
 
+def _merge_feedback(
+  result: ExpandedApplication, entry: AppEntry, version: str, fp: Fingerprint
+) -> None:
+  def visibility(block: Block) -> Activation | None:
+    if (activation := fp.activation) is None:
+      return None
+    return combine("all", (activation.for_ref(point.com_object) for point in block.datapoints))
+
+  positions = {block.id: index for index, block in enumerate(result.blocks)}
+  used: set[str] = set()
+  replacements: dict[str, str] = {}
+  for row, merge in enumerate(entry.application.block_merges):
+    if merge.versions is not None and version not in merge.versions:
+      continue
+    for command, feedback in merge.pairs():
+      left, right = positions.get(command), positions.get(feedback)
+      error = None
+      if left is None or right is None:
+        error = "both block IDs must resolve"
+      elif command == feedback or command in used or feedback in used:
+        error = "each block ID can appear in only one pair"
+      else:
+        primary, companion = result.blocks[left], result.blocks[right]
+        if (
+          primary.block != companion.block
+          or primary.channel != companion.channel
+          or primary.function_types != companion.function_types
+          or primary.when != companion.when
+          or primary.verification != companion.verification
+          or primary.source != companion.source
+          or companion.parameters
+        ):
+          error = "both blocks must describe one function in the same scope and mode"
+        elif (guard := visibility(primary)) is None or guard != visibility(companion):
+          error = "both blocks must have the same ETS visibility"
+        else:
+          result.blocks[left] = primary.model_copy(
+            update={"datapoints": primary.datapoints + companion.datapoints}
+          )
+          replacements[feedback] = command
+          used.update((command, feedback))
+      if error is not None:
+        result.findings.append(
+          Finding(
+            "R07",
+            "error",
+            entry.dir / "application.yaml",
+            f"block_merges[{row}]",
+            f"{command} and {feedback} in version {version}: {error}",
+          )
+        )
+  for position in sorted((positions[block] for block in replacements), reverse=True):
+    del result.blocks[position]
+    del result.block_origins[position]
+  for index, profile in enumerate(result.profiles):
+    if any(ref in replacements for ref in profile.provides):
+      provides = list(dict.fromkeys(replacements.get(ref, ref) for ref in profile.provides))
+      result.profiles[index] = profile.model_copy(update={"provides": provides})
+
+
 def expand_entry(
   entry: AppEntry, version: str, modules: dict[str, ModuleEntry]
 ) -> ExpandedApplication:
@@ -406,6 +480,10 @@ def expand_entry(
         Finding("R16", "warning", file, path, f"{context}: {message}")
         for message in resolver.warnings
       )
+  for index, block in enumerate(result.blocks):
+    if block.channel == "auto":
+      channel = fingerprint.common_channel(point.com_object for point in block.datapoints)
+      result.blocks[index] = block.model_copy(update={"channel": channel})
   if entry.profiles.adjustments:
     file = entry.dir / "profiles.yaml"
     positions = {profile.id: index for index, profile in enumerate(result.profiles)}
@@ -430,9 +508,17 @@ def expand_entry(
         else:
           profile = result.profiles[position]
           result.profiles[position] = profile.model_copy(
-            update={"prerequisites": profile.prerequisites + adjustment.prerequisites}
+            update={
+              "prerequisites": profile.prerequisites + adjustment.prerequisites,
+              "set": profile.set
+              + [
+                ProfileSetting(param=param, value=value) for param, value in adjustment.set.items()
+              ],
+            }
           )
     for position in sorted(omitted, reverse=True):
       del result.profiles[position]
       del result.profile_origins[position]
+  if entry.application.block_merges:
+    _merge_feedback(result, entry, version, fingerprint)
   return result

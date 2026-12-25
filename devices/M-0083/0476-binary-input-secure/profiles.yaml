@@ -5640,3 +5640,12 @@ profiles:
     provides: [mdt/switch-key-slots-24#16/switch-key]
     set: {P-190_R-190: 7, P-15_R-15: 1, MD-2_M-86_MI-1_P-2_R-2: 0}
     prerequisites: *id005
+
+adjustments:
+  - versions: ["10"]
+    profiles:
+      - binary-input-secure-paired-module-3-1-blind-3-hardware-1
+      - binary-input-secure-paired-module-3-1-blind-hardware-1
+      - binary-input-secure-paired-module-3-1-dim-hardware-1
+      - binary-input-secure-paired-module-3-1-switch-4-hardware-1
+    omit: "Hardware selection P-190_R-190=1 hides the third paired input slot."

@@ -1,5 +1,93 @@
 {
   "$defs": {
+    "AbsenceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/_Text"
+        }
+      },
+      "required": [
+        "ref",
+        "reason"
+      ],
+      "title": "AbsenceEvidence",
+      "type": "object"
+    },
+    "AbsenceReview": {
+      "additionalProperties": false,
+      "properties": {
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/SelectorPart"
+          },
+          "minItems": 1,
+          "title": "Refs",
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/$defs/_Text"
+        }
+      },
+      "required": [
+        "refs",
+        "reason"
+      ],
+      "title": "AbsenceReview",
+      "type": "object"
+    },
+    "AbsenceReviews": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AbsenceEvidence"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/AbsenceReview"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },
+    "BlockMerge": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/SelectorBinding"
+        },
+        "feedback": {
+          "$ref": "#/$defs/SelectorBinding"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
+        }
+      },
+      "required": [
+        "command",
+        "feedback"
+      ],
+      "title": "BlockMerge",
+      "type": "object"
+    },
     "BuildCompatibility": {
       "additionalProperties": false,
       "properties": {
@@ -559,6 +647,13 @@
       "title": "Includes",
       "type": "array"
     },
+    "block_merges": {
+      "items": {
+        "$ref": "#/$defs/BlockMerge"
+      },
+      "title": "Block Merges",
+      "type": "array"
+    },
     "derived_activation": {
       "default": false,
       "title": "Derived Activation",
@@ -587,6 +682,19 @@
         "$ref": "#/$defs/_Version"
       },
       "title": "Coverage",
+      "type": "object"
+    },
+    "absence_evidence": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/AbsenceReviews"
+        },
+        "type": "object"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/_Version"
+      },
+      "title": "Absence Evidence",
       "type": "object"
     }
   },

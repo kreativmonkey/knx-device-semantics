@@ -1,1 +1,21 @@
 profiles: []
+
+adjustments:
+  - versions: ["22", "23"]
+    profiles:
+      - mdt/dimmer-output#1/dimming
+      - mdt/dimmer-output#2/dimming
+      - mdt/dimmer-output#3/dimming
+      - mdt/dimmer-output#4/dimming
+    prerequisites:
+      - {param: P-906_R-848, in: [0]}
+  - versions: ["22", "23"]
+    profiles:
+      - mdt/dimmer-paired#1/dimming-2
+    prerequisites:
+      - {param: P-906_R-848, in: [1]}
+  - versions: ["22", "23"]
+    profiles:
+      - mdt/dimmer-paired#2/dimming-2
+    prerequisites:
+      - {param: P-906_R-848, in: [2]}

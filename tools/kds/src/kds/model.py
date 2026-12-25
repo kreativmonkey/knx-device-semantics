@@ -1,4 +1,5 @@
 import re
+from collections.abc import Iterator
 from functools import cached_property
 from typing import Annotated, Literal, Self
 
@@ -123,6 +124,33 @@ type SelectorPart = str | SelectorSeries | ModuleSlots
 type SelectorBinding = SelectorPart | list[SelectorPart]
 
 
+class BlockMerge(_SourceModel):
+  command: SelectorBinding
+  feedback: SelectorBinding
+  versions: list[_Version] | None = Field(default=None, min_length=1)
+
+  @model_validator(mode="after")
+  def check_lengths(self) -> Self:
+    def length(binding: SelectorBinding) -> int:
+      selectors = binding if isinstance(binding, list) else [binding]
+      return sum(1 if isinstance(selector, str) else selector.length for selector in selectors)
+
+    commands = length(self.command)
+    if not commands or commands != length(self.feedback):
+      raise ValueError("Block merge needs matching command and feedback selectors")
+    return self
+
+  def pairs(self) -> Iterator[tuple[str, str]]:
+    def expand(binding: SelectorBinding) -> Iterator[str]:
+      for selector in binding if isinstance(binding, list) else [binding]:
+        if isinstance(selector, str):
+          yield selector
+        else:
+          yield from selector.values()
+
+    return zip(expand(self.command), expand(self.feedback), strict=True)
+
+
 class ModuleInclude(_SourceModel):
   module: _ModuleId
   alias: _ModuleId | None = None
@@ -207,6 +235,26 @@ class OpenFeature(_SourceModel):
 type FeatureStatus = Literal["covered", "not_present"] | OpenFeature
 
 
+class AbsenceEvidence(_SourceModel):
+  ref: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+  reason: _Text
+
+
+class AbsenceReview(_SourceModel):
+  refs: Annotated[list[SelectorPart], Field(min_length=1)]
+  reason: _Text
+
+  def references(self) -> Iterator[str]:
+    for selector in self.refs:
+      if isinstance(selector, str):
+        yield selector
+      else:
+        yield from selector.values()
+
+
+type AbsenceReviews = AbsenceEvidence | Annotated[list[AbsenceReview], Field(min_length=1)]
+
+
 class Family(_SourceModel):
   name: _Name
   features: dict[str, _Name] = Field(min_length=1)
@@ -226,11 +274,30 @@ class ApplicationFile(_SourceModel):
     default_factory=dict[_Version, dict[BuildHash, BuildCompatibility]]
   )
   includes: list[ModuleInclude] = Field(default_factory=list[ModuleInclude])
+  block_merges: list[BlockMerge] = Field(default_factory=list[BlockMerge])
   derived_activation: bool = False
   family: str | None = None
   coverage: dict[_Version, dict[str, FeatureStatus]] = Field(
     default_factory=dict[_Version, dict[str, FeatureStatus]]
   )
+  absence_evidence: dict[_Version, dict[str, AbsenceReviews]] = Field(
+    default_factory=dict[_Version, dict[str, AbsenceReviews]]
+  )
+
+  @model_validator(mode="after")
+  def check_merge_versions(self) -> Self:
+    for merge in self.block_merges:
+      if merge.versions is not None and not set(merge.versions).issubset(self.versions):
+        raise ValueError("Block merge versions must be covered by the application")
+    return self
+
+  @model_validator(mode="after")
+  def check_absence_evidence(self) -> Self:
+    for version, features in self.absence_evidence.items():
+      for feature in features:
+        if self.coverage.get(version, {}).get(feature) != "not_present":
+          raise ValueError(f"Absence evidence requires a not_present claim for {version}/{feature}")
+    return self
 
 
 class When(_SourceModel):
@@ -387,12 +454,13 @@ class ProfileAdjustment(_SourceModel):
   profiles: Annotated[list[str], Field(min_length=1)]
   versions: list[_Version] | None = Field(default=None, min_length=1)
   prerequisites: list[Condition] = Field(default_factory=list[Condition])
+  set: dict[str, int] = Field(default_factory=dict[str, int])
   omit: _Text | None = None
 
   @model_validator(mode="after")
   def check_action(self) -> Self:
-    if bool(self.prerequisites) == (self.omit is not None):
-      raise ValueError("An adjustment needs prerequisites or an omission reason")
+    if bool(self.prerequisites or self.set) == (self.omit is not None):
+      raise ValueError("An adjustment needs settings, prerequisites, or an omission reason")
     return self
 
 

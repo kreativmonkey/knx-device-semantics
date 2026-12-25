@@ -51,7 +51,7 @@ includes:
       staircase-3-object-1: &id001 [O-1_R-10068, O-16_R-10083]
       preset-dimming-5-channel: CH-0
       preset-dimming-5-write-1: [P-1130_R-1130, P-1161_R-1161]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in absolute-6-object-1 (O-3_R-10070, O-18_R-10085), absolute-6-object-2 (O-2_R-10069, O-17_R-10084), absolute-6-object-3 (O-4_R-10071, O-19_R-10086) and 4 further columns.
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase]
@@ -60,7 +60,7 @@ includes:
     instance_bindings:
       staircase-channel: CH-0
       staircase-object-1: *id001
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in staircase-object-1 (O-1_R-10068, O-16_R-10083).
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock]
@@ -69,4 +69,13 @@ includes:
     instance_bindings:
       lock-channel: CH-0
       lock-object-1: [O-6_R-10073, O-7_R-10074, O-21_R-10088, O-22_R-10089]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in lock-object-1 (O-6_R-10073, O-7_R-10074).
+
+absence_evidence:
+  "13":
+    day-night:
+      ref: O-0_R-10067
+      reason: "Carries the channel's normal binary switch telegram."
+    priority:
+      ref: O-0_R-10067
+      reason: "Carries the channel's normal binary switch telegram."

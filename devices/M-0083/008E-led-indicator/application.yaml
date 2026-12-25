@@ -74,7 +74,7 @@ includes:
       status-indicator-2-object-1: [O-3_R-20, O-6_R-41, O-9_R-50, O-12_R-54, O-15_R-68, O-18_R-136]
       status-indicator-channel: CH-0
       status-indicator-object-1: [O-3_R-13, O-6_R-22, {first: O-9_R-43, count: 4, stride: [3, 9]}]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in led-indicator-layout-2-indicator-set-2 (P-142_R-142, P-292_R-292), led-indicator-layout-2-indicator-set-3 (P-1589_R-1589, P-1646_R-1646), led-indicator-layout-2-status-indicator-object-1 (O-3_R-12, O-6_R-21) and 2 further columns.
   - module: mdt/display-visualization
     alias: mdt/led-indicator-layout-3
     blocks: [led-indicator-layout-3-status-indicator, status-indicator, status-indicator-2]
@@ -91,7 +91,7 @@ includes:
       status-indicator-2-object-1: [{first: O-21_R-79, count: 4, stride: [3, 9]}, O-33_R-123]
       status-indicator-channel: CH-0
       status-indicator-object-1: {first: O-21_R-78, count: 5, stride: [3, 9]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in led-indicator-layout-3-indicator-set-2 (P-924_R-924, P-1439_R-1439), status-indicator-2-object-1 (O-33_R-123).
   - module: mdt/display-visualization
     alias: mdt/led-indicator-layout-4
     blocks: [led-indicator-layout-4-scene-sender]
@@ -105,7 +105,7 @@ includes:
             P-197_R-197, P-1301_R-1301, P-1342_R-1342, P-2059_R-2059]
       led-indicator-layout-4-scene-set-2: [{first: P-1604_R-1604, count: 4, stride: [13, 13]}, P-205_R-205,
             P-1302_R-1302, P-1343_R-1343, P-2060_R-2060]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in led-indicator-layout-4-scene-sender-object-1 (O-52_R-160, O-61_R-166), led-indicator-layout-4-scene-set-1 (P-87_R-87, P-6173_R-6173), led-indicator-layout-4-scene-set-2 (P-205_R-205, P-1302_R-1302).
   - module: mdt/display-visualization
     alias: mdt/display-visualization-indicator-priority-1-channel
     blocks: [status-indicator-3]
@@ -119,7 +119,7 @@ includes:
             stride: [0, 1]}, {first: O-22_R-80, count: 3, stride: [0, 1]}, {first: O-25_R-89, count: 3,
               stride: [0, 1]}, {first: O-28_R-98, count: 3, stride: [0, 1]}, {first: O-31_R-107, count: 3,
               stride: [0, 1]}, {first: O-34_R-124, count: 3, stride: [0, 1]}]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in status-indicator-3-object-1 (O-1_R-2, O-1_R-3).
   - module: mdt/display-visualization
     alias: mdt/display-visualization-indicator-priority-2-channel
     blocks: [status-indicator-4]
@@ -133,7 +133,7 @@ includes:
               O-20_R-74, count: 3, stride: [0, 1]}, {first: O-23_R-83, count: 3, stride: [0, 1]}, {first:
               O-26_R-92, count: 3, stride: [0, 1]}, {first: O-29_R-101, count: 3, stride: [0, 1]}, {first:
               O-32_R-110, count: 3, stride: [0, 1]}, {first: O-35_R-127, count: 3, stride: [0, 1]}]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in status-indicator-4-object-1 (O-2_R-4, O-2_R-5).
   - module: mdt/display-visualization
     alias: mdt/display-visualization-day-night-channel
     blocks: [display-panel]
@@ -142,7 +142,7 @@ includes:
     instance_bindings:
       display-panel-channel: CH-0
       display-panel-object-1: [O-36_R-9, O-36_R-299]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in display-panel-object-1 (O-36_R-9, O-36_R-299).
   - module: mdt/display-visualization
     alias: mdt/display-visualization-function-lock-channel
     blocks: [function-lock-2]
@@ -151,3 +151,71 @@ includes:
     instance_bindings:
       function-lock-2-channel: CH-0
       function-lock-2-object-1: O-37_R-10
+
+absence_evidence:
+  "12":
+    alarm:
+      - refs:
+          - O-0_R-1
+        reason: "Carries the channel's normal binary switch telegram."
+      - refs:
+          - {first: O-39_R-26, count: 5, stride: [1, 1]}
+        reason: "Publishes the result of the indicator's internal alarm supervision."
+    notification:
+      ref: O-0_R-1
+      reason: "Carries the channel's normal binary switch telegram."
+    presence:
+      ref: O-0_R-1
+      reason: "Carries the channel's normal binary switch telegram."
+    switching:
+      - refs:
+          - O-52_R-161
+          - O-52_R-162
+          - O-61_R-165
+          - O-61_R-167
+          - O-70_R-235
+          - O-70_R-236
+          - O-79_R-239
+          - O-79_R-242
+          - O-88_R-277
+          - O-88_R-283
+          - O-97_R-286
+          - O-97_R-292
+          - O-106_R-295
+          - O-106_R-301
+          - O-115_R-304
+          - O-115_R-310
+        reason: "Publishes a binary result from the indicator's internal logic."
+  "13":
+    alarm:
+      - refs:
+          - O-0_R-1
+        reason: "Carries the channel's normal binary switch telegram."
+      - refs:
+          - {first: O-39_R-26, count: 5, stride: [1, 1]}
+        reason: "Publishes the result of the indicator's internal alarm supervision."
+    notification:
+      ref: O-0_R-1
+      reason: "Carries the channel's normal binary switch telegram."
+    presence:
+      ref: O-0_R-1
+      reason: "Carries the channel's normal binary switch telegram."
+    switching:
+      - refs:
+          - O-52_R-161
+          - O-52_R-162
+          - O-61_R-165
+          - O-61_R-167
+          - O-70_R-235
+          - O-70_R-236
+          - O-79_R-239
+          - O-79_R-242
+          - O-88_R-277
+          - O-88_R-283
+          - O-97_R-286
+          - O-97_R-292
+          - O-106_R-295
+          - O-106_R-301
+          - O-115_R-304
+          - O-115_R-310
+        reason: "Publishes a binary result from the indicator's internal logic."

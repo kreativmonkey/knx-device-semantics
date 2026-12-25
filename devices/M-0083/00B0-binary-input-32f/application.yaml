@@ -4,7 +4,26 @@ name: Thirty-two-channel binary input
 variant: binary-input-32f
 versions:
   - "32"
+block_merges:
+  - command: {first: mdt/switch-key-4#3/switch-key-4, count: 32, stride: [0, 6, 0]}
+    feedback: {first: mdt/switch-key-5#1/switch-key-5, count: 32, stride: [0, 1, 0]}
+  - command: {first: mdt/switch-key-4-slots-17#1/switch-key-4, count: 32, stride: [0, 0, 1, 0]}
+    feedback: {first: mdt/switch-key-5-slots-4#1/switch-key-5, count: 32, stride: [0, 0, 1, 0]}
+  - command: {first: mdt/switch-key-4-slots-3#1/switch-key-4, count: 32, stride: [0, 0, 1, 0]}
+    feedback: {first: mdt/switch-key-5-slots-1#1/switch-key-5, count: 32, stride: [0, 0, 1, 0]}
+  - command: {first: mdt/switch-key-4-slots-7#1/switch-key-4, count: 32, stride: [0, 0, 1, 0]}
+    feedback: {first: mdt/switch-key-5-slots-2#1/switch-key-5, count: 32, stride: [0, 0, 1, 0]}
 includes:
+  - module: mdt/binary-input
+    alias: mdt/forced-operation
+    blocks: [forced-switch-sender]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      object-1: {slots: {first: MD-1_M-1_MI-1, count: 48, stride: [0, 1, 0], skip: [1, 2, 4, 5, 6, 7, 9,
+        10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37, 39, 40, 42, 43, 45,
+        46]}, refs: [O-5-0_R-72]}
+      channel: [{first: CH-4, count: 8, stride: [0]}, {first: CH-5, count: 8, stride: [0]}]
   - module: mdt/binary-input
     alias: mdt/switch-key-4-preset-1
     blocks: [switch-key-4-preset]
@@ -14,10 +33,7 @@ includes:
     instance_bindings:
       object-1: O-3-0_R-1
       preset-set-1: &id003
-        - P-5_R-8
-        - P-5_R-8
-        - P-2_R-9
-        - P-2_R-9
+        - {first: P-5_R-8, count: 2, stride: [-3, 1], repeat: 2}
         - {first: P-9_R-10, count: 14, stride: [1, 1], repeat: 2}
       slot: &id001
         - {first: MD-2_M-2_MI-1, count: 7, stride: [0, 1, 0], skip: [2]}
@@ -26,7 +42,6 @@ includes:
     local_parameter_bindings:
       preset-set-2: P-24_R-2
       preset-set-3: P-22_R-4
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/switch-key-4-preset-2
     blocks: [switch-key-4-preset-2]
@@ -45,7 +60,7 @@ includes:
         - {first: MD-1_M-9_MI-1, count: 14, stride: [0, 3, 0]}
     local_parameter_bindings:
       preset-set-2: P-4_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in preset-set-1 (P-5_R-8, P-2_R-9), slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/switch-key-4-slots-3
     blocks: &id002 [switch-key-4]
@@ -226,7 +241,7 @@ includes:
       object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-4_MI-1, {first: MD-1_M-9_MI-1, count: 14, stride: [0, 3, 0]}],
         refs: [O-5-0_R-71, O-5-0_R-92, O-5-0_R-93, O-5-2_R-1, O-5-2_R-481, O-5-2_R-492, O-5-2_R-502,
               O-5-2_R-503, O-5-2_R-504, O-5-2_R-658, O-5-4_R-762, O-5-4_R-812]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/raw-button-input-mode-2
     blocks: [raw-button-input-mode-2]
@@ -255,7 +270,6 @@ includes:
     local_parameter_bindings:
       mode-1: P-24_R-2
       preset-set-2: P-24_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/raw-button-input-mode-3
     blocks: [raw-button-input-mode-3]
@@ -281,7 +295,6 @@ includes:
       slot: *id001
     local_parameter_bindings:
       preset-set-2: P-24_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/blind-key-3-slots-2
     blocks: &id004 [blind-key-3]
@@ -302,7 +315,7 @@ includes:
       object-1: O-5-3_R-706
       object-2: O-5-4_R-772
       slot: *id005
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/dim-key-3-preset-1
     blocks: [dim-key-3-preset]
@@ -316,7 +329,6 @@ includes:
       slot: *id001
     local_parameter_bindings:
       preset-set-2: P-24_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/dim-key-3-preset-2
     blocks: [dim-key-3-preset-2]
@@ -330,7 +342,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       preset-set-2: P-4_R-2
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in preset-set-1 (P-5_R-8, P-2_R-9), slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/pulse-electricity-meter-preset-1
     blocks: [pulse-electricity-meter-preset]
@@ -348,7 +360,6 @@ includes:
       preset-set-4: P-106_R-526
       preset-set-5: P-109_R-528
       preset-set-6: P-108_R-535
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
   - module: mdt/binary-input
     alias: mdt/pulse-electricity-meter-slots-2
     blocks: &id007 [pulse-electricity-meter]
@@ -423,7 +434,7 @@ includes:
     instance_bindings:
       object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-4_MI-1, {first: MD-1_M-9_MI-1, count: 14, stride: [0, 3, 0]}],
         refs: [O-5-1_R-363, O-5-3_R-705]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/switch-key-mode
     blocks: [switch-key-mode]
@@ -544,7 +555,7 @@ includes:
       preset-set-2: P-4_R-2
       preset-set-3: P-40_R-450
       preset-set-4: P-41_R-451
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in preset-set-1 (P-5_R-8, P-2_R-9), slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/blind-key-mode-preset-2
     blocks: [blind-key-mode-preset-2]
@@ -561,7 +572,7 @@ includes:
       preset-set-2: P-4_R-2
       preset-set-3: P-40_R-450
       preset-set-4: P-41_R-451
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in preset-set-1 (P-5_R-8, P-2_R-9), slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/blind-key-mode-2-slots-1
     blocks: &id014 [blind-key-mode-2]
@@ -574,7 +585,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       mode-1: P-40_R-450
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/blind-key-mode-2-slots-2
     blocks: *id014
@@ -587,7 +598,7 @@ includes:
       slot: *id005
     local_parameter_bindings:
       mode-1: P-40_R-450
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in slot (MD-1_M-1_MI-1, MD-1_M-4_MI-1).
   - module: mdt/binary-input
     alias: mdt/preset-value-sender
     blocks: [preset-value-sender]
@@ -726,7 +737,7 @@ includes:
         - {slots: [MD-1_M-48_MI-1], refs: [O-5-0_R-73, O-5-0_R-74, O-5-0_R-82, O-5-0_R-83, O-5-0_R-90,
                 O-5-0_R-91, O-5-0_R-95, O-5-0_R-96, O-5-2_R-483, O-5-2_R-484, O-5-2_R-494, O-5-2_R-495,
                 O-5-2_R-506, O-5-2_R-507, O-5-4_R-764, O-5-4_R-765]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-2_M-2_MI-1, MD-2_M-3_MI-1).
   - module: mdt/binary-input
     alias: mdt/scene-sender
     blocks: [scene-sender]
@@ -817,7 +828,7 @@ includes:
                 O-3-0_R-77, O-3-0_R-118, O-3-0_R-134]}
         - {slots: [MD-1_M-48_MI-1], refs: [O-5-0_R-75, O-5-0_R-84, O-5-0_R-97, O-5-2_R-485, O-5-2_R-496,
                 O-5-2_R-508, O-5-4_R-766]}
-    irregular_bindings: ETS slot paths change irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-2_M-2_MI-1, MD-2_M-3_MI-1).
   - module: mdt/binary-input
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -843,7 +854,7 @@ includes:
             MD-2_M-40_MI-1_O-3-5_R-187, MD-2_M-41_MI-1_O-3-5_R-187, MD-1_M-42_MI-1_O-5-5_R-825,
             MD-2_M-43_MI-1_O-3-5_R-187, MD-2_M-44_MI-1_O-3-5_R-187, MD-1_M-45_MI-1_O-5-5_R-825,
             MD-2_M-46_MI-1_O-3-5_R-187, MD-2_M-47_MI-1_O-3-5_R-187, MD-1_M-48_MI-1_O-5-5_R-825]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (MD-2_M-2_MI-1_O-3-5_R-187, MD-2_M-3_MI-1_O-3-5_R-187).
   - module: mdt/binary-input
     alias: mdt/pulse-counter-2
     blocks: [pulse-counter-2]
@@ -880,4 +891,4 @@ coverage:
     metering: covered
     status-led: not_present
     lock: covered
-    forced-operation: not_present
+    forced-operation: covered

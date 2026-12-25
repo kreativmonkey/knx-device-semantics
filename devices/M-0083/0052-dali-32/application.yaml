@@ -122,7 +122,7 @@ includes:
         - P-181_R-191
         - {first: P-234_R-247, count: 12, stride: [48, 51]}
       preset-dimming-5-precondition-1: P-175_R-184
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in absolute-5-object-1 (O-41_R-66, O-69_R-118), absolute-5-object-2 (O-40_R-67, O-68_R-115), absolute-5-object-3 (O-39_R-68, O-67_R-114) and 5 further columns.
   - module: mdt/dali-gateway
     alias: mdt/dali-line-1-group-features
     blocks: [rgb-command-2, rgbw-command-2, colour-temperature-command]
@@ -158,7 +158,7 @@ includes:
         - O-86_R-130
         - O-114_R-187
         - {first: O-142_R-247, count: 13, stride: [28, 57]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in rgb-command-2-object-1 (O-49_R-11, O-77_R-154), rgb-command-2-object-2 (O-58_R-55, O-86_R-153), rgbw-command-2-object-1 (O-49_R-12, O-77_R-151) and 3 further columns.
   - module: mdt/dali-gateway
     alias: mdt/dali-line-2-group
     blocks: [absolute-6, switch-status-2]
@@ -241,7 +241,7 @@ includes:
               first: O-963_R-1718, count: 3, stride: [0, 2]}, {first: O-991_R-1775, count: 3, stride: [0, 2]},
          {first: O-1019_R-1832, count: 3, stride: [0, 2]}, {first: O-1047_R-1889, count: 3, stride: [0, 2]}, {
             first: O-1075_R-1946, count: 3, stride: [0, 2]}, {first: O-1103_R-2003, count: 3, stride: [0, 2]}]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in lock-object-1 (O-43_R-23, O-43_R-77).
   - module: mdt/dali-gateway
     alias: mdt/fault-status
     blocks: [fault-status]
@@ -249,10 +249,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-channel:
-        - CH-1
-        - CH-1
-        - CH-17
-        - CH-17
+        - {first: CH-1, count: 2, stride: [16], repeat: 2}
         - {first: CH-18, count: 3, stride: [0]}
         - {first: CH-2, count: 17, stride: [1], repeat: 2, skip: [15]}
         - {first: CH-18, count: 59, stride: [0]}
@@ -332,7 +329,7 @@ includes:
         - O-1106_R-2019
         - O-1108_R-2021
         - {first: O-1127_R-2060, count: 64, stride: [1, 1]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in fault-status-object-1 (O-46_R-29, O-48_R-28).
   - module: mdt/dali-gateway
     alias: mdt/lamp-failure
     blocks: [fault-status]
@@ -341,7 +338,7 @@ includes:
     instance_bindings:
       fault-status-channel: &id002 [CH-17, CH-20]
       fault-status-object-1: [O-16_R-35, O-656_R-1114]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in fault-status-channel (CH-17, CH-20), fault-status-object-1 (O-16_R-35, O-656_R-1114).
   - module: mdt/dali-gateway
     alias: mdt/control-gear-failure
     blocks: [fault-status]
@@ -350,7 +347,7 @@ includes:
     instance_bindings:
       fault-status-channel: *id002
       fault-status-object-1: [O-18_R-36, O-658_R-1115]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in fault-status-channel (CH-17, CH-20), fault-status-object-1 (O-18_R-36, O-658_R-1115).
   - module: mdt/dali-gateway
     alias: mdt/bus-fault
     blocks: [fault-status]
@@ -359,7 +356,7 @@ includes:
     instance_bindings:
       fault-status-channel: *id002
       fault-status-object-1: [O-13_R-49, O-653_R-1104]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in fault-status-channel (CH-17, CH-20), fault-status-object-1 (O-13_R-49, O-653_R-1104).
   - module: mdt/dali-gateway
     alias: mdt/hue-command
     blocks: [hue-command]
@@ -378,7 +375,7 @@ includes:
         - O-645_R-1125
         - {first: O-690_R-1195, count: 9, stride: [28, 57]}
         - {first: O-942_R-1710, count: 7, stride: [28, 57]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in hue-command-channel (CH-1, CH-17), hue-command-object-1 (O-50_R-84, O-5_R-32).
   - module: mdt/dali-gateway
     alias: mdt/saturation-command
     blocks: [saturation-command]
@@ -394,7 +391,7 @@ includes:
         - O-646_R-1126
         - {first: O-691_R-1196, count: 9, stride: [28, 57]}
         - {first: O-943_R-1711, count: 7, stride: [28, 57]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in saturation-command-channel (CH-1, CH-17), saturation-command-object-1 (O-51_R-85, O-6_R-46).
   - module: mdt/dali-gateway
     alias: mdt/hue-status
     blocks: [hue-command]
@@ -408,7 +405,7 @@ includes:
         - {first: O-115_R-219, count: 14, stride: [28, 57]}
         - {first: O-699_R-1199, count: 9, stride: [28, 57]}
         - {first: O-951_R-1714, count: 7, stride: [28, 57]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in hue-command-object-1 (O-59_R-90, O-87_R-159).
   - module: mdt/dali-gateway
     alias: mdt/saturation-status
     blocks: [saturation-command]
@@ -422,7 +419,7 @@ includes:
         - {first: O-116_R-220, count: 14, stride: [28, 57]}
         - {first: O-700_R-1200, count: 9, stride: [28, 57]}
         - {first: O-952_R-1715, count: 7, stride: [28, 57]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in saturation-command-object-1 (O-60_R-91, O-88_R-160).
   - module: mdt/dali-gateway
     alias: mdt/scenes
     blocks: [scenes]
@@ -431,4 +428,4 @@ includes:
     instance_bindings:
       scenes-channel: [CH-19, CH-38]
       scenes-object-1: [O-11_R-47, O-651_R-2188]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in scenes-channel (CH-19, CH-38), scenes-object-1 (O-11_R-47, O-651_R-2188).

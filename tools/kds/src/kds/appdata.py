@@ -81,8 +81,8 @@ class ParameterInfo:
   text: str | None
   kind: Literal["enum", "number", "text", "other"]
   values: tuple[int, ...] | None
-  minimum: float | None
-  maximum: float | None
+  minimum: int | float | None
+  maximum: int | float | None
 
 
 @dataclass(frozen=True)

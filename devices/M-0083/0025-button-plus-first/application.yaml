@@ -40,7 +40,7 @@ includes:
         O-25_R-11142, O-25_R-11145, O-25_R-11154, O-25_R-10050, O-27_R-10053, O-25_R-10051, O-27_R-10054,
             O-32_R-12008, O-32_R-12009, O-35_R-12020, O-35_R-12021, O-38_R-12032, O-38_R-12033, O-41_R-12044,
         O-41_R-12045]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-11002, O-0_R-11005).
   - module: mdt/wired-push-button
     alias: mdt/switch-key-2
     blocks: [switch-key-2]
@@ -56,7 +56,7 @@ includes:
               stride: [0, 1]}, O-8_R-11052, {first: O-11_R-11067, count: 3, stride: [0, 1]}, O-13_R-11080, {
               first: O-16_R-11095, count: 3, stride: [0, 1]}, O-18_R-11108, {first: O-21_R-11123, count: 3,
               stride: [0, 1]}, O-23_R-11136, {first: O-26_R-11151, count: 3, stride: [0, 1]}, O-28_R-11164]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-11001, O-0_R-11003), object-2 (O-3_R-11024, O-8_R-11052).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-preset-1
     blocks: [dim-key-preset]
@@ -126,7 +126,7 @@ includes:
       channel: CH-0
       object-1: [O-32_R-12010, O-32_R-12011, O-35_R-12022, O-35_R-12023, O-38_R-12034, O-38_R-12035,
             O-41_R-12046, O-41_R-12047]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-32_R-12010, O-32_R-12011).
   - module: mdt/wired-push-button
     alias: mdt/preset-value-sender-preset-1
     blocks: [preset-value-sender-preset]
@@ -151,7 +151,7 @@ includes:
             O-17_R-56, O-20_R-11138, O-20_R-11139, O-20_R-58, O-22_R-60, O-25_R-11166, O-25_R-11167,
             O-25_R-62, O-27_R-64, O-32_R-69, O-32_R-70, O-35_R-72, O-35_R-71, O-38_R-80, O-38_R-73,
             O-41_R-81, O-41_R-82]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-11026, O-0_R-11027).
   - module: mdt/wired-push-button
     alias: mdt/dim-key-2-preset-1
     blocks: [dim-key-2-preset]
@@ -186,7 +186,7 @@ includes:
             O-19_R-11103, {first: O-19_R-11105, count: 3, stride: [0, 1]}, O-24_R-10012, O-24_R-11130,
             O-24_R-11131, {first: O-24_R-11133, count: 3, stride: [0, 1]}, O-29_R-11158, O-29_R-11159, {
               first: O-29_R-11161, count: 3, stride: [0, 1]}, O-49_R-10]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-4_R-10002, O-4_R-11018).
   - module: mdt/wired-push-button
     alias: mdt/status-indicator
     blocks: [status-indicator]
@@ -195,7 +195,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [{first: O-42_R-1, count: 6, stride: [1, 1]}, O-48_R-9, O-48_R-11]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-48_R-9, O-48_R-11).
   - module: mdt/wired-push-button
     alias: mdt/status-indicator-2
     blocks: [status-indicator-2]
@@ -204,7 +204,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object-1: [O-50_R-42, O-51_R-13]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-50_R-42, O-51_R-13).
 family: wired-push-button
 derived_activation: true
 coverage:
@@ -225,3 +225,24 @@ coverage:
     lock: covered
     raw-key: covered
     forced-operation: covered
+
+absence_evidence:
+  "15":
+    brightness:
+      ref: O-0_R-11025
+      reason: "Sends the value configured for a key press."
+    day-night:
+      ref: O-0_R-10004
+      reason: "Sends the value configured for a key press."
+    display-alarm:
+      ref: O-0_R-10004
+      reason: "Sends the value configured for a key press."
+    display-presence:
+      ref: O-0_R-10004
+      reason: "Sends the value configured for a key press."
+    display-text:
+      ref: O-0_R-10004
+      reason: "Sends the value configured for a key press."
+    thermostat:
+      ref: O-0_R-10004
+      reason: "Sends the value configured for a key press."

@@ -1,4 +1,10 @@
 source: https://github.com/OpenKNX/OFM-PresenceModule
+adjustments:
+  - profiles:
+      - occupancy
+    omit: >-
+      The factory occupancy reporting mode does not expose the status object under the
+      declared preset writes.
 profiles:
   - id: occupancy
     implements: sensor.occupancy

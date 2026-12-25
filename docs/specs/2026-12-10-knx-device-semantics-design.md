@@ -173,6 +173,36 @@ For a module preset, the row can name the instance ordinal and derive the provid
 block ID from the definition. The source loader expands each row to a full profile
 before checking settings or scope.
 
+An application profile file can use `adjustments` for reviewed firmware differences.
+Each adjustment names expanded `profiles`, with optional `versions`. Add
+`prerequisites` for a reachable configuration that depends on the device's current
+settings. Use `set` for additional native parameter writes owned by the preset,
+such as the operation mode of a rocker it configures. A preset can write a value
+that becomes available as its other writes activate the channel. Use an `omit`
+reason when the named configuration cannot expose its objects. The application
+expands the adjustment before validating or exporting the preset.
+
+#### Applying first-use module writes
+
+After checking the prerequisites, a consumer can merge the preset writes into
+the current parameter snapshot and re-evaluate the application from that snapshot.
+Use staged writes if the snapshot loader restores the initially active instances
+before applying selectors that change which instances exist.
+A live editor that applies writes incrementally must first apply the parent
+selectors and settle ETS activation so the dependent module exists. It can then
+write the instance parameters and re-evaluate the provided blocks. Repeat this
+order for nested instances. When an instance count is a prerequisite, establish
+it before offering the preset and preserve any higher count.
+
+The following example uses `settle()` to re-evaluate the live editor's ETS state.
+
+```pycon
+>>> editor.apply_parameter_values(parent_writes)
+>>> editor.settle()
+>>> editor.apply_parameter_values(instance_writes)
+>>> editor.settle()
+```
+
 Module includes select native ModuleDefs and slots and bind local ETS refs. Flat
 layouts use regular numeric series with the format-2 fingerprint's stride arithmetic.
 A series starts at `first` and advances each numeric token by the corresponding
@@ -180,7 +210,8 @@ A series starts at `first` and advances each numeric token by the corresponding
 values. Ordered slot groups combine native slot selectors and a short list of
 relative refs. A binding can mix regular series with literal exceptions. Expansion
 looks up all resulting identifiers in the full or subset fingerprint for the
-version. R23 displays the number of literal exceptions in each application.
+version. Use `irregular_bindings` on an include to explain its remaining explicit
+selectors. R23 reports the number of literals in an include that lacks a reason.
 
 ### 6.5 Release bundle
 
@@ -263,9 +294,29 @@ their full fingerprints, change the default when every entry passes derived
 validation, and then remove the legacy validation path.
 
 A block is active when all its mapped datapoint refs are visible. An authored `when`
-can further constrain the meaning of visible refs. In migrated applications, R20
-flags an authored guard or individual conjunct implied by the refs' visibility.
-Remove a shared guard only when the implication holds for all its uses. Include
+can further constrain the meaning of visible refs. R25 requires a satisfying
+configuration for the authored and ETS conditions. When the initial proof reaches
+its search limit, the exact solver groups native values that agree on all visibility
+predicates and checks one representative of each group. R25 reports both an
+impossible configuration and an inconclusive proof as errors.
+When assignments can affect a selector, R25 uses the same settlement model as
+R08. It checks possible initial values of assignment inputs and verifies the
+guard against effective values. An unknown domain or an unresolved assignment
+can leave reachability inconclusive.
+
+R24 requires a block to export its channel when all its refs share one known ETS
+placement in a reachable configuration. Aggregate membership can establish
+this when every ref has the same singleton placement. Use a relative channel ID,
+a named include binding backed by a selector series, or `channel: auto` to resolve
+these placements from the fingerprint.
+Command and feedback refs available together for one function belong in one
+block. For pairs specific to an application layout, `block_merges` joins expanded
+command and feedback IDs with matching scope and visibility. The command ID
+survives and profile `provides` entries follow that ID.
+
+In migrated applications, R20
+flags an authored guard or conjunct when it is redundant in every expansion.
+Shared guards retain the mode distinction wherever the ETS visibility differs. Include
 selectors bind layout-specific refs to a shared module. Profile conditions that
 govern when users may apply a preset stay in `prerequisites`.
 
@@ -288,6 +339,20 @@ generic terms. An application review records each feature as `covered`,
 published firmware version. R21 rejects missing entries, unknown features and
 missing reasons for open entries. Standard vocabulary remains the first choice
 for coverage. Shared extensions record the rationale and closest standard candidate.
+
+Run `uv run python -m kds.coverage_audit` with local full fingerprints to review
+each reachable ETS reference that might contradict `not_present`. The command
+accepts the published build identity or a compatible alternate with current
+evidence. Add `--source <path>` for each local archive or directory to include
+the ETS function labels in the review. A source-informed run reports and fails
+on each audited build whose exact application XML is missing. Run without
+`--source` for a fingerprint-only review. Map verified features and mark them
+`covered`. For candidates that implement a different function, add
+`absence_evidence` under the quoted firmware version and feature ID. Give a
+single relative `ref` and an original English `reason`, or list review rows with
+`refs` and a shared reason for refs with the same ETS function. A `refs` list
+accepts exact relative IDs, selector series and ordered module-slot groups.
+The evidence stays in the source catalog.
 
 ## 7. Tooling: `kds` CLI (Python, standalone)
 

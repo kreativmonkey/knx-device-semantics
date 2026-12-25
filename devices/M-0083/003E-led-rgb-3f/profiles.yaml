@@ -1,1 +1,21 @@
 profiles: []
+
+adjustments:
+  - versions: ["25", "26", "28"]
+    profiles:
+      - mdt/led-dimmer-with-white-mode#1/dimming-10
+      - mdt/led-dimmer-with-white-mode#2/dimming-10
+    prerequisites:
+      - {param: P-1_R-1, in: [0]}
+      - {param: P-906_R-2762, in: [0]}
+  - versions: ["25", "26", "28"]
+    profiles:
+      - mdt/led-parallel-output#1/dimming-11
+    prerequisites:
+      - {param: P-1_R-1, in: [0]}
+      - {param: P-906_R-2762, in: [3]}
+  - versions: ["25", "26", "28"]
+    profiles:
+      - mdt/led-individual-dimmer#1/dimming-10
+    prerequisites:
+      - {param: P-1_R-1, in: [0]}

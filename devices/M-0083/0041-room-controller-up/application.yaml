@@ -21,10 +21,10 @@ coverage:
     fan: not_present
     equipment: not_present
     lock: covered
-    protection: not_present
+    protection: covered
     faults: {open: Verify the relevant fault payload and distinguish sensor failure from equipment
         diagnostics.}
-    day-night: not_present
+    day-night: covered
 includes:
   - module: mdt/room-climate
     alias: mdt/valve-position
@@ -34,7 +34,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-10_R-40, O-10_R-43, O-8_R-30]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-10_R-40, O-10_R-43).
   - module: mdt/room-climate
     alias: mdt/valve-switch
     blocks: [valve-switch]
@@ -43,7 +43,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-10_R-44, O-10_R-45, O-10_R-41, O-10_R-42, O-8_R-31, O-8_R-32]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-10_R-44, O-10_R-45).
   - module: mdt/room-climate
     alias: mdt/valve-position-2
     blocks: [valve-position-2]
@@ -52,7 +52,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-8_R-27, O-8_R-33]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-8_R-27, O-8_R-33).
   - module: mdt/room-climate
     alias: mdt/valve-switch-2
     blocks: [valve-switch-2]
@@ -61,7 +61,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-8_R-34, O-8_R-35, O-8_R-28, O-8_R-29]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-8_R-34, O-8_R-35).
   - module: mdt/room-climate
     alias: mdt/comfort-setpoint
     blocks: [comfort-setpoint]
@@ -79,7 +79,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-0_R-1, O-0_R-82, O-0_R-100]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-0_R-1, O-0_R-82).
   - module: mdt/room-climate
     alias: mdt/room-temperature-2
     blocks: [room-temperature-2]
@@ -136,4 +136,16 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-14_R-54, O-14_R-55, O-15_R-56, O-15_R-57]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-14_R-54, O-14_R-55).
+
+absence_evidence:
+  "14":
+    equipment:
+      ref: O-11_R-46
+      reason: "Selects comfort operating mode."
+    fan:
+      ref: O-10_R-40
+      reason: "Sends the controller's calculated demand."
+    window:
+      ref: O-11_R-46
+      reason: "Selects comfort operating mode."

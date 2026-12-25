@@ -4,7 +4,7 @@ import os
 import re
 import zlib
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import replace
 from functools import cached_property
 from hashlib import sha256
@@ -64,8 +64,14 @@ class ParameterFingerprint(_Record):
   parameter: str
   kind: Literal["enum", "number", "text", "other"]
   values: list[int] | None
-  minimum: float | None
-  maximum: float | None
+  minimum: int | float | None
+  maximum: int | float | None
+
+  @property
+  def has_numeric_domain(self) -> bool:
+    if self.kind == "enum":
+      return self.values is not None
+    return self.kind == "number" and self.minimum is not None and self.maximum is not None
 
 
 class IndexedAssignment(BaseModel):
@@ -175,6 +181,18 @@ class Fingerprint(BaseModel):
   @cached_property
   def ko_by_id(self) -> dict[str, ComObjectFingerprint]:
     return {ko.id: ko for ko in self.com_objects}
+
+  def common_channel(self, refs: Iterable[str]) -> str | None:
+    """Prove common placement from identical singleton memberships."""
+    common: str | None = None
+    for ref in refs:
+      if ref not in self.ko_by_id:
+        return None
+      channels = self.memberships.get(ref, [])
+      if len(channels) != 1 or (common is not None and channels[0] != common):
+        return None
+      common = channels[0]
+    return common
 
   @cached_property
   def param_by_id(self) -> dict[str, ParameterFingerprint]:

@@ -23,6 +23,27 @@ coverage:
     metering: not_present
     emergency: not_present
     environment: not_present
+block_merges:
+  - command: {first: mdt/brightness-3#1/brightness, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/brightness-status-3#1/brightness-status, count: 16, stride: [0, 1]}
+  - command: {first: mdt/brightness-4#1/brightness, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/brightness-status-4#1/brightness-status, count: 16, stride: [0, 1]}
+  - command: {first: mdt/brightness-5#1/brightness, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/brightness-status-5#1/brightness-status, count: 16, stride: [0, 1]}
+  - command: {first: mdt/brightness-6#1/brightness, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/brightness-status-6#1/brightness-status, count: 16, stride: [0, 1]}
+  - command: {first: mdt/brightness-7#1/brightness, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/brightness-status-7#1/brightness-status, count: 16, stride: [0, 1]}
+  - command: {first: mdt/brightness-8#1/brightness, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/brightness-status-9#1/brightness-status, count: 16, stride: [0, 1]}
+  - command: {first: mdt/colour-2#1/rgb-command, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/colour-3#1/colour, count: 16, stride: [0, 1]}
+  - command: {first: mdt/colour-4#1/rgb-command, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/colour-5#1/colour, count: 16, stride: [0, 1]}
+  - command: {first: mdt/colour-7#1/rgb-command, count: 16, stride: [0, 1]}
+    feedback: {first: mdt/colour-6#1/colour, count: 16, stride: [0, 1]}
+  - command: {first: mdt/colour-temperature-2#1/colour-temperature-command-2, count: 16, stride: [0, 1, 0]}
+    feedback: {first: mdt/colour-temperature-3#1/colour-temperature, count: 16, stride: [0, 1]}
 includes:
   - module: mdt/dali-gateway
     alias: mdt/fault-status
@@ -31,7 +52,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-2-object-1: [O-12_R-3, O-14_R-11]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in fault-status-2-object-1 (O-12_R-3, O-14_R-11).
   - module: mdt/dali-gateway
     alias: mdt/bus-fault
     blocks: [fault-status-2]
@@ -39,7 +60,7 @@ includes:
     addressing: name_template
     instance_bindings:
       fault-status-2-object-1: [O-13_R-4, O-16_R-12, O-18_R-13]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in fault-status-2-object-1 (O-13_R-4, O-16_R-12).
   - module: mdt/dali-gateway
     alias: mdt/switch
     blocks: [switch-2]
@@ -55,7 +76,7 @@ includes:
     instance_bindings:
       brightness-2-object-1: [O-4_R-17, {first: O-5_R-20, count: 3, stride: [1, 1]}, O-5_R-23, O-6_R-24,
             O-8_R-27]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in brightness-2-object-1 (O-4_R-17, O-5_R-23).
   - module: mdt/dali-gateway
     alias: mdt/colour-temperature
     blocks: [colour-temperature-2]
@@ -70,7 +91,7 @@ includes:
     addressing: name_template
     instance_bindings:
       rgb-command-3-object-1: [O-5_R-19, O-5_R-25, O-5_R-26]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in rgb-command-3-object-1 (O-5_R-19, O-5_R-25).
   - module: mdt/dali-gateway
     alias: mdt/hue-command
     blocks: [hue-command-2]

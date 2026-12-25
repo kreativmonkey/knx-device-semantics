@@ -1,1 +1,25 @@
 profiles: []
+
+adjustments:
+  - versions: ["41"]
+    profiles:
+      - mdt/universal-input-paired#1/switch-3
+    prerequisites:
+      - {param: P-471_R-919, in: [1]}
+  - versions: ["41"]
+    profiles:
+      - mdt/universal-input-independent#1/switch-4
+      - mdt/universal-input-independent#2/switch-4
+    prerequisites:
+      - {param: P-471_R-919, in: [2]}
+  - versions: ["41"]
+    profiles:
+      - mdt/universal-input-paired#2/switch-3
+    prerequisites:
+      - {param: P-473_R-920, in: [1]}
+  - versions: ["41"]
+    profiles:
+      - mdt/universal-input-independent#3/switch-4
+      - mdt/universal-input-shared#1/switch-5
+    prerequisites:
+      - {param: P-473_R-920, in: [2]}

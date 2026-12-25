@@ -144,3 +144,26 @@ profiles:
       - {param: P-561_R-966, value: 4}
     provides: [mdt/raw-button-2#2/raw-button-2]
     verification: inferred
+
+adjustments:
+  - versions: ["11"]
+    profiles:
+      - presence-light-channel-13-1-light-2
+      - presence-light-channel-13-1-light-level
+      - presence-light-channel-9-1-light
+      - presence-light-channel-9-1-light-level
+    prerequisites:
+      - {param: P-579_R-1032, in: [1]}
+  - versions: ["11"]
+    profiles:
+      - presence-integrated-key-3-1-blind
+      - presence-integrated-key-3-1-dim
+      - presence-integrated-key-3-1-key-state
+      - presence-integrated-key-3-1-switch
+      - presence-integrated-key-3-2-blind
+      - presence-integrated-key-3-2-dim
+      - presence-integrated-key-3-2-key-state
+      - presence-integrated-key-3-2-switch
+      - presence-temperature-3-1-temperature
+    prerequisites:
+      - {param: P-579_R-1032, in: [2]}

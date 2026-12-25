@@ -23,6 +23,9 @@ coverage:
     day-night: not_present
     diagnostics: {open: Verify the payload and polarity of the untyped one-bit fault objects on hardware.}
     metering: not_present
+block_merges:
+  - command: {first: mdt/brightness#1/brightness, count: 2, stride: [1]}
+    feedback: {first: mdt/brightness-status#1/brightness-status, count: 2, stride: [1]}
 includes:
   - module: mdt/dimmer-actuator
     alias: mdt/switch
@@ -32,7 +35,7 @@ includes:
     instance_bindings:
       switch-channel: CH-0
       switch-object-1: [O-0_R-10067, O-15_R-10082, O-60_R-10060]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in switch-object-1 (O-0_R-10067, O-15_R-10082).
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase]
@@ -41,7 +44,7 @@ includes:
     instance_bindings:
       staircase-channel: CH-0
       staircase-object-1: [O-1_R-10068, O-16_R-10083]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in staircase-object-1 (O-1_R-10068, O-16_R-10083).
   - module: mdt/dimmer-actuator
     alias: mdt/relative
     blocks: [relative]
@@ -50,7 +53,7 @@ includes:
     instance_bindings:
       relative-channel: CH-0
       relative-object-1: [O-2_R-10069, O-17_R-10084]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in relative-object-1 (O-2_R-10069, O-17_R-10084).
   - module: mdt/dimmer-actuator
     alias: mdt/brightness
     blocks: [brightness]
@@ -59,7 +62,7 @@ includes:
     instance_bindings:
       brightness-channel: CH-0
       brightness-object-1: [O-3_R-10070, O-18_R-10085, O-61_R-10061]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in brightness-object-1 (O-3_R-10070, O-18_R-10085).
   - module: mdt/dimmer-actuator
     alias: mdt/brightness-status
     blocks: [brightness-status]
@@ -68,7 +71,7 @@ includes:
     instance_bindings:
       brightness-status-channel: CH-0
       brightness-status-object-1: [O-5_R-10072, O-20_R-10087]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in brightness-status-object-1 (O-5_R-10072, O-20_R-10087).
   - module: mdt/dimmer-actuator
     alias: mdt/lock
     blocks: [lock]
@@ -77,4 +80,13 @@ includes:
     instance_bindings:
       lock-channel: CH-0
       lock-object-1: [O-6_R-10073, O-7_R-10074, O-21_R-10088, O-22_R-10089]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in lock-object-1 (O-6_R-10073, O-7_R-10074).
+
+absence_evidence:
+  "13":
+    day-night:
+      ref: O-0_R-10067
+      reason: "Carries the channel's normal binary switch telegram."
+    priority:
+      ref: O-0_R-10067
+      reason: "Carries the channel's normal binary switch telegram."

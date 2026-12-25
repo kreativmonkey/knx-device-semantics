@@ -4,6 +4,9 @@ name: Eight-channel binary input
 variant: binary-input-8f
 versions:
   - "20"
+block_merges:
+  - command: [mdt/switch-key#3/switch-key, mdt/switch-key#4/switch-key, mdt/switch-key#6/switch-key, mdt/switch-key#9/switch-key, mdt/switch-key#12/switch-key, mdt/switch-key#13/switch-key, mdt/switch-key#15/switch-key, mdt/switch-key#18/switch-key, mdt/switch-key#21/switch-key, mdt/switch-key#22/switch-key, mdt/switch-key#24/switch-key, mdt/switch-key#27/switch-key, mdt/switch-key#30/switch-key, mdt/switch-key#31/switch-key, mdt/switch-key#33/switch-key, mdt/switch-key#36/switch-key, mdt/switch-key#39/switch-key, mdt/switch-key#40/switch-key, mdt/switch-key#42/switch-key, mdt/switch-key#45/switch-key, mdt/switch-key#48/switch-key, mdt/switch-key#49/switch-key, mdt/switch-key#51/switch-key, mdt/switch-key#54/switch-key, mdt/switch-key#57/switch-key, mdt/switch-key#58/switch-key, mdt/switch-key#60/switch-key, mdt/switch-key#63/switch-key, mdt/switch-key#66/switch-key, mdt/switch-key#67/switch-key, mdt/switch-key#69/switch-key, mdt/switch-key#72/switch-key]
+    feedback: [mdt/switch-key-3#3/switch-key-3, mdt/switch-key-3#1/switch-key-3, mdt/switch-key-3#2/switch-key-3, mdt/switch-key-3#5/switch-key-3, mdt/switch-key-3#8/switch-key-3, mdt/switch-key-3#6/switch-key-3, mdt/switch-key-3#7/switch-key-3, mdt/switch-key-3#10/switch-key-3, mdt/switch-key-3#13/switch-key-3, mdt/switch-key-3#11/switch-key-3, mdt/switch-key-3#12/switch-key-3, mdt/switch-key-3#15/switch-key-3, mdt/switch-key-3#18/switch-key-3, mdt/switch-key-3#16/switch-key-3, mdt/switch-key-3#17/switch-key-3, mdt/switch-key-3#20/switch-key-3, mdt/switch-key-3#23/switch-key-3, mdt/switch-key-3#21/switch-key-3, mdt/switch-key-3#22/switch-key-3, mdt/switch-key-3#25/switch-key-3, mdt/switch-key-3#28/switch-key-3, mdt/switch-key-3#26/switch-key-3, mdt/switch-key-3#27/switch-key-3, mdt/switch-key-3#30/switch-key-3, mdt/switch-key-3#33/switch-key-3, mdt/switch-key-3#31/switch-key-3, mdt/switch-key-3#32/switch-key-3, mdt/switch-key-3#35/switch-key-3, mdt/switch-key-3#38/switch-key-3, mdt/switch-key-3#36/switch-key-3, mdt/switch-key-3#37/switch-key-3, mdt/switch-key-3#40/switch-key-3]
 includes:
   - module: mdt/binary-input
     alias: mdt/switch-key-preset-1
@@ -67,7 +70,7 @@ includes:
       object-1: [O-0_R-11005, O-0_R-11014, O-5_R-11033, O-5_R-11042, O-10_R-11061, O-10_R-11070,
             O-15_R-11089, O-15_R-11098, O-20_R-11117, O-20_R-11126, O-25_R-11145, O-25_R-11154, O-30_R-11173,
         O-30_R-11182, O-35_R-11201, O-35_R-11210]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-0_R-11005, O-0_R-11014).
   - module: mdt/binary-input
     alias: mdt/blind-key-preset-1
     blocks: [blind-key-preset-2]
@@ -126,7 +129,7 @@ includes:
             O-23_R-11136, {first: O-26_R-11151, count: 3, stride: [0, 1]}, O-27_R-11150, O-28_R-11164, {
               first: O-31_R-11179, count: 3, stride: [0, 1]}, O-32_R-11178, O-33_R-11192, {first:
               O-36_R-11207, count: 3, stride: [0, 1]}, O-37_R-11206, O-38_R-11220]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-2_R-11010, O-3_R-11024).
   - module: mdt/binary-input
     alias: mdt/forced-switch-sender
     blocks: [forced-switch-sender]
@@ -194,7 +197,7 @@ includes:
         - O-34_R-10017
         - {first: O-34_R-11186, count: 6, stride: [0, 1]}
         - {first: O-39_R-11214, count: 6, stride: [0, 1]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-4_R-10002, O-14_R-10007).
 family: binary-input
 derived_activation: true
 coverage:

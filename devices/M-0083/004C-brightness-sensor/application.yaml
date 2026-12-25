@@ -47,7 +47,7 @@ includes:
       channel: CH-0
       object: [O-12_R-149, O-12_R-160, O-12_R-10027, O-13_R-7, O-13_R-45, O-13_R-150, O-13_R-152, O-13_R-161,
         O-13_R-163, O-14_R-8, O-14_R-46, O-14_R-151, O-14_R-153, O-14_R-162, O-14_R-164]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-12_R-149, O-12_R-160).
   - module: mdt/presence-detector
     alias: mdt/day-night-state
     blocks: [day-night-state]
@@ -56,7 +56,7 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-0_R-2, O-0_R-49]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-0_R-2, O-0_R-49).
   - module: mdt/presence-detector
     alias: mdt/function-lock
     blocks: [function-lock]
@@ -65,4 +65,57 @@ includes:
     instance_bindings:
       channel: CH-0
       object: [O-10_R-5, O-10_R-156, O-10_R-167]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in object (O-10_R-5, O-10_R-156).
+
+absence_evidence:
+  "11":
+    external-motion:
+      ref: O-0_R-2
+      reason: "Selects the detector's day or night configuration."
+    hvac-presence:
+      ref: O-0_R-2
+      reason: "Selects the detector's day or night configuration."
+    light-switching:
+      - refs:
+          - O-5_R-154
+          - O-5_R-165
+          - O-5_R-10022
+          - O-6_R-1
+          - O-6_R-3
+          - O-6_R-6
+          - O-7_R-147
+          - O-7_R-158
+          - O-7_R-10025
+          - O-8_R-148
+          - O-8_R-159
+          - O-8_R-10026
+          - O-10_R-5
+          - O-10_R-167
+          - O-11_R-157
+          - O-11_R-168
+          - O-11_R-10024
+          - O-12_R-149
+          - O-12_R-160
+          - O-12_R-10027
+          - O-13_R-7
+          - O-13_R-45
+          - O-13_R-150
+          - O-13_R-152
+          - O-13_R-161
+          - O-13_R-163
+          - O-14_R-8
+          - O-14_R-46
+          - O-14_R-151
+          - O-14_R-153
+          - O-14_R-162
+          - O-14_R-164
+        reason: "Controls lighting as part of illuminance regulation using the sensor's light reading."
+      - refs:
+          - O-10_R-156
+        reason: "Inhibits constant light control."
+    occupancy:
+      ref: O-0_R-2
+      reason: "Selects the detector's day or night configuration."
+    occupancy-alarm:
+      ref: O-0_R-2
+      reason: "Selects the detector's day or night configuration."

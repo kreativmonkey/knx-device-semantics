@@ -11,7 +11,7 @@ coverage:
   "10":
     keys: covered
     switching: not_present
-    dimming: not_present
+    dimming: covered
     shading: not_present
     position: not_present
     heating: not_present
@@ -28,7 +28,7 @@ coverage:
   "11":
     keys: covered
     switching: not_present
-    dimming: not_present
+    dimming: covered
     shading: not_present
     position: not_present
     heating: not_present
@@ -42,6 +42,17 @@ coverage:
     staircase: not_present
     battery: not_present
     contact-alarm: not_present
+block_merges:
+  - command: {first: mdt/rf-button-key#1/switch-key, count: 4, stride: [1]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-4, count: 4, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/switch-key-12, count: 4, stride: [1, 0]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-13, count: 4, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/switch-key-3, count: 4, stride: [1, 0]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-5, count: 4, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/switch-key-8, count: 4, stride: [1, 0]}
+    feedback: {first: mdt/rf-button-key#1/switch-key-9, count: 4, stride: [1, 0]}
+  - command: {first: mdt/rf-button-key#1/rf-button-key-dim-key, count: 4, stride: [1]}
+    feedback: {first: mdt/rf-button-key#1/dim-key, count: 4, stride: [1]}
 includes:
   - module: mdt/rf-devices
     alias: mdt/rf-button-rocker
@@ -63,7 +74,7 @@ includes:
       rf-button-rocker-switch-set-2: *id002
       switch-channel: CH-0
       switch-object-1: [O-0_R-38, O-10_R-39]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in blind-object-1 (O-0_R-10000, O-10_R-10005), blind-object-2 (O-1_R-10001, O-11_R-10006), rf-button-rocker-blind-set-1 (P-1007_R-1007, P-1021_R-1021) and 8 further columns.
   - module: mdt/rf-devices
     alias: mdt/rf-button-key
     blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
@@ -88,7 +99,7 @@ includes:
       rf-button-key-blind-key-channel: CH-0
       rf-button-key-blind-key-object-1: {first: O-0_R-11006, count: 4, stride: [5, 28]}
       rf-button-key-blind-key-object-2: {first: O-1_R-11007, count: 4, stride: [5, 28]}
-      rf-button-key-blind-set-1: &id003 [P-1007_R-1007, P-1007_R-1007, P-1021_R-1021, P-1021_R-1021]
+      rf-button-key-blind-set-1: &id003 {first: P-1007_R-1007, count: 2, stride: [14, 14], repeat: 2}
       rf-button-key-blind-set-2: &id004 {first: UP-5500_R-5500, count: 4, stride: [59, 59]}
       rf-button-key-dim-key-channel: CH-0
       rf-button-key-dim-key-object-1: {first: O-0_R-11009, count: 4, stride: [5, 28]}
@@ -145,7 +156,7 @@ includes:
       switch-key-9-object-1: {first: O-1_R-11013, count: 4, stride: [5, 28]}
       switch-key-channel: CH-0
       switch-key-object-1: {first: O-0_R-11001, count: 4, stride: [5, 28]}
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in preset-value-sender-3-object-1 (O-0_R-12).
   - module: mdt/rf-devices
     alias: mdt/rf-wall-indicator
     blocks: [rf-wall-indicator-status-indicator]
@@ -176,7 +187,7 @@ includes:
               0, 1]}, O-9_R-11046, O-9_R-11047, {first: O-9_R-11049, count: 3, stride: [0, 1]}, O-14_R-10007,
         O-14_R-11074, O-14_R-11075, {first: O-14_R-11077, count: 3, stride: [0, 1]}, O-19_R-11102,
             O-19_R-11103, {first: O-19_R-11105, count: 3, stride: [0, 1]}, O-37_R-10]
-    irregular_bindings: ETS reference numbers or suffixes vary irregularly between instances.
+    irregular_bindings: Native IDs outside the series remain explicit in function-lock-object-1 (O-4_R-10002, O-4_R-11018).
   - module: mdt/rf-devices
     alias: mdt/rf-devices-indicator-priority-2-channel
     blocks: [status-indicator-7]
@@ -203,3 +214,49 @@ includes:
     instance_bindings:
       status-indicator-10-channel: CH-0
       status-indicator-10-object-1: O-38_R-42
+
+absence_evidence:
+  "10":
+    battery:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    contact-alarm:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    day-night:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    position:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    staircase:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    switching:
+      ref: O-0_R-14
+      reason: "Outputs a two-bit forced switching command from the key."
+    window:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+  "11":
+    battery:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    contact-alarm:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    day-night:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    position:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    staircase:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."
+    switching:
+      ref: O-0_R-14
+      reason: "Outputs a two-bit forced switching command from the key."
+    window:
+      ref: O-0_R-10004
+      reason: "Sends an on/off telegram in dimming mode."

@@ -39,14 +39,14 @@ def test_profile_rules(
   assert any(f.rule == rule for f in validate(make_repo(tmp_path / "fail", profiles=profile)))
 
 
-def test_application_scope_accepts_blocks_without_channels(
+def test_application_scope_accepts_blocks_without_a_shared_channel(
   tmp_path: Path, make_repo: Callable[..., Path]
 ) -> None:
   root = make_repo(
     tmp_path,
     semantics="verification: inferred\n"
     "blocks: [{id: switch, block: FB-Example, "
-    "datapoints: [{com_object: O-10_R-1, role: DR-1}]}]\n",
+    "datapoints: [{com_object: O-10_R-1, role: DR-1}, {com_object: O-11_R-1, role: DR-1}]}]\n",
     profiles="profiles: [{id: profile, title: Switch, verification: inferred, "
     "implements: actuator.switch, scope: {application: true}, set: [], provides: [switch]}]\n",
   )
