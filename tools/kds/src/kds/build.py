@@ -56,7 +56,9 @@ class BundleApplication(BundleIdentity):
 
 
 class BundleMetadata(BundleModel):
-  data_version: Annotated[str, StringConstraints(pattern=r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$")]
+  data_version: Annotated[
+    str, StringConstraints(pattern=r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[1-9][0-9]*)?$")
+  ]
   vocabulary: BundleVocabulary
   library: LibraryProfilesFile
   families: FamiliesFile

@@ -22,9 +22,10 @@
             uv
             just
             nodejs
+            actionlint
           ];
           UV_PYTHON = "${pkgs.python312}/bin/python3.12";
-          shellHook = ''echo "Development shell ready. Run just to list commands."'';
+          shellHook = ''echo "Development shell ready. Run just to list commands." >&2'';
         };
       });
 

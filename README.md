@@ -12,10 +12,24 @@ product variant and 29 have fingerprint-only entries for different products or l
 
 ## Use the release bundle
 
-Download `knx-device-semantics.json.gz` from GitHub Releases and pin the release you
-ship. The gzip payload is JSON with a semantic `bundle_version` and a date-based
-`data_version`. Validate the decompressed JSON against the schema from the same
-release. [Bundle JSON Schema](schema/bundle.schema.json)
+Pin the [GitHub release](https://github.com/kreativmonkey/knx-device-semantics/releases)
+you ship. Each release includes two names for the same gzip-compressed JSON.
+
+- [Latest bundle](https://github.com/kreativmonkey/knx-device-semantics/releases/latest/download/knx-device-semantics.json.gz)
+  follows all releases, including breaking format changes.
+- [Latest bundle for format 2](https://github.com/kreativmonkey/knx-device-semantics/releases/latest/download/knx-device-semantics-bundle-v2.json.gz)
+  follows data updates while the latest release uses format 2. This URL stops resolving
+  when a new major format replaces it.
+
+Download both files, `bundle.schema.json` and `SHA256SUMS` from the same release.
+Verify all three files in the download directory with `sha256sum -c SHA256SUMS`.
+Validate the decompressed JSON against that release's schema.
+
+The `data_version` is the UTC release date in `YYYY.MM.DD` form, with a positive
+suffix for further releases that day (for example `2026.12.25.1`). The tag adds a
+leading `v`. The independent `bundle_version` uses semantic versioning. A major
+change breaks compatibility, a minor change adds fields and a patch clarifies the
+format without changing the JSON shape. [Release process](RELEASING.md)
 
 Format 2.0 stores shared block and profile templates at the top level and instance
 tables in each application. Python consumers can load either a 2.0 gzip bundle or
