@@ -1,7 +1,11 @@
+from collections import defaultdict
 from collections.abc import Iterator
+from itertools import repeat
+from math import ceil, floor
 from pathlib import Path
 
-from kds.fingerprint import Fingerprint
+from kds.activation import Activation, Assignment, activation_parameters, combine, negate
+from kds.fingerprint import Fingerprint, ParameterFingerprint
 from kds.model import Block, Condition, LibraryProfileType, Profile, ProfileSetting, Scope, When
 from kds.repo import Finding
 from kds.validate.rules_refs import allowed_value
@@ -108,10 +112,44 @@ def _property_setting(
   return matches.pop()
 
 
-def _condition(condition: Condition, settings: dict[str, int]) -> bool:
-  if condition.param not in settings:
+def _possible(
+  domains: list[ParameterFingerprint],
+  conditions: list[Condition],
+  upper_bound: int | None = None,
+) -> bool:
+  if any(record.kind not in {"enum", "number"} for record in domains):
     return False
-  value = settings[condition.param]
+  candidates: set[int] | None = None
+  excluded: set[int] = set()
+  lower = max(
+    (ceil(record.minimum) for record in domains if record.minimum is not None), default=None
+  )
+  upper = min(
+    (floor(record.maximum) for record in domains if record.maximum is not None), default=None
+  )
+  if upper_bound is not None:
+    upper = upper_bound if upper is None else min(upper, upper_bound)
+  allowed = [record.values for record in domains if record.values is not None]
+  for condition in conditions:
+    if condition.in_ is not None:
+      allowed.append(condition.in_)
+    elif condition.at_least is not None:
+      lower = condition.at_least if lower is None else max(lower, condition.at_least)
+    else:
+      excluded.update(condition.not_in or [])
+  for values in allowed:
+    candidates = set(values) if candidates is None else candidates.intersection(values)
+  if candidates is not None:
+    return any(
+      (lower is None or value >= lower) and (upper is None or value <= upper)
+      for value in candidates - excluded
+    )
+  if lower is None or upper is None:
+    return True
+  return upper - lower + 1 > sum(lower <= value <= upper for value in excluded)
+
+
+def _condition(condition: Condition, value: int) -> bool:
   if condition.in_ is not None:
     return value in condition.in_
   if condition.at_least is not None:
@@ -119,10 +157,323 @@ def _condition(condition: Condition, settings: dict[str, int]) -> bool:
   return value not in (condition.not_in or [])
 
 
-def _satisfied(when: When, settings: dict[str, int]) -> bool:
+def _satisfied(
+  when: When,
+  settings: dict[str, int],
+  prerequisites: dict[str, list[Condition]],
+  fp: Fingerprint,
+) -> bool:
+  def guaranteed(condition: Condition) -> bool:
+    record = fp.param_by_id.get(condition.param)
+    if record is None:
+      return False
+    native = record.parameter
+    if native in settings:
+      return _condition(condition, settings[native])
+    if not (clauses := prerequisites.get(native)):
+      return False
+    domains = [record, *(fp.param_by_id[clause.param] for clause in clauses)]
+    if condition.at_least is not None:
+      return not _possible(domains, clauses, upper_bound=condition.at_least - 1)
+    opposite = condition.model_copy(update={"in_": condition.not_in, "not_in": condition.in_})
+    return not _possible(domains, [*clauses, opposite])
+
   if when.all is not None:
-    return all(_condition(condition, settings) for condition in when.all)
-  return any(_condition(condition, settings) for condition in when.any or [])
+    return all(guaranteed(condition) for condition in when.all)
+  return any(guaranteed(condition) for condition in when.any or [])
+
+
+def _predicate(condition: Condition) -> Activation:
+  if condition.at_least is not None:
+    return "at_least", condition.param, condition.at_least
+  if condition.in_ is not None:
+    return "in", condition.param, tuple(condition.in_)
+  return "not_in", condition.param, tuple(condition.not_in or [])
+
+
+def authored_activation(when: When) -> Activation:
+  return (
+    combine("all", map(_predicate, when.all))
+    if when.all is not None
+    else combine("any", map(_predicate, when.any or []))
+  )
+
+
+def block_activation(block: Block, fp: Fingerprint) -> Activation | None:
+  if fp.activation is None:
+    return None
+  return combine("all", (fp.activation.for_ref(point.com_object) for point in block.datapoints))
+
+
+type _Constraints = tuple[list[ParameterFingerprint], list[Condition], int | None]
+type _Test = tuple[Activation, bool]
+
+
+def activation_proven(
+  condition: Activation,
+  fp: Fingerprint,
+  *,
+  values: dict[str, int] | None = None,
+  prerequisites: dict[str, list[Condition]] | None = None,
+  when: Activation = True,
+) -> bool:
+  settings = values or {}
+  required = prerequisites or {}
+
+  evaluated: dict[int, bool | None] = {}
+  if settings:
+    quick_check = when if condition is False else condition
+    pending: list[tuple[Activation, Iterator[Activation] | None, Activation | None, bool]] = [
+      (quick_check, None, None, False)
+    ]
+    while pending:
+      term, children, child, unknown = pending.pop()
+      identity = id(term)
+      if identity in evaluated:
+        continue
+      if isinstance(term, bool):
+        result = term
+      elif len(term) == 2:
+        neutral = term[0] == "all"
+        if child is not None:
+          answer = evaluated[id(child)]
+          if answer is not None and answer is not neutral:
+            evaluated[identity] = answer
+            continue
+          unknown |= answer is None
+        if children is None:
+          children = iter(term[1])
+        following = next(children, None)
+        if following is not None:
+          pending.append((term, children, following, unknown))
+          pending.append((following, None, None, False))
+          continue
+        result = None if unknown else neutral
+      else:
+        record = fp.param_by_id.get(term[1])
+        value = settings.get(record.parameter) if record is not None else None
+        if value is None:
+          result = None
+        else:
+          match term:
+            case ("in", _, operands):
+              result = value in operands
+            case ("not_in", _, operands):
+              result = value not in operands
+            case ("at_least", _, lower):
+              result = value >= lower
+            case ("below", _, upper):
+              result = value < upper
+      evaluated[identity] = result
+    definite = evaluated[id(quick_check)]
+    if definite is not None:
+      if condition is False:
+        return not definite
+      if definite or when is True:
+        return definite
+
+  if when is True and required:
+    # A finite selector left open by a prerequisite can gate many repeated
+    # branches. Check its allowed values once instead of branching at every use.
+    selectors = {
+      ref
+      for ref in activation_parameters(condition)
+      if ref in fp.param_by_id and fp.param_by_id[ref].parameter not in settings
+    }
+    if len(selectors) == 1:
+      record = fp.param_by_id[next(iter(selectors))]
+      if record.values is not None and 0 < len(record.values) <= 16:
+        return all(
+          activation_proven(condition, fp, values=settings | {record.parameter: value})
+          for value in record.values
+          if all(_condition(clause, value) for clause in required.get(record.parameter, []))
+        )
+
+  def possible(initial: Activation) -> bool:
+    pending: list[tuple[Iterator[_Test], tuple[_Test, ...], dict[str, _Constraints]]] = [
+      (iter(((initial, False),)), ((when, True),), {})
+    ]
+    remaining: tuple[_Test, ...]
+    constraints: dict[str, _Constraints]
+    remaining_steps = 2_000
+    while pending:
+      alternatives, suffix, constraints = pending[-1]
+      choice = next(alternatives, None)
+      if choice is None:
+        pending.pop()
+        continue
+      remaining = (choice, *suffix)
+      while remaining:
+        remaining_steps -= 1
+        if not remaining_steps:
+          # Reaching the search limit supplies no proof of equivalence or activation.
+          return True
+        (current, desired), remaining = remaining[0], remaining[1:]
+        known = evaluated.get(id(current))
+        if known is not None:
+          if known is not desired:
+            break
+          continue
+        if isinstance(current, bool):
+          if current is not desired:
+            break
+          continue
+        if len(current) == 2:
+          if (current[0] == "all") is desired:
+            remaining = tuple((term, desired) for term in current[1]) + remaining
+            continue
+          # Apply the remaining conjunctive constraints before branching on
+          # visibility alternatives. Preset writes and authored guards can
+          # eliminate whole paths without visiting each alternative.
+          direct: list[_Test] = []
+          branches: list[_Test] = []
+          for term, expected in remaining:
+            if isinstance(term, tuple) and len(term) == 2 and (term[0] == "all") is not expected:
+              branches.append((term, expected))
+            else:
+              direct.append((term, expected))
+          if direct:
+            remaining = (*direct, (current, desired), *branches)
+            continue
+          alternatives = zip(current[1], repeat(desired))
+          pending.append((alternatives, remaining, constraints))
+          break
+        if not desired:
+          current = negate(current)
+        assert isinstance(current, tuple) and len(current) == 3
+        ref = current[1]
+        record = fp.param_by_id.get(ref)
+        if record is None or record.kind not in {"number", "enum"}:
+          continue
+        native = record.parameter
+        if native in settings:
+          value = settings[native]
+          match current:
+            case ("in", _, choices):
+              valid = value in choices
+            case ("not_in", _, choices):
+              valid = value not in choices
+            case ("at_least", _, lower):
+              valid = value >= lower
+            case ("below", _, upper):
+              valid = value < upper
+          if not valid:
+            break
+          continue
+        clauses = required.get(native, [])
+        seed: _Constraints = ([fp.param_by_id[clause.param] for clause in clauses], clauses, None)
+        domains, clauses, ceiling = constraints.get(native, seed)
+        domains = [*domains, record]
+        match current:
+          case ("below", _, bound):
+            ceiling = bound - 1 if ceiling is None else min(ceiling, bound - 1)
+          case ("at_least", _, bound):
+            clauses = [*clauses, Condition(param=ref, at_least=bound)]
+          case ("in", _, choices):
+            clauses = [*clauses, Condition.model_validate({"param": ref, "in": list(choices)})]
+          case ("not_in", _, choices):
+            clauses = [*clauses, Condition(param=ref, not_in=list(choices))]
+        if not _possible(domains, clauses, ceiling):
+          break
+        constraints = constraints | {native: (domains, clauses, ceiling)}
+      else:
+        return True
+    return False
+
+  return not possible(condition)
+
+
+def _settled_settings(
+  fp: Fingerprint,
+  values: dict[str, int],
+  prerequisites: dict[str, list[Condition]],
+  selectors: set[str],
+) -> tuple[dict[str, int], dict[str, list[Condition]], set[str], set[str]]:
+  if fp.activation is None or not fp.activation.assignments:
+    return values, prerequisites, set(), set()
+
+  def native(ref: str) -> str:
+    record = fp.param_by_id.get(ref)
+    return ref if record is None else record.parameter
+
+  by_target = fp.assignments_by_parameter
+  pending = list(selectors)
+  relevant: dict[str, list[Assignment]] = {}
+  while pending:
+    target = pending.pop()
+    if target in relevant or target not in by_target:
+      continue
+    assignments = [
+      item for item in by_target[target] if item.source is None or native(item.source) != target
+    ]
+    relevant[target] = assignments
+    for assignment in assignments:
+      pending.extend(native(ref) for ref in activation_parameters(assignment.guard))
+      if assignment.source is not None:
+        pending.append(native(assignment.source))
+  if not relevant:
+    return values, prerequisites, set(), set()
+
+  # Begin with the prescribed settings. A guard may become reachable after a
+  # write on its path, so widen the changed target and recheck excluded guards.
+  effective = values.copy()
+  required = prerequisites.copy()
+  applicable: dict[str, list[Assignment]] = defaultdict(list)
+  while True:
+    for key, assignments in relevant.items():
+      excluded: list[Assignment] = []
+      for item in assignments:
+        if activation_proven(False, fp, values=effective, prerequisites=required, when=item.guard):
+          excluded.append(item)
+        else:
+          applicable[key].append(item)
+      relevant[key] = excluded
+    changes = {
+      key
+      for key, assignments in applicable.items()
+      if (key in effective or key in required)
+      and any(
+        key not in effective
+        or (effective.get(native(item.source)) if item.source is not None else item.value)
+        != effective[key]
+        for item in assignments
+      )
+    }
+    if not changes:
+      break
+    for key in changes:
+      effective.pop(key, None)
+      required.pop(key, None)
+    relevant = {key: items for key, items in relevant.items() if items}
+  unsettled = set(applicable) - effective.keys()
+  while unsettled:
+    proven: dict[str, int] = {}
+    for key in unsettled:
+      governing = applicable[key]
+      candidates = {
+        effective.get(native(item.source)) if item.source is not None else item.value
+        for item in governing
+      }
+      if len(candidates) != 1 or None in candidates:
+        continue
+      value = next(iter(candidates))
+      assert value is not None
+      # A conditional copy can fire before its source settles and leave its
+      # transient value behind. An identical initial target value is only
+      # sufficient when every possible write is invariant during settlement.
+      invariant = all(
+        item.source is None or native(item.source) not in applicable for item in governing
+      )
+      if (invariant and values.get(key) == value) or any(
+        activation_proven(item.guard, fp, values=effective, prerequisites=required)
+        for item in governing
+      ):
+        proven[key] = value
+    if not proven:
+      break
+    effective.update(proven)
+    unsettled.difference_update(proven)
+  return effective, required, unsettled, set(applicable)
 
 
 def profile_settings(
@@ -132,9 +483,16 @@ def profile_settings(
   fp: Fingerprint,
   file: Path,
   path: str,
+  *,
+  derived: bool = False,
+  application: Path | None = None,
 ) -> Iterator[Finding]:
   values: dict[str, int] = {}
-  scoped = [block for block in blocks if _in_scope(block, profile.scope)]
+  scoped = (
+    [block for block in blocks if _in_scope(block, profile.scope)]
+    if any(setting.property is not None for setting in profile.set)
+    else []
+  )
   for i, setting in enumerate(profile.set):
     key = f"{path}.set[{i}]"
     try:
@@ -157,14 +515,16 @@ def profile_settings(
         f"{key}.value",
         f"Value {value} is outside the domain of {param} in version {fp.version}",
       )
-    elif param in values and values[param] != value:
+    elif record.parameter in values and values[record.parameter] != value:
       yield Finding("R06", "error", file, key, f"Conflicting settings for {param}")
     else:
-      values[param] = value
+      values[record.parameter] = value
 
+  prerequisite_groups: dict[str, list[Condition]] = defaultdict(list)
   for i, condition in enumerate(profile.prerequisites):
     key = f"{path}.prerequisites[{i}]"
-    if condition.param not in fp.param_by_id:
+    record = fp.param_by_id.get(condition.param)
+    if record is None:
       yield Finding(
         "R02",
         "error",
@@ -172,17 +532,76 @@ def profile_settings(
         f"{key}.param",
         f"Unknown prerequisite parameter {condition.param} in version {fp.version}",
       )
-    elif condition.param in values and not _condition(condition, values):
-      yield Finding(
-        "R08", "error", file, key, f"Profile setting contradicts prerequisite {condition.param}"
-      )
+    else:
+      prerequisite_groups[record.parameter].append(condition)
+      if record.parameter in values and not _condition(condition, values[record.parameter]):
+        yield Finding(
+          "R08", "error", file, key, f"Profile setting contradicts prerequisite {condition.param}"
+        )
 
-  for block in provided:
-    if block.when is not None and not _satisfied(block.when, values):
+  for native, clauses in prerequisite_groups.items():
+    if not _possible([fp.param_by_id[clause.param] for clause in clauses], clauses):
       yield Finding(
         "R08",
         "error",
         file,
+        f"{path}.prerequisites",
+        f"Prerequisites have no possible value for {native} in version {fp.version}",
+      )
+      return
+
+  for native, clauses in prerequisite_groups.items():
+    exact = [clause.in_[0] for clause in clauses if clause.in_ is not None and len(clause.in_) == 1]
+    if exact:
+      values.setdefault(native, exact[0])
+
+  checks: list[tuple[Block, Activation | None, Activation, set[str]]] = []
+  for block in provided:
+    visibility = block_activation(block, fp)
+    authored = authored_activation(block.when) if block.when is not None else True
+    refs = set(activation_parameters(authored))
+    for point in block.datapoints:
+      refs.update(fp.visibility_parameters(point.com_object))
+    selectors = {
+      record.parameter for ref in refs if (record := fp.param_by_id.get(ref)) is not None
+    }
+    checks.append((block, visibility, authored, selectors))
+  values, prerequisite_groups, unsettled, affected = _settled_settings(
+    fp,
+    values,
+    prerequisite_groups,
+    {selector for _, _, _, selectors in checks for selector in selectors},
+  )
+  for block, visibility, authored, selectors in checks:
+    assigned = bool(selectors & affected)
+    visible = visibility if derived or assigned else None
+    visible_now = visible is None or activation_proven(
+      visible, fp, values=values, prerequisites=prerequisite_groups
+    )
+    meaning_holds = block.when is None or (
+      activation_proven(authored, fp, values=values, prerequisites=prerequisite_groups)
+      if derived
+      else _satisfied(block.when, values, prerequisite_groups, fp)
+    )
+    if not (visible_now and meaning_holds):
+      unproved_visibility = derived and not visible_now and meaning_holds
+      withheld = (
+        (application, fp.version, profile.id)
+        if application is not None and (assigned or unproved_visibility)
+        else None
+      )
+      uncertain = selectors & unsettled
+      detail = (
+        f"; ETS assignments leave {', '.join(sorted(uncertain))} unsettled" if uncertain else ""
+      )
+      if withheld:
+        reason = "assignment" if assigned else "visibility"
+        detail += f". ETS {reason} withheld preset {profile.id} in {application}"
+      yield Finding(
+        "R08",
+        "warning" if withheld else "error",
+        file,
         f"{path}.provides",
-        f"Settings do not activate {block.id} in version {fp.version}",
+        f"Settings and prerequisites do not activate {block.id} in version {fp.version}{detail}",
+        withheld,
       )

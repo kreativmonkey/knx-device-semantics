@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "Family": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Name"
+          },
+          "minProperties": 1,
+          "title": "Features",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "features"
+      ],
+      "title": "Family",
+      "type": "object"
+    },
+    "_Name": {
+      "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "families": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Family"
+      },
+      "title": "Families",
+      "type": "object"
+    }
+  },
+  "title": "FamiliesFile",
+  "type": "object"
+}

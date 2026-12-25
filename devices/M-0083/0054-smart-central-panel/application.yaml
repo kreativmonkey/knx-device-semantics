@@ -1,0 +1,1466 @@
+manufacturer: M-0083
+application_number: '0054'
+name: Smart central control panel
+variant: smart-central-panel
+versions:
+  - '14'
+family: display-visualization
+derived_activation: true
+coverage:
+  "14":
+    switching: covered
+    dimming: covered
+    shading: covered
+    scenes: covered
+    room-climate: covered
+    indicator: not_present
+    text: covered
+    alarm: covered
+    presence: covered
+    brightness: covered
+    day-night: covered
+    lock: covered
+    project-objects: not_present
+    weather: not_present
+    notification: not_present
+includes:
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel
+    blocks: [smart-central-panel-indoor-climate-sensor]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      smart-central-panel-indoor-climate-sensor-channel: CH-2
+      smart-central-panel-indoor-climate-sensor-object-1: O-145_R-61
+      smart-central-panel-temperature-set-1: P-209_R-1636
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-2
+    blocks: [thermostat-control]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-channel: CH-2
+      thermostat-control-object-1: [O-151_R-91, O-171_R-98]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-3
+    blocks: [thermostat-control-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-4-channel: CH-2
+      thermostat-control-4-object-1: O-173_R-102
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-4
+    blocks: [thermostat-control-2, thermostat-control-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-2-channel: CH-2
+      thermostat-control-2-object-1: O-153_R-138
+      thermostat-control-5-channel: CH-2
+      thermostat-control-5-object-1: O-153_R-139
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-5
+    blocks: [thermostat-control-2, thermostat-control-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-2-channel: CH-2
+      thermostat-control-2-object-1: O-155_R-142
+      thermostat-control-5-channel: CH-2
+      thermostat-control-5-object-1: O-155_R-143
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-6
+    blocks: [thermostat-control-2, thermostat-control-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-2-channel: CH-2
+      thermostat-control-2-object-1: O-153_R-147
+      thermostat-control-5-channel: CH-2
+      thermostat-control-5-object-1: O-153_R-148
+  - module: mdt/panel-ventilation
+    alias: mdt/smart-central-panel-layout-7
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      ventilation-channel-1: CH-2
+      ventilation-object-1: O-181_R-283
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-8
+    blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3, scene-sender,
+          smart-central-panel-layout-8-blind-key, smart-central-panel-layout-8-colour-control-sensor,
+          smart-central-panel-layout-8-dim-key, smart-central-panel-layout-8-preset-value-sender,
+          smart-central-panel-layout-8-scene-sender, smart-central-panel-layout-8-switch-key, switch-key,
+          switch-key-6, thermostat-control-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dim-key-channel: CH-4
+      dim-key-object-1: O-103_R-389
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-100_R-302
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-100_R-304
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-100_R-297
+      scene-sender-channel: CH-4
+      scene-sender-object-1: O-102_R-376
+      smart-central-panel-layout-8-blind-key-channel: CH-4
+      smart-central-panel-layout-8-blind-key-object-1: O-100_R-377
+      smart-central-panel-layout-8-blind-key-object-2: O-101_R-378
+      smart-central-panel-layout-8-blind-set-1: P-362_R-3585
+      smart-central-panel-layout-8-blind-set-2: P-718_R-1428
+      smart-central-panel-layout-8-blind-set-3: P-361_R-3595
+      smart-central-panel-layout-8-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-8-colour-control-sensor-object-1: O-100_R-306
+      smart-central-panel-layout-8-colour-set-1: P-362_R-3585
+      smart-central-panel-layout-8-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-8-colour-set-3: P-361_R-3595
+      smart-central-panel-layout-8-colour-set-4: P-368_R-3612
+      smart-central-panel-layout-8-colour-set-5: P-369_R-3614
+      smart-central-panel-layout-8-colour-set-6: P-370_R-3630
+      smart-central-panel-layout-8-dim-key-channel: CH-4
+      smart-central-panel-layout-8-dim-key-object-1: O-100_R-381
+      smart-central-panel-layout-8-dim-key-object-2: O-101_R-382
+      smart-central-panel-layout-8-dimmer-set-1: P-362_R-3585
+      smart-central-panel-layout-8-dimmer-set-2: P-718_R-1428
+      smart-central-panel-layout-8-dimmer-set-3: P-361_R-3595
+      smart-central-panel-layout-8-preset-set-1: P-362_R-3585
+      smart-central-panel-layout-8-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-8-preset-set-3: P-361_R-3595
+      smart-central-panel-layout-8-preset-set-4: P-368_R-3612
+      smart-central-panel-layout-8-preset-set-5: P-369_R-3614
+      smart-central-panel-layout-8-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-8-preset-value-sender-object-1: O-100_R-295
+      smart-central-panel-layout-8-scene-sender-channel: CH-4
+      smart-central-panel-layout-8-scene-sender-object-1: O-102_R-375
+      smart-central-panel-layout-8-scene-set-1: P-362_R-3585
+      smart-central-panel-layout-8-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-8-scene-set-3: P-361_R-3595
+      smart-central-panel-layout-8-scene-set-4: P-395_R-3828
+      smart-central-panel-layout-8-switch-key-channel: CH-4
+      smart-central-panel-layout-8-switch-key-object-1: O-100_R-287
+      smart-central-panel-layout-8-switch-set-1: P-362_R-3585
+      smart-central-panel-layout-8-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-8-switch-set-3: P-361_R-3595
+      smart-central-panel-layout-8-switch-set-4: P-364_R-3597
+      switch-key-6-channel: CH-4
+      switch-key-6-object-1: O-102_R-383
+      switch-key-channel: CH-4
+      switch-key-object-1: O-100_R-288
+      switch-key-object-2: O-101_R-289
+      thermostat-control-4-channel: CH-4
+      thermostat-control-4-object-1: O-100_R-374
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-9
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-9-colour-control-sensor,
+          smart-central-panel-layout-9-preset-value-sender, smart-central-panel-layout-9-scene-sender,
+          smart-central-panel-layout-9-switch-key, switch-key]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: [O-102_R-369, O-100_R-351]
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: [O-102_R-371, O-100_R-353]
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: [O-102_R-365, O-100_R-346]
+      smart-central-panel-layout-9-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-9-colour-control-sensor-object-1: [O-102_R-373, O-100_R-355]
+      smart-central-panel-layout-9-colour-set-1: P-362_R-3585
+      smart-central-panel-layout-9-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-9-colour-set-3: P-361_R-3595
+      smart-central-panel-layout-9-colour-set-4: &id001 [P-390_R-3766, P-376_R-3739]
+      smart-central-panel-layout-9-colour-set-5: &id002 [P-391_R-3772, P-389_R-3745]
+      smart-central-panel-layout-9-colour-set-6: [P-392_R-3788, P-370_R-3760]
+      smart-central-panel-layout-9-preset-set-1: P-362_R-3585
+      smart-central-panel-layout-9-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-9-preset-set-3: P-361_R-3595
+      smart-central-panel-layout-9-preset-set-4: *id001
+      smart-central-panel-layout-9-preset-set-5: *id002
+      smart-central-panel-layout-9-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-9-preset-value-sender-object-1: [O-102_R-363, O-100_R-344]
+      smart-central-panel-layout-9-scene-sender-channel: CH-4
+      smart-central-panel-layout-9-scene-sender-object-1: [O-102_R-367, O-100_R-348]
+      smart-central-panel-layout-9-scene-set-1: P-362_R-3585
+      smart-central-panel-layout-9-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-9-scene-set-3: P-361_R-3595
+      smart-central-panel-layout-9-scene-set-4: *id001
+      smart-central-panel-layout-9-scene-set-5: *id002
+      smart-central-panel-layout-9-switch-key-channel: CH-4
+      smart-central-panel-layout-9-switch-key-object-1: [O-102_R-356, O-100_R-337]
+      smart-central-panel-layout-9-switch-set-1: P-362_R-3585
+      smart-central-panel-layout-9-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-9-switch-set-3: P-361_R-3595
+      smart-central-panel-layout-9-switch-set-4: *id001
+      switch-key-channel: CH-4
+      switch-key-object-1: [O-102_R-360, O-100_R-341]
+      switch-key-object-2: [O-103_R-361, O-101_R-342]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-10
+    blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3, scene-sender,
+          smart-central-panel-layout-10-blind-key, smart-central-panel-layout-10-colour-control-sensor,
+          smart-central-panel-layout-10-dim-key, smart-central-panel-layout-10-preset-value-sender,
+          smart-central-panel-layout-10-scene-sender, smart-central-panel-layout-10-switch-key, switch-key,
+          switch-key-6, thermostat-control-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dim-key-channel: CH-4
+      dim-key-object-1: O-108_R-503
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-105_R-418
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-105_R-420
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-105_R-413
+      scene-sender-channel: CH-4
+      scene-sender-object-1: O-107_R-490
+      smart-central-panel-layout-10-blind-key-channel: CH-4
+      smart-central-panel-layout-10-blind-key-object-1: O-105_R-491
+      smart-central-panel-layout-10-blind-key-object-2: O-106_R-492
+      smart-central-panel-layout-10-blind-set-1: P-362_R-3585
+      smart-central-panel-layout-10-blind-set-2: P-718_R-1428
+      smart-central-panel-layout-10-blind-set-3: P-426_R-4145
+      smart-central-panel-layout-10-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-10-colour-control-sensor-object-1: O-105_R-422
+      smart-central-panel-layout-10-colour-set-1: P-362_R-3585
+      smart-central-panel-layout-10-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-10-colour-set-3: P-426_R-4145
+      smart-central-panel-layout-10-colour-set-4: P-431_R-4162
+      smart-central-panel-layout-10-colour-set-5: P-432_R-4164
+      smart-central-panel-layout-10-colour-set-6: P-433_R-4180
+      smart-central-panel-layout-10-dim-key-channel: CH-4
+      smart-central-panel-layout-10-dim-key-object-1: O-105_R-495
+      smart-central-panel-layout-10-dim-key-object-2: O-106_R-496
+      smart-central-panel-layout-10-dimmer-set-1: P-362_R-3585
+      smart-central-panel-layout-10-dimmer-set-2: P-718_R-1428
+      smart-central-panel-layout-10-dimmer-set-3: P-426_R-4145
+      smart-central-panel-layout-10-preset-set-1: P-362_R-3585
+      smart-central-panel-layout-10-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-10-preset-set-3: P-426_R-4145
+      smart-central-panel-layout-10-preset-set-4: P-431_R-4162
+      smart-central-panel-layout-10-preset-set-5: P-432_R-4164
+      smart-central-panel-layout-10-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-10-preset-value-sender-object-1: O-105_R-411
+      smart-central-panel-layout-10-scene-sender-channel: CH-4
+      smart-central-panel-layout-10-scene-sender-object-1: O-107_R-489
+      smart-central-panel-layout-10-scene-set-1: P-362_R-3585
+      smart-central-panel-layout-10-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-10-scene-set-3: P-426_R-4145
+      smart-central-panel-layout-10-scene-set-4: P-447_R-4379
+      smart-central-panel-layout-10-switch-key-channel: CH-4
+      smart-central-panel-layout-10-switch-key-object-1: O-105_R-403
+      smart-central-panel-layout-10-switch-set-1: P-362_R-3585
+      smart-central-panel-layout-10-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-10-switch-set-3: P-426_R-4145
+      smart-central-panel-layout-10-switch-set-4: P-427_R-4147
+      switch-key-6-channel: CH-4
+      switch-key-6-object-1: O-107_R-497
+      switch-key-channel: CH-4
+      switch-key-object-1: O-105_R-404
+      switch-key-object-2: O-106_R-405
+      thermostat-control-4-channel: CH-4
+      thermostat-control-4-object-1: O-105_R-488
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-11
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-11-colour-control-sensor,
+          smart-central-panel-layout-11-preset-value-sender, smart-central-panel-layout-11-scene-sender,
+          smart-central-panel-layout-11-switch-key, switch-key]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: [O-107_R-483, O-105_R-464]
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: [O-107_R-485, O-105_R-466]
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: [O-107_R-478, O-105_R-459]
+      smart-central-panel-layout-11-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-11-colour-control-sensor-object-1: [O-107_R-487, O-105_R-468]
+      smart-central-panel-layout-11-colour-set-1: P-362_R-3585
+      smart-central-panel-layout-11-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-11-colour-set-3: P-426_R-4145
+      smart-central-panel-layout-11-colour-set-4: &id003 [P-442_R-4317, P-439_R-4289]
+      smart-central-panel-layout-11-colour-set-5: &id004 [P-443_R-4323, P-441_R-4295]
+      smart-central-panel-layout-11-colour-set-6: [P-444_R-4339, P-433_R-4311]
+      smart-central-panel-layout-11-preset-set-1: P-362_R-3585
+      smart-central-panel-layout-11-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-11-preset-set-3: P-426_R-4145
+      smart-central-panel-layout-11-preset-set-4: *id003
+      smart-central-panel-layout-11-preset-set-5: *id004
+      smart-central-panel-layout-11-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-11-preset-value-sender-object-1: [O-107_R-476, O-105_R-457]
+      smart-central-panel-layout-11-scene-sender-channel: CH-4
+      smart-central-panel-layout-11-scene-sender-object-1: [O-107_R-480, O-105_R-461]
+      smart-central-panel-layout-11-scene-set-1: P-362_R-3585
+      smart-central-panel-layout-11-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-11-scene-set-3: P-426_R-4145
+      smart-central-panel-layout-11-scene-set-4: *id003
+      smart-central-panel-layout-11-scene-set-5: *id004
+      smart-central-panel-layout-11-switch-key-channel: CH-4
+      smart-central-panel-layout-11-switch-key-object-1: [O-107_R-469, O-105_R-450]
+      smart-central-panel-layout-11-switch-set-1: P-362_R-3585
+      smart-central-panel-layout-11-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-11-switch-set-3: P-426_R-4145
+      smart-central-panel-layout-11-switch-set-4: *id003
+      switch-key-channel: CH-4
+      switch-key-object-1: [O-107_R-473, O-105_R-454]
+      switch-key-object-2: [O-108_R-474, O-106_R-455]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-12
+    blocks: [blind-key, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-12-blind-key, smart-central-panel-layout-12-colour-control-sensor,
+          smart-central-panel-layout-12-dim-key, smart-central-panel-layout-12-preset-value-sender,
+          smart-central-panel-layout-12-scene-sender, smart-central-panel-layout-12-switch-key,
+          thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      blind-key-channel: CH-4
+      blind-key-mode-1: P-479_R-4963
+      blind-key-object-1: O-101_R-586
+      dim-key-channel: CH-4
+      dim-key-object-1: O-103_R-597
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-100_R-527
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-100_R-529
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-100_R-522
+      smart-central-panel-layout-12-blind-key-channel: CH-4
+      smart-central-panel-layout-12-blind-key-mode-1: P-479_R-4963
+      smart-central-panel-layout-12-blind-key-object-1: O-100_R-587
+      smart-central-panel-layout-12-blind-key-object-2: O-101_R-588
+      smart-central-panel-layout-12-blind-key-object-3: O-103_R-589
+      smart-central-panel-layout-12-blind-set-1: P-362_R-3585
+      smart-central-panel-layout-12-blind-set-2: P-718_R-1428
+      smart-central-panel-layout-12-blind-set-3: P-466_R-4654
+      smart-central-panel-layout-12-blind-set-4: P-479_R-4963
+      smart-central-panel-layout-12-blind-set-5: P-480_R-4964
+      smart-central-panel-layout-12-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-12-colour-control-sensor-object-1: O-100_R-531
+      smart-central-panel-layout-12-colour-set-1: P-362_R-3585
+      smart-central-panel-layout-12-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-12-colour-set-3: P-466_R-4654
+      smart-central-panel-layout-12-colour-set-4: P-468_R-4661
+      smart-central-panel-layout-12-colour-set-5: P-470_R-4666
+      smart-central-panel-layout-12-colour-set-6: P-370_R-4704
+      smart-central-panel-layout-12-dim-key-channel: CH-4
+      smart-central-panel-layout-12-dim-key-object-1: O-100_R-590
+      smart-central-panel-layout-12-dim-key-object-2: O-101_R-591
+      smart-central-panel-layout-12-dimmer-set-1: P-362_R-3585
+      smart-central-panel-layout-12-dimmer-set-2: P-718_R-1428
+      smart-central-panel-layout-12-dimmer-set-3: P-466_R-4654
+      smart-central-panel-layout-12-preset-set-1: P-362_R-3585
+      smart-central-panel-layout-12-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-12-preset-set-3: P-466_R-4654
+      smart-central-panel-layout-12-preset-set-4: P-468_R-4661
+      smart-central-panel-layout-12-preset-set-5: P-470_R-4666
+      smart-central-panel-layout-12-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-12-preset-value-sender-object-1: O-100_R-520
+      smart-central-panel-layout-12-scene-sender-channel: CH-4
+      smart-central-panel-layout-12-scene-sender-object-1: O-100_R-524
+      smart-central-panel-layout-12-scene-set-1: P-362_R-3585
+      smart-central-panel-layout-12-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-12-scene-set-3: P-466_R-4654
+      smart-central-panel-layout-12-scene-set-4: P-468_R-4661
+      smart-central-panel-layout-12-scene-set-5: P-470_R-4666
+      smart-central-panel-layout-12-switch-key-channel: CH-4
+      smart-central-panel-layout-12-switch-key-object-1: O-100_R-517
+      smart-central-panel-layout-12-switch-set-1: P-362_R-3585
+      smart-central-panel-layout-12-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-12-switch-set-3: P-466_R-4654
+      thermostat-control-4-channel: CH-4
+      thermostat-control-4-object-1: O-100_R-580
+      thermostat-control-6-channel: CH-4
+      thermostat-control-6-object-1: O-101_R-571
+      thermostat-control-channel: CH-4
+      thermostat-control-object-1: O-102_R-572
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-13
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-13-colour-control-sensor,
+          smart-central-panel-layout-13-preset-value-sender, smart-central-panel-layout-13-scene-sender,
+          smart-central-panel-layout-13-switch-key, switch-key]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: [O-102_R-566, O-100_R-549]
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: [O-102_R-568, O-100_R-551]
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: [O-102_R-561, O-100_R-544]
+      smart-central-panel-layout-13-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-13-colour-control-sensor-object-1: [O-102_R-570, O-100_R-553]
+      smart-central-panel-layout-13-colour-set-1: P-362_R-3585
+      smart-central-panel-layout-13-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-13-colour-set-3: P-466_R-4654
+      smart-central-panel-layout-13-colour-set-4: &id005 [P-475_R-4838, P-473_R-4788]
+      smart-central-panel-layout-13-colour-set-5: &id006 [P-391_R-4847, P-389_R-4797]
+      smart-central-panel-layout-13-colour-set-6: [P-392_R-4878, P-370_R-4827]
+      smart-central-panel-layout-13-preset-set-1: P-362_R-3585
+      smart-central-panel-layout-13-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-13-preset-set-3: P-466_R-4654
+      smart-central-panel-layout-13-preset-set-4: *id005
+      smart-central-panel-layout-13-preset-set-5: *id006
+      smart-central-panel-layout-13-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-13-preset-value-sender-object-1: [O-102_R-559, O-100_R-542]
+      smart-central-panel-layout-13-scene-sender-channel: CH-4
+      smart-central-panel-layout-13-scene-sender-object-1: [O-102_R-563, O-100_R-546]
+      smart-central-panel-layout-13-scene-set-1: P-362_R-3585
+      smart-central-panel-layout-13-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-13-scene-set-3: P-466_R-4654
+      smart-central-panel-layout-13-scene-set-4: *id005
+      smart-central-panel-layout-13-scene-set-5: *id006
+      smart-central-panel-layout-13-switch-key-channel: CH-4
+      smart-central-panel-layout-13-switch-key-object-1: [O-102_R-554, O-100_R-537]
+      smart-central-panel-layout-13-switch-set-1: P-362_R-3585
+      smart-central-panel-layout-13-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-13-switch-set-3: P-466_R-4654
+      smart-central-panel-layout-13-switch-set-4: *id005
+      switch-key-channel: CH-4
+      switch-key-object-1: [O-102_R-556, O-100_R-539]
+      switch-key-object-2: [O-103_R-557, O-101_R-540]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-14
+    blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3, scene-sender,
+          smart-central-panel-layout-14-blind-key, smart-central-panel-layout-14-colour-control-sensor,
+          smart-central-panel-layout-14-dim-key, smart-central-panel-layout-14-preset-value-sender,
+          smart-central-panel-layout-14-scene-sender, smart-central-panel-layout-14-switch-key, switch-key,
+          switch-key-6, thermostat-control-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dim-key-channel: CH-4
+      dim-key-object-1: O-113_R-710
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-110_R-623
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-110_R-624
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-110_R-618
+      scene-sender-channel: CH-4
+      scene-sender-object-1: O-112_R-697
+      smart-central-panel-layout-14-blind-key-channel: CH-4
+      smart-central-panel-layout-14-blind-key-object-1: O-110_R-698
+      smart-central-panel-layout-14-blind-key-object-2: O-111_R-699
+      smart-central-panel-layout-14-blind-set-1: P-363_R-3586
+      smart-central-panel-layout-14-blind-set-2: P-718_R-1428
+      smart-central-panel-layout-14-blind-set-3: P-278_R-5369
+      smart-central-panel-layout-14-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-14-colour-control-sensor-object-1: O-110_R-626
+      smart-central-panel-layout-14-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-14-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-14-colour-set-3: P-278_R-5369
+      smart-central-panel-layout-14-colour-set-4: P-397_R-5386
+      smart-central-panel-layout-14-colour-set-5: P-684_R-5388
+      smart-central-panel-layout-14-colour-set-6: P-685_R-5404
+      smart-central-panel-layout-14-dim-key-channel: CH-4
+      smart-central-panel-layout-14-dim-key-object-1: O-110_R-702
+      smart-central-panel-layout-14-dim-key-object-2: O-111_R-703
+      smart-central-panel-layout-14-dimmer-set-1: P-363_R-3586
+      smart-central-panel-layout-14-dimmer-set-2: P-718_R-1428
+      smart-central-panel-layout-14-dimmer-set-3: P-278_R-5369
+      smart-central-panel-layout-14-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-14-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-14-preset-set-3: P-278_R-5369
+      smart-central-panel-layout-14-preset-set-4: P-397_R-5386
+      smart-central-panel-layout-14-preset-set-5: P-684_R-5388
+      smart-central-panel-layout-14-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-14-preset-value-sender-object-1: O-110_R-616
+      smart-central-panel-layout-14-scene-sender-channel: CH-4
+      smart-central-panel-layout-14-scene-sender-object-1: O-112_R-696
+      smart-central-panel-layout-14-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-14-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-14-scene-set-3: P-278_R-5369
+      smart-central-panel-layout-14-scene-set-4: P-699_R-5598
+      smart-central-panel-layout-14-switch-key-channel: CH-4
+      smart-central-panel-layout-14-switch-key-object-1: O-110_R-581
+      smart-central-panel-layout-14-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-14-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-14-switch-set-3: P-278_R-5369
+      smart-central-panel-layout-14-switch-set-4: P-280_R-5371
+      switch-key-6-channel: CH-4
+      switch-key-6-object-1: O-112_R-704
+      switch-key-channel: CH-4
+      switch-key-object-1: O-110_R-582
+      switch-key-object-2: O-111_R-583
+      thermostat-control-4-channel: CH-4
+      thermostat-control-4-object-1: O-110_R-695
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-15
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-15-colour-control-sensor,
+          smart-central-panel-layout-15-preset-value-sender, smart-central-panel-layout-15-scene-sender,
+          smart-central-panel-layout-15-switch-key, switch-key]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: [O-112_R-690, O-110_R-671]
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: [O-112_R-692, O-110_R-673]
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: [O-112_R-685, O-110_R-666]
+      smart-central-panel-layout-15-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-15-colour-control-sensor-object-1: [O-112_R-694, O-110_R-675]
+      smart-central-panel-layout-15-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-15-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-15-colour-set-3: P-278_R-5369
+      smart-central-panel-layout-15-colour-set-4: &id007 [P-694_R-5540, P-691_R-5513]
+      smart-central-panel-layout-15-colour-set-5: &id008 [P-695_R-5546, P-693_R-5519]
+      smart-central-panel-layout-15-colour-set-6: [P-696_R-5562, P-685_R-5534]
+      smart-central-panel-layout-15-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-15-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-15-preset-set-3: P-278_R-5369
+      smart-central-panel-layout-15-preset-set-4: *id007
+      smart-central-panel-layout-15-preset-set-5: *id008
+      smart-central-panel-layout-15-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-15-preset-value-sender-object-1: [O-112_R-683, O-110_R-664]
+      smart-central-panel-layout-15-scene-sender-channel: CH-4
+      smart-central-panel-layout-15-scene-sender-object-1: [O-112_R-687, O-110_R-668]
+      smart-central-panel-layout-15-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-15-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-15-scene-set-3: P-278_R-5369
+      smart-central-panel-layout-15-scene-set-4: *id007
+      smart-central-panel-layout-15-scene-set-5: *id008
+      smart-central-panel-layout-15-switch-key-channel: CH-4
+      smart-central-panel-layout-15-switch-key-object-1: [O-112_R-676, O-110_R-657]
+      smart-central-panel-layout-15-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-15-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-15-switch-set-3: P-278_R-5369
+      smart-central-panel-layout-15-switch-set-4: *id007
+      switch-key-channel: CH-4
+      switch-key-object-1: [O-112_R-680, O-110_R-661]
+      switch-key-object-2: [O-113_R-681, O-111_R-662]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-16
+    blocks: [colour-control-sensor, dim-key, preset-value-sender, preset-value-sender-2,
+          preset-value-sender-3, scene-sender, smart-central-panel-layout-16-blind-key,
+          smart-central-panel-layout-16-colour-control-sensor, smart-central-panel-layout-16-dim-key,
+          smart-central-panel-layout-16-preset-value-sender, smart-central-panel-layout-16-scene-sender,
+          smart-central-panel-layout-16-switch-key, switch-key, switch-key-6, thermostat-control-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      colour-control-sensor-channel: CH-4
+      colour-control-sensor-object-1: O-115_R-743
+      dim-key-channel: CH-4
+      dim-key-object-1: O-118_R-824
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-115_R-739
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-115_R-741
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-115_R-734
+      scene-sender-channel: CH-4
+      scene-sender-object-1: O-117_R-811
+      smart-central-panel-layout-16-blind-key-channel: CH-4
+      smart-central-panel-layout-16-blind-key-object-1: O-115_R-812
+      smart-central-panel-layout-16-blind-key-object-2: O-116_R-813
+      smart-central-panel-layout-16-blind-set-1: P-363_R-3586
+      smart-central-panel-layout-16-blind-set-2: P-718_R-1428
+      smart-central-panel-layout-16-blind-set-3: P-721_R-5918
+      smart-central-panel-layout-16-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-16-colour-control-sensor-object-1: O-115_R-769
+      smart-central-panel-layout-16-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-16-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-16-colour-set-3: P-721_R-5918
+      smart-central-panel-layout-16-colour-set-4: P-726_R-5935
+      smart-central-panel-layout-16-colour-set-5: P-727_R-5991
+      smart-central-panel-layout-16-dim-key-channel: CH-4
+      smart-central-panel-layout-16-dim-key-object-1: O-115_R-816
+      smart-central-panel-layout-16-dim-key-object-2: O-116_R-817
+      smart-central-panel-layout-16-dimmer-set-1: P-363_R-3586
+      smart-central-panel-layout-16-dimmer-set-2: P-718_R-1428
+      smart-central-panel-layout-16-dimmer-set-3: P-721_R-5918
+      smart-central-panel-layout-16-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-16-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-16-preset-set-3: P-721_R-5918
+      smart-central-panel-layout-16-preset-set-4: P-726_R-5935
+      smart-central-panel-layout-16-preset-set-5: P-727_R-5937
+      smart-central-panel-layout-16-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-16-preset-value-sender-object-1: O-115_R-732
+      smart-central-panel-layout-16-scene-sender-channel: CH-4
+      smart-central-panel-layout-16-scene-sender-object-1: O-117_R-810
+      smart-central-panel-layout-16-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-16-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-16-scene-set-3: P-721_R-5918
+      smart-central-panel-layout-16-scene-set-4: P-742_R-6150
+      smart-central-panel-layout-16-switch-key-channel: CH-4
+      smart-central-panel-layout-16-switch-key-object-1: O-115_R-724
+      smart-central-panel-layout-16-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-16-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-16-switch-set-3: P-721_R-5918
+      smart-central-panel-layout-16-switch-set-4: P-722_R-5920
+      switch-key-6-channel: CH-4
+      switch-key-6-object-1: O-117_R-818
+      switch-key-channel: CH-4
+      switch-key-object-1: O-115_R-725
+      switch-key-object-2: O-116_R-726
+      thermostat-control-4-channel: CH-4
+      thermostat-control-4-object-1: O-115_R-809
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-17
+    blocks: [preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-17-colour-control-sensor,
+          smart-central-panel-layout-17-preset-value-sender, smart-central-panel-layout-17-scene-sender,
+          smart-central-panel-layout-17-switch-key, switch-key]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: [O-117_R-804, O-115_R-785]
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: [O-117_R-806, O-115_R-787]
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: [O-117_R-799, O-115_R-780]
+      smart-central-panel-layout-17-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-17-colour-control-sensor-object-1: [O-117_R-808, O-115_R-789]
+      smart-central-panel-layout-17-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-17-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-17-colour-set-3: P-721_R-5918
+      smart-central-panel-layout-17-colour-set-4: &id009 [P-737_R-6088, P-734_R-6063]
+      smart-central-panel-layout-17-colour-set-5: &id010 [P-738_R-6094, P-736_R-6069]
+      smart-central-panel-layout-17-colour-set-6: [P-739_R-6110, P-728_R-6085]
+      smart-central-panel-layout-17-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-17-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-17-preset-set-3: P-721_R-5918
+      smart-central-panel-layout-17-preset-set-4: *id009
+      smart-central-panel-layout-17-preset-set-5: *id010
+      smart-central-panel-layout-17-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-17-preset-value-sender-object-1: [O-117_R-797, O-115_R-778]
+      smart-central-panel-layout-17-scene-sender-channel: CH-4
+      smart-central-panel-layout-17-scene-sender-object-1: [O-117_R-801, O-115_R-782]
+      smart-central-panel-layout-17-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-17-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-17-scene-set-3: P-721_R-5918
+      smart-central-panel-layout-17-scene-set-4: *id009
+      smart-central-panel-layout-17-scene-set-5: *id010
+      smart-central-panel-layout-17-switch-key-channel: CH-4
+      smart-central-panel-layout-17-switch-key-object-1: [O-117_R-790, O-115_R-771]
+      smart-central-panel-layout-17-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-17-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-17-switch-set-3: P-721_R-5918
+      smart-central-panel-layout-17-switch-set-4: *id009
+      switch-key-channel: CH-4
+      switch-key-object-1: [O-117_R-794, O-115_R-775]
+      switch-key-object-2: [O-118_R-795, O-116_R-776]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-18
+    blocks: [dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-18-blind-key, smart-central-panel-layout-18-colour-control-sensor,
+          smart-central-panel-layout-18-dim-key, smart-central-panel-layout-18-preset-value-sender,
+          smart-central-panel-layout-18-scene-sender, smart-central-panel-layout-18-switch-key,
+          thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      dim-key-channel: CH-4
+      dim-key-object-1: O-113_R-918
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-110_R-848
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-110_R-850
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-110_R-843
+      smart-central-panel-layout-18-blind-key-channel: CH-4
+      smart-central-panel-layout-18-blind-key-mode-1: P-774_R-6738
+      smart-central-panel-layout-18-blind-key-object-1: O-110_R-908
+      smart-central-panel-layout-18-blind-key-object-2: O-111_R-909
+      smart-central-panel-layout-18-blind-key-object-3: O-113_R-910
+      smart-central-panel-layout-18-blind-set-1: P-363_R-3586
+      smart-central-panel-layout-18-blind-set-2: P-718_R-1428
+      smart-central-panel-layout-18-blind-set-3: P-761_R-6428
+      smart-central-panel-layout-18-blind-set-4: P-774_R-6738
+      smart-central-panel-layout-18-blind-set-5: P-775_R-6739
+      smart-central-panel-layout-18-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-18-colour-control-sensor-object-1: O-110_R-852
+      smart-central-panel-layout-18-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-18-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-18-colour-set-3: P-761_R-6428
+      smart-central-panel-layout-18-colour-set-4: P-763_R-6435
+      smart-central-panel-layout-18-colour-set-5: P-684_R-6440
+      smart-central-panel-layout-18-colour-set-6: P-685_R-6478
+      smart-central-panel-layout-18-dim-key-channel: CH-4
+      smart-central-panel-layout-18-dim-key-object-1: O-110_R-911
+      smart-central-panel-layout-18-dim-key-object-2: O-111_R-912
+      smart-central-panel-layout-18-dimmer-set-1: P-363_R-3586
+      smart-central-panel-layout-18-dimmer-set-2: P-718_R-1428
+      smart-central-panel-layout-18-dimmer-set-3: P-761_R-6428
+      smart-central-panel-layout-18-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-18-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-18-preset-set-3: P-761_R-6428
+      smart-central-panel-layout-18-preset-set-4: P-763_R-6435
+      smart-central-panel-layout-18-preset-set-5: P-684_R-6440
+      smart-central-panel-layout-18-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-18-preset-value-sender-object-1: O-110_R-841
+      smart-central-panel-layout-18-scene-sender-channel: CH-4
+      smart-central-panel-layout-18-scene-sender-object-1: O-110_R-845
+      smart-central-panel-layout-18-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-18-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-18-scene-set-3: P-761_R-6428
+      smart-central-panel-layout-18-scene-set-4: P-763_R-6435
+      smart-central-panel-layout-18-scene-set-5: P-684_R-6440
+      smart-central-panel-layout-18-switch-key-channel: CH-4
+      smart-central-panel-layout-18-switch-key-object-1: O-110_R-838
+      smart-central-panel-layout-18-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-18-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-18-switch-set-3: P-761_R-6428
+      thermostat-control-4-channel: CH-4
+      thermostat-control-4-object-1: O-110_R-901
+      thermostat-control-6-channel: CH-4
+      thermostat-control-6-object-1: O-111_R-892
+      thermostat-control-channel: CH-4
+      thermostat-control-object-1: O-112_R-893
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-19
+    blocks: [blind-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-19-colour-control-sensor,
+          smart-central-panel-layout-19-preset-value-sender, smart-central-panel-layout-19-scene-sender,
+          smart-central-panel-layout-19-switch-key, switch-key]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      blind-key-channel: CH-4
+      blind-key-mode-1: P-774_R-6738
+      blind-key-object-1: O-111_R-907
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-112_R-887
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-112_R-889
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-112_R-882
+      smart-central-panel-layout-19-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-19-colour-control-sensor-object-1: O-112_R-891
+      smart-central-panel-layout-19-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-19-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-19-colour-set-3: P-761_R-6428
+      smart-central-panel-layout-19-colour-set-4: P-769_R-6612
+      smart-central-panel-layout-19-colour-set-5: P-695_R-6621
+      smart-central-panel-layout-19-colour-set-6: P-696_R-6652
+      smart-central-panel-layout-19-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-19-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-19-preset-set-3: P-761_R-6428
+      smart-central-panel-layout-19-preset-set-4: P-769_R-6612
+      smart-central-panel-layout-19-preset-set-5: P-695_R-6621
+      smart-central-panel-layout-19-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-19-preset-value-sender-object-1: O-112_R-880
+      smart-central-panel-layout-19-scene-sender-channel: CH-4
+      smart-central-panel-layout-19-scene-sender-object-1: O-112_R-884
+      smart-central-panel-layout-19-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-19-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-19-scene-set-3: P-761_R-6428
+      smart-central-panel-layout-19-scene-set-4: P-769_R-6612
+      smart-central-panel-layout-19-scene-set-5: P-695_R-6621
+      smart-central-panel-layout-19-switch-key-channel: CH-4
+      smart-central-panel-layout-19-switch-key-object-1: O-112_R-875
+      smart-central-panel-layout-19-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-19-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-19-switch-set-3: P-761_R-6428
+      smart-central-panel-layout-19-switch-set-4: P-769_R-6612
+      switch-key-channel: CH-4
+      switch-key-object-1: O-112_R-877
+      switch-key-object-2: O-113_R-878
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-20
+    blocks: [blind-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-20-colour-control-sensor,
+          smart-central-panel-layout-20-preset-value-sender, smart-central-panel-layout-20-scene-sender,
+          smart-central-panel-layout-20-switch-key, switch-key]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      blind-key-channel: CH-4
+      blind-key-mode-1: P-774_R-6738
+      blind-key-object-1: O-110_R-905
+      preset-value-sender-2-channel: CH-4
+      preset-value-sender-2-object-1: O-110_R-870
+      preset-value-sender-3-channel: CH-4
+      preset-value-sender-3-object-1: O-110_R-872
+      preset-value-sender-channel: CH-4
+      preset-value-sender-object-1: O-110_R-865
+      smart-central-panel-layout-20-colour-control-sensor-channel: CH-4
+      smart-central-panel-layout-20-colour-control-sensor-object-1: O-110_R-874
+      smart-central-panel-layout-20-colour-set-1: P-363_R-3586
+      smart-central-panel-layout-20-colour-set-2: P-718_R-1428
+      smart-central-panel-layout-20-colour-set-3: P-761_R-6428
+      smart-central-panel-layout-20-colour-set-4: P-767_R-6562
+      smart-central-panel-layout-20-colour-set-5: P-693_R-6571
+      smart-central-panel-layout-20-colour-set-6: P-685_R-6601
+      smart-central-panel-layout-20-preset-set-1: P-363_R-3586
+      smart-central-panel-layout-20-preset-set-2: P-718_R-1428
+      smart-central-panel-layout-20-preset-set-3: P-761_R-6428
+      smart-central-panel-layout-20-preset-set-4: P-767_R-6562
+      smart-central-panel-layout-20-preset-set-5: P-693_R-6571
+      smart-central-panel-layout-20-preset-value-sender-channel: CH-4
+      smart-central-panel-layout-20-preset-value-sender-object-1: O-110_R-863
+      smart-central-panel-layout-20-scene-sender-channel: CH-4
+      smart-central-panel-layout-20-scene-sender-object-1: O-110_R-867
+      smart-central-panel-layout-20-scene-set-1: P-363_R-3586
+      smart-central-panel-layout-20-scene-set-2: P-718_R-1428
+      smart-central-panel-layout-20-scene-set-3: P-761_R-6428
+      smart-central-panel-layout-20-scene-set-4: P-767_R-6562
+      smart-central-panel-layout-20-scene-set-5: P-693_R-6571
+      smart-central-panel-layout-20-switch-key-channel: CH-4
+      smart-central-panel-layout-20-switch-key-object-1: O-110_R-858
+      smart-central-panel-layout-20-switch-set-1: P-363_R-3586
+      smart-central-panel-layout-20-switch-set-2: P-718_R-1428
+      smart-central-panel-layout-20-switch-set-3: P-761_R-6428
+      smart-central-panel-layout-20-switch-set-4: P-767_R-6562
+      switch-key-channel: CH-4
+      switch-key-object-1: O-110_R-860
+      switch-key-object-2: O-111_R-861
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-21
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-21-dim-key, smart-central-panel-layout-21-preset-value-sender,
+          smart-central-panel-layout-21-scene-sender, smart-central-panel-layout-21-switch-key, switch-key-7,
+      thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-1107_R-9419
+      blind-key-2-object-1: O-3_R-1049
+      dim-key-channel: CH-5
+      dim-key-object-1: O-3_R-1061
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-0_R-994
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-0_R-996
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-0_R-989
+      smart-central-panel-layout-21-dim-key-channel: CH-5
+      smart-central-panel-layout-21-dim-key-object-1: O-0_R-1054
+      smart-central-panel-layout-21-dim-key-object-2: O-2_R-998
+      smart-central-panel-layout-21-dim-key-object-3: O-1_R-1055
+      smart-central-panel-layout-21-dimmer-set-1: P-1023_R-9216
+      smart-central-panel-layout-21-dimmer-set-2: P-1072_R-9220
+      smart-central-panel-layout-21-dimmer-set-3: P-1056_R-9218
+      smart-central-panel-layout-21-preset-set-1: P-1023_R-9216
+      smart-central-panel-layout-21-preset-set-2: P-1072_R-9220
+      smart-central-panel-layout-21-preset-set-3: P-1074_R-9228
+      smart-central-panel-layout-21-preset-set-4: P-1060_R-9233
+      smart-central-panel-layout-21-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-21-preset-value-sender-object-1: O-0_R-987
+      smart-central-panel-layout-21-scene-sender-channel: CH-5
+      smart-central-panel-layout-21-scene-sender-object-1: O-0_R-991
+      smart-central-panel-layout-21-scene-set-1: P-1023_R-9216
+      smart-central-panel-layout-21-scene-set-2: P-1072_R-9220
+      smart-central-panel-layout-21-scene-set-3: P-1074_R-9228
+      smart-central-panel-layout-21-scene-set-4: P-1060_R-9233
+      smart-central-panel-layout-21-switch-key-channel: CH-5
+      smart-central-panel-layout-21-switch-key-mode-1: P-1023_R-9216
+      smart-central-panel-layout-21-switch-key-mode-2: P-1072_R-9220
+      smart-central-panel-layout-21-switch-key-object-1: O-0_R-984
+      smart-central-panel-layout-21-switch-set-1: P-1023_R-9216
+      smart-central-panel-layout-21-switch-set-2: P-1072_R-9220
+      switch-key-7-channel: CH-5
+      switch-key-7-mode-1: P-1075_R-9231
+      switch-key-7-mode-2: P-1049_R-9232
+      switch-key-7-mode-3: P-1060_R-9233
+      switch-key-7-mode-4: UP-419_R-9284
+      switch-key-7-object-1: O-2_R-384
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-0_R-1047
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-1_R-1038
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-2_R-1039
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-22
+    blocks: [blind-key, blind-key-3]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      blind-key-3-channel: CH-5
+      blind-key-3-mode-1: &id011
+        - P-1107_R-9419
+        - P-1600_R-10187
+        - P-2240_R-10955
+        - P-2604_R-11723
+        - {first: P-2982_R-12491, count: 5, stride: [367, 768]}
+        - {first: P-4820_R-16331, count: 11, stride: [370, 768]}
+      blind-key-3-object-1:
+        - O-1_R-1052
+        - O-6_R-609
+        - O-11_R-942
+        - O-16_R-1084
+        - {first: O-21_R-1134, count: 16, stride: [5, 48]}
+      blind-key-channel: CH-5
+      blind-key-mode-1: *id011
+      blind-key-object-1:
+        - O-0_R-1048
+        - O-5_R-605
+        - O-10_R-938
+        - O-15_R-1080
+        - {first: O-20_R-1130, count: 16, stride: [5, 48]}
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-23
+    blocks: [blind-key, blind-key-3, blind-key-4]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      blind-key-3-channel: CH-5
+      blind-key-3-mode-1: *id011
+      blind-key-3-object-1: {first: O-1_R-1948, count: 20, stride: [5, 2]}
+      blind-key-4-channel: CH-5
+      blind-key-4-mode-1: *id011
+      blind-key-4-object-1:
+        - O-0_R-1051
+        - O-5_R-608
+        - O-10_R-941
+        - O-15_R-1083
+        - {first: O-20_R-1133, count: 16, stride: [5, 48]}
+      blind-key-channel: CH-5
+      blind-key-mode-1: *id011
+      blind-key-object-1:
+        - O-1_R-1050
+        - O-6_R-607
+        - O-11_R-940
+        - O-16_R-1082
+        - {first: O-21_R-1132, count: 16, stride: [5, 48]}
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-24
+    blocks: [smart-central-panel-layout-24-scene-sender]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      smart-central-panel-layout-24-scene-sender-object-1:
+        - {first: O-217_R-1005, count: 5, stride: [5, 8]}
+        - O-212_R-973
+      smart-central-panel-layout-24-scene-set-1: [P-1034_R-1551, P-1042_R-1565, P-2107_R-1579, P-2115_R-1593,
+        P-2123_R-1607, P-1026_R-1537]
+      smart-central-panel-layout-24-scene-set-2: [P-1035_R-1552, P-1523_R-1566, P-2108_R-1580, P-2116_R-1594,
+        P-2124_R-1608, P-1027_R-1538]
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-25
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-25-dim-key, smart-central-panel-layout-25-preset-value-sender,
+          smart-central-panel-layout-25-scene-sender, smart-central-panel-layout-25-switch-key, switch-key-7,
+      thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-1600_R-10187
+      blind-key-2-object-1: O-8_R-606
+      dim-key-channel: CH-5
+      dim-key-object-1: O-8_R-712
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-5_R-87
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-5_R-390
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-5_R-77
+      smart-central-panel-layout-25-dim-key-channel: CH-5
+      smart-central-panel-layout-25-dim-key-object-1: O-5_R-706
+      smart-central-panel-layout-25-dim-key-object-2: O-7_R-711
+      smart-central-panel-layout-25-dim-key-object-3: O-6_R-707
+      smart-central-panel-layout-25-dimmer-set-1: P-1024_R-9984
+      smart-central-panel-layout-25-dimmer-set-2: P-1573_R-9988
+      smart-central-panel-layout-25-dimmer-set-3: P-1571_R-9986
+      smart-central-panel-layout-25-preset-set-1: P-1024_R-9984
+      smart-central-panel-layout-25-preset-set-2: P-1573_R-9988
+      smart-central-panel-layout-25-preset-set-3: P-1581_R-9997
+      smart-central-panel-layout-25-preset-set-4: P-1584_R-10002
+      smart-central-panel-layout-25-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-25-preset-value-sender-object-1: O-5_R-73
+      smart-central-panel-layout-25-scene-sender-channel: CH-5
+      smart-central-panel-layout-25-scene-sender-object-1: O-5_R-81
+      smart-central-panel-layout-25-scene-set-1: P-1024_R-9984
+      smart-central-panel-layout-25-scene-set-2: P-1573_R-9988
+      smart-central-panel-layout-25-scene-set-3: P-1581_R-9997
+      smart-central-panel-layout-25-scene-set-4: P-1584_R-10002
+      smart-central-panel-layout-25-scene-set-5: P-1571_R-9986
+      smart-central-panel-layout-25-switch-key-channel: CH-5
+      smart-central-panel-layout-25-switch-key-object-1: O-5_R-67
+      smart-central-panel-layout-25-switch-set-1: P-1024_R-9984
+      smart-central-panel-layout-25-switch-set-2: P-1573_R-9988
+      switch-key-7-channel: CH-5
+      switch-key-7-mode-1: P-1583_R-10000
+      switch-key-7-mode-2: P-1582_R-10001
+      switch-key-7-mode-3: P-1584_R-10002
+      switch-key-7-mode-4: UP-1898_R-10052
+      switch-key-7-object-1: O-7_R-498
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-5_R-599
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-6_R-510
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-7_R-509
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-26
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-26-dim-key, smart-central-panel-layout-26-preset-value-sender,
+          smart-central-panel-layout-26-scene-sender, smart-central-panel-layout-26-switch-key, switch-key-8,
+      thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-2240_R-10955
+      blind-key-2-object-1: O-13_R-939
+      dim-key-channel: CH-5
+      dim-key-object-1: O-13_R-947
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-10_R-831
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-10_R-833
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-10_R-821
+      smart-central-panel-layout-26-dim-key-channel: CH-5
+      smart-central-panel-layout-26-dim-key-object-1: O-10_R-944
+      smart-central-panel-layout-26-dim-key-object-2: O-12_R-946
+      smart-central-panel-layout-26-dim-key-object-3: O-11_R-945
+      smart-central-panel-layout-26-dimmer-set-1: P-2212_R-10752
+      smart-central-panel-layout-26-dimmer-set-2: P-2216_R-10756
+      smart-central-panel-layout-26-dimmer-set-3: P-2214_R-10754
+      smart-central-panel-layout-26-preset-set-1: P-2212_R-10752
+      smart-central-panel-layout-26-preset-set-2: P-2216_R-10756
+      smart-central-panel-layout-26-preset-set-3: P-2222_R-10765
+      smart-central-panel-layout-26-preset-set-4: P-2225_R-10770
+      smart-central-panel-layout-26-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-value-sender-object-1: O-10_R-819
+      smart-central-panel-layout-26-scene-sender-channel: CH-5
+      smart-central-panel-layout-26-scene-sender-object-1: O-10_R-826
+      smart-central-panel-layout-26-scene-set-1: P-2212_R-10752
+      smart-central-panel-layout-26-scene-set-2: P-2216_R-10756
+      smart-central-panel-layout-26-scene-set-3: P-2222_R-10765
+      smart-central-panel-layout-26-scene-set-4: P-2225_R-10770
+      smart-central-panel-layout-26-switch-key-channel: CH-5
+      smart-central-panel-layout-26-switch-key-object-1: O-10_R-720
+      smart-central-panel-layout-26-switch-set-1: P-2212_R-10752
+      smart-central-panel-layout-26-switch-set-2: P-2216_R-10756
+      switch-key-8-channel: CH-5
+      switch-key-8-mode-1: P-2212_R-10752
+      switch-key-8-mode-2: P-2216_R-10756
+      switch-key-8-mode-3: P-2222_R-10765
+      switch-key-8-mode-4: P-2214_R-10754
+      switch-key-8-mode-5: P-2229_R-10813
+      switch-key-8-mode-6: P-2224_R-10768
+      switch-key-8-mode-7: P-2223_R-10769
+      switch-key-8-mode-8: P-2225_R-10770
+      switch-key-8-mode-9: UP-2375_R-10820
+      switch-key-8-object-1: O-12_R-835
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-10_R-933
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-11_R-923
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-12_R-920
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-26
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-26-preset-2-dim-key,
+          smart-central-panel-layout-26-preset-2-preset-value-sender,
+          smart-central-panel-layout-26-preset-2-scene-sender,
+          smart-central-panel-layout-26-preset-2-switch-key, switch-key-7, thermostat-control,
+          thermostat-control-4, thermostat-control-6]
+    instances: "2..2"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-3349_R-13259
+      blind-key-2-object-1: O-28_R-1179
+      dim-key-channel: CH-5
+      dim-key-object-1: O-28_R-1187
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-25_R-1155
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-25_R-1157
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-25_R-1150
+      smart-central-panel-layout-26-preset-2-dim-key-channel: CH-5
+      smart-central-panel-layout-26-preset-2-dim-key-object-1: O-25_R-1184
+      smart-central-panel-layout-26-preset-2-dim-key-object-2: O-27_R-1185
+      smart-central-panel-layout-26-preset-2-dim-key-object-3: O-26_R-1186
+      smart-central-panel-layout-26-preset-2-dimmer-set-1: P-3320_R-13056
+      smart-central-panel-layout-26-preset-2-dimmer-set-2: P-3324_R-13060
+      smart-central-panel-layout-26-preset-2-dimmer-set-3: P-3322_R-13058
+      smart-central-panel-layout-26-preset-2-preset-set-1: P-3320_R-13056
+      smart-central-panel-layout-26-preset-2-preset-set-2: P-3324_R-13060
+      smart-central-panel-layout-26-preset-2-preset-set-3: P-3330_R-13069
+      smart-central-panel-layout-26-preset-2-preset-set-4: P-3333_R-13074
+      smart-central-panel-layout-26-preset-2-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-2-preset-value-sender-object-1: O-25_R-1148
+      smart-central-panel-layout-26-preset-2-scene-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-2-scene-sender-object-1: O-25_R-1152
+      smart-central-panel-layout-26-preset-2-scene-set-1: P-3320_R-13056
+      smart-central-panel-layout-26-preset-2-scene-set-2: P-3324_R-13060
+      smart-central-panel-layout-26-preset-2-scene-set-3: P-3330_R-13069
+      smart-central-panel-layout-26-preset-2-scene-set-4: P-3333_R-13074
+      smart-central-panel-layout-26-preset-2-switch-key-channel: CH-5
+      smart-central-panel-layout-26-preset-2-switch-key-object-1: O-25_R-1145
+      smart-central-panel-layout-26-preset-2-switch-set-1: P-3320_R-13056
+      smart-central-panel-layout-26-preset-2-switch-set-2: P-3324_R-13060
+      switch-key-7-channel: CH-5
+      switch-key-7-mode-1: P-3332_R-13072
+      switch-key-7-mode-2: P-3331_R-13073
+      switch-key-7-mode-3: P-3333_R-13074
+      switch-key-7-mode-4: UP-3494_R-13124
+      switch-key-7-object-1: O-27_R-1159
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-25_R-1174
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-26_R-1165
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-27_R-1164
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-26
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-26-dim-key, smart-central-panel-layout-26-preset-value-sender,
+          smart-central-panel-layout-26-scene-sender, smart-central-panel-layout-26-switch-key, switch-key-8,
+      thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "3..3"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-3716_R-14027
+      blind-key-2-object-1: O-33_R-1227
+      dim-key-channel: CH-5
+      dim-key-object-1: O-33_R-1235
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-30_R-1203
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-30_R-1205
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-30_R-1198
+      smart-central-panel-layout-26-dim-key-channel: CH-5
+      smart-central-panel-layout-26-dim-key-object-1: O-30_R-1232
+      smart-central-panel-layout-26-dim-key-object-2: O-32_R-1233
+      smart-central-panel-layout-26-dim-key-object-3: O-31_R-1234
+      smart-central-panel-layout-26-dimmer-set-1: P-3687_R-13824
+      smart-central-panel-layout-26-dimmer-set-2: P-3691_R-13828
+      smart-central-panel-layout-26-dimmer-set-3: P-3689_R-13826
+      smart-central-panel-layout-26-preset-set-1: P-3687_R-13824
+      smart-central-panel-layout-26-preset-set-2: P-3691_R-13828
+      smart-central-panel-layout-26-preset-set-3: P-3697_R-13837
+      smart-central-panel-layout-26-preset-set-4: P-3700_R-13842
+      smart-central-panel-layout-26-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-value-sender-object-1: O-30_R-1196
+      smart-central-panel-layout-26-scene-sender-channel: CH-5
+      smart-central-panel-layout-26-scene-sender-object-1: O-30_R-1200
+      smart-central-panel-layout-26-scene-set-1: P-3687_R-13824
+      smart-central-panel-layout-26-scene-set-2: P-3691_R-13828
+      smart-central-panel-layout-26-scene-set-3: P-3697_R-13837
+      smart-central-panel-layout-26-scene-set-4: P-3700_R-13842
+      smart-central-panel-layout-26-switch-key-channel: CH-5
+      smart-central-panel-layout-26-switch-key-object-1: O-30_R-1193
+      smart-central-panel-layout-26-switch-set-1: P-3687_R-13824
+      smart-central-panel-layout-26-switch-set-2: P-3691_R-13828
+      switch-key-8-channel: CH-5
+      switch-key-8-mode-1: P-3687_R-13824
+      switch-key-8-mode-2: P-3691_R-13828
+      switch-key-8-mode-3: P-3697_R-13837
+      switch-key-8-mode-4: P-3689_R-13826
+      switch-key-8-mode-5: P-3704_R-13885
+      switch-key-8-mode-6: P-3699_R-13840
+      switch-key-8-mode-7: P-3698_R-13841
+      switch-key-8-mode-8: P-3700_R-13842
+      switch-key-8-mode-9: UP-3861_R-13892
+      switch-key-8-object-1: O-32_R-1207
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-30_R-1222
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-31_R-1213
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-32_R-1212
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-26
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-26-preset-2-dim-key,
+          smart-central-panel-layout-26-preset-2-preset-value-sender,
+          smart-central-panel-layout-26-preset-2-scene-sender,
+          smart-central-panel-layout-26-preset-2-switch-key, switch-key-7, thermostat-control,
+          thermostat-control-4, thermostat-control-6]
+    instances: "4..4"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-4450_R-15563
+      blind-key-2-object-1: O-43_R-1323
+      dim-key-channel: CH-5
+      dim-key-object-1: O-43_R-1331
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-40_R-1299
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-40_R-1301
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-40_R-1294
+      smart-central-panel-layout-26-preset-2-dim-key-channel: CH-5
+      smart-central-panel-layout-26-preset-2-dim-key-object-1: O-40_R-1328
+      smart-central-panel-layout-26-preset-2-dim-key-object-2: O-42_R-1329
+      smart-central-panel-layout-26-preset-2-dim-key-object-3: O-41_R-1330
+      smart-central-panel-layout-26-preset-2-dimmer-set-1: P-4421_R-15360
+      smart-central-panel-layout-26-preset-2-dimmer-set-2: P-4425_R-15364
+      smart-central-panel-layout-26-preset-2-dimmer-set-3: P-4423_R-15362
+      smart-central-panel-layout-26-preset-2-preset-set-1: P-4421_R-15360
+      smart-central-panel-layout-26-preset-2-preset-set-2: P-4425_R-15364
+      smart-central-panel-layout-26-preset-2-preset-set-3: P-4431_R-15373
+      smart-central-panel-layout-26-preset-2-preset-set-4: P-4434_R-15378
+      smart-central-panel-layout-26-preset-2-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-2-preset-value-sender-object-1: O-40_R-1292
+      smart-central-panel-layout-26-preset-2-scene-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-2-scene-sender-object-1: O-40_R-1296
+      smart-central-panel-layout-26-preset-2-scene-set-1: P-4421_R-15360
+      smart-central-panel-layout-26-preset-2-scene-set-2: P-4425_R-15364
+      smart-central-panel-layout-26-preset-2-scene-set-3: P-4431_R-15373
+      smart-central-panel-layout-26-preset-2-scene-set-4: P-4434_R-15378
+      smart-central-panel-layout-26-preset-2-switch-key-channel: CH-5
+      smart-central-panel-layout-26-preset-2-switch-key-object-1: O-40_R-1289
+      smart-central-panel-layout-26-preset-2-switch-set-1: P-4421_R-15360
+      smart-central-panel-layout-26-preset-2-switch-set-2: P-4425_R-15364
+      switch-key-7-channel: CH-5
+      switch-key-7-mode-1: P-4433_R-15376
+      switch-key-7-mode-2: P-4432_R-15377
+      switch-key-7-mode-3: P-4434_R-15378
+      switch-key-7-mode-4: UP-4598_R-15428
+      switch-key-7-object-1: O-42_R-1303
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-40_R-1318
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-41_R-1309
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-42_R-1308
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-26
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-26-dim-key, smart-central-panel-layout-26-preset-value-sender,
+          smart-central-panel-layout-26-scene-sender, smart-central-panel-layout-26-switch-key, switch-key-8,
+      thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "5..5"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: P-4820_R-16331
+      blind-key-2-object-1: O-48_R-1371
+      dim-key-channel: CH-5
+      dim-key-object-1: O-48_R-1379
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: O-45_R-1347
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: O-45_R-1349
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: O-45_R-1342
+      smart-central-panel-layout-26-dim-key-channel: CH-5
+      smart-central-panel-layout-26-dim-key-object-1: O-45_R-1376
+      smart-central-panel-layout-26-dim-key-object-2: O-47_R-1377
+      smart-central-panel-layout-26-dim-key-object-3: O-46_R-1378
+      smart-central-panel-layout-26-dimmer-set-1: P-4791_R-16128
+      smart-central-panel-layout-26-dimmer-set-2: P-4795_R-16132
+      smart-central-panel-layout-26-dimmer-set-3: P-4793_R-16130
+      smart-central-panel-layout-26-preset-set-1: P-4791_R-16128
+      smart-central-panel-layout-26-preset-set-2: P-4795_R-16132
+      smart-central-panel-layout-26-preset-set-3: P-4801_R-16141
+      smart-central-panel-layout-26-preset-set-4: P-4804_R-16146
+      smart-central-panel-layout-26-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-value-sender-object-1: O-45_R-1340
+      smart-central-panel-layout-26-scene-sender-channel: CH-5
+      smart-central-panel-layout-26-scene-sender-object-1: O-45_R-1344
+      smart-central-panel-layout-26-scene-set-1: P-4791_R-16128
+      smart-central-panel-layout-26-scene-set-2: P-4795_R-16132
+      smart-central-panel-layout-26-scene-set-3: P-4801_R-16141
+      smart-central-panel-layout-26-scene-set-4: P-4804_R-16146
+      smart-central-panel-layout-26-switch-key-channel: CH-5
+      smart-central-panel-layout-26-switch-key-object-1: O-45_R-1337
+      smart-central-panel-layout-26-switch-set-1: P-4791_R-16128
+      smart-central-panel-layout-26-switch-set-2: P-4795_R-16132
+      switch-key-8-channel: CH-5
+      switch-key-8-mode-1: P-4791_R-16128
+      switch-key-8-mode-2: P-4795_R-16132
+      switch-key-8-mode-3: P-4801_R-16141
+      switch-key-8-mode-4: P-4793_R-16130
+      switch-key-8-mode-5: P-4808_R-16189
+      switch-key-8-mode-6: P-4803_R-16144
+      switch-key-8-mode-7: P-4802_R-16145
+      switch-key-8-mode-8: P-4804_R-16146
+      switch-key-8-mode-9: UP-4968_R-16196
+      switch-key-8-object-1: O-47_R-1351
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: O-45_R-1366
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: O-46_R-1357
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: O-47_R-1356
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-26
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-26-preset-2-dim-key,
+          smart-central-panel-layout-26-preset-2-preset-value-sender,
+          smart-central-panel-layout-26-preset-2-scene-sender,
+          smart-central-panel-layout-26-preset-2-switch-key, switch-key-7, thermostat-control,
+          thermostat-control-4, thermostat-control-6]
+    instances: "6..14"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: {first: P-5560_R-17867, count: 9, stride: [370, 768]}
+      blind-key-2-object-1: {first: O-58_R-1467, count: 9, stride: [5, 48]}
+      dim-key-channel: CH-5
+      dim-key-object-1: {first: O-58_R-1475, count: 9, stride: [5, 48]}
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: {first: O-55_R-1443, count: 9, stride: [5, 48]}
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: {first: O-55_R-1445, count: 9, stride: [5, 48]}
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: {first: O-55_R-1438, count: 9, stride: [5, 48]}
+      smart-central-panel-layout-26-preset-2-dim-key-channel: CH-5
+      smart-central-panel-layout-26-preset-2-dim-key-object-1: {first: O-55_R-1472, count: 9, stride: [5, 48]}
+      smart-central-panel-layout-26-preset-2-dim-key-object-2: {first: O-57_R-1473, count: 9, stride: [5, 48]}
+      smart-central-panel-layout-26-preset-2-dim-key-object-3: {first: O-56_R-1474, count: 9, stride: [5, 48]}
+      smart-central-panel-layout-26-preset-2-dimmer-set-1: &id012 {first: P-5531_R-17664, count: 9, stride: [
+          370, 768]}
+      smart-central-panel-layout-26-preset-2-dimmer-set-2: &id013 {first: P-5535_R-17668, count: 9, stride: [
+          370, 768]}
+      smart-central-panel-layout-26-preset-2-dimmer-set-3: {first: P-5533_R-17666, count: 9, stride: [370,
+              768]}
+      smart-central-panel-layout-26-preset-2-preset-set-1: *id012
+      smart-central-panel-layout-26-preset-2-preset-set-2: *id013
+      smart-central-panel-layout-26-preset-2-preset-set-3: &id014 {first: P-5541_R-17677, count: 9, stride: [
+          370, 768]}
+      smart-central-panel-layout-26-preset-2-preset-set-4: &id015 {first: P-5544_R-17682, count: 9, stride: [
+          370, 768]}
+      smart-central-panel-layout-26-preset-2-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-2-preset-value-sender-object-1: {first: O-55_R-1436, count: 9,
+          stride: [5, 48]}
+      smart-central-panel-layout-26-preset-2-scene-sender-channel: CH-5
+      smart-central-panel-layout-26-preset-2-scene-sender-object-1: {first: O-55_R-1440, count: 9, stride: [
+              5, 48]}
+      smart-central-panel-layout-26-preset-2-scene-set-1: *id012
+      smart-central-panel-layout-26-preset-2-scene-set-2: *id013
+      smart-central-panel-layout-26-preset-2-scene-set-3: *id014
+      smart-central-panel-layout-26-preset-2-scene-set-4: *id015
+      smart-central-panel-layout-26-preset-2-switch-key-channel: CH-5
+      smart-central-panel-layout-26-preset-2-switch-key-object-1: {first: O-55_R-1433, count: 9, stride: [5,
+              48]}
+      smart-central-panel-layout-26-preset-2-switch-set-1: *id012
+      smart-central-panel-layout-26-preset-2-switch-set-2: *id013
+      switch-key-7-channel: CH-5
+      switch-key-7-mode-1: {first: P-5543_R-17680, count: 9, stride: [370, 768]}
+      switch-key-7-mode-2: {first: P-5542_R-17681, count: 9, stride: [370, 768]}
+      switch-key-7-mode-3: *id015
+      switch-key-7-mode-4:
+        - {first: UP-5708_R-17732, count: 7, stride: [370, 768]}
+        - UP-8203_R-23108
+        - UP-8668_R-23876
+      switch-key-7-object-1: {first: O-57_R-1447, count: 9, stride: [5, 48]}
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: {first: O-55_R-1462, count: 9, stride: [5, 48]}
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: {first: O-56_R-1453, count: 9, stride: [5, 48]}
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: {first: O-57_R-1452, count: 9, stride: [5, 48]}
+  - module: mdt/display-visualization
+    alias: mdt/smart-central-panel-layout-27
+    blocks: [blind-key-2, dim-key, preset-value-sender, preset-value-sender-2, preset-value-sender-3,
+          smart-central-panel-layout-27-dim-key, smart-central-panel-layout-27-preset-value-sender,
+          smart-central-panel-layout-27-scene-sender, smart-central-panel-layout-27-switch-key, switch-key-2,
+      thermostat-control, thermostat-control-4, thermostat-control-6]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      blind-key-2-channel: CH-5
+      blind-key-2-mode-1: [P-2604_R-11723, P-2982_R-12491, P-4083_R-14795, P-5190_R-17099]
+      blind-key-2-object-1: [O-18_R-1081, O-23_R-1131, O-38_R-1275, O-53_R-1419]
+      dim-key-channel: CH-5
+      dim-key-object-1: [O-18_R-1091, O-23_R-1139, O-38_R-1283, O-53_R-1427]
+      preset-value-sender-2-channel: CH-5
+      preset-value-sender-2-object-1: [O-15_R-963, O-20_R-1107, O-35_R-1251, O-50_R-1395]
+      preset-value-sender-3-channel: CH-5
+      preset-value-sender-3-object-1: [O-15_R-965, O-20_R-1109, O-35_R-1253, O-50_R-1397]
+      preset-value-sender-channel: CH-5
+      preset-value-sender-object-1: [O-15_R-958, O-20_R-1102, O-35_R-1246, O-50_R-1390]
+      smart-central-panel-layout-27-dim-key-channel: CH-5
+      smart-central-panel-layout-27-dim-key-object-1: [O-15_R-1086, O-20_R-1136, O-35_R-1280, O-50_R-1424]
+      smart-central-panel-layout-27-dim-key-object-2: [O-17_R-1089, O-22_R-1137, O-37_R-1281, O-52_R-1425]
+      smart-central-panel-layout-27-dim-key-object-3: [O-16_R-1090, O-21_R-1138, O-36_R-1282, O-51_R-1426]
+      smart-central-panel-layout-27-dimmer-set-1: &id016 [P-2576_R-11520, P-2953_R-12288, P-4054_R-14592,
+            P-5161_R-16896]
+      smart-central-panel-layout-27-dimmer-set-2: &id017 [P-2580_R-11524, P-2957_R-12292, P-4058_R-14596,
+            P-5165_R-16900]
+      smart-central-panel-layout-27-dimmer-set-3: [P-2578_R-11522, P-2955_R-12290, P-4056_R-14594,
+            P-5163_R-16898]
+      smart-central-panel-layout-27-preset-set-1: *id016
+      smart-central-panel-layout-27-preset-set-2: *id017
+      smart-central-panel-layout-27-preset-set-3: &id018 [P-2586_R-11533, P-2963_R-12301, P-4064_R-14605,
+            P-5171_R-16909]
+      smart-central-panel-layout-27-preset-set-4: &id019 [P-2589_R-11538, P-2966_R-12306, P-4067_R-14610,
+            P-5174_R-16914]
+      smart-central-panel-layout-27-preset-value-sender-channel: CH-5
+      smart-central-panel-layout-27-preset-value-sender-object-1: [O-15_R-956, O-20_R-1100, O-35_R-1244,
+            O-50_R-1388]
+      smart-central-panel-layout-27-scene-sender-channel: CH-5
+      smart-central-panel-layout-27-scene-sender-object-1: [O-15_R-960, O-20_R-1104, O-35_R-1248,
+            O-50_R-1392]
+      smart-central-panel-layout-27-scene-set-1: *id016
+      smart-central-panel-layout-27-scene-set-2: *id017
+      smart-central-panel-layout-27-scene-set-3: *id018
+      smart-central-panel-layout-27-scene-set-4: *id019
+      smart-central-panel-layout-27-switch-key-channel: CH-5
+      smart-central-panel-layout-27-switch-key-object-1: [O-15_R-953, O-20_R-1097, O-35_R-1241, O-50_R-1385]
+      smart-central-panel-layout-27-switch-set-1: *id016
+      smart-central-panel-layout-27-switch-set-2: *id017
+      switch-key-2-channel: CH-5
+      switch-key-2-object-1: [O-17_R-967, O-22_R-1111, O-37_R-1255, O-52_R-1399]
+      thermostat-control-4-channel: CH-5
+      thermostat-control-4-object-1: [O-15_R-1072, O-20_R-1126, O-35_R-1270, O-50_R-1414]
+      thermostat-control-6-channel: CH-5
+      thermostat-control-6-object-1: [O-16_R-1004, O-21_R-1117, O-36_R-1261, O-51_R-1405]
+      thermostat-control-channel: CH-5
+      thermostat-control-object-1: [O-17_R-999, O-22_R-1116, O-37_R-1260, O-52_R-1404]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-day-night
+    blocks: [display-panel-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      display-panel-4-object-1: [O-121_R-11, O-121_R-12]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-function-lock
+    blocks: [function-lock]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      function-lock-object-1: O-128_R-7
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-text-alarm
+    blocks: [display-panel-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      display-panel-5-object-1: O-139_R-17
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-text
+    blocks: [display-panel-6]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      display-panel-6-object-1: [O-140_R-18, O-141_R-19]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-alarm
+    blocks: [display-panel-7]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      display-panel-7-object-1: [O-135_R-53, O-136_R-54, O-137_R-55, O-138_R-56]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-presence
+    blocks: [display-panel-8]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      display-panel-8-object-1: O-122_R-3
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-brightness
+    blocks: [display-panel-9]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      display-panel-9-object-1: [O-124_R-15, O-124_R-16]

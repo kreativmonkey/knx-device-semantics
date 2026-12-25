@@ -1,0 +1,56 @@
+profiles:
+  - id: switching-demand
+    implements: actuator.heating-switching
+    title: Use binary demand for zone {n}
+    scope: {module: mdt/heating-actuator, instance: 1}
+    set:
+      - {param: $preset-switching-demand-write-1, value: 1}
+    provides: [switching-demand]
+    verification: inferred
+  - id: continuous-demand
+    implements: actuator.heating-continuous
+    title: Use percentage demand for zone {n}
+    scope: {module: mdt/heating-actuator, instance: 1}
+    set:
+      - {param: $preset-continuous-demand-write-1, value: 2}
+    provides: [continuous-demand]
+    verification: inferred
+  - id: thermostat
+    implements: actuator.heating-thermostat
+    title: Use the thermostat on zone {n}
+    scope: {module: mdt/heating-actuator, instance: 1}
+    set:
+      - {param: $preset-thermostat-write-1, value: 3}
+      - {param: $preset-thermostat-write-2, value: 1}
+      - {param: $preset-thermostat-write-3, value: 0}
+    provides: [temperature, comfort-setpoint]
+    verification: inferred
+  - id: switching-demand-2
+    implements: actuator.heating-switching
+    title: Use binary demand for zone {n}
+    scope: {channel: $preset-switching-demand-2-channel}
+    set:
+      - {param: $preset-switching-demand-2-write-1, value: 1}
+      - {param: $preset-switching-demand-2-write-2, value: 1}
+    provides: [switching-demand-2]
+    verification: inferred
+  - id: continuous-demand-2
+    implements: actuator.heating-continuous
+    title: Use percentage demand for zone {n}
+    scope: {channel: $preset-continuous-demand-2-channel}
+    set:
+      - {param: $preset-continuous-demand-2-write-1, value: 1}
+      - {param: $preset-continuous-demand-2-write-2, value: 2}
+    provides: [continuous-demand-2]
+    verification: inferred
+  - id: thermostat-2
+    implements: actuator.heating-thermostat
+    title: Use the thermostat on zone {n}
+    scope: {channel: $preset-thermostat-2-channel}
+    set:
+      - {param: $preset-thermostat-2-write-1, value: 1}
+      - {param: $preset-thermostat-2-write-2, value: 3}
+      - {param: $preset-thermostat-2-write-3, value: 1}
+      - {param: $preset-thermostat-2-write-4, value: 1}
+    provides: [temperature-2, comfort-setpoint-2-2]
+    verification: inferred

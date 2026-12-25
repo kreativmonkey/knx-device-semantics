@@ -1,0 +1,197 @@
+manufacturer: M-0083
+application_number: "0078"
+name: Combined presence and indoor climate sensor
+variant: presence-combination
+versions:
+  - "10"
+derived_activation: true
+family: presence-detector
+coverage:
+  "10":
+    occupancy: covered
+    brightness: covered
+    constant-light: covered
+    hvac-presence: covered
+    test-lock: covered
+    light-switching: covered
+    day-night: covered
+    external-motion: covered
+    forced-operation: covered
+    room-temperature: covered
+    integrated-keys: not_present
+    occupancy-alarm: covered
+    scenes: covered
+includes:
+  - module: mdt/presence-detector
+    alias: mdt/carbon-dioxide
+    blocks: [carbon-dioxide]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-1_R-6
+  - module: mdt/presence-detector
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-15_R-18
+  - module: mdt/presence-detector
+    alias: mdt/relative-humidity
+    blocks: [relative-humidity]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-22_R-23
+  - module: mdt/presence-detector
+    alias: mdt/occupancy
+    blocks: [occupancy]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-177_R-239
+      mode-1: P-3_R-4
+      mode-2: UP-774_R-2307
+      mode-3: UP-775_R-2308
+      mode-4: P-565_R-2291
+      mode-5: UP-786_R-2333
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-6
+    blocks: [occupancy-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-177_R-239
+      mode-1: P-3_R-4
+      mode-2: UP-774_R-2359
+      mode-3: UP-775_R-2309
+      mode-4: P-565_R-2291
+      mode-5: UP-786_R-2333
+      mode-6: UP-776_R-2310
+      mode-7: UP-777_R-2311
+  - module: mdt/presence-detector
+    alias: mdt/illuminance-2
+    blocks: [illuminance-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-217_R-169
+  - module: mdt/presence-detector
+    alias: mdt/switch-6
+    blocks: [switch-6]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: &id001 [O-117_R-182, O-132_R-201, O-147_R-220]
+      mode-1: P-3_R-4
+  - module: mdt/presence-detector
+    alias: mdt/switch-8
+    blocks: [switch-8]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: *id001
+      mode-1: P-3_R-4
+      mode-2: [P-413_R-1677, P-482_R-1949, P-551_R-2205]
+  - module: mdt/presence-detector
+    alias: mdt/switch-2
+    blocks: [switch-2]
+    instances: "1..9"
+    addressing: name_template
+    instance_bindings:
+      object: [O-117_R-183, O-118_R-184, O-119_R-188, O-132_R-203, O-133_R-202, O-134_R-207, O-147_R-222,
+            O-148_R-221, O-149_R-226]
+  - module: mdt/presence-detector
+    alias: mdt/light-level-2
+    blocks: [light-level-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object: [O-117_R-185, O-132_R-204, O-147_R-223, O-252_R-254, O-253_R-256, O-254_R-257]
+  - module: mdt/presence-detector
+    alias: mdt/switch-status-2
+    blocks: [switch-status-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-123_R-175, O-138_R-194, O-153_R-213]
+  - module: mdt/presence-detector
+    alias: mdt/setpoint
+    blocks: [setpoint]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-78_R-87
+  - module: mdt/presence-detector
+    alias: mdt/valve-position
+    blocks: [valve-position]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      object: [O-88_R-142, O-88_R-153, O-88_R-157, O-89_R-147, O-89_R-161]
+  - module: mdt/presence-detector
+    alias: mdt/valve-switch
+    blocks: [valve-switch]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      object: [O-88_R-143, O-88_R-145, O-88_R-154, O-88_R-156, O-88_R-158, O-88_R-160, O-89_R-148,
+            O-89_R-150, O-89_R-162, O-89_R-164]
+  - module: mdt/presence-detector
+    alias: mdt/operating-mode
+    blocks: [operating-mode]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-93_R-89
+  - module: mdt/presence-detector
+    alias: mdt/window-contact
+    blocks: [window-contact]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-105_R-140
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-257_R-2, O-257_R-3, O-258_R-297, O-258_R-405]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..19"
+    addressing: name_template
+    instance_bindings:
+      object: [O-51_R-78, O-106_R-112, O-107_R-130, O-124_R-176, O-125_R-180, O-126_R-181, O-139_R-195,
+            O-140_R-199, O-141_R-200, O-154_R-214, O-155_R-218, O-156_R-219, O-184_R-233, O-185_R-237,
+            O-186_R-238, O-200_R-245, O-250_R-258, O-66_R-357, O-75_R-403]
+  - module: mdt/presence-detector
+    alias: mdt/external-motion
+    blocks: [external-motion]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-122_R-174, O-137_R-193, O-152_R-212, O-182_R-231]
+  - module: mdt/presence-detector
+    alias: mdt/forced-switch
+    blocks: [forced-switch]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-125_R-179, O-140_R-198, O-155_R-217, O-185_R-236]
+  - module: mdt/presence-detector
+    alias: mdt/scene-trigger
+    blocks: [scene-trigger]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-117_R-187, O-132_R-206, O-147_R-225]
+  - module: mdt/presence-detector
+    alias: mdt/detection-alarm
+    blocks: [detection-alarm]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-192_R-247, O-193_R-248, O-192_R-249]

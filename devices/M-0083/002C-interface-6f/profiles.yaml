@@ -1,0 +1,229 @@
+profiles:
+  - id: binary-input-contact-1-switch-5
+    implements: input.light-switch
+    title: Switch a light from the input 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 0}
+      - {param: UP-5501_R-5501, value: 0}
+    provides: [mdt/switch-key#5/switch-key]
+    verification: inferred
+  - id: binary-input-contact-1-contact-state
+    implements: input.push-button-raw
+    title: Forward contact state 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 0}
+      - {param: UP-5501_R-5501, value: 5}
+    provides: [mdt/raw-button-input#1/raw-button-input]
+    verification: inferred
+  - id: binary-input-contact-1-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 2}
+    provides: [mdt/blind-key#1/blind-key]
+    verification: inferred
+  - id: binary-input-contact-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5500_R-5500, value: 1}
+    provides: [mdt/dim-key-2#1/dim-key-2]
+    verification: inferred
+  - id: binary-input-contact-2-switch-5
+    implements: input.light-switch
+    title: Switch a light from the input 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 0}
+      - {param: UP-5560_R-5560, value: 0}
+    provides: [mdt/switch-key#16/switch-key]
+    verification: inferred
+  - id: binary-input-contact-2-contact-state
+    implements: input.push-button-raw
+    title: Forward contact state 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 0}
+      - {param: UP-5560_R-5560, value: 5}
+    provides: [mdt/raw-button-input#4/raw-button-input]
+    verification: inferred
+  - id: binary-input-contact-2-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 2}
+    provides: [mdt/blind-key#2/blind-key]
+    verification: inferred
+  - id: binary-input-contact-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1007_R-1007, value: 2}
+      - {param: UP-5559_R-5559, value: 1}
+    provides: [mdt/dim-key-2#2/dim-key-2]
+    verification: inferred
+  - id: binary-input-contact-2-1-switch-4
+    implements: input.light-switch
+    title: Switch a light from the input 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-60_R-60, value: 0}
+      - {param: UP-67_R-67, value: 0}
+    provides: [mdt/switch-key#26/switch-key]
+    verification: inferred
+  - id: binary-input-contact-2-1-contact-state
+    implements: input.push-button-raw
+    title: Forward contact state 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-60_R-60, value: 0}
+      - {param: UP-67_R-67, value: 5}
+    provides: [mdt/raw-button-input#7/raw-button-input]
+    verification: inferred
+  - id: binary-input-contact-2-1-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-60_R-60, value: 2}
+    provides: [mdt/blind-key#3/blind-key]
+    verification: inferred
+  - id: binary-input-contact-2-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-60_R-60, value: 1}
+    provides: [mdt/dim-key-2#3/dim-key-2]
+    verification: inferred
+  - id: binary-input-contact-2-2-switch-4
+    implements: input.light-switch
+    title: Switch a light from the input 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-241_R-241, value: 0}
+      - {param: UP-242_R-242, value: 0}
+    provides: [mdt/switch-key#37/switch-key]
+    verification: inferred
+  - id: binary-input-contact-2-2-contact-state
+    implements: input.push-button-raw
+    title: Forward contact state 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-241_R-241, value: 0}
+      - {param: UP-242_R-242, value: 5}
+    provides: [mdt/raw-button-input#10/raw-button-input]
+    verification: inferred
+  - id: binary-input-contact-2-2-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-241_R-241, value: 2}
+    provides: [mdt/blind-key#4/blind-key]
+    verification: inferred
+  - id: binary-input-contact-2-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 2
+    scope: {channel: CH-0}
+    set:
+      - {param: P-1021_R-1021, value: 2}
+      - {param: UP-241_R-241, value: 1}
+    provides: [mdt/dim-key-2#4/dim-key-2]
+    verification: inferred
+  - id: binary-input-contact-2-3-switch-4
+    implements: input.light-switch
+    title: Switch a light from the input 3
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-381_R-381, value: 0}
+      - {param: UP-388_R-388, value: 0}
+    provides: [mdt/switch-key#48/switch-key]
+    verification: inferred
+  - id: binary-input-contact-2-3-contact-state
+    implements: input.push-button-raw
+    title: Forward contact state 3
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-381_R-381, value: 0}
+      - {param: UP-388_R-388, value: 5}
+    provides: [mdt/raw-button-input#13/raw-button-input]
+    verification: inferred
+  - id: binary-input-contact-2-3-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 3
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-381_R-381, value: 2}
+    provides: [mdt/blind-key#5/blind-key]
+    verification: inferred
+  - id: binary-input-contact-2-3-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 3
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-381_R-381, value: 1}
+    provides: [mdt/dim-key-2#5/dim-key-2]
+    verification: inferred
+  - id: binary-input-contact-2-4-switch-4
+    implements: input.light-switch
+    title: Switch a light from the input 4
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-508_R-508, value: 0}
+      - {param: UP-509_R-509, value: 0}
+    provides: [mdt/switch-key#59/switch-key]
+    verification: inferred
+  - id: binary-input-contact-2-4-contact-state
+    implements: input.push-button-raw
+    title: Forward contact state 4
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-508_R-508, value: 0}
+      - {param: UP-509_R-509, value: 5}
+    provides: [mdt/raw-button-input#16/raw-button-input]
+    verification: inferred
+  - id: binary-input-contact-2-4-blind
+    implements: input.blind
+    title: Move and stop a blind from the input 4
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-508_R-508, value: 2}
+    provides: [mdt/blind-key#6/blind-key]
+    verification: inferred
+  - id: binary-input-contact-2-4-dim
+    implements: input.light-dim
+    title: Switch and dim a light from the input 4
+    scope: {channel: CH-0}
+    set:
+      - {param: P-19_R-19, value: 2}
+      - {param: UP-508_R-508, value: 1}
+    provides: [mdt/dim-key-2#6/dim-key-2]
+    verification: inferred

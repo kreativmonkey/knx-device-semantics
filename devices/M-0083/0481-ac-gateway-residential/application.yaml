@@ -1,0 +1,85 @@
+manufacturer: M-0083
+application_number: "0481"
+name: Residential air conditioner gateway
+variant: ac-gateway-residential
+versions:
+  - "04"
+derived_activation: true
+family: room-climate
+coverage:
+  "04":
+    room-temperature: not_present
+    external-temperature: covered
+    humidity: not_present
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: not_present
+    heating: not_present
+    cooling: not_present
+    changeover: covered
+    window: covered
+    fan: covered
+    equipment: covered
+    lock: not_present
+    protection: not_present
+    faults: covered
+    day-night: not_present
+includes:
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-5
+    blocks: [heating-cooling-selection-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-3_R-4
+  - module: mdt/room-climate
+    alias: mdt/power-command
+    blocks: [power-command]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-0_R-1
+      object-2: O-0_R-1
+      object-3: O-10_R-11
+  - module: mdt/room-climate
+    alias: mdt/hvac-control-mode-status
+    blocks: [hvac-control-mode-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-2_R-3, O-2_R-50]
+  - module: mdt/room-climate
+    alias: mdt/active-fan-stage
+    blocks: [active-fan-stage]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-14_R-15
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-5
+    blocks: [room-temperature-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-13_R-14
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault
+    blocks: [equipment-fault]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-27_R-28
+  - module: mdt/room-climate
+    alias: mdt/window-closed-input
+    blocks: [window-closed-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-29_R-30

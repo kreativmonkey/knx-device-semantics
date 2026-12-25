@@ -1,0 +1,327 @@
+manufacturer: M-0083
+application_number: '0113'
+name: Three-channel 63 A energy meter
+variant: energy-meter-63a
+versions:
+  - '10'
+  - '11'
+family: power-and-energy
+derived_activation: true
+coverage:
+  "10":
+    electrical-values: covered
+    active-power: covered
+    energy: covered
+    tariff: covered
+    costs: {open: The tariff rate and cost refs have no DPT. Verify the configured scale and cent or euro
+        encoding.}
+    power-quality: covered
+    supply-fault: covered
+    redundant-supply: not_present
+    bus-load: not_present
+    bus-reset: not_present
+    supervision: not_present
+  "11":
+    electrical-values: covered
+    active-power: covered
+    energy: covered
+    tariff: covered
+    costs: {open: The tariff rate and cost refs have no DPT. Verify the configured scale and cent or euro
+        encoding.}
+    power-quality: covered
+    supply-fault: covered
+    redundant-supply: not_present
+    bus-load: not_present
+    bus-reset: not_present
+    supervision: not_present
+includes:
+  - module: mdt/power-and-energy
+    alias: mdt/energy-meter-consumption-total
+    blocks: [electrical-meter-14, electrical-meter-15, electrical-meter-16, electrical-meter-17,
+          electrical-meter-18, electrical-meter-19, electrical-meter-20, electrical-meter-21,
+          electrical-meter-22, electrical-meter-23, electrical-meter-24, electrical-meter-25,
+          electrical-meter-26, electrical-meter-27, electrical-meter-28, electrical-meter-29,
+          electrical-meter-30, electrical-meter-31, electrical-meter-32,
+          energy-meter-consumption-total-electrical-meter]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      electrical-meter-14-channel: CH-1
+      electrical-meter-14-mode-1: P-165_R-123
+      electrical-meter-14-object-1: O-5_R-7
+      electrical-meter-15-channel: CH-1
+      electrical-meter-15-object-1: O-5_R-8
+      electrical-meter-15-object-2: O-18_R-18
+      electrical-meter-16-channel: CH-1
+      electrical-meter-16-mode-1: P-165_R-123
+      electrical-meter-16-object-1: O-5_R-8
+      electrical-meter-17-channel: CH-1
+      electrical-meter-17-object-1: O-9_R-17
+      electrical-meter-18-channel: CH-1
+      electrical-meter-18-object-1: O-10_R-14
+      electrical-meter-19-channel: CH-1
+      electrical-meter-19-object-1: O-11_R-15
+      electrical-meter-20-channel: CH-1
+      electrical-meter-20-object-1: O-12_R-16
+      electrical-meter-21-channel: CH-1
+      electrical-meter-21-object-1: O-13_R-31
+      electrical-meter-22-channel: CH-1
+      electrical-meter-22-object-1: O-13_R-34
+      electrical-meter-23-channel: CH-1
+      electrical-meter-23-object-1: O-15_R-32
+      electrical-meter-24-channel: CH-1
+      electrical-meter-24-object-1: O-15_R-35
+      electrical-meter-25-channel: CH-1
+      electrical-meter-25-object-1: O-16_R-33
+      electrical-meter-26-channel: CH-1
+      electrical-meter-26-object-1: O-16_R-36
+      electrical-meter-27-channel: CH-1
+      electrical-meter-27-object-1: O-17_R-26
+      electrical-meter-28-channel: CH-1
+      electrical-meter-28-object-1: O-20_R-19
+      electrical-meter-29-channel: CH-1
+      electrical-meter-29-object-1: O-21_R-20
+      electrical-meter-30-channel: CH-1
+      electrical-meter-30-object-1: O-22_R-21
+      electrical-meter-31-channel: CH-1
+      electrical-meter-31-object-1: O-23_R-37
+      electrical-meter-32-channel: CH-1
+      electrical-meter-32-object-1: O-24_R-38
+      energy-meter-consumption-total-electrical-meter-channel: CH-1
+      energy-meter-consumption-total-electrical-meter-object-1: O-5_R-7
+      energy-meter-consumption-total-electrical-meter-object-2: O-18_R-18
+      energy-meter-consumption-total-electricity-channel: CH-1
+      energy-meter-consumption-total-electricity-set-1: P-124_R-80
+      energy-meter-consumption-total-electricity-set-2: P-125_R-81
+      energy-meter-consumption-total-electricity-set-3: P-165_R-123
+  - module: mdt/power-and-energy
+    alias: mdt/energy-meter-generation-total
+    blocks: [electrical-meter-14, electrical-meter-16, electrical-meter-17, electrical-meter-18,
+          electrical-meter-19, electrical-meter-20, electrical-meter-27, electrical-meter-30,
+          electrical-meter-31, electrical-meter-32, electrical-meter-33, electrical-meter-34,
+          electrical-meter-35, electrical-meter-36, electrical-meter-37, electrical-meter-38,
+          electrical-meter-39, electrical-meter-40, electrical-meter-41,
+          energy-meter-generation-total-electrical-meter]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      electrical-meter-14-channel: CH-2
+      electrical-meter-14-mode-1: P-243_R-288
+      electrical-meter-14-object-1: O-29_R-60
+      electrical-meter-16-channel: CH-2
+      electrical-meter-16-mode-1: P-243_R-288
+      electrical-meter-16-object-1: O-29_R-61
+      electrical-meter-17-channel: CH-2
+      electrical-meter-17-object-1: O-30_R-65
+      electrical-meter-18-channel: CH-2
+      electrical-meter-18-object-1: O-31_R-62
+      electrical-meter-19-channel: CH-2
+      electrical-meter-19-object-1: O-32_R-63
+      electrical-meter-20-channel: CH-2
+      electrical-meter-20-object-1: O-33_R-64
+      electrical-meter-27-channel: CH-2
+      electrical-meter-27-object-1: O-38_R-74
+      electrical-meter-30-channel: CH-2
+      electrical-meter-30-object-1: O-43_R-69
+      electrical-meter-31-channel: CH-2
+      electrical-meter-31-object-1: O-44_R-85
+      electrical-meter-32-channel: CH-2
+      electrical-meter-32-object-1: O-45_R-86
+      electrical-meter-33-channel: CH-2
+      electrical-meter-33-object-1: O-29_R-61
+      electrical-meter-33-object-2: O-39_R-66
+      electrical-meter-34-channel: CH-2
+      electrical-meter-34-object-1: O-34_R-79
+      electrical-meter-35-channel: CH-2
+      electrical-meter-35-object-1: O-34_R-82
+      electrical-meter-36-channel: CH-2
+      electrical-meter-36-object-1: O-36_R-80
+      electrical-meter-37-channel: CH-2
+      electrical-meter-37-object-1: O-36_R-83
+      electrical-meter-38-channel: CH-2
+      electrical-meter-38-object-1: O-37_R-81
+      electrical-meter-39-channel: CH-2
+      electrical-meter-39-object-1: O-37_R-84
+      electrical-meter-40-channel: CH-2
+      electrical-meter-40-object-1: O-41_R-67
+      electrical-meter-41-channel: CH-2
+      electrical-meter-41-object-1: O-42_R-68
+      energy-meter-generation-total-electrical-meter-channel: CH-2
+      energy-meter-generation-total-electrical-meter-object-1: O-29_R-60
+      energy-meter-generation-total-electrical-meter-object-2: O-39_R-66
+      energy-meter-generation-total-electricity-channel: CH-2
+      energy-meter-generation-total-electricity-set-1: P-148_R-256
+      energy-meter-generation-total-electricity-set-2: P-147_R-257
+      energy-meter-generation-total-electricity-set-3: P-243_R-288
+  - module: mdt/power-and-energy
+    alias: mdt/energy-meter-consumption-phase
+    blocks: [electrical-meter-14, electrical-meter-15, electrical-meter-16, electrical-meter-17,
+          electrical-meter-21, electrical-meter-22, electrical-meter-23, electrical-meter-24,
+          electrical-meter-25, electrical-meter-26, electrical-meter-27, electrical-meter-28,
+          electrical-meter-29, electrical-meter-30, electrical-meter-31, electrical-meter-32,
+          electrical-meter-42, electrical-meter-43, electrical-meter-44, electrical-meter-45,
+          electrical-meter-46, electrical-meter-47, electrical-meter-48, electrical-meter-49,
+          electrical-meter-50, electrical-meter-51, electrical-meter-52, electrical-meter-53,
+          electrical-meter-54, electrical-meter-55, electrical-meter-56,
+          energy-meter-consumption-phase-electrical-meter]
+    instances: "1..3"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      electrical-meter-14-channel: CH-3
+      electrical-meter-14-mode-1: MD-1_M-{n}_MI-1_P-65_R-65
+      electrical-meter-14-object-1: O-2-0_R-1
+      electrical-meter-15-channel: CH-3
+      electrical-meter-15-object-1: O-2-0_R-2
+      electrical-meter-15-object-2: O-2-17_R-29
+      electrical-meter-16-channel: CH-3
+      electrical-meter-16-mode-1: MD-1_M-{n}_MI-1_P-65_R-65
+      electrical-meter-16-object-1: O-2-0_R-2
+      electrical-meter-17-channel: CH-3
+      electrical-meter-17-object-1: O-2-6_R-4
+      electrical-meter-21-channel: CH-3
+      electrical-meter-21-object-1: O-2-12_R-23
+      electrical-meter-22-channel: CH-3
+      electrical-meter-22-object-1: O-2-12_R-26
+      electrical-meter-23-channel: CH-3
+      electrical-meter-23-object-1: O-2-14_R-24
+      electrical-meter-24-channel: CH-3
+      electrical-meter-24-object-1: O-2-14_R-27
+      electrical-meter-25-channel: CH-3
+      electrical-meter-25-object-1: O-2-15_R-25
+      electrical-meter-26-channel: CH-3
+      electrical-meter-26-object-1: O-2-15_R-28
+      electrical-meter-27-channel: CH-3
+      electrical-meter-27-object-1: O-2-16_R-18
+      electrical-meter-28-channel: CH-3
+      electrical-meter-28-object-1: O-2-19_R-30
+      electrical-meter-29-channel: CH-3
+      electrical-meter-29-object-1: O-2-20_R-31
+      electrical-meter-30-channel: CH-3
+      electrical-meter-30-object-1: O-2-21_R-32
+      electrical-meter-31-channel: CH-3
+      electrical-meter-31-object-1: O-2-22_R-37
+      electrical-meter-32-channel: CH-3
+      electrical-meter-32-object-1: O-2-23_R-38
+      electrical-meter-42-channel: CH-3
+      electrical-meter-42-mode-1: MD-1_M-{n}_MI-1_P-1_R-1
+      electrical-meter-42-object-1: O-2-17_R-29
+      electrical-meter-43-channel: CH-3
+      electrical-meter-43-object-1: O-2-1_R-10
+      electrical-meter-44-channel: CH-3
+      electrical-meter-44-object-1: O-2-1_R-11
+      electrical-meter-45-channel: CH-3
+      electrical-meter-45-object-1: O-2-1_R-12
+      electrical-meter-46-channel: CH-3
+      electrical-meter-46-object-1: O-2-2_R-15
+      electrical-meter-47-channel: CH-3
+      electrical-meter-47-object-1: O-2-3_R-5
+      electrical-meter-48-channel: CH-3
+      electrical-meter-48-object-1: O-2-3_R-6
+      electrical-meter-49-channel: CH-3
+      electrical-meter-49-object-1: O-2-4_R-7
+      electrical-meter-50-channel: CH-3
+      electrical-meter-50-object-1: O-2-4_R-8
+      electrical-meter-51-channel: CH-3
+      electrical-meter-51-object-1: O-2-5_R-9
+      electrical-meter-52-channel: CH-3
+      electrical-meter-52-object-1: O-2-7_R-3
+      electrical-meter-53-channel: CH-3
+      electrical-meter-53-object-1: O-2-8_R-14
+      electrical-meter-54-channel: CH-3
+      electrical-meter-54-object-1: O-2-9_R-13
+      electrical-meter-55-channel: CH-3
+      electrical-meter-55-object-1: O-2-10_R-17
+      electrical-meter-56-channel: CH-3
+      electrical-meter-56-object-1: O-2-11_R-16
+      energy-meter-consumption-phase-electrical-meter-channel: CH-3
+      energy-meter-consumption-phase-electrical-meter-object-1: O-2-0_R-1
+      energy-meter-consumption-phase-electrical-meter-object-2: O-2-17_R-29
+      energy-meter-consumption-phase-electricity-channel: CH-3
+      energy-meter-consumption-phase-electricity-set-1: MD-1_M-{n}_MI-1_P-1_R-1
+      energy-meter-consumption-phase-electricity-set-2: MD-1_M-{n}_MI-1_P-2_R-2
+      energy-meter-consumption-phase-electricity-set-3: MD-1_M-{n}_MI-1_P-65_R-65
+  - module: mdt/power-and-energy
+    alias: mdt/energy-meter-generation-phase
+    blocks: [electrical-meter-14, electrical-meter-16, electrical-meter-17, electrical-meter-27,
+          electrical-meter-30, electrical-meter-31, electrical-meter-32, electrical-meter-33,
+          electrical-meter-34, electrical-meter-35, electrical-meter-36, electrical-meter-37,
+          electrical-meter-38, electrical-meter-39, electrical-meter-40, electrical-meter-41,
+          electrical-meter-43, electrical-meter-44, electrical-meter-45, electrical-meter-52,
+          electrical-meter-53, electrical-meter-54, electrical-meter-57,
+          energy-meter-generation-phase-electrical-meter]
+    instances: "1..3"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      electrical-meter-14-channel: CH-4
+      electrical-meter-14-object-1: O-2-0_R-1
+      electrical-meter-16-channel: CH-4
+      electrical-meter-16-object-1: O-2-0_R-2
+      electrical-meter-17-channel: CH-4
+      electrical-meter-17-object-1: O-2-6_R-4
+      electrical-meter-27-channel: CH-4
+      electrical-meter-27-object-1: O-2-16_R-10
+      electrical-meter-30-channel: CH-4
+      electrical-meter-30-object-1: O-2-21_R-24
+      electrical-meter-31-channel: CH-4
+      electrical-meter-31-object-1: O-2-22_R-29
+      electrical-meter-32-channel: CH-4
+      electrical-meter-32-object-1: O-2-23_R-30
+      electrical-meter-33-channel: CH-4
+      electrical-meter-33-object-1: O-2-0_R-2
+      electrical-meter-33-object-2: O-2-17_R-21
+      electrical-meter-34-channel: CH-4
+      electrical-meter-34-object-1: O-2-12_R-15
+      electrical-meter-35-channel: CH-4
+      electrical-meter-35-object-1: O-2-12_R-18
+      electrical-meter-36-channel: CH-4
+      electrical-meter-36-object-1: O-2-14_R-16
+      electrical-meter-37-channel: CH-4
+      electrical-meter-37-object-1: O-2-14_R-19
+      electrical-meter-38-channel: CH-4
+      electrical-meter-38-object-1: O-2-15_R-17
+      electrical-meter-39-channel: CH-4
+      electrical-meter-39-object-1: O-2-15_R-20
+      electrical-meter-40-channel: CH-4
+      electrical-meter-40-object-1: O-2-19_R-22
+      electrical-meter-41-channel: CH-4
+      electrical-meter-41-object-1: O-2-20_R-23
+      electrical-meter-43-channel: CH-4
+      electrical-meter-43-object-1: O-2-1_R-5
+      electrical-meter-44-channel: CH-4
+      electrical-meter-44-object-1: O-2-1_R-6
+      electrical-meter-45-channel: CH-4
+      electrical-meter-45-object-1: O-2-1_R-7
+      electrical-meter-52-channel: CH-4
+      electrical-meter-52-object-1: O-2-7_R-3
+      electrical-meter-53-channel: CH-4
+      electrical-meter-53-object-1: O-2-8_R-9
+      electrical-meter-54-channel: CH-4
+      electrical-meter-54-object-1: O-2-9_R-8
+      electrical-meter-57-channel: CH-4
+      electrical-meter-57-object-1: O-2-17_R-21
+      energy-meter-generation-phase-electrical-meter-channel: CH-4
+      energy-meter-generation-phase-electrical-meter-object-1: O-2-0_R-1
+      energy-meter-generation-phase-electrical-meter-object-2: O-2-17_R-21
+      energy-meter-generation-phase-electricity-channel: CH-4
+      slot: [MD-2_M-4_MI-1, MD-2_M-5_MI-1, MD-2_M-6_MI-1]
+    local_parameter_bindings:
+      electrical-meter-14-mode-1: P-37_R-37
+      electrical-meter-16-mode-1: P-37_R-37
+      electrical-meter-57-mode-1: P-1_R-1
+      energy-meter-generation-phase-electricity-set-1: P-1_R-1
+      energy-meter-generation-phase-electricity-set-2: P-2_R-2
+      energy-meter-generation-phase-electricity-set-3: P-37_R-37
+  - module: mdt/power-and-energy
+    alias: mdt/energy-meter-common
+    blocks: [bus-diagnostics-13, clock-input-4, device-diagnostics-12, electrical-meter-58,
+          electrical-meter-59]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      bus-diagnostics-13-object-1: O-3_R-2
+      clock-input-4-object-1: O-2_R-1
+      device-diagnostics-12-object-1: O-0_R-3
+      electrical-meter-58-object-1: O-1_R-43
+      electrical-meter-59-object-1: O-1_R-44

@@ -1,0 +1,210 @@
+manufacturer: M-0083
+application_number: "00A2"
+name: Blind control push button
+variant: button-blind-smart
+versions: ["10"]
+includes:
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-45_R-109, O-50_R-118, O-55_R-135, O-60_R-152, O-65_R-160, O-70_R-189, O-75_R-197,
+            O-80_R-205]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-45_R-110, O-50_R-119, O-55_R-136, O-60_R-153, O-65_R-161, O-70_R-190, O-75_R-198,
+            O-80_R-206]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-2
+      object-1: [O-45_R-112, O-45_R-113, O-50_R-120, O-50_R-121, O-55_R-137, O-55_R-138, O-60_R-154,
+            O-60_R-155, O-65_R-162, O-65_R-184, O-70_R-191, O-70_R-192, O-75_R-199, O-75_R-200, O-80_R-207,
+            O-80_R-208]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-4
+    blocks: [blind-key-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-11_R-142
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-5
+    blocks: [blind-key-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-13_R-145
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-6
+    blocks: [blind-key-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-25_R-165
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-36, O-20_R-34]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-5
+    blocks: [switch-key-5]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-37, O-15_R-40, O-17_R-48, O-20_R-35, O-20_R-67, O-22_R-75]
+      object-2: [O-16_R-38, O-16_R-41, O-18_R-49, O-21_R-65, O-21_R-68, O-23_R-76]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode
+    blocks: [switch-key-mode]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: &id001 [P-217_R-1218, P-226_R-1233, P-233_R-1394, P-235_R-1409]
+      object-1: &id002 [O-15_R-39, O-17_R-47, O-20_R-66, O-22_R-74]
+  - module: mdt/wired-push-button
+    alias: mdt/switch-key-mode-2
+    blocks: [switch-key-mode-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      mode-1: *id001
+      object-1: *id002
+  - module: mdt/wired-push-button
+    alias: mdt/dim-key-3
+    blocks: [dim-key-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-55, O-20_R-82]
+      object-2: [O-17_R-57, O-22_R-84]
+      object-3: [O-16_R-56, O-21_R-83]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-2
+    blocks: [blind-key-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-58, O-20_R-85, O-5_R-20, O-5_R-29, O-5_R-30, O-5_R-32]
+      object-2: [O-16_R-59, O-21_R-86, O-6_R-21, O-6_R-28, O-6_R-31, O-6_R-33]
+  - module: mdt/wired-push-button
+    alias: mdt/raw-button-input-mode-3
+    blocks: [raw-button-input-mode-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      mode-1: [UP-250_R-1259, UP-272_R-1435]
+      mode-2: [UP-237_R-1260, UP-287_R-1436]
+      object-1: [O-15_R-61, O-20_R-88]
+  - module: mdt/wired-push-button
+    alias: mdt/scene-sender-2
+    blocks: [scene-sender-2]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-64, O-15_R-46, O-17_R-54, O-20_R-91, O-20_R-73, O-22_R-81]
+  - module: mdt/wired-push-button
+    alias: mdt/preset-value-sender-2
+    blocks: [preset-value-sender-2]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-15_R-62, O-15_R-63, O-15_R-42, O-17_R-50, O-15_R-43, O-17_R-51, O-20_R-89, O-20_R-90,
+            O-20_R-69, O-22_R-77, O-20_R-70, O-22_R-78]
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-7
+    blocks: [blind-key-7]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-3_R-132
+      object-2: O-4_R-133
+      object-3: O-1_R-18
+      object-4: O-2_R-19
+  - module: mdt/wired-push-button
+    alias: mdt/blind-key-8
+    blocks: [blind-key-8]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-3_R-132
+      object-2: [O-1_R-22, O-1_R-25, O-1_R-26]
+      object-3: [O-2_R-23, O-2_R-24, O-2_R-27]
+  - module: mdt/wired-push-button
+    alias: mdt/day-night-state
+    blocks: [day-night-state]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-36_R-2, O-36_R-3]
+  - module: mdt/wired-push-button
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-1
+      object-1: O-28_R-6
+  - module: mdt/wired-push-button
+    alias: mdt/display-presence
+    blocks: [display-presence]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-35_R-4
+  - module: mdt/wired-push-button
+    alias: mdt/display-brightness-2
+    blocks: [display-brightness-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-37_R-5
+  - module: mdt/wired-push-button
+    alias: mdt/display-ambient-light-2
+    blocks: [display-ambient-light-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-37_R-17
+  - module: mdt/wired-push-button
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-19_R-148, O-24_R-105]
+family: wired-push-button
+derived_activation: true
+coverage:
+  "10":
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    status-led: not_present
+    display-text: not_present
+    display-alarm: not_present
+    room-temperature: not_present
+    thermostat: not_present
+    display-presence: covered
+    day-night: covered
+    brightness: covered
+    lock: covered
+    raw-key: covered
+    forced-operation: not_present

@@ -1,0 +1,269 @@
+manufacturer: M-0083
+application_number: "0146"
+name: Room air quality sensor with temperature control
+variant: co2-voc-sensor
+versions:
+  - "10"
+  - "12"
+derived_activation: true
+family: room-climate
+coverage:
+  "10":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: covered
+    air-quality: covered
+    setpoint: covered
+    thermostat-mode: covered
+    heating: covered
+    cooling: covered
+    changeover: covered
+    window: covered
+    fan: not_present
+    equipment: not_present
+    lock: covered
+    protection: covered
+    faults: covered
+    day-night: covered
+  "12":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: covered
+    air-quality: covered
+    setpoint: covered
+    thermostat-mode: covered
+    heating: covered
+    cooling: covered
+    changeover: covered
+    window: covered
+    fan: not_present
+    equipment: not_present
+    lock: covered
+    protection: covered
+    faults: covered
+    day-night: covered
+includes:
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-6
+    blocks: [heating-cooling-selection-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-93_R-161
+      mode-1: P-123_R-276
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-7
+    blocks: [heating-cooling-selection-7]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-93_R-161
+      mode-1: P-123_R-276
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-8
+    blocks: [heating-cooling-selection-8]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-94_R-160
+  - module: mdt/room-climate
+    alias: mdt/carbon-dioxide-2
+    blocks: [carbon-dioxide-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-1_R-6, O-2_R-7]
+  - module: mdt/room-climate
+    alias: mdt/volatile-organic-compounds
+    blocks: [volatile-organic-compounds]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-8_R-11, O-9_R-13]
+  - module: mdt/room-climate
+    alias: mdt/indoor-air-quality-index
+    blocks: [indoor-air-quality-index]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-8_R-12, O-9_R-14]
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-3
+    blocks: [room-temperature-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-15_R-18
+  - module: mdt/room-climate
+    alias: mdt/relative-humidity-2
+    blocks: [relative-humidity-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-22_R-23, O-23_R-24]
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-4
+    blocks: [room-temperature-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-16_R-19
+  - module: mdt/room-climate
+    alias: mdt/valve-position-3
+    blocks: [valve-position-3]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-72_R-156, O-72_R-170, O-71_R-162]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch-3
+    blocks: [valve-switch-3]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object: [O-72_R-171, O-72_R-173, O-72_R-157, O-72_R-159, O-71_R-163, O-71_R-165]
+  - module: mdt/room-climate
+    alias: mdt/valve-position-4
+    blocks: [valve-position-4]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-71_R-151, O-71_R-166]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch-4
+    blocks: [valve-switch-4]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-71_R-167, O-71_R-169, O-71_R-152, O-71_R-154]
+  - module: mdt/room-climate
+    alias: mdt/setpoint-3
+    blocks: [setpoint-3]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-61_R-97, O-67_R-117, O-67_R-135]
+  - module: mdt/room-climate
+    alias: mdt/operating-mode-4
+    blocks: [operating-mode-4]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-76_R-99, O-81_R-120, O-81_R-138]
+  - module: mdt/room-climate
+    alias: mdt/window-contact-2
+    blocks: [window-contact-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-88_R-105
+  - module: mdt/room-climate
+    alias: mdt/comfort-setpoint-5
+    blocks: [comfort-setpoint-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-62_R-108
+      mode-1: UP-177_R-272
+      mode-2: P-123_R-276
+  - module: mdt/room-climate
+    alias: mdt/comfort-setpoint-6
+    blocks: [comfort-setpoint-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-62_R-108
+      mode-1: UP-177_R-272
+      mode-2: P-153_R-326
+  - module: mdt/room-climate
+    alias: mdt/comfort-setpoint-7
+    blocks: [comfort-setpoint-7]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-62_R-113, O-62_R-131]
+  - module: mdt/room-climate
+    alias: mdt/standby-setpoint-3
+    blocks: [standby-setpoint-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-63_R-109
+      mode-1: UP-177_R-272
+      mode-2: P-123_R-276
+  - module: mdt/room-climate
+    alias: mdt/standby-setpoint-4
+    blocks: [standby-setpoint-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-63_R-109
+      mode-1: UP-177_R-272
+      mode-2: P-153_R-326
+  - module: mdt/room-climate
+    alias: mdt/night-setpoint-3
+    blocks: [night-setpoint-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-64_R-110
+      mode-1: UP-177_R-272
+      mode-2: P-123_R-276
+  - module: mdt/room-climate
+    alias: mdt/night-setpoint-4
+    blocks: [night-setpoint-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-64_R-110
+      mode-1: UP-177_R-272
+      mode-2: P-153_R-326
+  - module: mdt/room-climate
+    alias: mdt/frost-setpoint-2
+    blocks: [frost-setpoint-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-65_R-111, O-65_R-130]
+  - module: mdt/room-climate
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-57_R-2, O-57_R-3]
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault-2
+    blocks: [equipment-fault-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-5_R-8, O-12_R-15, O-19_R-20, O-26_R-25]
+  - module: mdt/room-climate
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-51_R-82, O-89_R-126, O-90_R-144]
+  - module: mdt/room-climate
+    alias: mdt/condensation-alarm-2
+    blocks: [condensation-alarm-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-86_R-147
+  - module: mdt/room-climate
+    alias: mdt/threshold-underrun-2
+    blocks: [threshold-underrun-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-83_R-103
+  - module: mdt/room-climate
+    alias: mdt/threshold-exceeded-2
+    blocks: [threshold-exceeded-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-84_R-104

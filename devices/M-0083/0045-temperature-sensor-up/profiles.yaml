@@ -1,0 +1,9 @@
+profiles:
+  - id: room-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {channel: CH-0}
+    set:
+      - {param: P-645_R-645, value: 0}
+    provides: [mdt/room-temperature#1/room-temperature]
+    verification: inferred

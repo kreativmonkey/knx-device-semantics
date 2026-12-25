@@ -1,6 +1,238 @@
 manufacturer: M-0083
-application_number: "0137"
+application_number: '0137'
 name: IP interface and router
 variant: ip-interface-router
 versions:
-  - "20"
+  - '20'
+family: network-infrastructure
+derived_activation: true
+coverage:
+  "20":
+    time: covered
+    heartbeat: covered
+    access-lock: covered
+    notification: covered
+    report-values: covered
+    hvac-report: {open: The report field uses an untyped HVAC status byte. Verify the packed status against
+        a configured sender.}
+    delivery-status: covered
+includes:
+  - module: mdt/network-infrastructure
+    alias: mdt/ip-network-clock
+    blocks: [ip-network-clock-network-clock, network-clock]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      ip-network-clock-network-clock-channel: CH-1
+      ip-network-clock-network-clock-object-1: O-2_R-31
+      ip-network-clock-network-clock-object-2: O-3_R-47
+      ip-network-clock-network-clock-object-3: O-4_R-32
+      ip-network-clock-publish-channel: CH-1
+      ip-network-clock-publish-set-1: P-138_R-138
+      network-clock-channel: CH-1
+      network-clock-object-1: O-53_R-3
+  - module: mdt/network-infrastructure
+    alias: mdt/ip-diagnostics
+    blocks: [device-diagnostics, device-diagnostics-2, device-diagnostics-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      device-diagnostics-2-channel: CH-1
+      device-diagnostics-2-object-1: O-54_R-59
+      device-diagnostics-3-channel: CH-1
+      device-diagnostics-3-object-1: O-55_R-82
+      device-diagnostics-channel: CH-1
+      device-diagnostics-object-1: O-1_R-142
+  - module: mdt/network-infrastructure
+    alias: mdt/ip-email-notification
+    blocks: [email-notification, email-notification-10, email-notification-11, email-notification-12,
+          email-notification-13, email-notification-14, email-notification-15, email-notification-16,
+          email-notification-17, email-notification-18, email-notification-2, email-notification-3,
+          email-notification-4, email-notification-5, email-notification-6, email-notification-7,
+          email-notification-8, email-notification-9]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      email-notification-10-channel: CH-2
+      email-notification-10-object-1: O-12_R-1
+      email-notification-11-channel: CH-2
+      email-notification-11-object-1: O-13_R-18
+      email-notification-12-channel: CH-2
+      email-notification-12-object-1: O-14_R-33
+      email-notification-13-channel: CH-2
+      email-notification-13-object-1: O-15_R-34
+      email-notification-14-channel: CH-2
+      email-notification-14-object-1: O-16_R-48
+      email-notification-15-channel: CH-2
+      email-notification-15-object-1: O-17_R-56
+      email-notification-16-channel: CH-2
+      email-notification-16-object-1: O-18_R-66
+      email-notification-17-channel: CH-2
+      email-notification-17-object-1: O-19_R-76
+      email-notification-18-channel: CH-2
+      email-notification-18-object-1: O-20_R-88
+      email-notification-2-channel: CH-1
+      email-notification-2-object-1: O-52_R-81
+      email-notification-3-channel: CH-2
+      email-notification-3-object-1: O-5_R-55
+      email-notification-4-channel: CH-2
+      email-notification-4-object-1: O-6_R-707
+      email-notification-5-channel: CH-2
+      email-notification-5-object-1: O-7_R-708
+      email-notification-6-channel: CH-2
+      email-notification-6-object-1: O-8_R-129
+      email-notification-7-channel: CH-2
+      email-notification-7-object-1: O-9_R-143
+      email-notification-8-channel: CH-2
+      email-notification-8-object-1: O-10_R-156
+      email-notification-9-channel: CH-2
+      email-notification-9-object-1: O-11_R-17
+      email-notification-channel: CH-1
+      email-notification-object-1: O-51_R-80
+  - module: mdt/network-infrastructure
+    alias: mdt/ip-email-report-field
+    blocks: [email-notification-19, email-notification-20, email-notification-21, email-notification-22,
+          email-notification-23, email-notification-24, email-notification-25, email-notification-26,
+          email-notification-27, email-notification-28, email-notification-29, email-notification-30,
+          email-notification-31, email-notification-32, email-notification-33, email-notification-34,
+          email-notification-35, email-notification-36]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      email-notification-19-channel: CH-2
+      email-notification-19-object-1:
+        - O-21_R-77
+        - O-22_R-89
+        - O-23_R-2
+        - O-24_R-119
+        - {first: O-25_R-215, count: 16, stride: [1, 19]}
+        - O-41_R-65
+        - {first: O-42_R-536, count: 9, stride: [1, 19]}
+      email-notification-20-channel: CH-2
+      email-notification-20-object-1:
+        - O-21_R-169
+        - O-22_R-187
+        - O-23_R-19
+        - O-24_R-120
+        - {first: O-25_R-216, count: 16, stride: [1, 19]}
+        - O-41_R-75
+        - {first: O-42_R-537, count: 9, stride: [1, 19]}
+      email-notification-21-channel: CH-2
+      email-notification-21-object-1:
+        - O-21_R-170
+        - O-22_R-188
+        - O-23_R-35
+        - O-24_R-130
+        - {first: O-25_R-217, count: 16, stride: [1, 19]}
+        - {first: O-41_R-519, count: 10, stride: [1, 19]}
+      email-notification-22-channel: CH-2
+      email-notification-22-object-1:
+        - O-21_R-171
+        - O-22_R-189
+        - O-23_R-49
+        - O-24_R-131
+        - {first: O-25_R-218, count: 16, stride: [1, 19]}
+        - {first: O-41_R-520, count: 10, stride: [1, 19]}
+      email-notification-23-channel: CH-2
+      email-notification-23-object-1:
+        - O-21_R-172
+        - O-22_R-190
+        - O-23_R-57
+        - O-24_R-132
+        - {first: O-25_R-219, count: 16, stride: [1, 19]}
+        - {first: O-41_R-521, count: 10, stride: [1, 19]}
+      email-notification-24-channel: CH-2
+      email-notification-24-object-1:
+        - O-21_R-173
+        - O-22_R-191
+        - O-23_R-58
+        - O-24_R-144
+        - {first: O-25_R-220, count: 16, stride: [1, 19]}
+        - {first: O-41_R-522, count: 10, stride: [1, 19]}
+      email-notification-25-channel: CH-2
+      email-notification-25-object-1:
+        - O-21_R-174
+        - O-22_R-192
+        - O-23_R-67
+        - O-24_R-145
+        - {first: O-25_R-221, count: 16, stride: [1, 19]}
+        - {first: O-41_R-523, count: 10, stride: [1, 19]}
+      email-notification-26-channel: CH-2
+      email-notification-26-object-1:
+        - O-21_R-175
+        - O-22_R-193
+        - O-23_R-68
+        - O-24_R-146
+        - {first: O-25_R-222, count: 16, stride: [1, 19]}
+        - {first: O-41_R-524, count: 10, stride: [1, 19]}
+      email-notification-27-channel: CH-2
+      email-notification-27-object-1:
+        - O-21_R-176
+        - O-22_R-194
+        - O-23_R-78
+        - O-24_R-157
+        - {first: O-25_R-223, count: 16, stride: [1, 19]}
+        - {first: O-41_R-525, count: 10, stride: [1, 19]}
+      email-notification-28-channel: CH-2
+      email-notification-28-object-1:
+        - O-21_R-177
+        - O-22_R-195
+        - O-23_R-79
+        - {first: O-24_R-205, count: 17, stride: [1, 19]}
+        - {first: O-41_R-526, count: 10, stride: [1, 19]}
+      email-notification-29-channel: CH-2
+      email-notification-29-object-1:
+        - O-21_R-178
+        - O-22_R-196
+        - O-23_R-90
+        - {first: O-24_R-206, count: 17, stride: [1, 19]}
+        - {first: O-41_R-527, count: 10, stride: [1, 19]}
+      email-notification-30-channel: CH-2
+      email-notification-30-object-1:
+        - O-21_R-179
+        - O-22_R-197
+        - O-23_R-91
+        - {first: O-24_R-207, count: 17, stride: [1, 19]}
+        - {first: O-41_R-528, count: 10, stride: [1, 19]}
+      email-notification-31-channel: CH-2
+      email-notification-31-object-1:
+        - O-21_R-180
+        - O-22_R-198
+        - O-23_R-98
+        - {first: O-24_R-208, count: 17, stride: [1, 19]}
+        - {first: O-41_R-529, count: 10, stride: [1, 19]}
+      email-notification-32-channel: CH-2
+      email-notification-32-object-1:
+        - O-21_R-181
+        - O-22_R-199
+        - O-23_R-99
+        - {first: O-24_R-209, count: 17, stride: [1, 19]}
+        - {first: O-41_R-530, count: 10, stride: [1, 19]}
+      email-notification-33-channel: CH-2
+      email-notification-33-object-1:
+        - O-21_R-182
+        - O-22_R-200
+        - O-23_R-100
+        - {first: O-24_R-210, count: 17, stride: [1, 19]}
+        - {first: O-41_R-531, count: 10, stride: [1, 19]}
+      email-notification-34-channel: CH-2
+      email-notification-34-object-1:
+        - O-21_R-183
+        - O-22_R-201
+        - O-23_R-108
+        - {first: O-24_R-211, count: 17, stride: [1, 19]}
+        - {first: O-41_R-532, count: 10, stride: [1, 19]}
+      email-notification-35-channel: CH-2
+      email-notification-35-object-1:
+        - O-21_R-184
+        - O-22_R-202
+        - O-23_R-109
+        - {first: O-24_R-212, count: 17, stride: [1, 19]}
+        - {first: O-41_R-533, count: 10, stride: [1, 19]}
+      email-notification-36-channel: CH-2
+      email-notification-36-object-1:
+        - O-21_R-186
+        - O-22_R-204
+        - O-23_R-118
+        - {first: O-24_R-214, count: 17, stride: [1, 19]}
+        - {first: O-41_R-535, count: 10, stride: [1, 19]}

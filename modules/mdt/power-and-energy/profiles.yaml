@@ -1,0 +1,170 @@
+profiles:
+  - id: bus-power-supply-diagnostics-bus-overview
+    implements: diagnostics.bus-overview
+    title: Report bus load, current and voltage
+    translations: {}
+    scope:
+      channel: $bus-power-supply-diagnostics-bus-overview-channel
+    prerequisites: []
+    set:
+      - param: $bus-power-supply-diagnostics-bus-overview-set-1
+        value: 2
+      - param: $bus-power-supply-diagnostics-bus-overview-set-2
+        value: 0
+    provides:
+      - bus-power-supply-diagnostics-bus-diagnostics
+      - bus-power-supply-diagnostics-electrical-meter
+      - bus-power-supply-diagnostics-electrical-meter-2
+    verification: inferred
+  - id: bus-device-monitor-flat-monitor-binary
+    implements: diagnostics.monitor-binary
+    title: Monitor binary telegrams for device {n}
+    translations: {}
+    scope:
+      module: mdt/power-and-energy
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $bus-device-monitor-flat-monitor-binary-set-1
+        value: 1
+      - param: $bus-device-monitor-flat-monitor-binary-set-2
+        value: 3
+      - param: $bus-device-monitor-flat-monitor-binary-set-3
+        value: 0
+    provides:
+      - bus-device-monitor-flat-bus-device-monitor
+      - bus-device-monitor-flat-bus-device-monitor-2
+    verification: inferred
+  - id: energy-meter-consumption-total-electricity
+    implements: meter.electricity-import
+    title: Report imported electricity across all phases
+    translations: {}
+    scope:
+      channel: $energy-meter-consumption-total-electricity-channel
+    prerequisites: []
+    set:
+      - param: $energy-meter-consumption-total-electricity-set-1
+        value: 1
+      - param: $energy-meter-consumption-total-electricity-set-2
+        value: 0
+      - param: $energy-meter-consumption-total-electricity-set-3
+        value: 1
+    provides:
+      - energy-meter-consumption-total-electrical-meter
+    verification: inferred
+  - id: energy-meter-generation-total-electricity
+    implements: meter.electricity-generation
+    title: Report generated electricity across all phases
+    translations: {}
+    scope:
+      channel: $energy-meter-generation-total-electricity-channel
+    prerequisites: []
+    set:
+      - param: $energy-meter-generation-total-electricity-set-1
+        value: 1
+      - param: $energy-meter-generation-total-electricity-set-2
+        value: 0
+      - param: $energy-meter-generation-total-electricity-set-3
+        value: 1
+    provides:
+      - energy-meter-generation-total-electrical-meter
+    verification: inferred
+  - id: energy-meter-consumption-phase-electricity
+    implements: meter.electricity-import
+    title: Report imported electricity on phase {n}
+    translations: {}
+    scope:
+      channel: $energy-meter-consumption-phase-electricity-channel
+    prerequisites: []
+    set:
+      - param: $energy-meter-consumption-phase-electricity-set-1
+        value: 1
+      - param: $energy-meter-consumption-phase-electricity-set-2
+        value: 0
+      - param: $energy-meter-consumption-phase-electricity-set-3
+        value: 1
+    provides:
+      - energy-meter-consumption-phase-electrical-meter
+    verification: inferred
+  - id: energy-meter-generation-phase-electricity
+    implements: meter.electricity-generation
+    title: Report generated electricity on phase {n}
+    translations: {}
+    scope:
+      channel: $energy-meter-generation-phase-electricity-channel
+    prerequisites: []
+    set:
+      - param: $energy-meter-generation-phase-electricity-set-1
+        value: 1
+      - param: $energy-meter-generation-phase-electricity-set-2
+        value: 0
+      - param: $energy-meter-generation-phase-electricity-set-3
+        value: 1
+    provides:
+      - energy-meter-generation-phase-electrical-meter
+    verification: inferred
+  - id: bus-power-supply-diagnostics-secure-bus-overview-1
+    implements: diagnostics.bus-overview
+    title: Report bus load, current and voltage (redundant supply)
+    translations: {}
+    scope:
+      application: true
+    prerequisites:
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-1-set-1
+        value: 1
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-1-set-2
+        value: 2
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-1-set-3
+        value: 0
+    provides:
+      - bus-power-supply-diagnostics-secure-bus-diagnostics
+      - bus-power-supply-diagnostics-secure-electrical-meter
+      - bus-power-supply-diagnostics-secure-electrical-meter-2
+    verification: inferred
+  - id: bus-power-supply-diagnostics-secure-bus-overview-2
+    implements: diagnostics.bus-overview
+    title: Report bus load, current and voltage (single supply)
+    translations: {}
+    scope:
+      application: true
+    prerequisites:
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-2-prerequisites-1
+        in:
+          - 2
+    set:
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-2-set-1
+        value: 2
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-2-set-2
+        value: 2
+      - param: $bus-power-supply-diagnostics-secure-bus-overview-2-set-3
+        value: 0
+    provides:
+      - bus-power-supply-diagnostics-secure-bus-diagnostics
+      - bus-power-supply-diagnostics-secure-electrical-meter
+      - bus-power-supply-diagnostics-secure-electrical-meter-2
+    verification: inferred
+  - id: bus-device-monitor-monitor-binary
+    implements: diagnostics.monitor-binary
+    title: Monitor binary telegrams for device {n}
+    translations: {}
+    scope:
+      channel: $bus-device-monitor-monitor-binary-channel
+    prerequisites:
+      - param: $bus-device-monitor-monitor-binary-prerequisites-1
+        not_in:
+          - 255
+    set:
+      - param: $bus-device-monitor-monitor-binary-set-1
+        value: 1
+      - param: $bus-device-monitor-monitor-binary-set-2
+        value: 3
+      - param: $bus-device-monitor-monitor-binary-set-3
+        value: 0
+    provides:
+      - bus-device-monitor-bus-device-monitor
+      - bus-device-monitor-bus-device-monitor-2
+    verification: inferred

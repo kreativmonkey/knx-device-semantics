@@ -1,5 +1,30 @@
 {
   "$defs": {
+    "ActivationTable": {
+      "additionalProperties": false,
+      "properties": {
+        "expressions": {
+          "items": {
+            "$ref": "#/$defs/_Node"
+          },
+          "title": "Expressions",
+          "type": "array"
+        },
+        "refs": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Refs",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expressions",
+        "refs"
+      ],
+      "title": "ActivationTable",
+      "type": "object"
+    },
     "Block": {
       "additionalProperties": false,
       "properties": {
@@ -90,7 +115,52 @@
       "title": "Block",
       "type": "object"
     },
-    "BundleApplication": {
+    "BlockTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/Block"
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivationTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "block"
+      ],
+      "title": "BlockTemplate",
+      "type": "object"
+    },
+    "BuildHash": {
+      "pattern": "^[0-9A-F]{4}$",
+      "type": "string"
+    },
+    "BundleVocabulary": {
+      "additionalProperties": false,
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/StandardVocabulary"
+        },
+        "extensions": {
+          "$ref": "#/$defs/ExtensionsFile"
+        }
+      },
+      "required": [
+        "standard",
+        "extensions"
+      ],
+      "title": "BundleVocabulary",
+      "type": "object"
+    },
+    "CompactApplication": {
       "additionalProperties": false,
       "properties": {
         "manufacturer": {
@@ -109,24 +179,67 @@
           "type": "string"
         },
         "hash": {
-          "pattern": "^[0-9A-F]{4}$",
-          "title": "Hash",
-          "type": "string"
+          "$ref": "#/$defs/BuildHash"
+        },
+        "compatible_build_hashes": {
+          "items": {
+            "$ref": "#/$defs/BuildHash"
+          },
+          "title": "Compatible Build Hashes",
+          "type": "array"
         },
         "name": {
           "title": "Name",
           "type": "string"
         },
+        "family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Family"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/FeatureStatus"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage"
+        },
+        "has_activation": {
+          "title": "Has Activation",
+          "type": "boolean"
+        },
+        "bindings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bindings",
+          "type": "array"
+        },
         "blocks": {
           "items": {
-            "$ref": "#/$defs/Block"
+            "$ref": "#/$defs/kds__bundle___Instance"
           },
           "title": "Blocks",
           "type": "array"
         },
         "profiles": {
           "items": {
-            "$ref": "#/$defs/Profile"
+            "$ref": "#/$defs/kds__bundle___Instance"
           },
           "title": "Profiles",
           "type": "array"
@@ -138,27 +251,12 @@
         "version",
         "hash",
         "name",
+        "has_activation",
+        "bindings",
         "blocks",
         "profiles"
       ],
-      "title": "BundleApplication",
-      "type": "object"
-    },
-    "BundleVocabulary": {
-      "additionalProperties": false,
-      "properties": {
-        "standard": {
-          "$ref": "#/$defs/StandardVocabulary"
-        },
-        "extensions": {
-          "$ref": "#/$defs/ExtensionsFile"
-        }
-      },
-      "required": [
-        "standard",
-        "extensions"
-      ],
-      "title": "BundleVocabulary",
+      "title": "CompactApplication",
       "type": "object"
     },
     "Condition": {
@@ -513,6 +611,56 @@
       "title": "ExtensionsFile",
       "type": "object"
     },
+    "FamiliesFile": {
+      "additionalProperties": false,
+      "properties": {
+        "families": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Family"
+          },
+          "title": "Families",
+          "type": "object"
+        }
+      },
+      "title": "FamiliesFile",
+      "type": "object"
+    },
+    "Family": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/_Name"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/_Name"
+          },
+          "minProperties": 1,
+          "title": "Features",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "features"
+      ],
+      "title": "Family",
+      "type": "object"
+    },
+    "FeatureStatus": {
+      "anyOf": [
+        {
+          "enum": [
+            "covered",
+            "not_present"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/OpenFeature"
+        }
+      ]
+    },
     "LanguageCode": {
       "pattern": "^[a-z]{2}-[A-Z]{2}$",
       "type": "string"
@@ -546,6 +694,29 @@
           },
           "title": "Requires",
           "type": "array"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "standard_candidate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standard Candidate"
         }
       },
       "required": [
@@ -572,6 +743,21 @@
         "profile_types"
       ],
       "title": "LibraryProfilesFile",
+      "type": "object"
+    },
+    "OpenFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "minLength": 1,
+          "title": "Open",
+          "type": "string"
+        }
+      },
+      "required": [
+        "open"
+      ],
+      "title": "OpenFeature",
       "type": "object"
     },
     "ParamMapping": {
@@ -673,6 +859,22 @@
           ],
           "default": null,
           "title": "Source"
+        },
+        "versions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/_Version"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versions"
         }
       },
       "required": [
@@ -864,7 +1066,7 @@
         "instance": {
           "anyOf": [
             {
-              "$ref": "#/$defs/_Instance"
+              "$ref": "#/$defs/kds__model___Instance"
             },
             {
               "type": "null"
@@ -1248,8 +1450,8 @@
       "title": "When",
       "type": "object"
     },
-    "_Instance": {
-      "minimum": 1,
+    "_Index": {
+      "minimum": 0,
       "type": "integer"
     },
     "_ModuleId": {
@@ -1260,6 +1462,83 @@
       "maxLength": 60,
       "pattern": "\\S",
       "type": "string"
+    },
+    "_Node": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_Predicate"
+        },
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "enum": [
+                "all",
+                "any"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "_Predicate": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "enum": [
+                "in",
+                "not_in"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "enum": [
+                "at_least",
+                "below"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        }
+      ]
     },
     "_StandardEntry": {
       "additionalProperties": false,
@@ -1278,15 +1557,34 @@
     "_Text": {
       "pattern": "\\S",
       "type": "string"
+    },
+    "_Version": {
+      "pattern": "^[0-9A-F]{2}$",
+      "type": "string"
+    },
+    "kds__bundle___Instance": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/_Index"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/_Index"
+          },
+          "type": "array"
+        }
+      ],
+      "type": "array"
+    },
+    "kds__model___Instance": {
+      "minimum": 1,
+      "type": "integer"
     }
   },
   "additionalProperties": false,
   "properties": {
-    "bundle_version": {
-      "const": "1.0.0",
-      "title": "Bundle Version",
-      "type": "string"
-    },
     "data_version": {
       "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$",
       "title": "Data Version",
@@ -1298,21 +1596,46 @@
     "library": {
       "$ref": "#/$defs/LibraryProfilesFile"
     },
+    "families": {
+      "$ref": "#/$defs/FamiliesFile"
+    },
+    "bundle_version": {
+      "const": "2.0.0",
+      "title": "Bundle Version",
+      "type": "string"
+    },
+    "block_templates": {
+      "items": {
+        "$ref": "#/$defs/BlockTemplate"
+      },
+      "title": "Block Templates",
+      "type": "array"
+    },
+    "profile_templates": {
+      "items": {
+        "$ref": "#/$defs/Profile"
+      },
+      "title": "Profile Templates",
+      "type": "array"
+    },
     "applications": {
       "items": {
-        "$ref": "#/$defs/BundleApplication"
+        "$ref": "#/$defs/CompactApplication"
       },
       "title": "Applications",
       "type": "array"
     }
   },
   "required": [
-    "bundle_version",
     "data_version",
     "vocabulary",
     "library",
+    "families",
+    "bundle_version",
+    "block_templates",
+    "profile_templates",
     "applications"
   ],
-  "title": "Bundle",
+  "title": "CompactBundle",
   "type": "object"
 }

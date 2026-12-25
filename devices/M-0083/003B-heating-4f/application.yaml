@@ -1,0 +1,167 @@
+manufacturer: M-0083
+application_number: "003B"
+name: Four-zone heating actuator
+variant: heating-4f
+versions:
+  - "24"
+family: heating-actuator
+derived_activation: true
+coverage:
+  "24":
+    switching: covered
+    continuous: covered
+    thermostat: covered
+    valve-status: covered
+    hvac-mode: covered
+    heating-cooling: covered
+    season: covered
+    thermal-demand: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    dew-point: covered
+    temperature-alarm: covered
+    diagnostics: covered
+includes:
+  - module: mdt/heating-actuator
+    alias: mdt/heating-valve-flat
+    blocks: [switching-demand, continuous-demand]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      switching-demand-object-1: [O-0_R-1, O-20_R-21, O-40_R-125, O-60_R-186]
+      continuous-demand-object-1: [O-0_R-2, O-20_R-23, O-40_R-126, O-60_R-187]
+      preset-switching-demand-write-1: &id001 [P-264_R-606, P-12_R-66, P-53_R-219, P-94_R-343]
+      preset-continuous-demand-write-1: *id001
+  - module: mdt/heating-actuator
+    alias: mdt/heating-controller-flat
+    blocks: [temperature, comfort-setpoint, comfort-setpoint-2, comfort-setpoint-3, comfort-setpoint-4,
+          comfort-setpoint-5, comfort-setpoint-6, mode-command, mode-command-2, mode-command-3,
+          mode-command-4, mode-command-5, mode-command-6, mode-status, mode-status-2, mode-status-3,
+          setpoint-status, setpoint-status-2, setpoint-status-3]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      temperature-object-1: [O-0_R-3, O-20_R-25, O-40_R-127, O-60_R-188]
+      comfort-setpoint-object-1: [O-7_R-39, O-27_R-93, O-47_R-154, O-67_R-215]
+      comfort-setpoint-2-object-1: [O-7_R-65, O-27_R-69, O-47_R-119, O-67_R-178]
+      comfort-setpoint-3-object-1: [O-7_R-37, O-27_R-91, O-47_R-152, O-67_R-213]
+      comfort-setpoint-4-object-1: [O-7_R-66, O-27_R-116, O-47_R-120, O-67_R-180]
+      comfort-setpoint-5-object-1: [O-7_R-38, O-27_R-92, O-47_R-153, O-67_R-214]
+      comfort-setpoint-6-object-1: [O-7_R-68, O-27_R-117, O-47_R-177, O-67_R-181]
+      mode-command-object-1: [O-10_R-48, O-30_R-99, O-50_R-160, O-70_R-221]
+      mode-command-2-object-1: [O-10_R-46, O-30_R-97, O-50_R-158, O-70_R-219]
+      mode-command-3-object-1: [O-10_R-273, O-30_R-47, O-50_R-98, O-70_R-282]
+      mode-command-4-object-1: [O-10_R-274, O-30_R-277, O-50_R-159, O-70_R-283]
+      mode-command-5-object-1: [O-10_R-275, O-30_R-278, O-50_R-280, O-70_R-220]
+      mode-command-6-object-1: [O-10_R-276, O-30_R-279, O-50_R-281, O-70_R-284]
+      mode-status-object-1: [O-11_R-329, O-31_R-257, O-51_R-342, O-71_R-345]
+      mode-status-2-object-1: [O-11_R-330, O-31_R-340, O-51_R-343, O-71_R-346]
+      mode-status-3-object-1: [O-11_R-331, O-31_R-341, O-51_R-344, O-71_R-347]
+      setpoint-status-object-1: [O-9_R-43, O-29_R-121, O-49_R-182, O-69_R-243]
+      setpoint-status-2-object-1: [O-9_R-44, O-29_R-122, O-49_R-183, O-69_R-244]
+      setpoint-status-3-object-1: [O-9_R-45, O-29_R-123, O-49_R-184, O-69_R-245]
+      preset-thermostat-write-1: *id001
+      preset-thermostat-write-2: [P-276_R-81, P-29_R-165, P-70_R-290, P-111_R-413]
+      preset-thermostat-write-3: [P-178_R-672, P-411_R-948, P-415_R-959, P-419_R-979]
+  - module: mdt/heating-actuator
+    alias: mdt/lock
+    blocks: [lock]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      lock-object-1: [O-2_R-6, O-2_R-7, O-2_R-8, O-22_R-28, O-22_R-29, O-22_R-30, O-42_R-128, O-42_R-129,
+            O-42_R-130, O-62_R-189, O-62_R-190, O-62_R-191]
+  - module: mdt/heating-actuator
+    alias: mdt/valve-status
+    blocks: [valve-status]
+    instances: "1..26"
+    addressing: name_template
+    instance_bindings:
+      valve-status-object-1: [O-3_R-9, O-3_R-11, O-3_R-12, O-3_R-13, O-3_R-14, O-23_R-81, O-23_R-84,
+            O-23_R-85, O-23_R-86, O-43_R-142, O-43_R-144, O-43_R-145, O-43_R-146, O-43_R-147, O-63_R-203,
+            O-63_R-205, O-63_R-206, O-63_R-207, O-63_R-208, O-3_R-36, O-3_R-124, O-23_R-185, O-43_R-324,
+            O-43_R-325, O-63_R-326, O-63_R-327]
+  - module: mdt/heating-actuator
+    alias: mdt/dew-point
+    blocks: [dew-point]
+    instances: "1..15"
+    addressing: name_template
+    instance_bindings:
+      dew-point-object-1: [O-5_R-24, O-5_R-27, O-5_R-31, O-25_R-75, O-25_R-77, O-25_R-78, O-45_R-136,
+            O-45_R-138, O-45_R-139, O-65_R-197, O-65_R-199, O-65_R-200, O-25_R-351, O-45_R-354, O-65_R-355]
+  - module: mdt/heating-actuator
+    alias: mdt/priority-input
+    blocks: [priority-input]
+    instances: "1..20"
+    addressing: name_template
+    instance_bindings:
+      priority-input-object-1: [O-5_R-26, O-5_R-34, O-5_R-35, O-25_R-76, O-25_R-79, O-25_R-80, O-45_R-137,
+            O-45_R-140, O-45_R-141, O-65_R-198, O-65_R-201, O-65_R-202, O-5_R-348, O-5_R-349, O-25_R-350,
+            O-25_R-352, O-45_R-353, O-65_R-356, O-45_R-357, O-65_R-358]
+  - module: mdt/heating-actuator
+    alias: mdt/low-temperature-alarm
+    blocks: [low-temperature-alarm]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      low-temperature-alarm-object-1: [O-16_R-64, O-36_R-118, O-56_R-179, O-76_R-240]
+  - module: mdt/heating-actuator
+    alias: mdt/high-temperature-alarm
+    blocks: [high-temperature-alarm]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      high-temperature-alarm-object-1: [O-17_R-67, O-37_R-115, O-57_R-176, O-77_R-237]
+  - module: mdt/heating-actuator
+    alias: mdt/diagnostic-text
+    blocks: [diagnostic-text]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-object-1: [O-19_R-71, O-39_R-248, O-59_R-250, O-79_R-252, O-19_R-288, O-39_R-18,
+            O-59_R-20, O-79_R-293, O-19_R-135, O-19_R-192, O-19_R-193, O-19_R-194, O-39_R-195, O-39_R-196,
+            O-39_R-306, O-39_R-307, O-59_R-308, O-59_R-309, O-59_R-310, O-59_R-311, O-79_R-312, O-79_R-313,
+            O-79_R-314, O-79_R-315]
+  - module: mdt/heating-actuator
+    alias: mdt/season
+    blocks: [season]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      season-object-1: O-80_R-1024
+  - module: mdt/heating-actuator
+    alias: mdt/heating-cooling
+    blocks: [heating-cooling]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      heating-cooling-object-1: [O-81_R-1025, O-81_R-328]
+  - module: mdt/heating-actuator
+    alias: mdt/heating-demand
+    blocks: [heating-demand]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      heating-demand-object-1: [O-82_R-1026, O-82_R-316, O-82_R-332, O-82_R-333, O-82_R-366, O-82_R-368]
+  - module: mdt/heating-actuator
+    alias: mdt/fault-status
+    blocks: [fault-status]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      fault-status-object-1: [O-84_R-1028, O-84_R-258]
+  - module: mdt/heating-actuator
+    alias: mdt/cooling-demand
+    blocks: [heating-demand]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      heating-demand-object-1: [O-83_R-253, O-83_R-317, O-82_R-367, O-82_R-369]
+  - module: mdt/heating-actuator
+    alias: mdt/scenes
+    blocks: [scenes]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      scenes-object-1: O-87_R-254

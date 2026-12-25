@@ -1,23 +1,18 @@
 from collections.abc import Iterator
-from pathlib import Path
 from typing import Any
 
 import pytest
 
-from kds.build import build_bundle
-
-_ROOT = Path(__file__).parents[3]
 _SWITCH = "FB-Light.20Switching.20Actuator.20Basic"
 _BLIND = "FB-Sunblind.20Actuator.20Basic"
 _MOVEMENT_ROLES = {"DR-5", "DR-6"}
 
 
 @pytest.fixture(scope="module")
-def apps() -> dict[tuple[str, str, str], dict[str, Any]]:
-  bundle = build_bundle(_ROOT, "2026.12.10")
+def apps(catalog_bundle: dict[str, Any]) -> dict[tuple[str, str, str], dict[str, Any]]:
   return {
     (app["manufacturer"], app["application_number"], app["version"]): app
-    for app in bundle["applications"]
+    for app in catalog_bundle["applications"]
   }
 
 
@@ -81,18 +76,24 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     assert not all(_matches(c, defaults) for c in hidden["prerequisites"])
     if has_enable:
       assert not all(_matches(c, {count: 4, enable: 0}) for c in hidden["prerequisites"])
-    for current in (4, 10):
-      assert all(_matches(c, {count: current, enable: 1}) for c in hidden["prerequisites"])
     local = {setting["param"]: setting["value"] for setting in hidden["set"]}
     assert expected.isdisjoint(local)
-    blocks = [b for b in _active(app, local) if b["id"] in hidden["provides"]]
-    assert {b["id"] for b in blocks} == set(hidden["provides"])
-    assert {
-      point["com_object"]
-      for b in blocks
-      for point in b["datapoints"]
-      if point["role"] == "XDR-RawButton"
-    } == {input_ko}
+    provided = set(hidden["provides"])
+    assert provided.isdisjoint(b["id"] for b in _active(app, defaults | local))
+    if has_enable:
+      disabled = {count: 4, enable: 0} | local
+      assert provided.isdisjoint(b["id"] for b in _active(app, disabled))
+    for current in (4, 10):
+      state = {count: current, enable: 1}
+      assert all(_matches(c, state) for c in hidden["prerequisites"])
+      blocks = [b for b in _active(app, state | local) if b["id"] in provided]
+      assert {b["id"] for b in blocks} == provided
+      assert {
+        point["com_object"]
+        for b in blocks
+        for point in b["datapoints"]
+        if point["role"] == "XDR-RawButton"
+      } == {input_ko}
 
   switches = [("0011", "12", 6), ("00C0", "41", 24), ("0211", "31", 6), ("0317", "30", 12)]
   blinds = [("0029", "38", 4), ("0128", "43", 8)]
@@ -102,8 +103,13 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     _assert_channels(apps["M-0083", number, version], _BLIND, _MOVEMENT_ROLES, channels)
   blind4 = apps["M-0083", "0029", "38"]
   assert len(blind4["profiles"]) == 4
+  motion_blocks = {
+    block["id"]
+    for block in blind4["blocks"]
+    if {point["role"] for point in block["datapoints"]} == _MOVEMENT_ROLES
+  }
   assert {tuple(profile["provides"]) for profile in blind4["profiles"]} == {
-    (block["id"],) for block in blind4["blocks"]
+    (block,) for block in motion_blocks
   }
   assert all(profile["scope"]["application"] is True for profile in blind4["profiles"])
 
@@ -116,6 +122,39 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     and block["datapoints"][0]["com_object"] == "MD-2_M-3_MI-64_O-5-12_R-64"
     for block in dali["blocks"]
   )
+
+
+@pytest.mark.parametrize("version", ["30", "31"])
+def test_smart_panel_coverage(
+  apps: dict[tuple[str, str, str], dict[str, Any]], version: str
+) -> None:
+  app = apps["M-0083", "018A", version]
+  assert app["family"] == "glass-control"
+  assert app["coverage"]["proximity"] == "not_present"
+  assert set(app["coverage"].values()) == {"covered", "not_present"}
+  roles = {
+    point["com_object"]: point["role"] for block in app["blocks"] for point in block["datapoints"]
+  }
+  assert roles["O-147_R-17"] == "XDR-DisplayText"
+  assert roles["O-142_R-116"] == "XDR-DisplayAlarm"
+  assert roles["O-134_R-13"] == "XDR-DisplayPresence"
+  assert roles["O-156_R-14"] == "XDR-DisplayBrightness"
+  assert roles["O-103_R-259"] == "XDR-IndicatorValue"
+  assert roles["O-131_R-256"] == "XDR-FunctionLock"
+
+
+@pytest.mark.parametrize("number", ["0400", "0402"])
+def test_secure_relay_profiles_preserve_the_device_selection(
+  apps: dict[tuple[str, str, str], dict[str, Any]], number: str
+) -> None:
+  profiles = {profile["title"]: profile for profile in apps["M-0083", number, "10"]["profiles"]}
+  assert len(profiles) == 24
+  for title, minimum in (("Switch output A", 1), ("Switch output B", 2), ("Switch output X", 9)):
+    profile = profiles[title]
+    (prerequisite,) = profile["prerequisites"]
+    assert prerequisite["param"] == "P-90_R-70"
+    assert prerequisite["at_least"] == minimum
+    assert {item["param"] for item in profile["set"]}.isdisjoint({"P-90_R-70"})
 
 
 def _matches(condition: dict[str, Any], values: dict[str, int]) -> bool:
@@ -218,10 +257,15 @@ def test_gira_dali_colour_requires_its_line_dt8_enable(
 def _assert_channels(
   app: dict[str, Any], functional_block: str, required_roles: set[str], count: int
 ) -> None:
-  blocks = [block for block in app["blocks"] if block["block"] == functional_block]
+  # The reference chain uses the documented configurations. The applications can
+  # also expose inferred modes with different objects and activation conditions.
+  blocks = [
+    block
+    for block in app["blocks"]
+    if block["block"] == functional_block and block["verification"] == "documentation"
+  ]
   assert len(blocks) == count
   ko_ids = {dp["com_object"] for block in blocks for dp in block["datapoints"]}
   assert len(ko_ids) == count * len(required_roles)
   for block in blocks:
     assert {dp["role"] for dp in block["datapoints"]} == required_roles
-    assert block["verification"] == "documentation"

@@ -1,0 +1,74 @@
+manufacturer: M-0083
+application_number: 000C
+name: 4-output relay actuator
+variant: switch-4f
+versions:
+  - '23'
+family: switch-actuator
+derived_activation: true
+coverage:
+  "23":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/relay
+    blocks: [relay]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: {first: MD-2_M-1_MI-1_CH-1, count: 4, stride: [0, 3, 0, 0]}
+      object-1: {first: MD-2_M-1_MI-1_O-2-0_R-1, count: 4, stride: [0, 3, 0, 0, 0, 0]}
+      object-2: {first: MD-2_M-1_MI-1_O-2-7_R-3, count: 4, stride: [0, 3, 0, 0, 0, 0]}
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-48_R-1
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-49_R-58
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..12"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-2_M-1_MI-1_CH-1, MD-1_M-3_MI-1_CH-2, MD-3_M-2_MI-1_CH-3, MD-2_M-4_MI-1_CH-1,
+            MD-1_M-5_MI-1_CH-2, MD-3_M-6_MI-1_CH-3, MD-2_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-2,
+            MD-3_M-9_MI-1_CH-3, MD-2_M-10_MI-1_CH-1, MD-1_M-11_MI-1_CH-2, MD-3_M-12_MI-1_CH-3]
+      object-1: {slots: [MD-2_M-1_MI-1, MD-1_M-3_MI-1, MD-3_M-2_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1,
+              MD-3_M-6_MI-1, MD-2_M-7_MI-1, MD-1_M-8_MI-1, MD-3_M-9_MI-1, MD-2_M-10_MI-1, MD-1_M-11_MI-1,
+              MD-3_M-12_MI-1], refs: [O-2-4_R-2]}
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-2_M-1_MI-1_CH-1, MD-2_M-1_MI-1_CH-1, MD-1_M-3_MI-1_CH-2, MD-1_M-3_MI-1_CH-2,
+            MD-2_M-4_MI-1_CH-1, MD-2_M-4_MI-1_CH-1, MD-1_M-5_MI-1_CH-2, MD-1_M-5_MI-1_CH-2,
+            MD-2_M-7_MI-1_CH-1, MD-2_M-7_MI-1_CH-1, MD-1_M-8_MI-1_CH-2, MD-1_M-8_MI-1_CH-2,
+            MD-2_M-10_MI-1_CH-1, MD-2_M-10_MI-1_CH-1, MD-1_M-11_MI-1_CH-2, MD-1_M-11_MI-1_CH-2]
+      object-1: {slots: [MD-2_M-1_MI-1, MD-1_M-3_MI-1, MD-2_M-4_MI-1, MD-1_M-5_MI-1, MD-2_M-7_MI-1,
+              MD-1_M-8_MI-1, MD-2_M-10_MI-1, MD-1_M-11_MI-1], refs: [O-2-6_R-8, O-2-6_R-9]}
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: [MD-1_M-3_MI-1_CH-2, MD-1_M-5_MI-1_CH-2, MD-1_M-8_MI-1_CH-2, MD-1_M-11_MI-1_CH-2]
+      object-1: [MD-1_M-3_MI-1_O-2-1_R-1, MD-1_M-5_MI-1_O-2-1_R-1, MD-1_M-8_MI-1_O-2-1_R-1,
+            MD-1_M-11_MI-1_O-2-1_R-1]

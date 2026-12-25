@@ -1,0 +1,44 @@
+profiles:
+  - id: presence-occupancy-5-1-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-15_R-15, value: 0}
+      - {param: UP-1919_R-1919, value: 1}
+    provides: [mdt/occupancy-3#4/occupancy-3]
+    verification: inferred
+  - id: presence-light-threshold-1-light-threshold
+    implements: input.light-switch
+    title: Switch a light at the brightness threshold 1
+    scope: {channel: CH-0}
+    set: []
+    provides: [mdt/switch#1/switch]
+    verification: inferred
+  - id: presence-illuminance-1-illuminance
+    implements: sensor.illuminance
+    title: Report illuminance 1
+    scope: {channel: CH-0}
+    set: []
+    provides: [mdt/illuminance#1/illuminance]
+    verification: inferred
+  - id: presence-mini-light-channel-1-light-4
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-15_R-15, value: 0}
+      - {param: P-18_R-2754, value: 1}
+      - {param: P-1979_R-1979, value: 0}
+    provides: [mdt/switch#5/switch]
+    verification: inferred
+  - id: presence-mini-light-channel-1-light-level-4
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {channel: CH-0}
+    set:
+      - {param: P-15_R-15, value: 0}
+      - {param: P-18_R-2754, value: 1}
+      - {param: P-1979_R-1979, value: 1}
+    provides: [mdt/light-level#4/light-level]
+    verification: inferred

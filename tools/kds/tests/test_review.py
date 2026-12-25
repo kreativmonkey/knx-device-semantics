@@ -1,0 +1,197 @@
+import gzip
+import json
+from pathlib import Path
+
+import pytest
+
+from kds.fingerprint import application_fingerprint, write_fingerprint
+from kds.model import Block, Profile
+from kds.scaffold import scaffold
+from kds.source import read_application
+from kds.subset import catalog_fingerprint
+from kds.validate import validate
+from kds.validate.rules_profiles import activation_proven, profile_settings
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+@pytest.mark.parametrize(("ref", "value"), [("O-10_R-1", 1), ("O-10_R-2", 0)])
+def test_hidden_selector_guards_both_branches(ref: str, value: int) -> None:
+  fp = application_fingerprint(read_application(FIXTURES / "hidden-selector.xml"))
+  assert fp.activation is not None
+  condition = fp.activation.for_ref(ref)
+  assert not activation_proven(condition, fp, values={"P-1": 0, "P-2": value})
+  assert activation_proven(condition, fp, values={"P-1": 1, "P-2": value})
+
+
+@pytest.mark.parametrize(("ref", "valid"), [("O-10_R-1", False), ("O-10_R-2", True)])
+def test_profile_uses_settled_assignment_value(ref: str, valid: bool) -> None:
+  fp = application_fingerprint(read_application(FIXTURES / "assignment.xml"))
+  block = Block.model_validate(
+    {"id": "relay", "block": "FB-Example", "datapoints": [{"com_object": ref, "role": "DR-1"}]}
+  )
+  profile = Profile.model_validate(
+    {
+      "id": "some-mode",
+      "implements": "example.mode",
+      "title": "Select mode",
+      "scope": {"application": True},
+      "set": [{"param": "P-1_R-1", "value": 1}, {"param": "P-2_R-2", "value": 1}],
+      "provides": ["relay"],
+      "verification": "inferred",
+    }
+  )
+  findings = profile_settings(
+    profile, [block], [block], fp, Path("profiles.yaml"), "profiles[0]", derived=True
+  )
+  assert (not any(f.rule == "R08" for f in findings)) is valid
+
+
+def test_assignment_can_copy_before_its_source_settles() -> None:
+  from kds.activation import Assignment
+  from kds.fingerprint import FingerprintActivation
+  from kds.validate.rules_profiles import _settled_settings  # pyright: ignore[reportPrivateUsage]
+
+  fp = application_fingerprint(read_application(FIXTURES / "assignment.xml"))
+  assert fp.activation is not None
+  assignments = (
+    Assignment("P-2_R-2", ("in", "P-1_R-1", (0,)), source="P-1_R-1"),
+    Assignment("P-1_R-1", True, value=1),
+  )
+  activation = FingerprintActivation.from_facts(
+    {ref: fp.activation.for_ref(ref) for ref in fp.activation.refs}, assignments
+  )
+  fp = fp.model_copy(update={"activation": activation})
+  effective, _, unsettled, _ = _settled_settings(fp, {"P-1": 0, "P-2": 1}, {}, {"P-2"})
+  assert effective == {"P-1": 1}
+  assert unsettled == {"P-2"}
+
+
+def test_channel_membership_rejects_swapped_refs(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "binding.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\n"
+    "blocks:\n"
+    "  - id: left\n"
+    "    block: FB-Example\n"
+    "    channel: CH-1\n"
+    "    datapoints: [{com_object: O-12_R-1, role: DR-1}]\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any("CH-2" in f.message and f.rule == "R24" for f in validate(tmp_path))
+
+
+def test_scaffold_enables_derived_activation(tmp_path: Path) -> None:
+  directory = scaffold(read_application(FIXTURES / "assignment.xml"), tmp_path, "example")
+  assert "derived_activation: true" in (directory / "application.yaml").read_text()
+
+
+def test_subset_manifest_detects_lost_activation_and_dependency(tmp_path: Path) -> None:
+  app = read_application(FIXTURES / "assignment.xml")
+  directory = scaffold(app, tmp_path, "example")
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  data = catalog_fingerprint(app, tmp_path, directory)
+  path = write_fingerprint(app, tmp_path, "example", force=True, data=data)
+  del data["activation"]["refs"]["O-10_R-1"]
+  del data["activation"]["refs"]["P-2_R-2"]
+  data["parameters"] = [p for p in data["parameters"] if p["id"] != "P-2_R-2"]
+  path.write_bytes(gzip.compress(json.dumps(data).encode()))
+  assert any(f.rule == "R22" and "Missing activation" in f.message for f in validate(tmp_path))
+
+
+def test_diff_reports_visibility_only() -> None:
+  from kds.diff import diff_fingerprints
+
+  hidden = application_fingerprint(read_application(FIXTURES / "hidden-selector.xml"))
+  visible = application_fingerprint(read_application(FIXTURES / "assignment.xml"))
+  assert diff_fingerprints(hidden, visible).visibility == {
+    "com_objects": ["O-10_R-1", "O-10_R-2"],
+    "parameters": ["P-2_R-2"],
+  }
+
+
+def test_reviewed_absence_claims_are_corrected() -> None:
+  from ruamel.yaml import YAML
+
+  root = Path(__file__).parents[3] / "devices/M-0083"
+  claims = {
+    "001B-dimmer-4f-legacy-layout": ("13", "scenes"),
+    "001C-dimmer-2f-legacy-layout": ("13", "scenes"),
+    "001D-dimmer-2f-600w": ("13", "scenes"),
+    "001E-dimmer-1f-600w": ("13", "scenes"),
+    "0042-temperature-controller-6f-din": ("13", "changeover"),
+    "0043-temperature-controller-6f": ("13", "changeover"),
+    "0049-temperature-controller-2f": ("13", "changeover"),
+    "004A-temperature-controller-4f": ("13", "changeover"),
+    "004C-brightness-sensor": ("11", "scenes"),
+  }
+  yaml = YAML(typ="safe")
+  for device, (version, feature) in claims.items():
+    raw = yaml.load(root / device / "application.yaml")  # pyright: ignore[reportUnknownMemberType]
+    assert raw["coverage"][version][feature] != "not_present"
+
+
+def test_module_assignments_resolve_local_aliases(tmp_path: Path, module_xml: Path) -> None:
+  original = module_xml.read_text()
+  selector = "_MD-01_P-01_R-01"
+  full = "M-FFFF_A-0001-10-ABCD"
+  original = original.replace(
+    f'<ParameterRef Id="{full}{selector}" RefId="{full}_MD-01_P-01"/>',
+    f'<ParameterRef Id="{full}{selector}" RefId="{full}_MD-01_P-01"/>'
+    f'<ParameterRef Id="{full}_MD-01_P-01_R-02" RefId="{full}_MD-01_P-01"/>',
+  )
+  original = original.replace(
+    f'<ComObjectRefRef RefId="{full}_MD-01_O-02_R-01"/>',
+    f'<Assign TargetParamRefRef="{full}_MD-01_P-01_R-02" Value="1"/>'
+    f'<choose ParamRefId="{full}{selector}"><when test="1">'
+    f'<ComObjectRefRef RefId="{full}_MD-01_O-02_R-01"/></when></choose>',
+  )
+  fixture = tmp_path / "module-assignment.xml"
+  fixture.write_text(original)
+  fp = application_fingerprint(read_application(fixture))
+  assert fp.activation is not None
+  assert any(write.target == "MD-1_M-1_MI-1_P-1_R-2" for write in fp.activation.assignments)
+  assert fp.param_by_id["MD-1_M-1_MI-1_P-1_R-1"].parameter == (
+    fp.param_by_id["MD-1_M-1_MI-1_P-1_R-2"].parameter
+  )
+
+
+def test_release_withholds_assignment_invalidated_preset(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  from kds.build import build_bundle
+  from kds.cli import main
+
+  monkeypatch.chdir(tmp_path)
+  app = read_application(FIXTURES / "assignment.xml")
+  directory = scaffold(app, tmp_path, "example")
+  assert main(["vocab", "update", str(FIXTURES / "knx_master_min.xml")]) == 0
+  library = tmp_path / "library"
+  library.mkdir(exist_ok=True)
+  (library / "profiles.yaml").write_text(
+    "profile_types:\n"
+    "  - id: relay.test\n    title: Relay test\n    description: Configure the fictional relay\n"
+    "    requires: [{block: FB-Example, roles: [DR-1]}]\n"
+  )
+  (directory / "semantics.yaml").write_text(
+    "verification: inferred\nblocks:\n"
+    "  - id: relay\n    block: FB-Example\n"
+    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+  )
+  (directory / "profiles.yaml").write_text(
+    "profiles:\n  - id: assigned-away\n    title: Assignment test\n    implements: relay.test\n"
+    "    scope: {application: true}\n    verification: inferred\n"
+    "    set: [{param: P-1_R-1, value: 1}, {param: P-2_R-2, value: 1}]\n    provides: [relay]\n"
+  )
+  write_fingerprint(
+    app, tmp_path, "example", force=True, data=catalog_fingerprint(app, tmp_path, directory)
+  )
+  assert any(f.withheld_profile == (directory, "10", "assigned-away") for f in validate(tmp_path))
+  assert build_bundle(tmp_path, "2026.12.12")["applications"][0]["profiles"] == []

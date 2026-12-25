@@ -1,0 +1,14 @@
+profiles:
+  - id: ip-network-clock-publish
+    implements: clock.publish
+    title: Publish date and time
+    translations: {}
+    scope:
+      channel: $ip-network-clock-publish-channel
+    prerequisites: []
+    set:
+      - param: $ip-network-clock-publish-set-1
+        value: 2
+    provides:
+      - ip-network-clock-network-clock
+    verification: inferred

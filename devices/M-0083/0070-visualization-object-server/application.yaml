@@ -1,0 +1,178 @@
+manufacturer: M-0083
+application_number: '0070'
+name: Visualization object server
+variant: visualization-object-server
+versions:
+  - '32'
+family: display-visualization
+derived_activation: true
+coverage:
+  "32":
+    switching: covered
+    dimming: covered
+    shading: covered
+    scenes: covered
+    room-climate: covered
+    indicator: not_present
+    text: not_present
+    alarm: not_present
+    presence: not_present
+    brightness: not_present
+    day-night: not_present
+    lock: covered
+    project-objects: {open: Generic object slots acquire their building function from the visualization
+        project and group-address links.}
+    weather: covered
+    notification: covered
+includes:
+  - module: mdt/display-visualization
+    alias: mdt/visualization
+    blocks: [weather-status-display]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      weather-status-display-channel: CH-1
+      weather-status-display-object-1: O-1318_R-7
+      weather-status-display-object-2: O-1319_R-8
+      weather-status-display-object-3: O-1320_R-9
+  - module: mdt/display-visualization
+    alias: mdt/visualization-layout-2
+    blocks: [blind-1, blind-key-5, blind-key-6, colour-control-sensor-2, dim-key-2, dim-key-3,
+          scene-sender-2, switch-key-9, thermostat-control-7, thermostat-control-8,
+          visualization-layout-2-colour-control-sensor, visualization-layout-2-dim-key,
+          visualization-layout-2-scene-sender, visualization-layout-2-switch-key]
+    instances: "1..200"
+    addressing: module_def
+    module_def: MD-1
+    instance_bindings:
+      blind-1-object-1: O-2-0_R-28
+      blind-1-object-2: O-2-1_R-29
+      blind-key-5-object-1: O-2-4_R-32
+      blind-key-6-object-1: O-2-5_R-36
+      colour-control-sensor-2-object-1: O-2-2_R-21
+      colour-control-sensor-2-object-2: O-2-3_R-22
+      dim-key-2-object-1: O-2-2_R-15
+      dim-key-3-object-1: O-2-0_R-85
+      scene-sender-2-object-1: O-2-0_R-48
+      switch-key-9-object-1: O-2-0_R-57
+      thermostat-control-7-object-1: O-2-0_R-38
+      thermostat-control-7-object-2: O-2-1_R-39
+      thermostat-control-8-object-1: O-2-4_R-44
+      visualization-layout-2-blind-set-1: &id001
+        - P-9155_R-1201
+        - P-13_R-1202
+        - P-14_R-1203
+        - P-65_R-1204
+        - P-70_R-1205
+        - P-124_R-1206
+        - P-145_R-1207
+        - P-146_R-1208
+        - P-147_R-1209
+        - P-148_R-1210
+        - {first: P-149_R-1212, count: 6, stride: [1, 1]}
+        - P-157_R-1218
+        - P-158_R-1219
+        - P-159_R-1220
+        - P-164_R-1221
+        - P-165_R-1223
+        - P-167_R-1224
+        - P-168_R-1225
+        - P-171_R-1226
+        - P-172_R-1227
+        - P-173_R-1228
+        - P-175_R-1229
+        - P-176_R-1230
+        - P-177_R-1231
+        - P-178_R-1232
+        - {first: P-179_R-1234, count: 8, stride: [1, 1]}
+        - P-190_R-1242
+        - P-191_R-1243
+        - P-193_R-1245
+        - P-194_R-1246
+        - P-197_R-1247
+        - P-198_R-1248
+        - {first: P-201_R-1249, count: 6, stride: [1, 1]}
+        - {first: P-207_R-1256, count: 10, stride: [1, 1]}
+        - {first: P-217_R-1267, count: 9, stride: [1, 1]}
+        - P-254_R-1276
+        - {first: P-227_R-1278, count: 9, stride: [1, 1]}
+        - P-255_R-1287
+        - {first: P-236_R-1289, count: 9, stride: [1, 1]}
+        - P-226_R-1298
+        - {first: P-245_R-1300, count: 9, stride: [1, 1]}
+        - P-256_R-1309
+        - {first: P-257_R-1311, count: 6, stride: [1, 1]}
+        - P-269_R-1317
+        - P-270_R-1318
+        - P-271_R-1319
+        - P-272_R-1320
+        - {first: P-284_R-1322, count: 10, stride: [1, 1]}
+        - {first: P-294_R-1333, count: 10, stride: [1, 1]}
+        - {first: P-304_R-1344, count: 8, stride: [1, 1]}
+        - P-330_R-1352
+        - P-331_R-1353
+        - {first: P-332_R-1355, count: 10, stride: [1, 1]}
+        - {first: P-342_R-1366, count: 10, stride: [1, 1]}
+        - P-352_R-1377
+        - P-353_R-1378
+        - P-354_R-1379
+        - P-355_R-1380
+        - {first: P-374_R-1381, count: 6, stride: [1, 1]}
+        - {first: P-380_R-1388, count: 10, stride: [1, 1]}
+        - {first: P-390_R-1399, count: 8, stride: [1, 1]}
+        - P-416_R-1407
+        - P-417_R-1408
+        - {first: P-418_R-1410, count: 10, stride: [1, 1]}
+      visualization-layout-2-blind-set-2: MD-1_M-{n}_MI-1_P-23_R-40
+      visualization-layout-2-colour-control-sensor-object-1: O-2-0_R-103
+      visualization-layout-2-colour-set-1: *id001
+      visualization-layout-2-colour-set-2: MD-1_M-{n}_MI-1_P-23_R-40
+      visualization-layout-2-colour-set-3: MD-1_M-{n}_MI-1_P-43_R-193
+      visualization-layout-2-dim-key-object-1: O-2-0_R-11
+      visualization-layout-2-dim-key-object-2: O-2-1_R-12
+      visualization-layout-2-dim-key-object-3: O-2-4_R-14
+      visualization-layout-2-dimmer-set-1: *id001
+      visualization-layout-2-dimmer-set-2: MD-1_M-{n}_MI-1_P-23_R-40
+      visualization-layout-2-dimmer-set-3: MD-1_M-{n}_MI-1_P-29_R-93
+      visualization-layout-2-scene-sender-object-1: O-2-0_R-47
+      visualization-layout-2-scene-set-1: *id001
+      visualization-layout-2-scene-set-2: MD-1_M-{n}_MI-1_P-23_R-40
+      visualization-layout-2-scene-set-3: MD-1_M-{n}_MI-1_UP-40_R-121
+      visualization-layout-2-switch-key-object-1: O-2-0_R-1
+      visualization-layout-2-switch-key-object-2: O-2-1_R-2
+      visualization-layout-2-switch-set-1: *id001
+      visualization-layout-2-switch-set-2: MD-1_M-{n}_MI-1_P-23_R-40
+      visualization-layout-2-switch-set-3: MD-1_M-{n}_MI-1_UP-25_R-41
+  - module: mdt/display-visualization
+    alias: mdt/visualization-layout-3
+    blocks: [thermostat-control-8]
+    instances: "1..30"
+    addressing: module_def
+    module_def: $slot
+    instance_bindings:
+      slot: {first: MD-3_M-209_MI-1, count: 30, stride: [0, 1, 0]}
+      thermostat-control-8-object-1: O-2-0_R-20
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-notification-trigger-channel
+    blocks: [email-notification]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      email-notification-channel: CH-16
+      email-notification-object-1: {first: O-11_R-20256, count: 10, stride: [1, 1]}
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-notification-text-channel
+    blocks: [email-notification-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      email-notification-2-channel: CH-16
+      email-notification-2-object-1: [O-8_R-20266, O-9_R-20267, O-10_R-20268]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-function-lock-channel
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      function-lock-2-channel: CH-1
+      function-lock-2-object-1: O-55_R-11

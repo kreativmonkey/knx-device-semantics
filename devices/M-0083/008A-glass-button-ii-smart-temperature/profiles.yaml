@@ -1,0 +1,1104 @@
+presets:
+  colour-control-sensor:
+    implements: button.colour
+    title: Send a light colour command
+    verification: inferred
+    module: mdt/colour-control-sensor
+    block: colour-control-sensor
+  dim-key:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key
+    block: dim-key
+  preset-value-sender:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender
+    block: preset-value-sender
+  scene-sender:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender
+    block: scene-sender
+  switch-key:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key
+    block: switch-key
+  blind-key:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key
+    block: blind-key
+  blind-key-6:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key-6
+    block: blind-key-6
+profiles:
+  - id: glass-button-display-1-blind
+    implements: input.blind
+    title: Move and stop a blind from a button
+    scope: {module: mdt/blind-key-3, instance: 1}
+    set:
+      - {param: P-1007_R-1007, value: 1}
+      - {param: P-1014_R-1014, value: 2}
+      - {param: P-2234_R-92, value: 0}
+      - {param: P-2235_R-189, value: 0}
+    provides: [mdt/blind-key-3#1/blind-key-3]
+    verification: inferred
+  - id: glass-button-display-1-colour
+    preset: colour-control-sensor
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 3, P-437_R-2795: 1, P-721_R-1625: 9, P-757_R-5147: 1}
+  - id: glass-button-display-1-dimmer
+    preset: dim-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 1}
+  - id: glass-button-display-1-preset
+    preset: preset-value-sender
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 3, P-437_R-2795: 1, P-721_R-1625: 3}
+  - id: glass-button-display-1-scene
+    preset: scene-sender
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 3, P-437_R-2795: 1, P-721_R-1625: 4}
+  - id: glass-button-display-1-switch
+    preset: switch-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 0}
+  - id: glass-button-display-layout-2-1-colour
+    preset: colour-control-sensor
+    scope: 2
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-58_R-1157: 3, P-84_R-327: 9, P-757_R-5081: 1}
+  - id: glass-button-display-layout-2-1-preset
+    preset: preset-value-sender
+    scope: 5
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-58_R-1157: 3, P-84_R-327: 2}
+  - id: glass-button-display-layout-2-1-scene
+    preset: scene-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-58_R-1157: 3, P-84_R-327: 4}
+  - id: glass-button-display-layout-2-1-switch
+    preset: switch-key
+    scope: 2
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-58_R-1157: 0}
+  - id: glass-button-display-layout-2-2-colour
+    preset: colour-control-sensor
+    scope: 3
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-61_R-1432: 3, P-85_R-330: 9, P-861_R-5086: 1}
+  - id: glass-button-display-layout-2-2-preset
+    preset: preset-value-sender
+    scope: 9
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-61_R-1432: 3, P-85_R-330: 2}
+  - id: glass-button-display-layout-2-2-scene
+    preset: scene-sender
+    scope: 3
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-61_R-1432: 3, P-85_R-330: 4}
+  - id: glass-button-display-layout-2-2-switch
+    preset: switch-key
+    scope: 3
+    set: {P-1007_R-1007: 2, P-558_R-151: 7, P-61_R-1432: 0}
+  - id: glass-button-display-layout-3-1-blind
+    preset: blind-key
+    scope: 1
+    set: {P-1007_R-1007: 2, P-558_R-151: 2}
+  - id: glass-button-display-layout-3-1-colour
+    preset: colour-control-sensor
+    scope: 4
+    set: {P-1007_R-1007: 2, P-558_R-151: 4, P-559_R-261: 2, P-407_R-113: 9, P-757_R-5064: 1}
+  - id: glass-button-display-layout-3-1-dimmer
+    preset: dim-key
+    scope: 2
+    set: {P-1007_R-1007: 2, P-558_R-151: 1}
+  - id: glass-button-display-layout-3-1-preset
+    preset: preset-value-sender
+    scope: 13
+    set: {P-1007_R-1007: 2, P-558_R-151: 4, P-559_R-261: 0, P-407_R-276: 3}
+  - id: glass-button-display-layout-3-1-scene
+    preset: scene-sender
+    scope: 4
+    set: {P-1007_R-1007: 2, P-558_R-151: 3, P-46_R-332: 0}
+  - id: glass-button-display-layout-3-1-switch
+    preset: switch-key
+    scope: 4
+    set: {P-1007_R-1007: 2, P-558_R-151: 0, P-47_R-22: 0}
+  - id: glass-button-display-layout-4-1-colour
+    preset: colour-control-sensor
+    scope: 5
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-122_R-1941: 3, P-89_R-335: 9, P-912_R-5097: 1}
+  - id: glass-button-display-layout-4-1-preset
+    preset: preset-value-sender
+    scope: 17
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-122_R-1941: 3, P-89_R-335: 3}
+  - id: glass-button-display-layout-4-1-scene
+    preset: scene-sender
+    scope: 6
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-122_R-1941: 3, P-89_R-335: 4}
+  - id: glass-button-display-layout-4-1-switch
+    preset: switch-key
+    scope: 5
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-122_R-1941: 0}
+  - id: glass-button-display-layout-5-1-blind
+    preset: blind-key
+    scope: 2
+    set: {P-1007_R-1007: 2, P-560_R-167: 2}
+  - id: glass-button-display-layout-5-1-colour
+    preset: colour-control-sensor
+    scope: 6
+    set: {P-1007_R-1007: 2, P-560_R-167: 4, P-561_R-550: 2, P-48_R-1923: 9, P-912_R-5096: 1}
+  - id: glass-button-display-layout-5-1-dimmer
+    preset: dim-key
+    scope: 3
+    set: {P-1007_R-1007: 2, P-560_R-167: 1}
+  - id: glass-button-display-layout-5-1-preset
+    preset: preset-value-sender
+    scope: 21
+    set: {P-1007_R-1007: 2, P-560_R-167: 4, P-561_R-550: 0, P-48_R-115: 2}
+  - id: glass-button-display-layout-5-1-scene
+    preset: scene-sender
+    scope: 7
+    set: {P-1007_R-1007: 2, P-560_R-167: 3, P-54_R-549: 0}
+  - id: glass-button-display-layout-5-1-switch
+    preset: switch-key
+    scope: 6
+    set: {P-1007_R-1007: 2, P-560_R-167: 0, P-57_R-13: 0}
+  - id: glass-button-display-layout-6-1-colour
+    preset: colour-control-sensor
+    scope: 7
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-120_R-1940: 3, P-90_R-337: 9, P-913_R-5126: 1}
+  - id: glass-button-display-layout-6-1-preset
+    preset: preset-value-sender
+    scope: 25
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-120_R-1940: 3, P-90_R-337: 2}
+  - id: glass-button-display-layout-6-1-scene
+    preset: scene-sender
+    scope: 9
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-120_R-1940: 3, P-90_R-337: 4}
+  - id: glass-button-display-layout-6-1-switch
+    preset: switch-key
+    scope: 7
+    set: {P-1007_R-1007: 2, P-560_R-167: 7, P-120_R-1940: 0}
+  - id: glass-button-display-layout-6-2-colour
+    preset: colour-control-sensor
+    scope: 8
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-754_R-2979: 3, P-756_R-2991: 9, P-928_R-5225: 1}
+  - id: glass-button-display-layout-6-2-preset
+    preset: preset-value-sender
+    scope: 29
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-754_R-2979: 3, P-756_R-2991: 2}
+  - id: glass-button-display-layout-6-2-scene
+    preset: scene-sender
+    scope: 10
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-754_R-2979: 3, P-756_R-2991: 4}
+  - id: glass-button-display-layout-6-2-switch
+    preset: switch-key
+    scope: 8
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-754_R-2979: 0}
+  - id: glass-button-display-layout-6-3-colour
+    preset: colour-control-sensor
+    scope: 9
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-758_R-3012: 3, P-759_R-3018: 9, P-991_R-5226: 1}
+  - id: glass-button-display-layout-6-3-preset
+    preset: preset-value-sender
+    scope: 33
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-758_R-3012: 3, P-759_R-3018: 2}
+  - id: glass-button-display-layout-6-3-scene
+    preset: scene-sender
+    scope: 11
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-758_R-3012: 3, P-759_R-3018: 4}
+  - id: glass-button-display-layout-6-3-switch
+    preset: switch-key
+    scope: 9
+    set: {P-1021_R-1021: 2, P-145_R-1226: 7, P-758_R-3012: 0}
+  - id: glass-button-display-layout-6-4-colour
+    preset: colour-control-sensor
+    scope: 10
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-648_R-2718: 3, P-652_R-2722: 9, P-992_R-5233: 1}
+  - id: glass-button-display-layout-6-4-preset
+    preset: preset-value-sender
+    scope: 37
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-648_R-2718: 3, P-652_R-2722: 2}
+  - id: glass-button-display-layout-6-4-scene
+    preset: scene-sender
+    scope: 12
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-648_R-2718: 3, P-652_R-2722: 4}
+  - id: glass-button-display-layout-6-4-switch
+    preset: switch-key
+    scope: 10
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-648_R-2718: 0}
+  - id: glass-button-display-layout-6-5-colour
+    preset: colour-control-sensor
+    scope: 11
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-650_R-2720: 3, P-660_R-2724: 9, P-1006_R-5267: 1}
+  - id: glass-button-display-layout-6-5-preset
+    preset: preset-value-sender
+    scope: 41
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-650_R-2720: 3, P-660_R-2724: 2}
+  - id: glass-button-display-layout-6-5-scene
+    preset: scene-sender
+    scope: 13
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-650_R-2720: 3, P-660_R-2724: 4}
+  - id: glass-button-display-layout-6-5-switch
+    preset: switch-key
+    scope: 11
+    set: {P-1021_R-1021: 2, P-579_R-1142: 7, P-650_R-2720: 0}
+  - id: glass-button-display-layout-6-6-colour
+    preset: colour-control-sensor
+    scope: 12
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1031_R-5731: 3, P-1032_R-5737: 9, P-1033_R-5751: 1}
+  - id: glass-button-display-layout-6-6-preset
+    preset: preset-value-sender
+    scope: 45
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1031_R-5731: 3, P-1032_R-5737: 2}
+  - id: glass-button-display-layout-6-6-scene
+    preset: scene-sender
+    scope: 14
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1031_R-5731: 3, P-1032_R-5737: 4}
+  - id: glass-button-display-layout-6-6-switch
+    preset: switch-key
+    scope: 12
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1031_R-5731: 0}
+  - id: glass-button-display-layout-6-7-colour
+    preset: colour-control-sensor
+    scope: 13
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1028_R-5706: 3, P-1030_R-5712: 9, P-970_R-5725: 1}
+  - id: glass-button-display-layout-6-7-preset
+    preset: preset-value-sender
+    scope: 49
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1028_R-5706: 3, P-1030_R-5712: 2}
+  - id: glass-button-display-layout-6-7-scene
+    preset: scene-sender
+    scope: 15
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1028_R-5706: 3, P-1030_R-5712: 4}
+  - id: glass-button-display-layout-6-7-switch
+    preset: switch-key
+    scope: 13
+    set: {P-121_R-563: 2, P-680_R-2388: 7, P-1028_R-5706: 0}
+  - id: glass-button-display-layout-6-8-colour
+    preset: colour-control-sensor
+    scope: 14
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1214_R-201: 3, P-1238_R-209: 9, P-1239_R-213: 1}
+  - id: glass-button-display-layout-6-8-preset
+    preset: preset-value-sender
+    scope: 53
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1214_R-201: 3, P-1238_R-209: 2}
+  - id: glass-button-display-layout-6-8-scene
+    preset: scene-sender
+    scope: 16
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1214_R-201: 3, P-1238_R-209: 4}
+  - id: glass-button-display-layout-6-8-switch
+    preset: switch-key
+    scope: 14
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1214_R-201: 0}
+  - id: glass-button-display-layout-6-9-colour
+    preset: colour-control-sensor
+    scope: 15
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1038_R-196: 3, P-1215_R-202: 9, P-767_R-206: 1}
+  - id: glass-button-display-layout-6-9-preset
+    preset: preset-value-sender
+    scope: 57
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1038_R-196: 3, P-1215_R-202: 2}
+  - id: glass-button-display-layout-6-9-scene
+    preset: scene-sender
+    scope: 17
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1038_R-196: 3, P-1215_R-202: 4}
+  - id: glass-button-display-layout-6-9-switch
+    preset: switch-key
+    scope: 15
+    set: {P-121_R-563: 2, P-1235_R-7367: 7, P-1038_R-196: 0}
+  - id: glass-button-display-layout-6-10-colour
+    preset: colour-control-sensor
+    scope: 16
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1697_R-1920: 3, P-1698_R-1921: 9, P-1699_R-2334: 1}
+  - id: glass-button-display-layout-6-10-preset
+    preset: preset-value-sender
+    scope: 61
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1697_R-1920: 3, P-1698_R-1921: 2}
+  - id: glass-button-display-layout-6-10-scene
+    preset: scene-sender
+    scope: 18
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1697_R-1920: 3, P-1698_R-1921: 4}
+  - id: glass-button-display-layout-6-10-switch
+    preset: switch-key
+    scope: 16
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1697_R-1920: 0}
+  - id: glass-button-display-layout-6-11-colour
+    preset: colour-control-sensor
+    scope: 17
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1695_R-1907: 3, P-1696_R-1908: 9, P-1691_R-1735: 1}
+  - id: glass-button-display-layout-6-11-preset
+    preset: preset-value-sender
+    scope: 65
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1695_R-1907: 3, P-1696_R-1908: 2}
+  - id: glass-button-display-layout-6-11-scene
+    preset: scene-sender
+    scope: 19
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1695_R-1907: 3, P-1696_R-1908: 4}
+  - id: glass-button-display-layout-6-11-switch
+    preset: switch-key
+    scope: 17
+    set: {P-364_R-922: 2, P-1684_R-10505: 7, P-1695_R-1907: 0}
+  - id: glass-button-display-layout-6-12-colour
+    preset: colour-control-sensor
+    scope: 18
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1716_R-4855: 3, P-1717_R-4878: 9, P-1718_R-4880: 1}
+  - id: glass-button-display-layout-6-12-preset
+    preset: preset-value-sender
+    scope: 69
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1716_R-4855: 3, P-1717_R-4878: 2}
+  - id: glass-button-display-layout-6-12-scene
+    preset: scene-sender
+    scope: 20
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1716_R-4855: 3, P-1717_R-4878: 4}
+  - id: glass-button-display-layout-6-12-switch
+    preset: switch-key
+    scope: 18
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1716_R-4855: 0}
+  - id: glass-button-display-layout-6-13-colour
+    preset: colour-control-sensor
+    scope: 19
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1714_R-4389: 3, P-1715_R-4683: 9, P-1709_R-4860: 1}
+  - id: glass-button-display-layout-6-13-preset
+    preset: preset-value-sender
+    scope: 73
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1714_R-4389: 3, P-1715_R-4683: 2}
+  - id: glass-button-display-layout-6-13-scene
+    preset: scene-sender
+    scope: 21
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1714_R-4389: 3, P-1715_R-4683: 4}
+  - id: glass-button-display-layout-6-13-switch
+    preset: switch-key
+    scope: 19
+    set: {P-364_R-922: 2, P-1703_R-3688: 7, P-1714_R-4389: 0}
+  - id: glass-button-display-layout-6-14-colour
+    preset: colour-control-sensor
+    scope: 20
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1472_R-9066: 3, P-1473_R-9072: 9, P-1474_R-9086: 1}
+  - id: glass-button-display-layout-6-14-preset
+    preset: preset-value-sender
+    scope: 77
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1472_R-9066: 3, P-1473_R-9072: 2}
+  - id: glass-button-display-layout-6-14-scene
+    preset: scene-sender
+    scope: 22
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1472_R-9066: 3, P-1473_R-9072: 4}
+  - id: glass-button-display-layout-6-14-switch
+    preset: switch-key
+    scope: 20
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1472_R-9066: 0}
+  - id: glass-button-display-layout-6-15-colour
+    preset: colour-control-sensor
+    scope: 21
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1469_R-9041: 3, P-1471_R-9047: 9, P-1455_R-9060: 1}
+  - id: glass-button-display-layout-6-15-preset
+    preset: preset-value-sender
+    scope: 81
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1469_R-9041: 3, P-1471_R-9047: 2}
+  - id: glass-button-display-layout-6-15-scene
+    preset: scene-sender
+    scope: 23
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1469_R-9041: 3, P-1471_R-9047: 4}
+  - id: glass-button-display-layout-6-15-switch
+    preset: switch-key
+    scope: 21
+    set: {P-365_R-923: 2, P-1441_R-8634: 7, P-1469_R-9041: 0}
+  - id: glass-button-display-layout-6-16-colour
+    preset: colour-control-sensor
+    scope: 22
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1750_R-7604: 3, P-1751_R-7648: 9, P-1752_R-7665: 1}
+  - id: glass-button-display-layout-6-16-preset
+    preset: preset-value-sender
+    scope: 85
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1750_R-7604: 3, P-1751_R-7648: 2}
+  - id: glass-button-display-layout-6-16-scene
+    preset: scene-sender
+    scope: 24
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1750_R-7604: 3, P-1751_R-7648: 4}
+  - id: glass-button-display-layout-6-16-switch
+    preset: switch-key
+    scope: 22
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1750_R-7604: 0}
+  - id: glass-button-display-layout-6-17-colour
+    preset: colour-control-sensor
+    scope: 23
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1748_R-7580: 3, P-1749_R-7591: 9, P-1743_R-7452: 1}
+  - id: glass-button-display-layout-6-17-preset
+    preset: preset-value-sender
+    scope: 89
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1748_R-7580: 3, P-1749_R-7591: 2}
+  - id: glass-button-display-layout-6-17-scene
+    preset: scene-sender
+    scope: 25
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1748_R-7580: 3, P-1749_R-7591: 4}
+  - id: glass-button-display-layout-6-17-switch
+    preset: switch-key
+    scope: 23
+    set: {P-365_R-923: 2, P-1737_R-7295: 7, P-1748_R-7580: 0}
+  - id: glass-button-display-layout-6-18-colour
+    preset: colour-control-sensor
+    scope: 24
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1787_R-10731: 3, P-1788_R-10737: 9, P-1789_R-10751: 1}
+  - id: glass-button-display-layout-6-18-preset
+    preset: preset-value-sender
+    scope: 93
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1787_R-10731: 3, P-1788_R-10737: 2}
+  - id: glass-button-display-layout-6-18-scene
+    preset: scene-sender
+    scope: 26
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1787_R-10731: 3, P-1788_R-10737: 4}
+  - id: glass-button-display-layout-6-18-switch
+    preset: switch-key
+    scope: 24
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1787_R-10731: 0}
+  - id: glass-button-display-layout-6-19-colour
+    preset: colour-control-sensor
+    scope: 25
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1784_R-10706: 3, P-1786_R-10712: 9, P-1770_R-10725: 1}
+  - id: glass-button-display-layout-6-19-preset
+    preset: preset-value-sender
+    scope: 97
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1784_R-10706: 3, P-1786_R-10712: 2}
+  - id: glass-button-display-layout-6-19-scene
+    preset: scene-sender
+    scope: 27
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1784_R-10706: 3, P-1786_R-10712: 4}
+  - id: glass-button-display-layout-6-19-switch
+    preset: switch-key
+    scope: 25
+    set: {P-366_R-924: 2, P-1756_R-431: 7, P-1784_R-10706: 0}
+  - id: glass-button-display-layout-6-20-colour
+    preset: colour-control-sensor
+    scope: 26
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1998_R-11100: 3, P-2000_R-11124: 9, P-2001_R-11134: 1}
+  - id: glass-button-display-layout-6-20-preset
+    preset: preset-value-sender
+    scope: 101
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1998_R-11100: 3, P-2000_R-11124: 2}
+  - id: glass-button-display-layout-6-20-scene
+    preset: scene-sender
+    scope: 28
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1998_R-11100: 3, P-2000_R-11124: 4}
+  - id: glass-button-display-layout-6-20-switch
+    preset: switch-key
+    scope: 26
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1998_R-11100: 0}
+  - id: glass-button-display-layout-6-21-colour
+    preset: colour-control-sensor
+    scope: 27
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1997_R-11086: 3, P-1999_R-11111: 9, P-1992_R-12151: 1}
+  - id: glass-button-display-layout-6-21-preset
+    preset: preset-value-sender
+    scope: 105
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1997_R-11086: 3, P-1999_R-11111: 2}
+  - id: glass-button-display-layout-6-21-scene
+    preset: scene-sender
+    scope: 29
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1997_R-11086: 3, P-1999_R-11111: 4}
+  - id: glass-button-display-layout-6-21-switch
+    preset: switch-key
+    scope: 27
+    set: {P-366_R-924: 2, P-1986_R-12129: 7, P-1997_R-11086: 0}
+  - id: glass-button-display-layout-7-1-scene
+    preset: scene-sender
+    scope: 30
+    set: {P-1601_R-1601: 0, P-1605_R-1605: 2}
+  - id: glass-button-display-layout-8-1-colour
+    preset: colour-control-sensor
+    scope: 28
+    set: {P-6_R-21: 1, P-112_R-264: 2, P-2188_R-37: 3, P-78_R-2135: 9, P-675_R-1990: 1}
+  - id: glass-button-display-layout-8-1-preset
+    preset: preset-value-sender
+    scope: 109
+    set: {P-6_R-21: 1, P-112_R-264: 2, P-2188_R-37: 3, P-78_R-2135: 2}
+  - id: glass-button-display-layout-8-1-scene
+    preset: scene-sender
+    scope: 31
+    set: {P-6_R-21: 1, P-112_R-264: 2, P-2188_R-37: 3, P-78_R-2135: 4}
+  - id: glass-button-display-layout-8-1-switch
+    preset: switch-key
+    scope: 28
+    set: {P-6_R-21: 1, P-112_R-264: 2, P-2188_R-37: 0}
+  - id: glass-button-display-layout-9-1-colour
+    preset: colour-control-sensor
+    scope: 29
+    set: {P-6_R-21: 1, P-112_R-264: 1, P-146_R-2091: 3, P-78_R-214: 9, P-50_R-1970: 1}
+  - id: glass-button-display-layout-9-1-preset
+    preset: preset-value-sender
+    scope: 113
+    set: {P-6_R-21: 1, P-112_R-264: 1, P-146_R-2091: 3, P-78_R-214: 2}
+  - id: glass-button-display-layout-9-1-scene
+    preset: scene-sender
+    scope: 32
+    set: {P-6_R-21: 1, P-112_R-264: 1, P-146_R-2091: 3, P-78_R-214: 4}
+  - id: glass-button-display-layout-9-1-switch
+    preset: switch-key
+    scope: 29
+    set: {P-6_R-21: 1, P-112_R-264: 1, P-146_R-2091: 0}
+  - id: glass-button-display-layout-10-1-colour
+    preset: colour-control-sensor
+    scope: 30
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1009_R-2412: 3, P-85_R-2764: 9, P-861_R-5140: 1}
+  - id: glass-button-display-layout-10-1-preset
+    preset: preset-value-sender
+    scope: 117
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1009_R-2412: 3, P-85_R-2764: 2}
+  - id: glass-button-display-layout-10-1-scene
+    preset: scene-sender
+    scope: 33
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1009_R-2412: 3, P-85_R-2764: 4}
+  - id: glass-button-display-layout-10-1-switch
+    preset: switch-key
+    scope: 30
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1009_R-2412: 0}
+  - id: glass-button-display-layout-10-2-colour
+    preset: colour-control-sensor
+    scope: 31
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1013_R-3593: 3, P-759_R-3432: 9, P-991_R-5228: 1}
+  - id: glass-button-display-layout-10-2-preset
+    preset: preset-value-sender
+    scope: 121
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1013_R-3593: 3, P-759_R-3432: 2}
+  - id: glass-button-display-layout-10-2-scene
+    preset: scene-sender
+    scope: 34
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1013_R-3593: 3, P-759_R-3432: 4}
+  - id: glass-button-display-layout-10-2-switch
+    preset: switch-key
+    scope: 31
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1013_R-3593: 0}
+  - id: glass-button-display-layout-10-3-colour
+    preset: colour-control-sensor
+    scope: 32
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1074_R-7055: 3, P-1032_R-7064: 9, P-1033_R-7091: 1}
+  - id: glass-button-display-layout-10-3-preset
+    preset: preset-value-sender
+    scope: 125
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1074_R-7055: 3, P-1032_R-7064: 2}
+  - id: glass-button-display-layout-10-3-scene
+    preset: scene-sender
+    scope: 35
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1074_R-7055: 3, P-1032_R-7064: 4}
+  - id: glass-button-display-layout-10-3-switch
+    preset: switch-key
+    scope: 32
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1074_R-7055: 0}
+  - id: glass-button-display-layout-10-4-colour
+    preset: colour-control-sensor
+    scope: 33
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1733_R-6313: 3, P-1698_R-1922: 9, P-1699_R-6328: 1}
+  - id: glass-button-display-layout-10-4-preset
+    preset: preset-value-sender
+    scope: 129
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1733_R-6313: 3, P-1698_R-1922: 2}
+  - id: glass-button-display-layout-10-4-scene
+    preset: scene-sender
+    scope: 36
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1733_R-6313: 3, P-1698_R-1922: 4}
+  - id: glass-button-display-layout-10-4-switch
+    preset: switch-key
+    scope: 33
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1733_R-6313: 0}
+  - id: glass-button-display-layout-10-5-colour
+    preset: colour-control-sensor
+    scope: 34
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1512_R-10194: 3, P-1473_R-10203: 9, P-1474_R-10230: 1}
+  - id: glass-button-display-layout-10-5-preset
+    preset: preset-value-sender
+    scope: 133
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1512_R-10194: 3, P-1473_R-10203: 2}
+  - id: glass-button-display-layout-10-5-scene
+    preset: scene-sender
+    scope: 37
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1512_R-10194: 3, P-1473_R-10203: 4}
+  - id: glass-button-display-layout-10-5-switch
+    preset: switch-key
+    scope: 34
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1512_R-10194: 0}
+  - id: glass-button-display-layout-10-6-colour
+    preset: colour-control-sensor
+    scope: 35
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1821_R-11695: 3, P-1788_R-11704: 9, P-1789_R-11731: 1}
+  - id: glass-button-display-layout-10-6-preset
+    preset: preset-value-sender
+    scope: 137
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1821_R-11695: 3, P-1788_R-11704: 2}
+  - id: glass-button-display-layout-10-6-scene
+    preset: scene-sender
+    scope: 38
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1821_R-11695: 3, P-1788_R-11704: 4}
+  - id: glass-button-display-layout-10-6-switch
+    preset: switch-key
+    scope: 35
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1821_R-11695: 0}
+  - id: glass-button-display-layout-11-1-blind
+    preset: blind-key
+    scope: 3
+    set: {P-1021_R-1021: 2, P-145_R-1226: 2}
+  - id: glass-button-display-layout-11-1-colour
+    preset: colour-control-sensor
+    scope: 36
+    set: {P-1021_R-1021: 2, P-145_R-1226: 4, P-768_R-3148: 0, P-769_R-3151: 9, P-928_R-5161: 1}
+  - id: glass-button-display-layout-11-1-dimmer
+    preset: dim-key
+    scope: 4
+    set: {P-1021_R-1021: 2, P-145_R-1226: 1}
+  - id: glass-button-display-layout-11-1-preset
+    preset: preset-value-sender
+    scope: 141
+    set: {P-1021_R-1021: 2, P-145_R-1226: 4, P-768_R-3148: 0, P-769_R-3151: 2}
+  - id: glass-button-display-layout-11-1-scene
+    preset: scene-sender
+    scope: 39
+    set: {P-1021_R-1021: 2, P-145_R-1226: 3, P-782_R-3622: 0}
+  - id: glass-button-display-layout-11-1-switch
+    preset: switch-key
+    scope: 36
+    set: {P-1021_R-1021: 2, P-145_R-1226: 0, P-678_R-1272: 0}
+  - id: glass-button-display-layout-11-2-blind
+    preset: blind-key
+    scope: 4
+    set: {P-1021_R-1021: 2, P-579_R-1142: 2}
+  - id: glass-button-display-layout-11-2-colour
+    preset: colour-control-sensor
+    scope: 37
+    set: {P-1021_R-1021: 2, P-579_R-1142: 4, P-698_R-2753: 0, P-699_R-2755: 9, P-992_R-5230: 1}
+  - id: glass-button-display-layout-11-2-dimmer
+    preset: dim-key
+    scope: 5
+    set: {P-1021_R-1021: 2, P-579_R-1142: 1}
+  - id: glass-button-display-layout-11-2-preset
+    preset: preset-value-sender
+    scope: 145
+    set: {P-1021_R-1021: 2, P-579_R-1142: 4, P-698_R-2753: 0, P-699_R-2755: 2}
+  - id: glass-button-display-layout-11-2-scene
+    preset: scene-sender
+    scope: 41
+    set: {P-1021_R-1021: 2, P-579_R-1142: 3, P-706_R-2781: 0}
+  - id: glass-button-display-layout-11-2-switch
+    preset: switch-key
+    scope: 37
+    set: {P-1021_R-1021: 2, P-579_R-1142: 0, P-646_R-1883: 0}
+  - id: glass-button-display-layout-11-3-blind
+    preset: blind-key
+    scope: 5
+    set: {P-121_R-563: 2, P-680_R-2388: 2}
+  - id: glass-button-display-layout-11-3-colour
+    preset: colour-control-sensor
+    scope: 38
+    set: {P-121_R-563: 2, P-680_R-2388: 4, P-692_R-5260: 0, P-693_R-5266: 9, P-970_R-5381: 1}
+  - id: glass-button-display-layout-11-3-dimmer
+    preset: dim-key
+    scope: 6
+    set: {P-121_R-563: 2, P-680_R-2388: 1}
+  - id: glass-button-display-layout-11-3-preset
+    preset: preset-value-sender
+    scope: 149
+    set: {P-121_R-563: 2, P-680_R-2388: 4, P-692_R-5260: 0, P-693_R-5266: 2}
+  - id: glass-button-display-layout-11-3-scene
+    preset: scene-sender
+    scope: 43
+    set: {P-121_R-563: 2, P-680_R-2388: 3, P-1035_R-5863: 0}
+  - id: glass-button-display-layout-11-3-switch
+    preset: switch-key
+    scope: 38
+    set: {P-121_R-563: 2, P-680_R-2388: 0, P-682_R-2530: 0}
+  - id: glass-button-display-layout-11-4-blind
+    preset: blind-key
+    scope: 6
+    set: {P-121_R-563: 2, P-1235_R-7367: 2}
+  - id: glass-button-display-layout-11-4-colour
+    preset: colour-control-sensor
+    scope: 39
+    set: {P-121_R-563: 2, P-1235_R-7367: 4, P-697_R-6657: 0, P-705_R-6026: 9, P-767_R-7449: 1}
+  - id: glass-button-display-layout-11-4-dimmer
+    preset: dim-key
+    scope: 7
+    set: {P-121_R-563: 2, P-1235_R-7367: 1}
+  - id: glass-button-display-layout-11-4-preset
+    preset: preset-value-sender
+    scope: 153
+    set: {P-121_R-563: 2, P-1235_R-7367: 4, P-697_R-6657: 0, P-705_R-6026: 2}
+  - id: glass-button-display-layout-11-4-scene
+    preset: scene-sender
+    scope: 45
+    set: {P-121_R-563: 2, P-1235_R-7367: 3, P-1240_R-257: 0}
+  - id: glass-button-display-layout-11-4-switch
+    preset: switch-key
+    scope: 39
+    set: {P-121_R-563: 2, P-1235_R-7367: 0, P-1236_R-7368: 0}
+  - id: glass-button-display-layout-11-5-blind
+    preset: blind-key
+    scope: 7
+    set: {P-364_R-922: 2, P-1684_R-10505: 2}
+  - id: glass-button-display-layout-11-5-colour
+    preset: colour-control-sensor
+    scope: 40
+    set: {P-364_R-922: 2, P-1684_R-10505: 4, P-1688_R-1593: 0, P-1689_R-1594: 9, P-1691_R-1736: 1}
+  - id: glass-button-display-layout-11-5-dimmer
+    preset: dim-key
+    scope: 8
+    set: {P-364_R-922: 2, P-1684_R-10505: 1}
+  - id: glass-button-display-layout-11-5-preset
+    preset: preset-value-sender
+    scope: 157
+    set: {P-364_R-922: 2, P-1684_R-10505: 4, P-1688_R-1593: 0, P-1689_R-1594: 2}
+  - id: glass-button-display-layout-11-5-scene
+    preset: scene-sender
+    scope: 47
+    set: {P-364_R-922: 2, P-1684_R-10505: 3, P-1700_R-2967: 0}
+  - id: glass-button-display-layout-11-5-switch
+    preset: switch-key
+    scope: 40
+    set: {P-364_R-922: 2, P-1684_R-10505: 0, P-1685_R-424: 0}
+  - id: glass-button-display-layout-11-6-blind
+    preset: blind-key
+    scope: 8
+    set: {P-364_R-922: 2, P-1703_R-3688: 2}
+  - id: glass-button-display-layout-11-6-colour
+    preset: colour-control-sensor
+    scope: 41
+    set: {P-364_R-922: 2, P-1703_R-3688: 4, P-1707_R-3702: 0, P-1708_R-3703: 9, P-1709_R-3704: 1}
+  - id: glass-button-display-layout-11-6-dimmer
+    preset: dim-key
+    scope: 9
+    set: {P-364_R-922: 2, P-1703_R-3688: 1}
+  - id: glass-button-display-layout-11-6-preset
+    preset: preset-value-sender
+    scope: 161
+    set: {P-364_R-922: 2, P-1703_R-3688: 4, P-1707_R-3702: 0, P-1708_R-3703: 2}
+  - id: glass-button-display-layout-11-6-scene
+    preset: scene-sender
+    scope: 49
+    set: {P-364_R-922: 2, P-1703_R-3688: 3, P-1719_R-5021: 0}
+  - id: glass-button-display-layout-11-6-switch
+    preset: switch-key
+    scope: 41
+    set: {P-364_R-922: 2, P-1703_R-3688: 0, P-1704_R-3689: 0}
+  - id: glass-button-display-layout-11-7-blind
+    preset: blind-key
+    scope: 9
+    set: {P-365_R-923: 2, P-1441_R-8634: 2}
+  - id: glass-button-display-layout-11-7-colour
+    preset: colour-control-sensor
+    scope: 42
+    set: {P-365_R-923: 2, P-1441_R-8634: 4, P-1453_R-8716: 0, P-1454_R-8718: 9, P-1455_R-8732: 1}
+  - id: glass-button-display-layout-11-7-dimmer
+    preset: dim-key
+    scope: 10
+    set: {P-365_R-923: 2, P-1441_R-8634: 1}
+  - id: glass-button-display-layout-11-7-preset
+    preset: preset-value-sender
+    scope: 165
+    set: {P-365_R-923: 2, P-1441_R-8634: 4, P-1453_R-8716: 0, P-1454_R-8718: 2}
+  - id: glass-button-display-layout-11-7-scene
+    preset: scene-sender
+    scope: 51
+    set: {P-365_R-923: 2, P-1441_R-8634: 3, P-1476_R-9199: 0}
+  - id: glass-button-display-layout-11-7-switch
+    preset: switch-key
+    scope: 42
+    set: {P-365_R-923: 2, P-1441_R-8634: 0, P-1443_R-8636: 0}
+  - id: glass-button-display-layout-11-8-blind
+    preset: blind-key
+    scope: 10
+    set: {P-365_R-923: 2, P-1737_R-7295: 2}
+  - id: glass-button-display-layout-11-8-colour
+    preset: colour-control-sensor
+    scope: 43
+    set: {P-365_R-923: 2, P-1737_R-7295: 4, P-1741_R-7411: 0, P-1742_R-7418: 9, P-1743_R-6159: 1}
+  - id: glass-button-display-layout-11-8-dimmer
+    preset: dim-key
+    scope: 11
+    set: {P-365_R-923: 2, P-1737_R-7295: 1}
+  - id: glass-button-display-layout-11-8-preset
+    preset: preset-value-sender
+    scope: 169
+    set: {P-365_R-923: 2, P-1737_R-7295: 4, P-1741_R-7411: 0, P-1742_R-7418: 2}
+  - id: glass-button-display-layout-11-8-scene
+    preset: scene-sender
+    scope: 53
+    set: {P-365_R-923: 2, P-1737_R-7295: 3, P-1753_R-7678: 0}
+  - id: glass-button-display-layout-11-8-switch
+    preset: switch-key
+    scope: 43
+    set: {P-365_R-923: 2, P-1737_R-7295: 0, P-1738_R-7296: 0}
+  - id: glass-button-display-layout-11-9-blind
+    preset: blind-key
+    scope: 11
+    set: {P-366_R-924: 2, P-1756_R-431: 2}
+  - id: glass-button-display-layout-11-9-colour
+    preset: colour-control-sensor
+    scope: 44
+    set: {P-366_R-924: 2, P-1756_R-431: 4, P-1768_R-8125: 0, P-1769_R-8141: 9, P-1770_R-8359: 1}
+  - id: glass-button-display-layout-11-9-dimmer
+    preset: dim-key
+    scope: 12
+    set: {P-366_R-924: 2, P-1756_R-431: 1}
+  - id: glass-button-display-layout-11-9-preset
+    preset: preset-value-sender
+    scope: 173
+    set: {P-366_R-924: 2, P-1756_R-431: 4, P-1768_R-8125: 0, P-1769_R-8141: 2}
+  - id: glass-button-display-layout-11-9-scene
+    preset: scene-sender
+    scope: 55
+    set: {P-366_R-924: 2, P-1756_R-431: 3, P-1791_R-10864: 0}
+  - id: glass-button-display-layout-11-9-switch
+    preset: switch-key
+    scope: 44
+    set: {P-366_R-924: 2, P-1756_R-431: 0, P-1758_R-1641: 0}
+  - id: glass-button-display-layout-11-10-blind
+    preset: blind-key
+    scope: 12
+    set: {P-366_R-924: 2, P-1986_R-12129: 2}
+  - id: glass-button-display-layout-11-10-colour
+    preset: colour-control-sensor
+    scope: 45
+    set: {P-366_R-924: 2, P-1986_R-12129: 4, P-1990_R-10985: 0, P-1991_R-10987: 9, P-1992_R-12148: 1}
+  - id: glass-button-display-layout-11-10-dimmer
+    preset: dim-key
+    scope: 13
+    set: {P-366_R-924: 2, P-1986_R-12129: 1}
+  - id: glass-button-display-layout-11-10-preset
+    preset: preset-value-sender
+    scope: 177
+    set: {P-366_R-924: 2, P-1986_R-12129: 4, P-1990_R-10985: 0, P-1991_R-10987: 2}
+  - id: glass-button-display-layout-11-10-scene
+    preset: scene-sender
+    scope: 57
+    set: {P-366_R-924: 2, P-1986_R-12129: 3, P-2002_R-11168: 0}
+  - id: glass-button-display-layout-11-10-switch
+    preset: switch-key
+    scope: 45
+    set: {P-366_R-924: 2, P-1986_R-12129: 0, P-1987_R-10955: 0}
+  - id: glass-button-display-layout-12-1-blind
+    preset: blind-key-6
+    scope: 1
+    set: {P-1021_R-1021: 1, P-803_R-4303: 2, P-2234_R-92: 0, P-2235_R-189: 0}
+  - id: glass-button-display-layout-12-1-colour
+    preset: colour-control-sensor
+    scope: 46
+    set: {P-1021_R-1021: 1, P-803_R-4303: 3, P-971_R-548: 1, P-769_R-4409: 9, P-928_R-5229: 1}
+  - id: glass-button-display-layout-12-1-dimmer
+    preset: dim-key
+    scope: 14
+    set: {P-1021_R-1021: 1, P-803_R-4303: 1}
+  - id: glass-button-display-layout-12-1-preset
+    preset: preset-value-sender
+    scope: 181
+    set: {P-1021_R-1021: 1, P-803_R-4303: 3, P-971_R-548: 1, P-769_R-4409: 2}
+  - id: glass-button-display-layout-12-1-scene
+    preset: scene-sender
+    scope: 59
+    set: {P-1021_R-1021: 1, P-803_R-4303: 3, P-971_R-548: 1, P-769_R-4409: 4}
+  - id: glass-button-display-layout-12-1-switch
+    preset: switch-key
+    scope: 46
+    set: {P-1021_R-1021: 1, P-803_R-4303: 0}
+  - id: glass-button-display-layout-12-2-blind
+    preset: blind-key-6
+    scope: 2
+    set: {P-121_R-563: 1, P-1060_R-6731: 2, P-2234_R-92: 0, P-2235_R-189: 0}
+  - id: glass-button-display-layout-12-2-colour
+    preset: colour-control-sensor
+    scope: 47
+    set: {P-121_R-563: 1, P-1060_R-6731: 3, P-1064_R-6750: 1, P-693_R-6755: 9, P-970_R-6788: 1}
+  - id: glass-button-display-layout-12-2-dimmer
+    preset: dim-key
+    scope: 15
+    set: {P-121_R-563: 1, P-1060_R-6731: 1}
+  - id: glass-button-display-layout-12-2-preset
+    preset: preset-value-sender
+    scope: 185
+    set: {P-121_R-563: 1, P-1060_R-6731: 3, P-1064_R-6750: 1, P-693_R-6755: 2}
+  - id: glass-button-display-layout-12-2-scene
+    preset: scene-sender
+    scope: 60
+    set: {P-121_R-563: 1, P-1060_R-6731: 3, P-1064_R-6750: 1, P-693_R-6755: 4}
+  - id: glass-button-display-layout-12-2-switch
+    preset: switch-key
+    scope: 47
+    set: {P-121_R-563: 1, P-1060_R-6731: 0}
+  - id: glass-button-display-layout-12-3-blind
+    preset: blind-key-6
+    scope: 3
+    set: {P-364_R-922: 1, P-1722_R-5282: 2, P-2234_R-92: 0, P-2235_R-189: 0}
+  - id: glass-button-display-layout-12-3-colour
+    preset: colour-control-sensor
+    scope: 48
+    set: {P-364_R-922: 1, P-1722_R-5282: 3, P-1724_R-5363: 1, P-1689_R-5469: 9, P-970_R-8056: 1}
+  - id: glass-button-display-layout-12-3-dimmer
+    preset: dim-key
+    scope: 16
+    set: {P-364_R-922: 1, P-1722_R-5282: 1}
+  - id: glass-button-display-layout-12-3-preset
+    preset: preset-value-sender
+    scope: 189
+    set: {P-364_R-922: 1, P-1722_R-5282: 3, P-1724_R-5363: 1, P-1689_R-5469: 2}
+  - id: glass-button-display-layout-12-3-scene
+    preset: scene-sender
+    scope: 61
+    set: {P-364_R-922: 1, P-1722_R-5282: 3, P-1724_R-5363: 1, P-1689_R-5469: 4}
+  - id: glass-button-display-layout-12-3-switch
+    preset: switch-key
+    scope: 48
+    set: {P-364_R-922: 1, P-1722_R-5282: 0}
+  - id: glass-button-display-layout-12-4-blind
+    preset: blind-key-6
+    scope: 4
+    set: {P-365_R-923: 1, P-1498_R-9870: 2, P-2234_R-92: 0, P-2235_R-189: 0}
+  - id: glass-button-display-layout-12-4-colour
+    preset: colour-control-sensor
+    scope: 49
+    set: {P-365_R-923: 1, P-1498_R-9870: 3, P-1502_R-9889: 1, P-1454_R-9894: 9, P-1455_R-9927: 1}
+  - id: glass-button-display-layout-12-4-dimmer
+    preset: dim-key
+    scope: 17
+    set: {P-365_R-923: 1, P-1498_R-9870: 1}
+  - id: glass-button-display-layout-12-4-preset
+    preset: preset-value-sender
+    scope: 193
+    set: {P-365_R-923: 1, P-1498_R-9870: 3, P-1502_R-9889: 1, P-1454_R-9894: 2}
+  - id: glass-button-display-layout-12-4-scene
+    preset: scene-sender
+    scope: 62
+    set: {P-365_R-923: 1, P-1498_R-9870: 3, P-1502_R-9889: 1, P-1454_R-9894: 4}
+  - id: glass-button-display-layout-12-4-switch
+    preset: switch-key
+    scope: 49
+    set: {P-365_R-923: 1, P-1498_R-9870: 0}
+  - id: glass-button-display-layout-12-5-blind
+    preset: blind-key-6
+    scope: 5
+    set: {P-366_R-924: 1, P-1813_R-11520: 2, P-2234_R-92: 0, P-2235_R-189: 0}
+  - id: glass-button-display-layout-12-5-colour
+    preset: colour-control-sensor
+    scope: 50
+    set: {P-366_R-924: 1, P-1813_R-11520: 3, P-1815_R-11527: 1, P-1769_R-11532: 9, P-1770_R-11565: 1}
+  - id: glass-button-display-layout-12-5-dimmer
+    preset: dim-key
+    scope: 18
+    set: {P-366_R-924: 1, P-1813_R-11520: 1}
+  - id: glass-button-display-layout-12-5-preset
+    preset: preset-value-sender
+    scope: 197
+    set: {P-366_R-924: 1, P-1813_R-11520: 3, P-1815_R-11527: 1, P-1769_R-11532: 2}
+  - id: glass-button-display-layout-12-5-scene
+    preset: scene-sender
+    scope: 63
+    set: {P-366_R-924: 1, P-1813_R-11520: 3, P-1815_R-11527: 1, P-1769_R-11532: 4}
+  - id: glass-button-display-layout-12-5-switch
+    preset: switch-key
+    scope: 50
+    set: {P-366_R-924: 1, P-1813_R-11520: 0}
+  - id: glass-button-display-layout-13-1-colour
+    preset: colour-control-sensor
+    scope: 51
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1008_R-5268: 3, P-84_R-2519: 9, P-757_R-5130: 1}
+  - id: glass-button-display-layout-13-1-preset
+    preset: preset-value-sender
+    scope: 201
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1008_R-5268: 3, P-84_R-2519: 2}
+  - id: glass-button-display-layout-13-1-scene
+    preset: scene-sender
+    scope: 64
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1008_R-5268: 3, P-84_R-2519: 4}
+  - id: glass-button-display-layout-13-1-switch
+    preset: switch-key
+    scope: 51
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 5, P-1008_R-5268: 0}
+  - id: glass-button-display-layout-13-2-colour
+    preset: colour-control-sensor
+    scope: 52
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1012_R-3590: 3, P-756_R-3033: 9, P-928_R-5227: 1}
+  - id: glass-button-display-layout-13-2-preset
+    preset: preset-value-sender
+    scope: 205
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1012_R-3590: 3, P-756_R-3033: 2}
+  - id: glass-button-display-layout-13-2-scene
+    preset: scene-sender
+    scope: 65
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1012_R-3590: 3, P-756_R-3033: 4}
+  - id: glass-button-display-layout-13-2-switch
+    preset: switch-key
+    scope: 52
+    set: {P-1021_R-1021: 1, P-803_R-4303: 5, P-1012_R-3590: 0}
+  - id: glass-button-display-layout-13-3-colour
+    preset: colour-control-sensor
+    scope: 53
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1072_R-7009: 3, P-1030_R-7018: 9, P-970_R-7044: 1}
+  - id: glass-button-display-layout-13-3-preset
+    preset: preset-value-sender
+    scope: 209
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1072_R-7009: 3, P-1030_R-7018: 2}
+  - id: glass-button-display-layout-13-3-scene
+    preset: scene-sender
+    scope: 66
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1072_R-7009: 3, P-1030_R-7018: 4}
+  - id: glass-button-display-layout-13-3-switch
+    preset: switch-key
+    scope: 53
+    set: {P-121_R-563: 1, P-1060_R-6731: 5, P-1072_R-7009: 0}
+  - id: glass-button-display-layout-13-4-colour
+    preset: colour-control-sensor
+    scope: 54
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1732_R-6302: 3, P-1696_R-1919: 9, P-1691_R-6304: 1}
+  - id: glass-button-display-layout-13-4-preset
+    preset: preset-value-sender
+    scope: 213
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1732_R-6302: 3, P-1696_R-1919: 2}
+  - id: glass-button-display-layout-13-4-scene
+    preset: scene-sender
+    scope: 67
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1732_R-6302: 3, P-1696_R-1919: 4}
+  - id: glass-button-display-layout-13-4-switch
+    preset: switch-key
+    scope: 54
+    set: {P-364_R-922: 1, P-1722_R-5282: 5, P-1732_R-6302: 0}
+  - id: glass-button-display-layout-13-5-colour
+    preset: colour-control-sensor
+    scope: 55
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1510_R-10148: 3, P-1471_R-10157: 9, P-1455_R-10183: 1}
+  - id: glass-button-display-layout-13-5-preset
+    preset: preset-value-sender
+    scope: 217
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1510_R-10148: 3, P-1471_R-10157: 2}
+  - id: glass-button-display-layout-13-5-scene
+    preset: scene-sender
+    scope: 68
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1510_R-10148: 3, P-1471_R-10157: 4}
+  - id: glass-button-display-layout-13-5-switch
+    preset: switch-key
+    scope: 55
+    set: {P-365_R-923: 1, P-1498_R-9870: 5, P-1510_R-10148: 0}
+  - id: glass-button-display-layout-13-6-colour
+    preset: colour-control-sensor
+    scope: 56
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1819_R-11649: 3, P-1786_R-11658: 9, P-1770_R-11684: 1}
+  - id: glass-button-display-layout-13-6-preset
+    preset: preset-value-sender
+    scope: 221
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1819_R-11649: 3, P-1786_R-11658: 2}
+  - id: glass-button-display-layout-13-6-scene
+    preset: scene-sender
+    scope: 69
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1819_R-11649: 3, P-1786_R-11658: 4}
+  - id: glass-button-display-layout-13-6-switch
+    preset: switch-key
+    scope: 56
+    set: {P-366_R-924: 1, P-1813_R-11520: 5, P-1819_R-11649: 0}
+  - id: glass-button-display-layout-14-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {module: mdt/indoor-climate-sensor, instance: 1}
+    set:
+      - {param: P-2010_R-708, value: 1}
+      - {param: P-2011_R-710, value: 10}
+    provides: [mdt/indoor-climate-sensor#1/indoor-climate-sensor]
+    verification: inferred

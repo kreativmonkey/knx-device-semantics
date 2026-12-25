@@ -35,18 +35,70 @@ uv run kds build
    vocabulary when the source `knx_master.xml` changes.
 2. Run `uv run kds scaffold <source> --app <full-id> --variant <variant>`. Add
    `--channel <relative-id>` to limit the local scaffold comments for a large device.
+   The command saves the full fingerprint under `local/devices/` and initializes the
+   repository fingerprint for a new version with `derived_activation: true`.
 3. Fill in the usable blocks and profiles. Check roles against the standard first, then reuse
    the existing extensions and generic profile types. Use the fingerprint to check relative
    IDs, DPTs and parameter domains. Use a channel or module scope for a specific instance,
    or `scope: {application: true}` for application-wide settings and devices without channels.
    Record the evidence with an appropriate verification level and source.
 4. Delete generated scaffold comments and inspect the diff for manufacturer material.
-5. Run `just validate`, `just build`, `just lint` and `just test` before opening a PR.
+5. Run `uv run kds validate --full <device-directory>` against the local full fingerprints.
+   Run `uv run kds fingerprint <source> --app <full-id> --variant <variant> --subset`
+   for each affected version. Run `just validate`, `just build`, `just lint` and
+   `just test` before opening a PR.
    Describe the application versions covered and the evidence for the semantics.
 
-For a firmware update, fingerprint the new version and run `kds diff` against a covered
-version. Review the reported changes and provisionally add the new version to `application.yaml`.
-Validate both versions with the shared YAML and retain the new version only if validation passes.
+The published subset keeps the refs that the expanded semantics and profiles use, the
+selectors their ETS activation depends on, and the channel and module identities needed
+for expansion. OpenKNX (`M-00FA`) publishes the full fingerprint. CI reads fingerprints
+from the repository and reports missing or unused subset records through R22.
+
+For applications using derived activation, select the exact ETS references for
+each block. The fingerprint supplies their visibility. Use an authored `when`
+where a visible reference changes its meaning with a parameter value. R08 uses
+settled parameter values after ETS assignments and withholds a failing preset. Bind the
+concrete selectors in the module include. An include can select named `blocks`
+from a shared module and specify the firmware `versions` that use its selectors.
+Use profile prerequisites to preserve existing shared settings and prove that
+the configured references are visible after the profile's writes.
+
+Apply the relevant `library/families.yaml` checklist to each covered version.
+Record `covered` after mapping the feature, `not_present` when the product lacks
+the feature, and `{open: <reason>}` for a known review gap.
+
+For a firmware update, generate the full fingerprint for each version with `kds fingerprint`
+and run `kds diff` against the application directory. Review the reported changes and
+provisionally add the new version to `application.yaml`.
+Check the shared mappings against ETS activation for both builds, then validate both versions
+in the combined entry. Use a separate product or layout variant if the shared mappings cannot
+apply. A fingerprint-only entry can retain that version's identity while its semantics are pending.
 Use `gzip -dc` to inspect a fingerprint.
-With the same product archive and arguments, add `--check` to compare the stored gzip bytes.
-[Firmware instructions](AGENTS.md#extend-firmware-coverage)
+With the same product archive and arguments, add `--check` to regenerate the published
+fingerprint and compare its gzip bytes.
+Before declaring an alternate build, use `kds fingerprint --compare <canonical-source>`
+with the alternate source. The command checks the canonical fingerprint, compares the full expanded
+records and normalized ETS activation facts, and prints the evidence for the version and build
+hash. Add that evidence to `compatible_build_hashes`. Check each source with `--check` and repeat
+the comparison after replacing the canonical fingerprint. [Firmware instructions](AGENTS.md#extend-firmware-coverage)
+
+For native ETS module instances, select the ModuleDef or slot and bind local KO and
+parameter refs. For regular flat IDs, bind a series with its first ref, count and
+numeric stride. Use explicit selectors for irregular entries and review the R23 count
+during validation. Repeated profiles can share a preset definition and supply an instance
+and native settings per row. [Module and profile syntax](AGENTS.md#reuse-a-module)
+
+Use `activation_conditions` for hardware or layout visibility in legacy mappings
+and `profile_prerequisites` for preset-only checks. An `instance_count_param` applies
+to a module instance and preserves the user's count when a profile is applied.
+
+`kds build` writes `dist/knx-device-semantics.json.gz`. The 2.0 bundle shares
+templates across applications. Its Python reader expands the same application view
+as format 1.2. [Release reader](README.md#use-the-release-bundle)
+
+Review R05 by separating missing ETS typing from a declared subtype difference. A sourced
+equivalence applies within the listed semantics file or local block and only to its
+selected ref. A native ref can cover the same function in repeated ETS module instances.
+Use a full ref pattern for a stable numbering template. Verify the ETS mode and provide
+a rationale and public source for the function. Preserve evidence for objects whose DPT
+is absent. [DPT equivalences](vocab/dpt-equivalences.yaml)

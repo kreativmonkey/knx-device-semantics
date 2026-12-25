@@ -1,0 +1,224 @@
+presets:
+  blind-key:
+    implements: input.blind
+    title: Move and stop a blind from a button
+    verification: inferred
+    module: mdt/blind-key
+    block: blind-key
+  dim-key:
+    implements: input.light-dim
+    title: Switch and dim a light
+    verification: inferred
+    module: mdt/dim-key
+    block: dim-key
+  switch-key:
+    implements: input.light-switch
+    title: Send a switch command
+    verification: inferred
+    module: mdt/switch-key
+    block: switch-key
+  preset-value-sender:
+    implements: button.value-send
+    title: Send a preset value from a button
+    verification: inferred
+    module: mdt/preset-value-sender
+    block: preset-value-sender
+  scene-sender:
+    implements: scene.trigger
+    title: Send a scene from a button
+    verification: inferred
+    module: mdt/scene-sender
+    block: scene-sender
+profiles:
+  - id: glass-button-plus-1-blind
+    preset: blind-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 2}
+  - id: glass-button-plus-1-dimmer
+    preset: dim-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 1}
+  - id: glass-button-plus-1-switch
+    preset: switch-key
+    scope: 1
+    set: {P-1007_R-1007: 1, P-1014_R-1014: 0}
+  - id: glass-button-plus-2-blind
+    preset: blind-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 2}
+  - id: glass-button-plus-2-dimmer
+    preset: dim-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 1}
+  - id: glass-button-plus-2-switch
+    preset: switch-key
+    scope: 2
+    set: {P-1021_R-1021: 1, P-1028_R-1028: 0}
+  - id: glass-button-plus-3-blind
+    preset: blind-key
+    scope: 3
+    set: {P-563_R-563: 1, P-566_R-566: 2}
+  - id: glass-button-plus-3-dimmer
+    preset: dim-key
+    scope: 3
+    set: {P-563_R-563: 1, P-566_R-566: 1}
+  - id: glass-button-plus-3-switch
+    preset: switch-key
+    scope: 3
+    set: {P-563_R-563: 1, P-566_R-566: 0}
+  - id: glass-button-plus-4-blind
+    preset: blind-key
+    scope: 4
+    set: {P-564_R-564: 1, P-768_R-768: 2}
+  - id: glass-button-plus-4-dimmer
+    preset: dim-key
+    scope: 4
+    set: {P-564_R-564: 1, P-768_R-768: 1}
+  - id: glass-button-plus-4-switch
+    preset: switch-key
+    scope: 4
+    set: {P-564_R-564: 1, P-768_R-768: 0}
+  - id: glass-button-plus-layout-2-1-dimmer
+    preset: dim-key
+    scope: 5
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 1}
+  - id: glass-button-plus-layout-2-1-preset
+    preset: preset-value-sender
+    scope: 1
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 256, P-96_R-96: 0}
+  - id: glass-button-plus-layout-2-1-scene
+    preset: scene-sender
+    scope: 1
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 3}
+  - id: glass-button-plus-layout-2-1-switch
+    preset: switch-key
+    scope: 5
+    set: {P-1007_R-1007: 2, UP-5500_R-5500: 0, UP-5501_R-5501: 0}
+  - id: glass-button-plus-layout-2-2-dimmer
+    preset: dim-key
+    scope: 6
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 1}
+  - id: glass-button-plus-layout-2-2-preset
+    preset: preset-value-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 256, P-115_R-115: 0}
+  - id: glass-button-plus-layout-2-2-scene
+    preset: scene-sender
+    scope: 2
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 3}
+  - id: glass-button-plus-layout-2-2-switch
+    preset: switch-key
+    scope: 6
+    set: {P-1007_R-1007: 2, UP-5559_R-5559: 0, UP-5560_R-5560: 0}
+  - id: glass-button-plus-layout-2-3-dimmer
+    preset: dim-key
+    scope: 7
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 1}
+  - id: glass-button-plus-layout-2-3-preset
+    preset: preset-value-sender
+    scope: 3
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 256, P-134_R-134: 0}
+  - id: glass-button-plus-layout-2-3-scene
+    preset: scene-sender
+    scope: 3
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 3}
+  - id: glass-button-plus-layout-2-3-switch
+    preset: switch-key
+    scope: 7
+    set: {P-1021_R-1021: 2, UP-5618_R-5618: 0, UP-5619_R-5619: 0}
+  - id: glass-button-plus-layout-2-4-dimmer
+    preset: dim-key
+    scope: 8
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 1}
+  - id: glass-button-plus-layout-2-4-preset
+    preset: preset-value-sender
+    scope: 4
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 256, P-153_R-153: 0}
+  - id: glass-button-plus-layout-2-4-scene
+    preset: scene-sender
+    scope: 4
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 3}
+  - id: glass-button-plus-layout-2-4-switch
+    preset: switch-key
+    scope: 8
+    set: {P-1021_R-1021: 2, UP-5677_R-5677: 0, UP-5678_R-5678: 0}
+  - id: glass-button-plus-layout-2-5-dimmer
+    preset: dim-key
+    scope: 9
+    set: {P-563_R-563: 2, UP-691_R-691: 1}
+  - id: glass-button-plus-layout-2-5-preset
+    preset: preset-value-sender
+    scope: 5
+    set: {P-563_R-563: 2, UP-691_R-691: 0, UP-692_R-692: 256, P-713_R-713: 0}
+  - id: glass-button-plus-layout-2-5-scene
+    preset: scene-sender
+    scope: 5
+    set: {P-563_R-563: 2, UP-691_R-691: 3}
+  - id: glass-button-plus-layout-2-5-switch
+    preset: switch-key
+    scope: 9
+    set: {P-563_R-563: 2, UP-691_R-691: 0, UP-692_R-692: 0}
+  - id: glass-button-plus-layout-2-6-dimmer
+    preset: dim-key
+    scope: 10
+    set: {P-564_R-564: 2, UP-904_R-904: 1}
+  - id: glass-button-plus-layout-2-6-preset
+    preset: preset-value-sender
+    scope: 6
+    set: {P-564_R-564: 2, UP-904_R-904: 0, UP-905_R-905: 256, P-926_R-926: 0}
+  - id: glass-button-plus-layout-2-6-scene
+    preset: scene-sender
+    scope: 6
+    set: {P-564_R-564: 2, UP-904_R-904: 3}
+  - id: glass-button-plus-layout-2-6-switch
+    preset: switch-key
+    scope: 10
+    set: {P-564_R-564: 2, UP-904_R-904: 0, UP-905_R-905: 0}
+  - id: glass-button-plus-layout-3-1-blind
+    preset: blind-key
+    scope: 5
+    set: {P-563_R-563: 2, UP-621_R-621: 2}
+  - id: glass-button-plus-layout-3-1-dimmer
+    preset: dim-key
+    scope: 11
+    set: {P-563_R-563: 2, UP-621_R-621: 1}
+  - id: glass-button-plus-layout-3-1-preset
+    preset: preset-value-sender
+    scope: 7
+    set: {P-563_R-563: 2, UP-621_R-621: 0, UP-622_R-622: 258, P-644_R-644: 0}
+  - id: glass-button-plus-layout-3-1-scene
+    preset: scene-sender
+    scope: 7
+    set: {P-563_R-563: 2, UP-621_R-621: 3}
+  - id: glass-button-plus-layout-3-1-switch
+    preset: switch-key
+    scope: 11
+    set: {P-563_R-563: 2, UP-621_R-621: 0, UP-622_R-622: 8}
+  - id: glass-button-plus-layout-4-1-blind
+    preset: blind-key
+    scope: 6
+    set: {P-564_R-564: 2, UP-833_R-833: 2}
+  - id: glass-button-plus-layout-4-1-dimmer
+    preset: dim-key
+    scope: 12
+    set: {P-564_R-564: 2, UP-833_R-833: 1}
+  - id: glass-button-plus-layout-4-1-preset
+    preset: preset-value-sender
+    scope: 8
+    set: {P-564_R-564: 2, UP-833_R-833: 0, UP-834_R-834: 258, P-856_R-856: 0}
+  - id: glass-button-plus-layout-4-1-scene
+    preset: scene-sender
+    scope: 8
+    set: {P-564_R-564: 2, UP-833_R-833: 3}
+  - id: glass-button-plus-layout-4-1-switch
+    preset: switch-key
+    scope: 12
+    set: {P-564_R-564: 2, UP-833_R-833: 0, UP-834_R-834: 0}
+  - id: glass-button-plus-layout-5-1-preset
+    preset: preset-value-sender
+    scope: 9
+    set: {P-21_R-21: 1, P-23_R-23: 0, P-83_R-83: 258, P-214_R-214: 0}
+  - id: glass-button-plus-layout-5-1-switch
+    preset: switch-key
+    scope: 13
+    set: {P-21_R-21: 1, P-23_R-23: 0, P-83_R-83: 2}

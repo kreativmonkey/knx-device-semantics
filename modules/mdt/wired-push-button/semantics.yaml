@@ -1,0 +1,2334 @@
+verification: inferred
+blocks:
+  - id: switch-key
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+  - id: dim-key
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: blind-key
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  # Mode selectors distinguish the key gesture or value behaviour of shared ETS references.
+  - id: raw-button-input-mode
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+  - id: scene-sender
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: preset-value-sender
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: dim-key-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-3
+  - id: forced-switch-sender
+    block: XFB-ForcedSwitchSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-ForcedSwitch
+    channel: $channel
+  - id: function-lock
+    block: XFB-FunctionLock
+    datapoints:
+      - com_object: $object-1
+        role: XDR-FunctionLock
+    channel: $channel
+  - id: status-indicator
+    block: XFB-StatusIndicator
+    datapoints:
+      - com_object: $object-1
+        role: XDR-IndicatorValue
+    channel: $channel
+  - id: status-indicator-2
+    block: XFB-StatusIndicator
+    datapoints:
+      - com_object: $object-1
+        role: XDR-IndicatorPriority
+    channel: $channel
+  - id: preset-value-sender-2
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: scene-sender-2
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: switch-key-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-2
+  - id: indoor-climate-sensor
+    block: XFB-IndoorClimateSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-9
+  - id: switch-key-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+  - id: switch-key-mode
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: switch-key-mode-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+  - id: switch-key-mode-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [4]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24]}
+  - id: switch-key-mode-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [25]}
+  - id: switch-key-mode-7
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+        - {param: $mode-2, in: [4]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-8
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [3]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-9
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [3]}
+        - {param: $mode-2, in: [4]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: dim-key-3
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: blind-key-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: raw-button-input-mode-2
+    block: XFB-RawButtonInput
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+        - {param: $mode-3, in: [0]}
+  - id: switch-key-mode-10
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-11
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-12
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-13
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-14
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-15
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-16
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-17
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-18
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-19
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-20
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-21
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-22
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-23
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-24
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-25
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-26
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-27
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-28
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-29
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-30
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-31
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-32
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-33
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-34
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: dim-key-4
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-3
+  - id: blind-key-mode
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: blind-key-mode-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+  - id: blind-key-mode-3
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: blind-key-mode-4
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+  - id: blind-key-mode-5
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+  - id: blind-key-mode-6
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+  - id: switch-key-mode-35
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24]}
+  - id: switch-key-mode-36
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24]}
+  - id: switch-key-mode-37
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 13, 25, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-38
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13, 25, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: day-night-state
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DayNightState
+  - id: function-lock-2
+    block: XFB-FunctionLock
+    datapoints:
+      - com_object: $object-1
+        role: XDR-FunctionLock
+  - id: display-ambient-light
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayAmbientLight
+    channel: $channel
+  - id: display-brightness
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayBrightness
+    channel: $channel
+  - id: indoor-climate-sensor-2
+    block: XFB-IndoorClimateSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RelativeHumidity
+  - id: switch-key-mode-39
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [0]}
+  - id: switch-key-mode-40
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [4]}
+        - {param: $mode-2, in: [0]}
+        - {param: $mode-3, in: [10]}
+  - id: raw-button-input-mode-3
+    block: XFB-RawButtonInput
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+  - id: scene-sender-mode
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [4]}
+  - id: scene-sender-mode-2
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [4]}
+  - id: preset-value-sender-mode
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+  - id: preset-value-sender-mode-2
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+  - id: preset-value-sender-mode-3
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [6]}
+  - id: preset-value-sender-mode-4
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [7]}
+  - id: preset-value-sender-mode-5
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [8]}
+  - id: preset-value-sender-mode-6
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+  - id: preset-value-sender-mode-7
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+  - id: preset-value-sender-mode-8
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [6]}
+  - id: preset-value-sender-mode-9
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [7]}
+  - id: preset-value-sender-mode-10
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [8]}
+  - id: preset-value-sender-mode-11
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [9]}
+  - id: preset-value-sender-mode-12
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [9]}
+  - id: switch-key-mode-41
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24]}
+  - id: switch-key-mode-42
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13, 25, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: blind-key-3
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+  - id: room-setpoint-control
+    block: XFB-RoomSetpointControl
+    function_types:
+      - FT-8
+      - FT-9
+    datapoints:
+      - com_object: $object-1
+        role: DR-10
+  - id: display-ambient-light-2
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayAmbientLight
+  - id: display-brightness-2
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayBrightness
+  - id: display-presence
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayPresence
+  - id: display-text
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayText
+  - id: display-alarm
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayAlarm
+  - id: blind-key-4
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-7
+  - id: blind-key-5
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-8
+  - id: blind-key-6
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+  - id: blind-key-7
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-15
+      - com_object: $object-2
+        role: DR-16
+      - com_object: $object-3
+        role: DR-5
+      - com_object: $object-4
+        role: DR-6
+  - id: blind-key-8
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-15
+      - com_object: $object-2
+        role: DR-5
+      - com_object: $object-3
+        role: DR-6
+  - id: switch-key-mode-43
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: switch-key-mode-44
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+  - id: switch-key-mode-45
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-46
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [4]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-47
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-48
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+        - {param: $mode-2, in: [4]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-49
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [3]}
+        - {param: $mode-2, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: switch-key-mode-50
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [3]}
+        - {param: $mode-2, in: [4]}
+        - {param: $mode-3, in: [24, 25]}
+  - id: dim-key-5
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-4
+  - id: blind-key-mode-7
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: blind-key-mode-8
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+  - id: blind-key-mode-9
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [2]}
+  - id: blind-key-mode-10
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [3]}
+  - id: blind-key-mode-11
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [4]}
+  - id: blind-key-mode-12
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [5]}
+  - id: raw-button-input-mode-4
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+        - {param: $mode-3, in: [0]}
+  - id: switch-key-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-2
+  - id: switch-key-mode-51
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-52
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24]}
+  - id: switch-key-mode-53
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-54
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24]}
+  - id: switch-key-mode-55
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-56
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-57
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-58
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-59
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-60
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-61
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-62
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [24, 25]}
+  - id: switch-key-mode-63
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-64
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [4, 5, 13, 25, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-65
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-66
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [4, 5, 6, 13, 25, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-67
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-68
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [4, 5, 6, 7, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-69
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-70
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [4, 5, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-71
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-72
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [4, 5, 6, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-73
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [1, 2, 3, 6, 7, 8, 9]}
+        - {param: $mode-4, in: [0, 4, 5, 6, 7, 13]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: switch-key-mode-74
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+        - {param: $mode-3, in: [4]}
+        - {param: $mode-4, in: [4, 5, 6, 7, 13, 26]}
+        - {param: $mode-5, in: [24, 25]}
+  - id: blind-key-mode-13
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+  - id: blind-key-mode-14
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: blind-key-mode-15
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+  - id: blind-key-mode-16
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-5
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+  - id: scene-sender-mode-3
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [4]}
+  - id: scene-sender-mode-4
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [4]}
+  - id: preset-value-sender-mode-13
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+  - id: preset-value-sender-mode-14
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [3]}
+  - id: preset-value-sender-mode-15
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [6]}
+  - id: preset-value-sender-mode-16
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [7]}
+  - id: preset-value-sender-mode-17
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [8]}
+  - id: preset-value-sender-mode-18
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+  - id: preset-value-sender-mode-19
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [3]}
+  - id: preset-value-sender-mode-20
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [6]}
+  - id: preset-value-sender-mode-21
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [7]}
+  - id: preset-value-sender-mode-22
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [8]}
+  - id: preset-value-sender-mode-23
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [9]}
+  - id: preset-value-sender-mode-24
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [9]}
+  - id: display-presence-2
+    block: XFB-DisplayPanel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-DisplayPresence
+    channel: $channel
+  - id: switch-key-preset
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: dim-key-preset
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: blind-key-preset
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  # Mode selectors distinguish the key gesture or value behaviour of shared ETS references.
+  - id: blind-key-preset-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  # Mode selectors distinguish the key gesture or value behaviour of shared ETS references.
+  - id: raw-button-input-mode-preset
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+  - id: scene-sender-preset
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: preset-value-sender-preset
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: dim-key-2-preset
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-3
+  - id: switch-key-mode-39-preset
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [0]}
+  - id: dim-key-3-preset
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: blind-key-2-preset
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: raw-button-input-mode-3-preset
+    block: XFB-RawButtonInput
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+  - id: scene-sender-2-preset
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: preset-value-sender-mode-preset
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [2]}
+  - id: switch-key-3-preset
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-3-preset-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: blind-key-2-preset-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: raw-button-input-mode-2-preset
+    block: XFB-RawButtonInput
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+        - {param: $mode-3, in: [0]}
+  - id: scene-sender-2-preset-2
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: preset-value-sender-2-preset
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-2-preset-2
+    block: XFB-PresetValueSender
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: dim-key-4-preset
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-3
+  - id: switch-key-preset-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-7
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-8
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: switch-key-preset-9
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types:
+      - FT-1
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+  - id: scene-sender-preset-2
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: scene-sender-preset-3
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: scene-sender-preset-4
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: scene-sender-preset-5
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: scene-sender-preset-6
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: scene-sender-preset-7
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: scene-sender-preset-8
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-SceneTrigger
+  - id: preset-value-sender-preset-2
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-preset-3
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-preset-4
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-preset-5
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-preset-6
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-preset-7
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: preset-value-sender-preset-8
+    block: XFB-PresetValueSender
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-PresetValue
+  - id: dim-key-preset-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: dim-key-preset-3
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: dim-key-preset-4
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: dim-key-preset-5
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: dim-key-preset-6
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: dim-key-preset-7
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: dim-key-preset-8
+    block: FB-Dimming.20Sensor.20Basic
+    function_types:
+      - FT-6
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-2
+      - com_object: $object-3
+        role: DR-3
+  - id: blind-key-mode-7-preset
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: blind-key-mode-7-preset-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: blind-key-mode-7-preset-3
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: blind-key-mode-7-preset-4
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: blind-key-mode-7-preset-5
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: blind-key-mode-7-preset-6
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: blind-key-mode-7-preset-7
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types:
+      - FT-7
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: raw-button-input-mode-4-preset
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+        - {param: $mode-3, in: [0]}
+  - id: raw-button-input-mode-4-preset-2
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+  - id: raw-button-input-mode-4-preset-3
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+  - id: raw-button-input-mode-4-preset-4
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+  - id: raw-button-input-mode-4-preset-5
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+  - id: raw-button-input-mode-4-preset-6
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+        - {param: $mode-3, in: [0]}
+  - id: raw-button-input-mode-4-preset-7
+    block: XFB-RawButtonInput
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: XDR-RawButton

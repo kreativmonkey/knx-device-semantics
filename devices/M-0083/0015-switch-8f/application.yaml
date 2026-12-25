@@ -1,0 +1,181 @@
+manufacturer: M-0083
+application_number: '0015'
+name: 8-output relay actuator
+variant: switch-8f
+versions:
+  - '32'
+family: switch-actuator
+derived_activation: true
+coverage:
+  "32":
+    switching: covered
+    status: covered
+    central: covered
+    lock-priority: covered
+    scenes: covered
+    staircase-timer: covered
+    measurement: not_present
+includes:
+  - module: mdt/switch-actuator
+    alias: mdt/relay
+    blocks: [relay]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel:
+        - CH-1
+        - {first: MD-1_M-1_MI-1_CH-4, count: 7, stride: [0, 3, 0, 0]}
+      object-1:
+        - O-0_R-16
+        - {first: MD-1_M-1_MI-1_O-2-0_R-1, count: 7, stride: [0, 3, 0, 0, 0, 0]}
+      object-2:
+        - O-7_R-18
+        - {first: MD-1_M-1_MI-1_O-2-7_R-3, count: 7, stride: [0, 3, 0, 0, 0, 0]}
+  - module: mdt/switch-actuator
+    alias: mdt/staircase-timer
+    blocks: [staircase-timer]
+    instances: "1..30"
+    addressing: name_template
+    instance_bindings:
+      channel:
+        - CH-2
+        - CH-2
+        - CH-7
+        - CH-9
+        - CH-10
+        - CH-5
+        - CH-11
+        - CH-11
+        - CH-7
+        - CH-9
+        - CH-10
+        - CH-5
+        - CH-13
+        - CH-13
+        - CH-14
+        - CH-14
+        - {first: MD-2_M-2_MI-1_CH-5, count: 7, stride: [0, 3, 0, 0], repeat: 2}
+      object-1:
+        - O-1_R-38
+        - O-2_R-39
+        - O-13_R-86
+        - O-25_R-134
+        - O-37_R-182
+        - O-49_R-230
+        - O-61_R-278
+        - O-62_R-279
+        - O-14_R-87
+        - O-26_R-135
+        - O-38_R-183
+        - O-50_R-231
+        - O-73_R-326
+        - O-74_R-329
+        - O-85_R-374
+        - O-86_R-375
+        - {slots: {first: MD-2_M-2_MI-1, count: 7, stride: [0, 3, 0]}, refs: [O-2-1_R-1, O-2-2_R-2]}
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..45"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-2, CH-3, CH-7, CH-7, CH-7, CH-9, CH-9, CH-9, CH-10, CH-10, CH-10, CH-5, CH-5, CH-5,
+            CH-11, CH-11, CH-11, CH-13, CH-13, CH-13, CH-14, CH-14, CH-14, MD-1_M-1_MI-1_CH-4,
+            MD-2_M-2_MI-1_CH-5, MD-3_M-3_MI-1_CH-6, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5,
+            MD-3_M-6_MI-1_CH-6, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5, MD-3_M-9_MI-1_CH-6,
+            MD-1_M-10_MI-1_CH-4, MD-2_M-11_MI-1_CH-5, MD-3_M-12_MI-1_CH-6, MD-1_M-13_MI-1_CH-4,
+            MD-2_M-14_MI-1_CH-5, MD-3_M-15_MI-1_CH-6, MD-1_M-16_MI-1_CH-4, MD-2_M-17_MI-1_CH-5,
+            MD-3_M-18_MI-1_CH-6, MD-1_M-19_MI-1_CH-4, MD-2_M-20_MI-1_CH-5, MD-3_M-21_MI-1_CH-6]
+      object-1: [O-4_R-17, O-4_R-40, O-4_R-50, O-16_R-65, O-16_R-88, O-16_R-98, O-28_R-136, O-28_R-113,
+            O-28_R-146, O-40_R-194, O-40_R-161, O-40_R-184, O-52_R-232, O-52_R-209, O-52_R-242, O-64_R-257,
+            O-64_R-280, O-64_R-290, O-76_R-305, O-76_R-327, O-76_R-338, O-88_R-353, O-88_R-376, O-88_R-386,
+            MD-1_M-1_MI-1_O-2-4_R-2, MD-2_M-2_MI-1_O-2-4_R-3, MD-3_M-3_MI-1_O-2-4_R-2,
+            MD-1_M-4_MI-1_O-2-4_R-2, MD-2_M-5_MI-1_O-2-4_R-3, MD-3_M-6_MI-1_O-2-4_R-2,
+            MD-1_M-7_MI-1_O-2-4_R-2, MD-2_M-8_MI-1_O-2-4_R-3, MD-3_M-9_MI-1_O-2-4_R-2,
+            MD-1_M-10_MI-1_O-2-4_R-2, MD-2_M-11_MI-1_O-2-4_R-3, MD-3_M-12_MI-1_O-2-4_R-2,
+            MD-1_M-13_MI-1_O-2-4_R-2, MD-2_M-14_MI-1_O-2-4_R-3, MD-3_M-15_MI-1_O-2-4_R-2,
+            MD-1_M-16_MI-1_O-2-4_R-2, MD-2_M-17_MI-1_O-2-4_R-3, MD-3_M-18_MI-1_O-2-4_R-2,
+            MD-1_M-19_MI-1_O-2-4_R-2, MD-2_M-20_MI-1_O-2-4_R-3, MD-3_M-21_MI-1_O-2-4_R-2]
+  - module: mdt/switch-actuator
+    alias: mdt/actuator-scene
+    blocks: [actuator-scene]
+    instances: "1..60"
+    addressing: name_template
+    instance_bindings:
+      channel: [CH-1, CH-7, CH-9, CH-10, CH-5, CH-11, CH-13, CH-14, CH-2, CH-7, CH-2, CH-1, CH-7, CH-7, CH-9,
+        CH-9, CH-9, CH-10, CH-10, CH-10, CH-5, CH-5, CH-5, CH-11, CH-11, CH-11, CH-13, CH-13, CH-13, CH-14,
+            CH-14, CH-14, MD-1_M-1_MI-1_CH-4, MD-1_M-1_MI-1_CH-4, MD-2_M-2_MI-1_CH-5, MD-2_M-2_MI-1_CH-5,
+            MD-1_M-4_MI-1_CH-4, MD-1_M-4_MI-1_CH-4, MD-2_M-5_MI-1_CH-5, MD-2_M-5_MI-1_CH-5,
+            MD-1_M-7_MI-1_CH-4, MD-1_M-7_MI-1_CH-4, MD-2_M-8_MI-1_CH-5, MD-2_M-8_MI-1_CH-5,
+            MD-1_M-10_MI-1_CH-4, MD-1_M-10_MI-1_CH-4, MD-2_M-11_MI-1_CH-5, MD-2_M-11_MI-1_CH-5,
+            MD-1_M-13_MI-1_CH-4, MD-1_M-13_MI-1_CH-4, MD-2_M-14_MI-1_CH-5, MD-2_M-14_MI-1_CH-5,
+            MD-1_M-16_MI-1_CH-4, MD-1_M-16_MI-1_CH-4, MD-2_M-17_MI-1_CH-5, MD-2_M-17_MI-1_CH-5,
+            MD-1_M-19_MI-1_CH-4, MD-1_M-19_MI-1_CH-4, MD-2_M-20_MI-1_CH-5, MD-2_M-20_MI-1_CH-5]
+      object-1:
+        - {first: O-6_R-24, count: 8, stride: [12, 48]}
+        - O-6_R-47
+        - O-18_R-94
+        - O-6_R-48
+        - O-6_R-25
+        - O-18_R-73
+        - O-18_R-95
+        - O-30_R-121
+        - O-30_R-142
+        - O-30_R-143
+        - O-42_R-169
+        - O-42_R-190
+        - O-42_R-191
+        - O-54_R-217
+        - O-54_R-238
+        - O-54_R-239
+        - O-66_R-265
+        - O-66_R-286
+        - O-66_R-287
+        - O-78_R-313
+        - O-78_R-334
+        - O-78_R-335
+        - O-90_R-361
+        - O-90_R-382
+        - O-90_R-383
+        - MD-1_M-1_MI-1_O-2-6_R-11
+        - MD-1_M-1_MI-1_O-2-6_R-12
+        - MD-2_M-2_MI-1_O-2-6_R-12
+        - MD-2_M-2_MI-1_O-2-6_R-13
+        - MD-1_M-4_MI-1_O-2-6_R-11
+        - MD-1_M-4_MI-1_O-2-6_R-12
+        - MD-2_M-5_MI-1_O-2-6_R-12
+        - MD-2_M-5_MI-1_O-2-6_R-13
+        - MD-1_M-7_MI-1_O-2-6_R-11
+        - MD-1_M-7_MI-1_O-2-6_R-12
+        - MD-2_M-8_MI-1_O-2-6_R-12
+        - MD-2_M-8_MI-1_O-2-6_R-13
+        - MD-1_M-10_MI-1_O-2-6_R-11
+        - MD-1_M-10_MI-1_O-2-6_R-12
+        - MD-2_M-11_MI-1_O-2-6_R-12
+        - MD-2_M-11_MI-1_O-2-6_R-13
+        - MD-1_M-13_MI-1_O-2-6_R-11
+        - MD-1_M-13_MI-1_O-2-6_R-12
+        - MD-2_M-14_MI-1_O-2-6_R-12
+        - MD-2_M-14_MI-1_O-2-6_R-13
+        - MD-1_M-16_MI-1_O-2-6_R-11
+        - MD-1_M-16_MI-1_O-2-6_R-12
+        - MD-2_M-17_MI-1_O-2-6_R-12
+        - MD-2_M-17_MI-1_O-2-6_R-13
+        - MD-1_M-19_MI-1_O-2-6_R-11
+        - MD-1_M-19_MI-1_O-2-6_R-12
+        - MD-2_M-20_MI-1_O-2-6_R-12
+        - MD-2_M-20_MI-1_O-2-6_R-13
+  - module: mdt/switch-actuator
+    alias: mdt/relay-2
+    blocks: [relay-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-96_R-1
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-97_R-10

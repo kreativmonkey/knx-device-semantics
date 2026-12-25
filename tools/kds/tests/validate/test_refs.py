@@ -1,6 +1,7 @@
 import gzip
 from collections.abc import Callable
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -8,7 +9,10 @@ import pytest
 from kds.cli import main
 from kds.fingerprint import write_fingerprint
 from kds.source import read_application
-from kds.validate import Finding, validate
+from kds.validate import Finding
+from kds.validate import validate as validate_catalog
+
+validate = partial(validate_catalog, full=True)
 
 
 @pytest.mark.parametrize(
@@ -91,6 +95,55 @@ def test_dpt_warns_on_subtype_mismatch_and_missing_dpt(
   assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
 
 
+@pytest.mark.parametrize(
+  ("dpt", "result"),
+  [
+    (b'"DPST-1-11"', []),
+    (b'"DPT-1 DPST-1-11"', []),
+    (b'"DPST-1-42"', [("R05", "warning")]),
+    (b'"DPST-5-1"', [("R05", "error")]),
+    (b"null", [("R05", "warning")]),
+  ],
+)
+def test_equivalence_only_accepts_a_listed_subtype(
+  tmp_path: Path, make_repo: Callable[..., Path], dpt: bytes, result: list[tuple[str, str]]
+) -> None:
+  root = make_repo(tmp_path)
+  rule = root / "vocab/dpt-equivalences.yaml"
+  rule.write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-1-11]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
+    "    rationale: The example uses a one-bit state as its switch command.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  original = gzip.decompress(fp.read_bytes())
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', dpt)))
+  assert [(f.rule, f.severity) for f in validate(root)] == result
+
+
+def test_equivalence_cannot_add_a_main_type(tmp_path: Path, make_repo: Callable[..., Path]) -> None:
+  root = make_repo(tmp_path)
+  rule = root / "vocab/dpt-equivalences.yaml"
+  rule.write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-5-1]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
+    "    rationale: Invalid example.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  (finding,) = validate(root)
+  assert (finding.rule, finding.severity, finding.file, finding.yaml_path) == (
+    "R05",
+    "error",
+    rule,
+    "equivalences[0].dpts[0]",
+  )
+
+
 def test_application_identity_matches_path(tmp_path: Path, make_repo: Callable[..., Path]) -> None:
   root = make_repo(tmp_path)
   entry = root / "devices/M-FFFF/0001-example"
@@ -128,7 +181,7 @@ def test_hash_conflict_and_cli_output(
     isinstance(f, Finding) and f.rule == "R15" and "ABCD" in f.message and "EEEE" in f.message
     for f in findings
   )
-  assert main(["validate", "--root", str(root)]) == 1
+  assert main(["validate", "--full", "--root", str(root)]) == 1
   assert any(
     line.startswith(f"{fp}:hash: R15 error: ") for line in capsys.readouterr().out.splitlines()
   )
@@ -167,9 +220,9 @@ def test_scoped_validation_rejects_paths_without_inputs(
   if existing:
     path.mkdir()
     (path / "notes.yaml").touch()
-  assert main(["validate", "--root", str(root), str(path.relative_to(root))]) == 1
+  assert main(["validate", "--full", "--root", str(root), str(path.relative_to(root))]) == 1
   assert f"{path}:$: R01 error:" in capsys.readouterr().out
-  assert main(["validate", "--root", str(root), "devices/M-FFFF/0001-example"]) == 0
+  assert main(["validate", "--full", "--root", str(root), "devices/M-FFFF/0001-example"]) == 0
 
 
 def test_firmware_workflow_lists_version_before_validating(
@@ -189,3 +242,47 @@ def test_firmware_workflow_lists_version_before_validating(
     text = (Path(__file__).parents[4] / document).read_text().lower()
     assert "provisionally add the new version" in text
     assert "validate both versions" in text
+
+
+def test_equivalence_leaves_other_refs_in_the_same_block_visible(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(tmp_path)
+  fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
+  original = gzip.decompress(fp.read_bytes())
+  fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b'"DPST-1-11"')))
+  (root / "vocab/dpt-equivalences.yaml").write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-1-11]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
+    "    rationale: The example uses a one-bit state as its switch command.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  semantics = fp.parent.parent / "semantics.yaml"
+  # O-11_R-1 is placed under CH-BTN; this test isolates DPT equivalence.
+  semantics.write_text(
+    semantics.read_text()
+    .replace("com_object: O-10_R-1", "com_object: O-11_R-1")
+    .replace("channel: CH-1", "channel: CH-BTN")
+  )
+  profiles = fp.parent.parent / "profiles.yaml"
+  profiles.write_text(profiles.read_text().replace("channel: CH-1", "channel: CH-BTN"))
+  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
+
+
+def test_invalid_equivalence_ref_pattern_is_reported_by_validation(
+  tmp_path: Path, make_repo: Callable[..., Path]
+) -> None:
+  root = make_repo(tmp_path)
+  (root / "vocab/dpt-equivalences.yaml").write_text(
+    "equivalences:\n"
+    "  - role: DR-1\n"
+    "    dpts: [DPST-1-11]\n"
+    "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: ['pattern:[']}\n"
+    "    rationale: The example uses a one-bit state as its switch command.\n"
+    "    source: https://example.com/fixture\n"
+  )
+  (finding,) = validate(root)
+  assert (finding.rule, finding.severity) == ("R01", "error")
+  assert "Invalid DPT equivalence ref pattern" in finding.message

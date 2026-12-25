@@ -1,0 +1,231 @@
+manufacturer: M-0083
+application_number: "013F"
+name: Two-output constant-current LED dimmer
+variant: led-constant-current-2f
+versions:
+  - "31"
+family: dimmer-actuator
+derived_activation: true
+coverage:
+  '31':
+    switching: covered
+    relative: covered
+    brightness: covered
+    status: covered
+    central: covered
+    colour: not_present
+    colour-temperature: covered
+    colour-components: not_present
+    staircase: covered
+    lock: covered
+    priority: covered
+    scenes: covered
+    day-night: covered
+    diagnostics: covered
+    metering: not_present
+includes:
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-central-dimming
+    blocks: [absolute-19]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-19-object-1: O-70_R-10061
+      absolute-19-object-2: O-69_R-20
+      absolute-19-object-3: O-68_R-10060
+      preset-dimming-18-precondition-1: P-1_R-3
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-tunable-white-constant-current
+    blocks: [absolute-21, absolute-branch-2-3, absolute-2-4, switch-10, switch, brightness-status]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-21-channel: CH-2
+      absolute-21-object-1: O-36_R-375
+      absolute-21-object-2: O-39_R-381
+      absolute-21-mode-1: P-2192_R-1112
+      absolute-branch-2-3-channel: CH-2
+      absolute-branch-2-3-object-1: O-36_R-375
+      absolute-branch-2-3-object-2: O-39_R-381
+      absolute-branch-2-3-mode-1: P-2192_R-1112
+      absolute-2-4-channel: CH-2
+      absolute-2-4-object-1: O-36_R-206
+      absolute-2-4-object-2: O-39_R-207
+      switch-10-channel: CH-2
+      switch-10-object-1: O-32_R-367
+      switch-10-object-2: O-40_R-383
+      switch-channel: CH-2
+      switch-object-1: O-33_R-197
+      brightness-status-channel: CH-2
+      brightness-status-object-1: O-43_R-227
+      preset-dimming-20-channel: CH-2
+      preset-dimming-20-write-1: P-2192_R-1112
+      preset-dimming-20-precondition-1: P-1_R-3
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-tunable-white-subchannel
+    blocks: [absolute-22, switch-status-5]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      absolute-22-channel: CH-2
+      absolute-22-object-1: [O-3_R-7, O-19_R-11]
+      absolute-22-object-2: [O-2_R-6, O-18_R-10]
+      absolute-22-object-3: [O-0_R-5, O-16_R-9]
+      switch-status-5-channel: CH-2
+      switch-status-5-object-1: [O-4_R-8, O-20_R-12]
+      switch-status-5-object-2: [O-5_R-3, O-21_R-4]
+      preset-dimming-21-channel: CH-2
+      preset-dimming-21-write-1: P-5_R-1052
+      preset-dimming-21-precondition-1: P-1_R-3
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-constant-current-output
+    blocks: [absolute-23, absolute-2-5, switch-status-6]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-23-channel: MD-1_M-1_MI-1_CH-1
+      absolute-23-object-1: MD-1_M-1_MI-1_O-2-3_R-5
+      absolute-23-object-2: MD-1_M-1_MI-1_O-2-2_R-4
+      absolute-23-object-3: MD-1_M-1_MI-1_O-2-0_R-3
+      absolute-2-5-channel: MD-1_M-1_MI-1_CH-1
+      absolute-2-5-object-1: MD-1_M-1_MI-1_O-2-3_R-8
+      absolute-2-5-object-2: MD-1_M-1_MI-1_O-2-2_R-7
+      absolute-2-5-object-3: MD-1_M-1_MI-1_O-2-1_R-6
+      switch-status-6-channel: MD-1_M-1_MI-1_CH-1
+      switch-status-6-object-1: MD-1_M-1_MI-1_O-2-4_R-1
+      switch-status-6-object-2: MD-1_M-1_MI-1_O-2-5_R-2
+      preset-dimming-22-channel: MD-1_M-1_MI-1_CH-1
+      preset-dimming-22-write-1: P-1006_R-5
+      preset-dimming-22-write-2: MD-1_M-1_MI-1_P-3_R-3
+      preset-dimming-22-precondition-1: P-1_R-3
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-constant-current-secondary-output
+    blocks: [absolute-24, absolute-2-5, switch-status-7]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-24-channel: MD-1_M-2_MI-1_CH-1
+      absolute-24-object-1: MD-1_M-2_MI-1_O-2-3_R-5
+      absolute-24-object-2: MD-1_M-2_MI-1_O-2-2_R-4
+      absolute-24-object-3: MD-1_M-2_MI-1_O-2-0_R-3
+      absolute-2-5-channel: MD-1_M-2_MI-1_CH-1
+      absolute-2-5-object-1: MD-1_M-2_MI-1_O-2-3_R-8
+      absolute-2-5-object-2: MD-1_M-2_MI-1_O-2-2_R-7
+      absolute-2-5-object-3: MD-1_M-2_MI-1_O-2-1_R-6
+      switch-status-7-channel: MD-1_M-2_MI-1_CH-1
+      switch-status-7-object-1: MD-1_M-2_MI-1_O-2-4_R-1
+      switch-status-7-object-2: MD-1_M-2_MI-1_O-2-5_R-2
+      preset-dimming-23-channel: MD-1_M-2_MI-1_CH-1
+      preset-dimming-23-write-1: P-1037_R-9
+      preset-dimming-23-write-2: MD-1_M-2_MI-1_P-3_R-3
+      preset-dimming-23-precondition-1: P-1_R-3
+      preset-dimming-23-precondition-2: UP-44_R-13
+  - module: mdt/dimmer-actuator
+    alias: mdt/led-constant-current-colour-temperature
+    blocks: [colour-temperature-command-4, colour-temperature-command-branch-2-2, colour-temperature-status]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      colour-temperature-command-4-channel: CH-2
+      colour-temperature-command-4-object-1: O-35_R-373
+      colour-temperature-command-4-mode-1: P-2192_R-1112
+      colour-temperature-command-branch-2-2-channel: CH-2
+      colour-temperature-command-branch-2-2-object-1: O-35_R-373
+      colour-temperature-command-branch-2-2-mode-1: P-2192_R-1112
+      colour-temperature-status-channel: CH-2
+      colour-temperature-status-object-1: O-42_R-226
+  - module: mdt/dimmer-actuator
+    alias: mdt/scenes
+    blocks: [scenes]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      scenes-object-1: O-71_R-21
+  - module: mdt/dimmer-actuator
+    alias: mdt/day-night
+    blocks: [day-night]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      day-night-object-1: [O-84_R-67, O-84_R-130]
+  - module: mdt/dimmer-actuator
+    alias: mdt/lock
+    blocks: [lock]
+    instances: 1..4
+    addressing: name_template
+    instance_bindings:
+      lock-channel: CH-2
+      lock-object-1: [O-49_R-204, O-50_R-232, O-49_R-453, O-50_R-455]
+  - module: mdt/dimmer-actuator
+    alias: mdt/forced-switch
+    blocks: [forced-switch-2]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      forced-switch-2-channel: CH-2
+      forced-switch-2-object-1: [O-49_R-230, O-50_R-235]
+  - module: mdt/dimmer-actuator
+    alias: mdt/priority-brightness
+    blocks: [priority-brightness-2]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      priority-brightness-2-channel: CH-2
+      priority-brightness-2-object-1: [O-49_R-231, O-50_R-236]
+  - module: mdt/dimmer-actuator
+    alias: mdt/scenes-2
+    blocks: [scenes-2]
+    instances: 1..2
+    addressing: name_template
+    instance_bindings:
+      scenes-2-channel: CH-2
+      scenes-2-object-1: [O-44_R-241, O-44_R-242]
+  - module: mdt/dimmer-actuator
+    alias: mdt/staircase
+    blocks: [staircase]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      staircase-channel: [CH-2, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1]
+      staircase-object-1: [O-33_R-197, MD-1_M-1_MI-1_O-2-1_R-6, MD-1_M-2_MI-1_O-2-1_R-6]
+  - module: mdt/dimmer-actuator
+    alias: mdt/diagnostic-text
+    blocks: [diagnostic-text]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      diagnostic-text-object-1: O-76_R-2
+  - module: mdt/dimmer-actuator
+    alias: mdt/lock-2
+    blocks: [lock]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      lock-channel: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [CH-1, CH-1, CH-1, CH-1]}
+      lock-object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-6_R-10, O-2-6_R-11, O-2-7_R-14,
+              O-2-7_R-15]}
+  - module: mdt/dimmer-actuator
+    alias: mdt/forced-switch-2
+    blocks: [forced-switch-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      forced-switch-2-channel: &id001 [MD-1_M-1_MI-1_CH-1, MD-1_M-1_MI-1_CH-1, MD-1_M-2_MI-1_CH-1,
+            MD-1_M-2_MI-1_CH-1]
+      forced-switch-2-object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-6_R-12, O-2-7_R-16]}
+  - module: mdt/dimmer-actuator
+    alias: mdt/priority-brightness-2
+    blocks: [priority-brightness-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      priority-brightness-2-channel: *id001
+      priority-brightness-2-object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-6_R-13, O-2-7_R-17]}
+  - module: mdt/dimmer-actuator
+    alias: mdt/scenes-3
+    blocks: [scenes-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      scenes-2-channel: *id001
+      scenes-2-object-1: {slots: [MD-1_M-1_MI-1, MD-1_M-2_MI-1], refs: [O-2-9_R-18, O-2-9_R-19]}

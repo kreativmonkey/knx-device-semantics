@@ -1,0 +1,133 @@
+manufacturer: M-0083
+application_number: "0041"
+name: Flush-mounted room temperature controller
+variant: room-controller-up
+versions:
+  - "14"
+derived_activation: true
+family: room-climate
+coverage:
+  "14":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: not_present
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: covered
+    heating: covered
+    cooling: covered
+    changeover: {open: Verify heat/cool polarity and automatic changeover behavior on this firmware.}
+    window: not_present
+    fan: not_present
+    equipment: not_present
+    lock: covered
+    protection: not_present
+    faults: {open: Verify the relevant fault payload and distinguish sensor failure from equipment
+        diagnostics.}
+    day-night: not_present
+includes:
+  - module: mdt/room-climate
+    alias: mdt/valve-position
+    blocks: [valve-position]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-10_R-40, O-10_R-43, O-8_R-30]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch
+    blocks: [valve-switch]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-10_R-44, O-10_R-45, O-10_R-41, O-10_R-42, O-8_R-31, O-8_R-32]
+  - module: mdt/room-climate
+    alias: mdt/valve-position-2
+    blocks: [valve-position-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-8_R-27, O-8_R-33]
+  - module: mdt/room-climate
+    alias: mdt/valve-switch-2
+    blocks: [valve-switch-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-8_R-34, O-8_R-35, O-8_R-28, O-8_R-29]
+  - module: mdt/room-climate
+    alias: mdt/comfort-setpoint
+    blocks: [comfort-setpoint]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-6_R-21, O-6_R-22, O-6_R-23]
+      object-2: [O-29_R-93, O-29_R-94, O-29_R-95]
+  - module: mdt/room-climate
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-0_R-1, O-0_R-82, O-0_R-100]
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-2
+    blocks: [room-temperature-2]
+    instances: "1..10"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: {first: O-5_R-6, count: 15, stride: [0, 1], skip: [5, 6, 7, 8, 9]}
+  - module: mdt/room-climate
+    alias: mdt/comfort-mode-input
+    blocks: [comfort-mode-input]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-11_R-46, O-11_R-47, O-11_R-48]
+  - module: mdt/room-climate
+    alias: mdt/night-mode-input
+    blocks: [night-mode-input]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-12_R-49, O-12_R-50, O-12_R-51]
+  - module: mdt/room-climate
+    alias: mdt/frost-heat-protection-mode-input
+    blocks: [frost-heat-protection-mode-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-13_R-52
+  - module: mdt/room-climate
+    alias: mdt/frost-protection-mode-input
+    blocks: [frost-protection-mode-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-13_R-53
+  - module: mdt/room-climate
+    alias: mdt/heat-protection-mode-input
+    blocks: [heat-protection-mode-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-13_R-74
+  - module: mdt/room-climate
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-14_R-54, O-14_R-55, O-15_R-56, O-15_R-57]

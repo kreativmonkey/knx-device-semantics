@@ -1,0 +1,329 @@
+profiles:
+  - id: climate-native-zone-1-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 1 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 1}
+    set:
+      - {param: P-10_R-10, value: 1}
+      - {param: MD-1_M-1_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-1_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-1_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#1/zone-heating-continuous,
+          mdt/climate-native-zone#1/zone-heating-setpoints,
+          mdt/climate-native-zone#1/zone-room-temperature-input,
+          mdt/climate-native-zone#1/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-1-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 1 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 1}
+    set:
+      - {param: P-10_R-10, value: 1}
+      - {param: MD-1_M-1_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-1_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-1_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#1/zone-heating-pwm, mdt/climate-native-zone#1/zone-heating-setpoints,
+          mdt/climate-native-zone#1/zone-room-temperature-input,
+          mdt/climate-native-zone#1/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-1-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 1 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 1}
+    set:
+      - {param: P-10_R-10, value: 1}
+      - {param: MD-1_M-1_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-1_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-1_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#1/zone-cooling-continuous,
+          mdt/climate-native-zone#1/zone-heating-setpoints,
+          mdt/climate-native-zone#1/zone-room-temperature-input,
+          mdt/climate-native-zone#1/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-2-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 2 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 2}
+    set:
+      - {param: P-11_R-11, value: 1}
+      - {param: MD-1_M-2_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-2_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-2_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#2/zone-heating-continuous,
+          mdt/climate-native-zone#2/zone-heating-setpoints,
+          mdt/climate-native-zone#2/zone-room-temperature-input,
+          mdt/climate-native-zone#2/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-2-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 2 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 2}
+    set:
+      - {param: P-11_R-11, value: 1}
+      - {param: MD-1_M-2_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-2_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-2_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#2/zone-heating-pwm, mdt/climate-native-zone#2/zone-heating-setpoints,
+          mdt/climate-native-zone#2/zone-room-temperature-input,
+          mdt/climate-native-zone#2/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-2-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 2 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 2}
+    set:
+      - {param: P-11_R-11, value: 1}
+      - {param: MD-1_M-2_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-2_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-2_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#2/zone-cooling-continuous,
+          mdt/climate-native-zone#2/zone-heating-setpoints,
+          mdt/climate-native-zone#2/zone-room-temperature-input,
+          mdt/climate-native-zone#2/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-3-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 3 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 3}
+    set:
+      - {param: P-12_R-12, value: 1}
+      - {param: MD-1_M-3_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-3_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-3_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#3/zone-heating-continuous,
+          mdt/climate-native-zone#3/zone-heating-setpoints,
+          mdt/climate-native-zone#3/zone-room-temperature-input,
+          mdt/climate-native-zone#3/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-3-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 3 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 3}
+    set:
+      - {param: P-12_R-12, value: 1}
+      - {param: MD-1_M-3_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-3_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-3_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#3/zone-heating-pwm, mdt/climate-native-zone#3/zone-heating-setpoints,
+          mdt/climate-native-zone#3/zone-room-temperature-input,
+          mdt/climate-native-zone#3/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-3-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 3 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 3}
+    set:
+      - {param: P-12_R-12, value: 1}
+      - {param: MD-1_M-3_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-3_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-3_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#3/zone-cooling-continuous,
+          mdt/climate-native-zone#3/zone-heating-setpoints,
+          mdt/climate-native-zone#3/zone-room-temperature-input,
+          mdt/climate-native-zone#3/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-4-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 4 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 4}
+    set:
+      - {param: P-13_R-13, value: 1}
+      - {param: MD-1_M-4_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-4_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-4_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#4/zone-heating-continuous,
+          mdt/climate-native-zone#4/zone-heating-setpoints,
+          mdt/climate-native-zone#4/zone-room-temperature-input,
+          mdt/climate-native-zone#4/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-4-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 4 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 4}
+    set:
+      - {param: P-13_R-13, value: 1}
+      - {param: MD-1_M-4_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-4_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-4_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#4/zone-heating-pwm, mdt/climate-native-zone#4/zone-heating-setpoints,
+          mdt/climate-native-zone#4/zone-room-temperature-input,
+          mdt/climate-native-zone#4/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-4-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 4 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 4}
+    set:
+      - {param: P-13_R-13, value: 1}
+      - {param: MD-1_M-4_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-4_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-4_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#4/zone-cooling-continuous,
+          mdt/climate-native-zone#4/zone-heating-setpoints,
+          mdt/climate-native-zone#4/zone-room-temperature-input,
+          mdt/climate-native-zone#4/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-5-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 5 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 5}
+    set:
+      - {param: P-14_R-14, value: 1}
+      - {param: MD-1_M-5_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-5_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-5_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#5/zone-heating-continuous,
+          mdt/climate-native-zone#5/zone-heating-setpoints,
+          mdt/climate-native-zone#5/zone-room-temperature-input,
+          mdt/climate-native-zone#5/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-5-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 5 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 5}
+    set:
+      - {param: P-14_R-14, value: 1}
+      - {param: MD-1_M-5_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-5_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-5_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#5/zone-heating-pwm, mdt/climate-native-zone#5/zone-heating-setpoints,
+          mdt/climate-native-zone#5/zone-room-temperature-input,
+          mdt/climate-native-zone#5/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-5-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 5 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 5}
+    set:
+      - {param: P-14_R-14, value: 1}
+      - {param: MD-1_M-5_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-5_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-5_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#5/zone-cooling-continuous,
+          mdt/climate-native-zone#5/zone-heating-setpoints,
+          mdt/climate-native-zone#5/zone-room-temperature-input,
+          mdt/climate-native-zone#5/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-6-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 6 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 6}
+    set:
+      - {param: P-15_R-15, value: 1}
+      - {param: MD-1_M-6_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-6_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-6_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#6/zone-heating-continuous,
+          mdt/climate-native-zone#6/zone-heating-setpoints,
+          mdt/climate-native-zone#6/zone-room-temperature-input,
+          mdt/climate-native-zone#6/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-6-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 6 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 6}
+    set:
+      - {param: P-15_R-15, value: 1}
+      - {param: MD-1_M-6_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-6_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-6_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#6/zone-heating-pwm, mdt/climate-native-zone#6/zone-heating-setpoints,
+          mdt/climate-native-zone#6/zone-room-temperature-input,
+          mdt/climate-native-zone#6/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-6-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 6 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 6}
+    set:
+      - {param: P-15_R-15, value: 1}
+      - {param: MD-1_M-6_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-6_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-6_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#6/zone-cooling-continuous,
+          mdt/climate-native-zone#6/zone-heating-setpoints,
+          mdt/climate-native-zone#6/zone-room-temperature-input,
+          mdt/climate-native-zone#6/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-7-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 7 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 7}
+    set:
+      - {param: P-16_R-16, value: 1}
+      - {param: MD-1_M-7_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-7_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-7_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#7/zone-heating-continuous,
+          mdt/climate-native-zone#7/zone-heating-setpoints,
+          mdt/climate-native-zone#7/zone-room-temperature-input,
+          mdt/climate-native-zone#7/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-7-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 7 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 7}
+    set:
+      - {param: P-16_R-16, value: 1}
+      - {param: MD-1_M-7_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-7_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-7_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#7/zone-heating-pwm, mdt/climate-native-zone#7/zone-heating-setpoints,
+          mdt/climate-native-zone#7/zone-room-temperature-input,
+          mdt/climate-native-zone#7/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-7-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 7 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 7}
+    set:
+      - {param: P-16_R-16, value: 1}
+      - {param: MD-1_M-7_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-7_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-7_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#7/zone-cooling-continuous,
+          mdt/climate-native-zone#7/zone-heating-setpoints,
+          mdt/climate-native-zone#7/zone-room-temperature-input,
+          mdt/climate-native-zone#7/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-8-continuous-heating
+    implements: climate.heating-continuous
+    title: Zone 8 heating with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 8}
+    set:
+      - {param: P-17_R-17, value: 1}
+      - {param: MD-1_M-8_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-8_MI-1_P-83_R-126, value: 0}
+      - {param: MD-1_M-8_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#8/zone-heating-continuous,
+          mdt/climate-native-zone#8/zone-heating-setpoints,
+          mdt/climate-native-zone#8/zone-room-temperature-input,
+          mdt/climate-native-zone#8/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-8-pwm-heating
+    implements: climate.heating-switching
+    title: Zone 8 heating with PWM output
+    scope: {module: mdt/climate-native-zone, instance: 8}
+    set:
+      - {param: P-17_R-17, value: 1}
+      - {param: MD-1_M-8_MI-1_P-13_R-13, value: 1}
+      - {param: MD-1_M-8_MI-1_P-83_R-126, value: 1}
+      - {param: MD-1_M-8_MI-1_P-38_R-43, value: 1}
+    provides: [mdt/climate-native-zone#8/zone-heating-pwm, mdt/climate-native-zone#8/zone-heating-setpoints,
+          mdt/climate-native-zone#8/zone-room-temperature-input,
+          mdt/climate-native-zone#8/zone-select-operating-mode]
+    verification: inferred
+  - id: climate-native-zone-8-continuous-cooling
+    implements: climate.cooling-continuous
+    title: Zone 8 cooling with continuous output
+    scope: {module: mdt/climate-native-zone, instance: 8}
+    set:
+      - {param: P-17_R-17, value: 1}
+      - {param: MD-1_M-8_MI-1_P-13_R-13, value: 2}
+      - {param: MD-1_M-8_MI-1_P-100_R-150, value: 0}
+      - {param: MD-1_M-8_MI-1_P-38_R-88, value: 1}
+    provides: [mdt/climate-native-zone#8/zone-cooling-continuous,
+          mdt/climate-native-zone#8/zone-heating-setpoints,
+          mdt/climate-native-zone#8/zone-room-temperature-input,
+          mdt/climate-native-zone#8/zone-select-operating-mode]
+    verification: inferred

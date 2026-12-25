@@ -1,0 +1,137 @@
+profiles:
+  - id: dimming
+    implements: actuator.dim
+    title: Configure DALI broadcast line {n}
+    scope: {channel: $preset-dimming-channel}
+    set:
+      - {param: $preset-dimming-write-1, value: 1}
+    provides: [absolute]
+    verification: inferred
+  - id: dimming-2
+    implements: actuator.dim
+    title: Configure DALI group {n}
+    scope: {channel: $preset-dimming-2-channel}
+    prerequisites:
+      - {param: $preset-dimming-2-precondition-1, in: [0]}
+    set:
+      - {param: $preset-dimming-2-write-1, value: 0}
+    provides: [absolute-2]
+    verification: inferred
+  - id: dimming-3
+    implements: actuator.dim
+    title: Configure DALI broadcast for line 1 {n}
+    scope: {channel: $preset-dimming-3-channel}
+    prerequisites:
+      - {param: $preset-dimming-3-precondition-1, in: [0, 1]}
+    set:
+      - {param: $preset-dimming-3-write-1, value: 1}
+    provides: [absolute-3]
+    verification: inferred
+  - id: dimming-4
+    implements: actuator.dim
+    title: Configure DALI broadcast for line 2 {n}
+    scope: {channel: $preset-dimming-4-channel}
+    prerequisites:
+      - {param: $preset-dimming-4-precondition-1, in: [0, 2]}
+    set:
+      - {param: $preset-dimming-4-write-1, value: 1}
+    provides: [absolute-4]
+    verification: inferred
+  - id: dimming-5
+    implements: actuator.dim
+    title: Configure DALI group {n}
+    scope: {channel: $preset-dimming-5-channel}
+    prerequisites:
+      - {param: $preset-dimming-5-precondition-1, in: [0, 1]}
+    set:
+      - {param: $preset-dimming-5-write-1, value: 0}
+    provides: [absolute-5]
+    verification: inferred
+  - id: dimming-6
+    implements: actuator.dim
+    title: Configure DALI group {n}
+    scope: {channel: $preset-dimming-6-channel}
+    prerequisites:
+      - {param: $preset-dimming-6-precondition-1, in: [0, 2]}
+    set:
+      - {param: $preset-dimming-6-write-1, value: 0}
+    provides: [absolute-6]
+    verification: inferred
+  - id: dimming-7
+    implements: actuator.dim
+    title: Configure single LED DALI device {n}
+    scope: {channel: $preset-dimming-7-channel}
+    prerequisites:
+      - {param: $preset-dimming-7-precondition-1, in: [0]}
+      - {param: $preset-dimming-7-precondition-2, in: [16]}
+      - {param: $preset-dimming-7-precondition-3, in: [6]}
+    set:
+      - {param: $preset-dimming-7-write-1, value: 0}
+    provides: [absolute-7]
+    verification: inferred
+  - id: switch
+    implements: actuator.switch
+    title: Configure single DALI relay device {n}
+    scope: {channel: $preset-switch-channel}
+    prerequisites:
+      - {param: $preset-switch-precondition-1, in: [0]}
+      - {param: $preset-switch-precondition-2, in: [16]}
+      - {param: $preset-switch-precondition-3, in: [7]}
+    set:
+      - {param: $preset-switch-write-1, value: 0}
+    provides: [relay-switch]
+    verification: inferred
+  - id: dimming-8
+    implements: actuator.dim
+    title: Configure DALI broadcast line {n}
+    scope: {application: true}
+    set:
+      - {param: $preset-dimming-8-write-1, value: 1}
+    provides: [absolute-8]
+    verification: inferred
+  - id: dimming-9
+    implements: actuator.dim
+    title: Configure DALI group {n}
+    scope: {channel: $preset-dimming-9-channel}
+    set:
+      - {param: $preset-dimming-9-write-1, value: 0}
+      - {param: $preset-dimming-9-write-2, value: 0}
+    provides: [absolute-9]
+    verification: inferred
+  - id: dimming-10
+    implements: actuator.dim
+    title: Configure DALI group {n}
+    scope: {channel: $preset-dimming-10-channel}
+    set:
+      - {param: $preset-dimming-10-write-1, value: 0}
+    provides: [absolute-11]
+    verification: inferred
+  - id: dimming-11
+    implements: actuator.dim
+    title: Configure single LED DALI device {n}
+    scope: {channel: $preset-dimming-11-channel}
+    prerequisites:
+      - {param: $preset-dimming-11-precondition-1, in: [6]}
+      - {param: $preset-dimming-11-precondition-2, in: [16]}
+    set:
+      - {param: $preset-dimming-11-write-1, value: 0}
+    provides: [absolute-12]
+    verification: inferred
+  - id: switch-2
+    implements: actuator.switch
+    title: Configure single DALI relay device {n}
+    scope: {channel: $preset-switch-2-channel}
+    prerequisites:
+      - {param: $preset-switch-2-precondition-1, in: [7]}
+      - {param: $preset-switch-2-precondition-2, in: [16]}
+    set:
+      - {param: $preset-switch-2-write-1, value: 0}
+    provides: [relay-switch-3]
+    verification: inferred
+  - id: dimming-12
+    implements: actuator.dim
+    title: Configure DALI broadcast {n}
+    scope: {channel: $preset-dimming-12-channel}
+    provides: [absolute-13]
+    verification: inferred
+    set: []

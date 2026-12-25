@@ -1,0 +1,17 @@
+profiles:
+  - id: room-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    scope: {channel: CH-1}
+    set:
+      - {param: P-23_R-139, value: 0}
+    provides: [mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: indoor-humidity
+    implements: sensor.relative-humidity
+    title: Report indoor humidity
+    scope: {channel: CH-1}
+    set:
+      - {param: P-35_R-151, value: 0}
+    provides: [mdt/relative-humidity#1/relative-humidity, mdt/absolute-humidity#1/absolute-humidity]
+    verification: inferred

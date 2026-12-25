@@ -1,0 +1,385 @@
+verification: inferred
+blocks:
+  - id: switch
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-1
+  - id: illuminance
+    block: FB-Indoor.20Brightness.20Sensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+  - id: light-level
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-14
+  - id: day-night-state
+    block: XFB-DayNightSignal
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-DayNightState
+  - id: function-lock
+    block: XFB-FunctionLock
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-FunctionLock
+  - id: occupancy
+    block: XFB-PresenceSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [0]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [3]}
+  - id: occupancy-2
+    block: XFB-PresenceSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [1, 3]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [0]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [3]}
+        - {param: $mode-6, in: [1]}
+        - {param: $mode-7, in: [0]}
+  - id: illuminance-2
+    block: FB-Indoor.20Brightness.20Sensor
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+  - id: switch-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $object
+        role: DR-1
+  - id: light-level-2
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    datapoints:
+      - com_object: $object
+        role: DR-14
+  - id: scene-trigger
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object
+        role: XDR-SceneTrigger
+  - id: external-motion
+    block: XFB-PresenceSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-ExternalMotion
+  - id: forced-switch
+    block: XFB-ForcedSwitchControl
+    datapoints:
+      - com_object: $object
+        role: XDR-ForcedSwitch
+  - id: day-night-state-2
+    block: XFB-DayNightSignal
+    datapoints:
+      - com_object: $object
+        role: XDR-DayNightState
+  - id: function-lock-2
+    block: XFB-FunctionLock
+    datapoints:
+      - com_object: $object
+        role: XDR-FunctionLock
+  - id: detection-alarm
+    block: XFB-PresenceSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-DetectionAlarm
+  - id: occupancy-3
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+  - id: forced-switch-2
+    block: XFB-ForcedSwitchControl
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-ForcedSwitch
+  - id: light-level-3
+    block: FB-Dimming.20Sensor.20Basic
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-14
+  - id: room-temperature
+    block: XFB-IndoorClimateSensor
+    datapoints:
+      - com_object: $object
+        role: DR-9
+  - id: occupancy-4
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [0]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [3]}
+  - id: occupancy-5
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [1, 3]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [0]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [3]}
+        - {param: $mode-6, in: [1]}
+        - {param: $mode-7, in: [0]}
+  - id: switch-3
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-1
+    # The selected day/night mode determines which switching output the visible ref represents.
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: switch-4
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-1
+    # The selected day/night mode determines which switching output the visible ref represents.
+    when:
+      all:
+        - {param: $mode-1, in: [1, 3]}
+        - {param: $mode-2, in: [0]}
+  - id: switch-status
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-2
+  - id: scene-trigger-2
+    block: XFB-SceneSender
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-SceneTrigger
+  - id: external-motion-2
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-ExternalMotion
+  - id: detection-alarm-2
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-DetectionAlarm
+  - id: switch-5
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $object
+        role: DR-1
+    # The selected day/night mode determines which switching output the visible ref represents.
+    when:
+      all:
+        - {param: $mode-1, in: [1, 3]}
+        - {param: $mode-2, in: [0]}
+  - id: switch-status-2
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $object
+        role: DR-2
+  - id: switch-6
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $object
+        role: DR-1
+    # The selected day/night mode determines which switching output the visible ref represents.
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+  - id: switch-7
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-3
+  - id: blind-travel
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: raw-button
+    block: XFB-RawButtonInput
+    # Select the ref for the configured press and release state mode.
+    datapoints:
+      - com_object: $object
+        role: XDR-RawButton
+  - id: carbon-dioxide
+    block: XFB-AirQualitySensor
+    datapoints:
+      - com_object: $object
+        role: XDR-CarbonDioxide
+  - id: relative-humidity
+    block: XFB-IndoorClimateSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-RelativeHumidity
+  - id: occupancy-6
+    block: XFB-PresenceSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [1]}
+        - {param: $mode-3, in: [0]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [3]}
+        - {param: $mode-6, in: [1]}
+        - {param: $mode-7, in: [0]}
+  - id: switch-8
+    block: FB-Light.20Switching.20Sensor.20Basic
+    function_types: [FT-1]
+    datapoints:
+      - com_object: $object
+        role: DR-1
+    # The selected day/night mode determines which switching output the visible ref represents.
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [0]}
+  - id: setpoint
+    block: XFB-ThermostatControl
+    datapoints:
+      - com_object: $object
+        role: DR-10
+  - id: valve-position
+    block: XFB-ThermostatControl
+    function_types: [FT-9]
+    datapoints:
+      - com_object: $object
+        role: DR-11
+  - id: valve-switch
+    block: XFB-ThermostatControl
+    function_types: [FT-8]
+    datapoints:
+      - com_object: $object
+        role: DR-17
+  - id: operating-mode
+    block: XFB-ThermostatControl
+    datapoints:
+      - com_object: $object
+        role: DR-12
+  - id: window-contact
+    block: XFB-ThermostatControl
+    datapoints:
+      - com_object: $object
+        role: DR-13
+  - id: occupancy-7
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [0]}
+        - {param: $mode-2, in: [1, 2, 3]}
+        - {param: $mode-3, in: [1]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [0]}
+        - {param: $mode-6, in: [3]}
+  - id: occupancy-8
+    block: XFB-PresenceSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Occupancy
+    # The exposed ref represents occupancy only in the selected channel mode, polarity and send mode.
+    when:
+      all:
+        - {param: $mode-1, in: [1, 3]}
+        - {param: $mode-2, in: [1, 2, 3]}
+        - {param: $mode-3, in: [1]}
+        - {param: $mode-4, in: [0]}
+        - {param: $mode-5, in: [0]}
+        - {param: $mode-6, in: [3]}
+        - {param: $mode-7, in: [1]}
+        - {param: $mode-8, in: [0]}
+  - id: room-temperature-2
+    block: XFB-IndoorClimateSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-9
+  - id: switch-9
+    block: FB-Dimming.20Sensor.20Basic
+    function_types: [FT-6]
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-1
+      - com_object: $object-2
+        role: DR-3
+  - id: blind-travel-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $channel
+    datapoints:
+      - com_object: $object-1
+        role: DR-5
+      - com_object: $object-2
+        role: DR-6
+  - id: raw-button-2
+    block: XFB-RawButtonInput
+    channel: $channel
+    # Select the ref for the configured press and release state mode.
+    datapoints:
+      - com_object: $object
+        role: XDR-RawButton

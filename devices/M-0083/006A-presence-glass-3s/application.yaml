@@ -1,0 +1,122 @@
+manufacturer: M-0083
+application_number: "006A"
+name: Glass ceiling presence sensor with three detection elements
+variant: presence-glass-3s
+versions:
+  - "34"
+derived_activation: true
+family: presence-detector
+coverage:
+  "34":
+    occupancy: covered
+    brightness: covered
+    constant-light: not_present
+    hvac-presence: covered
+    test-lock: covered
+    light-switching: covered
+    day-night: covered
+    external-motion: covered
+    forced-operation: covered
+    room-temperature: covered
+    integrated-keys: not_present
+    occupancy-alarm: covered
+    scenes: covered
+includes:
+  - module: mdt/presence-detector
+    alias: mdt/occupancy
+    blocks: [occupancy]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-40_R-42
+      mode-1: P-15_R-15
+      mode-2: UP-174_R-229
+      mode-3: UP-177_R-232
+      mode-4: P-158_R-82
+      mode-5: P-168_R-241
+  - module: mdt/presence-detector
+    alias: mdt/occupancy-2
+    blocks: [occupancy-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-40_R-42
+      mode-1: P-15_R-15
+      mode-2: UP-174_R-229
+      mode-3: UP-177_R-232
+      mode-4: P-158_R-82
+      mode-5: P-168_R-241
+      mode-6: UP-181_R-237
+      mode-7: UP-183_R-239
+  - module: mdt/presence-detector
+    alias: mdt/illuminance-2
+    blocks: [illuminance-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-67_R-10015
+  - module: mdt/presence-detector
+    alias: mdt/room-temperature
+    blocks: [room-temperature]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-110_R-135
+  - module: mdt/presence-detector
+    alias: mdt/switch-2
+    blocks: [switch-2]
+    instances: "1..15"
+    addressing: name_template
+    instance_bindings:
+      object: [O-0_R-129, O-0_R-131, O-0_R-10001, O-1_R-10017, O-2_R-10003, O-10_R-70, O-10_R-130,
+            O-10_R-132, O-11_R-75, O-12_R-73, O-20_R-81, O-20_R-82, O-20_R-86, O-21_R-87, O-22_R-90]
+  - module: mdt/presence-detector
+    alias: mdt/light-level-2
+    blocks: [light-level-2]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-0_R-10000, O-10_R-71, O-20_R-88]
+  - module: mdt/presence-detector
+    alias: mdt/scene-trigger
+    blocks: [scene-trigger]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      object: [O-0_R-10002, O-10_R-72, O-20_R-89]
+  - module: mdt/presence-detector
+    alias: mdt/external-motion
+    blocks: [external-motion]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-5_R-10018, O-45_R-48, O-15_R-63, O-25_R-68]
+  - module: mdt/presence-detector
+    alias: mdt/forced-switch
+    blocks: [forced-switch]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      object: [O-6_R-10019, O-46_R-41, O-16_R-66, O-26_R-78]
+  - module: mdt/presence-detector
+    alias: mdt/day-night-state-2
+    blocks: [day-night-state-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object: [O-60_R-2, O-60_R-133]
+  - module: mdt/presence-detector
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..9"
+    addressing: name_template
+    instance_bindings:
+      object: [O-47_R-38, O-7_R-13, O-6_R-1, O-46_R-12, O-16_R-67, O-17_R-69, O-56_R-100, O-26_R-79,
+            O-27_R-80]
+  - module: mdt/presence-detector
+    alias: mdt/detection-alarm
+    blocks: [detection-alarm]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object: O-50_R-4

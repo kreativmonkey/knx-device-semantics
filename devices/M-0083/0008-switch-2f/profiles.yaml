@@ -1,0 +1,17 @@
+profiles:
+  - id: switch-1-switch
+    implements: actuator.switch
+    title: Switch output A
+    scope: {channel: MD-2_M-1_MI-1_CH-1}
+    set:
+      - {param: P-5037_R-6, value: 1}
+    provides: [mdt/relay#1/relay]
+    verification: inferred
+  - id: switch-2-switch
+    implements: actuator.switch
+    title: Switch output B
+    scope: {channel: MD-2_M-4_MI-1_CH-1}
+    set:
+      - {param: P-61_R-9, value: 1}
+    provides: [mdt/relay#2/relay]
+    verification: inferred

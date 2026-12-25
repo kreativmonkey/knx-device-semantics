@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 
+from kds.activation import combine, negate
 from kds.fingerprint import Fingerprint
+from kds.validate.rules_profiles import activation_proven
 
 
 @dataclass(frozen=True)
@@ -8,6 +10,7 @@ class FingerprintDiff:
   added: dict[str, list[str]]
   removed: dict[str, list[str]]
   changed: dict[str, list[str]]
+  visibility: dict[str, list[str]] | None = None
 
 
 def _shapes(fingerprint: Fingerprint) -> dict[str, dict[str, tuple[object, ...]]]:
@@ -21,6 +24,31 @@ def _shapes(fingerprint: Fingerprint) -> dict[str, dict[str, tuple[object, ...]]
   }
 
 
+def _visibility_changes(old: Fingerprint, new: Fingerprint) -> dict[str, list[str]] | None:
+  previous, current = old.activation, new.activation
+  if previous is None or current is None:
+    return None
+
+  def differs(ref: str) -> bool:
+    before = previous.for_ref(ref)
+    after = current.for_ref(ref)
+    if before == after:
+      return False
+    equal = combine(
+      "any", (combine("all", (before, after)), combine("all", (negate(before), negate(after))))
+    )
+    return not (activation_proven(equal, old) and activation_proven(equal, new))
+
+  return {
+    "com_objects": [
+      ref for ref in sorted(old.ko_by_id.keys() & new.ko_by_id.keys()) if differs(ref)
+    ],
+    "parameters": [
+      ref for ref in sorted(old.param_by_id.keys() & new.param_by_id.keys()) if differs(ref)
+    ],
+  }
+
+
 def diff_fingerprints(old: Fingerprint, new: Fingerprint) -> FingerprintDiff:
   before, after = _shapes(old), _shapes(new)
   return FingerprintDiff(
@@ -30,6 +58,7 @@ def diff_fingerprints(old: Fingerprint, new: Fingerprint) -> FingerprintDiff:
     removed={
       section: sorted(rows.keys() - after[section].keys()) for section, rows in before.items()
     },
+    visibility=_visibility_changes(old, new),
     changed={
       section: sorted(
         identifier
@@ -66,4 +95,5 @@ def describe_changes(
     added=summarize(changes.added, new),
     removed=summarize(changes.removed, old),
     changed=summarize(changes.changed, old),
+    visibility=changes.visibility,
   )

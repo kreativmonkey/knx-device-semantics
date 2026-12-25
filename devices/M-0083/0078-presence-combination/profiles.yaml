@@ -1,0 +1,116 @@
+profiles:
+  - id: presence-carbon-dioxide-1-carbon-dioxide
+    implements: sensor.carbon-dioxide
+    title: Report carbon dioxide 1
+    scope: {module: mdt/carbon-dioxide, instance: 1}
+    set:
+      - {param: P-9_R-9, value: 1}
+      - {param: P-97_R-239, value: 0}
+    provides: [mdt/carbon-dioxide#1/carbon-dioxide]
+    verification: inferred
+  - id: presence-temperature-2-1-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature 1
+    scope: {module: mdt/room-temperature, instance: 1}
+    set:
+      - {param: P-11_R-11, value: 1}
+      - {param: P-112_R-272, value: 0}
+    provides: [mdt/room-temperature#1/room-temperature]
+    verification: inferred
+  - id: presence-humidity-1-humidity
+    implements: sensor.relative-humidity
+    title: Report relative humidity 1
+    scope: {module: mdt/relative-humidity, instance: 1}
+    set:
+      - {param: P-12_R-12, value: 1}
+      - {param: P-119_R-285, value: 0}
+    provides: [mdt/relative-humidity#1/relative-humidity]
+    verification: inferred
+  - id: presence-occupancy-1-occupancy
+    implements: sensor.occupancy
+    title: Report occupancy 1
+    scope: {module: mdt/occupancy, instance: 1}
+    prerequisites:
+      - {param: P-3_R-4, in: [0]}
+    set:
+      - {param: P-3_R-4, value: 0}
+      - {param: P-564_R-2288, value: 1}
+      - {param: P-577_R-2305, value: 0}
+      - {param: UP-774_R-2307, value: 1}
+      - {param: UP-775_R-2308, value: 0}
+      - {param: P-565_R-2291, value: 0}
+      - {param: UP-786_R-2333, value: 3}
+    provides: [mdt/occupancy#1/occupancy]
+    verification: inferred
+  - id: presence-illuminance-2-1-illuminance
+    implements: sensor.illuminance
+    title: Report illuminance 1
+    scope: {module: mdt/illuminance-2, instance: 1}
+    set: []
+    provides: [mdt/illuminance-2#1/illuminance-2]
+    verification: inferred
+  - id: presence-light-channel-11-1-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 1
+    scope: {module: mdt/switch-6, instance: 1}
+    set:
+      - {param: P-347_R-1472, value: 1}
+      - {param: P-412_R-1672, value: 0}
+      - {param: P-3_R-4, value: 0}
+    provides: [mdt/switch-6#1/switch-6]
+    verification: inferred
+  - id: presence-light-channel-11-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {module: mdt/light-level-2, instance: 1}
+    set:
+      - {param: P-347_R-1472, value: 1}
+      - {param: P-412_R-1672, value: 1}
+    provides: [mdt/light-level-2#1/light-level-2]
+    verification: inferred
+  - id: presence-light-channel-11-2-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 2
+    scope: {module: mdt/switch-6, instance: 2}
+    set:
+      - {param: P-426_R-1744, value: 1}
+      - {param: P-481_R-1944, value: 0}
+      - {param: P-3_R-4, value: 0}
+    provides: [mdt/switch-6#2/switch-6]
+    verification: inferred
+  - id: presence-light-channel-11-2-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 2
+    scope: {module: mdt/light-level-2, instance: 2}
+    set:
+      - {param: P-426_R-1744, value: 1}
+      - {param: P-481_R-1944, value: 1}
+    provides: [mdt/light-level-2#2/light-level-2]
+    verification: inferred
+  - id: presence-light-channel-11-3-light
+    implements: input.light-switch
+    title: Switch a light from the detector output 3
+    scope: {module: mdt/switch-6, instance: 3}
+    set:
+      - {param: P-495_R-2000, value: 1}
+      - {param: P-550_R-2200, value: 0}
+      - {param: P-3_R-4, value: 0}
+    provides: [mdt/switch-6#3/switch-6]
+    verification: inferred
+  - id: presence-light-channel-11-3-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 3
+    scope: {module: mdt/light-level-2, instance: 3}
+    set:
+      - {param: P-495_R-2000, value: 1}
+      - {param: P-550_R-2200, value: 1}
+    provides: [mdt/light-level-2#3/light-level-2]
+    verification: inferred
+  - id: presence-constant-light-2-1-light-level
+    implements: input.light-level
+    title: Send an absolute lighting level 1
+    scope: {module: mdt/light-level-2, instance: 4}
+    set:
+      - {param: P-847_R-2672, value: 1}
+    provides: [mdt/light-level-2#4/light-level-2]
+    verification: inferred

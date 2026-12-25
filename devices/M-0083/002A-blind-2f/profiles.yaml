@@ -1,0 +1,17 @@
+profiles:
+  - id: blind-flat-1-blind
+    implements: actuator.blind
+    title: Move and stop blind A
+    scope: {application: true}
+    set:
+      - {param: P-10000_R-10000, value: 0}
+    provides: [mdt/blind#1/blind]
+    verification: inferred
+  - id: blind-flat-2-blind
+    implements: actuator.blind
+    title: Move and stop blind B
+    scope: {application: true}
+    set:
+      - {param: P-11000_R-11000, value: 0}
+    provides: [mdt/blind#2/blind]
+    verification: inferred

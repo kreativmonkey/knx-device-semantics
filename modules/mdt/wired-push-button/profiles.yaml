@@ -1,0 +1,854 @@
+profiles:
+  - implements: input.light-switch
+    provides:
+      - switch-key-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset
+  - implements: input.light-switch
+    provides:
+      - switch-key-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (rocker {n})
+    verification: inferred
+    id: switch-key-preset-2
+  - implements: input.light-dim
+    provides:
+      - dim-key-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset
+  - implements: input.blind
+    provides:
+      - blind-key-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-preset
+  - implements: input.blind
+    provides:
+      - blind-key-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a blind (rocker {n})
+    verification: inferred
+    id: blind-key-preset-2
+  - implements: input.push-button-raw
+    provides:
+      - raw-button-input-mode-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 5}
+      - {param: $preset-set-4, value: 1}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-preset
+  - implements: scene.trigger
+    provides:
+      - scene-sender-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 3}
+      - {param: $preset-set-3, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset
+  - implements: button.value-send
+    provides:
+      - preset-value-sender-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 256}
+      - {param: $preset-set-4, value: 0}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset
+  - implements: input.light-dim
+    provides:
+      - dim-key-2-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light (rocker {n})
+    verification: inferred
+    id: dim-key-2-preset
+  - implements: input.light-switch
+    provides:
+      - switch-key-mode-39-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-mode-39-preset
+  - implements: input.light-dim
+    provides:
+      - dim-key-3-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-3-preset
+  - implements: input.blind
+    provides:
+      - blind-key-2-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-2-preset
+  - implements: input.push-button-raw
+    provides:
+      - raw-button-input-mode-3-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+      - {param: $preset-set-4, value: 1}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-3-preset
+  - implements: scene.trigger
+    provides:
+      - scene-sender-2-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 3}
+      - {param: $preset-set-3, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-2-preset
+  - implements: button.value-send
+    provides:
+      - preset-value-sender-mode-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 4}
+      - {param: $preset-set-3, value: 0}
+      - {param: $preset-set-4, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-mode-preset
+  - implements: input.light-switch
+    provides:
+      - switch-key-3-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-3-preset
+  - implements: input.light-switch
+    provides:
+      - switch-key-3-preset-2
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (rocker {n})
+    verification: inferred
+    id: switch-key-3-preset-2
+  - implements: input.blind
+    provides:
+      - blind-key-2-preset-2
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+    title: Move and stop a blind (rocker {n})
+    verification: inferred
+    id: blind-key-2-preset-2
+  - implements: input.push-button-raw
+    provides:
+      - raw-button-input-mode-2-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+      - {param: $preset-set-4, value: 1}
+      - {param: $preset-set-5, value: 0}
+      - {param: $preset-set-6, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-2-preset
+  - implements: scene.trigger
+    provides:
+      - scene-sender-2-preset-2
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 3}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 4}
+    title: Send a scene (rocker {n})
+    verification: inferred
+    id: scene-sender-2-preset-2
+  - implements: button.value-send
+    provides:
+      - preset-value-sender-2-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 4}
+      - {param: $preset-set-3, value: 0}
+      - {param: $preset-set-4, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-2-preset
+  - implements: button.value-send
+    provides:
+      - preset-value-sender-2-preset-2
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 3}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 2}
+    title: Send a preset value (rocker {n})
+    verification: inferred
+    id: preset-value-sender-2-preset-2
+  - implements: input.light-dim
+    provides:
+      - dim-key-4-preset
+    scope: {instance: 1, module: mdt/wired-push-button}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light (rocker {n})
+    verification: inferred
+    id: dim-key-4-preset
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [0], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - switch-key-preset-3
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-3
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [1], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - switch-key-preset-4
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-4
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - switch-key-preset-5
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-5
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [3], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - switch-key-preset-6
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-6
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [4], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - switch-key-preset-7
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-7
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [11, 12], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - switch-key-preset-8
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-8
+  - implements: input.light-switch
+    prerequisites:
+      - {in: [14], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - switch-key-preset-9
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light (key {n})
+    verification: inferred
+    id: switch-key-preset-9
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [0], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - scene-sender-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-2
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [1], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - scene-sender-preset-3
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-3
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - scene-sender-preset-4
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-4
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [3], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - scene-sender-preset-5
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-5
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [4], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - scene-sender-preset-6
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-6
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [11, 12], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - scene-sender-preset-7
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-7
+  - implements: scene.trigger
+    prerequisites:
+      - {in: [14], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - scene-sender-preset-8
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 3}
+      - {param: $preset-set-2, value: 0}
+    title: Send a scene (key {n})
+    verification: inferred
+    id: scene-sender-preset-8
+  - implements: button.value-send
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [0], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - preset-value-sender-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-2
+  - implements: button.value-send
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [1], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - preset-value-sender-preset-3
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-3
+  - implements: button.value-send
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - preset-value-sender-preset-4
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-4
+  - implements: button.value-send
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [3], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - preset-value-sender-preset-5
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-5
+  - implements: button.value-send
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [4], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - preset-value-sender-preset-6
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-6
+  - implements: button.value-send
+    prerequisites:
+      - {in: [11, 12], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - preset-value-sender-preset-7
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-7
+  - implements: button.value-send
+    prerequisites:
+      - {in: [14], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - preset-value-sender-preset-8
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 4}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 2}
+    title: Send a preset value (key {n})
+    verification: inferred
+    id: preset-value-sender-preset-8
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [0], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - dim-key-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-2
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [1], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - dim-key-preset-3
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-3
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - dim-key-preset-4
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-4
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [3], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - dim-key-preset-5
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-5
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [4], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - dim-key-preset-6
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-6
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [11, 12], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - dim-key-preset-7
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-7
+  - implements: input.light-dim
+    prerequisites:
+      - {in: [14], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - dim-key-preset-8
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+    title: Switch and dim a light (key {n})
+    verification: inferred
+    id: dim-key-preset-8
+  - implements: input.blind
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [0], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - blind-key-mode-7-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset
+  - implements: input.blind
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [1], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - blind-key-mode-7-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset-2
+  - implements: input.blind
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - blind-key-mode-7-preset-3
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset-3
+  - implements: input.blind
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [3], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - blind-key-mode-7-preset-4
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset-4
+  - implements: input.blind
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [4], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - blind-key-mode-7-preset-5
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset-5
+  - implements: input.blind
+    prerequisites:
+      - {in: [11, 12], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - blind-key-mode-7-preset-6
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset-6
+  - implements: input.blind
+    prerequisites:
+      - {in: [14], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - blind-key-mode-7-preset-7
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+    title: Move and stop a blind (key {n})
+    verification: inferred
+    id: blind-key-mode-7-preset-7
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [0], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - raw-button-input-mode-4-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [1], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - raw-button-input-mode-4-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset-2
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - raw-button-input-mode-4-preset-3
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset-3
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [3], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - raw-button-input-mode-4-preset-4
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset-4
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [9, 10], param: $preset-prerequisites-1}
+      - {in: [4], param: $preset-prerequisites-2}
+      - {in: [2], param: $preset-prerequisites-3}
+    provides:
+      - raw-button-input-mode-4-preset-5
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset-5
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [11, 12], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - raw-button-input-mode-4-preset-6
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset-6
+  - implements: input.push-button-raw
+    prerequisites:
+      - {in: [14], param: $preset-prerequisites-1}
+      - {in: [2], param: $preset-prerequisites-2}
+    provides:
+      - raw-button-input-mode-4-preset-7
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 0}
+      - {param: $preset-set-2, value: 2}
+      - {param: $preset-set-3, value: 1}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 0}
+    title: Forward press and release (key {n})
+    verification: inferred
+    id: raw-button-input-mode-4-preset-7

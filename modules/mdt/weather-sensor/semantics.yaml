@@ -1,0 +1,149 @@
+verification: inferred
+blocks:
+  - id: east-illuminance
+    block: XFB-WeatherSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+        name: East illuminance
+  - id: blind-position
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-15
+  - id: slat-position
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-16
+  - id: south-illuminance
+    block: XFB-WeatherSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+        name: South illuminance
+  - id: west-illuminance
+    block: XFB-WeatherSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+        name: West illuminance
+  - id: twilight-illuminance
+    block: XFB-WeatherSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+        name: Twilight illuminance
+  - id: wind-alarm
+    block: XFB-WeatherSensor
+    function_types: [FT-7]
+    channel: $channel
+    # The guarded switching ref asserts the alarm above the wind threshold.
+    datapoints:
+      - com_object: $object
+        role: DR-7
+    # The selected threshold settings make this switching ref a high-wind alarm.
+    when:
+      all:
+        - {param: $mode-1, in: [1]}
+        - {param: $mode-2, in: [2]}
+  - id: wind-speed
+    block: XFB-WeatherSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-WindSpeed
+  - id: outdoor-temperature
+    block: XFB-WeatherSensor
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-OutdoorTemperature
+  - id: blind-travel
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-5
+  - id: function-lock
+    block: XFB-FunctionLock
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-FunctionLock
+  - id: day-night-state
+    block: XFB-DayNightSignal
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: XDR-DayNightState
+  - id: rain
+    block: XFB-WeatherSensor
+    function_types: [FT-7]
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-8
+  - id: switch-status
+    block: XFB-SensorSurfaceHeating
+    channel: $channel
+    datapoints:
+      - com_object: $object
+        role: DR-2
+  - id: daylight-illuminance
+    block: XFB-WeatherSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+        name: Daylight illuminance
+  - id: twilight-illuminance-2
+    block: XFB-WeatherSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-Illuminance
+        name: Twilight illuminance
+  - id: blind-travel-2
+    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function_types: [FT-7]
+    datapoints:
+      - com_object: $object
+        role: DR-5
+  - id: outdoor-temperature-2
+    block: XFB-WeatherSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-OutdoorTemperature
+  - id: function-lock-2
+    block: XFB-FunctionLock
+    datapoints:
+      - com_object: $object
+        role: XDR-FunctionLock
+  - id: day-night-state-2
+    block: XFB-DayNightSignal
+    datapoints:
+      - com_object: $object
+        role: XDR-DayNightState
+  - id: scene-trigger
+    block: XFB-SceneSender
+    datapoints:
+      - com_object: $object
+        role: XDR-SceneTrigger
+  - id: water-leak
+    block: XFB-WaterLeakSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-WaterLeak
+  - id: water-leak-reset
+    block: XFB-WaterLeakSensor
+    datapoints:
+      - com_object: $object
+        role: XDR-WaterLeakReset

@@ -1,0 +1,285 @@
+manufacturer: M-0083
+application_number: '0048'
+name: Glass central control panel
+variant: glass-central-panel
+versions:
+  - '13'
+family: display-visualization
+derived_activation: true
+coverage:
+  "13":
+    switching: covered
+    dimming: covered
+    shading: covered
+    scenes: covered
+    room-climate: covered
+    indicator: not_present
+    text: covered
+    alarm: covered
+    presence: not_present
+    brightness: not_present
+    day-night: covered
+    lock: not_present
+    project-objects: not_present
+    weather: not_present
+    notification: not_present
+includes:
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel
+    blocks: [glass-central-panel-indoor-climate-sensor, indoor-climate-sensor, indoor-climate-sensor-2,
+          indoor-climate-sensor-3, indoor-climate-sensor-4, indoor-climate-sensor-5, indoor-climate-sensor-6,
+      indoor-climate-sensor-7, indoor-climate-sensor-8, indoor-climate-sensor-9]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      glass-central-panel-indoor-climate-sensor-channel: CH-0
+      glass-central-panel-indoor-climate-sensor-object-1: O-0_R-1
+      glass-central-panel-temperature-set-1: P-645_R-645
+      indoor-climate-sensor-2-channel: CH-0
+      indoor-climate-sensor-2-object-1: O-0_R-100
+      indoor-climate-sensor-3-channel: CH-0
+      indoor-climate-sensor-3-object-1: O-0_R-141
+      indoor-climate-sensor-4-channel: CH-0
+      indoor-climate-sensor-4-object-1: O-0_R-157
+      indoor-climate-sensor-5-channel: CH-0
+      indoor-climate-sensor-5-object-1: O-0_R-185
+      indoor-climate-sensor-6-channel: CH-0
+      indoor-climate-sensor-6-object-1: O-0_R-187
+      indoor-climate-sensor-7-channel: CH-0
+      indoor-climate-sensor-7-object-1: O-0_R-188
+      indoor-climate-sensor-8-channel: CH-0
+      indoor-climate-sensor-8-object-1: O-0_R-189
+      indoor-climate-sensor-9-channel: CH-0
+      indoor-climate-sensor-9-object-1: O-0_R-190
+      indoor-climate-sensor-channel: CH-0
+      indoor-climate-sensor-object-1: O-0_R-82
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-2
+    blocks: [thermostat-control]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-channel: CH-0
+      thermostat-control-object-1: [O-6_R-21, O-29_R-93]
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-3
+    blocks: [thermostat-control-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-2-channel: CH-0
+      thermostat-control-2-object-1: O-8_R-254
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-4
+    blocks: [thermostat-control-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-2-channel: CH-0
+      thermostat-control-2-object-1: O-8_R-263
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-5
+    blocks: [thermostat-control-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      thermostat-control-2-channel: CH-0
+      thermostat-control-2-object-1: O-10_R-258
+  - module: mdt/panel-ventilation
+    alias: mdt/glass-central-panel-layout-6
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      ventilation-channel-1: CH-0
+      ventilation-object-1: O-43_R-982
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-7
+    blocks: [glass-central-panel-layout-7-blind-key, glass-central-panel-layout-7-dim-key,
+          glass-central-panel-layout-7-preset-value-sender, glass-central-panel-layout-7-scene-sender,
+          glass-central-panel-layout-7-switch-key, switch-key, switch-key-2, switch-key-3, switch-key-4,
+          switch-key-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      glass-central-panel-layout-7-blind-key-channel: CH-0
+      glass-central-panel-layout-7-blind-key-object-1: O-62_R-116
+      glass-central-panel-layout-7-blind-key-object-2: O-63_R-117
+      glass-central-panel-layout-7-blind-key-object-3: O-64_R-173
+      glass-central-panel-layout-7-blind-set-1: P-160_R-160
+      glass-central-panel-layout-7-blind-set-2: P-161_R-161
+      glass-central-panel-layout-7-dim-key-channel: CH-0
+      glass-central-panel-layout-7-dim-key-object-1: O-62_R-65
+      glass-central-panel-layout-7-dim-key-object-2: O-63_R-115
+      glass-central-panel-layout-7-dim-key-object-3: O-64_R-172
+      glass-central-panel-layout-7-dimmer-set-1: P-160_R-160
+      glass-central-panel-layout-7-dimmer-set-2: P-161_R-161
+      glass-central-panel-layout-7-preset-set-1: P-160_R-160
+      glass-central-panel-layout-7-preset-set-2: UP-11_R-11
+      glass-central-panel-layout-7-preset-set-3: UP-13_R-13
+      glass-central-panel-layout-7-preset-value-sender-channel: CH-0
+      glass-central-panel-layout-7-preset-value-sender-object-1: O-62_R-142
+      glass-central-panel-layout-7-scene-sender-channel: CH-0
+      glass-central-panel-layout-7-scene-sender-object-1: O-64_R-143
+      glass-central-panel-layout-7-scene-set-1: P-160_R-160
+      glass-central-panel-layout-7-scene-set-2: UP-11_R-11
+      glass-central-panel-layout-7-switch-key-channel: CH-0
+      glass-central-panel-layout-7-switch-key-object-1: O-62_R-64
+      glass-central-panel-layout-7-switch-set-1: P-160_R-160
+      glass-central-panel-layout-7-switch-set-2: P-161_R-161
+      switch-key-2-channel: CH-0
+      switch-key-2-object-1: O-64_R-150
+      switch-key-3-channel: CH-0
+      switch-key-3-object-1: O-65_R-156
+      switch-key-4-channel: CH-0
+      switch-key-4-object-1: O-65_R-158
+      switch-key-4-object-2: O-66_R-159
+      switch-key-5-channel: CH-0
+      switch-key-5-object-1: O-67_R-168
+      switch-key-channel: CH-0
+      switch-key-object-1: O-62_R-119
+      switch-key-object-2: O-63_R-120
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-8
+    blocks: [glass-central-panel-layout-8-blind-key, glass-central-panel-layout-8-dim-key,
+          glass-central-panel-layout-8-preset-value-sender, glass-central-panel-layout-8-scene-sender,
+          glass-central-panel-layout-8-switch-key, thermostat-control]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      glass-central-panel-layout-8-blind-key-channel: CH-0
+      glass-central-panel-layout-8-blind-key-object-1: O-68_R-286
+      glass-central-panel-layout-8-blind-key-object-2: O-69_R-281
+      glass-central-panel-layout-8-blind-key-object-3: O-70_R-280
+      glass-central-panel-layout-8-blind-set-1: P-228_R-228
+      glass-central-panel-layout-8-blind-set-2: P-231_R-231
+      glass-central-panel-layout-8-dim-key-channel: CH-0
+      glass-central-panel-layout-8-dim-key-object-1: O-68_R-277
+      glass-central-panel-layout-8-dim-key-object-2: O-69_R-278
+      glass-central-panel-layout-8-dim-key-object-3: O-70_R-279
+      glass-central-panel-layout-8-dimmer-set-1: P-228_R-228
+      glass-central-panel-layout-8-dimmer-set-2: P-231_R-231
+      glass-central-panel-layout-8-preset-set-1: P-228_R-228
+      glass-central-panel-layout-8-preset-set-2: P-231_R-231
+      glass-central-panel-layout-8-preset-set-3: P-604_R-604
+      glass-central-panel-layout-8-preset-value-sender-channel: CH-0
+      glass-central-panel-layout-8-preset-value-sender-object-1: O-68_R-230
+      glass-central-panel-layout-8-scene-sender-channel: CH-0
+      glass-central-panel-layout-8-scene-sender-object-1: O-70_R-489
+      glass-central-panel-layout-8-scene-set-1: P-228_R-228
+      glass-central-panel-layout-8-scene-set-2: P-231_R-231
+      glass-central-panel-layout-8-switch-key-channel: CH-0
+      glass-central-panel-layout-8-switch-key-object-1: O-68_R-227
+      glass-central-panel-layout-8-switch-key-object-2: O-70_R-840
+      glass-central-panel-layout-8-switch-set-1: P-228_R-228
+      glass-central-panel-layout-8-switch-set-2: P-231_R-231
+      glass-central-panel-layout-8-switch-set-3: P-604_R-604
+      thermostat-control-channel: CH-0
+      thermostat-control-object-1: O-68_R-276
+  - module: mdt/display-visualization
+    alias: mdt/glass-central-panel-layout-9
+    blocks: [glass-central-panel-layout-9-blind-key, glass-central-panel-layout-9-dim-key,
+          glass-central-panel-layout-9-preset-value-sender, glass-central-panel-layout-9-scene-sender,
+          glass-central-panel-layout-9-switch-key, thermostat-control-3]
+    instances: "1..19"
+    addressing: name_template
+    instance_bindings:
+      glass-central-panel-layout-9-blind-key-channel: CH-0
+      glass-central-panel-layout-9-blind-key-object-1:
+        - O-71_R-594
+        - {first: O-74_R-608, count: 12, stride: [3, 20]}
+        - {first: O-110_R-868, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-blind-key-object-2:
+        - O-72_R-854
+        - {first: O-75_R-620, count: 11, stride: [3, 20]}
+        - {first: O-108_R-860, count: 7, stride: [3, 20]}
+      glass-central-panel-layout-9-blind-key-object-3:
+        - O-73_R-598
+        - {first: O-76_R-612, count: 12, stride: [3, 20]}
+        - {first: O-112_R-872, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-blind-set-1: &id001
+        - P-885_R-885
+        - P-886_R-886
+        - {first: P-1168_R-1168, count: 17, stride: [1, 1], skip: [6]}
+        - P-1174_R-1174
+      glass-central-panel-layout-9-blind-set-2: &id002
+        - P-138_R-138
+        - P-1192_R-1192
+        - {first: P-1553_R-1553, count: 17, stride: [123, 123]}
+      glass-central-panel-layout-9-dim-key-channel: CH-0
+      glass-central-panel-layout-9-dim-key-object-1:
+        - O-71_R-593
+        - {first: O-74_R-607, count: 12, stride: [3, 20]}
+        - {first: O-110_R-867, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-dim-key-object-2:
+        - O-72_R-853
+        - {first: O-75_R-619, count: 11, stride: [3, 20]}
+        - {first: O-108_R-859, count: 7, stride: [3, 20]}
+      glass-central-panel-layout-9-dim-key-object-3:
+        - O-73_R-597
+        - {first: O-76_R-611, count: 12, stride: [3, 20]}
+        - {first: O-112_R-871, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-dimmer-set-1: *id001
+      glass-central-panel-layout-9-dimmer-set-2: *id002
+      glass-central-panel-layout-9-preset-set-1: *id001
+      glass-central-panel-layout-9-preset-set-2: *id002
+      glass-central-panel-layout-9-preset-set-3: &id003
+        - P-1316_R-1316
+        - P-1377_R-1377
+        - {first: P-1558_R-1558, count: 17, stride: [123, 123]}
+      glass-central-panel-layout-9-preset-value-sender-channel: CH-0
+      glass-central-panel-layout-9-preset-value-sender-object-1:
+        - O-71_R-166
+        - {first: O-74_R-604, count: 12, stride: [3, 20]}
+        - {first: O-110_R-864, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-scene-sender-channel: CH-0
+      glass-central-panel-layout-9-scene-sender-object-1:
+        - O-73_R-599
+        - {first: O-76_R-613, count: 12, stride: [3, 20]}
+        - {first: O-112_R-873, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-scene-set-1: *id001
+      glass-central-panel-layout-9-scene-set-2: *id002
+      glass-central-panel-layout-9-switch-key-channel: CH-0
+      glass-central-panel-layout-9-switch-key-object-1:
+        - O-71_R-80
+        - {first: O-74_R-601, count: 12, stride: [3, 20]}
+        - {first: O-110_R-861, count: 6, stride: [3, 20]}
+      glass-central-panel-layout-9-switch-key-object-2:
+        - O-73_R-851
+        - {first: O-76_R-617, count: 11, stride: [3, 20]}
+        - {first: O-109_R-857, count: 7, stride: [3, 20]}
+      glass-central-panel-layout-9-switch-set-1: *id001
+      glass-central-panel-layout-9-switch-set-2: *id002
+      glass-central-panel-layout-9-switch-set-3: *id003
+      thermostat-control-3-channel: CH-0
+      thermostat-control-3-object-1:
+        - O-71_R-592
+        - {first: O-74_R-606, count: 12, stride: [3, 20]}
+        - {first: O-110_R-866, count: 6, stride: [3, 20]}
+      thermostat-control-3-object-2:
+        - O-73_R-850
+        - {first: O-76_R-616, count: 11, stride: [3, 20]}
+        - {first: O-109_R-856, count: 7, stride: [3, 20]}
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-day-night-channel
+    blocks: [display-panel]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      display-panel-channel: CH-0
+      display-panel-object-1: O-27_R-81
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-alarm-channel
+    blocks: [display-panel-2]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      display-panel-2-channel: CH-0
+      display-panel-2-object-1: [O-57_R-110, O-58_R-111, O-59_R-112, O-60_R-113]
+  - module: mdt/display-visualization
+    alias: mdt/display-visualization-display-text-channel
+    blocks: [display-panel-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      display-panel-3-channel: CH-0
+      display-panel-3-object-1: O-61_R-114

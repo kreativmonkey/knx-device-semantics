@@ -1,0 +1,63 @@
+<KNX>
+  <ApplicationProgram Id="M-FFFF_A-0001-10-ABCD">
+    <ModuleDefs>
+      <ModuleDef Id="M-FFFF_A-0001-10-ABCD_MD-1">
+        <Arguments><Argument Id="M-FFFF_A-0001-10-ABCD_MD-1_A-1" Allocates="8"/></Arguments>
+        <Static>
+          <ComObjectTable>
+            <ComObject Id="M-FFFF_A-0001-10-ABCD_MD-1_O-1" Number="1"
+                       BaseNumber="M-FFFF_A-0001-10-ABCD_MD-1_A-1" DatapointType="DPST-1-1"/>
+          </ComObjectTable>
+          <ComObjectRefs>
+            <ComObjectRef Id="M-FFFF_A-0001-10-ABCD_MD-1_O-1_R-1"
+                          RefId="M-FFFF_A-0001-10-ABCD_MD-1_O-1"/>
+          </ComObjectRefs>
+        </Static>
+        <SubModuleDefs>
+          <ModuleDef Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1">
+            <Arguments>
+              <Argument Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_A-1" Allocates="2"/>
+            </Arguments>
+            <Static>
+              <ComObjectTable>
+                <ComObject Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_O-2" Number="0"
+                           BaseNumber="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_A-1" DatapointType="DPST-1-1"/>
+              </ComObjectTable>
+              <ComObjectRefs>
+                <ComObjectRef Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_O-2_R-1"
+                              RefId="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_O-2"/>
+              </ComObjectRefs>
+              <Parameters><Parameter Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_P-1"/></Parameters>
+              <ParameterRefs>
+                <ParameterRef Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_P-1_R-1"
+                              RefId="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_P-1"/>
+              </ParameterRefs>
+            </Static>
+            <Dynamic><Channel Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_CH-1">
+              <ComObjectRefRef RefId="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_O-2_R-1"/>
+            </Channel></Dynamic>
+          </ModuleDef>
+        </SubModuleDefs>
+        <Dynamic><Channel Id="M-FFFF_A-0001-10-ABCD_MD-1_CH-1">
+          <ComObjectRefRef RefId="M-FFFF_A-0001-10-ABCD_MD-1_O-1_R-1"/>
+          <Module Id="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_M-1"
+                  RefId="M-FFFF_A-0001-10-ABCD_MD-1_SM-1">
+            <NumericArg RefId="M-FFFF_A-0001-10-ABCD_MD-1_SM-1_A-1"
+                        BaseValue="M-FFFF_A-0001-10-ABCD_MD-1_A-1" Value="3"/>
+          </Module>
+        </Channel></Dynamic>
+      </ModuleDef>
+    </ModuleDefs>
+    <Dynamic>
+      <Module Id="M-FFFF_A-0001-10-ABCD_MD-1_M-1" RefId="M-FFFF_A-0001-10-ABCD_MD-1">
+        <NumericArg RefId="M-FFFF_A-0001-10-ABCD_MD-1_A-1" Value="16"/>
+      </Module>
+      <Repeat Count="2">
+        <Module Id="M-FFFF_A-0001-10-ABCD_MD-1_M-2" RefId="M-FFFF_A-0001-10-ABCD_MD-1">
+          <NumericArg RefId="M-FFFF_A-0001-10-ABCD_MD-1_A-1"
+                      AllocatorRefId="M-FFFF_A-0001-10-ABCD_L-1"/>
+        </Module>
+      </Repeat>
+    </Dynamic>
+  </ApplicationProgram>
+</KNX>

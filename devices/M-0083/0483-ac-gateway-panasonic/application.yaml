@@ -1,0 +1,112 @@
+manufacturer: M-0083
+application_number: "0483"
+name: Air conditioner gateway for Panasonic units
+variant: ac-gateway-panasonic
+versions:
+  - "15"
+derived_activation: true
+family: room-climate
+coverage:
+  "15":
+    room-temperature: covered
+    external-temperature: covered
+    humidity: not_present
+    air-quality: not_present
+    setpoint: covered
+    thermostat-mode: not_present
+    heating: not_present
+    cooling: not_present
+    changeover: covered
+    window: covered
+    fan: covered
+    equipment: covered
+    lock: covered
+    protection: not_present
+    faults: covered
+    day-night: not_present
+includes:
+  - module: mdt/room-climate
+    alias: mdt/heating-cooling-selection-5
+    blocks: [heating-cooling-selection-5]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-4_R-5, O-70_R-105]
+  - module: mdt/room-climate
+    alias: mdt/power-command
+    blocks: [power-command]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-0_R-1
+      object-2: O-66_R-101
+      object-3: O-37_R-48
+  - module: mdt/room-climate
+    alias: mdt/room-temperature-5
+    blocks: [room-temperature-5]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-39_R-49, O-102_R-138]
+  - module: mdt/room-climate
+    alias: mdt/setpoint-4
+    blocks: [setpoint-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-101_R-200
+  - module: mdt/room-climate
+    alias: mdt/hvac-control-mode-command
+    blocks: [hvac-control-mode-command]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-3_R-4
+      object-2: O-69_R-104
+  - module: mdt/room-climate
+    alias: mdt/fan-speed-command
+    blocks: [fan-speed-command]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-13_R-17
+      object-2: O-77_R-154
+  - module: mdt/room-climate
+    alias: mdt/fan-stage-command-2
+    blocks: [fan-stage-command-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-13_R-128
+      object-2: O-77_R-160
+  - module: mdt/room-climate
+    alias: mdt/window-closed-input
+    blocks: [window-closed-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-42_R-238
+  - module: mdt/room-climate
+    alias: mdt/equipment-fault
+    blocks: [equipment-fault]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-104_R-202
+  - module: mdt/room-climate
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: [O-62_R-22, O-63_R-15, O-64_R-45, O-65_R-60]

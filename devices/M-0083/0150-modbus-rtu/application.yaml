@@ -1,0 +1,56 @@
+manufacturer: M-0083
+application_number: "0150"
+name: Modbus RTU interface
+variant: modbus-rtu
+versions:
+  - "10"
+  - "12"
+includes:
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics
+    blocks: [device-diagnostics]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-452_R-1
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-5
+    blocks: [device-diagnostics-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-453_R-2
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-6
+    blocks: [device-diagnostics-6]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-454_R-3
+family: logic-and-timing
+derived_activation: true
+coverage:
+  "10":
+    logic: not_present
+    timer: not_present
+    clock: not_present
+    solar: not_present
+    monitor: not_present
+    protection: not_present
+    notification: not_present
+    gateway-data: {open: 'Each register has project-specific meaning, data type, scaling and direction.
+        A register map is needed to assign a building function.'}
+    diagnostics: covered
+    lock: not_present
+  "12":
+    logic: not_present
+    timer: not_present
+    clock: not_present
+    solar: not_present
+    monitor: not_present
+    protection: not_present
+    notification: not_present
+    gateway-data: {open: 'Each register has project-specific meaning, data type, scaling and direction.
+        A register map is needed to assign a building function.'}
+    diagnostics: covered
+    lock: not_present

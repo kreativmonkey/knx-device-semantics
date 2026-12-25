@@ -1,0 +1,408 @@
+manufacturer: M-0083
+application_number: "0053"
+name: DALI IP gateway for 64 devices
+variant: dali-64-ip
+versions:
+  - "10"
+family: dali-gateway
+derived_activation: true
+coverage:
+  '10':
+    broadcast: covered
+    group: covered
+    individual: covered
+    relative: covered
+    status: covered
+    colour: covered
+    colour-temperature: covered
+    colour-components: covered
+    scenes: covered
+    lock: covered
+    diagnostics: covered
+    metering: not_present
+    emergency: not_present
+    environment: not_present
+includes:
+  - module: mdt/dali-gateway
+    alias: mdt/dali-broadcast-root-channel
+    blocks: [absolute]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      absolute-channel: CH-0
+      absolute-object-1: O-2_R-4
+      absolute-object-2: O-1_R-3
+      preset-dimming-channel: CH-0
+      preset-dimming-write-1: P-30_R-30
+  - module: mdt/dali-gateway
+    alias: mdt/dali-broadcast-ip-colour
+    blocks: [rgb-command, rgbw-command, colour-temperature-command-2]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      rgb-command-channel: CH-0
+      rgb-command-object-1: O-3_R-20
+      rgbw-command-channel: CH-0
+      rgbw-command-object-1: O-3_R-1100
+      colour-temperature-command-2-channel: CH-0
+      colour-temperature-command-2-object-1: O-7_R-963
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-device
+    blocks: [absolute-7, switch-status-2-2, relay-switch, relay-switch-status-2]
+    instances: 1..64
+    addressing: name_template
+    instance_bindings:
+      absolute-7-channel: &id001 {first: CH-17, count: 64, stride: [1]}
+      absolute-7-object-1:
+        - O-482_R-1110
+        - {first: O-495_R-980, count: 6, stride: [13, 19]}
+        - {first: O-573_R-1126, count: 30, stride: [13, 19]}
+        - {first: O-963_R-1698, count: 27, stride: [13, 19]}
+      absolute-7-object-2:
+        - O-481_R-1109
+        - {first: O-494_R-979, count: 6, stride: [13, 19]}
+        - {first: O-572_R-1125, count: 30, stride: [13, 19]}
+        - {first: O-962_R-1697, count: 27, stride: [13, 19]}
+      absolute-7-object-3: &id003
+        - O-480_R-1108
+        - {first: O-493_R-978, count: 6, stride: [13, 19]}
+        - {first: O-571_R-1124, count: 30, stride: [13, 19]}
+        - {first: O-961_R-1696, count: 27, stride: [13, 19]}
+      absolute-7-object-4: &id004
+        - O-484_R-1111
+        - {first: O-497_R-981, count: 6, stride: [13, 19]}
+        - {first: O-575_R-1127, count: 30, stride: [13, 19]}
+        - {first: O-965_R-1699, count: 27, stride: [13, 19]}
+      absolute-7-object-5:
+        - O-485_R-1112
+        - {first: O-498_R-982, count: 6, stride: [13, 19]}
+        - {first: O-576_R-1128, count: 30, stride: [13, 19]}
+        - {first: O-966_R-1700, count: 27, stride: [13, 19]}
+      absolute-7-mode-1: &id002
+        - P-841_R-200
+        - P-834_R-896
+        - {first: P-901_R-954, count: 59, stride: [38, 40]}
+        - P-3144_R-3315
+        - P-3182_R-3355
+        - P-3220_R-3395
+      switch-status-2-2-channel: *id001
+      switch-status-2-2-object-1: &id005
+        - O-484_R-1113
+        - O-497_R-961
+        - {first: O-510_R-988, count: 6, stride: [13, 19]}
+        - {first: O-588_R-1134, count: 30, stride: [13, 19]}
+        - {first: O-978_R-1706, count: 26, stride: [13, 19]}
+      switch-status-2-2-object-2:
+        - O-485_R-1114
+        - {first: O-498_R-970, count: 6, stride: [13, 19]}
+        - O-576_R-1105
+        - {first: O-589_R-1135, count: 30, stride: [13, 19]}
+        - {first: O-979_R-1707, count: 26, stride: [13, 19]}
+      switch-status-2-2-mode-1: *id002
+      relay-switch-channel: *id001
+      relay-switch-object-1: *id003
+      relay-switch-object-2: *id004
+      relay-switch-mode-1: *id002
+      relay-switch-status-2-channel: *id001
+      relay-switch-status-2-object-1: *id005
+      relay-switch-status-2-mode-1: *id002
+      preset-dimming-7-channel: *id001
+      preset-dimming-7-write-1: &id006
+        - P-848_R-886
+        - P-837_R-909
+        - {first: P-904_R-957, count: 59, stride: [38, 40]}
+        - P-3147_R-3318
+        - P-3185_R-3358
+        - P-3223_R-3398
+      preset-dimming-7-precondition-1: P-175_R-184
+      preset-dimming-7-precondition-2: &id007
+        - P-847_R-885
+        - P-833_R-891
+        - {first: P-900_R-953, count: 59, stride: [38, 40]}
+        - P-3143_R-3314
+        - P-3181_R-3354
+        - P-3219_R-3394
+      preset-dimming-7-precondition-3: *id002
+      preset-switch-channel: *id001
+      preset-switch-write-1: *id006
+      preset-switch-precondition-1: P-175_R-184
+      preset-switch-precondition-2: *id007
+      preset-switch-precondition-3: *id002
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-group
+    blocks: [absolute-2, switch-status-2]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      absolute-2-channel: CH-{n}
+      absolute-2-object-1:
+        - O-34_R-66
+        - O-62_R-118
+        - O-90_R-175
+        - {first: O-118_R-234, count: 13, stride: [28, 57]}
+      absolute-2-object-2:
+        - O-33_R-67
+        - O-61_R-115
+        - O-89_R-172
+        - {first: O-117_R-231, count: 13, stride: [28, 57]}
+      absolute-2-object-3:
+        - O-32_R-68
+        - O-60_R-114
+        - O-88_R-171
+        - {first: O-116_R-230, count: 13, stride: [28, 57]}
+      absolute-2-object-4:
+        - O-37_R-65
+        - O-65_R-116
+        - O-93_R-173
+        - {first: O-121_R-232, count: 13, stride: [28, 57]}
+      absolute-2-object-5:
+        - O-38_R-64
+        - O-66_R-117
+        - O-94_R-174
+        - {first: O-122_R-233, count: 13, stride: [28, 57]}
+      switch-status-2-channel: CH-{n}
+      switch-status-2-object-1:
+        - O-37_R-1693
+        - O-65_R-111
+        - O-93_R-168
+        - {first: O-121_R-227, count: 13, stride: [28, 57]}
+      switch-status-2-object-2:
+        - O-38_R-1692
+        - O-66_R-112
+        - O-94_R-169
+        - {first: O-122_R-228, count: 13, stride: [28, 57]}
+      preset-dimming-2-channel: CH-{n}
+      preset-dimming-2-write-1:
+        - P-50_R-62
+        - P-12_R-21
+        - P-131_R-138
+        - P-181_R-191
+        - {first: P-234_R-247, count: 12, stride: [48, 51]}
+      preset-dimming-2-precondition-1: P-175_R-184
+  - module: mdt/dali-gateway
+    alias: mdt/dali-line-1-group-features
+    blocks: [rgb-command-2, rgbw-command-2, colour-temperature-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      rgb-command-2-channel: CH-{n}
+      rgb-command-2-object-1:
+        - O-42_R-11
+        - O-70_R-160
+        - {first: O-98_R-219, count: 14, stride: [28, 57]}
+      rgb-command-2-object-2:
+        - O-51_R-55
+        - O-79_R-159
+        - {first: O-107_R-218, count: 14, stride: [28, 57]}
+      rgbw-command-2-channel: CH-{n}
+      rgbw-command-2-object-1:
+        - O-42_R-12
+        - O-70_R-139
+        - O-98_R-196
+        - {first: O-126_R-255, count: 13, stride: [28, 57]}
+      rgbw-command-2-object-2:
+        - O-51_R-60
+        - O-79_R-140
+        - O-107_R-197
+        - {first: O-135_R-256, count: 13, stride: [28, 57]}
+      colour-temperature-command-channel: CH-{n}
+      colour-temperature-command-object-1:
+        - O-42_R-10
+        - O-70_R-129
+        - O-98_R-186
+        - {first: O-126_R-245, count: 13, stride: [28, 57]}
+      colour-temperature-command-object-2:
+        - O-51_R-54
+        - O-79_R-130
+        - O-107_R-187
+        - {first: O-135_R-246, count: 13, stride: [28, 57]}
+  - module: mdt/dali-gateway
+    alias: mdt/lock
+    blocks: [lock]
+    instances: 1..113
+    addressing: name_template
+    instance_bindings:
+      lock-channel:
+        - CH-1
+        - CH-1
+        - CH-1
+        - CH-17
+        - {first: CH-2, count: 14, stride: [1], repeat: 3}
+        - CH-15
+        - CH-16
+        - CH-16
+        - {first: CH-16, count: 65, stride: [1], skip: [1]}
+      lock-object-1:
+        - O-36_R-23
+        - O-36_R-77
+        - O-36_R-80
+        - O-483_R-89
+        - O-64_R-2
+        - O-64_R-106
+        - O-64_R-108
+        - O-92_R-161
+        - O-92_R-163
+        - O-92_R-165
+        - O-120_R-220
+        - O-120_R-222
+        - O-120_R-224
+        - O-148_R-277
+        - O-148_R-279
+        - O-148_R-281
+        - O-176_R-334
+        - O-176_R-336
+        - O-176_R-338
+        - O-204_R-391
+        - O-204_R-393
+        - O-204_R-395
+        - O-232_R-448
+        - O-232_R-450
+        - O-232_R-452
+        - O-260_R-505
+        - O-260_R-507
+        - O-260_R-509
+        - O-288_R-562
+        - O-288_R-564
+        - O-288_R-566
+        - O-316_R-619
+        - O-316_R-621
+        - O-316_R-623
+        - O-344_R-676
+        - O-344_R-678
+        - O-344_R-680
+        - O-372_R-733
+        - O-372_R-735
+        - O-372_R-737
+        - O-400_R-790
+        - O-400_R-792
+        - O-400_R-794
+        - O-428_R-847
+        - O-428_R-849
+        - O-428_R-851
+        - O-428_R-852
+        - O-456_R-904
+        - O-456_R-906
+        - O-456_R-908
+        - {first: O-496_R-971, count: 6, stride: [13, 19]}
+        - O-574_R-1106
+        - {first: O-587_R-1136, count: 30, stride: [13, 19]}
+        - {first: O-977_R-1708, count: 26, stride: [13, 19]}
+  - module: mdt/dali-gateway
+    alias: mdt/fault-status
+    blocks: [fault-status]
+    instances: 1..99
+    addressing: name_template
+    instance_bindings:
+      fault-status-channel:
+        - CH-1
+        - CH-1
+        - CH-0
+        - CH-0
+        - CH-17
+        - CH-0
+        - {first: CH-2, count: 15, stride: [1], repeat: 2}
+        - {first: CH-18, count: 63, stride: [1]}
+      fault-status-object-1:
+        - O-39_R-29
+        - O-41_R-28
+        - O-15_R-34
+        - O-13_R-48
+        - O-486_R-1118
+        - O-21_R-86
+        - O-67_R-120
+        - O-69_R-122
+        - O-95_R-177
+        - O-97_R-179
+        - O-123_R-236
+        - O-125_R-238
+        - O-151_R-293
+        - O-153_R-295
+        - O-179_R-350
+        - O-181_R-352
+        - O-207_R-407
+        - O-209_R-409
+        - O-235_R-464
+        - O-237_R-466
+        - O-263_R-521
+        - O-265_R-523
+        - O-291_R-578
+        - O-293_R-580
+        - O-319_R-635
+        - O-321_R-637
+        - O-347_R-692
+        - O-349_R-694
+        - O-375_R-749
+        - O-377_R-751
+        - O-403_R-806
+        - O-405_R-808
+        - O-431_R-863
+        - O-433_R-865
+        - O-459_R-920
+        - O-461_R-922
+        - {first: O-499_R-976, count: 6, stride: [13, 19]}
+        - {first: O-577_R-1122, count: 30, stride: [13, 19]}
+        - {first: O-967_R-1694, count: 27, stride: [13, 19]}
+  - module: mdt/dali-gateway
+    alias: mdt/lamp-failure
+    blocks: [fault-status]
+    instances: "1..3"
+    addressing: name_template
+    instance_bindings:
+      fault-status-channel: CH-0
+      fault-status-object-1: [O-17_R-35, O-19_R-36, O-14_R-49]
+  - module: mdt/dali-gateway
+    alias: mdt/hue-command
+    blocks: [hue-command]
+    instances: 1..17
+    addressing: name_template
+    instance_bindings:
+      hue-command-channel: &id008
+        - CH-1
+        - {first: CH-0, count: 17, stride: [1], skip: [1]}
+      hue-command-object-1:
+        - O-43_R-84
+        - O-3_R-32
+        - O-71_R-153
+        - {first: O-99_R-212, count: 14, stride: [28, 57]}
+  - module: mdt/dali-gateway
+    alias: mdt/saturation-command
+    blocks: [saturation-command]
+    instances: 1..17
+    addressing: name_template
+    instance_bindings:
+      saturation-command-channel: *id008
+      saturation-command-object-1:
+        - O-44_R-85
+        - O-4_R-46
+        - O-72_R-154
+        - {first: O-100_R-213, count: 14, stride: [28, 57]}
+  - module: mdt/dali-gateway
+    alias: mdt/hue-status
+    blocks: [hue-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      hue-command-channel: CH-{n}
+      hue-command-object-1:
+        - O-52_R-90
+        - O-80_R-157
+        - {first: O-108_R-216, count: 14, stride: [28, 57]}
+  - module: mdt/dali-gateway
+    alias: mdt/saturation-status
+    blocks: [saturation-command]
+    instances: 1..16
+    addressing: name_template
+    instance_bindings:
+      saturation-command-channel: CH-{n}
+      saturation-command-object-1:
+        - O-53_R-91
+        - O-81_R-158
+        - {first: O-109_R-217, count: 14, stride: [28, 57]}
+  - module: mdt/dali-gateway
+    alias: mdt/scenes
+    blocks: [scenes]
+    instances: 1..1
+    addressing: name_template
+    instance_bindings:
+      scenes-channel: CH-82
+      scenes-object-1: O-11_R-47

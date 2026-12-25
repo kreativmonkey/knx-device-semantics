@@ -22,6 +22,13 @@ class ExpandedApplication:
   findings: list[Finding]
   block_origins: list[tuple[Path, str]]
   profile_origins: list[tuple[Path, str]]
+  named_objects: set[str] = field(default_factory=set[str])
+  module_instances: set[str] = field(default_factory=set[str])
+  include_parameters: set[str] = field(default_factory=set[str])
+
+
+class MissingReference(ValueError):
+  """A selector does not resolve against the fingerprint."""
 
 
 def module_instances(include: ModuleInclude) -> range:
@@ -36,8 +43,31 @@ def render_instance(template: str, instance: int) -> str:
   return concrete
 
 
-def module_instance_id(selector: str, instance: int) -> str:
-  concrete = module_element_id(render_instance(selector, instance))
+def _output_label(instance: int) -> str:
+  label = ""
+  while instance > 0:
+    instance, letter = divmod(instance - 1, 26)
+    label = chr(ord("A") + letter) + label
+  return label
+
+
+def instance_selector(template: str, include: ModuleInclude, instance: int) -> str:
+  concrete = render_instance(template, instance)
+  if not concrete.startswith("$"):
+    return concrete
+  key = concrete[1:]
+  values = include.binding_values.get(key)
+  if values is None:
+    raise ValueError(f"No instance binding for {concrete!r}")
+  if isinstance(values, str):
+    return render_instance(values, instance)
+  return values[instance - module_instances(include).start]
+
+
+def module_instance_id(include: ModuleInclude, instance: int) -> str:
+  if include.module_def is None:
+    raise ValueError("module_def addressing requires a ModuleDef ID")
+  concrete = module_element_id(instance_selector(include.module_def, include, instance))
   if "_M-" not in concrete:
     concrete += f"_M-{instance}"
   if "_MI-" not in concrete:
@@ -51,16 +81,15 @@ class _Resolver:
   include: ModuleInclude
   instance: int
   warnings: list[str] = field(default_factory=list[str])
+  named_objects: set[str] = field(default_factory=set[str])
 
   @cached_property
   def module_instance(self) -> str | None:
     if self.include.addressing != "module_def":
       return None
-    if self.include.module_def is None:
-      raise ValueError("module_def addressing requires a ModuleDef ID")
-    identity = module_instance_id(self.include.module_def, self.instance)
+    identity = module_instance_id(self.include, self.instance)
     if not any(item.id == identity for item in self.fingerprint.module_defs):
-      raise ValueError(f"Missing module instance {identity}")
+      raise MissingReference(f"Missing module instance {identity}")
     return identity
 
   @cached_property
@@ -81,7 +110,7 @@ class _Resolver:
       matches = [item for item in matches if item.id.endswith(f"_{ref.lstrip('_')}")]
     if not matches:
       detail = f" with ref {ref}" if ref else ""
-      raise ValueError(f"No match for {selector!r}{detail}")
+      raise MissingReference(f"No match for {selector!r}{detail}")
     identifiers = {
       item.object if isinstance(item, ComObjectFingerprint) else item.parameter for item in matches
     }
@@ -107,7 +136,7 @@ class _Resolver:
       yield from (ko for ko in self.fingerprint.com_objects if ko.object == selector)
 
   def ko(self, datapoint: Datapoint) -> Datapoint:
-    selector = render_instance(datapoint.com_object, self.instance)
+    selector = instance_selector(datapoint.com_object, self.include, self.instance)
     ref = render_instance(datapoint.ref, self.instance) if datapoint.ref is not None else None
     if ref is not None and self.module_instance is not None:
       ref = module_element_id(ref)
@@ -118,12 +147,19 @@ class _Resolver:
     else:
       matches = list(self._ko_candidates(selector))
     ko = self._pick(matches, selector, ref)
+    if selector.startswith("name:"):
+      self.named_objects.add(ko.id)
     return datapoint.model_copy(update={"com_object": ko.id, "ref": None})
 
   def param(self, value: str) -> str:
     selector = render_instance(value, self.instance)
     if selector.startswith("$"):
       binding = selector.removeprefix("$")
+      if binding in self.include.local_parameter_bindings:
+        ref = self.include.local_parameter_bindings[binding]
+        return self.application_param(f"{self.module_instance}_{module_element_id(ref)}")
+      if binding in self.include.instance_bindings:
+        return self.application_param(instance_selector(selector, self.include, self.instance))
       if binding not in self.include.parameter_bindings:
         raise ValueError(f"No parameter binding for {selector!r}")
       return self.application_param(self.include.parameter_bindings[binding])
@@ -146,25 +182,52 @@ class _Resolver:
   def application_param(self, value: str) -> str:
     selector = render_instance(value, self.instance)
     if selector not in self.fingerprint.param_by_id:
-      raise ValueError(f"No application parameter matches {selector!r}")
+      raise MissingReference(f"No application parameter matches {selector!r}")
     return selector
 
   def channel(self, value: str) -> str:
-    selector = render_instance(value, self.instance)
+    selector = instance_selector(value, self.include, self.instance)
     if self.module_instance is not None:
       selector = f"{self.module_instance}_{module_element_id(selector)}"
     if selector not in self.fingerprint.channel_ids:
-      raise ValueError(f"No channel matches {selector!r}")
+      raise MissingReference(f"No channel matches {selector!r}")
     return selector
 
-  def when(self, when: When) -> When:
+  @cached_property
+  def count_condition(self) -> Condition | None:
+    if (selector := self.include.instance_count_param) is not None:
+      return Condition(param=self.application_param(selector), at_least=self.instance)
+    return None
+
+  @cached_property
+  def activation_conditions(self) -> list[Condition]:
+    return [
+      condition.model_copy(
+        update={
+          "param": self.param(condition.param)
+          if condition.param.startswith("$")
+          else self.application_param(condition.param)
+        }
+      )
+      for condition in self.include.activation_conditions
+    ]
+
+  def when(self, when: When | None) -> When | None:
+    activation = self.activation_conditions + (
+      [self.count_condition] if self.count_condition else []
+    )
+    if when is None:
+      return When(all=activation) if activation else None
+    if activation and when.any is not None:
+      raise ValueError(
+        "Include activation_conditions or instance_count_param cannot accompany a block's when.any"
+      )
     key = "all" if when.all is not None else "any"
     conditions = when.all if when.all is not None else when.any
     return when.model_copy(
       update={
-        key: [
-          cond.model_copy(update={"param": self.param(cond.param)}) for cond in conditions or []
-        ]
+        key: activation
+        + [cond.model_copy(update={"param": self.param(cond.param)}) for cond in conditions or []]
       }
     )
 
@@ -173,14 +236,14 @@ class _Resolver:
       update={
         "id": self.prefix + render_instance(block.id, self.instance),
         "channel": self.channel(block.channel) if block.channel is not None else None,
-        "when": self.when(block.when) if block.when is not None else None,
+        "when": self.when(block.when),
         "datapoints": [self.ko(datapoint) for datapoint in block.datapoints],
         "parameters": [
           mapping.model_copy(update={"param": self.param(mapping.param)})
           for mapping in block.parameters
         ],
-        "verification": block.verification or default,
-        "source": block.source or source,
+        "verification": block.verification or self.include.verification or default,
+        "source": block.source or self.include.source or source,
       }
     )
 
@@ -198,14 +261,19 @@ class _Resolver:
       condition.model_copy(update={"param": self.application_param(condition.param)})
       for condition in self.include.profile_prerequisites
     )
-    if (count := self.include.instance_count_param) is not None:
-      prerequisites.append(Condition(param=self.application_param(count), at_least=self.instance))
+    if self.count_condition is not None:
+      prerequisites.append(self.count_condition)
+    prerequisites.extend(self.activation_conditions)
     return profile.model_copy(
       update={
         "id": self.prefix + render_instance(profile.id, self.instance),
+        "title": profile.title.replace("{n:letter}", _output_label(self.instance)).replace(
+          "{n}", str(self.instance)
+        ),
         "scope": scope,
         "prerequisites": prerequisites,
-        "source": profile.source or source,
+        "verification": self.include.verification or profile.verification,
+        "source": profile.source or self.include.source or source,
         "set": [
           setting.model_copy(update={"param": self.param(setting.param)})
           if setting.param is not None
@@ -221,16 +289,28 @@ class _Resolver:
 
 
 def _module(
-  module: ModuleEntry, resolver: _Resolver
+  module: ModuleEntry, resolver: _Resolver, version: str
 ) -> tuple[list[ExpandedBlock], list[ExpandedProfile]]:
   # Resolve the instance even when a module contains no references.
   _ = resolver.module_instance
+  _ = resolver.activation_conditions
+  selected = resolver.include.blocks
+  if selected is not None:
+    unknown = set(selected) - {block.id for block in module.semantics.blocks}
+    if unknown:
+      raise ValueError(f"Unknown module blocks: {', '.join(sorted(unknown))}")
   return (
     [
       resolver.block(block, module.semantics.verification, module.semantics.source)
       for block in module.semantics.blocks
+      if selected is None or block.id in selected
     ],
-    [resolver.profile(profile, module.profiles.source) for profile in module.profiles.profiles],
+    [
+      resolver.profile(profile, module.profiles.source)
+      for profile in module.profiles.profiles
+      if (profile.versions is None or version in profile.versions)
+      and (selected is None or all(block in selected for block in profile.provides))
+    ],
   )
 
 
@@ -239,7 +319,15 @@ def _origins(directory: Path, file: str, section: str, count: int) -> list[tuple
 
 
 def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApplication:
+  return expand_entry(entry, version, repo.modules)
+
+
+def expand_entry(
+  entry: AppEntry, version: str, modules: dict[str, ModuleEntry]
+) -> ExpandedApplication:
   default = entry.semantics.verification
+  profiles = entry.profiles.profiles
+  profile_origins = _origins(entry.dir, "profiles.yaml", "profiles", len(profiles))
   result = ExpandedApplication(
     [
       block.model_copy(
@@ -252,11 +340,16 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
     ],
     [
       profile.model_copy(update={"source": profile.source or entry.profiles.source})
-      for profile in entry.profiles.profiles
+      for profile in profiles
+      if profile.versions is None or version in profile.versions
     ],
     [],
     _origins(entry.dir, "semantics.yaml", "blocks", len(entry.semantics.blocks)),
-    _origins(entry.dir, "profiles.yaml", "profiles", len(entry.profiles.profiles)),
+    [
+      origin
+      for profile, origin in zip(profiles, profile_origins, strict=True)
+      if profile.versions is None or version in profile.versions
+    ],
   )
   fingerprint = entry.fingerprints.get(version)
   if fingerprint is None:
@@ -265,7 +358,9 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
   seen: set[tuple[str, int]] = set()
   for index, include in enumerate(entry.application.includes):
     path = f"includes[{index}]"
-    module = repo.modules.get(include.module)
+    if include.versions is not None and version not in include.versions:
+      continue
+    module = modules.get(include.module)
     if module is None:
       result.findings.append(
         Finding("R16", "error", file, path, f"Unknown module {include.module}")
@@ -280,15 +375,32 @@ def expand_application(repo: Repo, entry: AppEntry, version: str) -> ExpandedApp
       seen.add(identity)
       resolver = _Resolver(fingerprint, include, instance)
       try:
-        blocks, profiles = _module(module, resolver)
+        blocks, profiles = _module(module, resolver, version)
       except ValueError as error:
-        result.findings.append(Finding("R16", "error", file, path, f"{context}: {error}"))
+        rule = (
+          "R22" if fingerprint.scope == "subset" and isinstance(error, MissingReference) else "R16"
+        )
+        result.findings.append(Finding(rule, "error", file, path, f"{context}: {error}"))
       else:
+        if resolver.module_instance is not None:
+          result.module_instances.add(resolver.module_instance)
+        result.include_parameters.update(
+          condition.param for condition in resolver.activation_conditions
+        )
+        result.named_objects.update(resolver.named_objects)
         result.blocks.extend(blocks)
         result.profiles.extend(profiles)
-        result.block_origins.extend(_origins(module.dir, "semantics.yaml", "blocks", len(blocks)))
+        selected = include.blocks
+        result.block_origins.extend(
+          (module.dir / "semantics.yaml", f"blocks[{i}]")
+          for i, block in enumerate(module.semantics.blocks)
+          if selected is None or block.id in selected
+        )
         result.profile_origins.extend(
-          _origins(module.dir, "profiles.yaml", "profiles", len(profiles))
+          (module.dir / "profiles.yaml", f"profiles[{i}]")
+          for i, profile in enumerate(module.profiles.profiles)
+          if (profile.versions is None or version in profile.versions)
+          and (selected is None or all(block in selected for block in profile.provides))
         )
       result.findings.extend(
         Finding("R16", "warning", file, path, f"{context}: {message}")

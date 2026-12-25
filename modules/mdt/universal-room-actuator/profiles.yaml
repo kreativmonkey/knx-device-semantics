@@ -1,0 +1,108 @@
+profiles:
+  - id: switch
+    implements: actuator.switch
+    title: Switch output {n:letter}
+    scope: {channel: $preset-switch-channel}
+    set:
+      - {param: $preset-switch-write-1, value: 1}
+      - {param: $preset-switch-write-2, value: 1}
+    provides: [switch]
+    verification: documentation
+    source:
+      https://www.mdt.de/fileadmin/user_upload/user_upload/download/MDT_THB_AKU_03_Universalaktor.pdf
+  - id: staircase
+    implements: actuator.switch
+    title: Configure timed output {n}
+    scope: {channel: $preset-staircase-channel}
+    set:
+      - {param: $preset-staircase-write-1, value: 1}
+      - {param: $preset-staircase-write-2, value: 2}
+    provides: [staircase]
+    verification: inferred
+  - id: continuous-demand
+    implements: actuator.heating-continuous
+    title: Use percentage demand for output {n}
+    scope: {channel: $preset-continuous-demand-channel}
+    set:
+      - {param: $preset-continuous-demand-write-1, value: 1}
+      - {param: $preset-continuous-demand-write-2, value: 17}
+    provides: [continuous-demand]
+    verification: inferred
+  - id: blind
+    implements: actuator.blind
+    title: Move and stop blind {n}
+    scope: {channel: $preset-blind-channel}
+    set:
+      - {param: $preset-blind-write-1, value: 0}
+      - {param: $preset-blind-write-2, value: 0}
+    provides: [movement]
+    verification: inferred
+  - id: switch-2
+    implements: actuator.switch
+    title: Switch output {n:letter}
+    scope: {channel: $preset-switch-2-channel}
+    set:
+      - {param: $preset-switch-2-write-1, value: 1}
+      - {param: $preset-switch-2-write-2, value: 1}
+    provides: [switch-2]
+    verification: inferred
+  - id: switch-3
+    implements: input.light-switch
+    title: Send binary switching from input {n}
+    scope: {channel: $preset-switch-3-channel}
+    set:
+      - {param: $preset-switch-3-write-1, value: 1}
+      - {param: $preset-switch-3-write-2, value: 0}
+    provides: [switch-3]
+    verification: inferred
+  - id: switch-4
+    implements: input.light-switch
+    title: Send binary switching from input {n}
+    scope: {channel: $preset-switch-4-channel}
+    set:
+      - {param: $preset-switch-4-write-1, value: 2}
+      - {param: $preset-switch-4-write-2, value: 0}
+      - {param: $preset-switch-4-write-3, value: 0}
+    provides: [switch-4]
+    verification: inferred
+  - id: switch-5
+    implements: input.light-switch
+    title: Send binary switching from input {n}
+    scope: {channel: $preset-switch-5-channel}
+    set:
+      - {param: $preset-switch-5-write-1, value: 2}
+      - {param: $preset-switch-5-write-2, value: 0}
+      - {param: $preset-switch-5-write-3, value: 0}
+    provides: [switch-5]
+    verification: inferred
+  - id: switch-6
+    implements: input.light-switch
+    title: Send switching from input {n}
+    scope: {channel: $preset-switch-6-channel}
+    prerequisites:
+      - {param: $preset-switch-6-precondition-1, in: [2]}
+    set:
+      - {param: $preset-switch-6-write-1, value: 0}
+      - {param: $preset-switch-6-write-2, value: 0}
+    provides: [switch-6]
+    verification: inferred
+  - id: contact-state
+    implements: input.push-button-raw
+    title: Forward the contact state from input {n}
+    scope: {channel: $preset-contact-state-channel}
+    prerequisites:
+      - {param: $preset-contact-state-precondition-1, in: [2]}
+    set:
+      - {param: $preset-contact-state-write-1, value: 5}
+    provides: [contact-state]
+    verification: inferred
+  - id: switch-7
+    implements: input.light-switch
+    title: Send switching from input {n}
+    scope: {channel: $preset-switch-7-channel}
+    prerequisites:
+      - {param: $preset-switch-7-precondition-1, in: [1]}
+    set:
+      - {param: $preset-switch-7-write-1, value: 0}
+    provides: [switch-7]
+    verification: inferred

@@ -1,0 +1,28 @@
+profiles:
+  - id: switch-fan-coil-1-switch
+    implements: actuator.switch
+    title: Switch output A
+    scope: {application: true}
+    set:
+      - {param: P-7_R-7, value: 0}
+      - {param: P-167_R-161, value: 1}
+    provides: [mdt/relay-4#1/relay-4]
+    verification: inferred
+  - id: switch-fan-coil-2-switch
+    implements: actuator.switch
+    title: Switch output B
+    scope: {application: true}
+    set:
+      - {param: P-7_R-7, value: 0}
+      - {param: P-57_R-32, value: 1}
+    provides: [mdt/relay-4#2/relay-4]
+    verification: inferred
+  - id: switch-fan-coil-3-switch
+    implements: actuator.switch
+    title: Switch output C
+    scope: {application: true}
+    set:
+      - {param: P-7_R-7, value: 0}
+      - {param: P-236_R-392, value: 1}
+    provides: [mdt/relay-4#3/relay-4]
+    verification: inferred

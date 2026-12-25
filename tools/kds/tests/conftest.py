@@ -1,10 +1,18 @@
 from pathlib import Path
+from typing import Any
 from zipfile import ZipFile
 
 import pytest
 
+from kds.build import build_bundle
+
 FIXTURES = Path(__file__).parent / "fixtures"
 EXAMPLE_APP_ID = "M-FFFF_A-0001-10-ABCD"
+
+
+@pytest.fixture(scope="session")
+def catalog_bundle() -> dict[str, Any]:
+  return build_bundle(Path(__file__).parents[3], "2026.12.10")
 
 
 @pytest.fixture

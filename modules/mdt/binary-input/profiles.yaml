@@ -1,0 +1,172 @@
+profiles:
+  - implements: input.light-switch
+    provides:
+      - switch-key-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light from the input {n}
+    verification: inferred
+    id: switch-key-preset
+  - implements: input.blind
+    provides:
+      - blind-key-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a blind from the input {n}
+    verification: inferred
+    id: blind-key-preset
+  - implements: input.light-dim
+    provides:
+      - dim-key-2-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light from the input {n}
+    verification: inferred
+    id: dim-key-2-preset
+  - implements: input.light-switch
+    provides:
+      - switch-key-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 0}
+    title: Switch a light from the input {n}
+    verification: inferred
+    id: switch-key-preset-2
+  - implements: input.push-button-raw
+    provides:
+      - raw-button-input-preset
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 5}
+    title: Forward contact state {n}
+    verification: inferred
+    id: raw-button-input-preset
+  - implements: input.blind
+    provides:
+      - blind-key-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a blind from the input {n}
+    verification: inferred
+    id: blind-key-preset-2
+  - implements: input.light-dim
+    provides:
+      - dim-key-2-preset-2
+    scope: {channel: $channel}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light from the input {n}
+    verification: inferred
+    id: dim-key-2-preset-2
+  - implements: input.light-switch
+    provides:
+      - switch-key-4-preset
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 0}
+      - {param: $preset-set-3, value: 0}
+    title: Switch a light from the input {n}
+    verification: inferred
+    id: switch-key-4-preset
+  - implements: input.light-switch
+    provides:
+      - switch-key-4-preset-2
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 0}
+    title: Switch a light from the input {n}
+    verification: inferred
+    id: switch-key-4-preset-2
+  - implements: input.push-button-raw
+    provides:
+      - raw-button-input-mode-3-preset
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 5}
+    title: Forward contact state {n}
+    verification: inferred
+    id: raw-button-input-mode-3-preset
+  - implements: input.blind
+    provides:
+      - blind-key-3-preset
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 2}
+    title: Move and stop a blind from the input {n}
+    verification: inferred
+    id: blind-key-3-preset
+  - implements: input.light-dim
+    provides:
+      - dim-key-3-preset
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 1}
+    title: Switch and dim a light from the input {n}
+    verification: inferred
+    id: dim-key-3-preset
+  - implements: input.light-dim
+    provides:
+      - dim-key-3-preset-2
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 4}
+    title: Switch and dim a light from the input {n}
+    verification: inferred
+    id: dim-key-3-preset-2
+  - implements: meter.pulse-electricity
+    provides:
+      - pulse-electricity-meter-preset
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 2}
+      - {param: $preset-set-2, value: 6}
+      - {param: $preset-set-3, value: 2}
+      - {param: $preset-set-4, value: 0}
+      - {param: $preset-set-5, value: 1}
+      - {param: $preset-set-6, value: 0}
+    title: Report energy and power from the pulse counter {n}
+    verification: inferred
+    id: pulse-electricity-meter-preset
+  - implements: input.blind
+    provides:
+      - blind-key-mode-preset
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 3}
+      - {param: $preset-set-3, value: 0}
+      - {param: $preset-set-4, value: 4}
+    title: Move and stop a blind from the input {n}
+    verification: inferred
+    id: blind-key-mode-preset
+  - implements: input.blind
+    provides:
+      - blind-key-mode-preset-2
+    scope: {instance: 1, module: mdt/binary-input}
+    set:
+      - {param: $preset-set-1, value: 1}
+      - {param: $preset-set-2, value: 3}
+      - {param: $preset-set-3, value: 0}
+      - {param: $preset-set-4, value: 0}
+    title: Move and stop a blind from the input {n}
+    verification: inferred
+    id: blind-key-mode-preset-2

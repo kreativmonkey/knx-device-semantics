@@ -1,0 +1,186 @@
+manufacturer: M-0083
+application_number: "0050"
+name: Bus device supervision and protection monitor
+variant: safety
+versions:
+  - "10"
+includes:
+  - module: mdt/logic-and-timing
+    alias: mdt/system-protection-mode
+    blocks: [system-protection-mode]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      mode-1: P-20_R-20
+      mode-2: P-23_R-23
+      object-1: O-227_R-1155
+  - module: mdt/logic-and-timing
+    alias: mdt/system-protection-mode-2
+    blocks: [system-protection-mode-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      mode-1: P-20_R-20
+      object-1: O-227_R-1155
+  - module: mdt/logic-and-timing
+    alias: mdt/system-protection
+    blocks: [system-protection]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-228_R-1156
+  - module: mdt/logic-and-timing
+    alias: mdt/system-protection-2
+    blocks: [system-protection-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-230_R-2
+  - module: mdt/logic-and-timing
+    alias: mdt/system-protection-3
+    blocks: [system-protection-3]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-231_R-7
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics
+    blocks: [device-diagnostics]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-0_R-1
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-2
+    blocks: [device-diagnostics-2]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-223_R-12, O-226_R-1154]
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-3
+    blocks: [device-diagnostics-3]
+    instances: "1..2"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-222_R-11, O-225_R-1153]
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-4
+    blocks: [device-diagnostics-4]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-224_R-13
+  - module: mdt/logic-and-timing
+    alias: mdt/device-diagnostics-5
+    blocks: [device-diagnostics-5]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-217_R-61
+  - module: mdt/logic-and-timing
+    alias: mdt/time-input
+    blocks: [time-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-1_R-3
+  - module: mdt/logic-and-timing
+    alias: mdt/date-input
+    blocks: [date-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-2_R-4
+  - module: mdt/logic-and-timing
+    alias: mdt/date-time-input
+    blocks: [date-time-input]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      object-1: O-3_R-5
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor
+    blocks: [bus-device-monitor]
+    instances: "1..100"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1:
+        - O-104_R-51
+        - O-105_R-56
+        - {first: O-106_R-76, count: 98, stride: [1, 11]}
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-2
+    blocks: [bus-device-monitor-2]
+    instances: "1..100"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1:
+        - O-104_R-48
+        - O-105_R-55
+        - {first: O-106_R-75, count: 98, stride: [1, 11]}
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-3
+    blocks: [bus-device-monitor-3]
+    instances: "1..100"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1:
+        - O-4_R-49
+        - {first: O-5_R-67, count: 99, stride: [1, 11]}
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-4
+    blocks: [bus-device-monitor-4]
+    instances: "1..100"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1:
+        - O-4_R-52
+        - {first: O-5_R-68, count: 99, stride: [1, 11]}
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-5
+    blocks: [bus-device-monitor-5]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-204_R-8, O-205_R-27, O-206_R-28, O-207_R-29, O-208_R-30, O-214_R-31]
+  - module: mdt/logic-and-timing
+    alias: mdt/bus-device-monitor-6
+    blocks: [bus-device-monitor-6]
+    instances: "1..6"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-204_R-35, O-205_R-36, O-206_R-37, O-207_R-38, O-208_R-39, O-214_R-45]
+  - module: mdt/logic-and-timing
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..5"
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-209_R-40, O-210_R-41, O-211_R-42, O-212_R-43, O-213_R-44]
+  - module: mdt/logic-and-timing
+    alias: mdt/function-lock-2
+    blocks: [function-lock-2]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-3
+      object-1: O-215_R-46
+family: logic-and-timing
+derived_activation: true
+coverage:
+  "10":
+    logic: not_present
+    timer: not_present
+    clock: covered
+    solar: not_present
+    monitor: covered
+    protection: covered
+    notification: not_present
+    gateway-data: not_present
+    diagnostics: covered
+    lock: covered

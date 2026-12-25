@@ -1,0 +1,2916 @@
+profiles:
+  - id: rf-button-rocker-switch
+    implements: input.light-switch
+    title: Switch a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-rocker-switch-set-1
+        value: 1
+      - param: $rf-button-rocker-switch-set-2
+        value: 0
+    provides:
+      - switch
+    verification: inferred
+  - id: rf-button-rocker-dimming
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-rocker-dimming-set-1
+        value: 1
+      - param: $rf-button-rocker-dimming-set-2
+        value: 1
+    provides:
+      - rf-button-rocker-dim-key
+    verification: inferred
+  - id: rf-button-rocker-blind
+    implements: input.blind
+    title: Move and stop a blind
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-rocker-blind-set-1
+        value: 1
+      - param: $rf-button-rocker-blind-set-2
+        value: 2
+    provides:
+      - blind
+    verification: inferred
+  - id: rf-button-key-switch
+    implements: input.light-switch
+    title: Switch a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-key-switch-set-1
+        value: 2
+      - param: $rf-button-key-switch-set-2
+        value: 0
+      - param: $rf-button-key-switch-set-3
+        value: 0
+    provides:
+      - rf-button-key-switch-key
+    verification: inferred
+  - id: rf-button-key-raw-state
+    implements: input.push-button-raw
+    title: Forward the current input state on key {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-key-raw-state-set-1
+        value: 2
+      - param: $rf-button-key-raw-state-set-2
+        value: 0
+      - param: $rf-button-key-raw-state-set-3
+        value: 5
+    provides:
+      - rf-button-key-raw-button-input
+    verification: inferred
+  - id: rf-button-key-dimming
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-key-dimming-set-1
+        value: 2
+      - param: $rf-button-key-dimming-set-2
+        value: 1
+    provides:
+      - rf-button-key-dim-key
+    verification: inferred
+  - id: rf-button-key-blind
+    implements: input.blind
+    title: Move and stop a blind
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-key-blind-set-1
+        value: 2
+      - param: $rf-button-key-blind-set-2
+        value: 2
+    provides:
+      - rf-button-key-blind-key
+    verification: inferred
+  - id: rf-button-key-scene
+    implements: scene.trigger
+    title: Send a scene
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-key-scene-set-1
+        value: 2
+      - param: $rf-button-key-scene-set-2
+        value: 3
+    provides:
+      - rf-button-key-scene-sender
+    verification: inferred
+  - id: rf-button-key-preset-switch-1
+    implements: button.value-send
+    title: Send a preset value
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-key-preset-switch-1-set-1
+        value: 2
+      - param: $rf-button-key-preset-switch-1-set-2
+        value: 0
+      - param: $rf-button-key-preset-switch-1-set-3
+        value: 256
+      - param: $rf-button-key-preset-switch-1-set-4
+        value: 0
+    provides:
+      - rf-button-key-preset-value-sender
+    verification: inferred
+  - id: rf-glass-indicator-layout-0-mode-1
+    implements: display.binary-indicator
+    title: Display binary feedback on LED {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-glass-indicator-layout-0-mode-1-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-glass-indicator-layout-0-mode-1-set-1
+        value: 0
+      - param: $rf-glass-indicator-layout-0-mode-1-set-2
+        value: 1
+      - param: $rf-glass-indicator-layout-0-mode-1-set-3
+        value: 1
+    provides:
+      - rf-glass-indicator-status-indicator
+    verification: inferred
+  - id: rf-button-relay-switch
+    implements: actuator.switch
+    title: Select relay switching on output {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-relay-switch-set-1
+        value: 1
+      - param: $rf-button-relay-switch-set-2
+        value: 1
+    provides:
+      - rf-button-relay-relay
+    verification: inferred
+  - id: rf-button-relay-staircase
+    implements: actuator.switch
+    title: Select staircase timing on output {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-relay-staircase-set-1
+        value: 1
+      - param: $rf-button-relay-staircase-set-2
+        value: 2
+    provides:
+      - rf-button-relay-relay-2
+    verification: inferred
+  - id: rf-button-shading-blind
+    implements: actuator.blind
+    title: Select blind control on relay pair {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-shading-blind-set-1
+        value: 0
+      - param: $rf-button-shading-blind-set-2
+        value: 0
+    provides:
+      - rf-button-shading-blind-output
+    verification: inferred
+  - id: rf-button-shading-shutter
+    implements: actuator.blind
+    title: Select shutter control on relay pair {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-button-shading-shutter-set-1
+        value: 0
+      - param: $rf-button-shading-shutter-set-2
+        value: 1
+    provides:
+      - rf-button-shading-blind-output-2
+    verification: inferred
+  - id: rf-temperature-enabled-temperature
+    implements: sensor.room-temperature
+    title: Report room temperature
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-temperature-enabled-temperature-set-1
+        value: 1
+    provides:
+      - rf-temperature-enabled-indoor-climate-sensor
+    verification: inferred
+  - id: rf-wall-indicator-status
+    implements: display.binary-indicator
+    title: Display binary feedback on LED {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-wall-indicator-status-set-1
+        value: 1
+    provides:
+      - rf-wall-indicator-status-indicator
+    verification: inferred
+  - id: rf-binary-input-rocker-switch
+    implements: input.light-switch
+    title: Switch a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-rocker-switch-set-1
+        value: 1
+      - param: $rf-binary-input-rocker-switch-set-2
+        value: 0
+    provides:
+      - rf-binary-input-rocker-switch-key
+    verification: inferred
+  - id: rf-binary-input-rocker-dimming
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-rocker-dimming-set-1
+        value: 1
+      - param: $rf-binary-input-rocker-dimming-set-2
+        value: 1
+    provides:
+      - rf-binary-input-rocker-dim-key
+    verification: inferred
+  - id: rf-binary-input-rocker-blind
+    implements: input.blind
+    title: Move and stop a blind
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-rocker-blind-set-1
+        value: 1
+      - param: $rf-binary-input-rocker-blind-set-2
+        value: 2
+    provides:
+      - rf-binary-input-rocker-blind-key
+    verification: inferred
+  - id: rf-binary-input-key-switch
+    implements: input.light-switch
+    title: Switch a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-switch-set-1
+        value: 2
+      - param: $rf-binary-input-key-switch-set-2
+        value: 0
+      - param: $rf-binary-input-key-switch-set-3
+        value: 0
+    provides:
+      - rf-binary-input-key-switch-key
+    verification: inferred
+  - id: rf-binary-input-key-raw-state
+    implements: input.push-button-raw
+    title: Forward the current input state on key {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-raw-state-set-1
+        value: 2
+      - param: $rf-binary-input-key-raw-state-set-2
+        value: 0
+      - param: $rf-binary-input-key-raw-state-set-3
+        value: 5
+    provides:
+      - rf-binary-input-key-raw-button-input
+    verification: inferred
+  - id: rf-binary-input-key-pulse-count
+    implements: input.pulse-counter
+    title: Count pulses on input {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-pulse-count-set-1
+        value: 2
+      - param: $rf-binary-input-key-pulse-count-set-2
+        value: 4
+    provides:
+      - rf-binary-input-key-pulse-counter
+    verification: inferred
+  - id: rf-binary-input-key-dimming
+    implements: input.light-dim
+    title: Switch and dim a light
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-dimming-set-1
+        value: 2
+      - param: $rf-binary-input-key-dimming-set-2
+        value: 1
+    provides:
+      - rf-binary-input-key-dim-key
+    verification: inferred
+  - id: rf-binary-input-key-blind
+    implements: input.blind
+    title: Move and stop a blind
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-blind-set-1
+        value: 2
+      - param: $rf-binary-input-key-blind-set-2
+        value: 2
+    provides:
+      - rf-binary-input-key-blind-key
+    verification: inferred
+  - id: rf-binary-input-key-scene
+    implements: scene.trigger
+    title: Send a scene
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-scene-set-1
+        value: 2
+      - param: $rf-binary-input-key-scene-set-2
+        value: 3
+    provides:
+      - rf-binary-input-key-scene-sender
+    verification: inferred
+  - id: rf-binary-input-key-preset-switch-1
+    implements: button.value-send
+    title: Send a preset value
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-binary-input-key-preset-switch-1-set-1
+        value: 2
+      - param: $rf-binary-input-key-preset-switch-1-set-2
+        value: 0
+      - param: $rf-binary-input-key-preset-switch-1-set-3
+        value: 256
+      - param: $rf-binary-input-key-preset-switch-1-set-4
+        value: 0
+    provides:
+      - rf-binary-input-key-preset-value-sender
+    verification: inferred
+  - id: rf-relay-switch
+    implements: actuator.switch
+    title: Switch output {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-relay-switch-set-1
+        value: 1
+    provides:
+      - rf-relay-relay
+    verification: inferred
+  - id: rf-relay-staircase
+    implements: actuator.switch
+    title: Configure timed switching on output {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-relay-staircase-set-1
+        value: 2
+    provides:
+      - rf-relay-relay-2
+    verification: inferred
+  - id: rf-socket-switch
+    implements: actuator.switch
+    title: Switch output {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-socket-switch-set-1
+        value: 1
+    provides:
+      - rf-socket-relay
+    verification: inferred
+  - id: rf-socket-staircase
+    implements: actuator.switch
+    title: Configure timed switching on output {n}
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-socket-staircase-set-1
+        value: 2
+    provides:
+      - rf-socket-relay-2
+    verification: inferred
+  - id: rf-socket-meter-total-energy-and-watts
+    implements: meter.electricity-import
+    title: Report total energy and active power in watts
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-socket-meter-total-energy-and-watts-set-1
+        value: 1
+      - param: $rf-socket-meter-total-energy-and-watts-set-2
+        value: 1
+      - param: $rf-socket-meter-total-energy-and-watts-set-3
+        value: 0
+    provides:
+      - rf-socket-meter-electrical-meter
+    verification: inferred
+  - id: rf-socket-meter-total-energy-and-kilowatts
+    implements: meter.electricity-import
+    title: Report total energy and active power in kilowatts
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-socket-meter-total-energy-and-kilowatts-set-1
+        value: 1
+      - param: $rf-socket-meter-total-energy-and-kilowatts-set-2
+        value: 1
+      - param: $rf-socket-meter-total-energy-and-kilowatts-set-3
+        value: 1
+    provides:
+      - rf-socket-meter-electrical-meter-2
+    verification: inferred
+  - id: rf-blind-blind
+    implements: actuator.blind
+    title: Configure a blind with slat control
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-blind-blind-set-1
+        value: 0
+    provides:
+      - rf-blind-blind-output
+    verification: inferred
+  - id: rf-blind-shutter
+    implements: actuator.blind
+    title: Configure a shutter with stop
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set:
+      - param: $rf-blind-shutter-set-1
+        value: 1
+    provides:
+      - rf-blind-blind-output-2
+    verification: inferred
+  - id: rf-dimmer-b-dimming-hardware-0-assignment-0
+    implements: actuator.dim
+    title: Configure brightness on dimmer output B (60 W dimmer, normal output assignment)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-prerequisites-1
+        in:
+          - 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-prerequisites-2
+        in:
+          - 0
+    set:
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-set-1
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-set-2
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-set-3
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-set-4
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-0-set-5
+        value: 0
+    provides:
+      - rf-dimmer-b-dim-output
+    verification: inferred
+  - id: rf-dimmer-b-dimming-hardware-0-assignment-1
+    implements: actuator.dim
+    title: Configure brightness on dimmer output B (60 W dimmer, swapped output assignment)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-set-2
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-set-3
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-set-4
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-0-assignment-1-set-5
+        value: 0
+    provides:
+      - rf-dimmer-b-dim-output
+    verification: inferred
+  - id: rf-dimmer-b-dimming-hardware-1-assignment-0
+    implements: actuator.dim
+    title: Configure brightness on dimmer output B (30 W dimmer, normal output assignment)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-prerequisites-1
+        in:
+          - 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-prerequisites-2
+        in:
+          - 0
+    set:
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-set-1
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-set-2
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-set-3
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-set-4
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-0-set-5
+        value: 0
+    provides:
+      - rf-dimmer-b-dim-output
+    verification: inferred
+  - id: rf-dimmer-b-dimming-hardware-1-assignment-1
+    implements: actuator.dim
+    title: Configure brightness on dimmer output B (30 W dimmer, swapped output assignment)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-set-2
+        value: 0
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-set-3
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-set-4
+        value: 1
+      - param: $rf-dimmer-b-dimming-hardware-1-assignment-1-set-5
+        value: 0
+    provides:
+      - rf-dimmer-b-dim-output
+    verification: inferred
+  - id: rf-dimmer-a-dimming-hardware-0
+    implements: actuator.dim
+    title: Configure brightness on dimmer output A (60 W dimmer)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-a-dimming-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-dimmer-a-dimming-hardware-0-set-1
+        value: 0
+      - param: $rf-dimmer-a-dimming-hardware-0-set-2
+        value: 0
+      - param: $rf-dimmer-a-dimming-hardware-0-set-3
+        value: 1
+      - param: $rf-dimmer-a-dimming-hardware-0-set-4
+        value: 0
+    provides:
+      - rf-dimmer-a-dim-output
+    verification: inferred
+  - id: rf-dimmer-a-dimming-hardware-1
+    implements: actuator.dim
+    title: Configure brightness on dimmer output A (30 W dimmer)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-a-dimming-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-dimmer-a-dimming-hardware-1-set-1
+        value: 1
+      - param: $rf-dimmer-a-dimming-hardware-1-set-2
+        value: 0
+      - param: $rf-dimmer-a-dimming-hardware-1-set-3
+        value: 1
+      - param: $rf-dimmer-a-dimming-hardware-1-set-4
+        value: 0
+    provides:
+      - rf-dimmer-a-dim-output
+    verification: inferred
+  - id: rf-dimmer-tunable-white-dimming-hardware-0
+    implements: actuator.dim
+    title: Configure tunable-white brightness (60 W dimmer)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-tunable-white-dimming-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-dimmer-tunable-white-dimming-hardware-0-set-1
+        value: 0
+      - param: $rf-dimmer-tunable-white-dimming-hardware-0-set-2
+        value: 3
+      - param: $rf-dimmer-tunable-white-dimming-hardware-0-set-3
+        value: 0
+    provides:
+      - rf-dimmer-tunable-white-dim-output
+    verification: inferred
+  - id: rf-dimmer-tunable-white-dimming-hardware-1
+    implements: actuator.dim
+    title: Configure tunable-white brightness (30 W dimmer)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-dimmer-tunable-white-dimming-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-dimmer-tunable-white-dimming-hardware-1-set-1
+        value: 1
+      - param: $rf-dimmer-tunable-white-dimming-hardware-1-set-2
+        value: 3
+      - param: $rf-dimmer-tunable-white-dimming-hardware-1-set-3
+        value: 0
+    provides:
+      - rf-dimmer-tunable-white-dim-output
+    verification: inferred
+  - id: rf-temperature-secure-button-temperature-hardware-0
+    implements: sensor.room-temperature
+    title: Report the internal temperature (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-temperature-secure-button-temperature-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-temperature-secure-button-temperature-hardware-0-set-1
+        value: 0
+      - param: $rf-temperature-secure-button-temperature-hardware-0-set-2
+        value: 1
+      - param: $rf-temperature-secure-button-temperature-hardware-0-set-3
+        value: 0
+    provides:
+      - rf-temperature-secure-button-indoor-climate-sensor
+    verification: inferred
+  - id: rf-temperature-secure-button-temperature-hardware-1
+    implements: sensor.room-temperature
+    title: Report the internal temperature (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-temperature-secure-button-temperature-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-temperature-secure-button-temperature-hardware-1-set-1
+        value: 1
+      - param: $rf-temperature-secure-button-temperature-hardware-1-set-2
+        value: 1
+      - param: $rf-temperature-secure-button-temperature-hardware-1-set-3
+        value: 0
+    provides:
+      - rf-temperature-secure-button-indoor-climate-sensor
+    verification: inferred
+  - id: rf-secure-button-relay-switch-hardware-0
+    implements: actuator.switch
+    title: Configure independent switching on relay {n} (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-relay-switch-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-relay-switch-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-relay-switch-hardware-0-set-2
+        value: 1
+      - param: $rf-secure-button-relay-switch-hardware-0-set-3
+        value: 1
+    provides:
+      - rf-secure-button-relay-relay
+    verification: inferred
+  - id: rf-secure-button-relay-switch-hardware-1
+    implements: actuator.switch
+    title: Configure independent switching on relay {n} (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-relay-switch-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-relay-switch-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-relay-switch-hardware-1-set-2
+        value: 1
+      - param: $rf-secure-button-relay-switch-hardware-1-set-3
+        value: 1
+    provides:
+      - rf-secure-button-relay-relay
+    verification: inferred
+  - id: rf-secure-button-staircase-staircase-hardware-0
+    implements: actuator.switch
+    title: Configure staircase timing on relay {n} (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-staircase-staircase-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-staircase-staircase-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-staircase-staircase-hardware-0-set-2
+        value: 1
+      - param: $rf-secure-button-staircase-staircase-hardware-0-set-3
+        value: 2
+    provides:
+      - rf-secure-button-staircase-relay
+    verification: inferred
+  - id: rf-secure-button-staircase-staircase-hardware-1
+    implements: actuator.switch
+    title: Configure staircase timing on relay {n} (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-staircase-staircase-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-staircase-staircase-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-staircase-staircase-hardware-1-set-2
+        value: 1
+      - param: $rf-secure-button-staircase-staircase-hardware-1-set-3
+        value: 2
+    provides:
+      - rf-secure-button-staircase-relay
+    verification: inferred
+  - id: rf-secure-button-heating-valve-command-hardware-0
+    implements: actuator.heating-continuous
+    title: Configure continuous heating on relay {n} (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-heating-valve-command-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-heating-valve-command-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-heating-valve-command-hardware-0-set-2
+        value: 1
+      - param: $rf-secure-button-heating-valve-command-hardware-0-set-3
+        value: 17
+    provides:
+      - rf-secure-button-heating-heating-zone
+    verification: inferred
+  - id: rf-secure-button-heating-valve-command-hardware-1
+    implements: actuator.heating-continuous
+    title: Configure continuous heating on relay {n} (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-heating-valve-command-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-heating-valve-command-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-heating-valve-command-hardware-1-set-2
+        value: 1
+      - param: $rf-secure-button-heating-valve-command-hardware-1-set-3
+        value: 17
+    provides:
+      - rf-secure-button-heating-heating-zone
+    verification: inferred
+  - id: rf-secure-button-blind-blind-hardware-0
+    implements: actuator.blind
+    title: Configure the paired relays for blind control (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-blind-blind-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-blind-blind-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-blind-blind-hardware-0-set-2
+        value: 0
+      - param: $rf-secure-button-blind-blind-hardware-0-set-3
+        value: 0
+    provides:
+      - rf-secure-button-blind-blind-output
+    verification: inferred
+  - id: rf-secure-button-blind-blind-hardware-1
+    implements: actuator.blind
+    title: Configure the paired relays for blind control (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-blind-blind-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-blind-blind-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-blind-blind-hardware-1-set-2
+        value: 0
+      - param: $rf-secure-button-blind-blind-hardware-1-set-3
+        value: 0
+    provides:
+      - rf-secure-button-blind-blind-output
+    verification: inferred
+  - id: rf-secure-button-shutter-shutter-hardware-0
+    implements: actuator.blind
+    title: Configure the paired relays for shutter control (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-shutter-shutter-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-shutter-shutter-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-shutter-shutter-hardware-0-set-2
+        value: 0
+      - param: $rf-secure-button-shutter-shutter-hardware-0-set-3
+        value: 1
+      - param: $rf-secure-button-shutter-shutter-hardware-0-set-4
+        value: 0
+      - param: $rf-secure-button-shutter-shutter-hardware-0-set-5
+        value: 0
+    provides:
+      - rf-secure-button-shutter-blind-output
+    verification: inferred
+  - id: rf-secure-button-shutter-shutter-hardware-1
+    implements: actuator.blind
+    title: Configure the paired relays for shutter control (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-shutter-shutter-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-shutter-shutter-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-shutter-shutter-hardware-1-set-2
+        value: 0
+      - param: $rf-secure-button-shutter-shutter-hardware-1-set-3
+        value: 1
+      - param: $rf-secure-button-shutter-shutter-hardware-1-set-4
+        value: 0
+      - param: $rf-secure-button-shutter-shutter-hardware-1-set-5
+        value: 0
+    provides:
+      - rf-secure-button-shutter-blind-output
+    verification: inferred
+  - id: rf-secure-button-gesture-switch-short-922-hardware-0
+    implements: input.light-switch
+    title: Send on for a short gesture (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-0-set-2
+        value: 1
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-0-set-3
+        value: 0
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-0-set-4
+        value: 1
+    provides:
+      - rf-secure-button-gesture-switch-key
+    verification: inferred
+  - id: rf-secure-button-gesture-switch-short-922-hardware-1
+    implements: input.light-switch
+    title: Send on for a short gesture (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-1-set-2
+        value: 1
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-1-set-3
+        value: 0
+      - param: $rf-secure-button-gesture-switch-short-922-hardware-1-set-4
+        value: 1
+    provides:
+      - rf-secure-button-gesture-switch-key
+    verification: inferred
+  - id: rf-secure-button-gesture-scene-short-928-hardware-0
+    implements: scene.trigger
+    title: Send a scene for a short gesture (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-0-set-2
+        value: 1
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-0-set-3
+        value: 0
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-0-set-4
+        value: 3
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-0-set-5
+        value: 4
+    provides:
+      - rf-secure-button-gesture-scene-sender
+    verification: inferred
+  - id: rf-secure-button-gesture-scene-short-928-hardware-1
+    implements: scene.trigger
+    title: Send a scene for a short gesture (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-1-set-2
+        value: 1
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-1-set-3
+        value: 0
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-1-set-4
+        value: 3
+      - param: $rf-secure-button-gesture-scene-short-928-hardware-1-set-5
+        value: 4
+    provides:
+      - rf-secure-button-gesture-scene-sender
+    verification: inferred
+  - id: rf-secure-button-gesture-preset-short-926-hardware-0
+    implements: button.value-send
+    title: Send a percentage for a short gesture (two-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-0-prerequisites-1
+        in:
+          - 0
+    set:
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-0-set-1
+        value: 0
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-0-set-2
+        value: 1
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-0-set-3
+        value: 0
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-0-set-4
+        value: 3
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-0-set-5
+        value: 2
+    provides:
+      - rf-secure-button-gesture-preset-value-sender
+    verification: inferred
+  - id: rf-secure-button-gesture-preset-short-926-hardware-1
+    implements: button.value-send
+    title: Send a percentage for a short gesture (one-rocker model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-1-set-1
+        value: 1
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-1-set-2
+        value: 1
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-1-set-3
+        value: 0
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-1-set-4
+        value: 3
+      - param: $rf-secure-button-gesture-preset-short-926-hardware-1-set-5
+        value: 2
+    provides:
+      - rf-secure-button-gesture-preset-value-sender
+    verification: inferred
+  - id: rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2
+    implements: input.light-switch
+    title: Switch a light (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-switch-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3
+    implements: input.light-switch
+    title: Switch a light (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-0-assignment-3-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-switch-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2
+    implements: input.light-switch
+    title: Switch a light (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-switch-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3
+    implements: input.light-switch
+    title: Switch a light (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-switch-1-hardware-1-assignment-3-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-switch-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2
+    implements: input.push-button-raw
+    title: Forward the current key state (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-2-set-4
+        value: 2
+    provides:
+      - rf-secure-primary-key-switch-raw-button-input
+    verification: inferred
+  - id: rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3
+    implements: input.push-button-raw
+    title: Forward the current key state (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-0-assignment-3-set-4
+        value: 2
+    provides:
+      - rf-secure-primary-key-switch-raw-button-input
+    verification: inferred
+  - id: rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2
+    implements: input.push-button-raw
+    title: Forward the current key state (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-2-set-4
+        value: 2
+    provides:
+      - rf-secure-primary-key-switch-raw-button-input
+    verification: inferred
+  - id: rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3
+    implements: input.push-button-raw
+    title: Forward the current key state (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-3
+        value: 0
+      - param: $rf-secure-primary-key-switch-raw-13-hardware-1-assignment-3-set-4
+        value: 2
+    provides:
+      - rf-secure-primary-key-switch-raw-button-input
+    verification: inferred
+  - id: rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2
+    implements: button.value-send
+    title: Send a percentage value (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-2-set-5
+        value: 2
+    provides:
+      - rf-secure-primary-key-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3
+    implements: button.value-send
+    title: Send a percentage value (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-0-assignment-3-set-5
+        value: 2
+    provides:
+      - rf-secure-primary-key-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2
+    implements: button.value-send
+    title: Send a percentage value (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-2-set-5
+        value: 2
+    provides:
+      - rf-secure-primary-key-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3
+    implements: button.value-send
+    title: Send a percentage value (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-preset-3-hardware-1-assignment-3-set-5
+        value: 2
+    provides:
+      - rf-secure-primary-key-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-2-set-5
+        value: 4
+    provides:
+      - rf-secure-primary-key-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-0-assignment-3-set-5
+        value: 4
+    provides:
+      - rf-secure-primary-key-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-2-set-5
+        value: 4
+    provides:
+      - rf-secure-primary-key-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-3
+        value: 4
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-4
+        value: 0
+      - param: $rf-secure-primary-key-preset-scene-5-hardware-1-assignment-3-set-5
+        value: 4
+    provides:
+      - rf-secure-primary-key-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2
+    implements: input.light-switch
+    title: Send a switch command on a short press (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-3
+        value: 7
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3
+    implements: input.light-switch
+    title: Send a switch command on a short press (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-3
+        value: 7
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-0-assignment-3-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2
+    implements: input.light-switch
+    title: Send a switch command on a short press (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-3
+        value: 7
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3
+    implements: input.light-switch
+    title: Send a switch command on a short press (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-3
+        value: 7
+      - param: $rf-secure-primary-key-short-long-switch-1-hardware-1-assignment-3-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-3
+        value: 3
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-scene-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-3
+        value: 3
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-0-assignment-3-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-scene-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-3
+        value: 3
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-scene-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-3
+        value: 3
+      - param: $rf-secure-primary-key-scene-scene-1-hardware-1-assignment-3-set-4
+        value: 0
+    provides:
+      - rf-secure-primary-key-scene-scene-sender
+    verification: inferred
+  - id: rf-secure-primary-key-blind-blind-hardware-0-assignment-2
+    implements: input.blind
+    title: Move and stop a blind from a key (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-2-set-3
+        value: 2
+    provides:
+      - rf-secure-primary-key-blind-blind-key
+    verification: inferred
+  - id: rf-secure-primary-key-blind-blind-hardware-0-assignment-3
+    implements: input.blind
+    title: Move and stop a blind from a key (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-blind-blind-hardware-0-assignment-3-set-3
+        value: 2
+    provides:
+      - rf-secure-primary-key-blind-blind-key
+    verification: inferred
+  - id: rf-secure-primary-key-blind-blind-hardware-1-assignment-2
+    implements: input.blind
+    title: Move and stop a blind from a key (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-2-set-3
+        value: 2
+    provides:
+      - rf-secure-primary-key-blind-blind-key
+    verification: inferred
+  - id: rf-secure-primary-key-blind-blind-hardware-1-assignment-3
+    implements: input.blind
+    title: Move and stop a blind from a key (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-blind-blind-hardware-1-assignment-3-set-3
+        value: 2
+    provides:
+      - rf-secure-primary-key-blind-blind-key
+    verification: inferred
+  - id: rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2
+    implements: input.light-dim
+    title: Switch and dim a light (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-2-set-3
+        value: 1
+    provides:
+      - rf-secure-primary-key-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3
+    implements: input.light-dim
+    title: Switch and dim a light (two-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-set-1
+        value: 0
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-0-assignment-3-set-3
+        value: 1
+    provides:
+      - rf-secure-primary-key-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2
+    implements: input.light-dim
+    title: Switch and dim a light (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-2-set-3
+        value: 1
+    provides:
+      - rf-secure-primary-key-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3
+    implements: input.light-dim
+    title: Switch and dim a light (one-rocker model, single key)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-prerequisites-2
+        in:
+          - 3
+    set:
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-set-1
+        value: 1
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-set-2
+        value: 3
+      - param: $rf-secure-primary-key-dimming-dimming-hardware-1-assignment-3-set-3
+        value: 1
+    provides:
+      - rf-secure-primary-key-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2
+    implements: input.light-switch
+    title: Switch a light (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-0-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-secondary-key-switch-switch-key
+    verification: inferred
+  - id: rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2
+    implements: input.light-switch
+    title: Switch a light (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-secondary-key-switch-switch-1-hardware-1-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-secondary-key-switch-switch-key
+    verification: inferred
+  - id: rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2
+    implements: input.push-button-raw
+    title: Forward the current key state (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-0-assignment-2-set-4
+        value: 2
+    provides:
+      - rf-secure-secondary-key-switch-raw-button-input
+    verification: inferred
+  - id: rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2
+    implements: input.push-button-raw
+    title: Forward the current key state (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-3
+        value: 0
+      - param: $rf-secure-secondary-key-switch-raw-13-hardware-1-assignment-2-set-4
+        value: 2
+    provides:
+      - rf-secure-secondary-key-switch-raw-button-input
+    verification: inferred
+  - id: rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2
+    implements: button.value-send
+    title: Send a percentage value (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-0-assignment-2-set-5
+        value: 2
+    provides:
+      - rf-secure-secondary-key-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2
+    implements: button.value-send
+    title: Send a percentage value (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-secondary-key-preset-preset-3-hardware-1-assignment-2-set-5
+        value: 2
+    provides:
+      - rf-secure-secondary-key-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-0-assignment-2-set-5
+        value: 4
+    provides:
+      - rf-secure-secondary-key-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-3
+        value: 4
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-4
+        value: 0
+      - param: $rf-secure-secondary-key-preset-scene-5-hardware-1-assignment-2-set-5
+        value: 4
+    provides:
+      - rf-secure-secondary-key-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2
+    implements: input.light-switch
+    title: Send a switch command on a short press (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-3
+        value: 7
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-0-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-secondary-key-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2
+    implements: input.light-switch
+    title: Send a switch command on a short press (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-3
+        value: 7
+      - param: $rf-secure-secondary-key-short-long-switch-1-hardware-1-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-secondary-key-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-3
+        value: 3
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-0-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-secondary-key-scene-scene-sender
+    verification: inferred
+  - id: rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-3
+        value: 3
+      - param: $rf-secure-secondary-key-scene-scene-1-hardware-1-assignment-2-set-4
+        value: 0
+    provides:
+      - rf-secure-secondary-key-scene-scene-sender
+    verification: inferred
+  - id: rf-secure-secondary-key-blind-blind-hardware-0-assignment-2
+    implements: input.blind
+    title: Move and stop a blind from a key (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-blind-blind-hardware-0-assignment-2-set-3
+        value: 2
+    provides:
+      - rf-secure-secondary-key-blind-blind-key
+    verification: inferred
+  - id: rf-secure-secondary-key-blind-blind-hardware-1-assignment-2
+    implements: input.blind
+    title: Move and stop a blind from a key (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-blind-blind-hardware-1-assignment-2-set-3
+        value: 2
+    provides:
+      - rf-secure-secondary-key-blind-blind-key
+    verification: inferred
+  - id: rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2
+    implements: input.light-dim
+    title: Switch and dim a light (two-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-set-1
+        value: 0
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-0-assignment-2-set-3
+        value: 1
+    provides:
+      - rf-secure-secondary-key-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2
+    implements: input.light-dim
+    title: Switch and dim a light (one-rocker model, independent keys)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-prerequisites-2
+        in:
+          - 2
+    set:
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-set-1
+        value: 1
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-set-2
+        value: 2
+      - param: $rf-secure-secondary-key-dimming-dimming-hardware-1-assignment-2-set-3
+        value: 1
+    provides:
+      - rf-secure-secondary-key-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-rocker-switch-switch-1-hardware-0-assignment-1
+    implements: input.light-switch
+    title: Switch a light (two-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-switch-switch-1-hardware-0-assignment-1-set-3
+        value: 0
+    provides:
+      - rf-secure-rocker-switch-switch-key
+    verification: inferred
+  - id: rf-secure-rocker-switch-switch-1-hardware-1-assignment-1
+    implements: input.light-switch
+    title: Switch a light (one-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-switch-switch-1-hardware-1-assignment-1-set-3
+        value: 0
+    provides:
+      - rf-secure-rocker-switch-switch-key
+    verification: inferred
+  - id: rf-secure-rocker-preset-preset-3-hardware-0-assignment-1
+    implements: button.value-send
+    title: Send a percentage value (two-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-3
+        value: 3
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-4
+        value: 1
+      - param: $rf-secure-rocker-preset-preset-3-hardware-0-assignment-1-set-5
+        value: 2
+    provides:
+      - rf-secure-rocker-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-rocker-preset-preset-3-hardware-1-assignment-1
+    implements: button.value-send
+    title: Send a percentage value (one-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-3
+        value: 3
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-4
+        value: 1
+      - param: $rf-secure-rocker-preset-preset-3-hardware-1-assignment-1-set-5
+        value: 2
+    provides:
+      - rf-secure-rocker-preset-preset-value-sender
+    verification: inferred
+  - id: rf-secure-rocker-preset-scene-5-hardware-0-assignment-1
+    implements: scene.trigger
+    title: Send a scene number (two-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-3
+        value: 3
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-4
+        value: 1
+      - param: $rf-secure-rocker-preset-scene-5-hardware-0-assignment-1-set-5
+        value: 4
+    provides:
+      - rf-secure-rocker-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-rocker-preset-scene-5-hardware-1-assignment-1
+    implements: scene.trigger
+    title: Send a scene number (one-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-3
+        value: 3
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-4
+        value: 1
+      - param: $rf-secure-rocker-preset-scene-5-hardware-1-assignment-1-set-5
+        value: 4
+    provides:
+      - rf-secure-rocker-preset-scene-sender
+    verification: inferred
+  - id: rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1
+    implements: input.light-switch
+    title: Send a switch command on a short press (two-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-3
+        value: 5
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-0-assignment-1-set-4
+        value: 0
+    provides:
+      - rf-secure-rocker-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1
+    implements: input.light-switch
+    title: Send a switch command on a short press (one-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-3
+        value: 5
+      - param: $rf-secure-rocker-short-long-switch-1-hardware-1-assignment-1-set-4
+        value: 0
+    provides:
+      - rf-secure-rocker-short-long-switch-key
+    verification: inferred
+  - id: rf-secure-rocker-blind-blind-1-hardware-0-assignment-1
+    implements: input.blind
+    title: Move and stop a blind from rocker {n} (two-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-3
+        value: 2
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-4
+        value: 0
+      - param: $rf-secure-rocker-blind-blind-1-hardware-0-assignment-1-set-5
+        value: 0
+    provides:
+      - rf-secure-rocker-blind-blind-key
+    verification: inferred
+  - id: rf-secure-rocker-blind-blind-1-hardware-1-assignment-1
+    implements: input.blind
+    title: Move and stop a blind from rocker {n} (one-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-3
+        value: 2
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-4
+        value: 0
+      - param: $rf-secure-rocker-blind-blind-1-hardware-1-assignment-1-set-5
+        value: 0
+    provides:
+      - rf-secure-rocker-blind-blind-key
+    verification: inferred
+  - id: rf-secure-rocker-dimming-dimming-hardware-0-assignment-1
+    implements: input.light-dim
+    title: Switch and dim a light (two-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-prerequisites-1
+        in:
+          - 0
+      - param: $rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-set-1
+        value: 0
+      - param: $rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-dimming-dimming-hardware-0-assignment-1-set-3
+        value: 1
+    provides:
+      - rf-secure-rocker-dimming-dim-key
+    verification: inferred
+  - id: rf-secure-rocker-dimming-dimming-hardware-1-assignment-1
+    implements: input.light-dim
+    title: Switch and dim a light (one-rocker model, rocker layout)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-prerequisites-1
+        in:
+          - 1
+      - param: $rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-prerequisites-2
+        in:
+          - 1
+    set:
+      - param: $rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-set-1
+        value: 1
+      - param: $rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-set-2
+        value: 1
+      - param: $rf-secure-rocker-dimming-dimming-hardware-1-assignment-1-set-3
+        value: 1
+    provides:
+      - rf-secure-rocker-dimming-dim-key
+    verification: inferred
+  - id: rf-heating-valve-external-valve-control-hardware-1
+    implements: actuator.heating-continuous
+    title: Control the valve from a separate room controller (display with AA batteries)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-heating-valve-external-valve-control-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-heating-valve-external-valve-control-hardware-1-set-1
+        value: 1
+      - param: $rf-heating-valve-external-valve-control-hardware-1-set-2
+        value: 1
+    provides:
+      - rf-heating-valve-heating-zone-2
+    verification: inferred
+  - id: rf-heating-valve-external-valve-control-hardware-2
+    implements: actuator.heating-continuous
+    title: Control the valve from a separate room controller (display with long-life battery)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-heating-valve-external-valve-control-hardware-2-prerequisites-1
+        in:
+          - 2
+    set:
+      - param: $rf-heating-valve-external-valve-control-hardware-2-set-1
+        value: 2
+      - param: $rf-heating-valve-external-valve-control-hardware-2-set-2
+        value: 1
+    provides:
+      - rf-heating-valve-heating-zone-2
+    verification: inferred
+  - id: rf-heating-valve-external-valve-control-hardware-3
+    implements: actuator.heating-continuous
+    title: Control the valve from a separate room controller (industrial model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-heating-valve-external-valve-control-hardware-3-prerequisites-1
+        in:
+          - 3
+    set:
+      - param: $rf-heating-valve-external-valve-control-hardware-3-set-1
+        value: 3
+      - param: $rf-heating-valve-external-valve-control-hardware-3-set-2
+        value: 1
+    provides:
+      - rf-heating-valve-heating-zone-2
+    verification: inferred
+  - id: rf-heating-valve-internal-room-control-hardware-1
+    implements: actuator.heating-thermostat
+    title: Use the internal controller with an external sensor (display with AA batteries)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-heating-valve-internal-room-control-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-heating-valve-internal-room-control-hardware-1-set-1
+        value: 1
+      - param: $rf-heating-valve-internal-room-control-hardware-1-set-2
+        value: 0
+      - param: $rf-heating-valve-internal-room-control-hardware-1-set-3
+        value: 1
+    provides:
+      - rf-heating-valve-heating-zone
+      - rf-heating-valve-heating-zone-3
+    verification: inferred
+  - id: rf-heating-valve-internal-room-control-hardware-2
+    implements: actuator.heating-thermostat
+    title: Use the internal controller with an external sensor (display with long-life battery)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-heating-valve-internal-room-control-hardware-2-prerequisites-1
+        in:
+          - 2
+    set:
+      - param: $rf-heating-valve-internal-room-control-hardware-2-set-1
+        value: 2
+      - param: $rf-heating-valve-internal-room-control-hardware-2-set-2
+        value: 0
+      - param: $rf-heating-valve-internal-room-control-hardware-2-set-3
+        value: 1
+    provides:
+      - rf-heating-valve-heating-zone
+      - rf-heating-valve-heating-zone-3
+    verification: inferred
+  - id: rf-heating-valve-internal-room-control-hardware-3
+    implements: actuator.heating-thermostat
+    title: Use the internal controller with an external sensor (industrial model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-heating-valve-internal-room-control-hardware-3-prerequisites-1
+        in:
+          - 3
+    set:
+      - param: $rf-heating-valve-internal-room-control-hardware-3-set-1
+        value: 3
+      - param: $rf-heating-valve-internal-room-control-hardware-3-set-2
+        value: 0
+      - param: $rf-heating-valve-internal-room-control-hardware-3-set-3
+        value: 1
+    provides:
+      - rf-heating-valve-heating-zone
+      - rf-heating-valve-heating-zone-3
+    verification: inferred
+  - id: rf-temperature-heating-valve-temperature-hardware-1
+    implements: sensor.room-temperature
+    title: Report the internal temperature (display with AA batteries)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-temperature-heating-valve-temperature-hardware-1-prerequisites-1
+        in:
+          - 1
+    set:
+      - param: $rf-temperature-heating-valve-temperature-hardware-1-set-1
+        value: 1
+      - param: $rf-temperature-heating-valve-temperature-hardware-1-set-2
+        value: 1
+    provides:
+      - rf-temperature-heating-valve-indoor-climate-sensor
+    verification: inferred
+  - id: rf-temperature-heating-valve-temperature-hardware-2
+    implements: sensor.room-temperature
+    title: Report the internal temperature (display with long-life battery)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-temperature-heating-valve-temperature-hardware-2-prerequisites-1
+        in:
+          - 2
+    set:
+      - param: $rf-temperature-heating-valve-temperature-hardware-2-set-1
+        value: 2
+      - param: $rf-temperature-heating-valve-temperature-hardware-2-set-2
+        value: 1
+    provides:
+      - rf-temperature-heating-valve-indoor-climate-sensor
+    verification: inferred
+  - id: rf-temperature-heating-valve-temperature-hardware-3
+    implements: sensor.room-temperature
+    title: Report the internal temperature (industrial model)
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites:
+      - param: $rf-temperature-heating-valve-temperature-hardware-3-prerequisites-1
+        in:
+          - 3
+    set:
+      - param: $rf-temperature-heating-valve-temperature-hardware-3-set-1
+        value: 3
+      - param: $rf-temperature-heating-valve-temperature-hardware-3-set-2
+        value: 1
+    provides:
+      - rf-temperature-heating-valve-indoor-climate-sensor
+    verification: inferred
+  - id: rf-window-contact-window-state
+    implements: sensor.window-contact
+    title: Report the window contact
+    translations: {}
+    scope:
+      module: mdt/rf-devices
+      instance: 1
+    prerequisites: []
+    set: []
+    provides:
+      - rf-window-contact-window-contact-sensor
+    verification: inferred

@@ -1,0 +1,42 @@
+manufacturer: M-0083
+application_number: "004F"
+name: Precipitation sensor
+variant: rain-sensor
+versions:
+  - "11"
+derived_activation: true
+family: weather-sensor
+coverage:
+  "11":
+    wind: not_present
+    rain: covered
+    temperature: not_present
+    brightness: not_present
+    twilight: not_present
+    alarms: covered
+    water-leak: not_present
+    leak-reset: not_present
+    day-night: not_present
+    shading: not_present
+    lock: not_present
+    scenes: not_present
+    surface-heating: covered
+includes:
+  - module: mdt/weather-sensor
+    alias: mdt/rain
+    blocks: [rain]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-0_R-1
+  - module: mdt/weather-sensor
+    alias: mdt/switch-status
+    blocks: [switch-status]
+    instances: "1..1"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object: O-2_R-3
+    verification: documentation
+    source: https://www.mdt-group.com/fileadmin/user_upload/SCN-RS1R-01_MDT_TM_V12_EN.pdf#page=8

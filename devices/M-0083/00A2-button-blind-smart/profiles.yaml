@@ -1,0 +1,140 @@
+profiles:
+  - id: button-blind-key-1-switch
+    implements: input.light-switch
+    title: Switch a light (key 1)
+    scope: {module: mdt/switch-key-3, instance: 1}
+    set:
+      - {param: P-122_R-1073, value: 1}
+      - {param: P-213_R-1201, value: 6}
+      - {param: P-230_R-1210, value: 0}
+      - {param: P-232_R-1212, value: 0}
+    provides: [mdt/switch-key-3#1/switch-key-3]
+    verification: inferred
+  - id: button-blind-key-1-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 1)
+    scope: {module: mdt/dim-key-3, instance: 1}
+    set:
+      - {param: P-122_R-1073, value: 1}
+      - {param: P-213_R-1201, value: 6}
+      - {param: P-230_R-1210, value: 2}
+    provides: [mdt/dim-key-3#1/dim-key-3]
+    verification: inferred
+  - id: button-blind-key-1-blind
+    implements: input.blind
+    title: Move and stop a blind (key 1)
+    scope: {module: mdt/blind-key-2, instance: 1}
+    set:
+      - {param: P-122_R-1073, value: 1}
+      - {param: P-213_R-1201, value: 6}
+      - {param: P-230_R-1210, value: 3}
+    provides: [mdt/blind-key-2#1/blind-key-2]
+    verification: inferred
+  - id: button-blind-key-1-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 1)
+    scope: {module: mdt/raw-button-input-mode-3, instance: 1}
+    set:
+      - {param: P-122_R-1073, value: 1}
+      - {param: P-213_R-1201, value: 6}
+      - {param: P-230_R-1210, value: 4}
+      - {param: UP-250_R-1259, value: 1}
+      - {param: UP-237_R-1260, value: 0}
+    provides: [mdt/raw-button-input-mode-3#1/raw-button-input-mode-3]
+    verification: inferred
+  - id: button-blind-key-1-scene
+    implements: scene.trigger
+    title: Send a scene (key 1)
+    scope: {module: mdt/scene-sender-2, instance: 1}
+    set:
+      - {param: P-122_R-1073, value: 1}
+      - {param: P-213_R-1201, value: 6}
+      - {param: P-230_R-1210, value: 5}
+      - {param: P-249_R-1270, value: 2}
+    provides: [mdt/scene-sender-2#1/scene-sender-2]
+    verification: inferred
+  - id: button-blind-key-1-value
+    implements: button.value-send
+    title: Send a preset value (key 1)
+    scope: {module: mdt/preset-value-sender-2, instance: 2}
+    set:
+      - {param: P-122_R-1073, value: 1}
+      - {param: P-213_R-1201, value: 6}
+      - {param: P-230_R-1210, value: 5}
+      - {param: P-249_R-1270, value: 1}
+    provides: [mdt/preset-value-sender-2#2/preset-value-sender-2]
+    verification: inferred
+  - id: button-blind-key-2-switch
+    implements: input.light-switch
+    title: Switch a light (key 2)
+    scope: {module: mdt/switch-key-3, instance: 2}
+    set:
+      - {param: P-126_R-1075, value: 1}
+      - {param: P-128_R-1377, value: 6}
+      - {param: P-229_R-1386, value: 0}
+      - {param: P-231_R-1388, value: 0}
+    provides: [mdt/switch-key-3#2/switch-key-3]
+    verification: inferred
+  - id: button-blind-key-2-dim
+    implements: input.light-dim
+    title: Switch and dim a light (key 2)
+    scope: {module: mdt/dim-key-3, instance: 2}
+    set:
+      - {param: P-126_R-1075, value: 1}
+      - {param: P-128_R-1377, value: 6}
+      - {param: P-229_R-1386, value: 2}
+    provides: [mdt/dim-key-3#2/dim-key-3]
+    verification: inferred
+  - id: button-blind-key-2-blind
+    implements: input.blind
+    title: Move and stop a blind (key 2)
+    scope: {module: mdt/blind-key-2, instance: 2}
+    set:
+      - {param: P-126_R-1075, value: 1}
+      - {param: P-128_R-1377, value: 6}
+      - {param: P-229_R-1386, value: 3}
+    provides: [mdt/blind-key-2#2/blind-key-2]
+    verification: inferred
+  - id: button-blind-key-2-raw
+    implements: input.push-button-raw
+    title: Forward press and release (key 2)
+    scope: {module: mdt/raw-button-input-mode-3, instance: 2}
+    set:
+      - {param: P-126_R-1075, value: 1}
+      - {param: P-128_R-1377, value: 6}
+      - {param: P-229_R-1386, value: 4}
+      - {param: UP-272_R-1435, value: 1}
+      - {param: UP-287_R-1436, value: 0}
+    provides: [mdt/raw-button-input-mode-3#2/raw-button-input-mode-3]
+    verification: inferred
+  - id: button-blind-key-2-scene
+    implements: scene.trigger
+    title: Send a scene (key 2)
+    scope: {module: mdt/scene-sender-2, instance: 4}
+    set:
+      - {param: P-126_R-1075, value: 1}
+      - {param: P-128_R-1377, value: 6}
+      - {param: P-229_R-1386, value: 5}
+      - {param: P-259_R-1446, value: 2}
+    provides: [mdt/scene-sender-2#4/scene-sender-2]
+    verification: inferred
+  - id: button-blind-key-2-value
+    implements: button.value-send
+    title: Send a preset value (key 2)
+    scope: {module: mdt/preset-value-sender-2, instance: 8}
+    set:
+      - {param: P-126_R-1075, value: 1}
+      - {param: P-128_R-1377, value: 6}
+      - {param: P-229_R-1386, value: 5}
+      - {param: P-259_R-1446, value: 1}
+    provides: [mdt/preset-value-sender-2#8/preset-value-sender-2]
+    verification: inferred
+  - id: button-blind-rocker-1-blind
+    implements: input.blind
+    title: Move and stop a blind (rocker 1)
+    scope: {module: mdt/blind-key-7, instance: 1}
+    set:
+      - {param: P-121_R-1072, value: 0}
+      - {param: P-134_R-1091, value: 0}
+    provides: [mdt/blind-key-7#1/blind-key-7]
+    verification: inferred

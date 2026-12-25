@@ -1,0 +1,204 @@
+manufacturer: M-0083
+application_number: "0031"
+name: Eight-channel binary input
+variant: binary-input-8f
+versions:
+  - "20"
+includes:
+  - module: mdt/binary-input
+    alias: mdt/switch-key-preset-1
+    blocks: [switch-key-preset-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-0_R-11000, count: 8, stride: [5, 28]}
+      preset-set-1: &id001 {first: P-1007_R-1007, count: 4, stride: [14, 14], repeat: 2}
+      preset-set-2: &id002 {first: UP-5500_R-5500, count: 8, stride: [59, 59]}
+      preset-set-3: &id003 {first: UP-5501_R-5501, count: 8, stride: [59, 59]}
+  - module: mdt/binary-input
+    alias: mdt/switch-key-preset-2
+    blocks: [switch-key-preset]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-25, O-10_R-26, O-20_R-27, O-30_R-28]
+      preset-set-1: &id004 [P-1007_R-1007, P-1021_R-1021, P-1035_R-1035, P-1049_R-1049]
+      preset-set-2: &id005 [P-1014_R-1014, P-1028_R-1028, P-1042_R-1042, P-1056_R-1056]
+  - module: mdt/binary-input
+    alias: mdt/switch-key
+    blocks: [switch-key]
+    instances: "1..72"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-10020, O-0_R-10021, O-0_R-10022, O-0_R-11001, O-0_R-11002, O-0_R-11003, O-2_R-10023,
+            O-2_R-10024, O-2_R-10025, O-5_R-10026, O-5_R-10027, O-5_R-10028, O-5_R-11029, O-5_R-11030,
+            O-5_R-11031, O-7_R-10029, O-7_R-10030, O-7_R-10031, O-10_R-10032, O-10_R-10033, O-10_R-10034,
+            O-10_R-11057, O-10_R-11058, O-10_R-11059, O-12_R-10035, O-12_R-10036, O-12_R-10037, O-15_R-10038,
+        O-15_R-10039, O-15_R-10040, O-15_R-11085, O-15_R-11086, O-15_R-11087, O-17_R-10041, O-17_R-10042,
+            O-17_R-10043, O-20_R-10044, O-20_R-10045, O-20_R-10046, O-20_R-11113, O-20_R-11114, O-20_R-11115,
+        O-22_R-10047, O-22_R-10048, O-22_R-10049, O-25_R-10050, O-25_R-10051, O-25_R-10052, O-25_R-11141,
+            O-25_R-11142, O-25_R-11143, O-27_R-10053, O-27_R-10054, O-27_R-10055, O-30_R-10056, O-30_R-10057,
+        O-30_R-10058, O-30_R-11169, O-30_R-11170, O-30_R-11171, O-32_R-10059, O-32_R-10060, O-32_R-10061,
+            O-35_R-10062, O-35_R-10063, O-35_R-10064, O-35_R-11197, O-35_R-11198, O-35_R-11199, O-37_R-10065,
+        O-37_R-10066, O-37_R-10067]
+  - module: mdt/binary-input
+    alias: mdt/raw-button-input-preset-1
+    blocks: [raw-button-input-preset]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-0_R-11004, count: 8, stride: [5, 28]}
+      preset-set-1: *id001
+      preset-set-2: *id002
+      preset-set-3: *id003
+  - module: mdt/binary-input
+    alias: mdt/raw-button-input
+    blocks: [raw-button-input]
+    instances: "1..16"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11005, O-0_R-11014, O-5_R-11033, O-5_R-11042, O-10_R-11061, O-10_R-11070,
+            O-15_R-11089, O-15_R-11098, O-20_R-11117, O-20_R-11126, O-25_R-11145, O-25_R-11154, O-30_R-11173,
+        O-30_R-11182, O-35_R-11201, O-35_R-11210]
+  - module: mdt/binary-input
+    alias: mdt/blind-key-preset-1
+    blocks: [blind-key-preset-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-0_R-11006, count: 8, stride: [5, 28]}
+      object-2: {first: O-1_R-11007, count: 8, stride: [5, 28]}
+      preset-set-1: *id001
+      preset-set-2: *id002
+  - module: mdt/binary-input
+    alias: mdt/blind-key-preset-2
+    blocks: [blind-key-preset]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-10000, O-10_R-10005, O-20_R-10010, O-30_R-10015]
+      object-2: [O-1_R-10001, O-11_R-10006, O-21_R-10011, O-31_R-10016]
+      preset-set-1: *id004
+      preset-set-2: *id005
+  - module: mdt/binary-input
+    alias: mdt/dim-key-2-preset-1
+    blocks: [dim-key-2-preset-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-0_R-11009, count: 8, stride: [5, 28]}
+      object-2: {first: O-1_R-11008, count: 8, stride: [5, 28]}
+      preset-set-1: *id001
+      preset-set-2: *id002
+  - module: mdt/binary-input
+    alias: mdt/dim-key-2-preset-2
+    blocks: [dim-key-2-preset]
+    instances: "1..4"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-10004, O-10_R-10009, O-20_R-10014, O-30_R-10019]
+      object-2: [O-1_R-10003, O-11_R-10008, O-21_R-10013, O-31_R-10018]
+      preset-set-1: *id004
+      preset-set-2: *id005
+  - module: mdt/binary-input
+    alias: mdt/switch-key-3
+    blocks: [switch-key-3]
+    instances: "1..40"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-1_R-11011, O-1_R-11012, O-1_R-11013, O-2_R-11010, O-3_R-11024, O-6_R-11039, O-6_R-11040,
+            O-6_R-11041, O-7_R-11038, O-8_R-11052, O-11_R-11067, O-11_R-11068, O-11_R-11069, O-12_R-11066,
+            O-13_R-11080, O-16_R-11095, O-16_R-11096, O-16_R-11097, O-17_R-11094, O-18_R-11108, O-21_R-11123,
+        O-21_R-11124, O-21_R-11125, O-22_R-11122, O-23_R-11136, O-26_R-11151, O-26_R-11152, O-26_R-11153,
+            O-27_R-11150, O-28_R-11164, O-31_R-11179, O-31_R-11180, O-31_R-11181, O-32_R-11178, O-33_R-11192,
+        O-36_R-11207, O-36_R-11208, O-36_R-11209, O-37_R-11206, O-38_R-11220]
+  - module: mdt/binary-input
+    alias: mdt/forced-switch-sender
+    blocks: [forced-switch-sender]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-1, O-0_R-2, O-0_R-3, O-5_R-4, O-5_R-5, O-5_R-6, O-10_R-7, O-10_R-8, O-10_R-9,
+            O-15_R-10, O-15_R-11, O-15_R-12, O-20_R-13, O-20_R-14, O-20_R-15, O-25_R-16, O-25_R-17,
+            O-25_R-18, O-30_R-19, O-30_R-20, O-30_R-21, O-35_R-22, O-35_R-23, O-35_R-24]
+  - module: mdt/binary-input
+    alias: mdt/pulse-counter
+    blocks: [pulse-counter]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-0_R-11017, count: 8, stride: [5, 28]}
+  - module: mdt/binary-input
+    alias: mdt/preset-value-sender
+    blocks: [preset-value-sender]
+    instances: "1..24"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: [O-0_R-11025, O-0_R-11026, O-0_R-11027, O-5_R-11053, O-5_R-11054, O-5_R-11055, O-10_R-11081,
+            O-10_R-11082, O-10_R-11083, O-15_R-11109, O-15_R-11110, O-15_R-11111, O-20_R-11137, O-20_R-11138,
+        O-20_R-11139, O-25_R-11165, O-25_R-11166, O-25_R-11167, O-30_R-11193, O-30_R-11194, O-30_R-11195,
+            O-35_R-11221, O-35_R-11222, O-35_R-11223]
+  - module: mdt/binary-input
+    alias: mdt/scene-sender
+    blocks: [scene-sender]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-2_R-11015, count: 8, stride: [5, 28]}
+  - module: mdt/binary-input
+    alias: mdt/pulse-counter-2
+    blocks: [pulse-counter-2]
+    instances: "1..8"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: {first: O-3_R-11016, count: 8, stride: [5, 28]}
+  - module: mdt/binary-input
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "1..52"
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1:
+        - O-4_R-10002
+        - {first: O-4_R-11018, count: 6, stride: [0, 1]}
+        - {first: O-9_R-11046, count: 6, stride: [0, 1]}
+        - O-14_R-10007
+        - {first: O-14_R-11074, count: 6, stride: [0, 1]}
+        - {first: O-19_R-11102, count: 6, stride: [0, 1]}
+        - O-24_R-10012
+        - {first: O-24_R-11130, count: 6, stride: [0, 1]}
+        - {first: O-29_R-11158, count: 6, stride: [0, 1]}
+        - O-34_R-10017
+        - {first: O-34_R-11186, count: 6, stride: [0, 1]}
+        - {first: O-39_R-11214, count: 6, stride: [0, 1]}
+family: binary-input
+derived_activation: true
+coverage:
+  "20":
+    contact-state: covered
+    switch-key: covered
+    dim-key: covered
+    blind-key: covered
+    scene-key: covered
+    value-key: covered
+    pulse-counter: covered
+    metering: not_present
+    status-led: not_present
+    lock: covered
+    forced-operation: covered
