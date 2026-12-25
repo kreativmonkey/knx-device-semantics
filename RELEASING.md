@@ -24,7 +24,9 @@ keeps its own package version.
 ## Choose one release path
 
 - **GitHub** — Open **Actions → Release → Run workflow**, select `main` and run it.
-  The workflow creates an annotated tag and publishes it in the same run.
+  The workflow selects a version, runs the gates and validates the built bundle
+  against its schema before creating and pushing the annotated tag. A failed
+  check leaves the version available for another run.
 - **Local** — Start on a clean `main` matching `origin/main`. Run the following commands
   with push access to the repository.
 
@@ -41,7 +43,8 @@ keeps its own package version.
 ## Checks and publication
 
 The workflow checks the tag syntax, calendar date and commit ancestry on `main`.
-It repeats the local gates on the tagged commit.
+It runs the local gates on the selected commit. For a tag push, this is the
+tagged commit. For a manual run, this is the commit on `main` at dispatch time.
 
 | Gate | What it checks |
 | --- | --- |
