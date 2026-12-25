@@ -7,6 +7,7 @@ contributions, and builds the release bundle.
 
 ## Golden rules
 
+- Format changes bump `bundle_version` in the same PR; never tag by hand.
 - Write IDs, names, descriptions, documentation and commit messages in English. Add optional
   translations under language codes such as `de-DE`. Keep the English fields populated.
 - Use relative application element IDs such as `O-10_R-1`, `P-1_R-1`, `CH-1` and `MD-1`.
