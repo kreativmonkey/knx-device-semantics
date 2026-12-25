@@ -15,8 +15,9 @@ from kds.fingerprint import (
   load_fingerprint,
   write_fingerprint,
 )
-from kds.model import ApplicationFile
+from kds.model import ApplicationFile, Point
 from kds.subset import catalog_fingerprint
+from kds.vocab import Vocab, load_vocab
 
 _COMMENTED_OBJECT = re.compile(r"^\s*#\s*-\s*com_object:\s+(\S+)", re.MULTILINE)
 _EMPTY_SEMANTICS = "verification: inferred\nblocks: []\n"
@@ -78,7 +79,38 @@ def _known_objects(text: str) -> set[str]:
   return ids
 
 
-def _stub(channel: str | None, objects: list[ComObjectInfo]) -> str:
+def _words(text: str) -> set[str]:
+  return set(re.findall(r"[^\W_]+", re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text).casefold()))
+
+
+def _suggest(ko: ComObjectInfo, vocab: Vocab) -> str | None:
+  if not ko.dpt or not ("T" in ko.flags or "W" in ko.flags):
+    return None
+  types = set(ko.dpt.split())
+  words: set[str] = _words(ko.name) if len(ko.name) <= 60 else set()
+  ranked: list[tuple[tuple[bool, int, bool, bool], str]] = []
+  for fn in vocab.functions:
+    for point in fn.points:
+      # Prefer the defining function over every descendant inheriting the point.
+      if not isinstance(point, Point) or not types.intersection(point.dpt):
+        continue
+      names = [point.id, point.name, fn.name, *(t.name or "" for t in point.translations.values())]
+      overlap = len(words & _words(" ".join(names))) + len(words & _words(point.id))
+      rank = (point.dpt[0] in types, overlap, point.standard is not None, point.standard == "DR-1")
+      if point.flow == "both":
+        sides = ("actuator", "control")
+      else:
+        sender, receiver = point.flow.split("-to-")
+        sides = (sender if "T" in ko.flags else receiver,)
+      for side in sides:
+        ranked.append((rank, f"{fn.id}/{point.id} ({side})"))
+  if not ranked:
+    return None
+  best = max(rank for rank, _ in ranked)
+  return ", ".join(sorted(label for rank, label in ranked if rank == best)[:3])
+
+
+def _stub(channel: str | None, objects: list[ComObjectInfo], vocab: Vocab) -> str:
   if channel is None:
     lines = ["# Communication objects without a channel", "# - id: unassigned"]
   else:
@@ -93,11 +125,15 @@ def _stub(channel: str | None, objects: list[ComObjectInfo]) -> str:
     label = f"{number} {name}".rstrip()
     if ko.dpt:
       label += " | " + " ".join(ko.dpt.split())
+    if suggestion := _suggest(ko, vocab):
+      lines.append(f"# suggest: {suggestion}")
     lines.extend([f"#     - com_object: {ko.id}  # {label}", "#       point: <point-id>"])
   return "\n".join(lines)
 
 
-def _append_stubs(app: ApplicationData, path: Path, channels: list[str] | None) -> str | None:
+def _append_stubs(
+  app: ApplicationData, path: Path, channels: list[str] | None, vocab: Vocab
+) -> str | None:
   channel_ids = dict.fromkeys(channel.id for channel in app.channels)
   if channels is not None and (unknown := set(channels) - channel_ids.keys()):
     raise ValueError("Unknown channel IDs: " + ", ".join(sorted(unknown)))
@@ -110,10 +146,12 @@ def _append_stubs(app: ApplicationData, path: Path, channels: list[str] | None) 
       objects[ko.channel].append(ko)
   selected = channel_ids if channels is None else dict.fromkeys(channels)
   stubs = [
-    _stub(channel, objects[channel]) for channel in selected if not existing or objects[channel]
+    _stub(channel, objects[channel], vocab)
+    for channel in selected
+    if not existing or objects[channel]
   ]
   if objects[None]:
-    stubs.append(_stub(None, objects[None]))
+    stubs.append(_stub(None, objects[None], vocab))
   if not stubs:
     return None if existing else text
   end = "\n" if text.endswith("\n") else "\n\n"
@@ -143,7 +181,7 @@ def scaffold(
   semantics = directory / "semantics.yaml"
   profiles = directory / "profiles.yaml"
   application_text = _application_update(application, app, variant)
-  semantics_text = _append_stubs(app, semantics, channels)
+  semantics_text = _append_stubs(app, semantics, channels, load_vocab(root))
   if fingerprint.is_file() and (previous := load_fingerprint(fingerprint)).hash != app.app_id.hash:
     raise FingerprintConflict(
       f"R15: {fingerprint} already has hash {previous.hash}; new hash is {app.app_id.hash}"

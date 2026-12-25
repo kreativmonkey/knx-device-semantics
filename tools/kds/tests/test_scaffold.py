@@ -111,3 +111,28 @@ def test_scaffold_channel_filter(tmp_path: Path, application_xml: Path) -> None:
   assert "channel: CH-1" not in text
   assert "O-10_R-1" not in text
   assert validate(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+  ("dpt", "flags", "expected"),
+  [
+    ("DPST-1-1", "CT", "light.switch/switch (control)"),
+    ("DPST-1-1", "CW", "light.switch/switch (actuator)"),
+    ("DPST-999-999", "CT", None),
+  ],
+)
+def test_suggest_from_wire_type_and_direction(
+  tmp_path: Path, application_xml: Path, dpt: str, flags: str, expected: str | None
+) -> None:
+  from shutil import copyfile
+
+  (tmp_path / "vocab").mkdir()
+  copyfile(Path(__file__).parents[3] / "vocab/functions.yaml", tmp_path / "vocab/functions.yaml")
+  app = read_application(application_xml)
+  ko = replace(app.com_objects[0], name="Switch", dpt=dpt, flags=flags)
+  directory = scaffold(replace(app, com_objects=(ko,)), tmp_path, "example")
+  text = (directory / "semantics.yaml").read_text()
+  if expected:
+    assert f"# suggest: {expected}" in text
+  else:
+    assert "# suggest:" not in text
