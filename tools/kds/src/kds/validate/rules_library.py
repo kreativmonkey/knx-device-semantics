@@ -60,16 +60,23 @@ def _duplicates(repo: Repo, file: Path) -> Iterator[Finding]:
         yield Finding(
           "R12", "error", file, key, f"Role {role['id']} duplicates standard role {other['id']}"
         )
-      elif {main for main, _ in dpts} & {main for main, _ in other_dpts} and SequenceMatcher(
-        None, name, other_name
-      ).ratio() >= 0.8:
+      elif (
+        {main for main, _ in dpts} & {main for main, _ in other_dpts}
+        and SequenceMatcher(None, name, other_name).ratio() >= 0.8
+        and other["id"] not in role.get("distinct_from", {})
+        and role["id"] not in other.get("distinct_from", {})
+      ):
         yield Finding(
           "R12", "warning", file, key, f"Role {role['id']} resembles {other['id']} and shares a DPT"
         )
 
   blocks = repo.vocab.extensions.get("blocks", [])
   for (i, first), (_, second) in combinations(enumerate(blocks), 2):
-    if set(first["roles"]) == set(second["roles"]):
+    if (
+      set(first["roles"]) == set(second["roles"])
+      and second["id"] not in first.get("distinct_from", {})
+      and first["id"] not in second.get("distinct_from", {})
+    ):
       yield Finding(
         "R12",
         "warning",

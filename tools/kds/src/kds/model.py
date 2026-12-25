@@ -259,16 +259,19 @@ class ParamMapping(_SourceModel):
   map: dict[int, int] | None = None
 
 
-class Block(_SourceModel):
+class BlockFields(_SourceModel):
   id: str
   block: str
   function_types: list[str] = Field(default_factory=list[str])
   channel: str | None = None
   when: When | None = None
-  datapoints: list[Datapoint]
   parameters: list[ParamMapping] = Field(default_factory=list[ParamMapping])
   verification: Verification | None = None
   source: HttpUrl | None = None
+
+
+class Block(BlockFields):
+  datapoints: list[Datapoint]
 
 
 class SemanticsFile(_SourceModel):
@@ -416,10 +419,12 @@ class _Extension(_SourceModel):
 
 class ExtensionRole(_Extension):
   dpt: list[str]
+  distinct_from: dict[str, _Text] = Field(default_factory=dict[str, str])
 
 
 class ExtensionBlock(_Extension):
   roles: list[str]
+  distinct_from: dict[str, _Text] = Field(default_factory=dict[str, str])
 
 
 class ExtensionProperty(_Extension):

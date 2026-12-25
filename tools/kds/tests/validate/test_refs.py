@@ -1,4 +1,5 @@
 import gzip
+import json
 from collections.abc import Callable
 from dataclasses import replace
 from functools import partial
@@ -81,9 +82,14 @@ def test_reference_rules(
   assert any(item.rule == rule and item.severity == "error" for item in findings)
 
 
-def test_dpt_warns_on_subtype_mismatch_and_missing_dpt(
+def test_dpt_warns_on_subtype_mismatch_and_exports_missing_dpt(
   tmp_path: Path, make_repo: Callable[..., Path]
 ) -> None:
+  from kds.build import build_bundle
+  from kds.expand import expand_application
+  from kds.repo import load_repo
+  from kds.subset import catalog_subset
+
   root = make_repo(tmp_path)
   fp = root / "devices/M-FFFF/0001-example/fingerprints/10.json.gz"
   original = gzip.decompress(fp.read_bytes())
@@ -92,7 +98,14 @@ def test_dpt_warns_on_subtype_mismatch_and_missing_dpt(
   fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b'"DPT-1"')))
   assert validate(root) == []
   fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b"null")))
-  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
+  assert validate(root) == []
+  repo = load_repo(root, full=True)
+  entry = repo.applications[fp.parent.parent]
+  subset = catalog_subset(entry.fingerprints["10"], expand_application(repo, entry, "10"))
+  fp.write_bytes(gzip.compress(json.dumps(subset).encode()))
+  block = build_bundle(root, "2026.12.12")["applications"][0]["blocks"][0]
+  assert block["datapoints"][0]["role"] == "DR-1"
+  assert block["datapoints"][0]["dpt"] is None
 
 
 @pytest.mark.parametrize(
@@ -102,7 +115,7 @@ def test_dpt_warns_on_subtype_mismatch_and_missing_dpt(
     (b'"DPT-1 DPST-1-11"', []),
     (b'"DPST-1-42"', [("R05", "warning")]),
     (b'"DPST-5-1"', [("R05", "error")]),
-    (b"null", [("R05", "warning")]),
+    (b"null", []),
   ],
 )
 def test_equivalence_only_accepts_a_listed_subtype(

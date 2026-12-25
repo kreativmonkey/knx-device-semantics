@@ -207,18 +207,27 @@ roles:
     dpt: [DPST-1-5]
     rationale: The standard function roles do not describe clock distribution or synchronization.
   - id: XDR-TimeInput
+    distinct_from:
+      XDR-TimeOutput: >-
+        A clock input accepts synchronization. A clock output distributes the current value.
     name: Time of day input
     description: Accepts a time of day telegram for the device clock.
     dpt: [DPST-10-1]
     rationale: The standard function roles do not describe clock distribution or synchronization.
       Receives the time to synchronize a device clock. A time output publishes the clock's value.
   - id: XDR-DateInput
+    distinct_from:
+      XDR-DateOutput: >-
+        A calendar input accepts synchronization. A calendar output distributes the current value.
     name: Calendar date input
     description: Accepts a calendar date telegram for the device clock.
     dpt: [DPST-11-1]
     rationale: The standard function roles do not describe clock distribution or synchronization.
       Receives a date to synchronize a device clock. A date output publishes the clock's value.
   - id: XDR-DateTimeInput
+    distinct_from:
+      XDR-DateTimeOutput: >-
+        A combined clock input accepts synchronization. A combined clock output distributes the current value.
     name: Date and time input
     description: Accepts a combined date and time telegram for the device clock.
     dpt: [DPST-19-1]
@@ -274,6 +283,9 @@ roles:
     rationale: The standard function roles do not describe electrical measurements or meter
       registers.
   - id: XDR-ReactivePower
+    distinct_from:
+      XDR-ActivePower: >-
+        Reactive power measures energy exchanged with the field. Active power measures useful work and losses.
     name: Measured reactive power
     description: Reports instantaneous reactive power.
     dpt: [DPST-14-56, DPST-9-24]
@@ -311,6 +323,9 @@ roles:
     rationale: The standard function roles do not describe electrical measurements or meter
       registers.
   - id: XDR-ThresholdUnderrun
+    distinct_from:
+      XDR-ThresholdExceeded: >-
+        A lower crossing detects falling below its own limit. An upper crossing detects exceeding its own limit.
     name: Low measurement threshold
     description: Reports a lower limit crossing for the named measurement.
     dpt: [DPST-1-5, DPST-1-11]
@@ -334,6 +349,9 @@ roles:
     dpt: [DPST-5-1]
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-MinimumBusLoad
+    distinct_from:
+      XDR-MaximumBusLoad: >-
+        The lowest and highest measured bus loads are separate extrema.
     name: Minimum KNX bus load
     description: Reports the minimum measured bus traffic percentage.
     dpt: [DPST-5-1]
@@ -390,6 +408,9 @@ roles:
     dpt: [DPST-1-7]
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-DiagnosticLogSelect
+    distinct_from:
+      XDR-DiagnosticLogScroll: >-
+        Selection confirms an entry. Scrolling moves the current position through the log.
     name: Diagnostic log selection command
     description: Confirms a diagnostic log selection.
     dpt: [DPST-1-10]
@@ -422,18 +443,27 @@ roles:
     dpt: [DPST-1-1, DPST-5-1, DPST-9-1, DPST-12-1]
     rationale: The standard function roles do not represent KNX bus diagnostics.
   - id: XDR-SupervisionLock
+    distinct_from:
+      XDR-SupervisionFault: >-
+        The lock changes whether monitoring runs. A fault telegram reports the result of monitoring.
     name: Device supervision lock
     description: Requests that device supervision be locked or unlocked.
     dpt: [DPST-1-3]
     rationale: The standard function roles do not represent KNX bus diagnostics. The lock changes
       whether monitoring runs. A fault telegram reports the result of monitoring.
   - id: XDR-SupervisionStatus
+    distinct_from:
+      XDR-SupervisionFault: >-
+        This describes the monitor state. A supervised endpoint can independently report a fault.
     name: Device supervision state
     description: Reports the state of the device supervision function.
     dpt: [DPST-1-11]
     rationale: The standard function roles do not represent KNX bus diagnostics. This role describes
       the monitor state. Its supervised device can independently report a fault.
   - id: XDR-MaximumCurrent
+    distinct_from:
+      XDR-ElectricalCurrent: >-
+        The stored current maximum is an interval extremum. Instantaneous current tracks present load.
     name: Maximum electrical current
     description: Reports the maximum measured electrical current.
     dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
@@ -441,12 +471,18 @@ roles:
       maximum stores an extremum over the measurement period. Instantaneous current tracks the
       present load.
   - id: XDR-MinimumCurrent
+    distinct_from:
+      XDR-MaximumCurrent: >-
+        The minimum and maximum retain separate extrema over the measurement interval.
     name: Minimum electrical current
     description: Reports the minimum measured electrical current.
     dpt: [DPST-7-12, DPST-9-21, DPST-14-19]
     rationale: The standard function roles do not describe extrema of electrical measurements. The
       lower and upper current extrema store distinct values over the measurement period.
   - id: XDR-MaximumVoltage
+    distinct_from:
+      XDR-ElectricalVoltage: >-
+        The stored voltage maximum is an interval extremum. Instantaneous voltage tracks present potential.
     name: Maximum electrical voltage
     description: Reports the maximum measured voltage.
     dpt: [DPST-9-20, DPST-14-27]
@@ -454,6 +490,9 @@ roles:
       maximum stores an extremum over the measurement period. Instantaneous voltage tracks the
       present potential.
   - id: XDR-MinimumVoltage
+    distinct_from:
+      XDR-MaximumVoltage: >-
+        The minimum and maximum retain separate extrema over the measurement interval.
     name: Minimum electrical voltage
     description: Reports the minimum measured voltage.
     dpt: [DPST-9-20, DPST-14-27]
@@ -465,6 +504,9 @@ roles:
     dpt: [DPST-5-1]
     rationale: A scaled sensor voltage or current can represent any measured quantity.
   - id: XDR-MeasuredTemperature
+    distinct_from:
+      XDR-OutdoorTemperature: >-
+        A configured sensor can report process or medium temperature. The outdoor role describes ambient air.
     name: Measured sensor temperature
     description: Reports the temperature measured by a configured sensor.
     dpt: [DPST-9-1]
@@ -519,6 +561,9 @@ roles:
           DPST-9-26]
     rationale: Standard dimming and valve commands have single-purpose scales.
   - id: XDR-OperationState
+    distinct_from:
+      XDR-SupervisionStatus: >-
+        Operation describes the monitored endpoint. Supervision status describes the monitoring function.
     name: Device operation state
     description: Reports whether the supervised device or function is in operation.
     dpt: [DPST-1-11]
@@ -735,6 +780,11 @@ roles:
     rationale: The standard alarm roles carry binary states for specific functions.
     standard_candidate: DR-7
   - id: XDR-ThresholdState
+    distinct_from:
+      XDR-ThresholdExceeded: >-
+        A threshold state reports either side of one limit. An upper crossing reports exceeding its limit.
+      XDR-ThresholdUnderrun: >-
+        A threshold state reports either side of one limit. A lower crossing reports falling below its limit.
     name: Measurement threshold state
     description: Reports the binary state of a configured measurement threshold.
     dpt: [DPST-1-1]
@@ -779,6 +829,9 @@ roles:
     rationale: The warning concerns the sending device's battery rather than a supervised group.
     standard_candidate: DR-2
   - id: XDR-SlatPositionCommand
+    distinct_from:
+      XDR-BlindPositionCommand: >-
+        Slat tilt and blind travel are independently controlled axes.
     name: Slat position target
     description: Requests an absolute slat position as a percentage.
     dpt: [DPST-5-1]
@@ -1183,6 +1236,9 @@ blocks:
     rationale: The state is shared by functions beyond display and lighting.
     standard_candidate: FB-Light.20Switching.20Sensor.20Basic
   - id: XFB-ForcedSwitchControl
+    distinct_from:
+      XFB-ForcedSwitchSender: >-
+        The receiver applies the override to a load. The sender requests or releases it.
     name: Forced switching control
     description: Receives a priority override and returns control to automation on release.
     roles: [XDR-ForcedSwitch]
