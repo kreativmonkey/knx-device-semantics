@@ -14,9 +14,11 @@ from kds.fingerprint import (
 )
 from kds.model import (
   ApplicationFile,
+  DomainsFile,
   DptEquivalencesFile,
   ExtensionsFile,
   FamiliesFile,
+  FunctionsFile,
   LibraryProfilesFile,
   ModuleFile,
   ProfilesFile,
@@ -285,10 +287,18 @@ def load_repo(root: Path, *, full: bool = False) -> Repo:
     diagnostics,
     default=DptEquivalencesFile(),
   )
+  functions = _read_model(
+    root / "vocab/functions.yaml", FunctionsFile, diagnostics, default=FunctionsFile([])
+  )
+  domains = _read_model(
+    root / "vocab/domains.yaml", DomainsFile, diagnostics, default=DomainsFile([])
+  )
   vocab = Vocab(
     standard.model_dump(exclude_unset=True) if standard else {},
     extensions.model_dump(exclude_unset=True) if extensions else {},
     equivalences.equivalences if equivalences else [],
+    functions.root if functions else [],
+    domains.root if domains else [],
   )
   empty_library = LibraryProfilesFile(profile_types=[])
   library = _read_model(

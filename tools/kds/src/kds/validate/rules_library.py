@@ -4,9 +4,10 @@ from difflib import SequenceMatcher
 from itertools import combinations
 from pathlib import Path
 
+from kds.model import Function, Point
 from kds.repo import Finding, Repo
 from kds.validate.rules_refs import dpt_numbers, duplicate_ids
-from kds.vocab import VocabEntry
+from kds.vocab import Vocab, VocabEntry
 
 _KEBAB = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 _EXTENSION_IDS = {
@@ -132,6 +133,7 @@ def library_findings(repo: Repo, root: Path) -> Iterator[Finding]:
     for brand in brands
     if (first := brand.partition(" ")[0]).isupper() and len(first) >= 3
   }
+  yield from _function_findings(repo.vocab, root / "vocab/functions.yaml", names, acronyms)
   for section, entries in repo.vocab.extensions.items():
     yield from duplicate_ids([entry["id"] for entry in entries], extensions_file, section)
     for i, entry in enumerate(entries):
@@ -162,3 +164,91 @@ def library_findings(repo: Repo, root: Path) -> Iterator[Finding]:
         if repo.vocab.role(role) is None:
           yield Finding("R04", "error", library_file, f"{where}.roles[{k}]", f"Unknown role {role}")
   yield from _duplicates(repo, extensions_file)
+
+
+def _inheritance(vocab: Vocab, fn: Function, file: Path, key: str) -> Iterator[Finding]:
+  chain = vocab.function_chain(fn.id)
+  if chain and vocab.function(chain[-1]) is None:
+    if fn.extends and fn.extends not in chain:
+      yield Finding("R04", "error", file, key + ".extends", f"Unknown function {fn.extends}")
+    elif fn.extends and fn.id in vocab.function_chain(fn.extends):
+      yield Finding("R27", "error", file, key + ".extends", "Function inheritance cycle")
+    return
+  parent = vocab.function(fn.extends) if fn.extends else None
+  seen: set[str] = set()
+  for i, point in enumerate(fn.points):
+    inherited = parent.points.get(point.id) if parent else None
+    path = f"{key}.points[{i}]"
+    if point.id in seen:
+      yield Finding("R27", "error", file, path, f"Duplicate point {point.id}")
+    seen.add(point.id)
+    if isinstance(point, Point):
+      if inherited:
+        yield Finding("R27", "error", file, path, f"Redefines inherited point {point.id}")
+    elif not inherited or not (point.dpt or point.senders):
+      yield Finding("R27", "error", file, path, f"Invalid restriction on {point.id}")
+    elif (point.dpt and not set(point.dpt) <= set(inherited.dpt)) or (
+      point.senders == "many" and inherited.senders == "one"
+    ):
+      yield Finding("R27", "error", file, path, f"Restriction widens {point.id}")
+
+
+def _function_findings(
+  vocab: Vocab, file: Path, names: set[str], acronyms: set[str]
+) -> Iterator[Finding]:
+  yield from duplicate_ids([fn.id for fn in vocab.functions], file, "$")
+  blocks: dict[tuple[str, str], str] = {}
+  dpts: dict[str, set[str]] = {}
+  for i, fn in enumerate(vocab.functions):
+    key = f"[{i}]"
+    if (
+      not re.fullmatch(rf"{_KEBAB}\.{_KEBAB}", fn.id)
+      or fn.id.partition(".")[0] not in vocab.domains
+      or _branded(fn.id, names, acronyms)
+      or _branded(fn.name, names, acronyms)
+    ):
+      yield Finding("R11", "error", file, key, f"Invalid generic function {fn.id} or name")
+    yield from _inheritance(vocab, fn, file, key)
+    ft = fn.standard.function_type
+    if ft is not None and vocab.function_type(ft) is None:
+      yield Finding(
+        "R04", "error", file, key + ".standard.function_type", f"Unknown function type {ft}"
+      )
+    for side, fb in (("actuator", fn.standard.actuator), ("control", fn.standard.control)):
+      if fb is None:
+        continue
+      path = f"{key}.standard.{side}"
+      if not fb.startswith("FB-") or vocab.block(fb) is None:
+        yield Finding("R04", "error", file, path, f"Unknown standard block {fb}")
+      if (side, fb) in blocks:
+        yield Finding("R12", "error", file, path, f"{fb} already mapped by {blocks[side, fb]}")
+      blocks[side, fb] = fn.id
+    resolved = vocab.function(fn.id)
+    if not resolved:
+      continue
+    roles: set[str] = set()
+    dpts[fn.id] = {d for p in resolved.points.values() for d in p.dpt}
+    for point in resolved.points.values():
+      role = point.standard
+      if role is None:
+        continue
+      path = key + ".points"
+      if not role.startswith("DR-") or vocab.role(role) is None:
+        yield Finding("R04", "error", file, path, f"Unknown standard role {role}")
+      if role in roles:
+        yield Finding("R12", "error", file, path, f"Duplicate standard role {role}")
+      roles.add(role)
+      required = vocab.dpts_for_role(role, [ft] if ft else None)
+      if not required.issubset(point.dpt):
+        yield Finding("R04", "error", file, path, f"{point.id} omits standard DPT for {role}")
+    for other in vocab.functions[:i]:
+      a, b = _normalized(fn.name), _normalized(other.name)
+      if a == b:
+        yield Finding("R12", "error", file, key + ".name", f"Duplicate name of {other.id}")
+      elif (
+        fn.id not in other.distinct_from
+        and other.id not in fn.distinct_from
+        and dpts[fn.id].intersection(dpts.get(other.id, ()))
+        and SequenceMatcher(None, a, b).ratio() >= 0.8
+      ):
+        yield Finding("R12", "warning", file, key + ".name", f"{fn.id} resembles {other.id}")

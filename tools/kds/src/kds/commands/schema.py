@@ -11,9 +11,11 @@ from pydantic import BaseModel
 from kds.bundle import CompactBundle
 from kds.model import (
   ApplicationFile,
+  DomainsFile,
   DptEquivalencesFile,
   ExtensionsFile,
   FamiliesFile,
+  FunctionsFile,
   LibraryProfilesFile,
   ModuleFile,
   ProfilesFile,
@@ -28,6 +30,8 @@ _MODELS: dict[str, type[BaseModel]] = {
   "bundle": CompactBundle,
   "dpt-equivalences": DptEquivalencesFile,
   "extensions": ExtensionsFile,
+  "domains": DomainsFile,
+  "functions": FunctionsFile,
   "library-profiles": LibraryProfilesFile,
   "library-families": FamiliesFile,
   "module": ModuleFile,

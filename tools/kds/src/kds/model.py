@@ -8,6 +8,7 @@ from pydantic import (
   ConfigDict,
   Field,
   HttpUrl,
+  RootModel,
   StringConstraints,
   field_validator,
   model_validator,
@@ -581,3 +582,53 @@ class ModuleFile(_SourceModel):
   id: _ModuleId
   name: _Name
   ko_template_vars: list[str] = Field(default_factory=lambda: ["n"])
+
+
+type _Segment = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
+type _Dpts = Annotated[
+  list[Annotated[str, StringConstraints(pattern=r"^(DPT-[0-9]+|DPST-[0-9]+-[0-9]+)$")]],
+  Field(min_length=1),
+]
+type _Senders = Literal["many", "one"]
+
+
+class Point(_SourceModel):
+  id: _Segment
+  name: _Name
+  description: _Text | None = None
+  translations: dict[LanguageCode, Translation] = Field(default_factory=dict)
+  dpt: _Dpts
+  flow: Literal["control-to-actuator", "actuator-to-control", "both"]
+  senders: _Senders = "many"
+  standard: str | None = None
+
+
+class PointRestriction(_SourceModel):
+  id: _Segment
+  dpt: _Dpts | None = None
+  senders: _Senders | None = None
+
+
+class FunctionStandard(_SourceModel):
+  function_type: str | None = None
+  actuator: str | None = None
+  control: str | None = None
+
+
+class Function(_SourceModel):
+  id: str
+  name: _Name
+  description: _Text
+  translations: dict[LanguageCode, Translation] = Field(default_factory=dict)
+  standard: FunctionStandard = Field(default_factory=FunctionStandard)
+  extends: str | None = None
+  distinct_from: dict[str, _Text] = Field(default_factory=dict)
+  points: list[Point | PointRestriction]
+
+
+class FunctionsFile(RootModel[list[Function]]):
+  pass
+
+
+class DomainsFile(RootModel[list[_Segment]]):
+  pass

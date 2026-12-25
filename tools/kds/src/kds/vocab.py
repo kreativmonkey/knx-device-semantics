@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
-from kds.model import DptEquivalence, ExtensionsFile
+from kds.model import DomainsFile, DptEquivalence, ExtensionsFile, Function, FunctionsFile, Point
 from kds.source import Element
 
 type VocabEntry = dict[str, Any]
@@ -167,10 +167,47 @@ def _index(entries: list[VocabEntry]) -> dict[str, VocabEntry]:
 
 
 @dataclass
+class ResolvedFunction:
+  definition: Function
+  points: dict[str, Point]
+
+
+@dataclass
 class Vocab:
   standard: VocabData
   extensions: VocabData
   equivalences: list[DptEquivalence] = field(default_factory=list[DptEquivalence])
+  functions: list[Function] = field(default_factory=list[Function])
+  domains: list[str] = field(default_factory=list[str])
+
+  @cached_property
+  def _definitions(self) -> dict[str, Function]:
+    return {fn.id: fn for fn in self.functions}
+
+  def function_chain(self, id: str) -> list[str]:
+    chain: list[str] = []
+    current: str | None = id
+    while current is not None and current in self._definitions and current not in chain:
+      chain.append(current)
+      current = self._definitions[current].extends
+    return chain
+
+  def function(self, id: str) -> ResolvedFunction | None:
+    chain = self.function_chain(id)
+    if not chain or self._definitions[chain[-1]].extends is not None:
+      return None
+    points: dict[str, Point] = {}
+    for key in reversed(chain):
+      for point in self._definitions[key].points:
+        if isinstance(point, Point):
+          points[point.id] = point
+        elif point.id in points:
+          points[point.id] = points[point.id].model_copy(update=point.model_dump(exclude_none=True))
+    return ResolvedFunction(self._definitions[id], points)
+
+  def pairs(self, fn_a: str, fn_b: str, point: str) -> bool:
+    common = set(self.function_chain(fn_a)).intersection(self.function_chain(fn_b))
+    return any((fn := self.function(key)) is not None and point in fn.points for key in common)
 
   @cached_property
   def _equivalence_contexts(
@@ -259,21 +296,32 @@ class VocabularyFileError(ValueError):
     self.path = path
 
 
-def load_vocabulary_file(path: Path) -> VocabData:
-  if not path.exists():
-    return {}
+def _read_yaml(path: Path) -> object:
   yaml = YAML(typ="safe")
   try:
     data: object = yaml.load(path)  # pyright: ignore[reportUnknownMemberType]
   except (OSError, YAMLError) as error:
     raise VocabularyFileError(path, str(error)) from error
+  return data
+
+
+def load_vocabulary_file(path: Path) -> VocabData:
+  if not path.exists():
+    return {}
+  data = _read_yaml(path)
   model = ExtensionsFile if path.name == "extensions.yaml" else StandardVocabulary
   return cast(VocabData, model.model_validate(data).model_dump(exclude_unset=True))
 
 
 def load_vocab(root: Path) -> Vocab:
   directory = root / "vocab"
+  functions = directory / "functions.yaml"
+  domains = directory / "domains.yaml"
   return Vocab(
     load_vocabulary_file(directory / "standard.yaml"),
     load_vocabulary_file(directory / "extensions.yaml"),
+    functions=FunctionsFile.model_validate(_read_yaml(functions)).root
+    if functions.exists()
+    else [],
+    domains=DomainsFile.model_validate(_read_yaml(domains)).root if domains.exists() else [],
   )
