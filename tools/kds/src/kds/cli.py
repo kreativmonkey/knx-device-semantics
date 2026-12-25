@@ -3,7 +3,7 @@ from collections.abc import Callable
 from typing import cast
 
 from kds import __version__
-from kds.commands import build, diff, fingerprint, scaffold, schema, validate, vocab
+from kds.commands import build, diff, fingerprint, release, scaffold, schema, validate, vocab
 
 # argparse exposes this type through ArgumentParser.add_subparsers().
 type Subparsers = argparse._SubParsersAction[argparse.ArgumentParser]  # pyright: ignore[reportPrivateUsage]
@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
   scaffold.register(subparsers)
   diff.register(subparsers)
   build.register(subparsers)
+  release.register(subparsers)
   args = parser.parse_args(argv)
   if args.version:
     print(f"kds {__version__}")
