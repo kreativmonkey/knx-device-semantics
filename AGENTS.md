@@ -274,6 +274,13 @@ shared by multiple module instances on the same line. Use `instance_bindings` to
 shared selector or a list of concrete selectors ordered by the inclusive instance range.
 Bindings for parameters use application-relative refs.
 
+Set a datapoint's `side` in the module's `semantics.yaml` when it differs from the
+block default in every include. If the same valve demand point receives commands in
+one include and sends them in another, keep the receiving block's `side: actuator`
+and add `datapoint_sides: {demand: control}` to the sending include. For a datapoint
+with `com_object: $demand`, use the `instance_bindings` key `demand` without the
+`$` prefix. This override takes precedence over the datapoint and block sides.
+
 Use an ETS ModuleDef with local KO and parameter selectors when the layout repeats.
 `local_parameter_bindings` maps a module's named parameter selector to a native ref in
 the selected slot. Use `instance_bindings` with a series for regular flat IDs and slot

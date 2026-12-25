@@ -199,12 +199,18 @@ blocks:
 - `block`/`role`/`function_types` are replaced by `function`/`point`/`side`.
 - Each block requires `side`. A datapoint can override it with its own `side` for pairing, R09 and R26.
   A thermostat can own its setpoint while consuming temperature as `control`.
+- Use a module datapoint's `side` for a fixed override. When the side depends on the bound
+  communication object, an include may set `datapoint_sides`. This maps keys from
+  `instance_bindings` to `control` or `actuator`. For example, `datapoint_sides: {demand: control}`
+  sets the side for `com_object: $demand` in that include. Expansion looks up the binding name
+  after instance substitution. The include override takes precedence over the datapoint's
+  `side`, which takes precedence over the block's `side`.
 - New: an optional `when` on a datapoint, combined with the block's `when` by AND. A function
   instance on a channel thus stays one block, even when individual objects depend on extra
   parameters. Today such cases are split into several blocks with the same standard block
   (e.g. Gira DALI `group-dimming`, `group-switch-status`).
 - A block need not provide every point of its function.
-- Block `parameters` maps are removed (see §2). Everything else (`channel`, module includes and addressing, `verification`,
+- Block `parameters` maps are removed (see §2). Everything else (`channel`, module addressing, `verification`,
   `source`, YAML comments for ref choice and accepted DPT subtype deviations) is unchanged.
 
 ## 6. Profiles
