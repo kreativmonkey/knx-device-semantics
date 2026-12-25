@@ -170,6 +170,7 @@ def _index(entries: list[VocabEntry]) -> dict[str, VocabEntry]:
 class ResolvedFunction:
   definition: Function
   points: dict[str, Point]
+  origins: dict[str, str]
 
 
 @dataclass
@@ -186,28 +187,89 @@ class Vocab:
 
   def function_chain(self, id: str) -> list[str]:
     chain: list[str] = []
-    current: str | None = id
-    while current is not None and current in self._definitions and current not in chain:
-      chain.append(current)
-      current = self._definitions[current].extends
+    pending = [id]
+    while pending:
+      current = pending.pop()
+      if current in self._definitions and current not in chain:
+        chain.append(current)
+        pending.extend(reversed(self._definitions[current].extends))
     return chain
 
+  @cached_property
+  def _resolved(self) -> dict[str, ResolvedFunction | str]:
+    results: dict[str, ResolvedFunction | str] = {}
+
+    def visit(key: str) -> ResolvedFunction | str:
+      if key not in results:
+        results[key] = resolve(key)
+      return results[key]
+
+    def resolve(key: str) -> ResolvedFunction | str:
+      if key in results:
+        return results[key]
+      if key not in self._definitions:
+        return f"Unknown function {key}"
+      results[key] = "Function inheritance cycle"
+      fn = self._definitions[key]
+      points: dict[str, Point] = {}
+      origins: dict[str, str] = {}
+      for ancestor in fn.extends:
+        parent = visit(ancestor)
+        if isinstance(parent, str):
+          return parent
+        for pid, point in parent.points.items():
+          if pid in points:
+            if origins[pid] != parent.origins[pid]:
+              return f"Conflicting origins for {pid}"
+            prev = points[pid]
+            common = [d for d in prev.dpt if d in point.dpt]
+            if not common:
+              return f"Incompatible restrictions on {pid}"
+            point = point.model_copy(
+              update={
+                "dpt": common,
+                "senders": "one" if "one" in (prev.senders, point.senders) else "many",
+              }
+            )
+          points[pid] = point
+          origins[pid] = parent.origins[pid]
+      seen: set[str] = set()
+      for item in fn.points:
+        pid = item.id
+        if pid in seen:
+          return f"Duplicate point {pid}"
+        seen.add(pid)
+        if isinstance(item, Point):
+          if pid in points:
+            return f"Redefines inherited point {pid}"
+          points[pid] = item
+          origins[pid] = key
+        else:
+          inherited = points.get(pid)
+          if not inherited or not (item.dpt or item.senders):
+            return f"Invalid restriction on {pid}"
+          if (item.dpt and not set(item.dpt) <= set(inherited.dpt)) or (
+            item.senders == "many" and inherited.senders == "one"
+          ):
+            return f"Restriction widens {pid}"
+          points[pid] = inherited.model_copy(update=item.model_dump(exclude_none=True))
+      return ResolvedFunction(fn, points, origins)
+
+    for name in self._definitions:
+      results[name] = visit(name)
+    return results
+
+  def resolution_error(self, id: str) -> str | None:
+    result = self._resolved.get(id)
+    return result if isinstance(result, str) else None
+
   def function(self, id: str) -> ResolvedFunction | None:
-    chain = self.function_chain(id)
-    if not chain or self._definitions[chain[-1]].extends is not None:
-      return None
-    points: dict[str, Point] = {}
-    for key in reversed(chain):
-      for point in self._definitions[key].points:
-        if isinstance(point, Point):
-          points[point.id] = point
-        elif point.id in points:
-          points[point.id] = points[point.id].model_copy(update=point.model_dump(exclude_none=True))
-    return ResolvedFunction(self._definitions[id], points)
+    result = self._resolved.get(id)
+    return result if isinstance(result, ResolvedFunction) else None
 
   def pairs(self, fn_a: str, fn_b: str, point: str) -> bool:
-    common = set(self.function_chain(fn_a)).intersection(self.function_chain(fn_b))
-    return any((fn := self.function(key)) is not None and point in fn.points for key in common)
+    a, b = self.function(fn_a), self.function(fn_b)
+    return bool(a and b and point in a.origins and a.origins[point] == b.origins.get(point))
 
   @cached_property
   def _equivalence_contexts(

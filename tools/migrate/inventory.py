@@ -67,7 +67,7 @@ def check(repo: Repo, pairs: set[Pair]) -> None:
   for entry in [*repo.applications.values(), *repo.modules.values()]:
     file = str(entry.dir / "semantics.yaml")
     for block in entry.semantics.blocks:
-      targets: set[Pair] = set()
+      targets: set[str] = set()
       for point in block.datapoints:
         pair = block.block, point.role
         row = table[pair]
@@ -82,7 +82,7 @@ def check(repo: Repo, pairs: set[Pair]) -> None:
         assert set(fn.points[target["point"]].dpt) == repo.vocab.dpts_for_role(point.role), target
         assert target["side"] in {"actuator", "control"}
         used.add(target["function"])
-        targets.add((target["function"], target["side"]))
+        targets.add(target["function"])
       assert len(targets) == 1, (file, block.id, targets)
   assert len(matched) == sum(len(row.get("overrides", [])) for row in rows)
   definitions = {fn.id for fn in repo.vocab.functions}

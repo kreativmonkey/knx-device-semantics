@@ -106,7 +106,7 @@ vocab/
 
 - `id`: `<domain>.<name>` in lowercase kebab-case segments. `<domain>` must be listed in
   `vocab/domains.yaml` (initial list: `light`, `shading`, `climate`, `ventilation`, `presence`,
-  `energy`, `input`, `system`). New domains are added by review.
+  `energy`, `input`, `system`, `time`, `weather`, `diagnostics`, `safety`). New domains are added by review.
 - Every function has exactly two sides. `actuator` is the side that **owns** the state or value:
   it executes a command, measures a quantity, or holds a setpoint. `control` is the side that
   **operates or uses** it: it sends commands, or consumes and displays the value. Examples: a
@@ -117,7 +117,10 @@ vocab/
   function.
 - `standard`: every key optional. `function_type` references an `FT-n`; `actuator` and `control`
   reference `FB-…` per side.
-- `extends` (optional): another function ID whose points this function includes, e.g.
+- `extends` (optional): a list of parent function IDs. A single string denotes a one-element list.
+  Composition preserves each point’s origin, e.g. `climate.indoor` extends
+  `[climate.room-temperature, climate.humidity]` and pairs with both parents.
+  For a single parent,
   `light.dim` extends `light.switch`. A point inherited this way pairs across both functions, so a
   control-side `light.switch/switch` pairs with an actuator-side `light.dim/switch`. An extending
   function may restate an inherited point to **narrow** it (a subset of `dpt`, `senders: one`),
@@ -195,7 +198,8 @@ blocks:
 ```
 
 - `block`/`role`/`function_types` are replaced by `function`/`point`/`side`.
-- `side` is always required.
+- Each block requires `side`. A datapoint can override it with its own `side` for pairing, R09 and R26.
+  A thermostat can own its setpoint while consuming temperature as `control`.
 - New: an optional `when` on a datapoint, combined with the block's `when` by AND. A function
   instance on a channel thus stays one block, even when individual objects depend on extra
   parameters. Today such cases are split into several blocks with the same standard block
@@ -305,7 +309,7 @@ Slave inputs and outputs of presence devices whose fingerprints contain them are
 | R12 | Error: two functions with the same standard FB + side, or same normalized name. Warning: similar names with overlapping point DPTs unless `distinct_from` explains the difference. |
 | R18 | Replaced: points belong to the function (incl. `extends`). |
 | R26 (new) | KO flags agree with the point's flow from the block's side (sender has transmit, receiver has write). Warning. |
-| R27 (new) | `extends` is acyclic, inherited point IDs do not collide, and a restated point only narrows `dpt` and `senders`. |
+| R27 (new) | `extends` is acyclic, shared point IDs must have the same origin across all parents, and a restated point only narrows `dpt` and `senders`. |
 
 R20–R25 keep their meaning and operate on blocks as before. Remaining rules are unchanged.
 

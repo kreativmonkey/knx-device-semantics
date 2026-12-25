@@ -2,24 +2,28 @@
 
 Run `uv run python tools/migrate/inventory.py --check` from the repository root.
 The 2,802 authored datapoints yield 218 distinct pairs across 57 blocks. The check
-requires exactly one target per occurrence, one function and side per source block,
+requires exactly one target per occurrence, one function per source block,
 unchanged allowed DPT sets, valid definitions and no unused overrides or functions.
 
 | Domain | Functions |
 | --- | ---: |
-| climate | 16 |
+| climate | 14 |
+| diagnostics | 8 |
 | energy | 4 |
 | input | 5 |
 | light | 5 |
 | presence | 2 |
-| shading | 3 |
-| system | 24 |
+| safety | 3 |
+| shading | 1 |
+| system | 11 |
+| time | 3 |
+| weather | 3 |
 | ventilation | 1 |
 | Total | 60 |
 
 ## Decisions to review
 
-- Keep the eight approved domains. Put cross-cutting features, diagnostics,
+- Separate time, weather, diagnostics and safety. Put cross-cutting features, diagnostics,
   leak detection and analog outputs in `system`. Use `energy.socket` for FT-10.
   It inherits switching along with dimming and presence lighting. Only the
   detector's switch command limits senders to one.
@@ -43,11 +47,9 @@ unchanged allowed DPT sets, valid definitions and no unused overrides or functio
   equipment mode, changeover, fan and protection functions. A thermostat owns
   its setpoint, consumes measured temperature and sends valve demand.
   HVAC power and setpoint share a function extending room setpoint.
-- Single inheritance limits cross-function pairing for three combined blocks.
-  Indoor measurements and thermostat panels inherit temperature, while the
-  weather display inherits alarms. Their additional humidity, setpoint and
-  illuminance points respectively are local to those combinations. This keeps
-  every existing block ID and scope intact.
+- Compose indoor temperature and humidity, thermostat measurement and setpoint,
+  and weather alarms and illuminance. Each point pairs through its original
+  function. Thermostats own setpoints and consume temperature.
 - Share electricity metering across pulse and direct meters. Extract current,
   voltage, thresholds, humidity, CO₂, illuminance and weather measurements
   from generic analog channels. Split diagnostics into fault, operation,
@@ -76,7 +78,7 @@ Ranges include both endpoints.
 | universal-room-actuator | switching-demand-1 through switching-demand-10, valve-command-4, valve-command-9 | climate.valve-switch, control |
 | display-visualization | day-night-output, day-night-output-alternate | Day/night producer |
 | weather-sensor | day-night-state, day-night-state-2 | Day/night producer |
-| display-visualization | thermostat-control-7 | climate.thermostat, control |
+| display-visualization | thermostat-control-7 | climate.thermostat, mixed sides |
 | display-visualization | weather-status-display | shading.weather-display, control |
 | panel-ventilation | ventilation | Fan stage consumer |
 | room-climate | setpoint-4 | Standalone room setpoint |

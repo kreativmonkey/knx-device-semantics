@@ -169,12 +169,12 @@
   side: control
 - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
   role: DR-7
-  function: shading.weather-alarm
+  function: weather.alarm
   point: wind
   side: control
 - block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
   role: DR-8
-  function: shading.weather-alarm
+  function: weather.alarm
   point: rain
   side: control
 - block: FB-Sunblind.20Actuator.20Basic
@@ -226,17 +226,17 @@
   side: actuator
 - block: FB-Sunblind.20Actuator.20Basic
   role: DR-7
-  function: shading.weather-alarm
+  function: weather.alarm
   point: wind
   side: control
 - block: FB-Sunblind.20Actuator.20Basic
   role: DR-8
-  function: shading.weather-alarm
+  function: weather.alarm
   point: rain
   side: control
 - block: XFB-ActuatorDiagnostics
   role: XDR-EquipmentFault
-  function: system.fault
+  function: diagnostics.fault
   point: fault
   side: actuator
 - block: XFB-ActuatorScene
@@ -306,7 +306,7 @@
   side: actuator
 - block: XFB-AnalogInput
   role: XDR-RainVolume
-  function: climate.weather
+  function: weather.measurement
   point: rainfall
   side: actuator
 - block: XFB-AnalogInput
@@ -326,7 +326,7 @@
   side: actuator
 - block: XFB-AnalogInput
   role: XDR-WindSpeed
-  function: climate.weather
+  function: weather.measurement
   point: wind-speed
   side: actuator
 - block: XFB-AnalogOutput
@@ -351,12 +351,12 @@
   side: actuator
 - block: XFB-BatteryStatus
   role: XDR-BatteryLevel
-  function: system.battery
+  function: diagnostics.battery
   point: level
   side: actuator
 - block: XFB-BatteryStatus
   role: XDR-LowBatteryWarning
-  function: system.battery
+  function: diagnostics.battery
   point: low
   side: actuator
 - block: XFB-BinaryContactInput
@@ -396,122 +396,122 @@
   side: actuator
 - block: XFB-BusClock
   role: XDR-DateInput
-  function: system.clock
+  function: time.clock
   point: set-date
   side: actuator
 - block: XFB-BusClock
   role: XDR-DateOutput
-  function: system.clock
+  function: time.clock
   point: date
   side: actuator
 - block: XFB-BusClock
   role: XDR-DateTimeInput
-  function: system.clock
+  function: time.clock
   point: set-date-time
   side: actuator
 - block: XFB-BusClock
   role: XDR-DateTimeOutput
-  function: system.clock
+  function: time.clock
   point: date-time
   side: actuator
 - block: XFB-BusClock
   role: XDR-DayNightState
-  function: system.day-night
+  function: time.day-night
   point: state
   side: actuator
 - block: XFB-BusClock
   role: XDR-DaylightSavingState
-  function: system.clock
+  function: time.clock
   point: summer-time
   side: actuator
 - block: XFB-BusClock
   role: XDR-SolarEventPulse
-  function: system.solar-event
+  function: time.solar-event
   point: pulse
   side: actuator
 - block: XFB-BusClock
   role: XDR-SolarEventTime
-  function: system.solar-event
+  function: time.solar-event
   point: time
   side: actuator
 - block: XFB-BusClock
   role: XDR-TimeInput
-  function: system.clock
+  function: time.clock
   point: set-time
   side: actuator
 - block: XFB-BusClock
   role: XDR-TimeOutput
-  function: system.clock
+  function: time.clock
   point: time
   side: actuator
 - block: XFB-BusDeviceMonitor
   role: XDR-OperationState
-  function: system.operation
+  function: diagnostics.operation
   point: state
   side: actuator
 - block: XFB-BusDeviceMonitor
   role: XDR-SupervisionFault
-  function: system.supervision
+  function: diagnostics.supervision
   point: fault
   side: actuator
 - block: XFB-BusDeviceMonitor
   role: XDR-SupervisionIncomingValue
-  function: system.supervision
+  function: diagnostics.supervision
   point: incoming
   side: actuator
 - block: XFB-BusDeviceMonitor
   role: XDR-SupervisionLock
-  function: system.supervision
+  function: diagnostics.supervision
   point: lock
   side: actuator
 - block: XFB-BusDeviceMonitor
   role: XDR-SupervisionPolledValue
-  function: system.supervision
+  function: diagnostics.supervision
   point: polled
   side: actuator
 - block: XFB-BusDeviceMonitor
   role: XDR-SupervisionStatus
-  function: system.supervision
+  function: diagnostics.supervision
   point: status
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-BusLoad
-  function: system.bus
+  function: diagnostics.bus
   point: load
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-BusReset
-  function: system.bus
+  function: diagnostics.bus
   point: reset
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-MaximumBusLoad
-  function: system.bus
+  function: diagnostics.bus
   point: maximum-load
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-MeasurementExtremaReset
-  function: system.bus
+  function: diagnostics.bus
   point: reset-extrema
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-MeasurementRequest
-  function: system.bus
+  function: diagnostics.bus
   point: request
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-MinimumBusLoad
-  function: system.bus
+  function: diagnostics.bus
   point: minimum-load
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-PowerSupplyStatus
-  function: system.bus
+  function: diagnostics.bus
   point: supply-status
   side: actuator
 - block: XFB-BusDiagnostics
   role: XDR-SupplyVoltageFault
-  function: system.bus
+  function: diagnostics.bus
   point: voltage-fault
   side: actuator
 - block: XFB-BusDiagnostics
@@ -526,7 +526,7 @@
   side: actuator
 - block: XFB-ClimateProtection
   role: XDR-CondensationAlarm
-  function: climate.condensation
+  function: safety.condensation
   point: alarm
   side: control
 - block: XFB-ClimateProtection
@@ -541,17 +541,17 @@
   side: actuator
 - block: XFB-ClockInput
   role: XDR-DateInput
-  function: system.clock
+  function: time.clock
   point: date
   side: control
 - block: XFB-ClockInput
   role: XDR-DateTimeInput
-  function: system.clock
+  function: time.clock
   point: date-time
   side: control
 - block: XFB-ClockInput
   role: XDR-TimeInput
-  function: system.clock
+  function: time.clock
   point: time
   side: control
 - block: XFB-ColourActuator
@@ -586,103 +586,103 @@
   side: control
 - block: XFB-DayNightSignal
   role: XDR-DayNightState
-  function: system.day-night
+  function: time.day-night
   point: state
   side: control
   overrides:
     - file: modules/mdt/display-visualization/semantics.yaml
       block_id: day-night-output
-      function: system.day-night
+      function: time.day-night
       point: state
       side: actuator
     - file: modules/mdt/display-visualization/semantics.yaml
       block_id: day-night-output-alternate
-      function: system.day-night
+      function: time.day-night
       point: state
       side: actuator
     - file: modules/mdt/weather-sensor/semantics.yaml
       block_id: day-night-state
-      function: system.day-night
+      function: time.day-night
       point: state
       side: actuator
     - file: modules/mdt/weather-sensor/semantics.yaml
       block_id: day-night-state-2
-      function: system.day-night
+      function: time.day-night
       point: state
       side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-CommunicationError
-  function: system.fault
+  function: diagnostics.fault
   point: communication
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-DeviceHeartbeat
-  function: system.operation
+  function: diagnostics.operation
   point: heartbeat
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-DiagnosticLogEntry
-  function: system.diagnostic-log
+  function: diagnostics.log
   point: entry
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-DiagnosticLogReset
-  function: system.diagnostic-log
+  function: diagnostics.log
   point: reset
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-DiagnosticLogScroll
-  function: system.diagnostic-log
+  function: diagnostics.log
   point: scroll
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-DiagnosticLogSelect
-  function: system.diagnostic-log
+  function: diagnostics.log
   point: select
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-DiagnosticText
-  function: system.diagnostic-log
+  function: diagnostics.log
   point: message
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-EquipmentFault
-  function: system.fault
+  function: diagnostics.fault
   point: fault
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-OperatingDuration
-  function: system.runtime
+  function: diagnostics.runtime
   point: total
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-OperatingDurationReset
-  function: system.runtime
+  function: diagnostics.runtime
   point: reset
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-OperatingDurationSinceRestart
-  function: system.runtime
+  function: diagnostics.runtime
   point: since-restart
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-SupervisedBatteryLow
-  function: system.supervision
+  function: diagnostics.supervision
   point: battery-low
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-WebAccessLock
-  function: system.web-access
+  function: diagnostics.web-access
   point: lock
   side: actuator
 - block: XFB-DeviceDiagnostics
   role: XDR-WebAccessLockStatus
-  function: system.web-access
+  function: diagnostics.web-access
   point: status
   side: actuator
 - block: XFB-DisplayPanel
   role: XDR-DayNightState
-  function: system.day-night
+  function: time.day-night
   point: state
   side: control
 - block: XFB-DisplayPanel
@@ -964,12 +964,12 @@
   side: control
 - block: XFB-HvacUnit
   role: DR-1
-  function: climate.hvac
+  function: climate.hvac-unit
   point: power
   side: actuator
 - block: XFB-HvacUnit
   role: DR-10
-  function: climate.hvac
+  function: climate.hvac-unit
   point: setpoint
   side: actuator
   overrides:
@@ -985,7 +985,7 @@
       side: actuator
 - block: XFB-HvacUnit
   role: DR-2
-  function: climate.hvac
+  function: climate.hvac-unit
   point: power-status
   side: actuator
 - block: XFB-HvacUnit
@@ -1088,22 +1088,22 @@
   side: actuator
 - block: XFB-NetworkClock
   role: XDR-ClockSyncFault
-  function: system.clock
+  function: time.clock
   point: fault
   side: actuator
 - block: XFB-NetworkClock
   role: XDR-DateOutput
-  function: system.clock
+  function: time.clock
   point: date
   side: actuator
 - block: XFB-NetworkClock
   role: XDR-DateTimeOutput
-  function: system.clock
+  function: time.clock
   point: date-time
   side: actuator
 - block: XFB-NetworkClock
   role: XDR-TimeOutput
-  function: system.clock
+  function: time.clock
   point: time
   side: actuator
 - block: XFB-PresenceSensor
@@ -1198,22 +1198,22 @@
   side: actuator
 - block: XFB-SystemProtection
   role: XDR-OperationState
-  function: system.operation
+  function: diagnostics.operation
   point: state
   side: actuator
 - block: XFB-SystemProtection
   role: XDR-ProgrammingAttemptAlarm
-  function: system.protection
+  function: safety.protection
   point: alarm
   side: actuator
 - block: XFB-SystemProtection
   role: XDR-ProtectionAcknowledge
-  function: system.protection
+  function: safety.protection
   point: acknowledge
   side: actuator
 - block: XFB-SystemProtection
   role: XDR-ProtectionCommand
-  function: system.protection
+  function: safety.protection
   point: enable
   side: actuator
 - block: XFB-ThermalDemand
@@ -1241,7 +1241,7 @@
       block_id: thermostat-control-7
       function: climate.thermostat
       point: setpoint
-      side: control
+      side: actuator
 - block: XFB-ThermostatControl
   role: DR-11
   function: climate.valve
@@ -1285,22 +1285,22 @@
   side: actuator
 - block: XFB-WaterLeakSensor
   role: XDR-WaterLeak
-  function: system.water-leak
+  function: safety.water-leak
   point: alarm
   side: actuator
 - block: XFB-WaterLeakSensor
   role: XDR-WaterLeakReset
-  function: system.water-leak
+  function: safety.water-leak
   point: reset
   side: actuator
 - block: XFB-WeatherSensor
   role: DR-7
-  function: shading.weather-alarm
+  function: weather.alarm
   point: wind
   side: actuator
 - block: XFB-WeatherSensor
   role: DR-8
-  function: shading.weather-alarm
+  function: weather.alarm
   point: rain
   side: actuator
 - block: XFB-WeatherSensor
@@ -1310,34 +1310,34 @@
   side: actuator
 - block: XFB-WeatherSensor
   role: XDR-OutdoorTemperature
-  function: climate.weather
+  function: weather.measurement
   point: temperature
   side: actuator
 - block: XFB-WeatherSensor
   role: XDR-WindSpeed
-  function: climate.weather
+  function: weather.measurement
   point: wind-speed
   side: actuator
 - block: XFB-WeatherStatusDisplay
   role: DR-7
-  function: shading.weather-alarm
+  function: weather.alarm
   point: wind
   side: control
   overrides:
     - file: modules/mdt/display-visualization/semantics.yaml
       block_id: weather-status-display
-      function: shading.weather-display
+      function: weather.display
       point: wind
       side: control
 - block: XFB-WeatherStatusDisplay
   role: DR-8
-  function: shading.weather-alarm
+  function: weather.alarm
   point: rain
   side: control
   overrides:
     - file: modules/mdt/display-visualization/semantics.yaml
       block_id: weather-status-display
-      function: shading.weather-display
+      function: weather.display
       point: rain
       side: control
 - block: XFB-WeatherStatusDisplay
@@ -1348,7 +1348,7 @@
   overrides:
     - file: modules/mdt/display-visualization/semantics.yaml
       block_id: weather-status-display
-      function: shading.weather-display
+      function: weather.display
       point: illuminance
       side: control
 - block: XFB-WindowContactSensor

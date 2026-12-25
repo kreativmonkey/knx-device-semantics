@@ -4,7 +4,6 @@ from difflib import SequenceMatcher
 from itertools import combinations
 from pathlib import Path
 
-from kds.model import Function, Point
 from kds.repo import Finding, Repo
 from kds.validate.rules_refs import dpt_numbers, duplicate_ids
 from kds.vocab import Vocab, VocabEntry
@@ -166,33 +165,6 @@ def library_findings(repo: Repo, root: Path) -> Iterator[Finding]:
   yield from _duplicates(repo, extensions_file)
 
 
-def _inheritance(vocab: Vocab, fn: Function, file: Path, key: str) -> Iterator[Finding]:
-  chain = vocab.function_chain(fn.id)
-  if chain and vocab.function(chain[-1]) is None:
-    if fn.extends and fn.extends not in chain:
-      yield Finding("R04", "error", file, key + ".extends", f"Unknown function {fn.extends}")
-    elif fn.extends and fn.id in vocab.function_chain(fn.extends):
-      yield Finding("R27", "error", file, key + ".extends", "Function inheritance cycle")
-    return
-  parent = vocab.function(fn.extends) if fn.extends else None
-  seen: set[str] = set()
-  for i, point in enumerate(fn.points):
-    inherited = parent.points.get(point.id) if parent else None
-    path = f"{key}.points[{i}]"
-    if point.id in seen:
-      yield Finding("R27", "error", file, path, f"Duplicate point {point.id}")
-    seen.add(point.id)
-    if isinstance(point, Point):
-      if inherited:
-        yield Finding("R27", "error", file, path, f"Redefines inherited point {point.id}")
-    elif not inherited or not (point.dpt or point.senders):
-      yield Finding("R27", "error", file, path, f"Invalid restriction on {point.id}")
-    elif (point.dpt and not set(point.dpt) <= set(inherited.dpt)) or (
-      point.senders == "many" and inherited.senders == "one"
-    ):
-      yield Finding("R27", "error", file, path, f"Restriction widens {point.id}")
-
-
 def _function_findings(
   vocab: Vocab, file: Path, names: set[str], acronyms: set[str]
 ) -> Iterator[Finding]:
@@ -208,7 +180,8 @@ def _function_findings(
       or _branded(fn.name, names, acronyms)
     ):
       yield Finding("R11", "error", file, key, f"Invalid generic function {fn.id} or name")
-    yield from _inheritance(vocab, fn, file, key)
+    if error := vocab.resolution_error(fn.id):
+      yield Finding("R04" if error.startswith("Unknown") else "R27", "error", file, key, error)
     ft = fn.standard.function_type
     if ft is not None and vocab.function_type(ft) is None:
       yield Finding(

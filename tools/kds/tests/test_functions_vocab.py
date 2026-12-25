@@ -85,3 +85,24 @@ def test_r12_distinct_from_suppresses_warning(tmp_path: Path) -> None:
 def test_r04_unknown_standard_ref(tmp_path: Path) -> None:
   assert "R04" in rules(tmp_path, ("DR-1", "DR-99"))
   assert "R04" in rules(tmp_path / "bad", ("[DPST-1-1]", "[DPST-1-11]"))
+
+
+def test_composition_and_diamond(tmp_path: Path) -> None:
+  assert not rules(
+    tmp_path, ("extends: light.switch", "extends: [light.switch, presence.light-control]")
+  )
+  vocab = load_vocab(tmp_path)
+  dim = vocab.function("light.dim")
+  assert dim and dim.points["switch"].senders == "one"
+  assert vocab.pairs("presence.light-control", "light.dim", "switch")
+
+
+def test_colliding_parents(tmp_path: Path) -> None:
+  assert "R27" in rules(
+    tmp_path,
+    ("extends: light.switch", "extends: [light.switch, presence.light-control]"),
+    (
+      "extends: light.switch\n  points:\n    - {id: switch, senders: one",
+      "points:\n    - {id: switch, name: Independent, flow: both",
+    ),
+  )

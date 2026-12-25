@@ -146,6 +146,17 @@
     "BundleDatapoint": {
       "additionalProperties": false,
       "properties": {
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "com_object": {
           "title": "Com Object",
           "type": "string"
@@ -1116,6 +1127,13 @@
       },
       "title": "Scope",
       "type": "object"
+    },
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
+      ],
+      "type": "string"
     },
     "StandardDatapointType": {
       "additionalProperties": false,

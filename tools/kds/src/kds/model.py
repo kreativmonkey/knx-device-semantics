@@ -314,7 +314,11 @@ class When(_SourceModel):
     return self
 
 
+type Side = Literal["actuator", "control"]
+
+
 class Datapoint(_SourceModel):
+  side: Side | None = None
   com_object: str
   role: str
   name: _Name | None = None
@@ -621,7 +625,13 @@ class Function(_SourceModel):
   description: _Text
   translations: dict[LanguageCode, Translation] = Field(default_factory=dict)
   standard: FunctionStandard = Field(default_factory=FunctionStandard)
-  extends: str | None = None
+  extends: list[str] = Field(default_factory=list[str])
+
+  @field_validator("extends", mode="before", json_schema_input_type=str | list[str])
+  @classmethod
+  def parents(cls, value: object) -> object:
+    return [value] if isinstance(value, str) else value
+
   distinct_from: dict[str, _Text] = Field(default_factory=dict)
   points: list[Point | PointRestriction]
 
