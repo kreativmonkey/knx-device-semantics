@@ -38,7 +38,7 @@ class CompactApplication(BundleIdentity):
 
 
 class CompactBundle(BundleMetadata):
-  bundle_version: Literal["2.0.0"]
+  bundle_version: Literal["3.0.0"]
   block_templates: list[BlockTemplate]
   profile_templates: list[Profile]
   applications: list[CompactApplication]
@@ -57,6 +57,12 @@ def _when(when: When | None, bind: _Bind) -> When | None:
   return when
 
 
+def _activation(table: ActivationTable | None, bind: _Bind) -> ActivationTable | None:
+  if table is None:
+    return None
+  return ActivationTable.from_refs({"": bind_activation(table.for_ref(""), bind, normalize=False)})
+
+
 def _block(block: BundleBlock, bind: _Bind) -> BundleBlock:
   return block.model_copy(
     update={
@@ -65,7 +71,11 @@ def _block(block: BundleBlock, bind: _Bind) -> BundleBlock:
       "when": _when(block.when, bind),
       "datapoints": [
         point.model_copy(
-          update={"com_object": bind(point.com_object), "when": _when(point.when, bind)}
+          update={
+            "com_object": bind(point.com_object),
+            "when": _when(point.when, bind),
+            "activation": _activation(point.activation, bind),
+          }
         )
         for point in block.datapoints
       ],
@@ -159,7 +169,7 @@ def pack(bundle: Bundle) -> CompactBundle:
       )
     )
   return CompactBundle(
-    bundle_version="2.0.0",
+    bundle_version="3.0.0",
     data_version=bundle.data_version,
     vocabulary=bundle.vocabulary,
     library=bundle.library,
@@ -197,7 +207,7 @@ def _instance_row[T](
 
 
 def expand(bundle: CompactBundle) -> Bundle:
-  """Reconstruct the 1.2 application view, including its canonical activation tables."""
+  """Reconstruct the expanded application view, including its canonical activation tables."""
   applications: list[BundleApplication] = []
   for app in bundle.applications:
     blocks: list[BundleBlock] = []
@@ -238,7 +248,7 @@ def expand(bundle: CompactBundle) -> Bundle:
       )
     )
   return Bundle(
-    bundle_version="1.2.0",
+    bundle_version="3.0.0",
     data_version=bundle.data_version,
     vocabulary=bundle.vocabulary,
     library=bundle.library,
@@ -248,7 +258,7 @@ def expand(bundle: CompactBundle) -> Bundle:
 
 
 def load(path: Path | str) -> dict[str, Any]:
-  """Load a 2.0 release bundle or a plain 1.x bundle as expanded JSON data."""
+  """Load a compact or expanded 3.0 release as expanded JSON data."""
   with Path(path).open("rb") as stream:
     compressed = stream.read(2) == b"\x1f\x8b"
     stream.seek(0)
@@ -258,7 +268,9 @@ def load(path: Path | str) -> dict[str, Any]:
     else:
       content = stream.read()
   document: dict[str, Any] = json.loads(content)
-  if document.get("bundle_version") == "2.0.0":
+  if document.get("bundle_version") == "3.0.0":
+    if "block_templates" not in document:
+      return Bundle.model_validate_json(content).model_dump(mode="json", by_alias=True)
     try:
       compact = CompactBundle.model_validate_json(content)
     except ValidationError as error:
@@ -274,6 +286,4 @@ def load(path: Path | str) -> dict[str, Any]:
           pass
       raise
     return expand(compact).model_dump(mode="json", by_alias=True)
-  if str(document.get("bundle_version")).startswith("1."):
-    return document
   raise ValueError(f"Unsupported bundle version {document.get('bundle_version')!r}")

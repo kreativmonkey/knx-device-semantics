@@ -50,21 +50,27 @@ class StandardFunctionType(_StandardEntry):
   function_points: list[StandardFunctionPoint]
 
 
-class StandardFunctionalBlock(StandardManufacturer):
+class StandardBlockIdentity(StandardManufacturer):
   object_type: int | None
+
+
+class StandardFunctionalBlock(StandardBlockIdentity):
   properties: list[_StandardEntry]
 
 
-class StandardVocabulary(BaseModel):
+class StandardFields(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
   datapoint_roles: list[StandardNamed] = Field(default_factory=list[StandardNamed])
   function_types: list[StandardFunctionType] = Field(default_factory=list[StandardFunctionType])
+  datapoint_types: list[StandardDatapointType] = Field(default_factory=list[StandardDatapointType])
+  manufacturers: list[StandardManufacturer] = Field(default_factory=list[StandardManufacturer])
+
+
+class StandardVocabulary(StandardFields):
   functional_blocks: list[StandardFunctionalBlock] = Field(
     default_factory=list[StandardFunctionalBlock]
   )
-  datapoint_types: list[StandardDatapointType] = Field(default_factory=list[StandardDatapointType])
-  manufacturers: list[StandardManufacturer] = Field(default_factory=list[StandardManufacturer])
 
 
 def _english_labels(root: Element) -> _Labels:

@@ -575,7 +575,7 @@ class FunctionStandard(_SourceModel):
   control: str | None = None
 
 
-class Function(_SourceModel):
+class FunctionFields(_SourceModel):
   id: str
   name: _Name
   description: _Text
@@ -589,6 +589,9 @@ class Function(_SourceModel):
     return [value] if isinstance(value, str) else value
 
   distinct_from: dict[str, _Text] = Field(default_factory=dict)
+
+
+class Function(FunctionFields):
   points: list[Point | PointRestriction]
 
 

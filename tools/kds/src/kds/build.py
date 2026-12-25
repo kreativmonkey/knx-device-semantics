@@ -5,29 +5,56 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from kds.activation import ActivationTable
 from kds.expand import expand_application
+from kds.fingerprint import Fingerprint
 from kds.model import (
+  Block,
   BlockFields,
   BuildHash,
   Datapoint,
   FamiliesFile,
   FeatureStatus,
-  Function,
+  FunctionFields,
   LibraryProfilesFile,
+  Point,
   Profile,
 )
 from kds.repo import Finding, load_repo
 from kds.validate import validate_repo
 from kds.validate.rules_profiles import block_activation
-from kds.vocab import StandardVocabulary
+from kds.vocab import StandardBlockIdentity, StandardFields, Vocab
 
 
 class BundleModel(BaseModel):
   model_config = ConfigDict(extra="forbid", strict=True)
 
 
+class StandardVocabulary(StandardFields):
+  functional_blocks: list[StandardBlockIdentity] = Field(
+    default_factory=list[StandardBlockIdentity]
+  )
+
+
+class BundleFunction(FunctionFields):
+  points: list[Point]
+
+
 class BundleVocabulary(BundleModel):
   standard: StandardVocabulary
-  functions: list[Function]
+  functions: list[BundleFunction]
+
+
+def _vocabulary(vocab: Vocab) -> BundleVocabulary:
+  standard = StandardVocabulary.model_validate(vocab.standard, extra="ignore")
+  functions: list[BundleFunction] = []
+  for definition in vocab.functions:
+    resolved = vocab.function(definition.id)
+    assert resolved is not None
+    functions.append(
+      BundleFunction(
+        **definition.model_dump(exclude={"points"}), points=list(resolved.points.values())
+      )
+    )
+  return BundleVocabulary(standard=standard, functions=functions)
 
 
 class BundleIdentity(BundleModel):
@@ -42,11 +69,38 @@ class BundleIdentity(BundleModel):
 
 
 class BundleDatapoint(Datapoint):
+  standard_role: str | None = None
+  activation: ActivationTable | None = None
   dpt: str | None = None
 
 
 class BundleBlock(BlockFields):
+  standard_block: str | None = None
   datapoints: list[BundleDatapoint]
+
+
+def _block(block: Block, fp: Fingerprint, vocab: Vocab) -> BundleBlock:
+  fn = vocab.function(block.function)
+  assert fn is not None
+  standard = fn.definition.standard
+  points: list[BundleDatapoint] = []
+  for dp in block.datapoints:
+    activation = None
+    if dp.when and fp.activation is not None:
+      activation = ActivationTable.from_refs({"": fp.activation.for_ref(dp.com_object)})
+    points.append(
+      BundleDatapoint(
+        **dp.model_dump(by_alias=True),
+        dpt=fp.ko_by_id[dp.com_object].dpt,
+        standard_role=fn.points[dp.point].standard,
+        activation=activation,
+      )
+    )
+  return BundleBlock(
+    **block.model_dump(by_alias=True, exclude={"datapoints"}),
+    standard_block=standard.actuator if block.side == "actuator" else standard.control,
+    datapoints=points,
+  )
 
 
 class BundleApplication(BundleIdentity):
@@ -63,7 +117,7 @@ class BundleMetadata(BundleModel):
 
 
 class Bundle(BundleMetadata):
-  bundle_version: Literal["1.2.0"]
+  bundle_version: Literal["3.0.0"]
   applications: list[BundleApplication]
 
 
@@ -103,20 +157,7 @@ def build_model(root: Path, data_version: str) -> Bundle:
             entry.application.compatible_build_hashes.get(version, {})
           ),
           name=entry.application.name,
-          blocks=[
-            BundleBlock.model_validate(
-              block.model_dump(by_alias=True, exclude={"datapoints"})
-              | {
-                "datapoints": [
-                  BundleDatapoint.model_validate(
-                    point.model_dump(by_alias=True) | {"dpt": fp.ko_by_id[point.com_object].dpt}
-                  )
-                  for point in block.datapoints
-                ]
-              }
-            )
-            for block in expanded.blocks
-          ],
+          blocks=[_block(block, fp, repo.vocab) for block in expanded.blocks],
           profiles=[
             profile
             for profile in expanded.profiles
@@ -129,12 +170,9 @@ def build_model(root: Path, data_version: str) -> Bundle:
       )
   applications.sort(key=lambda item: (item.manufacturer, item.application_number, item.version))
   return Bundle(
-    bundle_version="1.2.0",
+    bundle_version="3.0.0",
     data_version=data_version,
-    vocabulary=BundleVocabulary(
-      standard=StandardVocabulary.model_validate(repo.vocab.standard),
-      functions=repo.vocab.functions,
-    ),
+    vocabulary=_vocabulary(repo.vocab),
     library=repo.library,
     families=repo.families,
     applications=applications,
