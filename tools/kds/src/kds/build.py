@@ -9,9 +9,9 @@ from kds.model import (
   BlockFields,
   BuildHash,
   Datapoint,
-  ExtensionsFile,
   FamiliesFile,
   FeatureStatus,
+  Function,
   LibraryProfilesFile,
   Profile,
 )
@@ -27,7 +27,7 @@ class BundleModel(BaseModel):
 
 class BundleVocabulary(BundleModel):
   standard: StandardVocabulary
-  extensions: ExtensionsFile
+  functions: list[Function]
 
 
 class BundleIdentity(BundleModel):
@@ -109,7 +109,7 @@ def build_model(root: Path, data_version: str) -> Bundle:
               | {
                 "datapoints": [
                   BundleDatapoint.model_validate(
-                    point.model_dump() | {"dpt": fp.ko_by_id[point.com_object].dpt}
+                    point.model_dump(by_alias=True) | {"dpt": fp.ko_by_id[point.com_object].dpt}
                   )
                   for point in block.datapoints
                 ]
@@ -133,7 +133,7 @@ def build_model(root: Path, data_version: str) -> Bundle:
     data_version=data_version,
     vocabulary=BundleVocabulary(
       standard=StandardVocabulary.model_validate(repo.vocab.standard),
-      extensions=ExtensionsFile.model_validate(repo.vocab.extensions),
+      functions=repo.vocab.functions,
     ),
     library=repo.library,
     families=repo.families,

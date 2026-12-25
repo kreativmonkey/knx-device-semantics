@@ -529,6 +529,27 @@
   function: safety.condensation
   point: alarm
   side: control
+  overrides:
+    - file: devices/M-0083/005C-room-controller-smart/semantics.yaml
+      block_id: dew-point-alarm-output
+      function: safety.condensation
+      point: alarm
+      side: actuator
+    - file: devices/M-0083/005D-room-controller-extension/semantics.yaml
+      block_id: dew-point-alarm-output
+      function: safety.condensation
+      point: alarm
+      side: actuator
+    - file: devices/M-0083/005E-temperature-humidity-sensor/semantics.yaml
+      block_id: dew-point-alarm-output
+      function: safety.condensation
+      point: alarm
+      side: actuator
+    - file: devices/M-0083/005F-room-controller-object/semantics.yaml
+      block_id: dew-point-alarm-output
+      function: safety.condensation
+      point: alarm
+      side: actuator
 - block: XFB-ClimateProtection
   role: XDR-ThresholdExceeded
   function: system.threshold
@@ -1161,6 +1182,12 @@
   function: input.button
   point: state
   side: actuator
+  overrides:
+    - file: modules/openknx/virtual-button/semantics.yaml
+      block_id: input
+      function: input.button
+      point: state
+      side: control
 - block: XFB-RoomSetpointControl
   role: DR-10
   function: climate.room-setpoint

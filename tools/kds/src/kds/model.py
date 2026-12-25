@@ -320,25 +320,19 @@ type Side = Literal["actuator", "control"]
 class Datapoint(_SourceModel):
   side: Side | None = None
   com_object: str
-  role: str
+  point: str
+  when: When | None = None
   name: _Name | None = None
   verification: Verification | None = None
   ref: str | None = None
 
 
-class ParamMapping(_SourceModel):
-  property: str
-  param: str
-  map: dict[int, int] | None = None
-
-
 class BlockFields(_SourceModel):
   id: str
-  block: str
-  function_types: list[str] = Field(default_factory=list[str])
+  function: str
+  side: Side
   channel: str | None = None
   when: When | None = None
-  parameters: list[ParamMapping] = Field(default_factory=list[ParamMapping])
   verification: Verification | None = None
   source: HttpUrl | None = None
 
@@ -354,17 +348,8 @@ class SemanticsFile(_SourceModel):
 
 
 class ProfileSetting(_SourceModel):
-  model_config = ConfigDict(json_schema_extra=_one_of({"property": "string"}, {"param": "string"}))
-
-  property: str | None = None
-  param: str | None = None
+  param: str
   value: int
-
-  @model_validator(mode="after")
-  def check_target(self) -> Self:
-    if (self.property is None) == (self.param is None):
-      raise ValueError("Specify exactly one of property and param")
-    return self
 
 
 class Scope(_SourceModel):
@@ -494,37 +479,6 @@ class ProfilesFile(_SourceModel):
     return self
 
 
-class _Extension(_SourceModel):
-  id: str
-  name: _Name
-  description: _Text
-  rationale: _Text
-  standard_candidate: str | None = None
-  translations: dict[LanguageCode, Translation] = Field(
-    default_factory=dict[LanguageCode, Translation]
-  )
-
-
-class ExtensionRole(_Extension):
-  dpt: list[str]
-  distinct_from: dict[str, _Text] = Field(default_factory=dict[str, str])
-
-
-class ExtensionBlock(_Extension):
-  roles: list[str]
-  distinct_from: dict[str, _Text] = Field(default_factory=dict[str, str])
-
-
-class ExtensionProperty(_Extension):
-  pass
-
-
-class ExtensionsFile(_SourceModel):
-  roles: list[ExtensionRole]
-  blocks: list[ExtensionBlock]
-  properties: list[ExtensionProperty]
-
-
 type _DptSubtype = Annotated[str, StringConstraints(pattern=r"^DPST-[0-9]+-[0-9]+$")]
 
 
@@ -538,7 +492,8 @@ type _ScopedRefs = Annotated[list[_Text], Field(min_length=1)]
 
 
 class DptEquivalence(_SourceModel):
-  role: _Text
+  function: _Text
+  point: _Text
   dpts: list[_DptSubtype] = Field(min_length=1)
   contexts: dict[_ScopePath, _ScopedRefs] = Field(min_length=1)
   rationale: _Text
@@ -562,8 +517,9 @@ class DptEquivalencesFile(_SourceModel):
 
 
 class RequiredBlock(_SourceModel):
-  block: str
-  roles: list[str]
+  function: str
+  side: Side
+  points: list[str] = Field(min_length=1)
 
 
 class LibraryProfileType(_SourceModel):

@@ -14,7 +14,6 @@ from kds.validate.rules_profiles import (
   activation_reachability,
   authored_activation,
   block_activation,
-  profile_properties,
   profile_settings,
   profile_type,
   provided_blocks,
@@ -51,8 +50,6 @@ def _source_findings(entry: AppEntry | ModuleEntry, repo: Repo) -> Iterator[Find
     yield from block_vocabulary(block, repo.vocab, semantics, f"blocks[{i}]")
     if isinstance(entry, AppEntry):
       yield from module_ref_on_device(block, semantics, f"blocks[{i}]")
-  for i, profile in enumerate(entry.profiles.profiles):
-    yield from profile_properties(profile, repo.vocab, profiles, f"profiles[{i}]")
 
 
 def _expanded_duplicates(
@@ -190,6 +187,27 @@ def _device_findings(
           if visible not in reachability:
             reachability[visible] = activation_reachability(visible, fp)
           status = reachability[visible]
+        for i, dp in enumerate(block.datapoints):
+          if dp.when is None or fp.activation is None:
+            continue
+          joint = combine(
+            "all",
+            (
+              True if visible is None else visible,
+              authored_activation(dp.when),
+              fp.activation.for_ref(dp.com_object),
+            ),
+          )
+          if joint not in reachability:
+            reachability[joint] = activation_reachability(joint, fp)
+          if reachability[joint] is not Reachability.SATISFIABLE:
+            yield Finding(
+              "R25",
+              "error",
+              file,
+              f"{path}.datapoints[{i}]",
+              f"Cannot prove {dp.point} reachable in {version}",
+            )
         if status is Reachability.UNSATISFIABLE:
           yield Finding(
             "R25", "error", file, path, f"Block {block.id} is unreachable in version {version}"
@@ -219,17 +237,18 @@ def _device_findings(
       yield from provided_scope(profile, blocks, file, path)
       provided, findings = provided_blocks(profile, blocks, file, path)
       yield from findings
-      yield from profile_type(profile, provided, types, file, path)
+      active: list[Block] = []
       yield from profile_settings(
         profile,
         provided,
-        expanded.blocks,
         fp,
         file,
         path,
         derived=derived,
         application=entry.dir,
+        active=active,
       )
+      yield from profile_type(profile, active or provided, types, repo.vocab, file, path)
 
 
 def _fingerprint_scope(
@@ -308,7 +327,7 @@ def _family_findings(repo: Repo, entry: AppEntry) -> Iterator[Finding]:
 
 
 def _module_profiles(
-  module: ModuleEntry, types: dict[str, LibraryProfileType]
+  repo: Repo, module: ModuleEntry, types: dict[str, LibraryProfileType]
 ) -> Iterator[Finding]:
   file = module.dir / "profiles.yaml"
   if module.profiles.adjustments:
@@ -320,7 +339,7 @@ def _module_profiles(
     path = f"profiles[{i}]"
     provided, findings = provided_blocks(profile, blocks, file, path)
     yield from findings
-    yield from profile_type(profile, provided, types, file, path)
+    yield from profile_type(profile, provided, types, repo.vocab, file, path)
 
 
 def _release_keys(repo: Repo) -> Iterator[Finding]:
@@ -368,7 +387,7 @@ def validate_repo(repo: Repo, root: Path, *, full: bool = False) -> list[Finding
       findings.append(Finding("R20", "warning", file, path, "Redundant in every expansion"))
   for module in repo.modules.values():
     findings.extend(_source_findings(module, repo))
-    findings.extend(_module_profiles(module, types))
+    findings.extend(_module_profiles(repo, module, types))
   findings.extend(_release_keys(repo))
   findings.extend(dpt_equivalence_findings(repo.vocab, root))
   findings.extend(library_findings(repo, root))

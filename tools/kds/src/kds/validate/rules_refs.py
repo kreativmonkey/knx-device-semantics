@@ -42,24 +42,24 @@ def dpt_equivalence_findings(vocab: Vocab, root: Path) -> Iterator[Finding]:
   seen: set[tuple[str, str, str, str]] = set()
   for index, entry in enumerate(vocab.equivalences):
     base = f"equivalences[{index}]"
-    if vocab.role(entry.role) is None:
-      yield Finding("R04", "error", file, f"{base}.role", f"Unknown role {entry.role}")
+    fn = vocab.function(entry.function)
+    target = f"{entry.function}/{entry.point}"
+    if not fn or entry.point not in fn.points:
+      yield Finding("R04", "error", file, base, f"Unknown point {target}")
       continue
-    expected = main_dpts(vocab.dpts_for_role(entry.role))
+    expected = main_dpts(set(fn.points[entry.point].dpt))
     for i, dpt in enumerate(entry.dpts):
       path = f"{base}.dpts[{i}]"
       for context, refs in entry.contexts.items():
         for ref in refs:
-          key = context, entry.role, ref, dpt
+          key = context, target, ref, dpt
           if key in seen:
             yield Finding(
-              "R07", "error", file, path, f"Duplicate equivalence for {entry.role} on {ref}"
+              "R07", "error", file, path, f"Duplicate equivalence for {target} on {ref}"
             )
           seen.add(key)
       if not main_dpts({dpt}) <= expected:
-        yield Finding(
-          "R05", "error", file, path, f"DPT {dpt} has the wrong main type for {entry.role}"
-        )
+        yield Finding("R05", "error", file, path, f"DPT {dpt} has the wrong main type for {target}")
 
 
 def allowed_value(parameter: ParameterFingerprint, value: int) -> bool:
@@ -175,28 +175,18 @@ def version_findings(entry: AppEntry) -> Iterator[Finding]:
 
 
 def block_vocabulary(block: Block, vocab: Vocab, file: Path, path: str) -> Iterator[Finding]:
-  kind = vocab.block(block.block)
-  if kind is None:
-    yield Finding("R04", "error", file, f"{path}.block", f"Unknown block {block.block}")
-  for i, ft in enumerate(block.function_types):
-    if vocab.function_type(ft) is None:
-      yield Finding(
-        "R04", "error", file, f"{path}.function_types[{i}]", f"Unknown function type {ft}"
-      )
+  fn = vocab.function(block.function)
+  if fn is None:
+    yield Finding("R04", "error", file, f"{path}.function", f"Unknown function {block.function}")
+    return
   for i, dp in enumerate(block.datapoints):
-    key = f"{path}.datapoints[{i}].role"
-    if vocab.role(dp.role) is None:
-      yield Finding("R04", "error", file, key, f"Unknown role {dp.role}")
-    elif kind is not None and block.block.startswith("XFB-") and dp.role not in kind["roles"]:
-      yield Finding("R18", "error", file, key, f"{dp.role} is not listed by {block.block}")
-  for i, mapping in enumerate(block.parameters):
-    if vocab.property(mapping.property) is None:
+    if dp.point not in fn.points:
       yield Finding(
-        "R04",
+        "R18",
         "error",
         file,
-        f"{path}.parameters[{i}].property",
-        f"Unknown property {mapping.property}",
+        f"{path}.datapoints[{i}].point",
+        f"{dp.point} is not listed by {block.function}",
       )
 
 
@@ -222,22 +212,8 @@ def block_fingerprint(
     yield _missing(file, f"{path}.channel", "channel", block.channel, version)
   for i, datapoint in enumerate(block.datapoints):
     key = f"{path}.datapoints[{i}].com_object"
-    function_types = None if datapoint.role.startswith("XDR-") else block.function_types or None
-    if (
-      function_types is not None
-      and vocab.role(datapoint.role) is not None
-      and any(vocab.function_type(ft) is not None for ft in function_types)
-      and not vocab.function_points_for_role(datapoint.role, function_types)
-    ):
-      yield Finding(
-        "R05",
-        "error",
-        file,
-        f"{path}.datapoints[{i}].role",
-        f"{datapoint.role} has no FunctionPoint in {', '.join(function_types)} "
-        f"in version {version}",
-      )
-      continue
+    fn = vocab.function(block.function)
+    point = fn.points.get(datapoint.point) if fn else None
     ko = fp.ko_by_id.get(datapoint.com_object)
     if (
       ko is not None
@@ -255,22 +231,41 @@ def block_fingerprint(
       )
     if ko is None:
       yield _missing(file, key, "communication object", datapoint.com_object, version)
-    elif ko.dpt is not None and vocab.role(datapoint.role) is not None:
-      actual, expected = set(ko.dpt.split()), vocab.dpts_for_role(datapoint.role, function_types)
+    elif point:
+      side = datapoint.side or block.side
+      sends = point.flow.startswith(side)
+      flag = "T" if sends else "W"
+      if (point.flow == "both" and not set("TW").intersection(ko.flags)) or (
+        point.flow != "both" and flag not in ko.flags
+      ):
+        yield Finding(
+          "R26",
+          "warning",
+          file,
+          key,
+          f"{ko.id} flags {ko.flags} conflict with "
+          f"{block.function}/{point.id} ({side}, {point.flow}) in version {version}",
+        )
+      if ko.dpt is None:
+        continue
+      actual, expected = set(ko.dpt.split()), set(point.dpt)
       if not main_dpts(actual) & main_dpts(expected):
         yield Finding(
           "R05",
           "error",
           file,
           key,
-          f"DPT {ko.dpt} on {ko.id} is incompatible with {datapoint.role} in version {version}",
+          f"DPT {ko.dpt} on {ko.id} is incompatible with {block.function}/"
+          f"{datapoint.point} in version {version}",
         )
       elif _subtype_mismatch(
         actual,
         expected,
-        vocab.equivalent_dpts(source, block.id, datapoint.role, ko.id)
+        vocab.equivalent_dpts(source, block.id, block.function, datapoint.point, ko.id)
         | (
-          vocab.equivalent_dpts(application_source, block.id, datapoint.role, ko.id)
+          vocab.equivalent_dpts(
+            application_source, block.id, block.function, datapoint.point, ko.id
+          )
           if application_source != source
           else set()
         ),
@@ -280,29 +275,20 @@ def block_fingerprint(
           "warning",
           file,
           key,
-          f"DPT subtype {ko.dpt} on {ko.id} differs from {datapoint.role} in version {version}",
+          f"DPT subtype {ko.dpt} on {ko.id} differs from {block.function}/"
+          f"{datapoint.point} in version {version}",
         )
-  for i, mapping in enumerate(block.parameters):
-    key = f"{path}.parameters[{i}]"
-    parameter = fp.param_by_id.get(mapping.param)
-    if parameter is None:
-      yield _missing(file, f"{key}.param", "parameter", mapping.param, version)
-    elif mapping.map is not None:
-      for value in mapping.map:
-        if not allowed_value(parameter, value):
-          yield Finding(
-            "R06",
-            "error",
-            file,
-            f"{key}.map[{value}]",
-            f"Value {value} is outside the domain of {parameter.id} in version {version}",
-          )
-
-  if block.when is not None:
-    mode = "all" if block.when.all is not None else "any"
-    for i, condition in enumerate(block.when.all or block.when.any or []):
+  guards = [
+    (path, block.when),
+    *((f"{path}.datapoints[{i}]", dp.when) for i, dp in enumerate(block.datapoints)),
+  ]
+  for where, when in guards:
+    if when is None:
+      continue
+    mode = "all" if when.all is not None else "any"
+    for i, condition in enumerate(when.all or when.any or []):
       if condition.param not in fp.param_by_id:
-        key = f"{path}.when.{mode}[{i}].param"
+        key = f"{where}.when.{mode}[{i}].param"
         yield _missing(file, key, "parameter", condition.param, version)
         yield Finding(
           "R07",

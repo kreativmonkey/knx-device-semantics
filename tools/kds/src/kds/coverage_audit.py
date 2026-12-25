@@ -27,13 +27,13 @@ _DPTS = {
   "changeover": {"DPST-1-100"},
   "forced-operation": {"DPST-2-1"},
 }
-_ROLES = {
-  ("rf-devices", "contact-alarm"): {"XDR-WindowOpenTimeout"},
-  ("power-and-energy", "supply-fault"): {"XDR-SupplyVoltageFault", "XDR-ThresholdUnderrun"},
+_POINTS = {
+  ("rf-devices", "contact-alarm"): {"climate.window/timeout"},
+  ("power-and-energy", "supply-fault"): {"diagnostics.bus/voltage-fault", "system.threshold/low"},
   ("room-climate", "protection"): {
-    "XDR-CondensationAlarm",
-    "XDR-ThresholdExceeded",
-    "XDR-ThresholdUnderrun",
+    "safety.condensation/alarm",
+    "system.threshold/high",
+    "system.threshold/low",
   },
 }
 _FUNCTIONS = {
@@ -189,11 +189,11 @@ def main() -> None:
         continue
       labels = read_object_labels(archive, fp.application_id) if archive is not None else {}
       mapped: dict[str, set[str]] = {}
-      if any((family, feature) in _ROLES for feature in absent):
+      if any((family, feature) in _POINTS for feature in absent):
         entry, modules = load_contribution(root, directory, fp)
         for block in expand_entry(entry, version, modules).blocks:
           for point in block.datapoints:
-            mapped.setdefault(point.role, set()).add(point.com_object)
+            mapped.setdefault(f"{block.function}/{point.point}", set()).add(point.com_object)
       for feature in absent:
         checked += 1
         terms, dpts = target(feature, families[family].features[feature])
@@ -205,7 +205,7 @@ def main() -> None:
         )
         mapped_refs = {
           ref
-          for role in _ROLES.get((family, feature), set())
+          for role in _POINTS.get((family, feature), set())
           for ref in mapped.get(role, set())
           if ref in fp.ko_by_id
           and not activation_proven(False, fp, when=fp.activation.for_ref(ref))

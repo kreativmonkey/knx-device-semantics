@@ -61,9 +61,10 @@ def _entries(
         "blocks": [
           {
             "id": "button-{n}",
-            "block": "FB-Example",
+            "function": "light.switch",
+            "side": "actuator",
             "channel": "CH-BTN",
-            "datapoints": [{"com_object": selector, "role": "DR-1"}],
+            "datapoints": [{"com_object": selector, "point": "switch"}],
           }
         ],
       }
@@ -87,7 +88,7 @@ def _entries(
   return Repo(
     {app_dir: entry},
     {MODULE_ID: module_entry},
-    Vocab({}, {}),
+    Vocab({}),
     LibraryProfilesFile(profile_types=[]),
   ), entry
 
@@ -166,27 +167,14 @@ def test_offset_addressing(tmp_path: Path, application_xml: Path) -> None:
     stride=1,
   )
   block = repo.modules[MODULE_ID].semantics.blocks[0]
-  block.parameters = (
-    SemanticsFile.model_validate(
-      {
-        "verification": "inferred",
-        "blocks": [
-          {
-            "id": "param",
-            "block": "FB-Example",
-            "datapoints": [],
-            "parameters": [{"param": "P-1", "property": "PID-999-1"}],
-          }
-        ],
-      }
-    )
-    .blocks[0]
-    .parameters
-  )
+  block.datapoints[0].when = When(all=[Condition.model_validate({"param": "P-1", "in": [1]})])
   expanded = expand_application(repo, entry, "10")
   assert expanded.findings == []
   assert [b.datapoints[0].com_object for b in expanded.blocks] == ["O-11_R-1", "O-12_R-1"]
-  assert [b.parameters[0].param for b in expanded.blocks] == ["P-1_R-1", "P-2_R-2"]
+  assert [c.param for b in expanded.blocks if (w := b.datapoints[0].when) for c in w.all or []] == [
+    "P-1_R-1",
+    "P-2_R-2",
+  ]
 
 
 def test_name_template_ref_suffix(tmp_path: Path, application_xml: Path) -> None:

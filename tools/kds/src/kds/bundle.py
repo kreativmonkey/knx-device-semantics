@@ -18,7 +18,7 @@ from kds.build import (
   BundleMetadata,
   BundleModel,
 )
-from kds.model import Condition, Profile
+from kds.model import Condition, Profile, When
 
 type _Bind = Callable[[str], str]
 type _Index = Annotated[int, Field(ge=0)]
@@ -48,24 +48,26 @@ def _condition(condition: Condition, bind: _Bind) -> Condition:
   return condition.model_copy(update={"param": bind(condition.param)})
 
 
-def _block(block: BundleBlock, bind: _Bind) -> BundleBlock:
-  when = block.when
+def _when(when: When | None, bind: _Bind) -> When | None:
   if when is not None:
     clauses = when.all if when.all is not None else when.any
     assert clauses is not None
     operator = "all" if when.all is not None else "any"
     when = when.model_copy(update={operator: [_condition(item, bind) for item in clauses]})
+  return when
+
+
+def _block(block: BundleBlock, bind: _Bind) -> BundleBlock:
   return block.model_copy(
     update={
       "id": bind(block.id),
       "channel": bind(block.channel) if block.channel is not None else None,
-      "when": when,
+      "when": _when(block.when, bind),
       "datapoints": [
-        point.model_copy(update={"com_object": bind(point.com_object)})
+        point.model_copy(
+          update={"com_object": bind(point.com_object), "when": _when(point.when, bind)}
+        )
         for point in block.datapoints
-      ],
-      "parameters": [
-        param.model_copy(update={"param": bind(param.param)}) for param in block.parameters
       ],
     }
   )
@@ -81,10 +83,7 @@ def _profile(profile: Profile, bind: _Bind, instance: int | None) -> Profile:
         update={"channel": bind(channel) if channel is not None else None, "instance": instance}
       ),
       "prerequisites": [_condition(item, bind) for item in profile.prerequisites],
-      "set": [
-        item.model_copy(update={"param": bind(item.param)}) if item.param is not None else item
-        for item in profile.set
-      ],
+      "set": [item.model_copy(update={"param": bind(item.param)}) for item in profile.set],
       "provides": list(map(bind, profile.provides)),
     }
   )

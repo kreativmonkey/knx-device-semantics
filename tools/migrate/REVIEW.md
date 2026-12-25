@@ -65,7 +65,7 @@ unchanged allowed DPT sets, valid definitions and no unused overrides or functio
 
 ## Overrides
 
-The table contains 52 role-level overrides. Each row below names the directory
+The initial review covered 52 role-level overrides. Each row below names the directory
 containing `semantics.yaml`. Module names are relative to `modules/mdt/`.
 Ranges include both endpoints.
 
@@ -84,3 +84,12 @@ Ranges include both endpoints.
 | room-climate | setpoint-4 | Standalone room setpoint |
 | devices/M-015B/0200-comfoconnect | external-temperature-target | Standalone room setpoint |
 | devices/M-0085/0063-smart-touch-3g and devices/M-0085/007D-button-lcd-55 | indoor-climate | climate.indoor, actuator |
+
+## Corrections from expanded KO flags
+
+After the 52 reviewed overrides, R26 identified five more unambiguous side
+overrides. The OpenKNX virtual-button input consumes the physical button state
+(write only). The short/long button profile requires that consumer side.
+The dew-point alarm outputs on M-0083 applications 005C, 005D, 005E and 005F
+publish the alarm (transmit only). Within the two day/night output blocks,
+only the feedback datapoint overrides the producer side.

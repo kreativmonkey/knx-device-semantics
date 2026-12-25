@@ -224,10 +224,12 @@ class _Resolver:
       for condition in self.include.activation_conditions
     ]
 
-  def when(self, when: When | None) -> When | None:
+  def when(self, when: When | None, *, datapoint: bool = False) -> When | None:
     activation = self.activation_conditions + (
       [self.count_condition] if self.count_condition else []
     )
+    if datapoint:
+      activation = []
     if when is None:
       return When(all=activation) if activation else None
     if activation and when.any is not None:
@@ -251,10 +253,11 @@ class _Resolver:
           self.channel(block.channel) if block.channel not in (None, "auto") else block.channel
         ),
         "when": self.when(block.when),
-        "datapoints": [self.ko(datapoint) for datapoint in block.datapoints],
-        "parameters": [
-          mapping.model_copy(update={"param": self.param(mapping.param)})
-          for mapping in block.parameters
+        "datapoints": [
+          self.ko(dp).model_copy(update={"when": self.when(dp.when, datapoint=True)})
+          if dp.when
+          else self.ko(dp)
+          for dp in block.datapoints
         ],
         "verification": block.verification or self.include.verification or default,
         "source": block.source or self.include.source or source,
@@ -289,10 +292,7 @@ class _Resolver:
         "verification": self.include.verification or profile.verification,
         "source": profile.source or self.include.source or source,
         "set": [
-          setting.model_copy(update={"param": self.param(setting.param)})
-          if setting.param is not None
-          else setting
-          for setting in profile.set
+          setting.model_copy(update={"param": self.param(setting.param)}) for setting in profile.set
         ],
         "provides": [
           render_instance(block_id if "#" in block_id else self.prefix + block_id, self.instance)
@@ -360,13 +360,12 @@ def _merge_feedback(
       else:
         primary, companion = result.blocks[left], result.blocks[right]
         if (
-          primary.block != companion.block
+          primary.function != companion.function
           or primary.channel != companion.channel
-          or primary.function_types != companion.function_types
+          or primary.side != companion.side
           or primary.when != companion.when
           or primary.verification != companion.verification
           or primary.source != companion.source
-          or companion.parameters
         ):
           error = "both blocks must describe one function in the same scope and mode"
         elif (guard := visibility(primary)) is None or guard != visibility(companion):

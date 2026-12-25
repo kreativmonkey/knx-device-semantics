@@ -16,7 +16,6 @@ from kds.model import (
   ApplicationFile,
   DomainsFile,
   DptEquivalencesFile,
-  ExtensionsFile,
   FamiliesFile,
   FunctionsFile,
   LibraryProfilesFile,
@@ -214,7 +213,8 @@ def catalog_inputs(root: Path) -> set[Path]:
       *contributions,
       *fingerprints,
       root / "vocab/standard.yaml",
-      root / "vocab/extensions.yaml",
+      root / "vocab/functions.yaml",
+      root / "vocab/domains.yaml",
       root / "vocab/dpt-equivalences.yaml",
       root / "library/profiles.yaml",
       root / "library/families.yaml",
@@ -275,12 +275,6 @@ def load_repo(root: Path, *, full: bool = False) -> Repo:
   standard = _read_model(
     root / "vocab/standard.yaml", StandardVocabulary, diagnostics, default=StandardVocabulary()
   )
-  extensions = _read_model(
-    root / "vocab/extensions.yaml",
-    ExtensionsFile,
-    diagnostics,
-    default=ExtensionsFile(roles=[], blocks=[], properties=[]),
-  )
   equivalences = _read_model(
     root / "vocab/dpt-equivalences.yaml",
     DptEquivalencesFile,
@@ -295,7 +289,6 @@ def load_repo(root: Path, *, full: bool = False) -> Repo:
   )
   vocab = Vocab(
     standard.model_dump(exclude_unset=True) if standard else {},
-    extensions.model_dump(exclude_unset=True) if extensions else {},
     equivalences.equivalences if equivalences else [],
     functions.root if functions else [],
     domains.root if domains else [],

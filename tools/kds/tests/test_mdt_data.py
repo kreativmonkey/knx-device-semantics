@@ -15,7 +15,8 @@ def mdt_repo() -> Repo:
 
 
 def test_fan_feedback_supports_fan_stage_encoding(mdt_repo: Repo) -> None:
-  assert "DPST-5-100" in mdt_repo.vocab.dpts_for_role("XDR-ActiveFanStage", [])
+  fn = mdt_repo.vocab.function("ventilation.fan")
+  assert fn and "DPST-5-100" in fn.points["stage-status"].dpt
 
 
 def test_central_panels_share_ventilation_and_keep_aliases(mdt_repo: Repo) -> None:
@@ -50,16 +51,16 @@ def test_legacy_temperature_humidity_version_reuses_current_variant(mdt_repo: Re
   for expanded in (older, current):
     assert not expanded.findings
     assert {
-      point.com_object: point.role for block in expanded.blocks for point in block.datapoints
+      point.com_object: point.point for block in expanded.blocks for point in block.datapoints
     } == {
-      "O-53_R-133": "DR-9",
-      "O-54_R-134": "DR-9",
-      "O-55_R-131": "XDR-ThresholdExceeded",
-      "O-60_R-135": "XDR-EquipmentFault",
-      "O-61_R-141": "XDR-RelativeHumidity",
-      "O-68_R-143": "XDR-EquipmentFault",
-      "O-69_R-144": "XDR-AbsoluteHumidity",
-      "O-72_R-147": "XDR-CondensationAlarm",
+      "O-53_R-133": "temperature",
+      "O-54_R-134": "temperature",
+      "O-55_R-131": "high",
+      "O-60_R-135": "fault",
+      "O-61_R-141": "relative",
+      "O-68_R-143": "fault",
+      "O-69_R-144": "absolute",
+      "O-72_R-147": "alarm",
     }
   assert len(older.profiles) == len(current.profiles) == 2
   coupler = mdt_repo.applications[devices / "0035-line-coupler"]
@@ -97,7 +98,7 @@ def test_virtual_button_binary_blind_refs_are_scoped_to_the_module(mdt_repo: Rep
   expanded = expand_application(mdt_repo, entry, "55")
   blind = next(block for block in expanded.blocks if block.id == "openknx/virtual-button#1/blind")
   fingerprint = entry.fingerprints["55"]
-  assert [point.role for point in blind.datapoints] == ["DR-5", "DR-6"]
+  assert [point.point for point in blind.datapoints] == ["move", "step-stop"]
   assert {fingerprint.ko_by_id[point.com_object].dpt for point in blind.datapoints} == {"DPST-1-1"}
   file, path = expanded.block_origins[expanded.blocks.index(blind)]
   assert list(block_fingerprint(blind, fingerprint, mdt_repo.vocab, file, path)) == []

@@ -83,7 +83,7 @@ def _stub(channel: str | None, objects: list[ComObjectInfo]) -> str:
     lines = ["# Communication objects without a channel", "# - id: unassigned"]
   else:
     lines = [f"# {channel}", f"# - id: {channel.lower()}"]
-  lines.append("#   block: <block-id>")
+  lines.extend(["#   function: <function-id>", "#   side: <actuator or control>"])
   if channel is not None:
     lines.append(f"#   channel: {channel}")
   lines.append("#   datapoints:")
@@ -93,7 +93,7 @@ def _stub(channel: str | None, objects: list[ComObjectInfo]) -> str:
     label = f"{number} {name}".rstrip()
     if ko.dpt:
       label += " | " + " ".join(ko.dpt.split())
-    lines.extend([f"#     - com_object: {ko.id}  # {label}", "#       role: <role-id>"])
+    lines.extend([f"#     - com_object: {ko.id}  # {label}", "#       point: <point-id>"])
   return "\n".join(lines)
 
 

@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
-from kds.model import DomainsFile, DptEquivalence, ExtensionsFile, Function, FunctionsFile, Point
+from kds.model import Block, Datapoint, DomainsFile, DptEquivalence, Function, FunctionsFile, Point
 from kds.source import Element
 
 type VocabEntry = dict[str, Any]
@@ -176,7 +176,6 @@ class ResolvedFunction:
 @dataclass
 class Vocab:
   standard: VocabData
-  extensions: VocabData
   equivalences: list[DptEquivalence] = field(default_factory=list[DptEquivalence])
   functions: list[Function] = field(default_factory=list[Function])
   domains: list[str] = field(default_factory=list[str])
@@ -205,8 +204,6 @@ class Vocab:
       return results[key]
 
     def resolve(key: str) -> ResolvedFunction | str:
-      if key in results:
-        return results[key]
       if key not in self._definitions:
         return f"Unknown function {key}"
       results[key] = "Function inheritance cycle"
@@ -256,7 +253,7 @@ class Vocab:
       return ResolvedFunction(fn, points, origins)
 
     for name in self._definitions:
-      results[name] = visit(name)
+      visit(name)
     return results
 
   def resolution_error(self, id: str) -> str | None:
@@ -271,6 +268,14 @@ class Vocab:
     a, b = self.function(fn_a), self.function(fn_b)
     return bool(a and b and point in a.origins and a.origins[point] == b.origins.get(point))
 
+  def pairs_datapoints(self, a: Block, left: Datapoint, b: Block, right: Datapoint) -> bool:
+    """Match semantic endpoints. Consumers also check actual wire types and visibility."""
+    return (
+      left.point == right.point
+      and (left.side or a.side) != (right.side or b.side)
+      and self.pairs(a.function, b.function, left.point)
+    )
+
   @cached_property
   def _equivalence_contexts(
     self,
@@ -279,7 +284,7 @@ class Vocab:
     for equivalence in self.equivalences:
       for location, refs in equivalence.contexts.items():
         file, _, block = location.partition("#")
-        rules = contexts.setdefault((file, equivalence.role), [])
+        rules = contexts.setdefault((file, f"{equivalence.function}/{equivalence.point}"), [])
         for ref in refs:
           if ref.startswith("native:"):
             pattern = f".+_MI-[0-9-]+_(?:SM-[0-9]+_)*{re.escape(ref.removeprefix('native:'))}"
@@ -290,31 +295,25 @@ class Vocab:
           rules.append((block, re.compile(pattern), equivalence.dpts))
     return contexts
 
-  def equivalent_dpts(self, file: str, block_id: str, role: str, ref: str) -> set[str]:
+  def equivalent_dpts(
+    self, file: str, block_id: str, function: str, point: str, ref: str
+  ) -> set[str]:
     local_block = block_id.partition("#")[2].partition("/")[2] if "#" in block_id else block_id
     return {
       dpt
-      for block, pattern, dpts in self._equivalence_contexts.get((file, role), [])
+      for owner in self.function_chain(function)
+      for block, pattern, dpts in self._equivalence_contexts.get((file, f"{owner}/{point}"), [])
       if (not block or block == local_block) and pattern.fullmatch(ref)
       for dpt in dpts
     }
 
   @cached_property
   def _roles(self) -> dict[str, VocabEntry]:
-    return _index(self.extensions.get("roles", []) + self.standard.get("datapoint_roles", []))
+    return _index(self.standard.get("datapoint_roles", []))
 
   @cached_property
   def _blocks(self) -> dict[str, VocabEntry]:
-    return _index(self.extensions.get("blocks", []) + self.standard.get("functional_blocks", []))
-
-  @cached_property
-  def _properties(self) -> dict[str, VocabEntry]:
-    properties = self.extensions.get("properties", []) + [
-      prop
-      for block in self.standard.get("functional_blocks", [])
-      for prop in block.get("properties", [])
-    ]
-    return _index(properties)
+    return _index(self.standard.get("functional_blocks", []))
 
   @cached_property
   def _functions(self) -> dict[str, VocabEntry]:
@@ -325,9 +324,6 @@ class Vocab:
 
   def block(self, id: str) -> VocabEntry | None:
     return self._blocks.get(id)
-
-  def property(self, id: str) -> VocabEntry | None:
-    return self._properties.get(id)
 
   def function_type(self, id: str) -> VocabEntry | None:
     return self._functions.get(id)
@@ -345,8 +341,7 @@ class Vocab:
     ]
 
   def dpts_for_role(self, role_id: str, function_types: list[str] | None = None) -> set[str]:
-    extension: str | list[str] = self._roles.get(role_id, {}).get("dpt", [])
-    dpts = set(extension.split() if isinstance(extension, str) else extension)
+    dpts: set[str] = set()
     for point in self.function_points_for_role(role_id, function_types):
       dpts.update(point["dpt"].split())
     return dpts
@@ -371,7 +366,7 @@ def load_vocabulary_file(path: Path) -> VocabData:
   if not path.exists():
     return {}
   data = _read_yaml(path)
-  model = ExtensionsFile if path.name == "extensions.yaml" else StandardVocabulary
+  model = StandardVocabulary
   return cast(VocabData, model.model_validate(data).model_dump(exclude_unset=True))
 
 
@@ -381,7 +376,6 @@ def load_vocab(root: Path) -> Vocab:
   domains = directory / "domains.yaml"
   return Vocab(
     load_vocabulary_file(directory / "standard.yaml"),
-    load_vocabulary_file(directory / "extensions.yaml"),
     functions=FunctionsFile.model_validate(_read_yaml(functions)).root
     if functions.exists()
     else [],

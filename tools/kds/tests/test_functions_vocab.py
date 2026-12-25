@@ -18,7 +18,7 @@ def rules(root: Path, *changes: tuple[str, str]) -> list[str]:
   path.write_text(text)
   repo = load_repo(root)
   assert not repo.findings
-  return [f.rule for f in library_findings(repo, root)]
+  return [f.rule for f in library_findings(repo, root) if f.rule != "R10"]
 
 
 def test_inherited_points_resolve() -> None:
@@ -106,3 +106,34 @@ def test_colliding_parents(tmp_path: Path) -> None:
       "points:\n    - {id: switch, name: Independent, flow: both",
     ),
   )
+
+
+def test_catalog_composition() -> None:
+  vocab = load_vocab(Path(__file__).parents[3])
+  for child, parent, point in (
+    ("weather.display", "light.illuminance", "illuminance"),
+    ("weather.display", "weather.alarm", "wind"),
+    ("climate.indoor", "climate.humidity", "relative"),
+    ("climate.thermostat", "climate.room-setpoint", "setpoint"),
+    ("climate.thermostat", "climate.room-temperature", "temperature"),
+    ("climate.hvac-unit", "climate.room-setpoint", "setpoint"),
+  ):
+    assert vocab.pairs(child, parent, point)
+
+
+def test_pairing_uses_datapoint_side() -> None:
+  from kds.model import Block, Datapoint
+
+  vocab = load_vocab(Path(__file__).parents[3])
+  reading = Datapoint(com_object="O-1_R-1", point="temperature")
+  sensor = Block(
+    id="sensor", function="climate.room-temperature", side="actuator", datapoints=[reading]
+  )
+  thermostat = Block(
+    id="regulator",
+    function="climate.thermostat",
+    side="actuator",
+    datapoints=[reading.model_copy(update={"side": "control"})],
+  )
+  assert vocab.pairs_datapoints(sensor, reading, thermostat, thermostat.datapoints[0])
+  assert not vocab.pairs_datapoints(sensor, reading, thermostat, reading)

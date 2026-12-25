@@ -70,35 +70,3 @@ def test_dpts_for_role(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
   assert vocab.dpts_for_role("DR-3") == set()
   assert vocab.role("DR-1") == {"id": "DR-1", "number": 1, "name": "Switch"}
   assert vocab.function_type("FT-1") is not None
-  assert vocab.property("PID-999-1") == {"id": "PID-999-1"}
-
-
-def test_extension_lookup(tmp_path: Path) -> None:
-  vocab_dir = tmp_path / "vocab"
-  vocab_dir.mkdir()
-  (vocab_dir / "extensions.yaml").write_text(
-    """roles:
-  - id: XDR-RawInput
-    name: Raw input
-    description: An uninterpreted binary input.
-    rationale: The use case is outside the standard role set.
-    dpt: [DPST-1-1]
-blocks:
-  - id: XFB-RawInput
-    name: Raw input block
-    description: A binary input.
-    roles: [XDR-RawInput]
-    rationale: The input has no assigned application function.
-properties:
-  - id: XPID-input-mode
-    name: Input mode
-    description: Sets the input mode.
-    rationale: Used for raw inputs.
-""",
-    encoding="utf-8",
-  )
-  vocab = load_vocab(tmp_path)
-  assert vocab.role("XDR-RawInput") is not None
-  assert vocab.block("XFB-RawInput") is not None
-  assert vocab.property("XPID-input-mode") is not None
-  assert vocab.dpts_for_role("XDR-RawInput") == {"DPST-1-1"}

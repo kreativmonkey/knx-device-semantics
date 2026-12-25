@@ -24,6 +24,10 @@ def test_bundle_matches_schema(
   monkeypatch.chdir(tmp_path)
   app_dir = scaffold(read_application(application_xml), tmp_path, "example")
   assert main(["vocab", "update", str(_MASTER)]) == 0
+  (tmp_path / "vocab/functions.yaml").write_text(
+    (Path(__file__).parent / "fixtures/switch.yaml").read_text()
+  )
+  (tmp_path / "vocab/domains.yaml").write_text("[light]")
   alternate = tmp_path / "alternate.xml"
   alternate.write_text(application_xml.read_text().replace("ABCD", "EEEE"))
   with (app_dir / "application.yaml").open("a", encoding="utf-8") as file:
@@ -37,10 +41,9 @@ def test_bundle_matches_schema(
   )
   (module / "semantics.yaml").write_text(
     "verification: documentation\nsource: https://example.com/manual\nblocks:\n"
-    "  - id: button-{n}\n    block: FB-Example\n    channel: CH-BTN\n"
-    '    datapoints: [{com_object: "name:BTN_{n}In1", role: DR-1}]\n'
-    "    when: {all: [{param: P-1_R-1, in: [1]}]}\n"
-    "    parameters: [{property: PID-999-1, param: P-1_R-1, map: {1: 20}}]\n",
+    "  - id: button-{n}\n    function: light.switch\n    side: actuator\n    channel: CH-BTN\n"
+    '    datapoints: [{com_object: "name:BTN_{n}In1", point: switch}]\n'
+    "    when: {all: [{param: P-1_R-1, in: [1]}]}\n",
     encoding="utf-8",
   )
   assert main(["fingerprint", str(application_xml), "--variant", "example", "--subset"]) == 0
@@ -82,7 +85,7 @@ def test_bundle_matches_schema(
   assert first["datapoints"][0]["com_object"] == "O-11_R-1"
   assert second["datapoints"][0]["com_object"] == "O-12_R-1"
   assert first["when"]["all"][0]["in"] == [1]
-  assert first["parameters"][0]["map"] == {"1": 20}
+  assert "parameters" not in first
   activation = application["activation"]
   assert activation["expressions"][activation["refs"][first["id"]]] is True
 
@@ -97,7 +100,7 @@ def test_bundle_roundtrip_preserves_the_activation_expression_order() -> None:
     "data_version": "2026.12.12",
     "vocabulary": {
       "standard": {},
-      "extensions": {"roles": [], "blocks": [], "properties": []},
+      "functions": [],
     },
     "library": {"profile_types": []},
     "families": {"families": {}},
@@ -109,7 +112,7 @@ def test_bundle_roundtrip_preserves_the_activation_expression_order() -> None:
         "hash": "ABCD",
         "name": "Relay",
         "blocks": [
-          {"id": "relay", "block": "FB-Example", "datapoints": []},
+          {"id": "relay", "function": "light.switch", "side": "actuator", "datapoints": []},
         ],
         "profiles": [],
         "activation": ActivationTable.from_refs(
@@ -188,7 +191,9 @@ def test_reader_rejects_invalid_rows(
     profiles=[],
     has_activation=False,
   )
-  template: dict[str, object] = {"block": {"id": slot, "block": "FB-Example", "datapoints": []}}
+  template: dict[str, object] = {
+    "block": {"id": slot, "function": "light.switch", "side": "actuator", "datapoints": []}
+  }
   from kds.bundle import BlockTemplate
 
   bundle = CompactBundle.model_construct(

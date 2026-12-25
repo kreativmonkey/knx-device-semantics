@@ -62,8 +62,8 @@ def test_scaffold_keeps_filled_entries(tmp_path: Path, application_xml: Path) ->
   base.mkdir(parents=True)
   original = (
     "verification: documentation # retained\nblocks:\n"
-    "  - id: existing-switch\n    block: FB-Example\n    datapoints:\n"
-    "      - com_object: O-10_R-1 # device label\n        role: DR-1 # keep rationale\n"
+    "  - id: existing-switch\n    function: light.switch\n    side: actuator\n    datapoints:\n"
+    "      - com_object: O-10_R-1 # device label\n        point: switch # keep rationale\n"
   )
   (base / "semantics.yaml").write_text(original, encoding="utf-8")
   (base / "profiles.yaml").write_text("profiles: [] # retained\n", encoding="utf-8")

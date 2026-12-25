@@ -131,8 +131,8 @@ def test_validator_flags_repeated_visibility(tmp_path: Path, application_xml: Pa
     "verification: inferred\n"
     "blocks:\n"
     "  - id: output\n"
-    "    block: FB-Example\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "    function: light.switch\n    side: actuator\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   semantics.write_text(block + "    when: {all: [{param: P-1_R-1, in: [1]}]}\n")
   assert any(
