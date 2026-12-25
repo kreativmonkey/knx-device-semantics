@@ -455,7 +455,6 @@ profile_types:
     title: Enable a function lock
     description: Exposes an input that inhibits a device function.
     rationale: A lock controls how subsequent commands are handled.
-    standard_candidate: DR-1
     requires:
       - function: system.lock
         side: actuator
@@ -465,7 +464,6 @@ profile_types:
     title: Control display wake-up from presence
     description: Receives presence from the bus to manage a display's operating state.
     rationale: An occupied space can keep a display awake independently of its controls.
-    standard_candidate: DR-2
     requires:
       - function: presence.occupancy
         side: control
@@ -475,7 +473,6 @@ profile_types:
     title: Display a configured message
     description: Shows a configured notification or alarm when a trigger arrives.
     rationale: Message triggers can represent several kinds of event on the same display.
-    standard_candidate: DR-7
     requires:
       - function: system.display
         side: actuator
@@ -486,7 +483,6 @@ profile_types:
     description: Shows live status text received as a KNX string.
     rationale: String inputs give feedback for devices and services without a dedicated display
       role.
-    standard_candidate: DR-2
     requires:
       - function: system.display
         side: actuator
@@ -496,7 +492,6 @@ profile_types:
     title: Select display day and night modes
     description: Receives a time-of-day signal to change display behavior.
     rationale: Display modes depend on the environmental state rather than a lighting load.
-    standard_candidate: DR-2
     requires:
       - function: time.day-night
         side: control
@@ -506,7 +501,6 @@ profile_types:
     title: Receive a display brightness value
     description: Receives an absolute brightness level for a display.
     rationale: A display is configured independently of the room lighting.
-    standard_candidate: DR-14
     requires:
       - function: system.display
         side: actuator
@@ -516,7 +510,6 @@ profile_types:
     title: Show a bus value on an indicator
     description: Displays a received state or threshold on a status indicator.
     rationale: Indicators can use a numeric value as well as binary feedback.
-    standard_candidate: DR-2
     requires:
       - function: system.indicator
         side: actuator

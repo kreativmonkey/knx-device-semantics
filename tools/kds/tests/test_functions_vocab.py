@@ -137,3 +137,14 @@ def test_pairing_uses_datapoint_side() -> None:
   )
   assert vocab.pairs_datapoints(sensor, reading, thermostat, thermostat.datapoints[0])
   assert not vocab.pairs_datapoints(sensor, reading, thermostat, reading)
+
+
+def test_motion_gateway_uses_single_sender() -> None:
+  from ruamel.yaml import YAML
+
+  from kds.model import SemanticsFile
+
+  path = Path(__file__).parents[3] / "modules/mdt/dali-gateway/semantics.yaml"
+  source: object = YAML(typ="safe").load(path)  # pyright: ignore[reportUnknownMemberType]
+  block = next(b for b in SemanticsFile.model_validate(source).blocks if b.id == "motion-switch")
+  assert (block.function, block.side) == ("presence.light-control", "control")

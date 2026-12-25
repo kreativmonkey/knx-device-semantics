@@ -82,6 +82,7 @@ CASES: list[tuple[type[BaseModel], Mapping[str, object], Mapping[str, object]]] 
   (ProfilesFile, {"profiles": [PROFILE]}, {"profiles": False}),
   (RequiredBlock, REQUIRED_BLOCK, REQUIRED_BLOCK | {"points": [1]}),
   (LibraryProfileType, PROFILE_TYPE, PROFILE_TYPE | {"title": " "}),
+  (LibraryProfileType, PROFILE_TYPE, PROFILE_TYPE | {"standard_candidate": "DR-1"}),
   (LibraryProfilesFile, {"profile_types": [PROFILE_TYPE]}, {"profile_types": [None]}),
   (ModuleFile, MODULE, MODULE | {"id": "no-module-namespace"}),
 ]

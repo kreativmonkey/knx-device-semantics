@@ -531,7 +531,6 @@ class LibraryProfileType(_SourceModel):
   )
   requires: list[RequiredBlock]
   rationale: _Text | None = None
-  standard_candidate: str | None = None
 
 
 class LibraryProfilesFile(_SourceModel):

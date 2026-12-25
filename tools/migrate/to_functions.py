@@ -90,6 +90,7 @@ if not check:
       )
       if profile["id"] == "button.short-switch-long-blind" and item["function"] == "input.button":
         item["side"] = "control"
+    profile.pop("standard_candidate", None)
   yaml.dump(profiles, path)
   path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
   path = Path("vocab/dpt-equivalences.yaml")
