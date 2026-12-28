@@ -177,3 +177,26 @@ def test_legacy_relay_outputs_stay_within_the_physical_bank(mdt_repo: Repo) -> N
     count = int(path.name.split("-")[2].removesuffix("f"))
     blocks = expand_application(mdt_repo, entry, "21").blocks
     assert {b.output for b in blocks if b.output} == {f"load-{i + 1}" for i in range(count)}
+
+
+@pytest.mark.parametrize(
+  ("directory", "alias", "central_count"),
+  [
+    ("M-0083/0011-switch-6f-power", "mdt/relay-3", 1),
+    ("M-0083/0012-switch-3f-power", "mdt/function-lock", 1),
+    ("M-0083/001B-dimmer-4f-legacy-layout", "mdt/switch", 1),
+    ("M-0083/00E6-rf-akk2up", "mdt/rf-relay-central-ungated", 1),
+    ("M-0083/00C9-rf-gta8", "mdt/rf-button-central-four-relays", 2),
+    ("M-0008/C030-dali-gateway-colour-2f", "gira/dali-1-central", 16),
+  ],
+)
+def test_central_ets_placement(
+  mdt_repo: Repo, directory: str, alias: str, central_count: int
+) -> None:
+  entry = mdt_repo.applications[_ROOT / "devices" / directory]
+  for version in entry.application.versions:
+    blocks = expand_application(mdt_repo, entry, version).blocks
+    shared = [b for b in blocks if b.id.startswith(f"{alias}#") and b.central]
+    assert len(shared) == central_count
+    assert all(b.channel and b.output is None for b in shared)
+    assert any(b.channel and not b.central for b in blocks)
