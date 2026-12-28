@@ -166,3 +166,14 @@ def test_output_facts(mdt_repo: Repo) -> None:
   assert dimmer["mdt/dimmer-output#2/switch-2"].output == "load-2"
   assert dimmer["mdt/dimmer-paired#1/absolute-2"].output == "pair-1"
   assert dimmer["mdt/staircase#8/staircase-2"].output == "pair-1"
+
+
+def test_legacy_relay_outputs_stay_within_the_physical_bank(mdt_repo: Repo) -> None:
+  for path, entry in mdt_repo.applications.items():
+    if "-switch-" not in path.name or not path.name.endswith("-legacy-layout"):
+      continue
+    if "21" not in entry.application.versions:
+      continue
+    count = int(path.name.split("-")[2].removesuffix("f"))
+    blocks = expand_application(mdt_repo, entry, "21").blocks
+    assert {b.output for b in blocks if b.output} == {f"load-{i + 1}" for i in range(count)}
