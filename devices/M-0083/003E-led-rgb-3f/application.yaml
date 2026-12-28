@@ -62,6 +62,7 @@ includes:
     alias: mdt/led-dimmer-with-white-mode
     blocks: [absolute-11, absolute-2-2, absolute-2, switch-status-2, brightness-status-2]
     instances: 1..2
+    output: load-{n}
     addressing: name_template
     instance_bindings:
       absolute-11-object-1: [O-3_R-10003, O-19_R-6]
@@ -84,6 +85,7 @@ includes:
     alias: mdt/led-parallel-output
     blocks: [absolute-12, absolute-2, switch-status-3]
     instances: 1..1
+    output: pair-{n}
     addressing: name_template
     instance_bindings:
       absolute-12-object-1: O-3_R-149
@@ -100,6 +102,7 @@ includes:
     alias: mdt/led-individual-dimmer
     blocks: [absolute-11, absolute-2, switch-status-2]
     instances: 1..1
+    output: load-3
     addressing: name_template
     instance_bindings:
       absolute-11-object-1: O-35_R-11
@@ -116,6 +119,7 @@ includes:
     alias: mdt/led-central-dimming
     blocks: [absolute-19]
     instances: 1..1
+    central: true
     addressing: name_template
     instance_bindings:
       absolute-19-object-1: O-137_R-10061
@@ -139,6 +143,7 @@ includes:
     alias: mdt/led-rgb-subchannel
     blocks: [absolute-15, brightness-status-2]
     instances: 1..3
+    output: [load-3, load-2, load-1]
     addressing: name_template
     instance_bindings:
       absolute-15-object-1: [O-35_R-195, O-19_R-277, O-3_R-275]
@@ -153,6 +158,7 @@ includes:
     alias: mdt/led-auxiliary-relay
     blocks: [switch-5, switch-status-4]
     instances: 1..1
+    output: auxiliary
     addressing: name_template
     instance_bindings:
       switch-5-object-1: O-141_R-19
@@ -220,6 +226,7 @@ includes:
     alias: mdt/staircase
     blocks: [staircase-2]
     instances: 1..6
+    output: [load-1, load-2, load-3, pair-1, null, null]
     addressing: name_template
     instance_bindings:
       staircase-2-object-1: [O-1_R-10001, O-17_R-33, O-33_R-15, O-1_R-154, O-65_R-284, O-65_R-197]
@@ -228,6 +235,8 @@ includes:
     alias: mdt/lock
     blocks: [lock-2]
     instances: 1..24
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, pair-1, pair-1, null, null, null, null, null,
+        null, null, null, load-1, load-1, load-2, load-2, pair-1, pair-1, load-3, load-3]
     addressing: name_template
     instance_bindings:
       lock-2-object-1: [O-6_R-10006, O-7_R-93, O-22_R-43, O-23_R-49, O-38_R-22, O-39_R-25, O-6_R-156,
@@ -247,6 +256,7 @@ includes:
     alias: mdt/scenes
     blocks: [scenes]
     instances: 1..13
+    output: [null, load-1, load-1, load-2, load-2, load-3, load-3, pair-1, pair-1, null, null, null, null]
     addressing: name_template
     instance_bindings:
       scenes-object-1: [O-138_R-21, O-9_R-58, O-9_R-60, O-25_R-75, O-25_R-82, O-41_R-29, O-41_R-30,
@@ -264,6 +274,7 @@ includes:
     alias: mdt/forced-switch
     blocks: [forced-switch]
     instances: 1..12
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, pair-1, pair-1, null, null, null, null]
     addressing: name_template
     instance_bindings:
       forced-switch-object-1: [O-6_R-91, O-7_R-94, O-22_R-44, O-23_R-50, O-38_R-23, O-39_R-26, O-6_R-157,
@@ -273,6 +284,7 @@ includes:
     alias: mdt/priority-brightness
     blocks: [priority-brightness]
     instances: 1..12
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, pair-1, pair-1, null, null, null, null]
     addressing: name_template
     instance_bindings:
       priority-brightness-object-1: [O-6_R-92, O-7_R-95, O-22_R-45, O-23_R-74, O-38_R-24, O-39_R-28,

@@ -45,6 +45,7 @@ includes:
     alias: mdt/dimmer-output
     blocks: [absolute, absolute-2, switch-2]
     instances: "1..4"
+    output: load-{n}
     addressing: name_template
     instance_bindings:
       absolute-object-1: [O-5_R-17, O-37_R-65, O-69_R-161, O-101_R-209]
@@ -62,6 +63,7 @@ includes:
     alias: mdt/dimmer-paired
     blocks: [absolute-3, absolute-2, switch-3]
     instances: "1..2"
+    output: pair-{n}
     addressing: name_template
     instance_bindings:
       absolute-3-object-1: [O-5_R-113, O-69_R-257]
@@ -79,6 +81,7 @@ includes:
     alias: mdt/dimmer-central
     blocks: [absolute-4]
     instances: "1..1"
+    central: true
     addressing: name_template
     instance_bindings:
       absolute-4-object-1: O-130_R-3
@@ -88,6 +91,7 @@ includes:
     alias: mdt/staircase
     blocks: [staircase-2]
     instances: "1..12"
+    output: [load-1, load-2, load-2, load-3, load-3, load-4, load-4, pair-1, pair-2, pair-1, pair-2, load-1]
     addressing: name_template
     instance_bindings:
       staircase-2-object-1: [O-1_R-27, O-33_R-75, O-34_R-76, O-65_R-171, O-66_R-172, O-97_R-219, O-98_R-220,
@@ -97,6 +101,9 @@ includes:
     alias: mdt/lock
     blocks: [lock-2]
     instances: "1..24"
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2,
+        pair-2, load-1, load-1, pair-1, pair-1, load-3, load-3, load-4, load-4, pair-2,
+        pair-2, load-2, load-2]
     addressing: name_template
     instance_bindings:
       lock-2-object-1: [O-8_R-32, O-9_R-36, O-40_R-80, O-41_R-84, O-72_R-176, O-73_R-180, O-104_R-224,
@@ -108,6 +115,8 @@ includes:
     alias: mdt/scenes
     blocks: [scenes]
     instances: "1..13"
+    output: [null, load-1, load-1, load-2, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2, pair-2,
+        load-2]
     addressing: name_template
     instance_bindings:
       scenes-object-1: [O-131_R-4, O-11_R-40, O-11_R-41, O-43_R-88, O-75_R-184, O-75_R-185, O-107_R-232,
@@ -125,6 +134,7 @@ includes:
     alias: mdt/forced-switch
     blocks: [forced-switch]
     instances: "1..12"
+    output: [load-1, load-1, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2, pair-2, load-2, load-2]
     addressing: name_template
     instance_bindings:
       forced-switch-object-1: [O-8_R-34, O-9_R-38, O-72_R-178, O-73_R-182, O-104_R-226, O-105_R-230,
@@ -134,6 +144,7 @@ includes:
     alias: mdt/priority-brightness
     blocks: [priority-brightness]
     instances: "1..12"
+    output: [load-1, load-1, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2, pair-2, load-2, load-2]
     addressing: name_template
     instance_bindings:
       priority-brightness-object-1: [O-8_R-35, O-9_R-39, O-72_R-179, O-73_R-183, O-104_R-227, O-105_R-231,
@@ -143,6 +154,7 @@ includes:
     alias: mdt/active-power
     blocks: [active-power]
     instances: "1..6"
+    output: [load-1, load-2, pair-1, load-3, load-4, pair-2]
     addressing: name_template
     instance_bindings:
       active-power-object-1: [O-20_R-49, O-52_R-97, O-20_R-145, O-84_R-193, O-116_R-242, O-84_R-290]
@@ -151,6 +163,8 @@ includes:
     alias: mdt/fault-status
     blocks: [fault-status]
     instances: "1..18"
+    output: [load-1, load-1, load-2, load-2, load-2, load-1, load-3, load-3, load-3, load-4, load-4,
+        load-4, pair-1, pair-1, pair-1, pair-2, pair-2, pair-2]
     addressing: name_template
     instance_bindings:
       fault-status-object-1: [O-24_R-21, O-26_R-53, {first: O-56_R-69, count: 3, stride: [1, 1]}, O-25_R-22, {
@@ -161,6 +175,7 @@ includes:
     alias: mdt/diagnostic-text
     blocks: [diagnostic-text]
     instances: "1..6"
+    output: [load-1, load-2, load-4, load-3, pair-1, pair-2]
     addressing: name_template
     instance_bindings:
       diagnostic-text-object-1: [O-28_R-54, O-60_R-102, O-124_R-246, O-92_R-198, O-28_R-150, O-92_R-294]

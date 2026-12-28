@@ -27,18 +27,38 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/switch
     blocks: [switch-4]
-    instances: 1..27
+    instances: "1..1"
+    output: load-1
     addressing: name_template
     instance_bindings:
-      switch-4-object-1: [O-0_R-10000, O-135_R-10060, O-141_R-19, O-0_R-72, O-16_R-17, O-32_R-14, O-48_R-46, {
-            first: O-16_R-101, count: 3, stride: [16, 5]}, O-64_R-115, O-0_R-152, O-32_R-171, {first:
-              O-0_R-208, count: 3, stride: [16, 2]}, O-64_R-278, O-0_R-280, O-16_R-282, O-0_R-347, {first:
-              O-0_R-348, count: 3, stride: [16, 7]}, O-64_R-367, O-32_R-327, O-48_R-331, O-98_R-405]
-    irregular_bindings: Native IDs outside the series remain explicit in switch-4-object-1 (O-0_R-10000, O-135_R-10060).
+      switch-4-object-1: O-0_R-10000
+  - module: mdt/dimmer-actuator
+    alias: mdt/switch
+    blocks: [switch-4]
+    instances: "2..2"
+    central: true
+    addressing: name_template
+    instance_bindings:
+      switch-4-object-1: O-135_R-10060
+  - module: mdt/dimmer-actuator
+    alias: mdt/switch
+    blocks: [switch-4]
+    instances: "3..27"
+    output: [auxiliary, load-1, load-2, load-3, load-4, load-2, load-3, load-4, null, pair-1, pair-2,
+        load-1, load-2, load-3, null, load-1, load-2, load-1, load-1, load-2, load-3, null,
+        load-3, load-4, null]
+    addressing: name_template
+    instance_bindings:
+      switch-4-object-1: [O-141_R-19, O-0_R-72, O-16_R-17, O-32_R-14, O-48_R-46, O-16_R-101, O-32_R-106, O-48_R-111,
+        O-64_R-115, O-0_R-152, O-32_R-171, O-0_R-208, O-16_R-210, O-32_R-212, O-64_R-278,
+        O-0_R-280, O-16_R-282, O-0_R-347, O-0_R-348, O-16_R-355, O-32_R-362, O-64_R-367,
+        O-32_R-327, O-48_R-331, O-98_R-405]
+    irregular_bindings: The selected refs follow ETS mode and object order.
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase-2]
     instances: 1..11
+    output: [load-1, load-2, load-3, load-4, null, pair-1, pair-2, null, null, null, null]
     addressing: name_template
     instance_bindings:
       staircase-2-object-1: [O-1_R-10001, O-17_R-33, O-33_R-15, O-49_R-51, O-65_R-116, O-1_R-154, O-33_R-173,
@@ -47,36 +67,80 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/relative
     blocks: [relative-3]
-    instances: 1..53
+    instances: "1..1"
+    output: load-1
     addressing: name_template
     instance_bindings:
-      relative-3-object-1: [O-2_R-10002, O-136_R-20, O-2_R-47, O-18_R-4, O-34_R-10, O-50_R-27, {first:
-              O-18_R-102, count: 3, stride: [16, 5]}, {first: O-71_R-122, count: 3, stride: [1, 1]},
-            O-78_R-129, O-79_R-130, O-2_R-153, O-34_R-172, {first: O-2_R-190, count: 3, stride: [16, 2]},
-            O-71_R-203, O-73_R-205, O-79_R-207, O-2_R-274, O-18_R-276, O-72_R-279, O-78_R-298, O-79_R-299,
-            O-79_R-196, O-79_R-219, O-2_R-349, O-2_R-350, O-18_R-356, O-34_R-363, O-78_R-379, O-78_R-380,
-            O-79_R-381, O-79_R-382, O-79_R-41, O-78_R-323, O-79_R-324, O-34_R-328, O-50_R-332, O-104_R-415,
-            O-105_R-416, O-104_R-429, O-105_R-430, O-105_R-432, O-2_R-475, {first: O-2_R-477, count: 4,
-              stride: [16, 2]}, O-34_R-485]
-    irregular_bindings: Native IDs outside the series remain explicit in relative-3-object-1 (O-2_R-10002, O-136_R-20).
+      relative-3-object-1: O-2_R-10002
+  - module: mdt/dimmer-actuator
+    alias: mdt/relative
+    blocks: [relative-3]
+    instances: "2..2"
+    central: true
+    addressing: name_template
+    instance_bindings:
+      relative-3-object-1: O-136_R-20
+  - module: mdt/dimmer-actuator
+    alias: mdt/relative
+    blocks: [relative-3]
+    instances: "3..53"
+    output: [load-1, load-2, load-3, load-4, load-2, load-3, load-4, null, null, null, null, null, pair-1,
+        pair-2, load-1, load-2, load-3, null, null, null, load-1, load-2, null, null, null,
+        null, null, load-1, load-1, load-2, load-3, null, null, null, null, null, null, null,
+        load-3, load-4, null, null, null, null, null, load-1, pair-1, load-2, load-3, load-4,
+        pair-2]
+    addressing: name_template
+    instance_bindings:
+      relative-3-object-1: [O-2_R-47, O-18_R-4, O-34_R-10, O-50_R-27, O-18_R-102, O-34_R-107, O-50_R-112, O-71_R-122,
+        O-72_R-123, O-73_R-124, O-78_R-129, O-79_R-130, O-2_R-153, O-34_R-172, O-2_R-190,
+        O-18_R-192, O-34_R-194, O-71_R-203, O-73_R-205, O-79_R-207, O-2_R-274, O-18_R-276,
+        O-72_R-279, O-78_R-298, O-79_R-299, O-79_R-196, O-79_R-219, O-2_R-349, O-2_R-350,
+        O-18_R-356, O-34_R-363, O-78_R-379, O-78_R-380, O-79_R-381, O-79_R-382, O-79_R-41,
+        O-78_R-323, O-79_R-324, O-34_R-328, O-50_R-332, O-104_R-415, O-105_R-416, O-104_R-429,
+        O-105_R-430, O-105_R-432, O-2_R-475, O-2_R-477, O-18_R-479, O-34_R-481, O-50_R-483,
+        O-34_R-485]
+    irregular_bindings: The selected refs follow ETS mode and object order.
   - module: mdt/dimmer-actuator
     alias: mdt/brightness
     blocks: [brightness-2]
-    instances: 1..48
+    instances: "1..1"
+    output: load-1
     addressing: name_template
     instance_bindings:
-      brightness-2-object-1: [O-3_R-10003, O-137_R-10061, O-3_R-48, O-19_R-6, O-35_R-11, O-51_R-38, {first:
-              O-19_R-103, count: 3, stride: [16, 5]}, O-69_R-120, O-70_R-121, O-74_R-125, O-76_R-127,
-            O-3_R-149, O-35_R-168, {first: O-3_R-191, count: 3, stride: [16, 2]}, O-69_R-201, O-70_R-202,
-            O-76_R-206, O-3_R-275, O-19_R-277, O-74_R-294, O-76_R-296, O-3_R-351, O-3_R-352, O-19_R-357,
-            O-35_R-364, O-74_R-371, O-74_R-372, O-76_R-375, O-76_R-376, O-76_R-40, O-74_R-263, O-76_R-269,
-            O-35_R-329, O-51_R-333, O-100_R-410, O-102_R-412, O-100_R-423, O-102_R-425, O-102_R-431,
-            O-3_R-476, {first: O-3_R-478, count: 4, stride: [16, 2]}]
-    irregular_bindings: Native IDs outside the series remain explicit in brightness-2-object-1 (O-3_R-10003, O-137_R-10061).
+      brightness-2-object-1: O-3_R-10003
+  - module: mdt/dimmer-actuator
+    alias: mdt/brightness
+    blocks: [brightness-2]
+    instances: "2..2"
+    central: true
+    addressing: name_template
+    instance_bindings:
+      brightness-2-object-1: O-137_R-10061
+  - module: mdt/dimmer-actuator
+    alias: mdt/brightness
+    blocks: [brightness-2]
+    instances: "3..48"
+    output: [load-1, load-2, load-3, load-4, load-2, load-3, load-4, null, null, null, null, pair-1,
+        pair-2, load-1, load-2, load-3, null, null, null, load-1, load-2, null, null, load-1,
+        load-1, load-2, load-3, null, null, null, null, null, null, null, load-3, load-4,
+        null, null, null, null, null, load-1, pair-1, load-2, load-3, load-4]
+    addressing: name_template
+    instance_bindings:
+      brightness-2-object-1: [O-3_R-48, O-19_R-6, O-35_R-11, O-51_R-38, O-19_R-103, O-35_R-108, O-51_R-113, O-69_R-120,
+        O-70_R-121, O-74_R-125, O-76_R-127, O-3_R-149, O-35_R-168, O-3_R-191, O-19_R-193,
+        O-35_R-195, O-69_R-201, O-70_R-202, O-76_R-206, O-3_R-275, O-19_R-277, O-74_R-294,
+        O-76_R-296, O-3_R-351, O-3_R-352, O-19_R-357, O-35_R-364, O-74_R-371, O-74_R-372,
+        O-76_R-375, O-76_R-376, O-76_R-40, O-74_R-263, O-76_R-269, O-35_R-329, O-51_R-333,
+        O-100_R-410, O-102_R-412, O-100_R-423, O-102_R-425, O-102_R-431, O-3_R-476, O-3_R-478,
+        O-19_R-480, O-35_R-482, O-51_R-484]
+    irregular_bindings: The selected refs follow ETS mode and object order.
   - module: mdt/dimmer-actuator
     alias: mdt/brightness-status
     blocks: [brightness-status-2]
     instances: 1..35
+    output: [load-1, load-1, load-2, load-3, load-4, load-2, load-3, load-4, null, null, pair-1, pair-2,
+        load-1, load-2, load-3, null, null, null, null, null, null, load-1, load-2, null,
+        null, load-1, load-1, load-2, load-3, null, null, load-3, load-4, null, null]
     addressing: name_template
     instance_bindings:
       brightness-status-2-object-1: [O-5_R-10005, O-5_R-3, O-21_R-5, O-37_R-13, O-53_R-42, O-21_R-105,
@@ -89,6 +153,10 @@ includes:
     alias: mdt/lock
     blocks: [lock-2]
     instances: 1..44
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2,
+        pair-2, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        null, null, null, null, null, null, null, load-1, load-1, load-2, load-2, pair-1,
+        pair-1, load-3, load-3, load-4, load-4, pair-2, pair-2]
     addressing: name_template
     instance_bindings:
       lock-2-object-1: [O-6_R-10006, O-7_R-93, O-22_R-43, O-23_R-49, O-38_R-22, O-39_R-25, O-54_R-53,
@@ -110,6 +178,8 @@ includes:
     alias: mdt/scenes
     blocks: [scenes]
     instances: 1..23
+    output: [null, load-1, load-1, load-2, load-2, load-3, load-3, load-4, load-4, null, null, pair-1,
+        pair-1, pair-2, pair-2, null, null, null, null, null, null, null, null]
     addressing: name_template
     instance_bindings:
       scenes-object-1: [O-138_R-21, O-9_R-58, O-9_R-60, O-25_R-75, O-25_R-82, O-41_R-29, O-41_R-30,
@@ -128,6 +198,8 @@ includes:
     alias: mdt/forced-switch
     blocks: [forced-switch]
     instances: 1..22
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2,
+        pair-2, null, null, null, null, null, null, null, null, null, null]
     addressing: name_template
     instance_bindings:
       forced-switch-object-1: [O-6_R-91, O-7_R-94, O-22_R-44, O-23_R-50, O-38_R-23, O-39_R-26, O-54_R-54,
@@ -138,6 +210,8 @@ includes:
     alias: mdt/priority-brightness
     blocks: [priority-brightness]
     instances: 1..23
+    output: [load-1, load-1, load-2, load-2, load-3, load-3, load-4, load-4, pair-1, pair-1, pair-2,
+        pair-2, null, null, null, null, null, null, null, null, null, null, null]
     addressing: name_template
     instance_bindings:
       priority-brightness-object-1: [O-6_R-92, O-7_R-95, O-22_R-45, O-23_R-74, O-38_R-24, O-39_R-28,

@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from kds.expand import expand_application
+from kds.model import Block
 from kds.repo import Repo, load_repo
 from kds.validate.rules_refs import block_fingerprint
 
@@ -139,3 +140,29 @@ def test_valve_position_direction_follows_bound_objects(mdt_repo: Repo) -> None:
             flags_seen.add(flags)
             assert ("T" if (dp.side or block.side) == "control" else "W") in flags
   assert {"CW", "CRT", "CT"} <= flags_seen
+
+
+def test_output_facts(mdt_repo: Repo) -> None:
+  def blocks(variant: str, version: str) -> dict[str, Block]:
+    entry = mdt_repo.applications[_ROOT / "devices/M-0083" / variant]
+    return {b.id: b for b in expand_application(mdt_repo, entry, version).blocks}
+
+  relay = blocks("0007-switch-24f", "23")
+  assert relay["mdt/relay#1/relay"].alternative_functions == ["energy.socket"]
+  assert relay["mdt/relay-2#1/relay-2"].central
+  blind = blocks("0029-blind-4f", "38")
+  assert blind["mdt/blind-2#1/blind-2"].central
+  assert blind["mdt/blind-position#2/blind-position"].central
+  for block in blind.values():
+    for point in block.datapoints:
+      number = int(point.com_object.split("_")[0][2:])
+      if number >= 23:
+        assert block.output == f"motor-{1 + (number - 23) // 29}"
+      else:
+        assert block.central
+  dimmer = blocks("001B-dimmer-4f", "23")
+  assert dimmer["mdt/dimmer-central#1/absolute-4"].central
+  assert dimmer["mdt/dimmer-output#2/absolute"].output == "load-2"
+  assert dimmer["mdt/dimmer-output#2/switch-2"].output == "load-2"
+  assert dimmer["mdt/dimmer-paired#1/absolute-2"].output == "pair-1"
+  assert dimmer["mdt/staircase#8/staircase-2"].output == "pair-1"
