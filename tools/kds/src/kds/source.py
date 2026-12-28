@@ -63,7 +63,12 @@ def _tag(element: Element) -> str:
 def _elements(stream: IO[bytes]) -> Iterator[tuple[str, str, Element]]:
   retained: Element | None = None
   for event, element in etree.iterparse(
-    stream, events=("start", "end"), resolve_entities=False, no_network=True
+    stream,
+    events=("start", "end"),
+    resolve_entities=False,
+    no_network=True,
+    remove_comments=True,
+    remove_pis=True,
   ):
     tag = _tag(element)
     if event == "start" and tag in {"ParameterType", "Module"}:
