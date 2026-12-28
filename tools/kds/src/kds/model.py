@@ -155,7 +155,16 @@ class BlockMerge(_SourceModel):
 type Side = Literal["actuator", "control"]
 
 
+def _central_scope(*fields: str) -> JsonSchemaValue:
+  return {
+    "if": {"required": ["central"], "properties": {"central": {"const": True}}},
+    "then": {"properties": {field: {"type": "null"} for field in fields}},
+  }
+
+
 class ModuleInclude(_SourceModel):
+  model_config = ConfigDict(json_schema_extra=_central_scope("output"))
+
   output: _Text | list[_Text | None] | None = None
   central: bool = False
   module: _ModuleId
@@ -340,9 +349,13 @@ class Datapoint(_SourceModel):
 
 
 class BlockFields(_SourceModel):
+  model_config = ConfigDict(json_schema_extra=_central_scope("channel", "output"))
+
   id: str
   function: str
-  alternative_functions: list[str] = Field(default_factory=list[str], exclude_if=lambda v: not v)
+  alternative_functions: list[str] = Field(
+    default_factory=list[str], exclude_if=lambda v: not v, json_schema_extra={"uniqueItems": True}
+  )
   output: _Text | None = Field(default=None, exclude_if=lambda v: v is None)
   central: bool = Field(default=False, exclude_if=lambda v: not v)
   side: Side

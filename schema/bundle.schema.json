@@ -55,6 +55,16 @@
     },
     "BundleBlock": {
       "additionalProperties": false,
+      "if": {
+        "properties": {
+          "central": {
+            "const": true
+          }
+        },
+        "required": [
+          "central"
+        ]
+      },
       "properties": {
         "id": {
           "title": "Id",
@@ -69,7 +79,8 @@
             "type": "string"
           },
           "title": "Alternative Functions",
-          "type": "array"
+          "type": "array",
+          "uniqueItems": true
         },
         "output": {
           "anyOf": [
@@ -165,6 +176,16 @@
         "side",
         "datapoints"
       ],
+      "then": {
+        "properties": {
+          "channel": {
+            "type": "null"
+          },
+          "output": {
+            "type": "null"
+          }
+        }
+      },
       "title": "BundleBlock",
       "type": "object"
     },

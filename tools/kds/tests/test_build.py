@@ -65,6 +65,11 @@ def test_bundle_matches_schema(
   Draft202012Validator.check_schema(schema)
   Draft202012Validator(schema).validate(packed)  # pyright: ignore[reportUnknownMemberType]
   assert packed["bundle_version"] == "3.0.0"
+  template = packed["block_templates"][0]["block"]
+  assert {"output", "alternative_functions", "central"}.isdisjoint(template)
+  template["central"] = True
+  assert not Draft202012Validator(schema).is_valid(packed)  # pyright: ignore[reportUnknownMemberType]
+  del template["central"]
   assert len(packed["block_templates"]) == 1
   assert document == build_bundle(tmp_path, "2026.12.10")
   expanded = tmp_path / "expanded.json"
