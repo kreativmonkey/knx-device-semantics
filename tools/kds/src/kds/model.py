@@ -336,11 +336,20 @@ class Datapoint(_SourceModel):
 class BlockFields(_SourceModel):
   id: str
   function: str
+  alternative_functions: list[str] = Field(default_factory=list[str], exclude_if=lambda v: not v)
+  output: _Text | None = Field(default=None, exclude_if=lambda v: v is None)
+  central: bool = Field(default=False, exclude_if=lambda v: not v)
   side: Side
   channel: str | None = None
   when: When | None = None
   verification: Verification | None = None
   source: HttpUrl | None = None
+
+  @model_validator(mode="after")
+  def check_central(self) -> Self:
+    if self.central and (self.channel is not None or self.output is not None):
+      raise ValueError("A central block cannot have a channel or output")
+    return self
 
 
 class Block(BlockFields):

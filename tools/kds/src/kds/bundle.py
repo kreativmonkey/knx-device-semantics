@@ -68,6 +68,7 @@ def _block(block: BundleBlock, bind: _Bind) -> BundleBlock:
     update={
       "id": bind(block.id),
       "channel": bind(block.channel) if block.channel is not None else None,
+      "output": bind(block.output) if block.output is not None else None,
       "when": _when(block.when, bind),
       "datapoints": [
         point.model_copy(

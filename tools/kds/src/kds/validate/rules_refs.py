@@ -175,6 +175,20 @@ def version_findings(entry: AppEntry) -> Iterator[Finding]:
 
 
 def block_vocabulary(block: Block, vocab: Vocab, file: Path, path: str) -> Iterator[Finding]:
+  seen = {block.function}
+  for index, name in enumerate(block.alternative_functions):
+    location = f"{path}.alternative_functions[{index}]"
+    if name in seen:
+      yield Finding("R04", "error", file, location, f"Repeated function {name}")
+      continue
+    seen.add(name)
+    alternative = vocab.function(name)
+    if alternative is None:
+      yield Finding("R04", "error", file, location, f"Unknown function {name}")
+      continue
+    for dp in block.datapoints:
+      if dp.point not in alternative.points:
+        yield Finding("R18", "error", file, location, f"{dp.point} is not listed by {name}")
   fn = vocab.function(block.function)
   if fn is None:
     yield Finding("R04", "error", file, f"{path}.function", f"Unknown function {block.function}")

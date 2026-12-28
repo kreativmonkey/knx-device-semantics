@@ -11,6 +11,29 @@
           "title": "Function",
           "type": "string"
         },
+        "alternative_functions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternative Functions",
+          "type": "array"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "central": {
+          "default": false,
+          "title": "Central",
+          "type": "boolean"
+        },
         "side": {
           "$ref": "#/$defs/Side"
         },
@@ -345,6 +368,10 @@
     },
     "_Name": {
       "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Text": {
       "pattern": "\\S",
       "type": "string"
     }

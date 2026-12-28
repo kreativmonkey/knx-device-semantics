@@ -79,3 +79,40 @@ def test_datapoint_when_and_block_when(tmp_path: Path, make_repo: Callable[..., 
 
   assert not check(tmp_path, make_repo, when=guard(1))
   assert {"R09", "R25"} <= check(tmp_path / "off", make_repo, when=guard(0))
+
+
+@pytest.mark.parametrize("scope", [{"channel": "CH-1"}, {"output": "load-1"}])
+def test_central_has_no_individual_scope(scope: dict[str, str]) -> None:
+  with pytest.raises(ValidationError, match="central block"):
+    Block.model_validate(
+      dict(id="b", function="light.switch", side="actuator", central=True, datapoints=[], **scope)
+    )
+
+
+@pytest.mark.parametrize(
+  ("choices", "rule"),
+  [
+    (["light.unknown"], "R04"),
+    (["light.switch"], "R04"),
+    (["light.other", "light.other"], "R04"),
+    (["light.empty"], "R18"),
+    (["light.other"], None),
+  ],
+)
+def test_alternative_functions(
+  tmp_path: Path, make_repo: Callable[..., Path], choices: list[str], rule: str | None
+) -> None:
+  make_repo(tmp_path)
+  path = tmp_path / "devices/M-FFFF/0001-example/semantics.yaml"
+  path.write_text(
+    path.read_text().replace(
+      "function: light.switch", f"function: light.switch\n  alternative_functions: {choices}"
+    )
+  )
+  with (tmp_path / "vocab/functions.yaml").open("a") as out:
+    out.write(
+      "- {id: light.other, name: Other, description: Other, extends: light.switch, points: []}\n"
+      "- {id: light.empty, name: Empty, description: Empty, points: []}\n"
+    )
+  rules = {f.rule for f in validate(tmp_path, full=True) if f.rule in {"R01", "R04", "R18"}}
+  assert rules == ({rule} if rule else set())

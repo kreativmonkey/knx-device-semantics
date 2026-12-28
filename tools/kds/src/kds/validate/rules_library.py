@@ -33,7 +33,8 @@ def _used_entries(repo: Repo, root: Path) -> tuple[set[str], set[str]]:
   ]
   for entry in [*devices, *repo.modules.values()]:
     for block in entry.semantics.blocks:
-      vocab.update(repo.vocab.function_chain(block.function))
+      for function in [block.function, *block.alternative_functions]:
+        vocab.update(repo.vocab.function_chain(function))
     for profile in entry.profiles.profiles:
       library.add(profile.implements)
   return vocab, library

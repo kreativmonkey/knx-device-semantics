@@ -602,3 +602,15 @@ def test_side_override_follows_rendered_binding(tmp_path: Path, application_xml:
   expanded = expand_application(repo, entry, "10")
   assert not expanded.findings
   assert [b.datapoints[0].side for b in expanded.blocks] == [None, "control"]
+
+
+def test_output_binding_is_application_local(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path, application_xml, "name:BTN_{n}In1", instance_bindings={"load": ["motor-2", "motor-1"]}
+  )
+  block = repo.modules[MODULE_ID].semantics.blocks[0]
+  block.channel = None
+  block.output = "$load"
+  assert [b.output for b in expand_application(repo, entry, "10").blocks] == ["motor-2", "motor-1"]
+  block.output = "motor-{n}"
+  assert [b.output for b in expand_application(repo, entry, "10").blocks] == ["motor-1", "motor-2"]

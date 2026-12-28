@@ -86,6 +86,7 @@ def test_bundle_matches_schema(
   assert application["hash"] == "ABCD"
   assert application["compatible_build_hashes"] == ["EEEE"]
   first, second = application["blocks"]
+  assert {"alternative_functions", "output", "central"}.isdisjoint(first)
   assert first["id"] == "example/button#1/button-1"
   assert first["source"] == "https://example.com/manual"
   assert first["datapoints"][0]["com_object"] == "O-11_R-1"
@@ -120,16 +121,33 @@ def test_bundle_roundtrip_preserves_the_activation_expression_order() -> None:
         "hash": "ABCD",
         "name": "Relay",
         "blocks": [
-          {"id": "relay", "function": "light.switch", "side": "actuator", "datapoints": []},
+          {
+            "id": "relay",
+            "function": "light.switch",
+            "side": "actuator",
+            "datapoints": [],
+            "output": "load-7",
+            "alternative_functions": ["energy.socket"],
+          },
+          {
+            "id": "all",
+            "function": "light.switch",
+            "side": "actuator",
+            "datapoints": [],
+            "central": True,
+          },
         ],
         "profiles": [],
         "activation": ActivationTable.from_refs(
-          {"relay": ("all", (("in", "P-2_R-2", (1,)), ("in", "P-1_R-1", (1,))))}
+          {"all": True, "relay": ("all", (("in", "P-2_R-2", (1,)), ("in", "P-1_R-1", (1,))))}
         ),
       }
     ],
   }
   original = Bundle.model_validate(document)
+  packed = pack(original)
+  assert packed.block_templates[0].block.output == "@1"
+  assert packed.block_templates[1].block.central is True
   assert expand(pack(original)).model_dump() == original.model_dump()
 
 

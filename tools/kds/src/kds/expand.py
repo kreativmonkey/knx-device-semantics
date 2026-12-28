@@ -253,6 +253,9 @@ class _Resolver:
     return block.model_copy(
       update={
         "id": self.prefix + render_instance(block.id, self.instance),
+        "output": instance_selector(block.output, self.include, self.instance)
+        if block.output
+        else None,
         "channel": (
           self.channel(block.channel) if block.channel not in (None, "auto") else block.channel
         ),
@@ -370,6 +373,9 @@ def _merge_feedback(
         if (
           primary.function != companion.function
           or primary.channel != companion.channel
+          or primary.output != companion.output
+          or primary.central != companion.central
+          or primary.alternative_functions != companion.alternative_functions
           or primary.side != companion.side
           or primary.when != companion.when
           or primary.verification != companion.verification
