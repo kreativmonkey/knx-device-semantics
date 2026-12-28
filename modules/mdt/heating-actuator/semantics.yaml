@@ -1,329 +1,382 @@
 verification: inferred
 blocks:
   - id: switching-demand
-    block: XFB-HeatingZone
-    function_types: [FT-8]
+    function: climate.valve-switch
+    side: actuator
     datapoints:
       - com_object: $switching-demand-object-1
-        role: DR-17
+        point: switch
   - id: continuous-demand
-    block: XFB-HeatingZone
-    function_types: [FT-9]
+    function: climate.valve
+    side: actuator
     datapoints:
       - com_object: $continuous-demand-object-1
-        role: DR-11
+        point: position
   - id: temperature
-    block: XFB-HeatingZone
+    function: climate.room-temperature
+    side: control
     datapoints:
       - com_object: $temperature-object-1
-        role: DR-9
+        point: temperature
   - id: comfort-setpoint
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $comfort-setpoint-object-1
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $comfort-setpoint-2-object-1
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-3
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $comfort-setpoint-3-object-1
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-4
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $comfort-setpoint-4-object-1
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-5
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $comfort-setpoint-5-object-1
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-6
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $comfort-setpoint-6-object-1
-        role: DR-10
+        point: setpoint
   - id: setpoint-status
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $setpoint-status-object-1
-        role: DR-10
+        point: setpoint
   - id: setpoint-status-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $setpoint-status-2-object-1
-        role: DR-10
+        point: setpoint
   - id: setpoint-status-3
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $setpoint-status-3-object-1
-        role: DR-10
+        point: setpoint
   - id: mode-command
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-command-object-1
-        role: DR-12
+        point: mode
   - id: mode-command-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-command-2-object-1
-        role: DR-12
+        point: mode
   - id: mode-command-3
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-command-3-object-1
-        role: DR-12
+        point: mode
   - id: mode-command-4
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-command-4-object-1
-        role: DR-12
+        point: mode
   - id: mode-command-5
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-command-5-object-1
-        role: DR-12
+        point: mode
   - id: mode-command-6
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-command-6-object-1
-        role: DR-12
+        point: mode
   - id: mode-status
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-status-object-1
-        role: DR-12
+        point: mode
   - id: mode-status-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-status-2-object-1
-        role: DR-12
+        point: mode
   - id: mode-status-3
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     datapoints:
       - com_object: $mode-status-3-object-1
-        role: DR-12
+        point: mode
   - id: lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $lock-object-1
-        role: XDR-FunctionLock
+        point: lock
   - id: valve-status
-    block: XFB-ValveFeedback
+    function: climate.valve
+    side: actuator
     datapoints:
       - com_object: $valve-status-object-1
-        role: XDR-ValveFeedback
+        point: status
   - id: dew-point
-    block: XFB-ClimateProtection
+    function: safety.condensation
+    side: control
     datapoints:
       - com_object: $dew-point-object-1
-        role: XDR-CondensationAlarm
+        point: alarm
   - id: priority-input
-    block: XFB-PriorityOverride
+    function: system.priority
+    side: actuator
     datapoints:
       - com_object: $priority-input-object-1
-        role: XDR-PriorityOverride
+        point: override
   - id: low-temperature-alarm
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     datapoints:
       - com_object: $low-temperature-alarm-object-1
-        role: XDR-ThresholdUnderrun
+        point: low
   - id: high-temperature-alarm
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     datapoints:
       - com_object: $high-temperature-alarm-object-1
-        role: XDR-ThresholdExceeded
+        point: high
   - id: diagnostic-text
-    block: XFB-DeviceDiagnostics
+    function: diagnostics.log
+    side: actuator
     datapoints:
       - com_object: $diagnostic-text-object-1
-        role: XDR-DiagnosticText
+        point: message
   - id: season
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     datapoints:
       - com_object: $season-object-1
-        role: XDR-SeasonMode
+        point: season
   - id: heating-cooling
-    block: XFB-ThermalMode
+    function: climate.changeover
+    side: actuator
     datapoints:
       - com_object: $heating-cooling-object-1
-        role: XDR-HeatingCoolingSelection
+        point: heat-cool
   - id: heating-demand
-    block: XFB-ThermalDemand
+    function: climate.demand
+    side: actuator
     datapoints:
       - com_object: $heating-demand-object-1
-        role: XDR-ThermalDemand
+        point: demand
   - id: fault-status
-    block: XFB-ActuatorDiagnostics
+    function: diagnostics.fault
+    side: actuator
     datapoints:
       - com_object: $fault-status-object-1
-        role: XDR-EquipmentFault
+        point: fault
   - id: scenes
-    block: XFB-ActuatorScene
+    function: system.scene
+    side: actuator
     datapoints:
       - com_object: $scenes-object-1
-        role: XDR-SceneRecall
+        point: recall
   - id: switching-demand-2
-    block: XFB-HeatingZone
-    function_types: [FT-8]
+    function: climate.valve-switch
+    side: actuator
     channel: $switching-demand-2-channel
     datapoints:
       - com_object: $switching-demand-2-object-1
-        role: DR-17
+        point: switch
   - id: continuous-demand-2
-    block: XFB-HeatingZone
-    function_types: [FT-9]
+    function: climate.valve
+    side: actuator
     channel: $continuous-demand-2-channel
     datapoints:
       - com_object: $continuous-demand-2-object-1
-        role: DR-11
+        point: position
   - id: temperature-2
-    block: XFB-HeatingZone
+    function: climate.room-temperature
+    side: control
     channel: $temperature-2-channel
     datapoints:
       - com_object: $temperature-2-object-1
-        role: DR-9
+        point: temperature
   - id: comfort-setpoint-7
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $comfort-setpoint-7-channel
     datapoints:
       - com_object: $comfort-setpoint-7-object-1
-        role: DR-10
+        point: setpoint
       - com_object: $comfort-setpoint-7-object-2
-        role: DR-10
+        point: setpoint
       - com_object: $comfort-setpoint-7-object-3
-        role: DR-10
+        point: setpoint
       - com_object: $comfort-setpoint-7-object-4
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-branch-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $comfort-setpoint-branch-2-channel
     datapoints:
       - com_object: $comfort-setpoint-branch-2-object-1
-        role: DR-10
+        point: setpoint
       - com_object: $comfort-setpoint-branch-2-object-2
-        role: DR-10
+        point: setpoint
       - com_object: $comfort-setpoint-branch-2-object-3
-        role: DR-10
+        point: setpoint
       - com_object: $comfort-setpoint-branch-2-object-4
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-2-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $comfort-setpoint-2-2-channel
     datapoints:
       - com_object: $comfort-setpoint-2-2-object-1
-        role: DR-10
+        point: setpoint
   - id: comfort-setpoint-3-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $comfort-setpoint-3-2-channel
     datapoints:
       - com_object: $comfort-setpoint-3-2-object-1
-        role: DR-10
+        point: setpoint
   - id: setpoint-status-4
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $setpoint-status-4-channel
     datapoints:
       - com_object: $setpoint-status-4-object-1
-        role: DR-10
+        point: setpoint
   - id: setpoint-status-2-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $setpoint-status-2-2-channel
     datapoints:
       - com_object: $setpoint-status-2-2-object-1
-        role: DR-10
+        point: setpoint
   - id: mode-command-7
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $mode-command-7-channel
     datapoints:
       - com_object: $mode-command-7-object-1
-        role: DR-12
+        point: mode
       - com_object: $mode-command-7-object-2
-        role: DR-10
+        point: setpoint
   - id: mode-status-4
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $mode-status-4-channel
     datapoints:
       - com_object: $mode-status-4-object-1
-        role: DR-12
+        point: mode
   - id: mode-status-2-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $mode-status-2-2-channel
     datapoints:
       - com_object: $mode-status-2-2-object-1
-        role: DR-12
+        point: mode
   - id: mode-status-3-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $mode-status-3-2-channel
     datapoints:
       - com_object: $mode-status-3-2-object-1
-        role: DR-12
+        point: mode
   - id: mode-status-4-2
-    block: XFB-HeatingZone
+    function: climate.room-setpoint
+    side: actuator
     channel: $mode-status-4-2-channel
     datapoints:
       - com_object: $mode-status-4-2-object-1
-        role: DR-12
+        point: mode
   - id: window-contact
-    block: XFB-HeatingZone
+    function: climate.window
+    side: control
     channel: $window-contact-channel
     datapoints:
       - com_object: $window-contact-object-1
-        role: DR-13
+        point: state
   - id: valve-status-2
-    block: XFB-ValveFeedback
+    function: climate.valve
+    side: actuator
     channel: $valve-status-2-channel
     datapoints:
       - com_object: $valve-status-2-object-1
-        role: XDR-ValveFeedback
+        point: status
   - id: scenes-2
-    block: XFB-ActuatorScene
+    function: system.scene
+    side: actuator
     channel: $scenes-2-channel
     datapoints:
       - com_object: $scenes-2-object-1
-        role: XDR-SceneRecall
+        point: recall
   - id: low-temperature-alarm-2
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: $low-temperature-alarm-2-channel
     datapoints:
       - com_object: $low-temperature-alarm-2-object-1
-        role: XDR-ThresholdUnderrun
+        point: low
   - id: high-temperature-alarm-2
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: $high-temperature-alarm-2-channel
     datapoints:
       - com_object: $high-temperature-alarm-2-object-1
-        role: XDR-ThresholdExceeded
+        point: high
   - id: priority-input-2
-    block: XFB-PriorityOverride
+    function: system.priority
+    side: actuator
     channel: $priority-input-2-channel
     datapoints:
       - com_object: $priority-input-2-object-1
-        role: XDR-PriorityOverride
+        point: override
   - id: dew-point-2
-    block: XFB-ClimateProtection
+    function: safety.condensation
+    side: control
     channel: $dew-point-2-channel
     datapoints:
       - com_object: $dew-point-2-object-1
-        role: XDR-CondensationAlarm
+        point: alarm
   - id: diagnostic-text-2
-    block: XFB-DeviceDiagnostics
+    function: diagnostics.log
+    side: actuator
     channel: $diagnostic-text-2-channel
     datapoints:
       - com_object: $diagnostic-text-2-object-1
-        role: XDR-DiagnosticText
+        point: message
   - id: lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     channel: $lock-2-channel
     datapoints:
       - com_object: $lock-2-object-1
-        role: XDR-FunctionLock
+        point: lock
   - id: fault-status-2
-    block: XFB-ActuatorDiagnostics
+    function: diagnostics.fault
+    side: actuator
     channel: $fault-status-2-channel
     datapoints:
       - com_object: $fault-status-2-object-1
-        role: XDR-EquipmentFault
+        point: fault

@@ -3,9 +3,9 @@ from typing import Any
 
 import pytest
 
-_SWITCH = "FB-Light.20Switching.20Actuator.20Basic"
-_BLIND = "FB-Sunblind.20Actuator.20Basic"
-_MOVEMENT_ROLES = {"DR-5", "DR-6"}
+_SWITCH = "light.switch"
+_BLIND = "shading.blind"
+_MOVEMENT_ROLES = {"move", "step-stop"}
 
 
 @pytest.fixture(scope="module")
@@ -25,7 +25,7 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
     for block in intesis["blocks"]
     if any(block["id"] in p["provides"] for p in inputs)
     for dp in block["datapoints"]
-    if dp["role"] == "XDR-RawButton"
+    if dp["point"] == "state"
   }
   assert outputs == {"O-120_R-14", "O-122_R-25", "O-124_R-33", "O-126_R-36"}
   edges = [
@@ -46,17 +46,17 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
   button = next(p for p in buttons if p["scope"]["instance"] == 1)
   assert button["scope"]["module"] == "openknx/virtual-button"
   roles = {
-    dp["role"]: dp["com_object"]
+    dp["point"]: dp["com_object"]
     for block in room["blocks"]
     if block["id"] in button["provides"]
     for dp in block["datapoints"]
   }
   assert roles == {
-    "XDR-RawButton": "O-611_R-500101102",
-    "DR-1": "O-616_R-500110101",
-    "DR-2": "O-613_R-500102101",
-    "DR-5": "O-617_R-500110201",
-    "DR-6": "O-620_R-500110501",
+    "state": "O-611_R-500101102",
+    "switch": "O-616_R-500110101",
+    "status": "O-613_R-500102101",
+    "move": "O-617_R-500110201",
+    "step-stop": "O-620_R-500110501",
   }
 
   # Both firmware variants default to three instances. The RaumController also enables
@@ -92,13 +92,13 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
         point["com_object"]
         for b in blocks
         for point in b["datapoints"]
-        if point["role"] == "XDR-RawButton"
+        if point["point"] == "state"
       } == {input_ko}
 
   switches = [("0011", "12", 6), ("00C0", "41", 24), ("0211", "31", 6), ("0317", "30", 12)]
   blinds = [("0029", "38", 4), ("0128", "43", 8)]
   for number, version, channels in switches:
-    _assert_channels(apps["M-0083", number, version], _SWITCH, {"DR-1", "DR-2"}, channels)
+    _assert_channels(apps["M-0083", number, version], _SWITCH, {"switch", "status"}, channels)
   for number, version, channels in blinds:
     _assert_channels(apps["M-0083", number, version], _BLIND, _MOVEMENT_ROLES, channels)
   blind4 = apps["M-0083", "0029", "38"]
@@ -106,7 +106,7 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
   motion_blocks = {
     block["id"]
     for block in blind4["blocks"]
-    if {point["role"] for point in block["datapoints"]} == _MOVEMENT_ROLES
+    if {point["point"] for point in block["datapoints"]} == _MOVEMENT_ROLES
   }
   assert {tuple(profile["provides"]) for profile in blind4["profiles"]} == {
     (block,) for block in motion_blocks
@@ -116,7 +116,11 @@ def test_reference_chain(apps: dict[tuple[str, str, str], dict[str, Any]]) -> No
   dali = apps["M-0008", "C030", "21"]
   dimming = [block for block in dali["blocks"] if block["id"].endswith("-dimming")]
   assert len({block["channel"] for block in dimming}) == 194
-  assert {point["role"] for point in dimming[0]["datapoints"]} == {"DR-1", "DR-3", "DR-14"}
+  assert {point["point"] for point in dimming[0]["datapoints"]} == {
+    "switch",
+    "dim-relative",
+    "level",
+  }
   assert any(
     block["id"] == "gira/dali-2-devices#64/device-rgbw-command"
     and block["datapoints"][0]["com_object"] == "MD-2_M-3_MI-64_O-5-12_R-64"
@@ -133,14 +137,14 @@ def test_smart_panel_coverage(
   assert app["coverage"]["proximity"] == "not_present"
   assert set(app["coverage"].values()) == {"covered", "not_present"}
   roles = {
-    point["com_object"]: point["role"] for block in app["blocks"] for point in block["datapoints"]
+    point["com_object"]: point["point"] for block in app["blocks"] for point in block["datapoints"]
   }
-  assert roles["O-147_R-17"] == "XDR-DisplayText"
-  assert roles["O-142_R-116"] == "XDR-DisplayAlarm"
-  assert roles["O-134_R-13"] == "XDR-DisplayPresence"
-  assert roles["O-156_R-14"] == "XDR-DisplayBrightness"
-  assert roles["O-103_R-259"] == "XDR-IndicatorValue"
-  assert roles["O-131_R-256"] == "XDR-FunctionLock"
+  assert roles["O-147_R-17"] == "text"
+  assert roles["O-142_R-116"] == "alarm"
+  assert roles["O-134_R-13"] == "occupancy"
+  assert roles["O-156_R-14"] == "brightness"
+  assert roles["O-103_R-259"] == "value"
+  assert roles["O-131_R-256"] == "lock"
 
 
 @pytest.mark.parametrize("number", ["0400", "0402"])
@@ -205,11 +209,13 @@ def test_gira_dali_switch_only_and_dimming_modes(
     }.items()
   }
   blocks = [block for block in _active(dali, values) if block["channel"] == f"{instance}_CH-1"]
-  roles = {point["role"] for block in blocks for point in block["datapoints"]}
-  assert roles == ({"DR-1", "DR-2", "DR-3", "DR-4", "DR-14"} if dimmable else {"DR-1", "DR-2"})
-  assert {block["block"] for block in blocks} == {
-    "FB-Dimming.20Actuator.20Basic" if dimmable else _SWITCH
-  }
+  roles = {point["point"] for block in blocks for point in block["datapoints"]}
+  assert roles == (
+    {"switch", "status", "dim-relative", "level-status", "level"}
+    if dimmable
+    else {"switch", "status"}
+  )
+  assert {block["function"] for block in blocks} == {"light.dim" if dimmable else _SWITCH}
 
 
 @pytest.mark.parametrize(
@@ -247,10 +253,10 @@ def test_gira_dali_colour_requires_its_line_dt8_enable(
     active = [
       block
       for block in _active(dali, values | {gate: enabled, other_gate: 1 - enabled})
-      if block["channel"] == f"{instance}_CH-1" and block["block"] == "XFB-ColourActuator"
+      if block["channel"] == f"{instance}_CH-1" and block["function"] == "light.colour"
     ]
-    assert {point["role"] for block in active for point in block["datapoints"]} == (
-      {"XDR-LightColourCommand", "XDR-LightColourStatus"} if enabled else set()
+    assert {point["point"] for block in active for point in block["datapoints"]} == (
+      {"colour", "colour-status"} if enabled else set()
     )
 
 
@@ -262,10 +268,10 @@ def _assert_channels(
   blocks = [
     block
     for block in app["blocks"]
-    if block["block"] == functional_block and block["verification"] == "documentation"
+    if block["function"] == functional_block and block["verification"] == "documentation"
   ]
   assert len(blocks) == count
   ko_ids = {dp["com_object"] for block in blocks for dp in block["datapoints"]}
   assert len(ko_ids) == count * len(required_roles)
   for block in blocks:
-    assert {dp["role"] for dp in block["datapoints"]} == required_roles
+    assert {dp["point"] for dp in block["datapoints"]} == required_roles

@@ -406,58 +406,10 @@
     },
     "ProfileSetting": {
       "additionalProperties": false,
-      "oneOf": [
-        {
-          "properties": {
-            "param": {
-              "type": "null"
-            },
-            "property": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "property"
-          ]
-        },
-        {
-          "properties": {
-            "param": {
-              "type": "string"
-            },
-            "property": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "param"
-          ]
-        }
-      ],
       "properties": {
-        "property": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Property"
-        },
         "param": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Param"
+          "title": "Param",
+          "type": "string"
         },
         "value": {
           "title": "Value",
@@ -465,6 +417,7 @@
         }
       },
       "required": [
+        "param",
         "value"
       ],
       "title": "ProfileSetting",

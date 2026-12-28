@@ -8,6 +8,7 @@ from pydantic import (
   ConfigDict,
   Field,
   HttpUrl,
+  RootModel,
   StringConstraints,
   field_validator,
   model_validator,
@@ -151,7 +152,20 @@ class BlockMerge(_SourceModel):
     return zip(expand(self.command), expand(self.feedback), strict=True)
 
 
+type Side = Literal["actuator", "control"]
+
+
+_CENTRAL_SCOPE: JsonSchemaValue = {
+  "if": {"required": ["central"], "properties": {"central": {"const": True}}},
+  "then": {"properties": {"output": {"type": "null"}}},
+}
+
+
 class ModuleInclude(_SourceModel):
+  model_config = ConfigDict(json_schema_extra=_CENTRAL_SCOPE)
+
+  output: _Text | list[_Text | None] | None = None
+  central: bool = False
   module: _ModuleId
   alias: _ModuleId | None = None
   instances: _InstanceRange
@@ -162,6 +176,10 @@ class ModuleInclude(_SourceModel):
   stride: int | None = None
   parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   instance_bindings: dict[str, SelectorBinding] = Field(default_factory=dict[str, SelectorBinding])
+  datapoint_sides: dict[str, Side] = Field(
+    default_factory=dict[str, Side],
+    description="Override the datapoint side for named communication object bindings.",
+  )
   irregular_bindings: _Text | None = None
   local_parameter_bindings: dict[str, str] = Field(default_factory=dict[str, str])
   activation_conditions: list[Condition] = Field(
@@ -202,13 +220,19 @@ class ModuleInclude(_SourceModel):
 
   @model_validator(mode="after")
   def check_bindings(self) -> Self:
+    if self.central and self.output is not None:
+      raise ValueError("A central include cannot have an output")
     first, last = map(int, self.instances.split(".."))
     count = last - first + 1
+    if isinstance(self.output, list) and len(self.output) != count:
+      raise ValueError(f"Output list requires {count} values")
     for key, binding in self.instance_bindings.items():
       if not isinstance(binding, str):
         parts = binding if isinstance(binding, list) else [binding]
         if sum(1 if isinstance(part, str) else part.length for part in parts) != count:
           raise ValueError(f"Instance binding {key!r} requires {count} values")
+    if unknown := self.datapoint_sides.keys() - self.instance_bindings.keys():
+      raise ValueError(f"Unknown datapoint side bindings: {sorted(unknown)}")
     if set(self.local_parameter_bindings) & (
       self.instance_bindings.keys() | self.parameter_bindings.keys()
     ):
@@ -314,28 +338,36 @@ class When(_SourceModel):
 
 
 class Datapoint(_SourceModel):
+  side: Side | None = None
   com_object: str
-  role: str
+  point: str
+  when: When | None = None
   name: _Name | None = None
   verification: Verification | None = None
   ref: str | None = None
 
 
-class ParamMapping(_SourceModel):
-  property: str
-  param: str
-  map: dict[int, int] | None = None
-
-
 class BlockFields(_SourceModel):
+  model_config = ConfigDict(json_schema_extra=_CENTRAL_SCOPE)
+
   id: str
-  block: str
-  function_types: list[str] = Field(default_factory=list[str])
+  function: str
+  alternative_functions: list[str] = Field(
+    default_factory=list[str], exclude_if=lambda v: not v, json_schema_extra={"uniqueItems": True}
+  )
+  output: _Text | None = Field(default=None, exclude_if=lambda v: v is None)
+  central: bool = Field(default=False, exclude_if=lambda v: not v)
+  side: Side
   channel: str | None = None
   when: When | None = None
-  parameters: list[ParamMapping] = Field(default_factory=list[ParamMapping])
   verification: Verification | None = None
   source: HttpUrl | None = None
+
+  @model_validator(mode="after")
+  def check_central(self) -> Self:
+    if self.central and self.output is not None:
+      raise ValueError("A central block cannot have an output")
+    return self
 
 
 class Block(BlockFields):
@@ -349,17 +381,8 @@ class SemanticsFile(_SourceModel):
 
 
 class ProfileSetting(_SourceModel):
-  model_config = ConfigDict(json_schema_extra=_one_of({"property": "string"}, {"param": "string"}))
-
-  property: str | None = None
-  param: str | None = None
+  param: str
   value: int
-
-  @model_validator(mode="after")
-  def check_target(self) -> Self:
-    if (self.property is None) == (self.param is None):
-      raise ValueError("Specify exactly one of property and param")
-    return self
 
 
 class Scope(_SourceModel):
@@ -489,37 +512,6 @@ class ProfilesFile(_SourceModel):
     return self
 
 
-class _Extension(_SourceModel):
-  id: str
-  name: _Name
-  description: _Text
-  rationale: _Text
-  standard_candidate: str | None = None
-  translations: dict[LanguageCode, Translation] = Field(
-    default_factory=dict[LanguageCode, Translation]
-  )
-
-
-class ExtensionRole(_Extension):
-  dpt: list[str]
-  distinct_from: dict[str, _Text] = Field(default_factory=dict[str, str])
-
-
-class ExtensionBlock(_Extension):
-  roles: list[str]
-  distinct_from: dict[str, _Text] = Field(default_factory=dict[str, str])
-
-
-class ExtensionProperty(_Extension):
-  pass
-
-
-class ExtensionsFile(_SourceModel):
-  roles: list[ExtensionRole]
-  blocks: list[ExtensionBlock]
-  properties: list[ExtensionProperty]
-
-
 type _DptSubtype = Annotated[str, StringConstraints(pattern=r"^DPST-[0-9]+-[0-9]+$")]
 
 
@@ -533,7 +525,8 @@ type _ScopedRefs = Annotated[list[_Text], Field(min_length=1)]
 
 
 class DptEquivalence(_SourceModel):
-  role: _Text
+  function: _Text
+  point: _Text
   dpts: list[_DptSubtype] = Field(min_length=1)
   contexts: dict[_ScopePath, _ScopedRefs] = Field(min_length=1)
   rationale: _Text
@@ -557,8 +550,9 @@ class DptEquivalencesFile(_SourceModel):
 
 
 class RequiredBlock(_SourceModel):
-  block: str
-  roles: list[str]
+  function: str
+  side: Side
+  points: list[str] = Field(min_length=1)
 
 
 class LibraryProfileType(_SourceModel):
@@ -570,7 +564,6 @@ class LibraryProfileType(_SourceModel):
   )
   requires: list[RequiredBlock]
   rationale: _Text | None = None
-  standard_candidate: str | None = None
 
 
 class LibraryProfilesFile(_SourceModel):
@@ -581,3 +574,62 @@ class ModuleFile(_SourceModel):
   id: _ModuleId
   name: _Name
   ko_template_vars: list[str] = Field(default_factory=lambda: ["n"])
+
+
+type _Segment = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
+type _Dpts = Annotated[
+  list[Annotated[str, StringConstraints(pattern=r"^(DPT-[0-9]+|DPST-[0-9]+-[0-9]+)$")]],
+  Field(min_length=1),
+]
+type _Senders = Literal["many", "one"]
+
+
+class Point(_SourceModel):
+  id: _Segment
+  name: _Name
+  description: _Text | None = None
+  translations: dict[LanguageCode, Translation] = Field(default_factory=dict)
+  dpt: _Dpts
+  flow: Literal["control-to-actuator", "actuator-to-control", "both"]
+  senders: _Senders = "many"
+  standard: str | None = None
+
+
+class PointRestriction(_SourceModel):
+  id: _Segment
+  dpt: _Dpts | None = None
+  senders: _Senders | None = None
+
+
+class FunctionStandard(_SourceModel):
+  function_type: str | None = None
+  actuator: str | None = None
+  control: str | None = None
+
+
+class FunctionFields(_SourceModel):
+  id: str
+  name: _Name
+  description: _Text
+  translations: dict[LanguageCode, Translation] = Field(default_factory=dict)
+  standard: FunctionStandard = Field(default_factory=FunctionStandard)
+  extends: list[str] = Field(default_factory=list[str])
+
+  @field_validator("extends", mode="before", json_schema_input_type=str | list[str])
+  @classmethod
+  def parents(cls, value: object) -> object:
+    return [value] if isinstance(value, str) else value
+
+  distinct_from: dict[str, _Text] = Field(default_factory=dict)
+
+
+class Function(FunctionFields):
+  points: list[Point | PointRestriction]
+
+
+class FunctionsFile(RootModel[list[Function]]):
+  pass
+
+
+class DomainsFile(RootModel[list[_Segment]]):
+  pass

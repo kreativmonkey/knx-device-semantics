@@ -13,7 +13,7 @@ def test_documentation_requires_an_http_source(
   tmp_path: Path, make_repo: Callable[..., Path]
 ) -> None:
   block = (
-    "blocks: [{id: switch, block: FB-Example, channel: CH-1, datapoints: [], "
+    "blocks: [{id: switch, function: light.switch, side: actuator, channel: CH-1, datapoints: [], "
     "verification: documentation%s}]\n"
   )
   for case, source in [("missing", ""), ("malformed", ", source: local/manual.pdf")]:
@@ -62,14 +62,14 @@ def test_documented_profile_can_inherit_file_source(
     (
       "R14",
       "semantics",
-      "verification: inferred\nblocks: [{id: b, block: FB-Example, "
-      "datapoints: [{com_object: O-10_R-1, role: DR-1, text: Help}]}]\n",
+      "verification: inferred\nblocks: [{id: b, function: light.switch, side: actuator, "
+      "datapoints: [{com_object: O-10_R-1, point: switch, text: Help}]}]\n",
     ),
     (
       "R14",
       "semantics",
-      "verification: inferred\nblocks: [{id: b, block: FB-Example, "
-      "datapoints: [{com_object: O-10_R-1, role: DR-1, name: " + "A" * 61 + "}]}]\n",
+      "verification: inferred\nblocks: [{id: b, function: light.switch, side: actuator, "
+      "datapoints: [{com_object: O-10_R-1, point: switch, name: " + "A" * 61 + "}]}]\n",
     ),
   ],
 )

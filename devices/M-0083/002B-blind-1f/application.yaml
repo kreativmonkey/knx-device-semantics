@@ -20,6 +20,7 @@ includes:
     alias: mdt/blind
     blocks: [blind]
     instances: "1..1"
+    output: motor-{n}
     addressing: name_template
     instance_bindings:
       object-1: O-23_R-113
@@ -34,15 +35,26 @@ includes:
   - module: mdt/blind-actuator
     alias: mdt/blind-position
     blocks: [blind-position]
-    instances: "1..5"
+    instances: "1..2"
+    central: true
     addressing: name_template
     instance_bindings:
-      object-1: [O-3_R-4, O-4_R-5, O-30_R-103, O-30_R-116, O-31_R-117]
-    irregular_bindings: Native IDs outside the series remain explicit in object-1 (O-3_R-4, O-4_R-5).
+      object-1: [O-3_R-4, O-4_R-5]
+    irregular_bindings: The selected refs follow ETS mode and object order.
+  - module: mdt/blind-actuator
+    alias: mdt/blind-position
+    blocks: [blind-position]
+    instances: "3..5"
+    output: motor-1
+    addressing: name_template
+    instance_bindings:
+      object-1: [O-30_R-103, O-30_R-116, O-31_R-117]
+    irregular_bindings: The selected refs follow ETS mode and object order.
   - module: mdt/blind-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]
     instances: "1..4"
+    output: motor-1
     addressing: name_template
     instance_bindings:
       object-1: [O-26_R-108, O-26_R-123, O-26_R-1027, O-26_R-1028]
@@ -51,6 +63,7 @@ includes:
     alias: mdt/blind-position-2
     blocks: [blind-position-2]
     instances: "1..2"
+    output: motor-1
     addressing: name_template
     instance_bindings:
       object-1: [O-32_R-104, O-32_R-118]
@@ -59,6 +72,7 @@ includes:
     alias: mdt/blind-position-3
     blocks: [blind-position-3]
     instances: "1..1"
+    output: motor-1
     addressing: name_template
     instance_bindings:
       object-1: O-33_R-119
@@ -66,6 +80,7 @@ includes:
     alias: mdt/function-lock
     blocks: [function-lock]
     instances: "1..17"
+    output: motor-1
     addressing: name_template
     instance_bindings:
       object-1: [O-40_R-124, O-41_R-110, O-41_R-125, O-45_R-303, O-45_R-313, O-39_R-352, O-39_R-378,
@@ -76,6 +91,7 @@ includes:
     alias: mdt/blind-3
     blocks: [blind-3]
     instances: "1..2"
+    output: motor-1
     addressing: name_template
     instance_bindings:
       object-1: [O-42_R-300, O-42_R-310]
@@ -84,6 +100,7 @@ includes:
     alias: mdt/blind-4
     blocks: [blind-4]
     instances: "1..2"
+    output: motor-1
     addressing: name_template
     instance_bindings:
       object-1: [O-43_R-301, O-43_R-311]

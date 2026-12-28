@@ -42,11 +42,11 @@ def referenced_records(expanded: ExpandedApplication, full: Fingerprint) -> Refe
   channels.update(channel for ref in objects for channel in full.memberships.get(ref, []))
   parameters = set(expanded.include_parameters)
   for block in expanded.blocks:
-    parameters.update(mapping.param for mapping in block.parameters)
-    if block.when is not None:
-      parameters.update(condition.param for condition in (block.when.all or block.when.any or []))
+    for when in [block.when, *(point.when for point in block.datapoints)]:
+      if when:
+        parameters.update(c.param for c in (when.all or when.any or []))
   for profile in expanded.profiles:
-    parameters.update(setting.param for setting in profile.set if setting.param is not None)
+    parameters.update(setting.param for setting in profile.set)
     parameters.update(condition.param for condition in profile.prerequisites)
 
   conditions: dict[str, Activation] = {}

@@ -1,7 +1,8 @@
 verification: inferred
 blocks:
   - id: contact-output
-    block: XFB-RawButtonInput
+    function: input.button
+    side: actuator
     channel: CH-1
     when:
       all:
@@ -9,4 +10,4 @@ blocks:
           in: [1]
     datapoints:
       - com_object: O-10_R-1
-        role: XDR-RawButton
+        point: state

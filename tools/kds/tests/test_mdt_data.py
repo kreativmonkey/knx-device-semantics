@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from kds.expand import expand_application
+from kds.model import Block
 from kds.repo import Repo, load_repo
 from kds.validate.rules_refs import block_fingerprint
 
@@ -15,7 +16,8 @@ def mdt_repo() -> Repo:
 
 
 def test_fan_feedback_supports_fan_stage_encoding(mdt_repo: Repo) -> None:
-  assert "DPST-5-100" in mdt_repo.vocab.dpts_for_role("XDR-ActiveFanStage", [])
+  fn = mdt_repo.vocab.function("ventilation.fan")
+  assert fn and "DPST-5-100" in fn.points["stage-status"].dpt
 
 
 def test_central_panels_share_ventilation_and_keep_aliases(mdt_repo: Repo) -> None:
@@ -50,16 +52,16 @@ def test_legacy_temperature_humidity_version_reuses_current_variant(mdt_repo: Re
   for expanded in (older, current):
     assert not expanded.findings
     assert {
-      point.com_object: point.role for block in expanded.blocks for point in block.datapoints
+      point.com_object: point.point for block in expanded.blocks for point in block.datapoints
     } == {
-      "O-53_R-133": "DR-9",
-      "O-54_R-134": "DR-9",
-      "O-55_R-131": "XDR-ThresholdExceeded",
-      "O-60_R-135": "XDR-EquipmentFault",
-      "O-61_R-141": "XDR-RelativeHumidity",
-      "O-68_R-143": "XDR-EquipmentFault",
-      "O-69_R-144": "XDR-AbsoluteHumidity",
-      "O-72_R-147": "XDR-CondensationAlarm",
+      "O-53_R-133": "temperature",
+      "O-54_R-134": "temperature",
+      "O-55_R-131": "high",
+      "O-60_R-135": "fault",
+      "O-61_R-141": "relative",
+      "O-68_R-143": "fault",
+      "O-69_R-144": "absolute",
+      "O-72_R-147": "alarm",
     }
   assert len(older.profiles) == len(current.profiles) == 2
   coupler = mdt_repo.applications[devices / "0035-line-coupler"]
@@ -97,7 +99,7 @@ def test_virtual_button_binary_blind_refs_are_scoped_to_the_module(mdt_repo: Rep
   expanded = expand_application(mdt_repo, entry, "55")
   blind = next(block for block in expanded.blocks if block.id == "openknx/virtual-button#1/blind")
   fingerprint = entry.fingerprints["55"]
-  assert [point.role for point in blind.datapoints] == ["DR-5", "DR-6"]
+  assert [point.point for point in blind.datapoints] == ["move", "step-stop"]
   assert {fingerprint.ko_by_id[point.com_object].dpt for point in blind.datapoints} == {"DPST-1-1"}
   file, path = expanded.block_origins[expanded.blocks.index(blind)]
   assert list(block_fingerprint(blind, fingerprint, mdt_repo.vocab, file, path)) == []
@@ -122,3 +124,79 @@ def test_native_equivalence_applies_across_slots_in_the_evidenced_block(mdt_repo
     outside_scope = blind.model_copy(update={"id": f"mdt/visualization-layout-2#{instance}/other"})
     (warning,) = block_fingerprint(outside_scope, fingerprint, mdt_repo.vocab, file, path)
     assert (warning.rule, warning.severity) == ("R05", "warning")
+
+
+def test_valve_position_direction_follows_bound_objects(mdt_repo: Repo) -> None:
+  flags_seen: set[str] = set()
+  for variant in ("0213-room-6out-8in", "0214-room-8out-10in", "00F3-rf-hva1"):
+    entry = mdt_repo.applications[_ROOT / "devices/M-0083" / variant]
+    for version, fp in entry.fingerprints.items():
+      for block in expand_application(mdt_repo, entry, version).blocks:
+        if block.function != "climate.valve":
+          continue
+        for dp in block.datapoints:
+          if dp.point == "position":
+            flags = fp.ko_by_id[dp.com_object].flags
+            flags_seen.add(flags)
+            assert ("T" if (dp.side or block.side) == "control" else "W") in flags
+  assert {"CW", "CRT", "CT"} <= flags_seen
+
+
+def test_output_facts(mdt_repo: Repo) -> None:
+  def blocks(variant: str, version: str) -> dict[str, Block]:
+    entry = mdt_repo.applications[_ROOT / "devices/M-0083" / variant]
+    return {b.id: b for b in expand_application(mdt_repo, entry, version).blocks}
+
+  relay = blocks("0007-switch-24f", "23")
+  assert relay["mdt/relay#1/relay"].alternative_functions == ["energy.socket"]
+  assert relay["mdt/relay-2#1/relay-2"].central
+  blind = blocks("0029-blind-4f", "38")
+  assert blind["mdt/blind-2#1/blind-2"].central
+  assert blind["mdt/blind-position#2/blind-position"].central
+  for block in blind.values():
+    for point in block.datapoints:
+      number = int(point.com_object.split("_")[0][2:])
+      if number >= 23:
+        assert block.output == f"motor-{1 + (number - 23) // 29}"
+      else:
+        assert block.central
+  dimmer = blocks("001B-dimmer-4f", "23")
+  assert dimmer["mdt/dimmer-central#1/absolute-4"].central
+  assert dimmer["mdt/dimmer-output#2/absolute"].output == "load-2"
+  assert dimmer["mdt/dimmer-output#2/switch-2"].output == "load-2"
+  assert dimmer["mdt/dimmer-paired#1/absolute-2"].output == "pair-1"
+  assert dimmer["mdt/staircase#8/staircase-2"].output == "pair-1"
+
+
+def test_legacy_relay_outputs_stay_within_the_physical_bank(mdt_repo: Repo) -> None:
+  for path, entry in mdt_repo.applications.items():
+    if "-switch-" not in path.name or not path.name.endswith("-legacy-layout"):
+      continue
+    if "21" not in entry.application.versions:
+      continue
+    count = int(path.name.split("-")[2].removesuffix("f"))
+    blocks = expand_application(mdt_repo, entry, "21").blocks
+    assert {b.output for b in blocks if b.output} == {f"load-{i + 1}" for i in range(count)}
+
+
+@pytest.mark.parametrize(
+  ("directory", "alias", "central_count"),
+  [
+    ("M-0083/0011-switch-6f-power", "mdt/relay-3", 1),
+    ("M-0083/0012-switch-3f-power", "mdt/function-lock", 1),
+    ("M-0083/001B-dimmer-4f-legacy-layout", "mdt/switch", 1),
+    ("M-0083/00E6-rf-akk2up", "mdt/rf-relay-central-ungated", 1),
+    ("M-0083/00C9-rf-gta8", "mdt/rf-button-central-four-relays", 2),
+    ("M-0008/C030-dali-gateway-colour-2f", "gira/dali-1-central", 16),
+  ],
+)
+def test_central_ets_placement(
+  mdt_repo: Repo, directory: str, alias: str, central_count: int
+) -> None:
+  entry = mdt_repo.applications[_ROOT / "devices" / directory]
+  for version in entry.application.versions:
+    blocks = expand_application(mdt_repo, entry, version).blocks
+    shared = [b for b in blocks if b.id.startswith(f"{alias}#") and b.central]
+    assert len(shared) == central_count
+    assert all(b.channel and b.output is None for b in shared)
+    assert any(b.channel and not b.central for b in blocks)

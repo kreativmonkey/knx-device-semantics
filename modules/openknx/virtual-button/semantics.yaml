@@ -2,7 +2,8 @@ verification: documentation
 source: https://github.com/OpenKNX/OFM-VirtualButton/blob/f8229312b8d3673f22d6e033bf895400b250b8f3/doc/Applikationsbeschreibung-Taster.md
 blocks:
   - id: input
-    block: XFB-RawButtonInput
+    function: input.button
+    side: control
     channel: CH-BTN
     when:
       all:
@@ -14,11 +15,11 @@ blocks:
       - com_object: "name:BTN_{n}In1"
         # Select the 1-bit input ref exposed by the raw input mode.
         ref: "R-50{n:02d}01102"
-        role: XDR-RawButton
+        point: state
   - id: light
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: CH-BTN
-    function_types: [FT-1]
     when:
       all:
         - param: "UP-50{n:02d}001_R-50{n:02d}00101"
@@ -32,13 +33,13 @@ blocks:
     datapoints:
       - com_object: "name:BTN_{n}Out1"
         ref: "R-50{n:02d}10101"
-        role: DR-1
+        point: switch
       - com_object: "name:BTN_{n}Out1Status"
-        role: DR-2
+        point: status
   - id: blind
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: CH-BTN
-    function_types: [FT-7]
     when:
       all:
         - param: "UP-50{n:02d}001_R-50{n:02d}00101"
@@ -54,7 +55,7 @@ blocks:
     datapoints:
       - com_object: "name:BTN_{n}Out2"
         ref: "R-50{n:02d}10201"
-        role: DR-5
+        point: move
       - com_object: "name:BTN_{n}Out5"
         ref: "R-50{n:02d}10501"
-        role: DR-6
+        point: step-stop

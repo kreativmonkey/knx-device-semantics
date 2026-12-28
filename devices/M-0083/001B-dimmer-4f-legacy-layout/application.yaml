@@ -30,11 +30,20 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/switch
     blocks: [switch]
-    instances: "1..5"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
       switch-channel: CH-0
-      switch-object-1: {first: O-0_R-10000, count: 5, stride: [15, 15]}
+      switch-object-1: {first: O-0_R-10000, count: 4, stride: [15, 15]}
+  - module: mdt/dimmer-actuator
+    alias: mdt/switch
+    blocks: [switch]
+    instances: "5..5"
+    central: true
+    addressing: name_template
+    instance_bindings:
+      switch-channel: CH-0
+      switch-object-1: O-60_R-10060
   - module: mdt/dimmer-actuator
     alias: mdt/staircase
     blocks: [staircase]
@@ -54,12 +63,20 @@ includes:
   - module: mdt/dimmer-actuator
     alias: mdt/brightness
     blocks: [brightness]
-    instances: "1..5"
+    instances: "1..4"
     addressing: name_template
     instance_bindings:
       brightness-channel: CH-0
-      brightness-object-1: [{first: O-3_R-10003, count: 4, stride: [15, 15]}, O-61_R-10061]
-    irregular_bindings: Native IDs outside the series remain explicit in brightness-object-1 (O-61_R-10061).
+      brightness-object-1: {first: O-3_R-10003, count: 4, stride: [15, 15]}
+  - module: mdt/dimmer-actuator
+    alias: mdt/brightness
+    blocks: [brightness]
+    instances: "5..5"
+    central: true
+    addressing: name_template
+    instance_bindings:
+      brightness-channel: CH-0
+      brightness-object-1: O-61_R-10061
   - module: mdt/dimmer-actuator
     alias: mdt/brightness-status
     blocks: [brightness-status]

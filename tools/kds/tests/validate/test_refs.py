@@ -22,8 +22,9 @@ validate = partial(validate_catalog, full=True)
     (
       "R02",
       {
-        "semantics": "verification: device\nblocks: [{id: b, block: FB-Example, "
-        "datapoints: [{com_object: O-99_R-1, role: DR-1}]}]\n"
+        "semantics": "verification: device\n"
+        "blocks: [{id: b, function: light.switch, side: actuator, "
+        "datapoints: [{com_object: O-99_R-1, point: switch}]}]\n"
       },
     ),
     (
@@ -36,31 +37,25 @@ validate = partial(validate_catalog, full=True)
     (
       "R04",
       {
-        "semantics": "verification: inferred\nblocks: [{id: b, block: FB-Unknown, "
-        "datapoints: [{com_object: O-10_R-1, role: DR-1}]}]\n"
+        "semantics": "verification: inferred\n"
+        "blocks: [{id: b, function: light.unknown, side: actuator, "
+        "datapoints: [{com_object: O-10_R-1, point: switch}]}]\n"
       },
     ),
     (
       "R05",
       {
-        "semantics": "verification: inferred\nblocks: [{id: b, block: FB-Example, "
-        "datapoints: [{com_object: O-10_R-1, role: DR-3}]}]\n"
-      },
-    ),
-    (
-      "R06",
-      {
-        "semantics": "verification: inferred\nblocks: [{id: b, block: FB-Example, "
-        "datapoints: [], parameters: [{param: P-1_R-1, property: PID-999-1, "
-        "map: {2: 99}}]}]\n"
+        "semantics": "verification: inferred\n"
+        "blocks: [{id: b, function: light.switch, side: actuator, "
+        "datapoints: [{com_object: O-10_R-1, point: level}]}]\n"
       },
     ),
     (
       "R07",
       {
         "semantics": "verification: inferred\nblocks: "
-        "[{id: b, block: FB-Example, datapoints: []}, "
-        "{id: b, block: FB-Example, datapoints: []}]\n"
+        "[{id: b, function: light.switch, side: actuator, datapoints: []}, "
+        "{id: b, function: light.switch, side: actuator, datapoints: []}]\n"
       },
     ),
     (
@@ -104,7 +99,7 @@ def test_dpt_warns_on_subtype_mismatch_and_exports_missing_dpt(
   subset = catalog_subset(entry.fingerprints["10"], expand_application(repo, entry, "10"))
   fp.write_bytes(gzip.compress(json.dumps(subset).encode()))
   block = build_bundle(root, "2026.12.12")["applications"][0]["blocks"][0]
-  assert block["datapoints"][0]["role"] == "DR-1"
+  assert block["datapoints"][0]["point"] == "switch"
   assert block["datapoints"][0]["dpt"] is None
 
 
@@ -125,7 +120,7 @@ def test_equivalence_only_accepts_a_listed_subtype(
   rule = root / "vocab/dpt-equivalences.yaml"
   rule.write_text(
     "equivalences:\n"
-    "  - role: DR-1\n"
+    "  - function: light.switch\n    point: switch\n"
     "    dpts: [DPST-1-11]\n"
     "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
     "    rationale: The example uses a one-bit state as its switch command.\n"
@@ -142,7 +137,7 @@ def test_equivalence_cannot_add_a_main_type(tmp_path: Path, make_repo: Callable[
   rule = root / "vocab/dpt-equivalences.yaml"
   rule.write_text(
     "equivalences:\n"
-    "  - role: DR-1\n"
+    "  - function: light.switch\n    point: switch\n"
     "    dpts: [DPST-5-1]\n"
     "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
     "    rationale: Invalid example.\n"
@@ -164,21 +159,18 @@ def test_application_identity_matches_path(tmp_path: Path, make_repo: Callable[.
   assert [(f.rule, f.severity) for f in validate(root)] == [("R03", "error")]
 
 
-def test_extension_blocks_allow_only_declared_roles(
+def test_functions_allow_only_declared_points(
   tmp_path: Path, make_repo: Callable[..., Path]
 ) -> None:
   root = make_repo(
     tmp_path,
-    extensions="roles: []\nproperties: []\n"
-    "blocks: [{id: XFB-Generic, name: Generic, description: Test block, "
-    "rationale: Fixture block, roles: [DR-3]}]\n",
     semantics="verification: inferred\n"
-    "blocks: [{id: switch, block: XFB-Generic, channel: CH-1, "
-    "datapoints: [{com_object: O-10_R-1, role: DR-1}]}]\n",
+    "blocks: [{id: switch, function: light.switch, side: actuator, channel: CH-1, "
+    "datapoints: [{com_object: O-10_R-1, point: unknown}]}]\n",
     profiles="profiles: []\n",
   )
   finding = next(f for f in validate(root) if f.rule == "R18")
-  assert finding.yaml_path == "blocks[0].datapoints[0].role"
+  assert finding.yaml_path == "blocks[0].datapoints[0].point"
 
 
 def test_hash_conflict_and_cli_output(
@@ -198,30 +190,6 @@ def test_hash_conflict_and_cli_output(
   assert any(
     line.startswith(f"{fp}:hash: R15 error: ") for line in capsys.readouterr().out.splitlines()
   )
-
-
-def test_dpt_must_match_function_points_of_declared_types(
-  tmp_path: Path, make_repo: Callable[..., Path]
-) -> None:
-  root = make_repo(
-    tmp_path,
-    semantics="verification: inferred\nblocks: [{id: b, block: FB-Example, channel: CH-1, "
-    "function_types: [FT-1], datapoints: [{com_object: O-10_R-1, role: DR-3}]}]\n",
-    profiles="profiles: []\n",
-    library="profile_types: []\n",
-  )
-  standard = root / "vocab/standard.yaml"
-  standard.write_text(
-    standard.read_text().replace(
-      "functional_blocks:",
-      "- id: FT-2\n  number: 2\n  text: Fixture function\n  status: null\n"
-      "  function_points:\n  - {id: FT-2_FP-1, text: Scene, role: DR-3, dpt: DPST-1-1, "
-      "characteristics: null}\nfunctional_blocks:",
-    )
-  )
-  assert [(f.rule, f.severity, f.yaml_path) for f in validate(root)] == [
-    ("R05", "error", "blocks[0].datapoints[0].role")
-  ]
 
 
 @pytest.mark.parametrize("existing", [False, True])
@@ -266,7 +234,7 @@ def test_equivalence_leaves_other_refs_in_the_same_block_visible(
   fp.write_bytes(gzip.compress(original.replace(b'"DPST-1-1"', b'"DPST-1-11"')))
   (root / "vocab/dpt-equivalences.yaml").write_text(
     "equivalences:\n"
-    "  - role: DR-1\n"
+    "  - function: light.switch\n    point: switch\n"
     "    dpts: [DPST-1-11]\n"
     "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: [O-10_R-1]}\n"
     "    rationale: The example uses a one-bit state as its switch command.\n"
@@ -281,7 +249,7 @@ def test_equivalence_leaves_other_refs_in_the_same_block_visible(
   )
   profiles = fp.parent.parent / "profiles.yaml"
   profiles.write_text(profiles.read_text().replace("channel: CH-1", "channel: CH-BTN"))
-  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning")]
+  assert [(f.rule, f.severity) for f in validate(root)] == [("R05", "warning"), ("R26", "warning")]
 
 
 def test_invalid_equivalence_ref_pattern_is_reported_by_validation(
@@ -290,7 +258,7 @@ def test_invalid_equivalence_ref_pattern_is_reported_by_validation(
   root = make_repo(tmp_path)
   (root / "vocab/dpt-equivalences.yaml").write_text(
     "equivalences:\n"
-    "  - role: DR-1\n"
+    "  - function: light.switch\n    point: switch\n"
     "    dpts: [DPST-1-11]\n"
     "    contexts: {devices/M-FFFF/0001-example/semantics.yaml: ['pattern:[']}\n"
     "    rationale: The example uses a one-bit state as its switch command.\n"

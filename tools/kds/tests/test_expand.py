@@ -6,11 +6,13 @@ from pydantic import ValidationError
 from ruamel.yaml import YAML
 
 from kds.expand import expand_application, module_instance_id, module_instances
-from kds.fingerprint import load_fingerprint, write_fingerprint
+from kds.fingerprint import FingerprintActivation, load_fingerprint, write_fingerprint
 from kds.model import (
   ApplicationFile,
   Block,
+  BlockMerge,
   Condition,
+  Datapoint,
   LibraryProfilesFile,
   ModuleFile,
   ModuleInclude,
@@ -61,9 +63,10 @@ def _entries(
         "blocks": [
           {
             "id": "button-{n}",
-            "block": "FB-Example",
+            "function": "light.switch",
+            "side": "actuator",
             "channel": "CH-BTN",
-            "datapoints": [{"com_object": selector, "role": "DR-1"}],
+            "datapoints": [{"com_object": selector, "point": "switch"}],
           }
         ],
       }
@@ -87,7 +90,7 @@ def _entries(
   return Repo(
     {app_dir: entry},
     {MODULE_ID: module_entry},
-    Vocab({}, {}),
+    Vocab({}),
     LibraryProfilesFile(profile_types=[]),
   ), entry
 
@@ -166,27 +169,14 @@ def test_offset_addressing(tmp_path: Path, application_xml: Path) -> None:
     stride=1,
   )
   block = repo.modules[MODULE_ID].semantics.blocks[0]
-  block.parameters = (
-    SemanticsFile.model_validate(
-      {
-        "verification": "inferred",
-        "blocks": [
-          {
-            "id": "param",
-            "block": "FB-Example",
-            "datapoints": [],
-            "parameters": [{"param": "P-1", "property": "PID-999-1"}],
-          }
-        ],
-      }
-    )
-    .blocks[0]
-    .parameters
-  )
+  block.datapoints[0].when = When(all=[Condition.model_validate({"param": "P-1", "in": [1]})])
   expanded = expand_application(repo, entry, "10")
   assert expanded.findings == []
   assert [b.datapoints[0].com_object for b in expanded.blocks] == ["O-11_R-1", "O-12_R-1"]
-  assert [b.parameters[0].param for b in expanded.blocks] == ["P-1_R-1", "P-2_R-2"]
+  assert [c.param for b in expanded.blocks if (w := b.datapoints[0].when) for c in w.all or []] == [
+    "P-1_R-1",
+    "P-2_R-2",
+  ]
 
 
 def test_name_template_ref_suffix(tmp_path: Path, application_xml: Path) -> None:
@@ -572,3 +562,79 @@ def test_invalid_series_ref_fails_validation(tmp_path: Path, application_xml: Pa
   assert any(
     f.severity == "error" and f.rule == "R16" and "O-13_R-1" in f.message for f in findings
   )
+
+
+def test_merge_ignores_guarded_point_visibility(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1")
+  entry.fingerprints["10"].activation = FingerprintActivation(
+    expressions=[True, False], refs={"O-11_R-1": 0, "O-12_R-1": 0, "O-10_R-1": 1}
+  )
+  entry.application.includes[0].instances = "1..1"
+  command = f"{MODULE_ID}#1/button-1"
+  guard = When(all=[Condition(param="P-1_R-1", at_least=1)])
+  entry.semantics.blocks.append(
+    Block(
+      id="feedback",
+      function="light.switch",
+      side="actuator",
+      channel="CH-BTN",
+      datapoints=[
+        Datapoint(com_object="O-12_R-1", point="status"),
+        Datapoint(com_object="O-10_R-1", point="optional", when=guard),
+      ],
+    )
+  )
+  entry.application.block_merges.append(BlockMerge(command=command, feedback="feedback"))
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.id for b in expanded.blocks] == [command]
+  assert expanded.blocks[0].datapoints[-1].when == guard
+
+
+def test_side_override_follows_rendered_binding(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path,
+    application_xml,
+    "$contact-{n}",
+    instance_bindings={"contact-1": "O-11_R-1", "contact-2": "O-12_R-1"},
+    datapoint_sides={"contact-2": "control"},
+  )
+  expanded = expand_application(repo, entry, "10")
+  assert not expanded.findings
+  assert [b.datapoints[0].side for b in expanded.blocks] == [None, "control"]
+
+
+def test_output_binding_is_application_local(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(
+    tmp_path, application_xml, "name:BTN_{n}In1", instance_bindings={"load": ["motor-2", "motor-1"]}
+  )
+  block = repo.modules[MODULE_ID].semantics.blocks[0]
+  block.channel = None
+  block.output = "$load"
+  assert [b.output for b in expand_application(repo, entry, "10").blocks] == ["motor-2", "motor-1"]
+  block.output = "motor-{n}"
+  assert [b.output for b in expand_application(repo, entry, "10").blocks] == ["motor-1", "motor-2"]
+
+
+@pytest.mark.parametrize("scope", [{"central": True}, {"output": "load-{n}"}])
+def test_include_scope(tmp_path: Path, application_xml: Path, scope: dict[str, object]) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", **scope)
+  block = repo.modules[MODULE_ID].semantics.blocks[0]
+  if "central" in scope:
+    first, second = expand_application(repo, entry, "10").blocks
+    assert first.central and second.central
+    assert first.channel == second.channel == "CH-BTN"
+    block.output = "motor-{n}"
+    assert expand_application(repo, entry, "10").findings
+    return
+  block.channel = None
+  first, second = expand_application(repo, entry, "10").blocks
+  assert (first.output, second.output) == ("load-1", "load-2")
+
+
+def test_sparse_output_list(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", output=[None, "load-1"])
+  repo.modules[MODULE_ID].semantics.blocks[0].channel = None
+  assert [b.output for b in expand_application(repo, entry, "10").blocks] == [None, "load-1"]
+  with pytest.raises(ValidationError, match="requires 2 values"):
+    _entries(tmp_path, application_xml, "name:BTN_{n}In1", output=[None])

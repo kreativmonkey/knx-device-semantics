@@ -1,0 +1,18 @@
+- id: light.switch
+  name: Switch light
+  description: Switches a lamp.
+  standard: {actuator: FB-Switch, function_type: FT-1}
+  points:
+    - {id: switch, name: Switch, dpt: [DPST-1-1, DPST-1-11], flow: control-to-actuator, standard: DR-1}
+- id: light.dim
+  name: Dim light
+  description: Changes brightness.
+  extends: light.switch
+  points:
+    - {id: level, name: Level, dpt: [DPST-5-1], flow: control-to-actuator}
+- id: presence.light-control
+  name: Motion control
+  description: Switches a lamp automatically.
+  extends: light.switch
+  points:
+    - {id: switch, senders: one, dpt: [DPST-1-1]}

@@ -1,7 +1,7 @@
 # KNX Device Semantics
 
-KNX Device Semantics is a tool-neutral database of channel functions, communication-object
-roles, parameter mappings and ready-made configuration profiles. It supplies fallback
+KNX Device Semantics is a tool-neutral database of channel functions, datapoints
+and ready-made configuration profiles. It supplies fallback
 metadata for application programs whose manufacturer provides no semantics.
 
 The bundle contains 328 application versions from seven manufacturers. Its 317 MDT versions
@@ -10,6 +10,28 @@ additional older versions distributed in the same ETS archives. Of the 83, 54 sh
 product variant and 29 have fingerprint-only entries for different products or layouts. All MDT versions have an assigned family checklist across
 18 families. [MDT coverage plan](docs/plans/2026-12-11-mdt-family-coverage.md)
 
+## Find and pair functions
+
+The [community vocabulary](vocab/functions.yaml) describes 60 functions across
+12 domains. From the repository root in `nix develop`, search by name, ID, standard
+mapping or DPT. Translated names fall back to English.
+
+```sh
+uv run kds functions blind
+uv run kds functions --domain climate --lang de-DE
+```
+
+A button sending `light.switch/switch` can operate a dimmer because `light.dim`
+inherits that point. Pair active endpoints with the same point origin, opposite
+effective sides, compatible wire types and matching flow. Respect the sender
+limit on each group address. A datapoint's side overrides the block default.
+When a module binds the same datapoint to senders and receivers in different
+includes, set `datapoint_sides` on the include. For example,
+`datapoint_sides: {demand: control}` overrides the side for datapoints using
+`com_object: $demand` in that include's `instance_bindings`.
+The actuator owns the value, including measurements. The control side sends
+commands or consumes the value.
+
 ## Use the release bundle
 
 Download `knx-device-semantics.json.gz` from GitHub Releases and pin the release you
@@ -17,10 +39,34 @@ ship. The gzip payload is JSON with a semantic `bundle_version` and a date-based
 `data_version`. Validate the decompressed JSON against the schema from the same
 release. [Bundle JSON Schema](schema/bundle.schema.json)
 
-Format 2.0 stores shared block and profile templates at the top level and instance
-tables in each application. Python consumers can load either a 2.0 gzip bundle or
-a 1.x JSON bundle with the same API. The reader returns the expanded 1.2 view for a
-2.0 bundle.
+Format 3.0.0 stores shared block and profile templates and application-specific
+bindings. The Python reader expands the compact release or reads expanded 3.0
+JSON. Both representations carry resolved points in `vocabulary.functions`.
+Each point carries an `origin` such as `light.switch/switch` identifying its
+defining function and local point ID, including through multiple parents.
+Resolve both optional ETS IDs through `vocabulary`. For example, a
+`light.switch` actuator has `standard_block: FB-Light.20Switching.20Actuator.20Basic`.
+Look up that ID in `vocabulary.standard.functional_blocks`. Its switch point has
+`standard_role: DR-1`, which resolves to `SwitchOnOff` in
+`vocabulary.standard.datapoint_roles`. Find `light.switch` by ID in
+`vocabulary.functions` for `standard.function_type` (`FT-1`). Either ETS ID
+can be null.
+
+When suggesting functions, consider only active blocks and points. Three optional
+block fields describe the output.
+
+- Offer `function` and the IDs in `alternative_functions` as choices. A relay
+  can offer `light.switch` and `energy.socket` (`FT-10`). Inheritance alone
+  gives no such permission. The exported standard IDs describe the primary
+  function. Resolve a chosen alternative through its own vocabulary entry.
+- Group blocks with the same `output` within one device instance and application
+  version. For example, `motor-2` can link movement, position and slat feedback
+  across several includes. This opaque ID is separate from ETS `channel`.
+  In compact templates, resolve `output` through the same bindings as `id`.
+- Exclude `central: true` blocks from individual load suggestions even when they
+  have a `channel`. The channel records ETS placement. A central block can
+  control several loads and cannot have an individual `output`. A missing channel
+  alone does not establish that a block is central.
 
 ```python
 from kds.bundle import load
@@ -38,7 +84,9 @@ In the expanded view, `activation.refs` maps block IDs to expression indexes.
 An absent block ID in that table means the block is inactive. A null
 `activation` identifies an older fingerprint. Evaluate the expression against
 current ETS parameter values and apply any authored block `when` as an additional
-condition. [Bundle format and expressions](docs/specs/2026-12-10-knx-device-semantics-design.md#65-release-bundle)
+condition. A guarded datapoint additionally requires its own `when` and, when
+present, the ETS expression under the empty key in its own `activation.refs`.
+See the [function design](docs/specs/2026-12-25-function-vocabulary-design.md).
 
 ## Build and contribute
 
@@ -71,5 +119,5 @@ bundle's relative instance IDs against active objects in the local project.
 
 To review feature absence claims locally, generate full fingerprints and run
 `uv run python -m kds.coverage_audit`. It reports reachable candidates selected
-by role vocabulary, DPT or object names. A match calls for review because a DPT
+by function and point, DPT or object names. A match calls for review because a DPT
 can serve several unrelated functions.

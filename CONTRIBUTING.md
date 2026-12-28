@@ -19,7 +19,9 @@ versions you can verify for a device you use.
      --app M-FFFF_A-0001-10-ABCD --variant example
    ```
 
-2. **Reuse existing mappings.** Add the application, semantics and profile YAML
+2. **Reuse existing mappings.** Search with `uv run kds functions switch` or
+   `uv run kds functions --domain light --lang de-DE`. Verify each `# suggest:`
+   comment against ETS before choosing a function, point and side. Add the application, semantics and profile YAML
    under `devices/`. Reuse an existing [module](modules/) where the ETS layout and
    active references match. Choose types from the [profile library](library/profiles.yaml)
    and record how you verified the mapping. Cite a public product or application source.
@@ -45,6 +47,33 @@ versions you can verify for a device you use.
    publishes its full fingerprint. Keep product files and manufacturer text, including
    generated scaffold comments, out of Git.
 
+## Describe physical outputs
+
+Add these optional fields only with evidence from ETS or the cited manual.
+Leave unresolved facts out and keep manufacturer object names local.
+
+- On a block, list other supported functions in `alternative_functions`, for
+  example `[energy.socket]` on a general-purpose `light.switch` relay. Each ID
+  must be known, unique and different from `function`. Every mapped point must
+  exist in each alternative, including inherited points. Check the actual load
+  and mode. Shared points alone do not prove compatibility.
+- For a physical output without an ETS channel, give its blocks the same
+  application-local `output`, such as `motor-2`. Verify the object numbers and
+  activation for every version. Separate paired modes from independent loads.
+- Set `central: true` on a verified central block or an include whose selected
+  blocks all serve a central function. Keep the ETS `channel` wherever known,
+  including when central and individual commands share it. A central block
+  cannot have an `output`. Verify scope from object names or documentation.
+
+Set `output` on a block or its include. A module can use `output: motor-{n}`
+or a selector such as `output: $motor` bound through `instance_bindings`.
+An include can also supply one value per instance, for example
+`output: [motor-1, motor-1, null, motor-2]` for four refs in ETS order.
+A null entry leaves the output unknown. Include fields apply to every selected
+block. For mixed central and individual refs, split the include into disjoint
+instance ranges with the same alias and put `central: true` on the central
+range. Keep the existing instance numbers and object refs.
+
 ## Walk through the worked example
 
 The fictional [relay entry](examples/M-FFFF/0001-example) uses application `0001`, version
@@ -52,11 +81,30 @@ The fictional [relay entry](examples/M-FFFF/0001-example) uses application `0001
 test application. The profile sets the native parameter to `1`, activating the
 `contact-output` block and satisfying `input.push-button-raw`. The worked example also
 includes one virtual-button module with a mode-specific communication-object reference.
+The contact publishes `input.button/state` on the actuator side. The virtual
+button consumes it on the control side.
+
+```yaml
+verification: inferred
+blocks:
+  - id: contact-output
+    function: input.button
+    side: actuator
+    channel: CH-1
+    when: {all: [{param: P-1_R-1, in: [1]}]}
+    datapoints:
+      - {com_object: O-10_R-1, point: state}
+```
+
+Use a datapoint `side` to override a block default. A datapoint `when` adds a
+condition to the block guard. For a detector that switches lighting through a
+master, see the [master and slave example](AGENTS.md#presence-master-and-slave).
 
 To see the scaffolding step, generate an entry from the fixture.
 
 ```sh
-mkdir -p local/walkthrough
+mkdir -p local/walkthrough/vocab
+cp vocab/{domains,functions}.yaml local/walkthrough/vocab/
 uv run kds scaffold tools/kds/tests/fixtures/M-FFFF_A-0001-10-ABCD.xml \
   --app M-FFFF_A-0001-10-ABCD --variant example --root local/walkthrough
 ```
@@ -122,9 +170,9 @@ Use `activation_conditions` for hardware or layout visibility in legacy mappings
 and `profile_prerequisites` for preset-only checks. An `instance_count_param` applies
 to a module instance and preserves the user's count when a profile is applied.
 
-`kds build` writes `dist/knx-device-semantics.json.gz`. The 2.0 bundle shares
-templates across applications. Its Python reader expands the same application view
-as format 1.2. [Release reader](README.md#use-the-release-bundle)
+`kds build` writes `dist/knx-device-semantics.json.gz`. The 3.0 bundle shares
+templates across applications. Its Python reader expands the bindings and
+returns concrete blocks and profiles. [Release reader](README.md#use-the-release-bundle)
 
 Review R05 by separating missing ETS typing from a declared subtype difference. A sourced
 equivalence applies within the listed semantics file or local block and only to its

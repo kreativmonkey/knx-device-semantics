@@ -2,21 +2,51 @@
   "$defs": {
     "Block": {
       "additionalProperties": false,
+      "if": {
+        "properties": {
+          "central": {
+            "const": true
+          }
+        },
+        "required": [
+          "central"
+        ]
+      },
       "properties": {
         "id": {
           "title": "Id",
           "type": "string"
         },
-        "block": {
-          "title": "Block",
+        "function": {
+          "title": "Function",
           "type": "string"
         },
-        "function_types": {
+        "alternative_functions": {
           "items": {
             "type": "string"
           },
-          "title": "Function Types",
-          "type": "array"
+          "title": "Alternative Functions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "central": {
+          "default": false,
+          "title": "Central",
+          "type": "boolean"
+        },
+        "side": {
+          "$ref": "#/$defs/Side"
         },
         "channel": {
           "anyOf": [
@@ -40,13 +70,6 @@
             }
           ],
           "default": null
-        },
-        "parameters": {
-          "items": {
-            "$ref": "#/$defs/ParamMapping"
-          },
-          "title": "Parameters",
-          "type": "array"
         },
         "verification": {
           "anyOf": [
@@ -84,9 +107,17 @@
       },
       "required": [
         "id",
-        "block",
+        "function",
+        "side",
         "datapoints"
       ],
+      "then": {
+        "properties": {
+          "output": {
+            "type": "null"
+          }
+        }
+      },
       "title": "Block",
       "type": "object"
     },
@@ -199,13 +230,35 @@
     "Datapoint": {
       "additionalProperties": false,
       "properties": {
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "com_object": {
           "title": "Com Object",
           "type": "string"
         },
-        "role": {
-          "title": "Role",
+        "point": {
+          "title": "Point",
           "type": "string"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/When"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "name": {
           "anyOf": [
@@ -244,44 +297,17 @@
       },
       "required": [
         "com_object",
-        "role"
+        "point"
       ],
       "title": "Datapoint",
       "type": "object"
     },
-    "ParamMapping": {
-      "additionalProperties": false,
-      "properties": {
-        "property": {
-          "title": "Property",
-          "type": "string"
-        },
-        "param": {
-          "title": "Param",
-          "type": "string"
-        },
-        "map": {
-          "anyOf": [
-            {
-              "additionalProperties": {
-                "type": "integer"
-              },
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Map"
-        }
-      },
-      "required": [
-        "property",
-        "param"
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
       ],
-      "title": "ParamMapping",
-      "type": "object"
+      "type": "string"
     },
     "Verification": {
       "enum": [
@@ -360,6 +386,10 @@
     },
     "_Name": {
       "maxLength": 60,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Text": {
       "pattern": "\\S",
       "type": "string"
     }

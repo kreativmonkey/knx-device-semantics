@@ -44,8 +44,8 @@ contributions, and builds the release bundle.
    Keep the scaffolded `derived_activation: true` so R08 checks presets against ETS
    visibility and settled assignments.
 2. Add the authored YAML under `devices/`. Reuse existing [family modules](modules/) with
-   verified ETS selectors and [library profiles](library/profiles.yaml) that match the role
-   set. Cite the source and evidence. Follow the [worked example](examples/M-FFFF/0001-example)
+   verified ETS selectors and [library profiles](library/profiles.yaml) that match the required
+   points and sides. Cite the source and evidence. Follow the [worked example](examples/M-FFFF/0001-example)
    and [source schemas](schema/) for file structure.
 3. Fill the family checklist in `application.yaml`. Set `family` to the applicable ID in
    `library/families.yaml`. Mark every feature for each covered version in `coverage` as
@@ -82,27 +82,92 @@ full validation before opening a PR.
 
 ## Vocabulary and source files
 
-Use the vocabulary in this order.
+Search the [function vocabulary](vocab/functions.yaml) before adding a mapping.
 
-1. Look up the closest standard FunctionalBlock, DatapointRole, FunctionType and property ID in
-   `vocab/standard.yaml`. A block may list `function_types` when it serves ETS functions.
-   FunctionPoints supply the standard role and DPT relationships.
-2. Reuse an extension from `vocab/extensions.yaml` or a generic profile type from
-   `library/profiles.yaml` when it represents the same behavior.
-3. Add a reusable entry only when the existing vocabulary lacks the behavior and a real device
-   or module uses the new entry. Use those same entries in examples. Extension roles use
-   `XDR-PascalCase`, blocks use
-   `XFB-PascalCase`, and properties use `XPID-kebab-case`. Include an English name,
-   description and rationale. Roles declare their DPTs and blocks declare their roles. Set
-   `standard_candidate` when a standard ID describes a closely related behavior. Profile types
-   use dotted lowercase IDs such as `input.push-button-raw`, with English titles, descriptions
-   and `requires` entries listing block IDs and roles. Keep all library names generic.
+```sh
+uv run kds functions blind
+uv run kds functions --domain light --lang de-DE
+```
 
-In `semantics.yaml`, give each block a unique local `id`, a vocabulary `block` ID, and
-`datapoints` pairing a relative `com_object` ID with a role. Add `channel` when present in the
-application. A channel can serve several blocks. A block can map a device parameter to a
-vocabulary property through `parameters`. Use integers for `map` keys and values. The map goes
-from native parameter values to property values. Omit it for an identity mapping.
+1. Reuse an existing function and its points for the same behaviour. Check DPT, flow,
+   side and parameter mode. Scaffold suggestions use short names, flags and DPTs.
+   Verify each suggestion against ETS and remove generated comments before committing.
+2. Add a function only when a real device or module needs it. Choose a lowercase
+   `domain.name` with kebab-case segments from the [reviewed domains](vocab/domains.yaml).
+   Give it a generic English name, description and points. Each point needs a local
+   kebab-case ID, English name, preferred DPT first in `dpt`, and `flow` of
+   `control-to-actuator`, `actuator-to-control` or `both`. Use `senders: one` for a
+   single permitted sender per group address. The default is `many`.
+3. Map each behaviour covered by [the standard](vocab/standard.yaml). Set
+   `standard.function_type` and the applicable `standard.actuator` and
+   `standard.control` block IDs on the function, and `standard` on each matching
+   point. Omit unavailable mappings. Explain similar functions with `distinct_from`.
+4. Compose functions with `extends`. A parent ID or a list of IDs is valid.
+   For example, `climate.indoor` inherits from both `climate.room-temperature` and
+   `climate.humidity`. Keep inherited point IDs and origins. A child may narrow
+   DPTs or restrict the number of senders to one.
+
+In `semantics.yaml`, give each block a unique local `id`, a `function`, a `side`
+and `datapoints` pairing relative `com_object` IDs with points. Add a channel
+when known. The actuator owns a state or measurement. The control side issues
+commands or consumes measurements. A datapoint can override its block's side.
+For example, a thermostat owns its setpoint and consumes the temperature.
+
+```yaml
+verification: inferred
+blocks:
+  - id: thermostat
+    function: climate.thermostat
+    side: actuator
+    channel: CH-1
+    datapoints:
+      - {com_object: O-10_R-1, point: setpoint}
+      - com_object: O-11_R-1
+        point: temperature
+        side: control
+        when: {all: [{param: P-1_R-1, in: [1]}]}
+```
+
+A point with its own `when` requires both the block and the point conditions.
+Keep an optional point in its block when only its visibility changes.
+
+### Presence master and slave
+
+A master owns occupancy and accepts slave motion triggers. A slave sends triggers.
+Only the master sends the light command. In separate device entries the blocks
+can look like these examples.
+
+```yaml
+verification: inferred
+blocks:
+  - id: master
+    function: presence.occupancy
+    side: actuator
+    datapoints:
+      - {com_object: O-1_R-1, point: occupancy}
+      - {com_object: O-2_R-1, point: trigger}
+  - id: automatic-light
+    function: presence.light-control
+    side: control
+    datapoints:
+      - {com_object: O-3_R-1, point: switch}
+```
+
+```yaml
+verification: inferred
+blocks:
+  - id: slave
+    function: presence.occupancy
+    side: control
+    datapoints:
+      - {com_object: O-4_R-1, point: trigger}
+```
+
+`presence.light-control` inherits `light.switch/switch` with `senders: one`.
+This prevents one detector from turning a light off while another still detects
+movement. Its command can pair with a `light.dim` actuator through the same origin.
+
+### Selecting objects and configuring profiles
 
 Several ComObjectRefs can share one object number. Use the ref ETS exposes for the parameter
 settings assumed by the block or profile, and add a YAML comment explaining that choice. For
@@ -117,12 +182,14 @@ A preset can preserve the existing value of a shared selector by using a matchin
 In `profiles.yaml`, give each profile a unique local `id`, an English `title`, the generic
 `implements` ID, and a `scope` for a channel, module instance, or whole application.
 Use `scope: {application: true}` for application-wide presets and outputs without channel
-or module IDs. Each `set` entry supplies one
-property or relative parameter ID and an integer value. Prefer the property when the semantics
-defines a mapping. The validator resolves property settings back to native values, so mappings
-used by profiles need an unambiguous reverse lookup. Set `provides` to the local block IDs that
-the configured channel implements. The settings must activate every provided block and the
-blocks must meet the profile type's role requirements. Every provided block must belong to the
+or module IDs. Each `set` entry supplies a relative `param` and integer `value`.
+Set `provides` to the local block IDs the configured channel implements.
+Every required function, side and point must be active after the settings and
+ETS assignments take effect. In `library/profiles.yaml`, use generic dotted
+lowercase IDs and `requires` entries such as
+`{function: light.switch, side: actuator, points: [switch, status]}`.
+A child function satisfies a parent requirement through its inherited points.
+Every provided block must belong to the
 specified scope. Whole-application scope can provide any block in the application.
 
 When an application repeats the same native preset across many instances, give it a
@@ -130,8 +197,7 @@ When an application repeats the same native preset across many instances, give i
 with `preset` supplies the profile `id`, a `scope` and a `set` mapping from parameter
 refs to values. If the definition has `module` and a local `block`, the entry can use
 the instance number as its scope and derive `provides`. A channel ID can also be used
-as scope, with an explicit `provides` list. Use a full profile for property settings
-or per-profile text. Both forms expand before validation and packaging.
+as scope, with an explicit `provides` list. Use a full profile for per-profile text. Both forms expand before validation and packaging.
 
 ## Extend firmware coverage
 
@@ -207,6 +273,13 @@ parameter ref through the include's `parameter_bindings` mapping. Use this for c
 shared by multiple module instances on the same line. Use `instance_bindings` to supply a
 shared selector or a list of concrete selectors ordered by the inclusive instance range.
 Bindings for parameters use application-relative refs.
+
+Set a datapoint's `side` in the module's `semantics.yaml` when it differs from the
+block default in every include. If the same valve demand point receives commands in
+one include and sends them in another, keep the receiving block's `side: actuator`
+and add `datapoint_sides: {demand: control}` to the sending include. For a datapoint
+with `com_object: $demand`, use the `instance_bindings` key `demand` without the
+`$` prefix. This override takes precedence over the datapoint and block sides.
 
 Use an ETS ModuleDef with local KO and parameter selectors when the layout repeats.
 `local_parameter_bindings` maps a module's named parameter selector to a native ref in
@@ -304,7 +377,7 @@ Findings identify a file, YAML path and numbered rule. For example, a duplicate 
 `devices/M-FFFF/0001-example/semantics.yaml:blocks[1].id: R07 error: Duplicate ID switch`.
 Warnings allow validation and builds to complete. Resolve errors before contributing.
 Use [the DPT equivalences](vocab/dpt-equivalences.yaml) for established differences between
-a role's standard subtype and the subtype declared in ETS. Each entry lists the role, accepted
+a point's preferred subtype and the subtype declared in ETS. Each entry lists the function, point, accepted
 subtypes, a rationale and a public source. In `contexts`, use the source device or module's
 `semantics.yaml` path. Append `#<block-id>` to limit the entry to one local block.
 List exact relative refs for flattened applications. Use `native:O-…_R-…` for the
@@ -316,7 +389,7 @@ Add an equivalence only for a documented function with the same DPT main type. C
 ETS that the selected ref belongs to the configured mode, especially when switch, dimming
 and blind modes share an object number. Keep a reference-selection comment where the
 active ref still needs explanation. If ETS omits the DPT, leave it empty in the fingerprint and keep the
-local evidence for the role assignment. The bundle records the selected role alongside
+local evidence for the point assignment. The bundle records the selected point alongside
 `dpt: null`. R05 checks the wire type when ETS supplies one.
 
 | Rule | Check |
@@ -324,28 +397,30 @@ local evidence for the role assignment. The bundle records the selected role alo
 | R01 | Files parse and match their schemas. |
 | R02 | Every referenced channel, KO, parameter and module instance exists in the fingerprint for each covered version. |
 | R03 | Versions match the fingerprints and the application path matches its manufacturer, application number and variant. |
-| R04 | Every referenced block, role, FunctionType and property exists in the vocabulary. |
-| R05 | A standard role must occur in a declared FunctionType if any are declared. A declared KO DPT must match the role's DPT main number. Subtypes outside the role and its documented equivalences warn. |
-| R06 | Map keys and resolved profile settings fit the parameter's enum values or range. |
+| R04 | Function, point and standard references exist. Include the DPT of the mapped standard point. |
+| R05 | The KO and point must share a DPT main number. Unlisted subtypes warn outside documented equivalence contexts. |
+| R06 | Native profile settings fit the parameter domain and agree across aliases. |
 | R07 | Source IDs are unique and reserve `#` for expansion. Expanded IDs are unique per application and version, and `provides` and `when.param` reference existing items. |
 | R08 | Profile prerequisites have a common value in each native parameter domain. Profile settings and prerequisites must activate every provided block after ETS assignments. The release withholds presets whose physical visibility cannot be proved. |
-| R09 | `implements` identifies a library profile type and the provided blocks cover its required roles. |
-| R10 | Each extension and profile type is used by a real device or module. |
-| R11 | Extension IDs follow their prefix rules and generic IDs and names carry no manufacturer or application names. |
-| R12 | An extension with the same normalized name and equivalent DPTs as a standard role is an error. Similar roles with overlapping DPTs and blocks with identical role sets warn unless a `distinct_from` entry names the other ID and explains the difference. |
+| R09 | Each profile provides the required functions or descendants with matching effective sides and active points. |
+| R10 | Real devices or modules use each function and profile type. |
+| R11 | Function IDs use a reviewed domain and kebab-case segments. Generic names and IDs exclude brands and products. |
+| R12 | Duplicate normalized names and standard block/side mappings are errors. Explain similar names with overlapping DPTs through `distinct_from`. |
 | R13 | Required English text fields are populated and translation keys use KNX language codes. |
 | R14 | Short names have at most 60 characters and text fields follow the source schemas. |
 | R15 | Each version has one canonical fingerprint, and any compatible hashes are uniquely listed for that version. |
 | R16 | Each declared module instance resolves. Reference ambiguity that uses a deterministic fallback warns. |
 | R17 | Every provided block belongs to the profile's channel, module instance, or application. |
-| R18 | Each datapoint of an extension block uses a role listed by that block. |
+| R18 | Each datapoint belongs to its function, including inherited points. |
 | R19 | Documentation verification has an HTTP(S) source URL. |
 | R20 | Derived activation requires fingerprint activation facts and reports guards or individual conjuncts already implied by ETS visibility. |
 | R21 | Family reviews cover every checklist feature for each published firmware. |
 | R22 | A committed subset contains the references required by semantics, profiles and activation. OpenKNX keeps full fingerprints. |
 | R23 | Explicit instance selectors are counted per application. Prefer a native module or regular series when the ETS layout supports it. |
 | R24 | An authored channel must match ETS placement. A block whose refs share a unique known channel must export that channel. |
-| R25 | A block's ETS visibility and authored conditions must be proved reachable together with effective ETS values after assignments and within the native parameter domains. An inconclusive proof is an error. |
+| R25 | A block's ETS visibility and authored conditions must be proved reachable together with effective ETS values after assignments and within the native parameter domains. Check guarded points individually. An inconclusive proof is an error. |
+| R26 | Warn if flags disagree with the effective side and flow. Senders need transmit and receivers need write. |
+| R27 | Inheritance is acyclic. Parent points with the same ID share an origin. Restrictions can only narrow DPTs and sender count. |
 
 When reviewing generic entries, check IDs and display names for brand and model names.
 R11 uses manufacturer names when supplied in the standard vocabulary and application names

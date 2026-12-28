@@ -240,6 +240,11 @@ includes:
           switching-demand-9, switching-demand-10]
     instances: 1..10
     addressing: name_template
+    # MD-8 controls valves. The same template receives demand on MD-4.
+    datapoint_sides:
+      continuous-demand-1-object-1: control
+      continuous-demand-2-object-1: control
+      continuous-demand-3-object-1: control
     instance_bindings:
       setpoint-1-channel: *id008
       setpoint-1-object-1: {slots: [MD-8_M-42_MI-1_SM-2_M-2_MI-1, {first: MD-8_M-46_MI-1_SM-2_M-2_MI-1,

@@ -1,12 +1,14 @@
 verification: inferred
 blocks:
   - id: room-temperature-input-1
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-5
     datapoints:
-      - {com_object: O-56_R-72, role: DR-9}
+      - {com_object: O-56_R-72, point: temperature}
   - id: room-temperature-input-2
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: CH-6
     datapoints:
-      - {com_object: O-56_R-113, role: DR-9}
+      - {com_object: O-56_R-113, point: temperature}

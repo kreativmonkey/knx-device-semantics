@@ -19,10 +19,10 @@ _APP = {
 }
 _BLOCK = {
   "id": "switch",
-  "block": "FB-Example",
+  "function": "light.switch",
+  "side": "actuator",
   "channel": "CH-1",
-  "datapoints": [{"com_object": "O-10_R-1", "role": "DR-1"}],
-  "parameters": [{"property": "PID-999-1", "param": "P-1_R-1", "map": {1: 20}}],
+  "datapoints": [{"com_object": "O-10_R-1", "point": "switch"}],
   "when": {"all": [{"param": "P-1_R-1", "in": [1]}]},
 }
 _PROFILE = {
@@ -32,7 +32,7 @@ _PROFILE = {
   "scope": {"channel": "CH-1"},
   "verification": "inferred",
   "provides": ["switch"],
-  "set": [{"property": "PID-999-1", "value": 20}],
+  "set": [{"param": "P-1_R-1", "value": 1}],
 }
 
 
@@ -43,7 +43,7 @@ def make_repo(tmp_path: Path, **files: object) -> Path:
     "application": f"{_DEVICE}/application.yaml",
     "semantics": f"{_DEVICE}/semantics.yaml",
     "profiles": f"{_DEVICE}/profiles.yaml",
-    "extensions": "vocab/extensions.yaml",
+    "functions": "vocab/functions.yaml",
     "library": "library/profiles.yaml",
   }
   documents: dict[str, object] = {
@@ -56,10 +56,12 @@ def make_repo(tmp_path: Path, **files: object) -> Path:
           "id": "actuator.switch",
           "title": "Switch output",
           "description": "Controls a relay.",
-          "requires": [{"block": "FB-Example", "roles": ["DR-1"]}],
+          "requires": [{"function": "light.switch", "side": "actuator", "points": ["switch"]}],
         }
       ]
     },
+    "vocab/domains.yaml": ["light"],
+    "functions": (_FIXTURES / "switch.yaml").read_text(),
     "vocab/standard.yaml": build_standard_vocab(_FIXTURES / "knx_master_min.xml"),
   }
   yaml = YAML()

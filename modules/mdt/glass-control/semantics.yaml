@@ -1,527 +1,537 @@
 verification: inferred
 blocks:
   - id: blind-key
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
   - id: dim-key
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-3
+        point: dim-relative
   - id: switch-key
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
   - id: blind-key-2
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-6
+        point: step-stop
   - id: preset-value-sender
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-PresetValue
+        point: value
   - id: scene-sender
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: switch-key-2
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-2
+        point: status
   - id: switch-key-3
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-2
+        point: status
   - id: function-lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-FunctionLock
+        point: lock
     channel: $channel
   - id: indoor-climate-sensor
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-9
+        point: temperature
   - id: blind-key-3
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-15
+        point: position-status
       - com_object: $object-3
-        role: DR-6
+        point: step-stop
   - id: blind-key-4
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-16
+        point: slat-status
   - id: colour-control-sensor
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: dim-key-2
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-4
+        point: level-status
   - id: thermostat-control
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-9
+        point: temperature
   - id: thermostat-control-2
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-10
+        point: setpoint
   - id: thermostat-control-3
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-12
+        point: mode
   - id: switch-key-4
-    block: FB-Light.20Switching.20Sensor.20Basic
-    function_types:
-      - FT-1
+    function: light.switch
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-2
+        point: status
       - com_object: $object-2
-        role: DR-1
+        point: switch
   - id: blind-key-5
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
   - id: blind-key-6
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
       - com_object: $object-3
-        role: DR-15
+        point: position-status
   - id: actuator-scene
-    block: XFB-ActuatorScene
+    function: system.scene
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneRecall
+        point: recall
     channel: $channel
   - id: blind-key-7
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
   - id: colour-control-sensor-2
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: dim-key-3
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: auto
-    function_types:
-      - FT-6
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-3
+        point: dim-relative
   - id: preset-value-sender-2
-    block: XFB-PresetValueSender
+    function: input.preset
+    side: control
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: XDR-PresetValue
+        point: value
   - id: scene-sender-2
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneTrigger
+        point: recall
   - id: switch-key-5
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types:
-      - FT-1
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
   - id: switch-key-6
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types:
-      - FT-1
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-2
+        point: status
   - id: switch-key-7
-    block: FB-Light.20Switching.20Sensor.20Basic
+    function: light.switch
+    side: control
     channel: auto
-    function_types:
-      - FT-1
     datapoints:
       - com_object: $object-1
-        role: DR-2
+        point: status
   - id: blind-key-8
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
   - id: function-lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-FunctionLock
+        point: lock
   - id: blind-key-9
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-6
+        point: step-stop
       - com_object: $object-2
-        role: DR-5
+        point: move
   - id: blind-key-10
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-6
+        point: step-stop
       - com_object: $object-3
-        role: DR-15
+        point: position-status
   - id: dim-key-4
-    block: FB-Dimming.20Sensor.20Basic
+    function: light.dim
+    side: control
     channel: auto
-    function_types:
-      - FT-6
     datapoints:
       - com_object: $object-1
-        role: DR-4
+        point: level-status
   - id: thermostat-control-4
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: DR-12
+        point: mode
   - id: blind-key-11
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-15
+        point: position-status
   - id: blind-key-12
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
+    function: shading.blind
+    side: control
     channel: auto
-    function_types:
-      - FT-7
     datapoints:
       - com_object: $object-1
-        role: DR-16
+        point: slat-status
   - id: thermostat-control-5
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: DR-10
+        point: setpoint
   - id: thermostat-control-6
-    block: XFB-ThermostatControl
+    function: climate.room-temperature
+    side: control
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: DR-9
+        point: temperature
   - id: status-indicator
-    block: XFB-StatusIndicator
+    function: system.indicator
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-IndicatorValue
+        point: value
     channel: $channel
   - id: display-panel
-    block: XFB-DisplayPanel
+    function: time.day-night
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-DayNightState
+        point: state
     channel: $channel
   - id: display-panel-2
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayBrightness
+        point: brightness
     channel: $channel
   - id: display-panel-3
-    block: XFB-DisplayPanel
+    function: presence.occupancy
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayPresence
+        point: occupancy
     channel: $channel
   - id: display-panel-4
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayAlarm
+        point: alarm
     channel: $channel
   - id: display-panel-5
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayText
+        point: text
     channel: $channel
   - id: room-setpoint-control
-    block: XFB-RoomSetpointControl
+    function: climate.room-setpoint
+    side: control
     datapoints:
       - com_object: $object-1
-        role: DR-10
+        point: setpoint
     channel: $channel
   - id: colour-actuator
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-LightColourCommand
+        point: colour
   - id: colour-actuator-2
-    block: XFB-ColourActuator
+    function: light.colour
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-LightColourStatus
+        point: colour-status
   - id: indoor-climate-sensor-2
-    block: XFB-IndoorClimateSensor
+    function: climate.room-temperature
+    side: actuator
     channel: auto
     datapoints:
       - com_object: $object-1
-        role: DR-9
+        point: temperature
   - id: thermostat-control-7
-    block: XFB-ThermostatControl
+    function: climate.window
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-13
+        point: state
   - id: hvac-unit
-    block: XFB-HvacUnit
+    function: ventilation.fan
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-ActiveFanStage
+        point: stage-status
       - com_object: $object-2
-        role: XDR-FanStageCommand
+        point: stage
   - id: blind-key-13
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-15
+        point: position-status
   - id: colour-control-sensor-3
-    block: XFB-ColourControlSensor
+    function: light.colour
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-LightColourCommand
+        point: colour
       - com_object: $object-2
-        role: XDR-LightColourStatus
+        point: colour-status
   - id: dim-key-5
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-3
+        point: dim-relative
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: dim-key-6
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-3
+        point: dim-relative
       - com_object: $object-2
-        role: DR-14
+        point: level
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: dim-key-7
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-3
+        point: dim-relative
   - id: dim-key-8
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-4
+        point: level-status
       - com_object: $object-2
-        role: DR-14
+        point: level
   - id: raw-button-input
-    block: XFB-RawButtonInput
+    function: input.button
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: XDR-RawButton
+        point: state
   - id: thermostat-control-8
-    block: XFB-ThermostatControl
+    function: climate.room-setpoint
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-10
+        point: setpoint
       - com_object: $object-2
-        role: DR-12
+        point: mode
       - com_object: $object-3
-        role: DR-12
+        point: mode
   - id: blind-key-14
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types:
-      - FT-7
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-5
+        point: move
       - com_object: $object-2
-        role: DR-15
+        point: position-status
       - com_object: $object-3
-        role: DR-16
+        point: slat-status
   - id: dim-key-9
-    block: FB-Dimming.20Sensor.20Basic
-    function_types:
-      - FT-6
+    function: light.dim
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object-1
-        role: DR-1
+        point: switch
       - com_object: $object-2
-        role: DR-14
+        point: level
       - com_object: $object-3
-        role: DR-4
+        point: level-status
   - id: actuator-scene-2
-    block: XFB-ActuatorScene
+    function: system.scene
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-SceneRecall
+        point: recall
   - id: forced-switch-sender
-    block: XFB-ForcedSwitchSender
+    function: system.forced-switch
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-ForcedSwitch
+        point: force
     channel: $channel
   - id: status-indicator-2
-    block: XFB-StatusIndicator
+    function: system.indicator
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-IndicatorPriority
+        point: priority
     channel: $channel
   - id: day-night-state
-    block: XFB-DisplayPanel
+    function: time.day-night
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-DayNightState
+        point: state
   - id: display-ambient-light
-    block: XFB-DisplayPanel
+    function: light.illuminance
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayAmbientLight
+        point: illuminance
     channel: $channel
   - id: display-brightness
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayBrightness
+        point: brightness
   - id: display-ambient-light-2
-    block: XFB-DisplayPanel
+    function: light.illuminance
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayAmbientLight
+        point: illuminance
   - id: display-presence
-    block: XFB-DisplayPanel
+    function: presence.occupancy
+    side: control
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayPresence
+        point: occupancy
   - id: display-alarm
-    block: XFB-DisplayPanel
+    function: system.display
+    side: actuator
     datapoints:
       - com_object: $object-1
-        role: XDR-DisplayAlarm
+        point: alarm

@@ -38,12 +38,30 @@ includes:
   - module: mdt/switch-actuator
     alias: mdt/function-lock
     blocks: [function-lock]
-    instances: "1..7"
+    instances: "1..2"
     addressing: name_template
     instance_bindings:
-      channel: [CH-1, CH-1, CH-0, {first: CH-2, count: 2, stride: [1], repeat: 2}]
-      object-1: [O-2_R-10002, O-2_R-10010, O-109_R-107, O-38_R-117, O-38_R-118, O-74_R-177, O-74_R-178]
-    irregular_bindings: Native IDs outside the series remain explicit in channel (CH-1, CH-1), object-1 (O-2_R-10002, O-2_R-10010).
+      channel: CH-1
+      object-1: [O-2_R-10002, O-2_R-10010]
+    irregular_bindings: The two lock refs per output have irregular reference suffixes.
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "3..3"
+    central: true
+    addressing: name_template
+    instance_bindings:
+      channel: CH-0
+      object-1: O-109_R-107
+  - module: mdt/switch-actuator
+    alias: mdt/function-lock
+    blocks: [function-lock]
+    instances: "4..7"
+    addressing: name_template
+    instance_bindings:
+      channel: {first: CH-2, count: 2, stride: [1], repeat: 2}
+      object-1: [O-38_R-117, O-38_R-118, O-74_R-177, O-74_R-178]
+    irregular_bindings: The two lock refs per output have irregular reference suffixes.
   - module: mdt/switch-actuator
     alias: mdt/actuator-scene
     blocks: [actuator-scene]

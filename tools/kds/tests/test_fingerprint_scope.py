@@ -23,8 +23,8 @@ def test_local_and_catalog_fingerprints_select_different_records(
   semantics = tmp_path / app / "semantics.yaml"
   semantics.write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: output\n    block: FB-Example\n    channel: CH-1\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: output\n    function: light.switch\n    side: actuator\n    channel: CH-1\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   assert any(f.rule == "R22" and "O-10_R-1" in f.message for f in validate(tmp_path))
   assert not any("O-10_R-1" in f.message for f in validate(tmp_path, full=True))
@@ -57,8 +57,8 @@ def test_subset_keeps_parameters_referenced_by_its_visibility(
   app = tmp_path / "devices/M-FFFF/0001-example"
   (app / "semantics.yaml").write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: output\n    block: FB-Example\n"
-    "    datapoints: [{com_object: O-10_R-1, role: DR-1}]\n"
+    "  - id: output\n    function: light.switch\n    side: actuator\n"
+    "    datapoints: [{com_object: O-10_R-1, point: switch}]\n"
   )
   assert main(["fingerprint", *args, "--subset"]) == 0
   scoped = load_fingerprint(app / "fingerprints/10.json.gz")

@@ -54,8 +54,8 @@ def test_diff_reports_affected_entries(
   semantics = folder / "semantics.yaml"
   semantics.write_text(
     "# - com_object: O-12_R-1\nverification: inferred\nblocks:\n"
-    "  - id: button\n    block: FB-Example\n    datapoints:\n"
-    "      - {com_object: O-12_R-1, role: DR-1}\n",
+    "  - id: button\n    function: light.switch\n    side: actuator\n    datapoints:\n"
+    "      - {com_object: O-12_R-1, point: switch}\n",
     encoding="utf-8",
   )
   profiles = folder / "profiles.yaml"
@@ -116,8 +116,8 @@ def test_diff_reports_removed_reusable_module_selectors(
   semantics = module / "semantics.yaml"
   semantics.write_text(
     "verification: inferred\nblocks:\n"
-    "  - id: button\n    block: FB-Example\n    datapoints:\n"
-    "      - {com_object: 'name:Module output', role: DR-1}\n"
+    "  - id: button\n    function: light.switch\n    side: actuator\n    datapoints:\n"
+    "      - {com_object: 'name:Module output', point: switch}\n"
   )
   app = read_application(module_xml)
   target = next(item for item in app.com_objects if item.id == "MD-1_M-1_MI-1_O-2_R-1")

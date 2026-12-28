@@ -405,6 +405,7 @@ includes:
     alias: mdt/analog-output-ratio-command
     blocks: [analog-output-ratio-command]
     instances: "1..4"
+    output: [analog-1, analog-1, analog-2, analog-2]
     addressing: name_template
     instance_bindings:
       object-1: [O-17_R-18, O-17_R-20, O-52_R-472, O-52_R-462]
@@ -413,6 +414,9 @@ includes:
     alias: mdt/analog-scaled-output-command-mode
     blocks: [analog-scaled-output-command-mode]
     instances: "1..18"
+    output: [analog-1, analog-1, analog-1, analog-1, analog-1, analog-1, analog-1, analog-1, analog-1,
+        analog-2, analog-2, analog-2, analog-2, analog-2, analog-2, analog-2, analog-2,
+        analog-2]
     addressing: name_template
     instance_bindings:
       mode-1: &id017
@@ -425,6 +429,9 @@ includes:
     alias: mdt/analog-scaled-output-command-mode-2
     blocks: [analog-scaled-output-command-mode-2]
     instances: "1..18"
+    output: [analog-1, analog-1, analog-1, analog-1, analog-1, analog-1, analog-1, analog-1, analog-1,
+        analog-2, analog-2, analog-2, analog-2, analog-2, analog-2, analog-2, analog-2,
+        analog-2]
     addressing: name_template
     instance_bindings:
       mode-1: *id017
@@ -451,6 +458,7 @@ includes:
     alias: mdt/analog-output-voltage-status
     blocks: [analog-output-voltage-status]
     instances: "1..2"
+    output: analog-{n}
     addressing: name_template
     instance_bindings:
       object-1: [O-27_R-29, O-62_R-506]
@@ -459,6 +467,7 @@ includes:
     alias: mdt/analog-output-ratio-status
     blocks: [analog-output-ratio-status]
     instances: "1..2"
+    output: analog-{n}
     addressing: name_template
     instance_bindings:
       object-1: [O-27_R-349, O-62_R-507]
@@ -499,6 +508,7 @@ includes:
     alias: mdt/function-lock
     blocks: [function-lock]
     instances: "1..4"
+    output: [analog-1, analog-1, analog-2, analog-2]
     addressing: name_template
     instance_bindings:
       object-1: [O-28_R-31, O-29_R-32, O-63_R-508, O-64_R-509]

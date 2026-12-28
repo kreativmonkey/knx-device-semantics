@@ -1,8 +1,9 @@
 verification: inferred
 blocks:
   - id: temperature-protection-1
-    block: XFB-ClimateProtection
+    function: system.threshold
+    side: actuator
     channel: CH-0
     datapoints:
-      - {com_object: O-4_R-5, role: XDR-ThresholdExceeded}
-      - {com_object: O-3_R-4, role: XDR-ThresholdUnderrun}
+      - {com_object: O-4_R-5, point: high}
+      - {com_object: O-3_R-4, point: low}

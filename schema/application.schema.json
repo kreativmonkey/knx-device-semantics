@@ -231,7 +231,47 @@
     },
     "ModuleInclude": {
       "additionalProperties": false,
+      "if": {
+        "properties": {
+          "central": {
+            "const": true
+          }
+        },
+        "required": [
+          "central"
+        ]
+      },
       "properties": {
+        "output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/_Text"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output"
+        },
+        "central": {
+          "default": false,
+          "title": "Central",
+          "type": "boolean"
+        },
         "module": {
           "$ref": "#/$defs/_ModuleId"
         },
@@ -318,6 +358,14 @@
             "$ref": "#/$defs/SelectorBinding"
           },
           "title": "Instance Bindings",
+          "type": "object"
+        },
+        "datapoint_sides": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Side"
+          },
+          "description": "Override the datapoint side for named communication object bindings.",
+          "title": "Datapoint Sides",
           "type": "object"
         },
         "irregular_bindings": {
@@ -429,6 +477,13 @@
         "instances",
         "addressing"
       ],
+      "then": {
+        "properties": {
+          "output": {
+            "type": "null"
+          }
+        }
+      },
       "title": "ModuleInclude",
       "type": "object"
     },
@@ -555,6 +610,13 @@
       ],
       "title": "SelectorSeries",
       "type": "object"
+    },
+    "Side": {
+      "enum": [
+        "actuator",
+        "control"
+      ],
+      "type": "string"
     },
     "Verification": {
       "enum": [

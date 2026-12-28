@@ -1,8 +1,9 @@
 verification: inferred
 blocks:
   - id: ventilation
-    block: XFB-HvacUnit
+    function: ventilation.fan
+    side: control
     channel: $ventilation-channel-1
     datapoints:
       - com_object: $ventilation-object-1
-        role: XDR-ActiveFanStage
+        point: stage-status

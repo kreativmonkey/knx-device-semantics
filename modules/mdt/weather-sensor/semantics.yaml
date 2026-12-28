@@ -1,149 +1,166 @@
 verification: inferred
 blocks:
   - id: east-illuminance
-    block: XFB-WeatherSensor
+    function: light.illuminance
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-Illuminance
+        point: illuminance
         name: East illuminance
   - id: blind-position
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-15
+        point: position-status
   - id: slat-position
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-16
+        point: slat-status
   - id: south-illuminance
-    block: XFB-WeatherSensor
+    function: light.illuminance
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-Illuminance
+        point: illuminance
         name: South illuminance
   - id: west-illuminance
-    block: XFB-WeatherSensor
+    function: light.illuminance
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-Illuminance
+        point: illuminance
         name: West illuminance
   - id: twilight-illuminance
-    block: XFB-WeatherSensor
+    function: light.illuminance
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-Illuminance
+        point: illuminance
         name: Twilight illuminance
   - id: wind-alarm
-    block: XFB-WeatherSensor
-    function_types: [FT-7]
+    function: weather.alarm
+    side: actuator
     channel: $channel
     # The guarded switching ref asserts the alarm above the wind threshold.
     datapoints:
       - com_object: $object
-        role: DR-7
+        point: wind
     # The selected threshold settings make this switching ref a high-wind alarm.
     when:
       all:
         - {param: $mode-1, in: [1]}
         - {param: $mode-2, in: [2]}
   - id: wind-speed
-    block: XFB-WeatherSensor
+    function: weather.measurement
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-WindSpeed
+        point: wind-speed
   - id: outdoor-temperature
-    block: XFB-WeatherSensor
+    function: weather.measurement
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-OutdoorTemperature
+        point: temperature
   - id: blind-travel
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-5
+        point: move
   - id: function-lock
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-FunctionLock
+        point: lock
   - id: day-night-state
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: XDR-DayNightState
+        point: state
   - id: rain
-    block: XFB-WeatherSensor
-    function_types: [FT-7]
+    function: weather.alarm
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-8
+        point: rain
   - id: switch-status
-    block: XFB-SensorSurfaceHeating
+    function: climate.sensor-heating
+    side: actuator
     channel: $channel
     datapoints:
       - com_object: $object
-        role: DR-2
+        point: status
   - id: daylight-illuminance
-    block: XFB-WeatherSensor
+    function: light.illuminance
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-Illuminance
+        point: illuminance
         name: Daylight illuminance
   - id: twilight-illuminance-2
-    block: XFB-WeatherSensor
+    function: light.illuminance
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-Illuminance
+        point: illuminance
         name: Twilight illuminance
   - id: blind-travel-2
-    block: FB-Shutters.20and.20Blinds.20Sunblind.20Sensor.20Basic
-    function_types: [FT-7]
+    function: shading.blind
+    side: control
     datapoints:
       - com_object: $object
-        role: DR-5
+        point: move
   - id: outdoor-temperature-2
-    block: XFB-WeatherSensor
+    function: weather.measurement
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-OutdoorTemperature
+        point: temperature
   - id: function-lock-2
-    block: XFB-FunctionLock
+    function: system.lock
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-FunctionLock
+        point: lock
   - id: day-night-state-2
-    block: XFB-DayNightSignal
+    function: time.day-night
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-DayNightState
+        point: state
   - id: scene-trigger
-    block: XFB-SceneSender
+    function: system.scene
+    side: control
     datapoints:
       - com_object: $object
-        role: XDR-SceneTrigger
+        point: recall
   - id: water-leak
-    block: XFB-WaterLeakSensor
+    function: safety.water-leak
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-WaterLeak
+        point: alarm
   - id: water-leak-reset
-    block: XFB-WaterLeakSensor
+    function: safety.water-leak
+    side: actuator
     datapoints:
       - com_object: $object
-        role: XDR-WaterLeakReset
+        point: reset
