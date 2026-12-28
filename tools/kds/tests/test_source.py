@@ -169,3 +169,37 @@ def test_nested_object_inherits_its_enclosing_channel(tmp_path: Path) -> None:
   assert all(
     point.channel == fingerprint.ko_by_id[point.id].channel == channel for point in projected
   )
+
+
+def test_ignores_xml_comments_and_processing_instructions(tmp_path: Path) -> None:
+  full_id = "M-FFFF_A-0001-10-ABCD"
+  source = tmp_path / f"{full_id}.xml"
+  source.write_text(
+    f"""<KNX>
+  <ApplicationProgram Id="{full_id}">
+    <Static>
+      <ParameterTypes>
+        <ParameterType Id="{full_id}_PT-1" Name="Mode">
+          <!-- comment inside ParameterType -->
+          <?openknx meta?>
+          <TypeRestriction Base="Value" SizeInBit="8">
+            <!-- comment inside TypeRestriction -->
+            <Enumeration Value="0" Text="Off"/>
+            <Enumeration Value="1" Text="On"/>
+          </TypeRestriction>
+        </ParameterType>
+      </ParameterTypes>
+      <Parameters>
+        <Parameter Id="{full_id}_P-1" ParameterType="{full_id}_PT-1" Name="Mode"/>
+      </Parameters>
+      <ParameterRefs>
+        <ParameterRef Id="{full_id}_P-1_R-1" RefId="{full_id}_P-1"/>
+      </ParameterRefs>
+    </Static>
+  </ApplicationProgram>
+</KNX>""",
+    encoding="utf-8",
+  )
+  params = {param.id: param for param in read_application(source).parameters}
+  assert params["P-1_R-1"].kind == "enum"
+  assert params["P-1_R-1"].values == (0, 1)
