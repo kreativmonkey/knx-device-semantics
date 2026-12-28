@@ -47,6 +47,31 @@ versions you can verify for a device you use.
    publishes its full fingerprint. Keep product files and manufacturer text, including
    generated scaffold comments, out of Git.
 
+## Describe physical outputs
+
+Add these optional fields only with evidence from ETS or the cited manual.
+Leave unresolved facts out and keep manufacturer object names local.
+
+- On a block, list other supported functions in `alternative_functions`, for
+  example `[energy.socket]` on a general-purpose `light.switch` relay. Each ID
+  must be known, unique and different from `function`. Every mapped point must
+  exist in each alternative, including inherited points. Check the actual load
+  and mode. Shared points alone do not prove compatibility.
+- For a physical output without an ETS channel, give its blocks the same
+  application-local `output`, such as `motor-2`. Verify the object numbers and
+  activation for every version. Separate paired modes from independent loads.
+- Set `central: true` for a verified shared command. A central block cannot have
+  a channel or output. A missing channel alone is insufficient evidence.
+
+Set `output` on a block or its include. A module can use `output: motor-{n}`
+or a selector such as `output: $motor` bound through `instance_bindings`.
+An include can also supply one value per instance, for example
+`output: [motor-1, motor-1, null, motor-2]` for four refs in ETS order.
+A null entry leaves the output unknown. Include fields apply to every selected
+block. For mixed central and individual refs, split the include into disjoint
+instance ranges with the same alias and put `central: true` on the central
+range. Keep the existing instance numbers and object refs.
+
 ## Walk through the worked example
 
 The fictional [relay entry](examples/M-FFFF/0001-example) uses application `0001`, version

@@ -44,7 +44,28 @@ bindings. The Python reader expands the compact release or reads expanded 3.0
 JSON. Both representations carry resolved points in `vocabulary.functions`.
 Each point carries an `origin` such as `light.switch/switch` identifying its
 defining function and local point ID, including through multiple parents.
-Use `standard_block` and `standard_role` for ETS IDs. Either may be null.
+Resolve both optional ETS IDs through `vocabulary`. For example, a
+`light.switch` actuator has `standard_block: FB-Light.20Switching.20Actuator.20Basic`.
+Look up that ID in `vocabulary.standard.functional_blocks`. Its switch point has
+`standard_role: DR-1`, which resolves to `SwitchOnOff` in
+`vocabulary.standard.datapoint_roles`. Find `light.switch` by ID in
+`vocabulary.functions` for `standard.function_type` (`FT-1`). Either ETS ID
+can be null.
+
+When suggesting functions, consider only active blocks and points. Three optional
+block fields describe the output.
+
+- Offer `function` and the IDs in `alternative_functions` as choices. A relay
+  can offer `light.switch` and `energy.socket` (`FT-10`). Inheritance alone
+  gives no such permission. The exported standard IDs describe the primary
+  function. Resolve a chosen alternative through its own vocabulary entry.
+- Group blocks with the same `output` within one device instance and application
+  version. For example, `motor-2` can link movement, position and slat feedback
+  across several includes. This opaque ID is separate from ETS `channel`.
+  In compact templates, resolve `output` through the same bindings as `id`.
+- Exclude `central: true` blocks from individual load suggestions. They address
+  multiple outputs and have neither `channel` nor `output`. Missing placement
+  alone does not establish that a block is central.
 
 ```python
 from kds.bundle import load
