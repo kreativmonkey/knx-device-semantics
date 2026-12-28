@@ -253,6 +253,8 @@ class _Resolver:
     if block.output and self.include.output:
       raise ValueError("Specify output on the block or its include only once")
     selector = block.output or self.include.output
+    if isinstance(selector, list):
+      selector = selector[self.instance - module_instances(self.include).start]
     output = instance_selector(selector, self.include, self.instance) if selector else None
     if output is not None and not output.strip():
       raise ValueError("An output binding must be non-empty")

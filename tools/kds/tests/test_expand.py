@@ -628,3 +628,11 @@ def test_include_scope(tmp_path: Path, application_xml: Path, scope: dict[str, o
     assert first.central and second.central
   else:
     assert (first.output, second.output) == ("load-1", "load-2")
+
+
+def test_sparse_output_list(tmp_path: Path, application_xml: Path) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", output=[None, "load-1"])
+  repo.modules[MODULE_ID].semantics.blocks[0].channel = None
+  assert [b.output for b in expand_application(repo, entry, "10").blocks] == [None, "load-1"]
+  with pytest.raises(ValidationError, match="requires 2 values"):
+    _entries(tmp_path, application_xml, "name:BTN_{n}In1", output=[None])

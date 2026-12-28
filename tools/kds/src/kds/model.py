@@ -156,7 +156,7 @@ type Side = Literal["actuator", "control"]
 
 
 class ModuleInclude(_SourceModel):
-  output: _Text | None = None
+  output: _Text | list[_Text | None] | None = None
   central: bool = False
   module: _ModuleId
   alias: _ModuleId | None = None
@@ -216,6 +216,8 @@ class ModuleInclude(_SourceModel):
       raise ValueError("A central include cannot have an output")
     first, last = map(int, self.instances.split(".."))
     count = last - first + 1
+    if isinstance(self.output, list) and len(self.output) != count:
+      raise ValueError(f"Output list requires {count} values")
     for key, binding in self.instance_bindings.items():
       if not isinstance(binding, str):
         parts = binding if isinstance(binding, list) else [binding]
