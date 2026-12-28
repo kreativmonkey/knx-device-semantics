@@ -81,12 +81,13 @@ def test_datapoint_when_and_block_when(tmp_path: Path, make_repo: Callable[..., 
   assert {"R09", "R25"} <= check(tmp_path / "off", make_repo, when=guard(0))
 
 
-@pytest.mark.parametrize("scope", [{"channel": "CH-1"}, {"output": "load-1"}])
-def test_central_has_no_individual_scope(scope: dict[str, str]) -> None:
+def test_central_keeps_ets_channel_but_excludes_output() -> None:
+  block = Block(
+    id="b", function="light.switch", side="actuator", central=True, channel="CH-1", datapoints=[]
+  )
+  assert block.channel == "CH-1"
   with pytest.raises(ValidationError, match="central block"):
-    Block.model_validate(
-      dict(id="b", function="light.switch", side="actuator", central=True, datapoints=[], **scope)
-    )
+    Block.model_validate(block.model_dump() | {"output": "load-1"})
 
 
 @pytest.mark.parametrize(

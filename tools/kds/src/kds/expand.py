@@ -259,8 +259,8 @@ class _Resolver:
     if output is not None and not output.strip():
       raise ValueError("An output binding must be non-empty")
     central = block.central or self.include.central
-    if central and (block.channel is not None or output is not None):
-      raise ValueError("A central block cannot have a channel or output")
+    if central and output is not None:
+      raise ValueError("A central block cannot have an output")
     return block.model_copy(
       update={
         "id": self.prefix + render_instance(block.id, self.instance),

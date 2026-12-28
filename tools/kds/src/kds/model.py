@@ -155,15 +155,14 @@ class BlockMerge(_SourceModel):
 type Side = Literal["actuator", "control"]
 
 
-def _central_scope(*fields: str) -> JsonSchemaValue:
-  return {
-    "if": {"required": ["central"], "properties": {"central": {"const": True}}},
-    "then": {"properties": {field: {"type": "null"} for field in fields}},
-  }
+_CENTRAL_SCOPE: JsonSchemaValue = {
+  "if": {"required": ["central"], "properties": {"central": {"const": True}}},
+  "then": {"properties": {"output": {"type": "null"}}},
+}
 
 
 class ModuleInclude(_SourceModel):
-  model_config = ConfigDict(json_schema_extra=_central_scope("output"))
+  model_config = ConfigDict(json_schema_extra=_CENTRAL_SCOPE)
 
   output: _Text | list[_Text | None] | None = None
   central: bool = False
@@ -349,7 +348,7 @@ class Datapoint(_SourceModel):
 
 
 class BlockFields(_SourceModel):
-  model_config = ConfigDict(json_schema_extra=_central_scope("channel", "output"))
+  model_config = ConfigDict(json_schema_extra=_CENTRAL_SCOPE)
 
   id: str
   function: str
@@ -366,8 +365,8 @@ class BlockFields(_SourceModel):
 
   @model_validator(mode="after")
   def check_central(self) -> Self:
-    if self.central and (self.channel is not None or self.output is not None):
-      raise ValueError("A central block cannot have a channel or output")
+    if self.central and self.output is not None:
+      raise ValueError("A central block cannot have an output")
     return self
 
 
