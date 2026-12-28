@@ -232,6 +232,22 @@
     "ModuleInclude": {
       "additionalProperties": false,
       "properties": {
+        "output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/_Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "central": {
+          "default": false,
+          "title": "Central",
+          "type": "boolean"
+        },
         "module": {
           "$ref": "#/$defs/_ModuleId"
         },

@@ -250,12 +250,20 @@ class _Resolver:
     )
 
   def block(self, block: Block, default: Verification, source: HttpUrl | None) -> ExpandedBlock:
+    if block.output and self.include.output:
+      raise ValueError("Specify output on the block or its include only once")
+    selector = block.output or self.include.output
+    output = instance_selector(selector, self.include, self.instance) if selector else None
+    if output is not None and not output.strip():
+      raise ValueError("An output binding must be non-empty")
+    central = block.central or self.include.central
+    if central and (block.channel is not None or output is not None):
+      raise ValueError("A central block cannot have a channel or output")
     return block.model_copy(
       update={
         "id": self.prefix + render_instance(block.id, self.instance),
-        "output": instance_selector(block.output, self.include, self.instance)
-        if block.output
-        else None,
+        "output": output,
+        "central": central,
         "channel": (
           self.channel(block.channel) if block.channel not in (None, "auto") else block.channel
         ),

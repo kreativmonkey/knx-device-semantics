@@ -614,3 +614,17 @@ def test_output_binding_is_application_local(tmp_path: Path, application_xml: Pa
   assert [b.output for b in expand_application(repo, entry, "10").blocks] == ["motor-2", "motor-1"]
   block.output = "motor-{n}"
   assert [b.output for b in expand_application(repo, entry, "10").blocks] == ["motor-1", "motor-2"]
+
+
+@pytest.mark.parametrize("scope", [{"central": True}, {"output": "load-{n}"}])
+def test_include_scope(tmp_path: Path, application_xml: Path, scope: dict[str, object]) -> None:
+  repo, entry = _entries(tmp_path, application_xml, "name:BTN_{n}In1", **scope)
+  block = repo.modules[MODULE_ID].semantics.blocks[0]
+  if "central" in scope:
+    assert expand_application(repo, entry, "10").findings
+  block.channel = None
+  first, second = expand_application(repo, entry, "10").blocks
+  if "central" in scope:
+    assert first.central and second.central
+  else:
+    assert (first.output, second.output) == ("load-1", "load-2")

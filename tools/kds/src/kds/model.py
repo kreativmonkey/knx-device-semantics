@@ -156,6 +156,8 @@ type Side = Literal["actuator", "control"]
 
 
 class ModuleInclude(_SourceModel):
+  output: _Text | None = None
+  central: bool = False
   module: _ModuleId
   alias: _ModuleId | None = None
   instances: _InstanceRange
@@ -210,6 +212,8 @@ class ModuleInclude(_SourceModel):
 
   @model_validator(mode="after")
   def check_bindings(self) -> Self:
+    if self.central and self.output is not None:
+      raise ValueError("A central include cannot have an output")
     first, last = map(int, self.instances.split(".."))
     count = last - first + 1
     for key, binding in self.instance_bindings.items():
