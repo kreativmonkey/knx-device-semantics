@@ -63,8 +63,9 @@ block fields describe the output.
   version. For example, `motor-2` can link movement, position and slat feedback
   across several includes. This opaque ID is separate from ETS `channel`.
   In compact templates, resolve `output` through the same bindings as `id`.
-- Exclude `central: true` blocks from individual load suggestions. They address
-  multiple outputs and have neither `channel` nor `output`. Missing placement
+- Exclude `central: true` blocks from individual load suggestions even when they
+  have a `channel`. The channel records ETS placement. A central block can
+  control several loads and cannot have an individual `output`. A missing channel
   alone does not establish that a block is central.
 
 ```python

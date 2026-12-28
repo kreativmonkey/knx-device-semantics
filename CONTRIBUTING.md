@@ -60,8 +60,10 @@ Leave unresolved facts out and keep manufacturer object names local.
 - For a physical output without an ETS channel, give its blocks the same
   application-local `output`, such as `motor-2`. Verify the object numbers and
   activation for every version. Separate paired modes from independent loads.
-- Set `central: true` for a verified shared command. A central block cannot have
-  a channel or output. A missing channel alone is insufficient evidence.
+- Set `central: true` on a verified central block or an include whose selected
+  blocks all serve a central function. Keep the ETS `channel` wherever known,
+  including when central and individual commands share it. A central block
+  cannot have an `output`. Verify scope from object names or documentation.
 
 Set `output` on a block or its include. A module can use `output: motor-{n}`
 or a selector such as `output: $motor` bound through `instance_bindings`.
