@@ -1,6 +1,7 @@
 verification: inferred
 blocks:
   - id: switch
+    alternative_functions: [energy.socket]
     function: light.switch
     side: actuator
     channel: $switch-channel
@@ -101,6 +102,7 @@ blocks:
         point: position-status
         name: Position status
   - id: central-movement
+    central: true
     function: shading.blind
     side: actuator
     datapoints:
@@ -111,6 +113,7 @@ blocks:
       - com_object: $central-movement-object-3
         point: slat-position
   - id: central-switch
+    central: true
     function: light.switch
     side: actuator
     datapoints:
@@ -171,6 +174,7 @@ blocks:
       - com_object: $staircase-2-object-1
         point: trigger
   - id: switch-2
+    alternative_functions: [energy.socket]
     function: light.switch
     side: actuator
     channel: $switch-2-channel
